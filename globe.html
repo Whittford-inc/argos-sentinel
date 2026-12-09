@@ -76,6 +76,7 @@ main{max-width:1800px!important;padding:16px 20px!important}
 #argosCN .cn-s{color:#8a9aa8;font-size:11px;text-align:right;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #argosCN .cn-m{margin:10px 0;font:inherit;font-size:13px;padding:7px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#6cb6ff;cursor:pointer}
 @media(max-width:700px){#argosCN .cn-r{grid-template-columns:48px auto 1fr}#argosCN .cn-s{display:none}}
+#argosCN .cn-sp{flex-basis:100%;height:0}
 </style><script id="argos-gui-js">/* Argos map: layer categories start collapsed (Cyber open) and remember what you open. Injected by update_map_news.py. */
 (function(){
 var KEY="argosLayerGroups",st={};
@@ -205,19 +206,22 @@ function render(lab){var m=/RECENT NEWS ABOUT (.+?) ·/i.exec(lab.textContent);i
 var ex=document.getElementById("argosCN");if(ex&&ex.getAttribute("data-n")===name&&ex.parentElement===box)return;if(ex)ex.remove();
 var rec=byName(name);if(!rec||!rec.it.length)return;
 var w=document.createElement("div");w.id="argosCN";w.setAttribute("data-n",name);
-var h=document.createElement("div");h.className="cn-h";h.textContent="All news about "+rec.n+" in the archive: "+rec.it.length+" headlines shown of "+rec.tot+" (dates are the day the story was published; the archive does not store a time of day)";w.appendChild(h);
-var bar=document.createElement("div");bar.className="cn-b";var cur="all",lim=40;var list=document.createElement("div");list.className="cn-l";
-var cnt={};rec.it.forEach(function(x){cnt[x[1]]=(cnt[x[1]]||0)+1});
-function chip(key,label){var b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=function(){cur=key;lim=40;draw();[].forEach.call(bar.children,function(c){c.classList.toggle("on",c===b)})};if(key==="all")b.className="on";bar.appendChild(b)}
-chip("all","All "+rec.it.length);(DATA.cats||[]).forEach(function(c){if(cnt[c[0]])chip(c[0],c[1]+" "+cnt[c[0]])});
+var h=document.createElement("div");h.className="cn-h";h.textContent="News about "+rec.n+": "+rec.it.length+" headlines kept of "+rec.tot+" in the archive. \u201cRelevant\u201d keeps stories that name the country, its people or its leaders. Dates only: the archive stores no time of day.";w.appendChild(h);
+var bar=document.createElement("div");bar.className="cn-b";var scope=rec.it.some(function(x){return x[5]})?"rel":"all",cur="all",lim=40;var list=document.createElement("div");list.className="cn-l";
+function pool(){return rec.it.filter(function(x){return scope==="all"||x[5]})}
+function bars(){bar.textContent="";var P=pool(),cnt={},nr=rec.it.filter(function(x){return x[5]}).length;P.forEach(function(x){cnt[x[1]]=(cnt[x[1]]||0)+1});
+function chip(label,on,fn){var b=document.createElement("button");b.type="button";b.textContent=label;if(on)b.className="on";b.onclick=fn;bar.appendChild(b)}
+chip("Relevant "+nr,scope==="rel",function(){scope="rel";cur="all";lim=40;bars();draw()});chip("Everything "+rec.it.length,scope==="all",function(){scope="all";cur="all";lim=40;bars();draw()});
+var sp=document.createElement("span");sp.className="cn-sp";bar.appendChild(sp);
+chip("All types",cur==="all",function(){cur="all";lim=40;bars();draw()});(DATA.cats||[]).forEach(function(c){if(cnt[c[0]])chip(c[1]+" "+cnt[c[0]],cur===c[0],function(){cur=c[0];lim=40;bars();draw()})})}
 w.appendChild(bar);w.appendChild(list);
-function draw(){list.textContent="";var rows=rec.it.filter(function(x){return cur==="all"||x[1]===cur});
+function draw(){list.textContent="";var rows=pool().filter(function(x){return cur==="all"||x[1]===cur});
 rows.slice(0,lim).forEach(function(x){var r=document.createElement("div");r.className="cn-r";var d=document.createElement("span");d.className="cn-d";d.textContent=fmt(x[0]);
 var c=document.createElement("span");c.className="cn-c";var ct=CC[x[1]]||["Other","#8a9aa8"];c.textContent=ct[0];c.style.color=ct[1];c.style.borderColor=ct[1];
 var u=link(x[4]),t=u?document.createElement("a"):document.createElement("span");t.className="cn-t";t.textContent=x[3];if(u){t.href=u;t.target="_blank";t.rel="noopener noreferrer"}
 var s=document.createElement("span");s.className="cn-s";s.textContent=x[2];r.appendChild(d);r.appendChild(c);r.appendChild(t);r.appendChild(s);list.appendChild(r)});
 if(rows.length>lim){var m=document.createElement("button");m.type="button";m.className="cn-m";m.textContent="Show "+Math.min(40,rows.length-lim)+" more ("+(rows.length-lim)+" left)";m.onclick=function(){lim+=40;draw()};list.appendChild(m)}}
-draw();var after=box.querySelector("a[href*='country-news']");var at=after?after.parentElement:null;
+bars();draw();var after=box.querySelector("a[href*='country-news']");var at=after?after.parentElement:null;
 if(at&&at.parentElement===box&&at.nextSibling)box.insertBefore(w,at.nextSibling);else box.appendChild(w)}
 function tick(){var lab=find();var ex=document.getElementById("argosCN");if(!lab){if(ex)ex.remove();return}load(function(){render(lab)})}
 var t;function soon(){clearTimeout(t);t=setTimeout(tick,120)}
