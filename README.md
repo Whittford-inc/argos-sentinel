@@ -1,6 +1,6 @@
 # Argos Sentinel
 
-A personal threat-intelligence site: a live 3D globe, a News hub that tags every item by category and region (cyber, conflict, legal, trade, threat actors), a data dump you can download, and optional accounts so each person can follow regions and topics and save articles.
+A personal threat-intelligence site: a live 3D globe, a News hub that tags every item by category and region (cyber, conflict, legal, trade, threat actors), a data dump you can download.
 
 It runs entirely on your own computer. Nothing is sent anywhere except the optional data refresh, which downloads public data.
 
@@ -68,7 +68,7 @@ After any data change run `python3 build_news.py`.
 Run `python3 update_traffic_cams.py` once (internet needed) to load US traffic cameras with verified live status from the free LiveTrafficCam API. Then open **Live cams** under News. Cameras link to each agency's own page.
 
 ## Rewind and refresh
-News page: a **Rewind (72 h)** slider shows how the record set changed between refreshes, and signed-in local users get **Refresh now**. Schedule `refresh.py` hourly to build the timeline (see `docs/UPDATING.md`).
+News page: a **Rewind (72 h)** slider shows how the record set changed between refreshes, and a **Refresh now** button appears when the local server is running. Schedule `refresh.py` hourly to build the timeline (see `docs/UPDATING.md`).
 
 ## Threat stories
 The **Threat stories** tab (under News) holds in-depth, sourced write-ups: key takeaways, timeline, evidence, trend read, assessment and numbered sources. Add stories by editing `stories.json` or with `prompts/write-threat-story.md`.
