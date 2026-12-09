@@ -12,5 +12,5 @@ for o in objs:
         for r in o.get("external_references",[]):
             if r.get("source_name")=="mitre-attack":by[o["name"]].add(r["external_id"])
 out={n:next(iter(i)) for n,i in by.items() if len(i)==1}
-json.dump(out,open(os.path.join(d,"attack_techniques.json"),"w"),indent=0)
+json.dump(out,open(os.path.join(d,"attack_techniques.json"),"w",encoding="utf-8"),indent=0)
 print(len(out),"techniques saved; run build_news.py")

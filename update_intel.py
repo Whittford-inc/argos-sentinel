@@ -43,7 +43,6 @@ def ipsum(t):
     return out
 def openphish(t):return [{"type":"url","value":c(l),"family":"phishing"} for l in t.splitlines() if l.startswith("http")]
 FEEDS=[("feodo","Feodo Tracker (abuse.ch)","https://feodotracker.abuse.ch/downloads/ipblocklist.json",feodo,200),
- ("urlhaus","URLhaus recent (abuse.ch)","https://urlhaus.abuse.ch/downloads/csv_recent/",urlhaus,200),
  ("sslbl","SSL Blacklist (abuse.ch)","https://sslbl.abuse.ch/blacklist/sslblacklist.csv",sslbl,200),
  ("ipsum","IPsum (stamparm)","https://raw.githubusercontent.com/stamparm/ipsum/master/ipsum.txt",ipsum,100),
  ("openphish","OpenPhish community feed","https://openphish.com/feed.txt",openphish,100)]

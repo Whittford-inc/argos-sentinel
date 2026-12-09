@@ -6,6 +6,6 @@ git remote add origin https://github.com/Whittford-inc/argos-sentinel.git
 git fetch origin main
 git reset --soft origin/main
 git add -A
-git -c user.name="Micah Langford" -c user.email="micah@users.noreply.github.com" commit -m "Add update_all.py one-command updater, freshness report and docs"
+git -c user.name="Micah Langford" -c user.email="micah@users.noreply.github.com" commit -m "Update Argos Sentinel (%date% %time%)"
 git push -u origin main
 pause

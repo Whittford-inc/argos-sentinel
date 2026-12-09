@@ -12,7 +12,7 @@ Needs a person or an AI assistant (research + sources): world_news.json, legal_i
 trade.json. The report lists them with their age and the prompt to use; run prompts/run-in-claude.md
 in Claude to do them all in one go. Each step that fails is reported and skipped, never faked."""
 import subprocess,sys,os,json,datetime,glob
-D=os.path.dirname(os.path.abspath(__file__));os.chdir(D)
+D=os.path.dirname(os.path.abspath(__file__));os.chdir(D);os.environ["PYTHONUTF8"]="1"
 TODAY=datetime.date.today()
 RUN={"at":datetime.datetime.now().isoformat(timespec="seconds"),"steps":{}}
 try:

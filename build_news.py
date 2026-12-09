@@ -118,7 +118,7 @@ latest=[r for r in R if r[1] in("Cyber","Conflict","Legal") and r[0]][:6]
 e=html.escape
 tpl=open(P("landing_tpl.html"),encoding="utf-8").read()
 items="".join(f'<a class="li" href="news.html?cat={e(r[1])}"><span class="tag">{e(r[1])}</span><span>{e(r[4])}<small>{e(r[0])}{" · "+e(r[3]) if r[3] else ""}</small></span></a>' for r in latest)
-tpl=(tpl.replace("__DATE__",TODAY.strftime("%A, %B %-d, %Y")).replace("__K7__",str(k7)).replace("__CF__",str(cnt["Conflict"])).replace("__REG__",e(topreg[0])).replace("__REGN__",str(topreg[1])).replace("__LG__",str(cnt["Legal"])).replace("__ITEMS__",items))
+tpl=(tpl.replace("__DATE__",TODAY.strftime("%A, %B ")+str(TODAY.day)+TODAY.strftime(", %Y")).replace("__K7__",str(k7)).replace("__CF__",str(cnt["Conflict"])).replace("__REG__",e(topreg[0])).replace("__REGN__",str(topreg[1])).replace("__LG__",str(cnt["Legal"])).replace("__ITEMS__",items))
 open(P("index.html"),"w",encoding="utf-8").write(tpl)
 print("index.html landing")
 

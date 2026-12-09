@@ -7,7 +7,7 @@ P=lambda n:os.path.join(B,n)
 UA={"User-Agent":"ArgosSentinel/1.0 (personal threat dashboard)"}
 def get(u):
     return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60).read()
-epss=json.load(open(P("epss_at_add.json")))
+epss=json.load(open(P("epss_at_add.json"),encoding="utf-8"))
 if "--fetch" in sys.argv:
     raw=get("https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json")
     j=json.loads(raw);assert j.get("vulnerabilities"),"empty KEV"
@@ -18,8 +18,8 @@ if "--fetch" in sys.argv:
             r=json.loads(get("https://api.first.org/data/v1/epss?cve="+",".join(need[i:i+80])))
             for x in r.get("data",[]):epss[x["cve"]]=float(x["epss"])
         except Exception as e:print("EPSS lookup skipped:",e)
-    json.dump(epss,open(P("epss_at_add.json"),"w"),separators=(",",":"))
-k=json.load(open(P("kev.json")))["vulnerabilities"]
+    json.dump(epss,open(P("epss_at_add.json"),"w",encoding="utf-8"),separators=(",",":"))
+k=json.load(open(P("kev.json"),encoding="utf-8"))["vulnerabilities"]
 today=dt.date.fromisoformat(os.environ["ARGOS_DATE"]) if os.environ.get("ARGOS_DATE") else dt.date.today()
 d=dt.date.fromisoformat
 for v in k:v["_d"]=d(v["dateAdded"])
@@ -31,7 +31,7 @@ def row(v,n=230):return [v["cveID"],v["vendorProject"],v["product"],v["dateAdded
 watch=sorted(r30,key=lambda v:(v["knownRansomwareCampaignUse"]!="Known",-(epss.get(v["cveID"],0)),v["dateAdded"]))[:8]
 recent=sorted(r30,key=lambda v:v["dateAdded"],reverse=True)
 vend=collections.Counter(v["vendorProject"] for v in r90).most_common(5)
-cf=json.load(open(P("conflicts.json")));tr=json.load(open(P("trade.json")))
+cf=json.load(open(P("conflicts.json"),encoding="utf-8"));tr=json.load(open(P("trade.json"),encoding="utf-8"))
 off=29946000;ts=[e[2] for e in cf["r"]]
 rg=collections.Counter((e[8] if len(e)>8 and e[8] else "At sea / unassigned") for e in cf["r"]);ty=collections.Counter(cf["t"][e[3]] for e in cf["r"])
 places=collections.Counter(e[5] for e in cf["r"] if e[5]).most_common(8)

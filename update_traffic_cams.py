@@ -8,7 +8,7 @@ import json,os,sys,time,urllib.request,urllib.error
 d=os.path.dirname(os.path.abspath(__file__));out=os.path.join(d,"traffic_cams.json")
 STATES="AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split()
 want=[s.upper() for s in sys.argv[1:]] or STATES
-try:old=json.load(open(out))
+try:old=json.load(open(out,encoding="utf-8"))
 except Exception:old={"cams":{}}
 cams=old.get("cams",{})
 for s in want:
