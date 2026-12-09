@@ -1,0 +1,31 @@
+# Argos Sentinel: notes for AI coding agents
+
+Read `docs/ARCHITECTURE.md` first and `docs/UPDATING.md` for data work.
+
+## Commands
+- Run: `python3 server.py --open` (http://127.0.0.1:8765)
+- Refresh data: `python3 refresh.py` (internet), conflicts: `python3 update_conflicts.py`
+- Rebuild pages and data after editing sources: `python3 build_news.py`
+- Navigation changes: edit `nav.py`, run `python3 nav.py`, then `python3 build_news.py`
+
+## Rules
+- Standard library only. Do not add dependencies or a build tool.
+- Never edit `globe.html` or `country-news.html` by hand (compiled bundles).
+- Edit `*_tpl.html`, not the generated `index.html` / `news.html`.
+- Free data sources only. If an API returns HTTP 402, stop and report; do not work around it.
+- There are no accounts or logins; do not add any.
+- Do not state facts you cannot link to a source. Legal items need a real URL.
+- After any change: run `python3 build_news.py`, start the server, load every page, and check the browser console for errors.
+
+## Threat stories
+`stories.json` holds sourced write-ups (timeline, evidence, assessment). Every factual line needs a [n] that matches a real, opened source. Never invent sources. Use `prompts/write-threat-story.md`.
+
+
+## Rule: every article gets a short summary
+Every news item you add (world_news.json field `s`, legal_items.json field `s`) MUST carry a 1-3 sentence summary (30-400 characters) written from the source, plus a country/region tag (`j`/`iso`). `build_news.py` aborts if a summary is missing, too short or too long. Do not infer beyond the source.
+
+## Importance score and colors
+Each news row gets a score 0-100 and a level: Red >=70, Amber >=50, Yellow >=30, Green below (non-threats), Purple = laws (Legal is always purple). Actor/Trade rows are Green. The News page can filter and sort by level and shows an attention strip for the top items.
+
+## Rewind
+`build_news.py` backfills day-end snapshots into `history.json` (ship it with the site; the static News slider needs it). The map rewind comes from `update_map_news.py`, which merges `world_news.json` into globe.html's country news and installs the `#back=N` slider. Re-run it after every globe.html rebuild: `python3 build_news.py && python3 nav.py && python3 update_map_news.py && python3 export_layers.py`.

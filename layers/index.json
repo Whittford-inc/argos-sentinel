@@ -1,0 +1,360 @@
+{
+ "note": "Snapshot embedded in globe.html at compile time; not refreshed by refresh.py. The last six entries are the site's own data files: conflicts and KEV update with Refresh; cams, bases, world and trade are static.",
+ "layers": [
+  {
+   "file": "layers/meta.json",
+   "label": "Map snapshot timestamps",
+   "kind": "meta",
+   "asof": "Dec 8, 10:31 PM ET",
+   "src": [],
+   "bytes": 151
+  },
+  {
+   "file": "layers/layer_definitions.json",
+   "label": "Layer definitions (labels, kinds, sources)",
+   "kind": "meta",
+   "asof": "Dec 8, 10:31 PM ET",
+   "src": [],
+   "bytes": 7559
+  },
+  {
+   "file": "layers/map_pts.json",
+   "label": "Point layers (ransomware, botnet C2, actors, conflict, unrest, quakes, fires, disasters, outages and more; first field is the layer key)",
+   "kind": "",
+   "asof": "",
+   "src": [],
+   "bytes": 77491
+  },
+  {
+   "file": "layers/map_adv.json",
+   "label": "Travel advisory levels (choropleth)",
+   "kind": "physical",
+   "asof": "Dec 8, 10:31 PM ET",
+   "src": [
+    [
+     "U.S. State Dept Consular Affairs API",
+     "https://cadataapi.state.gov/"
+    ]
+   ],
+   "bytes": 48303
+  },
+  {
+   "file": "layers/map_air.json",
+   "label": "Military aircraft (public ADS-B)",
+   "kind": "air",
+   "asof": "Dec 8, 10:31 PM ET",
+   "src": [
+    [
+     "adsb.lol",
+     "https://api.adsb.lol/"
+    ],
+    [
+     "adsb.fi",
+     "https://adsb.fi/"
+    ]
+   ],
+   "bytes": 6704
+  },
+  {
+   "file": "layers/map_cab.json",
+   "label": "Submarine cable landing points",
+   "kind": "context",
+   "asof": "Dec 8, 5:02 PM ET",
+   "src": [
+    [
+     "TeleGeography Submarine Cable Map",
+     "https://www.submarinecablemap.com/"
+    ]
+   ],
+   "bytes": 9672
+  },
+  {
+   "file": "layers/map_hot.json",
+   "label": "hot",
+   "kind": "",
+   "asof": "",
+   "src": [],
+   "bytes": 304
+  },
+  {
+   "file": "layers/map_kp.json",
+   "label": "kp",
+   "kind": "",
+   "asof": "",
+   "src": [],
+   "bytes": 27
+  },
+  {
+   "file": "layers/map_swpc.json",
+   "label": "swpc",
+   "kind": "",
+   "asof": "",
+   "src": [],
+   "bytes": 153
+  },
+  {
+   "file": "layers/map_cyctx.json",
+   "label": "cyctx",
+   "kind": "",
+   "asof": "",
+   "src": [],
+   "bytes": 355
+  },
+  {
+   "file": "layers/map_ab.json",
+   "label": "ab",
+   "kind": "",
+   "asof": "",
+   "src": [],
+   "bytes": 253
+  },
+  {
+   "file": "layers/map_kev.json",
+   "label": "kev",
+   "kind": "",
+   "asof": "",
+   "src": [],
+   "bytes": 6
+  },
+  {
+   "file": "layers/map_news.json",
+   "label": "CNBC headlines naming a country",
+   "kind": "context",
+   "asof": "Dec 8, 10:31 PM ET",
+   "src": [
+    [
+     "CNBC Top News RSS",
+     "https://www.cnbc.com/"
+    ]
+   ],
+   "bytes": 5569
+  },
+  {
+   "file": "layers/map_macro.json",
+   "label": "Central bank and policy releases",
+   "kind": "context",
+   "asof": "Dec 8, 10:31 PM ET",
+   "src": [
+    [
+     "Federal Reserve",
+     "https://www.federalreserve.gov/feeds/press_all.xml"
+    ],
+    [
+     "Federal Reserve",
+     "https://www.federalreserve.gov/feeds/speeches.xml"
+    ],
+    [
+     "ECB",
+     "https://www.ecb.europa.eu/rss/press.html"
+    ],
+    [
+     "Bank of England",
+     "https://www.bankofengland.co.uk/rss/news"
+    ],
+    [
+     "Bank of England",
+     "https://www.bankofengland.co.uk/rss/speeches"
+    ],
+    [
+     "Bank of Japan",
+     "https://www.boj.or.jp/en/rss/whatsnew.xml"
+    ]
+   ],
+   "bytes": 15627
+  },
+  {
+   "file": "layers/map_tcam.json",
+   "label": "Traffic cameras (official DOT / 511, US)",
+   "kind": "context",
+   "asof": "Dec 8, 5:02 PM ET",
+   "src": [
+    [
+     "State DOT and 511 camera feeds (10 agencies)",
+     "https://livetrafficcam.com/"
+    ]
+   ],
+   "bytes": 19624
+  },
+  {
+   "file": "layers/map_gps.json",
+   "label": "GPS interference (2026-12-07)",
+   "kind": "context",
+   "asof": "Dec 8, 5:02 PM ET",
+   "src": [
+    [
+     "GPSJam",
+     "https://gpsjam.org/"
+    ]
+   ],
+   "bytes": 15990
+  },
+  {
+   "file": "layers/map_cabr.json",
+   "label": "Submarine cable routes",
+   "kind": "context",
+   "asof": "Dec 8, 5:02 PM ET",
+   "src": [
+    [
+     "TeleGeography Submarine Cable Map",
+     "https://www.submarinecablemap.com/"
+    ]
+   ],
+   "bytes": 43608
+  },
+  {
+   "file": "layers/map_nuke.json",
+   "label": "Nuclear power plants",
+   "kind": "context",
+   "asof": "Dec 8, 4:14 PM ET",
+   "src": [
+    [
+     "GeoNuclearData (open, from IAEA PRIS / WNA)",
+     "https://www.iaea.org/pris/"
+    ]
+   ],
+   "bytes": 23220
+  },
+  {
+   "file": "layers/map_osm.json",
+   "label": "Surveillance cameras (OSM, 3 metros)",
+   "kind": "context",
+   "asof": "Dec 8, 4:14 PM ET",
+   "src": [
+    [
+     "© OpenStreetMap contributors (Overpass API)",
+     "https://www.openstreetmap.org/copyright"
+    ]
+   ],
+   "bytes": 7122
+  },
+  {
+   "file": "layers/map_sat.json",
+   "label": "Satellites (full active catalog)",
+   "kind": "space",
+   "asof": "Dec 8, 10:31 PM ET",
+   "src": [
+    [
+     "CelesTrak GP data via a no-account cache (ReTLEctor)",
+     "https://celestrak.org/"
+    ],
+    [
+     "CelesTrak SATCAT (owner codes)",
+     "https://celestrak.org/satcat/search.php"
+    ]
+   ],
+   "bytes": 225967
+  },
+  {
+   "file": "layers/map_fl.json",
+   "label": "fl",
+   "kind": "",
+   "asof": "",
+   "src": [],
+   "bytes": 391526
+  },
+  {
+   "file": "layers/map_pm.json",
+   "label": "pm",
+   "kind": "",
+   "asof": "",
+   "src": [],
+   "bytes": 2239
+  },
+  {
+   "file": "layers/map_scores.json",
+   "label": "scores",
+   "kind": "",
+   "asof": "",
+   "src": [],
+   "bytes": 35932
+  },
+  {
+   "file": "layers/country_boundaries.json",
+   "label": "Country boundary polygons and names (map geometry)",
+   "kind": "country",
+   "asof": "",
+   "src": [],
+   "bytes": 69538
+  },
+  {
+   "file": "layers/news_by_country.json",
+   "label": "News items by country",
+   "kind": "country",
+   "asof": "",
+   "src": [],
+   "bytes": 60710
+  },
+  {
+   "file": "layers/country_security_lists.json",
+   "label": "Wanted persons, designated groups, sanctions, organised-crime and WB indicators by country",
+   "kind": "country",
+   "asof": "2026-12-09T00:04Z",
+   "src": [],
+   "bytes": 578500
+  },
+  {
+   "file": "layers/weather_cyclones_precip.json",
+   "label": "Tropical cyclones and precipitation",
+   "kind": "country",
+   "asof": "",
+   "src": [],
+   "bytes": 65564
+  },
+  {
+   "file": "layers/country_reference.json",
+   "label": "Country reference, World Bank, Wikidata and V-Dem series",
+   "kind": "country",
+   "asof": "Dec 8, 2026, 5:40 PM ET",
+   "src": [],
+   "bytes": 1198935
+  },
+  {
+   "file": "conflicts.json",
+   "label": "Conflict alerts (also used by the Conflicts page)",
+   "kind": "file",
+   "asof": "",
+   "src": [],
+   "bytes": 35117
+  },
+  {
+   "file": "kev.json",
+   "label": "CISA KEV catalog",
+   "kind": "file",
+   "asof": "",
+   "src": [],
+   "bytes": 1506665
+  },
+  {
+   "file": "cams.json",
+   "label": "Camera directory",
+   "kind": "file",
+   "asof": "",
+   "src": [],
+   "bytes": 3955606
+  },
+  {
+   "file": "bases.json",
+   "label": "Military bases",
+   "kind": "file",
+   "asof": "",
+   "src": [],
+   "bytes": 7422
+  },
+  {
+   "file": "world.json",
+   "label": "World reference geometry",
+   "kind": "file",
+   "asof": "",
+   "src": [],
+   "bytes": 134895
+  },
+  {
+   "file": "trade.json",
+   "label": "Goods trade, top partners",
+   "kind": "file",
+   "asof": "",
+   "src": [],
+   "bytes": 8845
+  }
+ ]
+}

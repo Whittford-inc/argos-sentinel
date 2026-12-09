@@ -1,0 +1,2451 @@
+{
+ "updated": "2026-12-09",
+ "stories": [
+  {
+   "id": "prompt-injection-classifiers",
+   "title": "Prompt-injection classifiers score well on benchmarks, but that does not make AI agents secure",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "AI agent security",
+   "updated": "2026-12-09",
+   "started": "2022",
+   "takeaways": [
+    "Published detector scores look strong, but a 2026 study found they overstate real-world performance by 8 to 16.5 AUC points once a detector is tested on data it has never seen. [1]",
+    "On indirect prompt injection, the kind hidden in web pages, files and tool output, three common baseline guards caught only 7.1% to 37.3% of attacks in that study. [1]",
+    "Even with models and guards in place, a Vanderbilt benchmark of 19 models found an average attack success rate of 19.6% across 41,824 attack runs. [4]",
+    "What helped most in that benchmark was changing how the agent is instructed and how untrusted text is fenced off, not adding an external classifier. [4]",
+    "A separate attack style that stays dormant until a harmless trigger such as a user saying thanks beat standard defences far more often than ordinary injections. [3]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATLAS",
+     "id": "AML.T0051.001",
+     "label": "LLM Prompt Injection: Indirect",
+     "note": "ID written from memory; verify at atlas.mitre.org before relying on it."
+    },
+    {
+     "name": "OWASP Top 10 for LLM Applications",
+     "id": "LLM01",
+     "label": "Prompt Injection",
+     "note": "The LODO paper reports OWASP ranks prompt injection as the top LLM application vulnerability. [1]"
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2022",
+     "t": "Prompt injection is formally studied",
+     "x": "Researchers describe attacks that hide instructions in data an LLM reads so the model follows them instead of its user. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2023",
+     "t": "Indirect injection against real applications",
+     "x": "Greshake et al. show the attack works against LLM-integrated applications, where the malicious text arrives through content the model fetches rather than from the user. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2024",
+     "t": "OWASP ranks it the top LLM risk",
+     "x": "Prompt injection is placed first among vulnerabilities for LLM applications, as cited by the later LODO paper. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-02",
+     "t": "Benchmarks challenged: LODO evaluation",
+     "x": "Max Fomin of Zenity posts a paper showing standard train-test splits inflate detector accuracy. It appears at the ICLR 2026 AIWILD workshop and is revised in July 2026. [1][7]",
+     "s": [
+      1,
+      7
+     ]
+    },
+    {
+     "d": "2026-05",
+     "t": "Argument that agents may always be vulnerable",
+     "x": "A preprint argues both classifiers and alignment training fail when an attack works through context rather than recognisable wording, and that they cost usefulness when users genuinely want the agent to act on the data. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-08",
+     "t": "Explosive prompts tested on production apps",
+     "x": "Experiments on seven models and nine real apps run between August 17 and 21 show dormant, trigger-activated injections succeed far more often than direct ones. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-09",
+     "t": "Explosive-prompts paper posted",
+     "x": "The paper reports off-the-shelf detectors miss many of these attacks and proposes retraining detectors on them. The page shows no publication date, so the month comes from its arXiv number. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-10-14",
+     "t": "INFUSE agent benchmark",
+     "x": "Vanderbilt researchers publish a benchmark of 40 tasks and 56 attack scenarios, run against 19 models in terminal-agent workflows. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
+     "d": "2026-10",
+     "t": "Probe evaluations questioned",
+     "x": "A further preprint argues that detectors reading a model's internal activations may be learning features of the conversation rather than the injection itself. The excerpt available to Argos is limited, so treat this entry as lower confidence. [5]",
+     "s": [
+      5
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What is happening",
+     "p": [
+      "Agent products read untrusted content: web pages, emails, files, command output. An attacker who controls any of that text can try to steer the agent. Vendors often reply with a classifier that screens content for injections, and they quote its accuracy.",
+      "The 2026 research here shows why that number alone is a weak guide. A classifier tested on data resembling its training set can look near perfect, then fall apart on a new attack style. And a classifier that works on a benchmark still has to prevent harm inside a running agent that holds real permissions."
+     ]
+    },
+    {
+     "h": "Evidence 1: benchmark scores overstate real performance",
+     "p": [
+      "The LODO study trained detectors on all but one of 17 datasets and tested on the one left out. On Llama-3.1-8B the usual cross-validation score was 0.996 AUC, but the leave-one-dataset-out score was 0.912. Across four models the gap was 8.0 to 16.5 points. Per-dataset accuracy gaps ranged from 1.2 to 25.4 points. [1]",
+      "On indirect injection, PromptGuard 2 detected 37.3%, LlamaGuard 27.4%, and a zero-shot Llama judge 7.1%. The authors' own activation probe reached 66.7% at a 0.5 threshold and 53.1% at 0.9. The paper states that it measures generalisation across datasets, not resistance to an attacker who adapts. [1]"
+     ]
+    },
+    {
+     "h": "Evidence 2: detectors miss attacks that avoid obvious wording",
+     "p": [
+      "The explosive-prompts paper plants a conditional instruction that only activates on a harmless trigger. Across foundation models it succeeded 16.5% of the time against 2.4% for ordinary injection. Against nine production apps it succeeded 43% to 83% of the time against 0% to 3%. [3]",
+      "At a 1% false-positive rate, Prompt Guard 2 caught 52.7%, PIGuard 40.5% and PIShield 13.4% of these in the paper's table. The text of the same paper also states a figure of at most 18.8%, which does not match the table, so Argos treats the exact detector numbers as uncertain. [3]"
+     ]
+    },
+    {
+     "h": "Evidence 3: inside a running agent, defences do not reliably hold",
+     "p": [
+      "INFUSE ran 41,824 attack trajectories across 19 models. The mean attack success rate was 19.6% as judged by an LLM and 15.4% by a heuristic. Refusals were at most 1.0% for every model, and newer or more capable models were not consistently safer: GPT-5 scored 26.3% against 12.6% for GPT-5.4. [4]",
+      "On a harder subset with a 58.2% undefended baseline, instructional hardening cut success by 43.9 points and delimiter isolation by 32.5. External guards left 43.8% (Qwen Guard) and 44.0% (Llama Guard). System-level controls showed no reduction distinguishable from baseline, and one raised Claude-Sonnet-4.6 from 6.5% to 27.1%. Meta-SecAlign cut success by 55% at 8B and 74% at 70B. [4]"
+     ]
+    },
+    {
+     "h": "Argos assessment",
+     "p": [
+      "Confidence: moderate. The direction is consistent across independent teams using different methods, which is why it is rated High severity for anyone relying on classifier claims. But most sources are preprints, test setups differ, results come from single runs, and none of the cited work tests an attacker who adapts. [1][3][4]",
+      "Trend: the research question has moved in 2026 from whether injections can be detected to whether detection translates into agent safety. Evidence so far says it does not on its own, and that layered measures (instruction design, content fencing, least-privilege tools) matter more than any single filter. This is Argos's reading of the sources, not a claim any one paper makes.",
+      "Not verified: No source here reports an incident at a financial institution, and none shows real-world exploitation at scale."
+     ]
+    },
+    {
+     "h": "What to ask a vendor or team (Argos suggestions)",
+     "p": [
+      "Was the detector tested on datasets and attack styles held out from training, and what were the results per dataset?",
+      "What is the measured attack success rate for the whole agent with its real tools, not just the classifier's accuracy?",
+      "Which agent actions can exfiltrate data or change systems without human approval, and what are their permission limits?",
+      "Has anyone tested conditional or delayed injections and adaptive attackers?"
+     ]
+    }
+   ],
+   "charts": [
+    {
+     "title": "How much standard testing overstated detector AUC (points)",
+     "unit": "points",
+     "items": [
+      [
+       "Gemma",
+       8.0
+      ],
+      [
+       "Llama-3.1-8B",
+       8.4
+      ],
+      [
+       "Qwen-3.5-4B",
+       15.4
+      ],
+      [
+       "Qwen-3.5-2B",
+       16.5
+      ]
+     ],
+     "note": "Cross-validation score minus leave-one-dataset-out score, from the LODO study. [1]"
+    }
+   ],
+   "table": {
+    "title": "Reported numbers side by side (different tests, not directly comparable)",
+    "head": [
+     "Study",
+     "What was measured",
+     "Result"
+    ],
+    "rows": [
+     [
+      "LODO [1]",
+      "Indirect injection detected, PromptGuard 2",
+      "37.3%"
+     ],
+     [
+      "LODO [1]",
+      "Indirect injection detected, LlamaGuard",
+      "27.4%"
+     ],
+     [
+      "LODO [1]",
+      "Indirect injection detected, zero-shot Llama judge",
+      "7.1%"
+     ],
+     [
+      "Explosive prompts [3]",
+      "Success on 9 production apps, explosive vs ordinary",
+      "43-83% vs 0-3%"
+     ],
+     [
+      "INFUSE [4]",
+      "Mean attack success across 19 models",
+      "19.6%"
+     ],
+     [
+      "INFUSE [4]",
+      "Success after an external guard (stress subset, 58.2% baseline)",
+      "43.8-44.0%"
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "When Benchmarks Lie: Evaluating Malicious Prompt Classifiers Under True Distribution Shift",
+     "pub": "arXiv 2602.14161 (M. Fomin, Zenity)",
+     "date": "v2 19 Jul 2026",
+     "url": "https://arxiv.org/html/2602.14161",
+     "type": "Preprint, workshop paper"
+    },
+    {
+     "n": 2,
+     "title": "AI Agents May Always Fall for Prompt Injections",
+     "pub": "arXiv 2605.17634",
+     "date": "May 2026 (from arXiv ID)",
+     "url": "https://arxiv.org/pdf/2605.17634",
+     "type": "Preprint"
+    },
+    {
+     "n": 3,
+     "title": "Defusing Explosive Prompts: Understanding and Preventing Trigger-Based Prompt Injections in LLM Agents",
+     "pub": "arXiv 2609.22510",
+     "date": "Sep 2026 (from arXiv ID)",
+     "url": "https://arxiv.org/pdf/2609.22510",
+     "type": "Preprint"
+    },
+    {
+     "n": 4,
+     "title": "INFUSE: A Unified Surface Benchmark for Indirect Prompt Injection in Agentic Systems",
+     "pub": "arXiv 2610.20776 (Vanderbilt University)",
+     "date": "14 Oct 2026",
+     "url": "https://arxiv.org/pdf/2610.20776",
+     "type": "Preprint"
+    },
+    {
+     "n": 5,
+     "title": "Prompt-Injection Probes Learn the Conversation, Not Just the Injection",
+     "pub": "arXiv 2610.18408",
+     "date": "Oct 2026 (from arXiv ID)",
+     "url": "https://arxiv.org/pdf/2610.18408",
+     "type": "Preprint, only a short excerpt read"
+    },
+    {
+     "n": 6,
+     "title": "your prompt injection defense metric might be lying to you",
+     "pub": "LessWrong (independent researcher)",
+     "date": "undated",
+     "url": "https://www.lesswrong.com/posts/uPEX2zDTPioFmieg2/your-prompt-injection-defense-metric-might-be-lying-to-you",
+     "type": "Blog post, background only"
+    },
+    {
+     "n": 7,
+     "title": "When Benchmarks Lie (ICLR 2026 listing)",
+     "pub": "ICLR 2026 virtual site",
+     "date": "2026",
+     "url": "https://iclr.cc/virtual/2026/10016274",
+     "type": "Conference listing"
+    }
+   ],
+   "related": {
+    "q": ""
+   }
+  },
+  {
+   "id": "mitel-micollab-awv",
+   "title": "Mitel MiCollab: five unauthenticated conferencing flaws reach CISA KEV six days after the advisory",
+   "status": "Developing",
+   "severity": "Critical",
+   "topic": "Edge and collaboration software",
+   "updated": "2026-12-09",
+   "started": "2026-11-16",
+   "takeaways": [
+    "Five flaws in the Audio, Web and Video Conferencing (AWV) component of MiCollab were added to CISA KEV on 25 Nov 2026, citing active exploitation. [1][2]",
+    "Two of them are rated critical and allow unauthenticated command execution; one is scored 10.0. [3]",
+    "Mitel published the fix and advisory MISA-2026-0012 on 16 Nov, so exploitation was confirmed within about nine days of the patch. [2][4]",
+    "CISA lists ransomware use as unknown. Patching alone is not enough: the compromise-check question remains. [3][5]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping from the vulnerability class, not from a MITRE or CISA statement."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1059",
+     "label": "Command and Scripting Interpreter",
+     "note": "Argos mapping; applies to the command-injection flaws."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-11-16",
+     "t": "Mitel publishes MISA-2026-0012 and a patch",
+     "x": "Mitel releases the advisory for MiCollab 10.3 (10.3.0.18) and earlier. The advisory text itself does not report exploitation. [2][4]",
+     "s": [
+      2,
+      4
+     ]
+    },
+    {
+     "d": "2026-11-24",
+     "t": "Advisory revised",
+     "x": "Revision 2.0 updates the CVE numbers. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-11-25",
+     "t": "CISA adds five MiCollab CVEs to KEV",
+     "x": "All five entries share a 25 Nov add date. Four carry a 28 Nov federal deadline and one (CVE-2026-133311) a 9 Dec deadline. Same-day KEV update also covered Juniper, Vates and Danfoss products. [1][3][6]",
+     "s": [
+      1,
+      3,
+      6
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Last federal deadline falls today",
+     "x": "The 9 Dec deadline for CVE-2026-133311 is the final one under the KEV entries. [3]",
+     "s": [
+      3
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened",
+     "p": [
+      "CISA added five Mitel MiCollab vulnerabilities to its Known Exploited Vulnerabilities catalog on 25 November 2026. [1] All five sit in the AWV conferencing component and can be attacked without logging in. [2]",
+      "Reporting differs on when the flaws became public: one outlet says disclosure was 19 Nov with the patch on 16 Nov, while the vendor advisory dates to 16 Nov. [6][4] Either way the gap between advisory and KEV listing was under ten days."
+     ]
+    },
+    {
+     "h": "Why it matters",
+     "p": [
+      "Conferencing and unified-communications servers are internet-facing by design and often sit outside normal patch rhythms. Mitel says restricting external access to AWV reduces exposure if patching must wait. [8]",
+      "One research firm assessed that an actor exploited the flaws before the patch was published. That is a single vendor-neutral blog, not Mitel or CISA, so treat it as unconfirmed. [5]"
+     ]
+    },
+    {
+     "h": "Argos assessment",
+     "p": [
+      "Confidence: moderate. Exploitation is confirmed by CISA; actor, scale and any ransomware link are not public. Treat any MiCollab host that was exposed before patching as potentially compromised and review it forensically, not just patch it."
+     ]
+    }
+   ],
+   "charts": [
+    {
+     "title": "KEV entries added 25 Nov 2026 by product",
+     "unit": "CVEs",
+     "items": [
+      [
+       "Mitel MiCollab",
+       5
+      ],
+      [
+       "Danfoss AK-SM 800A",
+       3
+      ],
+      [
+       "Juniper / Vates",
+       2
+      ]
+     ],
+     "note": "Counts from the 25 Nov KEV update as reported by secnews and The Hacker News; the Juniper and Vates split is lumped."
+    }
+   ],
+   "table": {
+    "title": "Deadlines set by CISA",
+    "head": [
+     "CVE",
+     "Added",
+     "Federal due"
+    ],
+    "rows": [
+     [
+      "CVE-2026-133323",
+      "2026-11-25",
+      "2026-11-28"
+     ],
+     [
+      "CVE-2026-133303",
+      "2026-11-25",
+      "2026-11-28"
+     ],
+     [
+      "CVE-2026-133275",
+      "2026-11-25",
+      "2026-11-28"
+     ],
+     [
+      "CVE-2026-133324",
+      "2026-11-25",
+      "2026-11-28"
+     ],
+     [
+      "CVE-2026-133311",
+      "2026-11-25",
+      "2026-12-09"
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "Hackers exploit 10 vulnerabilities",
+     "pub": "The Hacker News",
+     "date": "Nov 2026",
+     "url": "https://thehackernews.com/2026/11/hackers-exploit-10-vulnerabilities.html?m=0",
+     "type": "News"
+    },
+    {
+     "n": 2,
+     "title": "Mitel MiCollab: five flaws in CISA KEV, patch now",
+     "pub": "Rescana",
+     "date": "Nov 2026",
+     "url": "https://www.rescana.com/post/mitel-micollab-awv-five-flaws-in-cisa-kev-patch-now",
+     "type": "Analysis"
+    },
+    {
+     "n": 3,
+     "title": "CISA Warns of 5 Exploited Mitel MiCollab Flaws, Including 10.0 Bug",
+     "pub": "eSecurity Planet",
+     "date": "25 Nov 2026",
+     "url": "https://www.esecurityplanet.com/vulnerabilities/news-cisa-mitel-micollab-vulnerabilities/",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "Mitel MiCollab: 5 Vulnerabilities Added to CISA KEV",
+     "pub": "SmartScope",
+     "date": "Nov 2026",
+     "url": "https://smartscope.blog/en/blog/mitel-micollab-5-vulnerabilities-added-cisa-kev-exploitation-2026/",
+     "type": "Analysis"
+    },
+    {
+     "n": 5,
+     "title": "Mitel MiCollab KEV: 5 CVEs, 10.3.0.18 and Earlier, Patch",
+     "pub": "braindetox.kr",
+     "date": "Nov 2026",
+     "url": "https://braindetox.kr/en/posts/mitel_micollab_kev_2026_11.html",
+     "type": "Blog, unverified"
+    },
+    {
+     "n": 6,
+     "title": "10 Mitel, Juniper, Vates and Danfoss vulnerabilities in CISA KEV",
+     "pub": "secnews.gr",
+     "date": "25 Nov 2026",
+     "url": "https://www.secnews.gr/en/753941/mitel-micollab-cisa-kev-evpatheies/",
+     "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "CISA Issues Urgent Warning on 10 Actively Exploited Flaws",
+     "pub": "TechJack Solutions",
+     "date": "Nov 2026",
+     "url": "https://techjacksolutions.com/?p=115530",
+     "type": "News"
+    },
+    {
+     "n": 8,
+     "title": "Mitel MiCollab KEV 5件",
+     "pub": "SmartScope (JP)",
+     "date": "Nov 2026",
+     "url": "https://smartscope.blog/blog/mitel-micollab-5-vulnerabilities-added-cisa-kev-exploitation-2026/",
+     "type": "Analysis"
+    }
+   ],
+   "related": {
+    "q": "Mitel"
+   }
+  },
+  {
+   "id": "geoserver-rce-chain",
+   "title": "GeoServer: a five-CVE unauthenticated RCE chain is exploited within days of disclosure",
+   "status": "Developing",
+   "severity": "Critical",
+   "topic": "Edge and collaboration software",
+   "updated": "2026-12-09",
+   "started": "2026-10-19",
+   "takeaways": [
+    "CISA added two GeoServer entry-point flaws to KEV on 27 Nov 2026 with a 30 Nov federal deadline. [1][2]",
+    "Fixes shipped 19 Oct, roughly five weeks before public disclosure, so patched sites were protected before exploitation began. [3][4]",
+    "watchTowr saw honeypot hits on 25 Nov, two days before KEV listing. [2][4]",
+    "This is at least the fifth GeoServer exploitation cycle since 2024 (CVE-2024-36401, an Aug 2026 zero-day, CVE-2025-58360). [2][5]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1078",
+     "label": "Valid Accounts",
+     "note": "Argos mapping; a flaw lets attackers forge admin authentication via a hard-coded signing key."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2024-07",
+     "t": "CVE-2024-36401 added to KEV",
+     "x": "Critical (9.8) remote code execution in property-name evaluation. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2025-12-11",
+     "t": "CVE-2025-58360 added to KEV",
+     "x": "Unauthenticated XXE flaw in GeoServer 2.26.1 and earlier. [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2026-08",
+     "t": "SQL injection zero-day exploited before a patch",
+     "x": "Reported by CSO and the CSA note. [2][6]",
+     "s": [
+      2,
+      6
+     ]
+    },
+    {
+     "d": "2026-10-19",
+     "t": "Fixes released: 3.0.2, 2.28.6, 2.27.7",
+     "x": "The 2.27 series is end of life. [3][4]",
+     "s": [
+      3,
+      4
+     ]
+    },
+    {
+     "d": "2026-11-23",
+     "t": "GitHub security advisories published",
+     "x": "Advisories appear on 23–24 Nov. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-11-25",
+     "t": "watchTowr honeypot hits begin",
+     "x": "Exploitation against WFS endpoints observed. [2][4]",
+     "s": [
+      2,
+      4
+     ]
+    },
+    {
+     "d": "2026-11-27",
+     "t": "CISA adds CVE-2026-120705 and CVE-2026-129243",
+     "x": "Federal deadline 30 Nov. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened",
+     "p": [
+      "Two GeoServer flaws were confirmed exploited and added to KEV on 27 Nov. [1] One is an authorization bypass triggered by prefixing a service name (CVSS 8.8). [2] A third related flaw allows forged admin authentication through a hard-coded signing key (CVSS 9.2). [1]",
+      "The CSA research note describes a five-CVE chain that yields unauthenticated remote code execution. [4]"
+     ]
+    },
+    {
+     "h": "Trend",
+     "p": [
+      "GeoServer has been exploited repeatedly since 2024, which makes it a recurring target rather than a one-off. [2] The pattern is fast weaponization after advisories: here, two days from public advisory to observed exploitation. [2][4]"
+     ]
+    },
+    {
+     "h": "Argos assessment",
+     "p": [
+      "Confidence: high that exploitation is real; low on attribution. The CSA note names a campaign called WeaveLotus; that label comes from one source and is not corroborated here."
+     ]
+    }
+   ],
+   "charts": [
+    {
+     "title": "Days between milestones",
+     "unit": "days",
+     "items": [
+      [
+       "Patch to advisory",
+       35
+      ],
+      [
+       "Advisory to first exploitation",
+       2
+      ],
+      [
+       "Exploitation to KEV",
+       2
+      ]
+     ],
+     "note": "Argos arithmetic from dates in sources: 19 Oct, 23–24 Nov, 25 Nov, 27 Nov. Patch-to-advisory is approximate (about five weeks per CSA)."
+    }
+   ],
+   "table": {
+    "title": "Fixed versions",
+    "head": [
+     "Branch",
+     "Fixed in",
+     "Note"
+    ],
+    "rows": [
+     [
+      "3.0",
+      "3.0.2",
+      "Released 19 Oct 2026"
+     ],
+     [
+      "2.28",
+      "2.28.6",
+      "Released 19 Oct 2026"
+     ],
+     [
+      "2.27",
+      "2.27.7",
+      "End of life series"
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "Hackers exploit two GeoServer flaws",
+     "pub": "The Hacker News",
+     "date": "Nov 2026",
+     "url": "https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html?hl=en",
+     "type": "News"
+    },
+    {
+     "n": 2,
+     "title": "GeoServer Under Active Exploitation: KEV-Listed RCE Chains and the WeaveLotus Campaign",
+     "pub": "Cloud Security Alliance",
+     "date": "29 Nov 2026",
+     "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-geoserver-kev-rce-chains-20261129-csa-styl/",
+     "type": "Research note"
+    },
+    {
+     "n": 3,
+     "title": "GeoServer CVE-2026-120705 and CVE-2026-129243 exploited",
+     "pub": "Rescana",
+     "date": "Nov 2026",
+     "url": "https://www.rescana.com/post/geoserver-cve-2026-120705-and-cve-2026-129243-exploited-patch-the-unauthenticated-rce-chain-now",
+     "type": "Analysis"
+    },
+    {
+     "n": 4,
+     "title": "GeoServer CVE-2026-120705 unauthenticated RCE chain",
+     "pub": "Decryption Digest",
+     "date": "Nov 2026",
+     "url": "https://decryptiondigest.com/blog/geoserver-cve-2026-120705-unauthenticated-rce-chain",
+     "type": "Analysis"
+    },
+    {
+     "n": 5,
+     "title": "CISA adds an OSGeo GeoServer flaw to KEV",
+     "pub": "Security Affairs",
+     "date": "12 Dec 2025",
+     "url": "https://securityaffairs.com/185604/hacking/u-s-cisa-adds-an-osgeo-geoserver-flaw-to-its-known-exploited-vulnerabilities-catalog.html",
+     "type": "News"
+    },
+    {
+     "n": 6,
+     "title": "New GeoServer RCE exploit chain seen in the wild two days after disclosure",
+     "pub": "CSO Online",
+     "date": "Nov 2026",
+     "url": "https://www.csoonline.com/article/4253667/new-geoserver-rce-exploit-chain-seen-in-the-wild-two-days-after-disclosure.html",
+     "type": "News"
+    }
+   ],
+   "related": {
+    "q": "GeoServer"
+   }
+  },
+  {
+   "id": "exchange-owa-xss",
+   "title": "Exchange OWA: a second exploited XSS zero-day in seven months, same emergency mitigation",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Email infrastructure",
+   "updated": "2026-12-09",
+   "started": "2026-05-15",
+   "takeaways": [
+    "CVE-2026-145693, an XSS flaw in Outlook on the web (CVSS 9.3), was disclosed 6–7 Dec 2026 and added to KEV on 7 Dec. [1][2]",
+    "Microsoft said the mitigation is identical to the one used for CVE-2026-42897 in May. [2]",
+    "No permanent patch existed as of 7 Dec. [3]",
+    "CISA has flagged 20 Exchange flaws as exploited in five years, 14 of them also used by ransomware gangs. [4]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1059.007",
+     "label": "JavaScript",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1539",
+     "label": "Steal Web Session Cookie",
+     "note": "Argos mapping from the stated impact (session theft, impersonation)."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-05-15",
+     "t": "CVE-2026-42897 added to KEV",
+     "x": "Earlier OWA XSS flaw, CVSS 8.1, federal due date 29 May. [5][6]",
+     "s": [
+      5,
+      6
+     ]
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Microsoft discloses CVE-2026-145693",
+     "x": "Advisory says an attacker sends a crafted email. Other outlets date disclosure 7 Dec. [2][1]",
+     "s": [
+      2,
+      1
+     ]
+    },
+    {
+     "d": "2026-12-07",
+     "t": "CISA adds it to KEV",
+     "x": "Federal deadline 10 Dec. [2]",
+     "s": [
+      2
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened",
+     "p": [
+      "Microsoft disclosed another cross-site scripting flaw in Exchange OWA and confirmed active exploitation. [1] Because it is XSS, the code runs in the victim browser, but that is enough to read or send mail as the user. [7]",
+      "Microsoft says it is simply re-enabling the mitigation used for the May flaw. Servers that kept that mitigation are already covered. [2][8]"
+     ]
+    },
+    {
+     "h": "Operational cost",
+     "p": [
+      "The mitigation has side effects: OWA Print Calendar breaks, inline images may not display, and published calendars can return HTTP 500. [8]"
+     ]
+    },
+    {
+     "h": "Argos assessment",
+     "p": [
+      "Confidence: high on facts; the disclosure date differs by a day across sources. Organizations running on-premises Exchange should confirm the mitigation is enabled now and plan for the permanent update when released."
+     ]
+    }
+   ],
+   "charts": [
+    {
+     "title": "CISA-flagged Exchange flaws, last five years",
+     "unit": "flaws",
+     "items": [
+      [
+       "Exploited (KEV)",
+       20
+      ],
+      [
+       "Also used by ransomware",
+       14
+      ]
+     ],
+     "note": "As reported by BleepingComputer."
+    }
+   ],
+   "table": {
+    "title": "The two OWA XSS zero-days",
+    "head": [
+     "CVE",
+     "CVSS",
+     "KEV added"
+    ],
+    "rows": [
+     [
+      "CVE-2026-42897",
+      "8.1",
+      "2026-05-15"
+     ],
+     [
+      "CVE-2026-145693",
+      "9.3",
+      "2026-12-07"
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "Microsoft Exchange zero-day CVE-2026-145693 actively exploited",
+     "pub": "secnews.gr",
+     "date": "Dec 2026",
+     "url": "https://www.secnews.gr/en/756362/cve-2026-145693-microsoft-exchange-zero-day/",
+     "type": "News"
+    },
+    {
+     "n": 2,
+     "title": "CISA adds Microsoft Exchange Server flaw to KEV",
+     "pub": "Security Affairs",
+     "date": "7 Dec 2026",
+     "url": "https://securityaffairs.com/204892/hacking/u-s-cisa-adds-microsoft-exchange-server-flaw-to-its-known-exploited-vulnerabilities-catalog.html",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Exchange zero-day CVE-2026-145693 OWA XSS, no patch",
+     "pub": "TechJuice",
+     "date": "7 Dec 2026",
+     "url": "https://techjuice.pk/microsoft-exchange-zero-day-cve-2026-145693-owa-xss-no-patch",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "Microsoft warns of Exchange Server zero-day exploited in attacks",
+     "pub": "BleepingComputer",
+     "date": "7 Dec 2026",
+     "url": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/amp/",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "CVE-2026-42897",
+     "pub": "NIST NVD",
+     "date": "May 2026",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42897",
+     "type": "Primary record"
+    },
+    {
+     "n": 6,
+     "title": "On-prem Microsoft Exchange Server CVE",
+     "pub": "The Hacker News",
+     "date": "May 2026",
+     "url": "https://thehackernews.com/2026/05/on-prem-microsoft-exchange-server-cve.html?m=0",
+     "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "Microsoft warns of actively exploited Exchange zero-day",
+     "pub": "Security Affairs",
+     "date": "7 Dec 2026",
+     "url": "https://securityaffairs.com/204856/security/microsoft-warns-of-actively-exploited-exchange-server-zero-day-vulnerability.html",
+     "type": "News"
+    },
+    {
+     "n": 8,
+     "title": "A Vulnerability in Microsoft Exchange Server Could Allow for Arbitrary Code Execution",
+     "pub": "Center for Internet Security",
+     "date": "Dec 2026",
+     "url": "https://cisecurity.org/advisory/a-vulnerability-in-microsoft-exchange-server-could-allow-for-arbitrary-code-execution_2026-145",
+     "type": "Advisory"
+    }
+   ],
+   "related": {
+    "q": "Exchange"
+   }
+  },
+  {
+   "id": "ransomware-recovery-fraud",
+   "title": "Ransomware \"recovery\" firms: DOJ charges a string of negotiators and recovery executives",
+   "status": "Ongoing",
+   "severity": "Medium",
+   "topic": "Ransomware ecosystem",
+   "updated": "2026-12-09",
+   "started": "2026-10-07",
+   "takeaways": [
+    "Federal prosecutors have charged several people in the ransomware recovery and negotiation trade in about two months. [1][2][3]",
+    "The recurring allegation: firms claimed proprietary decryption while secretly paying attackers and billing victims more. [1][4]",
+    "A separate thread alleges negotiators sold victim negotiating positions to BlackCat. [2][5]",
+    "For victims, the vendor hired to help can be a risk; vet any firm and ask in writing whether ransoms are paid. [4]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1486",
+     "label": "Data Encrypted for Impact",
+     "note": "Context for the underlying attacks; the cases are fraud and conspiracy charges."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-10-07",
+     "t": "MonsterCloud owner charged",
+     "x": "Zohar Pinhasi charged with wire fraud; prosecutors say he paid ransoms of about $8M while billing customers about $19M. [2][6]",
+     "s": [
+      2,
+      6
+     ]
+    },
+    {
+     "d": "2026-10",
+     "t": "Cybersteward executive charged",
+     "x": "Edward Dubrovsky, a Canadian firm executive, charged in early October. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-11-20",
+     "t": "RansomwareHelp CTO indicted",
+     "x": "Reporting covers a wire-fraud indictment of Juan Ricardo Palacio Escobar. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-11-26",
+     "t": "Co-founder indictment widely reported",
+     "x": "Three wire-fraud counts; an FBI sting involved a roughly $6,000 crypto payment. [3][4][7]",
+     "s": [
+      3,
+      4,
+      7
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened",
+     "p": [
+      "DOJ alleges Palacio claimed his company could decrypt data when he was secretly paying ransoms and charging victims more. [1] Prosecutors say the firm told undercover agents it never negotiated or paid. [7]",
+      "Federal agencies have been increasingly targeting the murky recovery and mediation industry. [3]"
+     ]
+    },
+    {
+     "h": "Why it matters",
+     "p": [
+      "Paying ransoms does not ensure data is decrypted, systems are clean, or data stays unleaked. [1] Undisclosed payments also create sanctions and reporting questions for the victim."
+     ]
+    },
+    {
+     "h": "Argos assessment",
+     "p": [
+      "Confidence: high on charges, which are allegations. Defendants are presumed innocent until proven guilty. Trend: enforcement is moving from attackers to intermediaries."
+     ]
+    }
+   ],
+   "charts": [
+    {
+     "title": "MonsterCloud: paid vs billed",
+     "unit": "$M",
+     "items": [
+      [
+       "Paid to groups",
+       8
+      ],
+      [
+       "Billed to customers",
+       19
+      ]
+     ],
+     "note": "Per charging documents as reported by Krebs on Security."
+    }
+   ],
+   "table": {
+    "title": "Cases in this story",
+    "head": [
+     "Defendant",
+     "Firm",
+     "Charge"
+    ],
+    "rows": [
+     [
+      "Zohar Pinhasi",
+      "MonsterCloud",
+      "Wire fraud, conspiracy"
+     ],
+     [
+      "Edward Dubrovsky",
+      "Cybersteward",
+      "Charged Oct 2026"
+     ],
+     [
+      "Juan Ricardo Palacio Escobar",
+      "RansomwareHelp",
+      "Wire fraud (3 counts)"
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "Colombian national indicted in scheme to defraud ransomware victims",
+     "pub": "US Department of Justice",
+     "date": "Nov 2026",
+     "url": "https://justice.gov/opa/pr/colombian-national-indicted-scheme-defraud-victims-ransomware-attacks",
+     "type": "Primary record"
+    },
+    {
+     "n": 2,
+     "title": "CTO of RansomwareHelp indicted for wire fraud",
+     "pub": "Krebs on Security",
+     "date": "20 Nov 2026",
+     "url": "https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Florida ransomware recovery CEO indicted for allegedly paying hacker ransoms",
+     "pub": "The Record",
+     "date": "Nov 2026",
+     "url": "https://therecord.media/ransomware-doj-indictment-recovery",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "Data recovery firm co-founder accused of cashing in on ransomware victims",
+     "pub": "Help Net Security",
+     "date": "26 Nov 2026",
+     "url": "https://helpnetsecurity.com/2026/11/26/ransomware-recovery-fraud-florida-firm-co-founder-charged",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "US charges another ransomware negotiator linked to BlackCat attacks",
+     "pub": "BleepingComputer",
+     "date": "2026",
+     "url": "https://www.bleepingcomputer.com/news/security/us-charges-another-ransomware-negotiator-linked-to-blackcat-attacks/amp/",
+     "type": "News"
+    },
+    {
+     "n": 6,
+     "title": "Ransomware recovery CEO charged over secret ransom payments",
+     "pub": "BleepingComputer",
+     "date": "7 Oct 2026",
+     "url": "https://www.bleepingcomputer.com/news/security/ransomware-recovery-ceo-charged-over-secret-ransom-payments/?from=kiberboloid",
+     "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "Mezha: US charges data recovery executive",
+     "pub": "Mezha",
+     "date": "Nov 2026",
+     "url": "https://mezha.net/eng/?p=3754636",
+     "type": "News"
+    }
+   ],
+   "related": {
+    "q": "ransomware"
+   }
+  },
+  {
+   "id": "ukraine-air-war-dec-2026",
+   "title": "Ukraine air war: mass drone raids and glide-bomb strikes keep civilian toll rising",
+   "status": "Ongoing",
+   "severity": "High",
+   "topic": "Physical threat",
+   "updated": "2026-12-09",
+   "started": "2026-12-01",
+   "takeaways": [
+    "Argos holds 473 conflict items; 405 are Ukraine and most are drone (323) or glide-bomb (56) threats. [6]",
+    "On 2–3 Dec Russian strikes killed at least 24 people, including 10 in Kyiv and 6 in Kharkiv, and damaged the German embassy. [1]",
+    "Russia claimed it shot down 852 Ukrainian drones overnight on 2 Dec in one of the largest raids on Kyiv-linked targets. [2]",
+    "A glide bomb hit Izium on 7 Dec, killing two and injuring 11, including children. [3]",
+    "Al Jazeera reports 2026 is the deadliest year for civilians since the war began. [2]"
+   ],
+   "frameworks": [],
+   "timeline": [
+    {
+     "d": "2026-12-01",
+     "t": "Guided bomb hits residential building in Zaporizhzhia",
+     "x": "AFP photo caption confirms a Russian guided-bomb attack. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Kyiv attacked; Russia claims 852 drones downed",
+     "x": "At least 14 killed across Ukraine including 8 in Kyiv per Al Jazeera. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Daytime strikes kill at least 24",
+     "x": "Casualties in Kyiv and Kharkiv; German embassy and a century-old theater damaged. Kyiv launches hundreds of drones toward Russia overnight. [1][4]",
+     "s": [
+      1,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Izium glide-bomb strike",
+     "x": "Two killed and 11 injured; air defense downed or suppressed 88 drones. [3]",
+     "s": [
+      3
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What is happening",
+     "p": [
+      "Both sides have stepped up air attacks in recent months as the war enters its fifth year. [1] Strikes now include daytime raids on Kyiv, not only overnight waves. [1][5]",
+      "Glide bombs continue to hit front-line cities such as Izium and Sloviansk alongside drone attacks. [3][5]"
+     ]
+    },
+    {
+     "h": "Argos assessment",
+     "p": [
+      "Confidence: moderate. Casualty counts come from local authorities and wire services and shift as rescue work continues. Russian claims on Ukrainian drones are Russian claims and are not independently verified.",
+      "Several search results with similar numbers were dated December 2025, not 2026, and were excluded."
+     ]
+    }
+   ],
+   "charts": [
+    {
+     "title": "Argos conflict items by type",
+     "unit": "items",
+     "items": [
+      [
+       "Ukraine (all)",
+       405
+      ],
+      [
+       "Drone threat",
+       323
+      ],
+      [
+       "Glide-bomb threat",
+       56
+      ]
+     ],
+     "note": "From the Argos dataset (473 conflict rows); drone and glide counts are Ukraine-heavy but not a strict subset breakdown."
+    }
+   ],
+   "table": {
+    "title": "Reported incidents",
+    "head": [
+     "Date",
+     "Event",
+     "Reported toll"
+    ],
+    "rows": [
+     [
+      "2026-12-02",
+      "Strikes across Ukraine",
+      "At least 14 dead (8 in Kyiv)"
+     ],
+     [
+      "2026-12-03",
+      "Daytime strikes",
+      "At least 24 dead"
+     ],
+     [
+      "2026-12-07",
+      "Izium glide bomb",
+      "2 dead, 11 injured"
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "Ukraine hits Russia with hundreds of drones",
+     "pub": "Tribune (AFP)",
+     "date": "3 Dec 2026",
+     "url": "https://tribune.net.ph/2026/12/03/ukraine-hits-russia-with-hundreds-of-drones",
+     "type": "News"
+    },
+    {
+     "n": 2,
+     "title": "Russia says more than 850 drones shot down in massive Ukrainian attack",
+     "pub": "Al Jazeera",
+     "date": "2 Dec 2026",
+     "url": "https://www.aljazeera.com/amp/news/2026/12/2/russia-says-more-than-850-drones-shot-down-in-massive-ukrainian-attack",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Russian attacks kill 7, injure 47; glide bomb injures 5 children in Izium",
+     "pub": "Kyiv Independent",
+     "date": "7 Dec 2026",
+     "url": "https://kyivindependent.com/russian-attacks-kill-7-injure-47-across-ukraine-over-past-day-as-glide-bomb-injures-5-children-in-izium/",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "Kyiv launches hundreds of drones toward Russia",
+     "pub": "BSS (AFP)",
+     "date": "3 Dec 2026",
+     "url": "https://www.bssnews.net/international/452898",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "Russian attacks kill 10, injure 107; massive daytime attack hit Kyiv",
+     "pub": "Kyiv Independent",
+     "date": "Dec 2026",
+     "url": "https://kyivindependent.com/russian-attacks-kill-10-injure-107-across-ukraine-over-past-day-as-massive-daytime-attack-hit-kyiv/",
+     "type": "News"
+    },
+    {
+     "n": 6,
+     "title": "Argos Sentinel conflict dataset",
+     "pub": "Argos Sentinel (local)",
+     "date": "9 Dec 2026",
+     "url": "conflicts.html",
+     "type": "Internal data"
+    }
+   ],
+   "related": {
+    "q": "Ukraine"
+   }
+  },
+  {
+   "id": "time-to-exploit-2026",
+   "title": "Time-to-exploit: most flaws now reach CISA KEV within days of the first public advisory",
+   "status": "Ongoing",
+   "severity": "High",
+   "topic": "Trend analysis",
+   "updated": "2026-12-09",
+   "started": "2026-10-28",
+   "takeaways": [
+    "Across six exploited products tracked by Argos, the median gap from first public advisory to CISA KEV listing is about 3 days. [1]",
+    "Exchange and Azure API Management reached KEV within a day of public disclosure; Juniper took 28 days. [2][3][8]",
+    "CISA set federal deadlines of about three days for Juniper, Ping and Azure entries and required forensic triage. [4][11]",
+    "KEV listing is a lagging signal: exploitation often starts before it, as GeoServer honeypot hits show. [7]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Common initial-access technique across all six; Argos mapping."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-10-28",
+     "t": "Juniper publishes JSA112183",
+     "x": "Patch for Session Smart bug later exploited; advisory updated 24 Nov to report exploitation. [8]",
+     "s": [
+      8
+     ]
+    },
+    {
+     "d": "2026-11-16",
+     "t": "Mitel advisory MISA-2026-0012",
+     "x": "KEV listing nine days later. [9]",
+     "s": [
+      9
+     ]
+    },
+    {
+     "d": "2026-11-23",
+     "t": "GeoServer advisories published",
+     "x": "Honeypot hits 25 Nov; KEV 27 Nov. [7]",
+     "s": [
+      7
+     ]
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Azure APIM advisory published",
+     "x": "Microsoft says it mitigated the platform in late November; KEV next day. [3][10]",
+     "s": [
+      3,
+      10
+     ]
+    },
+    {
+     "d": "2026-12-04",
+     "t": "PingIDM and Azure APIM added to KEV",
+     "x": "Federal deadline 7 Dec. [11]",
+     "s": [
+      11
+     ]
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Exchange zero-day added to KEV",
+     "x": "Federal deadline 10 Dec. [2]",
+     "s": [
+      2
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "The pattern",
+     "p": [
+      "Each exploited flaw in the Argos sample went from public advisory to KEV in 28 days or fewer, and four of six in four days or fewer (Argos arithmetic from the dated milestones in the cited sources). [1][2][3][4][7][8][9][11]",
+      "Two (Exchange and Azure APIM) were exploited before or at disclosure, so there was effectively no patch window. [2][3][10]"
+     ]
+    },
+    {
+     "h": "What this means for defenders",
+     "p": [
+      "CISA now directs federal agencies to fix some of these within three days and to review systems for compromise, not just patch. [4][11]",
+      "Reduce exposure first: restrict management and conferencing interfaces to trusted networks, as Mitel advises for AWV. [9]"
+     ]
+    },
+    {
+     "h": "Argos assessment",
+     "p": [
+      "Confidence: moderate. Six samples are not a population, and \"advisory\" dates differ by source. The median is directional, not a statistic. A caveat: the GeoServer patch shipped earlier than the public advisory, so measured from patch the window was far longer. [7]"
+     ]
+    }
+   ],
+   "charts": [
+    {
+     "title": "Days from first public advisory to CISA KEV",
+     "unit": "days",
+     "items": [
+      [
+       "Exchange OWA",
+       1
+      ],
+      [
+       "Azure APIM",
+       1
+      ],
+      [
+       "PingIDM",
+       2
+      ],
+      [
+       "GeoServer",
+       4
+      ],
+      [
+       "Mitel MiCollab",
+       9
+      ],
+      [
+       "Juniper Conductor",
+       28
+      ]
+     ],
+     "note": "Argos arithmetic. PingIDM uses CVE record date of 2 Dec; another source says 1 Dec. GeoServer uses 23 Nov advisories; patches existed from 19 Oct."
+    }
+   ],
+   "table": {
+    "title": "Milestones",
+    "head": [
+     "Product",
+     "First public advisory",
+     "KEV added",
+     "Days"
+    ],
+    "rows": [
+     [
+      "Exchange OWA",
+      "2026-12-06",
+      "2026-12-07",
+      "1"
+     ],
+     [
+      "Azure APIM Classic",
+      "2026-12-03",
+      "2026-12-04",
+      "1"
+     ],
+     [
+      "PingIDM",
+      "2026-12-02",
+      "2026-12-04",
+      "2"
+     ],
+     [
+      "GeoServer",
+      "2026-11-23",
+      "2026-11-27",
+      "4"
+     ],
+     [
+      "Mitel MiCollab",
+      "2026-11-16",
+      "2026-11-25",
+      "9"
+     ],
+     [
+      "Juniper Session Smart Conductor",
+      "2026-10-28",
+      "2026-11-25",
+      "28"
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "Argos analysis of dated milestones in sources 2–11",
+     "pub": "Argos Sentinel",
+     "date": "9 Dec 2026",
+     "url": "stories.html",
+     "type": "Internal analysis"
+    },
+    {
+     "n": 2,
+     "title": "CISA adds Microsoft Exchange Server flaw to KEV",
+     "pub": "Security Affairs",
+     "date": "7 Dec 2026",
+     "url": "https://securityaffairs.com/204892/hacking/u-s-cisa-adds-microsoft-exchange-server-flaw-to-its-known-exploited-vulnerabilities-catalog.html",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "CVE-2026-139934: Azure API Management exploited",
+     "pub": "Rescana",
+     "date": "Dec 2026",
+     "url": "https://www.rescana.com/post/azure-api-management-cve-2026-139934-incorrect-authorization-exploited-rotate-credentials-now",
+     "type": "Analysis"
+    },
+    {
+     "n": 4,
+     "title": "Critical Juniper Session Smart Conductor flaw exploited in attacks",
+     "pub": "SecurityWeek",
+     "date": "Nov 2026",
+     "url": "https://securityweek.com/critical-juniper-session-smart-conductor-flaw-exploited-in-attacks",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "CISA Adds Exploited Azure API Management Vulnerability to KEV",
+     "pub": "TechBytes (via SecurityWeek)",
+     "date": "7 Dec 2026",
+     "url": "https://techbytes.app/posts/cisa-adds-exploited-azure-api-management-vulnerability-to-kev/",
+     "type": "News"
+    },
+    {
+     "n": 6,
+     "title": "CISA adds exploited Juniper Session Smart Conductor RCE to KEV",
+     "pub": "eSecurity Planet",
+     "date": "Nov 2026",
+     "url": "https://www.esecurityplanet.com/cybersecurity-threats/news-juniper-session-smart-conductor-cve-2026-103406-exploited/",
+     "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "GeoServer Under Active Exploitation",
+     "pub": "Cloud Security Alliance",
+     "date": "29 Nov 2026",
+     "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-geoserver-kev-rce-chains-20261129-csa-styl/",
+     "type": "Research note"
+    },
+    {
+     "n": 8,
+     "title": "Juniper Session Smart: CVE-2026-103406",
+     "pub": "secnews.gr",
+     "date": "Nov 2026",
+     "url": "https://www.secnews.gr/en/753882/juniper-session-smart-cve-2026-103406/",
+     "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "Mitel MiCollab: five flaws in CISA KEV",
+     "pub": "Rescana",
+     "date": "Nov 2026",
+     "url": "https://www.rescana.com/post/mitel-micollab-awv-five-flaws-in-cisa-kev-patch-now",
+     "type": "Analysis"
+    },
+    {
+     "n": 10,
+     "title": "CISA warns of actively exploited Microsoft Azure vulnerability",
+     "pub": "BleepingComputer",
+     "date": "Dec 2026",
+     "url": "https://bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability",
+     "type": "News"
+    },
+    {
+     "n": 11,
+     "title": "CISA sounds the alarm on exploited Azure and PingIDM flaws",
+     "pub": "CSO Online",
+     "date": "Dec 2026",
+     "url": "https://www.csoonline.com/article/4257305/cisa-sounds-the-alarm-on-exploited-azure-and-pingidm-flaws.html",
+     "type": "News"
+    }
+   ],
+   "related": {
+    "q": "CISA"
+   }
+  },
+  {
+   "id": "mgmt-plane-ot-juniper-danfoss",
+   "title": "Management planes and OT: Juniper Session Smart Conductor and Danfoss refrigeration controllers exploited",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Network and OT devices",
+   "updated": "2026-12-09",
+   "started": "2026-10-28",
+   "takeaways": [
+    "Juniper Session Smart Conductor CVE-2026-103406 is a CVSS 9.8 root command injection; Juniper confirmed at least one exploitation incident. [1][2]",
+    "Fixes exist (7.0.5, 7.1.7, 7.2.3) and Juniper lists no workaround. [3]",
+    "CISA added Danfoss AK-SM 800A flaws on 25 Nov; sources disagree on whether three or four flaws were added. [4][5]",
+    "Neither case has public attribution, victims or indicators of compromise. [6][1]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1059",
+     "label": "Command and Scripting Interpreter",
+     "note": "Argos mapping for command-injection flaws."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2023-08-21",
+     "t": "Danfoss publishes advisory DSA-2023-08-01",
+     "x": "Earlier AK-SM 800A flaws including authentication bypass; fix in 3.3. [7]",
+     "s": [
+      7
+     ]
+    },
+    {
+     "d": "2026-10-28",
+     "t": "Juniper bulletin JSA112183 covers 18 flaws",
+     "x": "Includes the later-exploited Conductor flaw. [3][1]",
+     "s": [
+      3,
+      1
+     ]
+    },
+    {
+     "d": "2026-11-24",
+     "t": "Juniper updates advisory to report exploitation; CISA publishes Danfoss ICS advisory",
+     "x": "Juniper cites at least one incident. [8][5]",
+     "s": [
+      8,
+      5
+     ]
+    },
+    {
+     "d": "2026-11-25",
+     "t": "CISA adds both to KEV",
+     "x": "Juniper deadline 28 Nov; Danfoss three older flaws due 9 Dec. [2][4]",
+     "s": [
+      2,
+      4
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "Juniper",
+     "p": [
+      "The flaw affects Session Smart Conductor, the management platform for a fleet of SD-WAN routers. Compromise of that tier can mean changes to configuration and access to sensitive data. [9][10]",
+      "A Japanese-language report says attackers can craft a Salt minion ID to run OS commands as root. [9]"
+     ]
+    },
+    {
+     "h": "Danfoss",
+     "p": [
+      "AK-SM 8xxA controllers manage supermarket and convenience-store refrigeration and can also control lighting and HVAC. [11]",
+      "CISA added three older AK-SM 800A flaws (two from 2023, one from 2025) to KEV. [4] One outlet reports four flaws including an unpatched critical bug and attacks on European supermarkets; I could not corroborate that elsewhere, so treat it as unverified. [5]"
+     ]
+    },
+    {
+     "h": "Argos assessment",
+     "p": [
+      "Confidence: moderate. KEV confirms exploitation but not scale. The common thread is management interfaces that were never meant to face the internet. Vates Xen Orchestra was in the same 25 Nov KEV batch and is not covered here."
+     ]
+    }
+   ],
+   "charts": [
+    {
+     "title": "Juniper bulletin JSA112183",
+     "unit": "flaws",
+     "items": [
+      [
+       "Total in bulletin",
+       18
+      ],
+      [
+       "Exploited (KEV)",
+       1
+      ]
+     ],
+     "note": "Per SecurityWeek and eSecurity Planet."
+    }
+   ],
+   "table": {
+    "title": "Fixed Juniper versions",
+    "head": [
+     "Branch",
+     "Fixed in"
+    ],
+    "rows": [
+     [
+      "7.0",
+      "7.0.5"
+     ],
+     [
+      "7.1",
+      "7.1.7"
+     ],
+     [
+      "7.2",
+      "7.2.3"
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "Juniper Session Smart Conductor CVE-2026-103406 exploited",
+     "pub": "Daily Security Review",
+     "date": "Nov 2026",
+     "url": "https://dailysecurityreview.com/?p=46416",
+     "type": "News"
+    },
+    {
+     "n": 2,
+     "title": "CISA adds exploited Juniper Session Smart Conductor RCE to KEV",
+     "pub": "eSecurity Planet",
+     "date": "Nov 2026",
+     "url": "https://www.esecurityplanet.com/cybersecurity-threats/news-juniper-session-smart-conductor-cve-2026-103406-exploited/",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Critical Juniper Session Smart Conductor flaw exploited in attacks",
+     "pub": "SecurityWeek",
+     "date": "Nov 2026",
+     "url": "https://securityweek.com/critical-juniper-session-smart-conductor-flaw-exploited-in-attacks",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "Danfoss AK-SM 800A Series: CISA KEV",
+     "pub": "Rescana",
+     "date": "Nov 2026",
+     "url": "https://www.rescana.com/post/danfoss-ak-sm-800a-series-cisa-kev-rce-path-traversal-auth-bypass-upgrade-now",
+     "type": "Analysis"
+    },
+    {
+     "n": 5,
+     "title": "Unpatched Danfoss AK-SM flaw CVE-2026-129713 added to CISA KEV",
+     "pub": "Daily Security Review",
+     "date": "Nov 2026",
+     "url": "https://dailysecurityreview.com/?p=46418",
+     "type": "News, uncorroborated"
+    },
+    {
+     "n": 6,
+     "title": "CISA KEV: Mitel, Juniper, Vates and Danfoss",
+     "pub": "secnews.gr",
+     "date": "25 Nov 2026",
+     "url": "https://www.secnews.gr/en/753941/mitel-micollab-cisa-kev-evpatheies/",
+     "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "DSA-2023-08-01",
+     "pub": "Danfoss",
+     "date": "21 Aug 2023",
+     "url": "https://danfoss.com/en/service-and-support/coordinated-vulnerability-disclosure/danfoss-security-advisories/dsa-2023-08-01",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 8,
+     "title": "HPE Juniper Session Smart: CVE-2026-103406",
+     "pub": "secnews.gr",
+     "date": "Nov 2026",
+     "url": "https://www.secnews.gr/en/753882/juniper-session-smart-cve-2026-103406/",
+     "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "CISA、悪用されたJuniper Session Smart ConductorのRCEをKEVに追加",
+     "pub": "eSecurity Planet (JP)",
+     "date": "26 Nov 2026",
+     "url": "https://www.esecurityplanet.com/ja/cybersecurity-threats/news-juniper-session-smart-conductor-cve-2026-103406-exploited-ja/",
+     "type": "News"
+    },
+    {
+     "n": 10,
+     "title": "Multiple vulnerabilities in Juniper products",
+     "pub": "Center for Internet Security",
+     "date": "Nov 2026",
+     "url": "https://cisecurity.org/advisory/multiple-vulnerabilities-in-juniper-products-could-allow-for-arbitrary-code-execution_2026-143",
+     "type": "Advisory"
+    },
+    {
+     "n": 11,
+     "title": "CISA warns of critical unpatched flaw in Danfoss refrigeration controllers",
+     "pub": "BleepingComputer",
+     "date": "2026",
+     "url": "https://bleepingcomputer.com/news/security/cisa-warns-of-critical-unpatched-flaw-in-danfoss-refrigeration-controllers",
+     "type": "News"
+    }
+   ],
+   "related": {
+    "q": "Juniper"
+   }
+  },
+  {
+   "id": "identity-api-ping-azure",
+   "title": "Identity and API control planes: PingIDM and Azure API Management flaws exploited the same day they hit KEV",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Identity and cloud",
+   "updated": "2026-12-09",
+   "started": "2026-11-19",
+   "takeaways": [
+    "On 4 Dec CISA added two PingIDM flaws and one Azure API Management flaw to KEV, all due 7 Dec. [1][2]",
+    "The Azure flaw (CVSS 9.8) affects Classic tiers and was used to steal secrets; v2 and Consumption tiers are not affected. [3][4]",
+    "PingIDM flaws are permission and script-execution problems; no victims, indicators or actors are public. [5][1]",
+    "Rotate credentials and review access, not just patch. [6]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Mapped to the Azure flaw by MS-ISAC. [7]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1068",
+     "label": "Exploitation for Privilege Escalation",
+     "note": "Argos mapping."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-11-19",
+     "t": "Azure platform quietly patched",
+     "x": "Reported as the date Microsoft fixed the platform defect. [8]",
+     "s": [
+      8
+     ]
+    },
+    {
+     "d": "2026-12-02",
+     "t": "PingIDM CVE records published",
+     "x": "Another source says 1 Dec. [9][10]",
+     "s": [
+      9,
+      10
+     ]
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Microsoft publishes CVE-2026-139934",
+     "x": "Critical, CVSS 9.8, marked exploited. [6]",
+     "s": [
+      6
+     ]
+    },
+    {
+     "d": "2026-12-04",
+     "t": "CISA adds all three to KEV",
+     "x": "Federal deadline 7 Dec; forensic triage required. [1][6]",
+     "s": [
+      1,
+      6
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "Azure API Management Classic",
+     "p": [
+      "Incorrect authorization lets an unauthenticated remote attacker send crafted requests and perform administrative operations. [3] BleepingComputer reports it was used to steal API credentials. [4]",
+      "Microsoft told customers in late November it had mitigated the issue. [4] One source cites Norway’s national security authority as confirming exploitation; I could only see a truncated snippet, so verify before repeating it. [11]"
+     ]
+    },
+    {
+     "h": "PingIDM",
+     "p": [
+      "The two flaws affect PingIDM 8.1.x, 8.0.x, 7.5.x and older branches. [5] Ping’s advisory sits behind a customer login. [12] Sources disagree on CVSS: 9.3 for both in one report, 9.9 and 8.8 in another. [5][13]"
+     ]
+    },
+    {
+     "h": "Argos assessment",
+     "p": [
+      "Confidence: moderate. Identity servers and API gateways hold keys to other systems, so compromise spreads. Treat any exposed instance as needing secret rotation and log review."
+     ]
+    }
+   ],
+   "charts": [
+    {
+     "title": "CVSS as reported",
+     "unit": "score",
+     "items": [
+      [
+       "Azure APIM",
+       9.8
+      ],
+      [
+       "PingIDM 80325 (Orca)",
+       9.9
+      ],
+      [
+       "PingIDM 80325 (Security Affairs)",
+       9.3
+      ],
+      [
+       "PingIDM 80326 (Orca)",
+       8.8
+      ]
+     ],
+     "note": "Sources disagree on PingIDM scores."
+    }
+   ],
+   "table": {
+    "title": "CISA KEV, 4 Dec 2026",
+    "head": [
+     "CVE",
+     "Product",
+     "Due"
+    ],
+    "rows": [
+     [
+      "CVE-2026-80325",
+      "Ping Identity PingIDM",
+      "2026-12-07"
+     ],
+     [
+      "CVE-2026-80326",
+      "Ping Identity PingIDM",
+      "2026-12-07"
+     ],
+     [
+      "CVE-2026-139934",
+      "Azure API Management Classic",
+      "2026-12-07"
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "CISA warns of 3 critical PingIDM and Azure flaws",
+     "pub": "The Hacker News",
+     "date": "Dec 2026",
+     "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
+     "type": "News"
+    },
+    {
+     "n": 2,
+     "title": "CISA sounds the alarm on exploited Azure and PingIDM flaws",
+     "pub": "CSO Online",
+     "date": "Dec 2026",
+     "url": "https://www.csoonline.com/article/4257305/cisa-sounds-the-alarm-on-exploited-azure-and-pingidm-flaws.html",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "CISA adds exploited Azure API Management vulnerability to KEV",
+     "pub": "SecurityWeek",
+     "date": "Dec 2026",
+     "url": "https://securityweek.com/cisa-adds-exploited-azure-api-management-vulnerability-to-kev",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "CISA warns of actively exploited Microsoft Azure vulnerability",
+     "pub": "BleepingComputer",
+     "date": "Dec 2026",
+     "url": "https://bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "CISA adds Azure API and PingIDM flaws to KEV",
+     "pub": "Security Affairs",
+     "date": "5 Dec 2026",
+     "url": "https://securityaffairs.com/204704/hacking/u-s-cisa-adds-microsoft-azure-api-and-ping-identity-pingidm-flaws-to-its-known-exploited-vulnerabilities-catalog.html",
+     "type": "News"
+    },
+    {
+     "n": 6,
+     "title": "Azure API Management CVE-2026-139934: rotate credentials now",
+     "pub": "Rescana",
+     "date": "Dec 2026",
+     "url": "https://www.rescana.com/post/azure-api-management-cve-2026-139934-incorrect-authorization-exploited-rotate-credentials-now",
+     "type": "Analysis"
+    },
+    {
+     "n": 7,
+     "title": "A vulnerability in Microsoft Azure API Management could allow privilege escalation",
+     "pub": "Center for Internet Security",
+     "date": "6 Dec 2026",
+     "url": "https://www.cisecurity.org/advisory/a-vulnerability-in-microsoft-azure-api-management-could-allow-for-privilege-escalation_2026-144",
+     "type": "Advisory"
+    },
+    {
+     "n": 8,
+     "title": "CISA adds exploited Azure API Management vulnerability to KEV",
+     "pub": "TechBytes",
+     "date": "7 Dec 2026",
+     "url": "https://techbytes.app/posts/cisa-adds-exploited-azure-api-management-vulnerability-to-kev/",
+     "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "PingIDM CVE-2026-80325 and CVE-2026-80326",
+     "pub": "Rescana",
+     "date": "Dec 2026",
+     "url": "https://www.rescana.com/post/pingidm-cve-2026-80325-and-cve-2026-80326-script-execution-and-access-control-bypass-exploited-update-now",
+     "type": "Analysis"
+    },
+    {
+     "n": 10,
+     "title": "PingIDM: 2 critical vulnerabilities",
+     "pub": "secnews.gr",
+     "date": "Dec 2026",
+     "url": "https://www.secnews.gr/756252/pingidm-cve-2026-80326-80325/",
+     "type": "News"
+    },
+    {
+     "n": 11,
+     "title": "Azure APIM CVE-2026-139934 secrets exposed",
+     "pub": "Decryption Digest",
+     "date": "Dec 2026",
+     "url": "https://www.decryptiondigest.com/blog/azure-apim-cve-2026-139934-secrets-exposed",
+     "type": "Analysis, truncated"
+    },
+    {
+     "n": 12,
+     "title": "PingIDM Under Active Exploitation: Identity Governance as Attack Path",
+     "pub": "Cloud Security Alliance",
+     "date": "6 Dec 2026",
+     "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-pingidm-cve-2026-80325-identity-governance/",
+     "type": "Research note"
+    },
+    {
+     "n": 13,
+     "title": "Critical PingIDM vulnerabilities actively exploited",
+     "pub": "Orca Security",
+     "date": "Dec 2026",
+     "url": "https://orca.security/resources/blog/critical-pingidm-vulnerabilities-actively-exploited-in-the-wild/",
+     "type": "Analysis"
+    }
+   ],
+   "related": {
+    "q": "PingIDM"
+   }
+  },
+  {
+   "id": "ransomware-in-kev",
+   "title": "Ransomware in KEV: 362 of 1,815 exploited flaws are tied to ransomware, led by Microsoft and edge vendors",
+   "status": "Ongoing",
+   "severity": "Medium",
+   "topic": "Ransomware ecosystem",
+   "updated": "2026-12-09",
+   "started": "2021-11-03",
+   "takeaways": [
+    "In the Argos copy of the CISA KEV catalog (version of 7 Dec 2026), 362 of 1815 entries are flagged as known ransomware use. [1]",
+    "Microsoft accounts for 117 of them (393 KEV entries in total); Windows alone has 49 and Exchange Server 13. [1]",
+    "Several edge and storage vendors have a high share: QNAP 9 of 11, SonicWall 13 of 20. [1]",
+    "The flag is applied after the fact, so newer entries are undercounted. The apparent decline since 2022 is partly an artifact. [1]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1486",
+     "label": "Data Encrypted for Impact",
+     "note": "Ransomware end state."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Common initial access."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2021-11",
+     "t": "KEV catalog launches",
+     "x": "Entries added from late 2021 onward in the Argos copy. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2025-01-07",
+     "t": "Two MiCollab flaws flagged ransomware-linked",
+     "x": "Earlier Mitel entries in KEV carry the Known flag. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-07-14",
+     "t": "US indicts Russians over bulletproof hosting used by ransomware crews",
+     "x": "Targets included financial organizations. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Exchange zero-day added to KEV",
+     "x": "Ransomware use listed as Unknown for now. [1][3]",
+     "s": [
+      1,
+      3
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What the data shows",
+     "p": [
+      "362 of 1815 KEV entries (20%) are marked Known for ransomware campaign use. [1]",
+      "Exchange is a repeat offender: BleepingComputer reports 14 of 20 exploited Exchange flaws in five years were abused by ransomware gangs; the Argos count by product name is 13, so counting rules differ. [1][3]"
+     ]
+    },
+    {
+     "h": "Caveats",
+     "p": [
+      "Known ransomware use is assigned retroactively. CISA lists the five November 2026 MiCollab flaws and the new Exchange flaw as Unknown today. [1][3] Counts by year added fall from 132 (2022) to 28 (2026) partly because recent entries have had less time to be flagged. [1]"
+     ]
+    },
+    {
+     "h": "Argos assessment",
+     "p": [
+      "Confidence: high on counts, moderate on interpretation. Prioritise KEV entries in vendors with a high ransomware share, and treat Unknown as not yet known."
+     ]
+    }
+   ],
+   "charts": [
+    {
+     "title": "Ransomware-linked KEV entries by year added",
+     "unit": "entries",
+     "items": [
+      [
+       "2021",
+       84
+      ],
+      [
+       "2022",
+       132
+      ],
+      [
+       "2023",
+       43
+      ],
+      [
+       "2024",
+       44
+      ],
+      [
+       "2025",
+       31
+      ],
+      [
+       "2026",
+       28
+      ]
+     ],
+     "note": "Flag assigned after the fact; recent years undercount."
+    }
+   ],
+   "table": {
+    "title": "Vendors with most ransomware-linked KEV entries",
+    "head": [
+     "Vendor",
+     "Ransomware-linked",
+     "KEV total",
+     "Share"
+    ],
+    "rows": [
+     [
+      "Microsoft",
+      "117",
+      "393",
+      "30%"
+     ],
+     [
+      "Fortinet",
+      "14",
+      "32",
+      "44%"
+     ],
+     [
+      "SonicWall",
+      "13",
+      "20",
+      "65%"
+     ],
+     [
+      "Oracle",
+      "13",
+      "46",
+      "28%"
+     ],
+     [
+      "Ivanti",
+      "12",
+      "38",
+      "32%"
+     ],
+     [
+      "Adobe",
+      "11",
+      "83",
+      "13%"
+     ],
+     [
+      "VMware",
+      "9",
+      "26",
+      "35%"
+     ],
+     [
+      "QNAP",
+      "9",
+      "11",
+      "82%"
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "Argos copy of the CISA Known Exploited Vulnerabilities catalog",
+     "pub": "CISA KEV (via Argos kev.json)",
+     "date": "7 Dec 2026",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+     "type": "Primary dataset"
+    },
+    {
+     "n": 2,
+     "title": "US indicts Russians over a bulletproof-hosting network used by ransomware crews",
+     "pub": "CNN via KEYT (Argos Legal tab)",
+     "date": "14 Jul 2026",
+     "url": "https://keyt.com/politics/cnn-us-politics/2026/07/14/us-indicts-russians-alleged-to-be-at-center-of-major-cybercrime-network/",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Microsoft warns of Exchange Server zero-day exploited in attacks",
+     "pub": "BleepingComputer",
+     "date": "7 Dec 2026",
+     "url": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/amp/",
+     "type": "News"
+    }
+   ],
+   "related": {
+    "q": "ransomware"
+   }
+  },
+  {
+   "id": "fin-cyber-regulation-2026",
+   "title": "Financial-sector cyber regulation: NYDFS keeps enforcing Part 500 while the SEC steps back from SolarWinds",
+   "status": "Ongoing",
+   "severity": "Medium",
+   "topic": "Regulation",
+   "updated": "2026-12-09",
+   "started": "2025-11-01",
+   "takeaways": [
+    "NYDFS has kept enforcing Part 500 with fines and guidance through 2026. [1][2]",
+    "The SEC dismissed its SolarWinds case on 20 Nov 2025, but core disclosure rules remain. [3][4]",
+    "Amended Regulation S-P took effect for larger firms in Dec 2025 and for smaller firms on 3 June 2026. [5][6]",
+    "Third-party software risk keeps showing up in bank breach settlements. [7]"
+   ],
+   "frameworks": [],
+   "timeline": [
+    {
+     "d": "2025-11-01",
+     "t": "Final NYDFS Part 500 amendments take effect",
+     "x": "MFA, asset inventory and third-party requirements. [8]",
+     "s": [
+      8
+     ]
+    },
+    {
+     "d": "2025-11-20",
+     "t": "SEC drops SolarWinds case",
+     "x": "Dismissal with prejudice. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2025-12-03",
+     "t": "Amended Reg S-P effective for larger firms",
+     "x": "Written incident response program required. [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2026-05-05",
+     "t": "NYDFS $2.25M Delta Dental settlement",
+     "x": "Late notification of a breach. [9]",
+     "s": [
+      9
+     ]
+    },
+    {
+     "d": "2026-06-03",
+     "t": "Reg S-P applies to smaller firms",
+     "x": "30-day customer notice; 72-hour service-provider reporting. [6]",
+     "s": [
+      6
+     ]
+    },
+    {
+     "d": "2026-08-05",
+     "t": "NYDFS fines Order Express $250,000",
+     "x": "Inadequate risk assessment and late reporting. [10]",
+     "s": [
+      10
+     ]
+    },
+    {
+     "d": "2026-09-10",
+     "t": "NYDFS guidance on Part 500 risk assessments",
+     "x": "Sets examiner expectations without new requirements. [11]",
+     "s": [
+      11
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "Two directions at once",
+     "p": [
+      "Goodwin describes a busy year of Part 500 enforcement by NYDFS. [1] On the federal side, the SEC ended its SolarWinds action after a judge had dismissed most claims in July 2024. [3][4]",
+      "Law firms read the SEC move as caution about cyber cases without a clear investor misstatement, while foundational disclosure rules stay in place. [4][12]"
+     ]
+    },
+    {
+     "h": "Practical signals",
+     "p": [
+      "Notification clocks are enforced (Delta Dental, Order Express). [9][10] Banks must also notify their regulator within 36 hours of a notification incident. [13] Vendor software flaws keep driving liability: Flagstar ($31.5M, Accellion), Union Bank & Trust ($2.4M, MOVEit). [7][14]"
+     ]
+    },
+    {
+     "h": "Argos assessment",
+     "p": [
+      "Confidence: moderate. Details come from law-firm summaries; read primary orders before relying on any one. This is general regulatory context, not legal advice."
+     ]
+    }
+   ],
+   "charts": [
+    {
+     "title": "Penalties and settlements in Argos Legal tab",
+     "unit": "$M",
+     "items": [
+      [
+       "Flagstar",
+       31.5
+      ],
+      [
+       "Fidelity",
+       2.5
+      ],
+      [
+       "Union Bank & Trust",
+       2.4
+      ],
+      [
+       "Delta Dental (NYDFS)",
+       2.25
+      ],
+      [
+       "SouthState",
+       1.5
+      ],
+      [
+       "Order Express (NYDFS)",
+       0.25
+      ]
+     ],
+     "note": "Amounts as listed in the Argos Legal tab."
+    }
+   ],
+   "table": {
+    "title": "Key dates",
+    "head": [
+     "Date",
+     "Item"
+    ],
+    "rows": [
+     [
+      "2025-11-01",
+      "Last Part 500 amendments effective"
+     ],
+     [
+      "2025-12-03",
+      "Reg S-P (larger firms)"
+     ],
+     [
+      "2026-06-03",
+      "Reg S-P (smaller firms)"
+     ],
+     [
+      "2022-05-01",
+      "36-hour bank incident notification rule in force"
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "Looking Ahead to 2026",
+     "pub": "Goodwin",
+     "date": "2026",
+     "url": "https://www.goodwinlaw.com/en/insights/publications/2026/03/insights-finance-cfs-yir-data-privacy-and-cybersecurity",
+     "type": "Law firm"
+    },
+    {
+     "n": 2,
+     "title": "NYDFS publishes heightened-threat guidance and frontier-AI advisory",
+     "pub": "Greenberg Traurig",
+     "date": "May 2026",
+     "url": "https://www.gtlaw.com/de/insights/2026/6/nydfs-issues-dual-guidance-on-heightened-cybersecurity-threats-",
+     "type": "Law firm"
+    },
+    {
+     "n": 3,
+     "title": "SolarWinds Dismissed: What the SEC’s U-turn Signals",
+     "pub": "Harvard Law School Forum",
+     "date": "7 Dec 2025",
+     "url": "https://corpgov.law.harvard.edu/2025/12/07/solarwinds-dismissed-what-the-secs-u-turn-signals-for-cyber-enforcement/",
+     "type": "Law forum"
+    },
+    {
+     "n": 4,
+     "title": "SEC Dismisses SolarWinds Lawsuit: What CISOs Need to Know",
+     "pub": "Harvard Law School Forum",
+     "date": "10 Dec 2025",
+     "url": "https://corpgov.law.harvard.edu/2025/12/10/sec-dismisses-solarwinds-lawsuit-what-cisos-need-to-know/",
+     "type": "Law forum"
+    },
+    {
+     "n": 5,
+     "title": "Data Privacy and Cybersecurity, March 2026",
+     "pub": "JD Supra",
+     "date": "Mar 2026",
+     "url": "https://www.jdsupra.com/legalnews/data-privacy-and-cybersecurity-march-2698097/",
+     "type": "Law firm"
+    },
+    {
+     "n": 6,
+     "title": "Data Privacy and Cybersecurity",
+     "pub": "Mondaq (Goodwin)",
+     "date": "6 Apr 2026",
+     "url": "https://www.mondaq.com/unitedstates/new-technology/1768570/data-privacy-and-cybersecurity",
+     "type": "Law firm"
+    },
+    {
+     "n": 7,
+     "title": "Nebraska bank to pay $2.4M over MOVEit breach suit",
+     "pub": "Bloomberg Government (Argos Legal tab)",
+     "date": "4 Mar 2026",
+     "url": "https://news.bgov.com/litigation/nebraska-bank-to-pay-2-4-million-to-settle-moveit-breach-suit",
+     "type": "News"
+    },
+    {
+     "n": 8,
+     "title": "NYDFS final cybersecurity rules: MFA, asset inventory, third-party risk",
+     "pub": "Greenberg Traurig (Argos Legal tab)",
+     "date": "Nov 2025",
+     "url": "https://www.gtlaw.com/ar/insights/2025/11/nydfs-final-cybersecurity-rules-mfa-asset-inventory-and-third-party-risk",
+     "type": "Law firm"
+    },
+    {
+     "n": 9,
+     "title": "NYDFS $2.25M settlement with Delta Dental",
+     "pub": "Willkie (Argos Legal tab)",
+     "date": "5 May 2026",
+     "url": "https://complianceconcourse.willkie.com/?p=18234",
+     "type": "Law firm"
+    },
+    {
+     "n": 10,
+     "title": "NYDFS fines Order Express under Part 500",
+     "pub": "Data Protection Report (Argos Legal tab)",
+     "date": "Aug 2026",
+     "url": "https://www.dataprotectionreport.com/2026/08/nydfs-levies-250000-fine-on-licensee-for-inadequate-cyber-risk-assessment/",
+     "type": "Law firm"
+    },
+    {
+     "n": 11,
+     "title": "NYDFS risk assessment guidance",
+     "pub": "NYDFS (Argos Legal tab)",
+     "date": "10 Sep 2026",
+     "url": "https://www.dfs.ny.gov/industry_guidance/industry_letters/il20260910-cyber-risk-assessment",
+     "type": "Regulator"
+    },
+    {
+     "n": 12,
+     "title": "SEC drops SolarWinds cyber case",
+     "pub": "Morrison Foerster (Argos Legal tab)",
+     "date": "Jan 2026",
+     "url": "https://www.mofo.com/resources/insights/260126-top-5-sec-enforcement-developments-for-q4-2025",
+     "type": "Law firm"
+    },
+    {
+     "n": 13,
+     "title": "OCC designates points of contact for 36-hour rule",
+     "pub": "ABA Banking Journal (Argos Legal tab)",
+     "date": "2022",
+     "url": "https://bankingjournal.aba.com/2022/03/occ-designates-points-of-contact-for-computer-security-incident-notifications/",
+     "type": "Trade press"
+    },
+    {
+     "n": 14,
+     "title": "Flagstar $31.5M data-breach settlement",
+     "pub": "Bloomberg Law (Argos Legal tab)",
+     "date": "13 Mar 2026",
+     "url": "https://news.bloomberglaw.com/ip-law/flagstars-31-5-million-data-breach-deal-wins-initial-court-nod",
+     "type": "News"
+    }
+   ],
+   "related": {
+    "q": "NYDFS"
+   }
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Argos Sentinel · Daily brief</title><meta name="claude:search" content="Executive daily brief combining exploited vulnerabilities, active conflict hotspots and world trade flows, with plain-language what-matters-now bullets, one-click copy and print, and search across vulnerabilities, threat groups and countries."><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme:dark)"><link rel="stylesheet" href="apple.css"><script>const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>location.reload())</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230A0A0F%22/%3E%3Cpath%20d%3D%22M3%2016C7%2010%2011%208%2016%208s9%202%2013%208c-4%206-8%208-13%208S7%2022%203%2016Z%22%20fill%3D%22none%22%20stroke%3D%22%23F5F7FA%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%225%22%20fill%3D%22%230A84FF%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222%22%20fill%3D%22%230A0A0F%22/%3E%3C/svg%3E"></head><body>
+<header><a class="brand" href="index.html" aria-label="Argos Sentinel home"><b><span>Arg<svg class="eyeo" viewBox="0 5 32 22" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="16" r="5.8" fill="var(--tint)"/><circle cx="16" cy="16" r="2.3" fill="var(--bg)"/></svg>s</span><em>Sentinel</em></b></a><nav><a href="brief.html" aria-current="page">Brief</a><a href="globe.html">Map</a><a href="country-news.html">News</a><a href="conflicts.html">Conflicts</a><a href="trade.html">Trade</a><a href="legal.html">Legal</a><a href="vulns.html">Vulns</a><a href="actors.html">Actors</a><a href="cameras.html">Cameras</a></nav></header>
+<main>
+<div class="top"><div><h1>Daily brief</h1><div class="m" id="dt"></div></div><div class="act"><button id="bs">Search everything <span class="m">Ctrl K</span></button><button id="bc">Copy briefing</button><button id="bp">Print / PDF</button></div></div>
+<div class="now"><h2>What matters now</h2><ul id="nw" style="margin:0;padding-left:18px"></ul></div>
+<div class="k" id="kp"></div>
+<div id="chg" class="card" style="margin:12px 0" hidden></div>
+<div id="alert" class="now" hidden></div>
+<div class="card" id="wlc" style="margin:16px 0"><h2>Your watchlist</h2><p class="m">Tell Argos what you care about. It is saved in this browser only, and it filters the data below into what affects you.</p>
+<div class="f"><input id="wv" placeholder="Vendors or products: Microsoft, Cisco, Fortinet" aria-label="Vendors or products"><input id="wc" placeholder="Countries or places: Ukraine, Taiwan, Red Sea" aria-label="Countries or places"><input id="wg" placeholder="Threat groups: APT29, Lazarus" aria-label="Threat groups"><button id="ws">Save watchlist</button><button id="wx">Clear</button></div>
+<div class="m" id="wq"></div><div id="wr" style="margin-top:8px"></div></div>
+
+<div class="g">
+<div class="card"><h2>Cyber watch list</h2><div class="m" style="margin-bottom:6px">Newly exploited in the last 30 days, ransomware-linked first, then by exploit likelihood (EPSS)</div><div id="wl"></div></div>
+<div class="card"><h2>Conflict hotspots by country</h2><div class="m" id="cs" style="margin-bottom:6px"></div><div id="rg"></div><h2 style="margin-top:14px">Most reported places</h2><div id="pl"></div><p><a href="conflicts.html">Open the conflict map</a></p></div>
+<div class="card"><h2>Most-targeted vendors</h2><div class="m" style="margin-bottom:6px">Vendors with the most newly exploited flaws, last 90 days</div><div id="vd"></div><p><a href="vulns.html">All vulnerabilities</a> · <a href="actors.html">Threat groups</a></p></div>
+<div class="card"><h2>Biggest trade flows</h2><div class="m" style="margin-bottom:6px">Goods exports, 2022, US$ billions</div><div id="fl"></div><p><a href="trade.html">Open the trade explorer</a></p></div>
+</div>
+<p class="m" style="margin-top:16px">Sources: CISA Known Exploited Vulnerabilities, FIRST EPSS (score when the flaw was added; for the newest entries, the latest score), MITRE ATT&amp;CK, War-Tracker free API (auto-classified, unverified snapshot), World Bank WITS. Open data only. Counts come straight from these sources; the sentences above are generated from them, not written by hand.</p>
+<footer class="foot"><svg class="lg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="5.5" fill="var(--tint)"/></svg><span><b>Argos Sentinel</b> · named for Argos Panoptes, the watchman with a hundred eyes. Built from open-source signals.</span></footer></main>
+<div id="sr" role="dialog" aria-label="Search"><div id="sb"><input id="si" placeholder="Search CVEs, vendors, threat groups, countries…" aria-label="Search"><div id="so" class="m" style="max-height:50vh;overflow:auto;margin-top:6px"></div></div></div>
+<script>
+const D=__DATA__;
+const $=i=>document.getElementById(i),h=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dstr=new Date(D.date+"T12:00:00").toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+$("dt").textContent=dstr+" · cyber data through "+D.maxd;
+const nz=Math.round((D.n7/D.avg-1)*100),tempo=D.n7>D.avg*1.2?"above":D.n7<D.avg*.8?"below":"in line with";
+const tp=D.rg[0],pct=Math.round(tp[1]/D.n*100),topT=D.ty[0][0],f0=D.fl[0];
+const B=[
+`<b>Cyber:</b> ${D.n7} vulnerabilities were added to CISA's exploited list in the last 7 days, ${tempo} the 90-day weekly average of ${D.avg}. ${D.due3} have federal fix deadlines within 3 days.`,
+`<b>Ransomware:</b> ${D.rans} of the ${D.n30} flaws added in the last 30 days ${D.rans==1?"is":"are"} confirmed in ransomware campaigns.`,
+`<b>Conflict:</b> ${D.n} geolocated events in the latest snapshot; ${pct}% are in ${tp[0]}. The most common type is ${topT.toLowerCase()}s.`,
+`<b>Trade:</b> the largest goods flow in the dataset is ${h(f0[0])} to ${h(f0[1])}, about US$${Math.round(f0[2])} billion in 2022.`];
+$("nw").innerHTML=B.map(x=>`<li>${x}</li>`).join("");
+$("kp").innerHTML=[[D.n7,"exploited flaws added, 7 days",D.n7>D.avg*1.2?"up":""],[D.rans,"ransomware-linked, last 30 days",D.rans?"up":"ok"],[D.due3,"fix deadlines within 3 days",D.due3?"up":"ok"],[D.n,"conflict events in snapshot",""]].map(([n,l,c])=>`<div class="kp"><div class="n ${c}">${n}</div><div class="l">${l}</div></div>`).join("");
+$("wl").innerHTML=D.watch.map(v=>`<div class="v"><b>${h(v[1])} ${h(v[2])}</b>${v[5]?'<span class="tag rw">ransomware</span>':""}${v[6]!=null?`<span class="tag">EPSS ${v[6]}%</span>`:""}<span class="m"> ${v[0]} · added ${v[3]} · due ${v[4]}</span><p>${h(v[7])}</p></div>`).join("");
+const bars=(a,col,fmt)=>{const m=a[0][1];return a.map(([k,v])=>`<div class="row"><span>${h(k)}</span><span class="m">${fmt?fmt(v):v}</span></div><div class="bar" style="width:${v/m*100}%;background:${col}"></div>`).join("")};
+const s=new Date(D.span[0]*6e4),e=new Date(D.span[1]*6e4);
+$("cs").textContent=`${D.n} events, ${s.toISOString().slice(5,16).replace("T"," ")} to ${e.toISOString().slice(5,16).replace("T"," ")} UTC`;
+$("rg").innerHTML=bars(D.rg,"var(--red)");$("pl").innerHTML=bars(D.places,"var(--teal)");
+$("vd").innerHTML=bars(D.vend,"var(--green)");$("fl").innerHTML=bars(D.fl.map(f=>[f[0]+" → "+f[1],f[2]]),"var(--teal)",v=>"$"+Math.round(v)+"B");
+// what changed since last visit
+try{const last=localStorage.getItem("argos_seen"),now=D.recent.map(r=>r[0]);const seen=last?JSON.parse(last):null;
+ if(seen){const nw=D.recent.filter(r=>!seen.includes(r[0]));$("chg").hidden=false;$("chg").innerHTML=`<h2>Changed since your last visit</h2>`+(nw.length?nw.slice(0,8).map(r=>`<div class="row"><span>${h(r[1])} ${h(r[2])} <span class="m">${r[0]}</span></span><span class="m">${r[3]}</span></div>`).join(""):'<span class="m">No new exploited vulnerabilities since you were last here.</span>')}
+ localStorage.setItem("argos_seen",JSON.stringify(now))}catch(_){}
+// copy + print
+const plain=()=>"ARGOS SENTINEL DAILY BRIEF — "+dstr+"\n\n"+B.map(x=>"• "+x.replace(/<[^>]+>/g,"")).join("\n")+"\n\nWATCH LIST\n"+D.watch.map(v=>`- ${v[0]} ${v[1]} ${v[2]}${v[5]?" [ransomware]":""} (due ${v[4]})`).join("\n")+"\n\nSources: CISA KEV, FIRST EPSS, War-Tracker, World Bank WITS.";
+$("bc").onclick=async()=>{try{await navigator.clipboard.writeText(plain());$("bc").textContent="Copied"}catch(_){const t=document.createElement("textarea");t.value=plain();document.body.append(t);t.select();try{document.execCommand("copy");$("bc").textContent="Copied"}catch(_){$("bc").textContent="Copy failed"}t.remove()}setTimeout(()=>$("bc").textContent="Copy briefing",1800)};
+$("bp").onclick=()=>print();
+// search
+const sr=$("sr"),si=$("si"),so=$("so"),L={v:"Vulnerability",a:"Threat group",c:"Country"};
+const open=()=>{sr.classList.add("on");si.value="";so.innerHTML="";si.focus()},close=()=>sr.classList.remove("on");
+$("bs").onclick=open;sr.onclick=e=>{if(e.target===sr)close()};
+addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();open()}else if(e.key==="Escape")close()});
+si.oninput=()=>{const q=si.value.trim().toLowerCase();if(q.length<2){so.innerHTML="";return}const r=[];for(const x of D.idx){if((x[1]+" "+x[2]).toLowerCase().includes(q)){r.push(x);if(r.length>=12)break}}
+ so.innerHTML=r.length?r.map(x=>`<a href="${x[3]}"><span>${h(x[1])} <span class="m">${h(x[2])}</span></span><span class="m">${L[x[0]]}</span></a>`).join(""):"No matches."};
+
+// ---- personal watchlist ----
+const WL={v:[],c:[],g:[]},sp=x=>x.split(",").map(t=>t.trim()).filter(Boolean),lc=x=>String(x).toLowerCase(),has=(t,terms)=>terms.some(q=>lc(t).includes(lc(q)));
+try{const x=JSON.parse(localStorage.getItem("argos_watch")||"null");if(x)Object.assign(WL,x)}catch(_){}
+const today=new Date(D.date+"T12:00:00"),ageD=a=>Math.round((today-new Date(a+"T12:00:00"))/864e5);
+const MEA=["Iran","Iraq","Israel","Palestine","Syria","Yemen","Saudi Arabia","Lebanon","Jordan","Kuwait","Qatar","United Arab Emirates","Oman","Bahrain"];const box=(e,q)=>{const t=lc(q),c=e[8]||"";return(/middle east|gulf|persian|red sea/.test(t)&&MEA.includes(c))||(/gaza|west bank/.test(t)&&c==="Palestine")};
+function renderWL(){$("wv").value=WL.v.join(", ");$("wc").value=WL.c.join(", ");$("wg").value=WL.g.join(", ");
+ const empty=!WL.v.length&&!WL.c.length&&!WL.g.length;$("wq").innerHTML=empty?"Try: "+D.vend.slice(0,4).map(v=>`<a href="#" class="qa" data-f="wv">${h(v[0])}</a>`).join(" · ")+" · "+["Ukraine","Taiwan","Iran"].map(v=>`<a href="#" class="qa" data-f="wc">${v}</a>`).join(" · "):"";
+ document.querySelectorAll(".qa").forEach(a=>a.onclick=e=>{e.preventDefault();const f=$(a.dataset.f);f.value=(f.value?f.value+", ":"")+a.textContent});
+ let out="",al=[];
+ if(WL.v.length){const m=D.kevy.filter(r=>has(r[1]+" "+r[2],WL.v)),m7=m.filter(r=>ageD(r[3])<=7),m90=m.filter(r=>ageD(r[3])<=90),rw=m90.filter(r=>r[5]);
+  if(m7.length)al.push(`${m7.length} new exploited flaw${m7.length>1?"s":""} in vendors you watch${rw.length?` (${rw.length} ransomware-linked in 90 days)`:""}`);
+  out+=`<h2 style="font-size:17px;margin:14px 0 4px">Vulnerabilities in what you run</h2><div class="m">${m90.length} added in the last 90 days · ${m.length} in the last year${rw.length?` · ${rw.length} linked to ransomware`:""}</div>`+(m.slice(0,6).map(r=>`<div class="v"><b>${h(r[1])} ${h(r[2])}</b>${r[5]?'<span class="tag rw">ransomware</span>':""}${r[6]!=null?`<span class="tag">EPSS ${r[6]}%</span>`:""}<span class="m"> ${r[0]} · added ${r[3]} · due ${r[4]}</span><p>${h(r[7])}</p></div>`).join("")||'<p class="m">Nothing in the last year for those names.</p>')}
+ if(WL.c.length){const off=D.cf.off,ev=D.cf.r.filter(e=>WL.c.some(q=>lc(e[5]||"").includes(lc(q))||lc(D.cf.c[e[4]]||"").includes(lc(q))||box(e,q)));
+  if(ev.length)al.push(`${ev.length} conflict event${ev.length>1?"s":""} in places you watch`);
+  const tc=WL.c.flatMap(q=>Object.entries(D.tc).filter(([k,v])=>lc(v[0]).includes(lc(q))).map(([k])=>k)).filter((x,i,a)=>a.indexOf(x)===i&&D.tx[x]);
+  out+=`<h2 style="font-size:17px;margin:14px 0 4px">Conflict and trade where you operate</h2><div class="m">${ev.length} of ${D.n} events in the latest snapshot match (matched by the country each event falls in)</div>`+ev.slice(0,5).map(e=>`<div class="ev">${h(D.cf.t[e[3]])} · ${h(e[5]||D.cf.c[e[4]]||"area of "+WL.c[0])} <span class="m">${new Date((e[2]+off)*6e4).toISOString().slice(5,16).replace("T"," ")} UTC</span></div>`).join("")+tc.map(k=>`<div class="row"><span>${h(D.tc[k][0])} exports $${Math.round(D.tx[k][0])}B</span><span class="m">top: ${D.tx[k][1].slice(0,3).map(p=>h((D.tc[p[0]]||[p[0]])[0])).join(", ")}</span></div>`).join("")}
+ if(WL.g.length){const g=D.actors.filter(a=>has(a[0]+" "+a[1].join(" "),WL.g));out+=`<h2 style="font-size:17px;margin:14px 0 4px">Threat groups</h2>`+(g.length?g.map(a=>`<div class="row"><span><a href="actors.html">${h(a[0])}</a></span><span class="m">${h(a[1].slice(0,3).join(", "))}</span></div>`).join(""):'<p class="m">No match in MITRE ATT&amp;CK groups.</p>')}
+ $("wr").innerHTML=out;const A=$("alert");A.hidden=!al.length;A.innerHTML=al.length?`<h2>Watchlist alert</h2><ul style="margin:0;padding-left:20px">${al.map(x=>`<li><b>${x}</b></li>`).join("")}</ul>`:""}
+$("ws").onclick=()=>{WL.v=sp($("wv").value);WL.c=sp($("wc").value);WL.g=sp($("wg").value);try{localStorage.setItem("argos_watch",JSON.stringify(WL))}catch(_){}renderWL()};
+$("wx").onclick=()=>{WL.v=[];WL.c=[];WL.g=[];try{localStorage.removeItem("argos_watch")}catch(_){}renderWL()};
+renderWL();
+</script></body></html>
