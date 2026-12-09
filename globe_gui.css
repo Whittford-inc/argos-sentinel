@@ -1,0 +1,50 @@
+/* Argos map GUI polish. Injected into globe.html by update_map_news.py. */
+#globe button{border-radius:12px!important;transition:background .15s,transform .1s}
+#globe button:hover{background:rgba(255,255,255,.08)!important}
+#globe button:active{transform:scale(.97)}
+#globe select,#globe input{border-radius:12px!important}
+#globe>div{border-radius:22px!important;background:linear-gradient(180deg,#0b1118,#080c11)!important;border:.5px solid rgba(255,255,255,.1)!important;box-shadow:0 30px 80px rgba(0,0,0,.45)!important;overflow:hidden}
+#globe>div>div:nth-child(1){padding:10px 20px!important;font-size:12px!important;background:rgba(255,255,255,.03);border-bottom:.5px solid rgba(255,255,255,.08)!important}
+@media(min-width:1000px){
+main{max-width:1800px!important;padding:16px 20px!important}
+#globe>div>div:nth-child(2){height:calc(100vh - 190px)!important;min-height:620px;max-height:1000px}
+#globe>div>div:nth-child(2)>div:nth-child(1),#globe>div>div:nth-child(2)>div:nth-child(3){overflow-y:auto!important;background:rgba(255,255,255,.025)!important;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+#globe>div>div:nth-child(2)>div:nth-child(1){flex-basis:268px!important;padding:14px!important;border-right:.5px solid rgba(255,255,255,.08)}
+#globe>div>div:nth-child(2)>div:nth-child(3){flex-basis:330px!important;border-left:.5px solid rgba(255,255,255,.08)}
+#globe>div>div:nth-child(2)>div:nth-child(2){display:flex!important;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 42%,#101b27 0%,#080c11 70%)!important}
+#globe>div>div:nth-child(2)>div:nth-child(2)>div:first-child{width:min(100%,calc(100vh - 290px),940px)!important;aspect-ratio:1}
+}
+#globe [style*="uppercase"]{letter-spacing:.09em}
+#globe button[style*="border-style: none"]{padding:6px 2px!important;font-weight:600;letter-spacing:.06em}
+#globe button[style*="border-style: none"]:hover{background:transparent!important;color:#fff}
+#argosWire{background:rgba(22,22,24,.6);border-bottom:.5px solid rgba(255,255,255,.08)}
+#argosWire .aw-top{display:flex;align-items:center;gap:10px;padding:6px 16px 0}
+#argosWire .aw-p{flex:none;border:0;background:rgba(255,255,255,.08);color:#f5f7fa;font:600 12px -apple-system,system-ui,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer}
+#argosWire .aw-v{overflow:hidden;flex:1;min-width:0}
+#argosWire .aw-t{display:flex;width:max-content;animation:awscroll 60s linear infinite}
+#argosWire:hover .aw-t{animation-play-state:paused}
+#argosWire .aw-g{display:flex}
+#argosWire .aw-g a,#argosWire .aw-g span{white-space:nowrap;padding-right:36px;color:#f5f7fa;text-decoration:none;font-size:14px;line-height:30px}
+#argosWire .aw-g a:hover{text-decoration:underline}
+#argosWire .aw-g b{font-size:11px;margin-right:8px;letter-spacing:.04em}
+@keyframes awscroll{to{transform:translateX(-50%)}}
+#argosWire .aw-f{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 16px 8px}
+#argosWire .aw-l{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#7d8b99;margin-right:4px}
+#argosWire .aw-c{display:flex;flex-wrap:wrap;gap:6px}
+#argosWire .aw-b{border:.5px solid rgba(255,255,255,.14)!important;background:transparent;color:#aeb9c4;font:500 12px -apple-system,system-ui,sans-serif;padding:4px 11px;border-radius:999px!important;cursor:pointer}
+#argosWire .aw-b.on{background:color-mix(in srgb,var(--c) 22%,transparent)!important;border-color:var(--c)!important;color:#fff}
+#argosWire .aw-s{background:#141b23;color:#d7e1ea;border:.5px solid rgba(255,255,255,.14);padding:4px 10px;font:12px -apple-system,system-ui,sans-serif;max-width:240px}
+#argosWire .aw-n{font-size:11px;color:#7d8b99;margin-left:auto}
+@media(prefers-reduced-motion:reduce){#argosWire .aw-t{animation:none}#argosWire .aw-v{overflow-x:auto}}
+#argosWire .aw-rw{display:flex;align-items:center;gap:8px;font-size:12px;color:#aeb9c4;margin-left:10px}
+#argosWire .aw-r{width:150px}
+#argosWire .aw-rl{min-width:110px;color:#f5f7fa}
+#globe svg path.argos-sel{stroke:#39d0ff!important;stroke-width:2.4px!important;fill-opacity:1!important;filter:brightness(1.55) drop-shadow(0 0 7px rgba(57,208,255,.9))}
+#argosGridBtn{margin:6px 0;order:5!important}#argosGridBtn button{width:100%;text-align:left;padding:9px 12px;font-weight:600;letter-spacing:.04em}#argosGridBtn button.on{background:#0a84ff!important;color:#fff!important}
+#argosGrid{position:fixed;top:64px;right:16px;bottom:16px;width:min(62vw,980px);z-index:9999;display:flex;flex-direction:column;background:#0b0b10;border:1px solid rgba(255,255,255,.18);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.6);overflow:hidden}
+#argosGrid[hidden]{display:none}
+#argosGrid .ag-h{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.12);color:#fff}
+#argosGrid .ag-h b{flex:1}#argosGrid .ag-h a{color:#6cb6ff;font-size:13px}
+#argosGrid iframe{flex:1;border:0;width:100%;background:#fff}
+#argosGrid .ag-f{padding:6px 14px;font-size:11px;color:#9aa;border-top:1px solid rgba(255,255,255,.12)}
+@media(max-width:900px){#argosGrid{left:8px;right:8px;width:auto;top:56px}}

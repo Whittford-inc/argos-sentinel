@@ -108,5 +108,19 @@ if __name__=="__main__":
     print(f"Argos Sentinel running at http://{HOST}:{PORT}"+("  (this computer only)" if HOST=="127.0.0.1" else "  WARNING: reachable from other machines, with no HTTPS and no login.")+". Press Ctrl+C or close this window to stop.",flush=True)
     if "--open" in sys.argv:
         import webbrowser,threading as _t;_t.Timer(0.8,lambda:webbrowser.open(f"http://127.0.0.1:{PORT}/")).start()
+    if HOST in("127.0.0.1","localhost","::1") and "--no-hourly" not in sys.argv:
+        def hourly():
+            while True:
+                time.sleep(3600)
+                if RF["running"]:continue
+                RF.update(running=True,start=time.time(),ok=None)
+                try:
+                    env=dict(os.environ,PYTHONUTF8="1")
+                    RF["ok"]=subprocess.run([sys.executable,os.path.join(B,"update_all.py")],cwd=B,timeout=1800,capture_output=True,env=env).returncode==0
+                except Exception:RF["ok"]=False
+                RF.update(running=False,end=time.time())
+                print(time.strftime("%H:%M")+" hourly data refresh "+("ok" if RF["ok"] else "had errors (see coverage page)"),flush=True)
+        threading.Thread(target=hourly,daemon=True).start()
+        print("Data refreshes now and then every hour while this window is open.",flush=True)
     try:s.serve_forever()
     except KeyboardInterrupt:pass

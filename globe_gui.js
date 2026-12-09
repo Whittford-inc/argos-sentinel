@@ -1,0 +1,116 @@
+/* Argos map: layer categories start collapsed (Cyber open) and remember what you open. Injected by update_map_news.py. */
+(function(){
+var KEY="argosLayerGroups",st={};
+try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+var seen=new WeakSet();
+function panel(){return document.querySelector("#globe>div>div:nth-child(2)>div:nth-child(1)")}
+function title(b){return b.textContent.replace(/^[▾▸\s]+/,"").replace(/\s+\d+\/\d+\s*$/,"").trim()}
+function open_(b){return b.textContent.trim().charAt(0)==="▾"}
+function groups(p){var o=[];[].forEach.call(p.children,function(g){var b=g.firstElementChild&&g.firstElementChild.querySelector&&g.firstElementChild.querySelector("button");if(b&&/^[▾▸]/.test(b.textContent.trim()))o.push([g,b])});return o}
+function apply(){
+var p=panel();if(!p)return;
+groups(p).forEach(function(x){var g=x[0],b=x[1];if(seen.has(g))return;seen.add(g);
+var t=title(b),want=(t in st)?!st[t]:/^CYBER/i.test(t);
+if(open_(b)!==want)b.click()})}
+function place(){
+var p=panel();if(!p)return;var kids=[].slice.call(p.children),sp=null,sc=null;
+kids.forEach(function(k,i){k.style.order=String(i*10);var b=k.querySelector&&k.querySelector("button");
+if(b&&/^[\u25BE\u25B8]\s*SPACE/i.test(b.textContent.trim()))sp=[k,i,b];
+if(/^SATELLITE CATEGORIES/i.test((k.textContent||"").trim()))sc=[k,i]});
+if(sc){var open=!sp||open_(sp[2]);sc[0].style.display=open?"":"none";
+if(sp){sc[0].style.order=String(sp[1]*10+5);sc[0].style.marginLeft="10px";sc[0].style.paddingLeft="10px";sc[0].style.borderLeft=".5px solid rgba(255,255,255,.18)"}}}
+var timer;function soon(){clearTimeout(timer);timer=setTimeout(function(){apply();place()},60)}
+document.addEventListener("click",function(e){var p=panel();if(!p||!p.contains(e.target))return;
+var b=e.target.closest&&e.target.closest("button");if(!b||!/^[▾▸]/.test(b.textContent.trim()))return;
+setTimeout(function(){st[title(b)]=!open_(b);save();place()},80)},true);
+function start(){new MutationObserver(soon).observe(document.getElementById("root")||document.body,{childList:true,subtree:true});soon()}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+})();
+/* News wire: all of the site's news in the ticker, with category and source filters. */
+(function(){
+var COL={Exploited:"#b8ff4d",Cyber:"#ff6b9a",Legal:"#c792ff",Conflict:"#ff9f43",World:"#6cb6ff",Tech:"#39d0ff",Trade:"#ffd166"},KEY="argosWire",pref={cat:"All",src:"All"};
+try{pref=Object.assign(pref,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+function sv(){try{localStorage.setItem(KEY,JSON.stringify(pref))}catch(e){}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function host(u){try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return "other"}}
+function ok(u){return /^https?:\/\//i.test(u||"")}
+function j(u){return fetch(u).then(function(r){return r.ok?r.json():[]}).catch(function(){return[]})}
+var built=false;
+function build(){
+if(built)return;var tkw=document.querySelector(".tkw");if(!tkw||!tkw.firstElementChild||!tkw.querySelector("a"))return;built=true;
+var row=tkw.parentElement,items=[];
+[].forEach.call(tkw.querySelectorAll("a"),function(a){var b=a.querySelector("b");if(!b)return;var m=/(\d\d)-(\d\d)/.exec(b.textContent);
+items.push({d:m?"2026-"+m[1]+"-"+m[2]:"",c:"Exploited",h:a.textContent.replace(b.textContent,"").trim(),u:a.href,s:"CISA KEV"})});
+Promise.all([j("world_news.json"),j("legal_items.json"),j("wire_log.json")]).then(function(R){var LOG=R[2]&&R[2].items?R[2]:null;
+(R[0]||[]).forEach(function(x){if(x&&x.h)items.push({d:x.d,c:x.c||"World",h:x.h,u:x.u,s:host(x.u)})});
+(R[1]||[]).slice(0,25).forEach(function(x){if(x&&x.h)items.push({d:x.d,c:"Legal",h:x.h,u:x.u,s:host(x.u)})});
+if(LOG){items=Object.keys(LOG.items).map(function(k){var v=LOG.items[k];return{d:v.d,c:v.c,h:v.h,u:v.u,s:v.s||"other",f:v.f}})}
+var seen={};items=items.filter(function(x){var k=x.h.toLowerCase().slice(0,60);if(seen[k])return false;seen[k]=1;return true});
+items.sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:0});
+var bar=document.createElement("div");bar.id="argosWire";
+bar.innerHTML='<div class="aw-top"><button class="aw-p" type="button" aria-label="Pause or play the news wire">Pause</button><div class="aw-v"><div class="aw-t"></div></div></div><div class="aw-f"><span class="aw-l">News wire</span><span class="aw-c"></span><select class="aw-s" aria-label="Filter by source"></select><label class="aw-rw">Rewind <input class="aw-r" type="range" min="0" max="72" step="1" value="0" aria-label="Rewind the news wire by hours"><span class="aw-rl">Live</span></label><span class="aw-n"></span></div>';
+row.parentElement.insertBefore(bar,row);row.style.display="none";
+var rg=bar.querySelector(".aw-r"),rl=bar.querySelector(".aw-rl"),back=0;var t=bar.querySelector(".aw-t"),cw=bar.querySelector(".aw-c"),sel=bar.querySelector(".aw-s"),nn=bar.querySelector(".aw-n"),pb=bar.querySelector(".aw-p");
+function vis(){if(!back||!LOG)return items;var cut=new Date(Date.now()-back*36e5).toISOString();return items.filter(function(x){return !x.f||x.f<=cut})}
+function cats(){var V=vis(),o={All:V.length};V.forEach(function(x){o[x.c]=(o[x.c]||0)+1});return o}
+function render(){
+var cc=cats();if(!(pref.cat in cc))pref.cat="All";
+cw.innerHTML=Object.keys(cc).sort(function(a,b){return a=="All"?-1:b=="All"?1:cc[b]-cc[a]}).map(function(k){var on=k===pref.cat;return '<button type="button" class="aw-b'+(on?" on":"")+'" data-k="'+esc(k)+'" style="--c:'+(COL[k]||"#9aa7b4")+'">'+esc(k)+" "+cc[k]+"</button>"}).join("");
+var pool=vis().filter(function(x){return pref.cat==="All"||x.c===pref.cat}),sc={};pool.forEach(function(x){sc[x.s]=(sc[x.s]||0)+1});
+if(!(pref.src in sc))pref.src="All";
+sel.innerHTML='<option value="All">All sources ('+pool.length+")</option>"+Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]||(a<b?-1:1)}).map(function(k){return '<option value="'+esc(k)+'"'+(k===pref.src?" selected":"")+">"+esc(k)+" ("+sc[k]+")</option>"}).join("");
+var show=pool.filter(function(x){return pref.src==="All"||x.s===pref.src});
+nn.textContent=show.length+" shown";
+var h=show.map(function(x){var col=COL[x.c]||"#9aa7b4",lab=(x.c==="Exploited"?"EXPLOITED":x.c.toUpperCase())+" · "+(x.d||"").slice(5),tx=esc(x.h);
+return ok(x.u)?'<a href="'+esc(x.u)+'" target="_blank" rel="noopener noreferrer"><b style="color:'+col+'">'+esc(lab)+"</b>"+tx+"</a>":'<span><b style="color:'+col+'">'+esc(lab)+"</b>"+tx+"</span>"}).join("");
+t.innerHTML='<div class="aw-g">'+h+'</div><div class="aw-g" aria-hidden="true">'+h+"</div>";
+t.style.animationDuration=Math.max(30,show.length*4)+"s";
+if(!show.length)t.innerHTML='<div class="aw-g"><span>No items match this filter.</span></div>'}
+rg.addEventListener("input",function(){back=+rg.value;rl.textContent=back?"As of "+new Date(Date.now()-back*36e5).toLocaleString("en-US",{timeZone:"America/New_York",month:"short",day:"numeric",hour:"numeric"})+" ET ("+back+"h back)":"Live";render()});
+if(!LOG){rg.parentNode.style.display="none"}
+cw.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button[data-k]");if(!b)return;pref.cat=b.getAttribute("data-k");pref.src="All";sv();render()});
+sel.addEventListener("change",function(){pref.src=sel.value;sv();render()});
+pb.addEventListener("click",function(){var p=t.style.animationPlayState==="paused";t.style.animationPlayState=p?"running":"paused";pb.textContent=p?"Pause":"Play"});
+render()})}
+function go(){new MutationObserver(build).observe(document.getElementById("root")||document.body,{childList:true,subtree:true});build()}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
+})();
+/* Highlight the country that is open in the dossier. */
+(function(){
+var cur=null,curName="",lastClick=null,lastT=0;
+function dossierName(){var bs=document.querySelectorAll("#globe button"),n=null;
+for(var i=0;i<bs.length;i++){if(/^Close/.test(bs[i].textContent.trim())){var t=(bs[i].parentElement&&bs[i].parentElement.innerText)||"";if(/^COUNTRY INTELLIGENCE DOSSIER/i.test(t.trim())){var L=t.split("\n").map(function(x){return x.trim()}).filter(Boolean);n=(L[1]||"").replace(/[\uD83C][\uDDE6-\uDDFF]/g,"").trim();break}}}return n}
+function pathFor(name){var P=document.querySelectorAll("#globe svg path"),n=name.toLowerCase(),best=null;
+for(var i=0;i<P.length;i++){var t=P[i].querySelector("title");if(!t)continue;var x=t.textContent.split(":")[0].trim().toLowerCase();if(x===n){return P[i]}if(!best&&(x.indexOf(n)===0||n.indexOf(x)===0))best=P[i]}return best}
+function sync(){var n=dossierName();
+if(!n){if(cur){cur.classList.remove("argos-sel");cur=null;curName=""}return}
+if(n===curName&&cur&&cur.isConnected)return;
+if(cur)cur.classList.remove("argos-sel");
+var p=(lastClick&&Date.now()-lastT<3000&&lastClick.isConnected)?lastClick:null;
+if(!p||(p.querySelector("title")&&p.querySelector("title").textContent.split(":")[0].trim().toLowerCase().indexOf(n.toLowerCase().slice(0,4))!==0))p=pathFor(n);
+cur=p;curName=n;if(cur)cur.classList.add("argos-sel")}
+document.addEventListener("click",function(e){var p=e.target.closest&&e.target.closest("#globe svg path");if(p){lastClick=p;lastT=Date.now()}setTimeout(sync,150)},true);
+function go(){new MutationObserver(function(){clearTimeout(go.t);go.t=setTimeout(sync,80)}).observe(document.getElementById("root")||document.body,{childList:true,subtree:true})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
+})();
+/* Power grid filter: a layer-panel entry that opens the global grid explorer over the map. */
+(function(){
+var URL_="https://open-energy-transition.github.io/Awesome-Electrical-Grid-Mapping/";
+function panel(){return document.querySelector("#globe>div>div:nth-child(2)>div:nth-child(1)")}
+function ov(){var o=document.getElementById("argosGrid");if(o)return o;
+o=document.createElement("div");o.id="argosGrid";o.hidden=true;
+o.innerHTML='<div class="ag-h"><b>Global grid explorer</b><a href="'+URL_+'" target="_blank" rel="noopener noreferrer">Open in new tab</a><button type="button" aria-label="Close grid explorer">Close ✕</button></div><iframe title="Global grid explorer" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe><div class="ag-f">Open Energy Transition / MapYourGrid, CC0. Shows grid data coverage, not live status.</div>';
+o.querySelector("button").onclick=function(){set(false)};document.body.appendChild(o);return o}
+function set(on){var o=ov(),f=o.querySelector("iframe");o.hidden=!on;if(on&&!f.src)f.src=URL_;
+var b=document.getElementById("argosGridBtn2");if(b){b.setAttribute("aria-pressed",on?"true":"false");b.classList.toggle("on",on)}}
+function ensure(){var p=panel();if(!p||document.getElementById("argosGridBtn"))return;
+var w=document.createElement("div");w.id="argosGridBtn";w.style.order="9999";
+w.innerHTML='<button type="button" aria-pressed="false">⚡ POWER GRID · explorer</button>';
+w.firstChild.onclick=function(){set(document.getElementById("argosGrid")?document.getElementById("argosGrid").hidden:true)};
+w.firstChild.id="argosGridBtn2";p.appendChild(w)}
+function chk(){var p=panel();if(p&&!p.querySelector("#argosGridBtn"))ensure()}
+function start(){new MutationObserver(function(){setTimeout(chk,80)}).observe(document.getElementById("root")||document.body,{childList:true,subtree:true});chk()}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){var o=document.getElementById("argosGrid");if(o&&!o.hidden)set(false)}});
+})();

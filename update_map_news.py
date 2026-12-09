@@ -37,12 +37,17 @@ if(o&&o.layers&&Array.isArray(o.pts)){I.total=o.pts.length;if(back)o.pts=o.pts.f
 else if(o&&o.cc&&o.d0){if(back){o.d0=ad(o.d0,-back);for(var k in o.cc){var c=o.cc[k],it=c.it.filter(function(x){return x[0]>=back});c.tot=Math.max(0,c.tot-(c.it.length-it.length));it.forEach(function(x){x[0]-=back});c.t7=it.filter(function(x){return x[0]<=6}).length;c.it=it}}}
 }catch(e){}return o};
 document.addEventListener("DOMContentLoaded",function(){var b=document.createElement("div");b.id="argosRw";
-b.setAttribute("style","position:fixed;left:50%%;bottom:58px;transform:translateX(-50%%);z-index:99999;display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:14px;background:rgba(28,28,30,.82);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:#f5f7fa;font:12px -apple-system,system-ui,sans-serif;border:.5px solid rgba(255,255,255,.18);max-width:94vw");
+b.setAttribute("style","position:fixed;left:50%%;bottom:14px;transform:translateX(-50%%);z-index:99999;display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:14px;background:rgba(28,28,30,.82);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:#f5f7fa;font:12px -apple-system,system-ui,sans-serif;border:.5px solid rgba(255,255,255,.18);max-width:94vw");
 var lab=back?"Showing reports dated "+I.cut+" or earlier":"Latest ("+L+")";
 b.innerHTML='<b style="font-weight:600">Rewind</b><span style="opacity:.6">3 d</span><input id="argosRs" type="range" min="0" max="3" step="1" value="'+(3-back)+'" aria-label="Rewind the map by up to 72 hours" style="width:150px"><span style="opacity:.6">now</span><span id="argosRt" style="min-width:150px">'+lab+'</span><span title="Dated reports (conflict, unrest, quakes, alerts, ransomware, news) and country news move with the slider. Live layers such as flights, satellites and weather radar always show the latest snapshot." style="opacity:.6;cursor:help">&#9432;</span>';
 document.body.appendChild(b);var r=b.querySelector("#argosRs");r.addEventListener("change",function(){var v=3-(+r.value);location.hash=v?"back="+v:"";location.reload()})});
 })();</script>'''
 s=re.sub(r'/\*argos-rewind\*/<script>.*?</script>','',s,flags=re.S);s=re.sub(r'<script>/\*argos-rewind\*/.*?</script>','',s,flags=re.S)
 s=s.replace("<head>","<head>"+SHIM%pc["d0"],1) if "<head>" in s else s
+s=re.sub(r'<style id="argos-gui">.*?</style>','',s,flags=re.S);s=re.sub(r'<script id="argos-gui-js">.*?</script>','',s,flags=re.S)
+_g=os.path.join(H,"globe_gui.css")
+if os.path.exists(_g):s=s.replace("</head>",'<style id="argos-gui">'+open(_g,encoding="utf-8").read()+"</style></head>",1)
+_j=os.path.join(H,"globe_gui.js")
+if os.path.exists(_j):s=s.replace("</head>",'<script id="argos-gui-js">'+open(_j,encoding="utf-8").read()+"</script></head>",1)
 open(GP,"w",encoding="utf-8").write(s)
 print("merged",len(new),"items; raw",len(raw),"bytes; shim installed for",pc["d0"])
