@@ -16,7 +16,8 @@ for v in (load("kev.json",{}).get("vulnerabilities") or []):
     try:age=(today-dt.date.fromisoformat(d)).days
     except Exception:continue
     if age<=30:cands.append({"d":d,"c":"Exploited","h":"%s %s (%s)"%(v.get("vendorProject",""),v.get("product",""),v.get("cveID","")),"u":"https://nvd.nist.gov/vuln/detail/"+v.get("cveID",""),"s":"CISA KEV"})
-for x in load("world_news.json",[]):
+from country_aliases import is_noise
+for x in [y for y in load("world_news.json",[]) if not is_noise(y.get("h",""))]:
     if x.get("h"):cands.append({"d":x.get("d",""),"c":x.get("c") or "World","h":x["h"],"u":x.get("u",""),"s":x.get("u","").split("/")[2].replace("www.","") if x.get("u","").startswith("http") else ""})
 for x in load("legal_items.json",[])[:40]:
     if x.get("h"):cands.append({"d":x.get("d",""),"c":"Legal","h":x["h"],"u":x.get("u",""),"s":x.get("u","").split("/")[2].replace("www.","") if x.get("u","").startswith("http") else ""})

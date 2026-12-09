@@ -1,16 +1,21 @@
-import re,sys
-TOP=[("index.html","Home"),("globe.html","Map"),("news.html","News")]
-SUB=[("news.html","All news"),("stories.html","Threat stories"),("vulns.html","Cyber"),("conflicts.html","Conflicts"),("legal.html","Legal"),("trade.html","Trade"),("actors.html","Threat actors"),("cameras.html","Cameras"),("shipping.html","Shipping"),("grid.html","Grid explorer"),("traffic-cams.html","Live cams"),("country-news.html","By country"),("country-risk.html","Country risk"),("coverage.html","Coverage"),("news.html#data","Data")]
-def top(cur):return "<nav>"+"".join(f'<a href="{h}"'+(' aria-current="page"' if h==cur else "")+f">{t}</a>" for h,t in TOP)+"</nav>"
-def sub(cur):return '<div class="subnav" aria-label="News sections"><div>'+"".join(f'<a href="{h}"'+(' aria-current="page"' if h==cur else "")+f">{t}</a>" for h,t in SUB)+"</div></div>"
-PAGES={"index.html":("index.html",0),"landing_tpl.html":("index.html",0),"news.html":("news.html",1),"news_tpl.html":("news.html",1),"vulns.html":("news.html",1,"vulns.html"),"conflicts.html":("news.html",1,"conflicts.html"),"legal.html":("news.html",1,"legal.html"),"trade.html":("news.html",1,"trade.html"),"actors.html":("news.html",1,"actors.html"),"cameras.html":("news.html",1,"cameras.html"),"traffic-cams.html":("news.html",1,"traffic-cams.html"),"shipping.html":("news.html",1,"shipping.html"),"grid.html":("news.html",1,"grid.html"),"stories.html":("news.html",1,"stories.html"),"coverage.html":("news.html",1,"coverage.html"),"country-risk.html":("news.html",1,"country-risk.html")}
-for f,v in PAGES.items():
+"""Applies the shared main menu to every static page.
+The menu itself (groups, dropdowns, quick jump) lives in argos_nav.js, one list for all pages.
+This script only (1) puts a small fallback link row where the old navigation was, (2) removes the old
+second navigation bar, and (3) loads argos_nav.js right after the header. Safe to run repeatedly."""
+import re
+FALLBACK=[("index.html","Home"),("globe.html","Map"),("news.html","News"),("alerts.html","Alerts"),("status.html","Status")]
+PAGES=["index.html","landing_tpl.html","news.html","news_tpl.html","stories.html","vulns.html","conflicts.html","alerts.html","legal.html","markets.html","relations.html","cities.html","whatsnew.html","status.html","about.html","actors.html","cameras.html","traffic-cams.html","shipping.html","grid.html","coverage.html","country-risk.html","brief.html","brief_tpl.html"]
+SCRIPT='<script src="argos_nav.js"></script>'
+def holder(cur):
+    return '<div class="anav" id="anav">'+"".join(f'<a class="t" href="{h}"'+(' aria-current="page"' if h==cur else "")+f">{t}</a>" for h,t in FALLBACK)+"</div>"
+for f in PAGES:
     try:s=open(f,encoding="utf-8").read()
     except FileNotFoundError:continue
-    s=re.sub(r"<nav>.*?</nav>",lambda m:top(v[0]),s,count=1,flags=re.S)
+    s=s.replace(SCRIPT,"")
     s=re.sub(r'<div class="subnav".*?</div></div>',"",s,flags=re.S).replace("<!--SUBNAV-->","")
-    if v[1]:
-        cur=v[2] if len(v)>2 else ("news.html#data" if False else "news.html")
-        s=s.replace("</header>","</header>"+sub(cur),1)
+    h=holder(f)
+    s2=re.sub(r'<div class="anav" id="anav"[^>]*>.*?</div>',lambda m:h,s,count=1,flags=re.S)
+    if s2==s:s2=re.sub(r"<nav>.*?</nav>",lambda m:h,s,count=1,flags=re.S)
+    s=s2.replace("</header>","</header>"+SCRIPT,1)
     open(f,"w",encoding="utf-8").write(s)
 print("nav ok")

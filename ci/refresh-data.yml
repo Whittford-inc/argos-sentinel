@@ -1,0 +1,46 @@
+# Hourly data flow: refresh -> check -> publish.
+# Runs on GitHub's servers (open internet, so feeds a corporate network blocks still work).
+# Publishes generated data to the single-commit 'data' branch; code stays on main.
+name: Refresh data (hourly)
+
+on:
+  schedule:
+    - cron: "17 * * * *"      # every hour at :17 UTC
+  workflow_dispatch: {}        # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write              # needed to update the 'data' branch
+
+concurrency:
+  group: argos-data-refresh
+  cancel-in-progress: false    # never run two refreshes at once
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"     # the app itself uses only the standard library
+
+      - name: Restore previous data (history accumulates between runs)
+        run: python ci_data.py restore
+
+      - name: Refresh (every step is optional; failures are logged, never fatal)
+        run: python update_all.py
+
+      - name: Self-test and run summary
+        run: |
+          python selftest.py || echo "selftest reported problems (see above)"
+          { echo "### Argos data refresh"; echo '```json'; cat coverage_run.json; echo; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish to the data branch
+        run: python ci_data.py publish
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}

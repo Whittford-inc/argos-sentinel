@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Builds alerts.json from data Argos already holds. Offline, stdlib only, nothing is sent anywhere.
+Alert kinds:
+  surge   a country's conflict events in the last 24 h versus its daily average over the earlier days of conflicts_history.json
+  region  a 1-degree map cell (about 100 km, crossing borders) with a burst of events in the last 6 h versus its earlier rate
+  pair    a country pair whose event tone fell sharply versus the 30 days before (relations_matrix.json)
+Surge and region alerts need at least 3 earlier days of history; until then the file says the baseline is still building and raises none.
+Every alert states the numbers it rests on and carries the confidence mix of the underlying events."""
+import json,os,datetime as dt,collections
+H=os.path.dirname(os.path.abspath(__file__));P=lambda f:os.path.join(H,f)
+def load(f,d):
+    try:return json.load(open(P(f),encoding="utf-8"))
+    except Exception:return d
+HI=load("conflicts_history.json",None);MX=load("relations_matrix.json",None);IX=load("relations_index.json",{})
+out={"asof":dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"),"alerts":[],"notes":[]}
+A=out["alerts"]
+def lvl(x,a,b):return "high" if x>=b else "medium" if x>=a else "low"
+def mix(rows):
+    c=collections.Counter((r[6] or "?") for r in rows);n=max(1,len(rows))
+    rep=sum(1 for r in rows if (r[7] or 1)>1)
+    return "confidence H/M/L: %d/%d/%d; %d of %d reported more than once"%(c["H"],c["M"],c["L"],rep,len(rows))
+if HI and HI.get("r"):
+    R=HI["r"];now=max(r[2] for r in R);days=(now-min(r[2] for r in R))/1440
+    out["history_days"]=round(days,1)
+    if days<3:out["notes"].append("Conflict history covers %.1f days; surge and region alerts start once it covers 3 or more. It grows with every update."%days)
+    else:
+        d0=now-1440;base_days=max(1,(d0-min(r[2] for r in R))/1440)
+        cur=collections.defaultdict(list);old=collections.Counter()
+        for r in R:
+            cn=HI["c"][r[4]] or "Unknown"
+            if r[2]>d0:cur[cn].append(r)
+            else:old[cn]+=1
+        for cn,rows in cur.items():
+            if cn=="Unknown" or len(rows)<10:continue
+            avg=old[cn]/base_days;ratio=len(rows)/max(avg,1)
+            if ratio>=2:A.append({"id":"surge-%s-%s"%(cn,HI["asof"][:10]),"kind":"surge","level":lvl(ratio,2,4),"title":"%s: conflict events up %.1fx"%(cn,ratio),"detail":"%d events in the last 24 h versus about %.0f a day before (%.0f days of history). %s."%(len(rows),avg,base_days,mix(rows)),"countries":[cn],"t":HI["asof"]})
+        d6=now-360;cell_c=collections.defaultdict(list);cell_o=collections.Counter()
+        for r in R:
+            k=(int(r[0]//100),int(r[1]//100))
+            if r[2]>d6:cell_c[k].append(r)
+            else:cell_o[k]+=1
+        span6=max(1,(d6-min(r[2] for r in R))/360)
+        hot=[k for k,rows in cell_c.items() if len(rows)>=8 and len(rows)/max(cell_o[k]/span6,1)>=3]
+        seen=set()
+        for k in hot:   # merge touching hot cells into one burst
+            if k in seen:continue
+            comp=[];stack=[k];seen.add(k)
+            while stack:
+                x=stack.pop();comp.append(x)
+                for dx in(-1,0,1):
+                    for dy in(-1,0,1):
+                        y=(x[0]+dx,x[1]+dy)
+                        if y in hot and y not in seen:seen.add(y);stack.append(y)
+            rows=[r for c in comp for r in cell_c[c]];exp=sum(cell_o[c] for c in comp)/span6;ratio=len(rows)/max(exp,1)
+            cs=collections.Counter((HI["c"][r[4]] or "Unknown") for r in rows)
+            la=sum(r[0] for r in rows)/len(rows)/100;lo=sum(r[1] for r in rows)/len(rows)/100
+            A.append({"id":"region-%d_%d-%s"%(min(c[0] for c in comp),min(c[1] for c in comp),HI["asof"][:10]),"kind":"region","level":lvl(ratio,3,6),"title":"Burst near %.1f, %.1f (%s)"%(la,lo,", ".join(c for c,_ in cs.most_common(3))),"detail":"%d events in the last 6 h across %d touching 100 km cells versus about %.1f expected per 6 h. %s."%(len(rows),len(comp),exp,mix(rows)),"countries":[c for c in cs if c!="Unknown"],"lat":round(la,2),"lon":round(lo,2),"t":HI["asof"]})
+else:out["notes"].append("No conflicts_history.json yet; run update_all.py.")
+if MX and MX.get("rows"):
+    for r in MX["rows"]:
+        a,b,n,t,g,c,pt,pn=(list(r)+[None]*8)[:8]  # rows without a previous-period tone have fewer columns
+        if a==b or pt is None or n<300 or t-pt>-1.5:continue  # 300+ events and a 1.5-point tone drop keeps this to a few dozen real shifts
+        na=IX.get(a,{}).get("n",a);nb=IX.get(b,{}).get("n",b)
+        A.append({"id":"pair-%s-%s-%s"%(a,b,MX["asof"]),"kind":"pair","level":lvl(pt-t,1.5,3),"title":"%s toward %s: tone fell %.1f"%(na,nb,pt-t),"detail":"Average event tone %.1f over the last 30 days versus %.1f in the 30 days before, on %d events. Tone describes how news reports events, not government intent."%(t,pt,n),"countries":[na,nb],"t":MX["asof"]})
+else:out["notes"].append("No relations_matrix.json yet; run update_events.py to enable country-pair alerts.")
+HZ=load("hazards.json",None)
+if HZ:
+    cut=(dt.datetime.now(dt.timezone.utc)-dt.timedelta(hours=48)).strftime("%Y-%m-%d %H:%M")
+    for q in HZ.get("quakes",[]):
+        if q[2]>=6.0 and q[4]>=cut:A.append({"id":"quake-%s-%s"%(q[4],q[3][:20]),"kind":"hazard","level":"high" if q[2]>=7 else "medium","title":"Earthquake M%.1f: %s"%(q[2],q[3]),"detail":"Magnitude %.1f at %s UTC%s. Source: USGS. Automatic feed; check the USGS page for updates."%(q[2],q[4]," (tsunami flag set)" if q[7] else ""),"countries":[],"lat":q[0],"lon":q[1],"t":q[4]})
+    for g in HZ.get("gdacs",[]):
+        if g[1] in("orange","red") and (g[4] or "")[:16].replace("T"," ")>=cut:A.append({"id":"gdacs-%s-%s"%(g[4],g[2][:20]),"kind":"hazard","level":"high" if g[1]=="red" else "medium","title":"%s alert (%s): %s"%(g[1].title(),g[0],g[2]),"detail":"GDACS %s-level %s event in %s, from %s. Source: GDACS."%(g[1],g[0],g[3] or "unknown area",g[4]),"countries":[g[3]] if g[3] else [],"t":g[4]})
+else:out["notes"].append("No hazards.json yet (earthquakes and disasters); run update_hazards.py.")
+order={"high":0,"medium":1,"low":2};A.sort(key=lambda a:(order[a["level"]],a["title"]))
+tmp=P("alerts.json.tmp");json.dump(out,open(tmp,"w",encoding="utf-8"),ensure_ascii=False,separators=(",",":"));os.replace(tmp,P("alerts.json"))
+print("alerts:",len(A),"| notes:",len(out["notes"]))

@@ -119,15 +119,20 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"){var o=docum
 var DATA=null,loading=false,CC={};
 function load(cb){if(DATA)return cb();if(loading)return;loading=true;fetch("country_news_full.json").then(function(r){return r.ok?r.json():null}).then(function(d){DATA=d||{cc:{},cats:[]};
 (DATA.cats||[]).forEach(function(c){CC[c[0]]=[c[1],c[2]]});cb()}).catch(function(){DATA={cc:{},cats:[]};cb()})}
-function byName(n){n=n.toLowerCase();for(var k in DATA.cc)if(DATA.cc[k].n.toLowerCase()===n)return DATA.cc[k];return null}
+function byName(n){n=n.toLowerCase();for(var k in DATA.cc)if(DATA.cc[k].n.toLowerCase()===n){DATA.cc[k].iso=k;return DATA.cc[k]}return null}
+var LIVE={};function live(iso,cb){if(iso in LIVE)return cb(LIVE[iso]);fetch("country_news/"+iso+".json").then(function(r){return r.ok?r.json():null}).then(function(j){LIVE[iso]=j&&j.items?j:null;cb(LIVE[iso])}).catch(function(){LIVE[iso]=null;cb(null)})}
+function nu(u){return String(u||"").replace(/^https?:\/\//i,"").replace(/^www\./i,"").replace(/[?#].*$/,"").replace(/\/$/,"").toLowerCase()}
+function merged(rec,lv){if(!lv||!lv.items.length)return rec.it;var seen={},out=[];lv.items.forEach(function(x){var k=nu(x[2]);if(seen[k])return;seen[k]=1;out.push([x[0],x[4],x[3],x[1],x[2],x[5]])});rec.it.forEach(function(x){var k=nu(x[4]);if(seen[k])return;seen[k]=1;out.push(x)});out.sort(function(a,b){return a[0]<b[0]?1:a[0]>b[0]?-1:0});return out}
+function when(d){if(d.length>10){var t=new Date(d);if(!isNaN(t))return t.toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}return fmt(d)}
 function fmt(d){var p=d.split("-"),m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return m[+p[1]-1]+" "+(+p[2])}
 function link(u){u=String(u||"");if(!/^https?:\/\//i.test(u))u="https://"+u;try{var x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:""}catch(e){return ""}}
 function find(){var all=document.querySelectorAll("#globe div,#globe span");for(var i=0;i<all.length;i++){var e=all[i];if(e.children.length===0&&/^\s*RECENT NEWS ABOUT /i.test(e.textContent)&&e.textContent.length<90)return e}return null}
-function render(lab){var m=/RECENT NEWS ABOUT (.+?) ·/i.exec(lab.textContent);if(!m)return;var name=m[1].trim(),box=lab.parentElement;if(!box)return;
+function render(lab,lv0){var m=/RECENT NEWS ABOUT (.+?) ·/i.exec(lab.textContent);if(!m)return;var name=m[1].trim(),box=lab.parentElement;if(!box)return;
 var ex=document.getElementById("argosCN");if(ex&&ex.getAttribute("data-n")===name&&ex.parentElement===box)return;if(ex)ex.remove();
-var rec=byName(name);if(!rec||!rec.it.length)return;
+var rec0=byName(name);if(!rec0)return;if(lv0===undefined){live(rec0.iso,function(lv){render(lab,lv||null)});return}var rec={n:rec0.n,tot:rec0.tot,iso:rec0.iso,it:merged(rec0,lv0),lv:lv0};if(!rec.it.length)return;
 var w=document.createElement("div");w.id="argosCN";w.setAttribute("data-n",name);
-var h=document.createElement("div");h.className="cn-h";h.textContent="News about "+rec.n+": "+rec.it.length+" headlines kept of "+rec.tot+" in the archive. \u201cRelevant\u201d keeps stories that name the country, its people or its leaders. Dates only: the archive stores no time of day.";w.appendChild(h);
+var h=document.createElement("div");h.className="cn-h";h.textContent="News about "+rec.n+": "+rec.it.length+" headlines"+(rec.lv?" ("+rec.lv.items.length+" live with times, updated "+when(rec.lv.asof)+"; the rest from the 90-day archive, dates only)":" from the 90-day archive (capped; dates only)")+". \u201cRelevant\u201d keeps stories that name the country, its people or its leaders.";w.appendChild(h);
+var cl=document.createElement("a");cl.className="cn-cities";cl.href="cities.html?c="+encodeURIComponent(rec.iso);cl.target="_blank";cl.rel="noopener";cl.textContent="Where in "+rec.n+" is this coming from? Open the city view \u2192";w.appendChild(cl);
 var bar=document.createElement("div");bar.className="cn-b";var scope=rec.it.some(function(x){return x[5]})?"rel":"all",cur="all",lim=40;var list=document.createElement("div");list.className="cn-l";
 function pool(){return rec.it.filter(function(x){return scope==="all"||x[5]})}
 function bars(){bar.textContent="";var P=pool(),cnt={},nr=rec.it.filter(function(x){return x[5]}).length;P.forEach(function(x){cnt[x[1]]=(cnt[x[1]]||0)+1});
@@ -137,7 +142,7 @@ var sp=document.createElement("span");sp.className="cn-sp";bar.appendChild(sp);
 chip("All types",cur==="all",function(){cur="all";lim=40;bars();draw()});(DATA.cats||[]).forEach(function(c){if(cnt[c[0]])chip(c[1]+" "+cnt[c[0]],cur===c[0],function(){cur=c[0];lim=40;bars();draw()})})}
 w.appendChild(bar);w.appendChild(list);
 function draw(){list.textContent="";var rows=pool().filter(function(x){return cur==="all"||x[1]===cur});
-rows.slice(0,lim).forEach(function(x){var r=document.createElement("div");r.className="cn-r";var d=document.createElement("span");d.className="cn-d";d.textContent=fmt(x[0]);
+rows.slice(0,lim).forEach(function(x){var r=document.createElement("div");r.className="cn-r";var d=document.createElement("span");d.className="cn-d";d.textContent=when(x[0]);
 var c=document.createElement("span");c.className="cn-c";var ct=CC[x[1]]||["Other","#8a9aa8"];c.textContent=ct[0];c.style.color=ct[1];c.style.borderColor=ct[1];
 var u=link(x[4]),t=u?document.createElement("a"):document.createElement("span");t.className="cn-t";t.textContent=x[3];if(u){t.href=u;t.target="_blank";t.rel="noopener noreferrer"}
 var s=document.createElement("span");s.className="cn-s";s.textContent=x[2];r.appendChild(d);r.appendChild(c);r.appendChild(t);r.appendChild(s);list.appendChild(r)});
@@ -147,5 +152,30 @@ if(at&&at.parentElement===box&&at.nextSibling)box.insertBefore(w,at.nextSibling)
 function tick(){var lab=find();var ex=document.getElementById("argosCN");if(!lab){if(ex)ex.remove();return}load(function(){render(lab)})}
 var t;function soon(){clearTimeout(t);t=setTimeout(tick,120)}
 function start(){new MutationObserver(soon).observe(document.getElementById("root")||document.body,{childList:true,subtree:true});soon()}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+})();
+/* Country dossier: a handle to collapse the side panel so the whole globe is visible, and bring it back. */
+(function(){
+var btn=null,col=false,last=null;
+function find(){var a=document.querySelectorAll('body div[style*="position: fixed"]');for(var i=0;i<a.length;i++){var e=a[i];if(e.id!=="argosDsc"&&/^Country intelligence dossier/.test((e.textContent||"").trim()))return e}return null}
+function paint(p){
+ if(!btn){btn=document.createElement("button");btn.id="argosDsc";btn.type="button";
+  btn.setAttribute("style","position:fixed;z-index:100001;top:calc(var(--an-h,64px) + 12px);min-height:44px;min-width:44px;padding:8px 12px;border-radius:12px 0 0 12px;border:1px solid #2a3a48;border-right:0;background:#0c1218;color:#d7e1ea;font:600 13px -apple-system,system-ui,sans-serif;cursor:pointer;box-shadow:-6px 0 20px rgba(0,0,0,.5);transition:right .25s ease");
+  btn.addEventListener("click",function(){col=!col;var q=find();if(q)paint(q)});document.body.appendChild(btn)}
+ var w=p.getBoundingClientRect().width||Math.min(720,innerWidth);
+ p.style.transition="transform .25s ease";p.style.transform=col?"translateX(100%)":"";
+ var full=!col&&w>=innerWidth-8; /* phone: panel is full width, so float the handle over it */
+ btn.style.top=full?"auto":"calc(var(--an-h,64px) + 12px)";btn.style.bottom=full?"96px":"auto";
+ btn.style.borderRadius=full?"12px":"12px 0 0 12px";btn.style.borderRightWidth=full?"1px":"0";
+ btn.style.right=col?"0":full?"12px":w+"px";
+ btn.textContent=col?"◀ Dossier":"Hide ▶";
+ btn.setAttribute("aria-label",col?"Show country dossier":"Hide country dossier to see the globe");
+ btn.setAttribute("aria-expanded",String(!col))}
+function sync(){var p=find();
+ if(!p){if(btn){btn.remove();btn=null}col=false;last=null;return}
+ if(p!==last){last=p;col=false}
+ if(col){if(p.style.transform!=="translateX(100%)")paint(p)}else if(!btn||p.style.transform)paint(p);else{paint(p)}}
+var t;function soon(){clearTimeout(t);t=setTimeout(sync,80)}
+function start(){new MutationObserver(soon).observe(document.getElementById("root")||document.body,{childList:true,subtree:true});addEventListener("resize",soon);soon()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();

@@ -33,7 +33,8 @@ for x in json.load(open(P("legal_items.json"),encoding="utf-8")):
 # curated world and tech news (world_news.json). RULE: every item must carry a short summary (30 to 400 chars) and a country tag.
 SC={}
 bad=[]
-for x in json.load(open(P("world_news.json"),encoding="utf-8")):
+from country_aliases import is_noise
+for x in [y for y in json.load(open(P("world_news.json"),encoding="utf-8")) if not is_noise(y.get("h",""))]:
     if len((x.get("s") or "").strip())<30 or len(x["s"])>400 or not x.get("j"):bad.append(x.get("h","?"))
     j=x["j"];R.append([x["d"],x["c"],rg(j) if j!="Global / unassigned" else "Global / unassigned",j if j!="Global / unassigned" else "",x["h"],x["s"],x["u"]]);SC[(x["d"],x["c"],x["h"])]=x["sc"]
 if bad:raise SystemExit("world_news.json: summary missing/too short/too long or no country for: "+"; ".join(bad))
@@ -41,7 +42,7 @@ if bad:raise SystemExit("world_news.json: summary missing/too short/too long or 
 tr=json.load(open(P("trade.json"),encoding="utf-8"))
 for iso,x in tr["x"].items():
     n=tr["c"][iso][2];top=", ".join(tr["c"][b][2] for b,_ in x["p"][:3] if b in tr["c"])
-    R.append([str(tr["y"]),"Trade",rg(n),n,f"{n}: exports US${x['t']:.0f}B",f"Top partners: {top}. Goods exports, {tr['y']}.","trade.html"])
+    R.append([str(tr["y"]),"Trade",rg(n),n,f"{n}: exports US${x['t']:.0f}B",f"Top partners: {top}. Goods exports, {tr['y']}.","globe.html"])
 ah=open(P("actors.html"),encoding="utf-8").read();m=re.search(r"const D=(\[.*?\]);\n",ah,re.S) or re.search(r"const D=(\[.*?\])\s*;",ah,re.S)
 for a in (json.loads(m.group(1)) if m else []):
     R.append(["","Actor","Global / unassigned","",a[0],"Also known as: "+", ".join(a[1][:6]),"actors.html"])

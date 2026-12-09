@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Argos Sentinel · Relations</title><meta name="claude:search" content="Relations: compare two countries side by side with the news about each and the stories that involve both, and the tone of coverage of the pair in each side's own media."><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme:dark)"><link rel="stylesheet" href="apple.css"><script>const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>location.reload())</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230A0A0F%22/%3E%3Cpath%20d%3D%22M3%2016C7%2010%2011%208%2016%208s9%202%2013%208c-4%206-8%208-13%208S7%2022%203%2016Z%22%20fill%3D%22none%22%20stroke%3D%22%23F5F7FA%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%225%22%20fill%3D%22%230A84FF%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222%22%20fill%3D%22%230A0A0F%22/%3E%3C/svg%3E"><style>
+h2.sec{font:700 22px var(--font);letter-spacing:-.02em;margin:28px 0 8px}
+section[hidden],#empty[hidden]{display:none}
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.kv b{font:700 30px/1.1 var(--font);letter-spacing:-.03em}
+.up2{color:var(--red)}.dn2{color:var(--green)}.fl{color:var(--label2)}
+.spark{width:100%;height:34px;display:block;margin-top:6px}
+.pr{height:6px;border-radius:3px;background:var(--fill);margin:8px 0 2px;position:relative}.pr i{position:absolute;top:-2px;width:10px;height:10px;border-radius:50%;background:var(--tint);margin-left:-5px}
+.gauge{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--green),var(--yellow),var(--orange),var(--red));position:relative;margin:14px 0 8px}.gauge i{position:absolute;top:-5px;width:6px;height:24px;border-radius:3px;background:var(--label);margin-left:-3px}
+.lv{font:700 34px var(--font);letter-spacing:-.03em}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 12px;border-radius:99px;background:var(--fill);color:var(--label);font:500 14px var(--font);cursor:pointer;border:0}.chip[aria-pressed=true]{background:var(--tint);color:#fff}
+#ct td,#ct th,#st td,#st th{white-space:nowrap}#ct td.n,#st td.n{white-space:normal;min-width:180px}
+#ct svg{width:110px;height:26px;display:block}
+.ev a{color:var(--label);text-decoration:none;font-weight:500}.ev a:hover{text-decoration:underline}
+.col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}@media(max-width:900px){.col{grid-template-columns:1fr}}.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:6px 0 10px;background:var(--fill)}.bar i{display:block;height:100%}.tn{font:600 12px var(--font);padding:1px 8px;border-radius:99px;background:var(--fill)}.sw{border:0;background:var(--fill);border-radius:99px;min-height:34px;padding:6px 14px;font:600 16px var(--font);cursor:pointer;color:var(--label)}.ev2{margin:10px 0;padding-top:10px;border-top:1px solid var(--fill)}.ev2 a{color:var(--label);text-decoration:none;font-weight:500}.ev2 a:hover{text-decoration:underline}
+</style>
+</head><body>
+<header><a class="brand" href="index.html" aria-label="Argos Sentinel home"><b><span>Arg<svg class="eyeo" viewBox="0 5 32 22" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="16" r="5.8" fill="var(--tint)"/><circle cx="16" cy="16" r="2.3" fill="var(--bg)"/></svg>s</span><em>Sentinel</em></b></a><div class="anav" id="anav"><a class="t" href="index.html">Home</a><a class="t" href="globe.html">Map</a><a class="t" href="news.html">News</a><a class="t" href="alerts.html">Alerts</a><a class="t" href="status.html">Status</a></div></header><script src="argos_nav.js"></script>
+<main><h1 style="margin:8px 0">Relations</h1><p class="m" id="sub">Loading…</p>
+<div class="f"><select id="ra" aria-label="Country A"></select><button class="sw" id="rs" aria-label="Swap countries">⇄</button><select id="rb" aria-label="Country B"></select><select id="rw" aria-label="Window"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></div>
+<h2 class="sec" id="evh0">All countries: how they treat each other</h2><p class="m" id="evs">Loading event data…</p>
+<div class="f" id="evm"></div>
+<div class="card"><svg id="evc" viewBox="0 0 800 260" style="width:100%;height:auto;display:block" role="img" aria-label="Relationship over time from event data"></svg><div class="m" id="evr" style="min-height:20px"></div></div>
+<h3 class="sec" style="font-size:18px" id="evpt">Partners</h3><p class="m">Every country that Country A has recorded events with, last 30 days. Click a row to compare A with that country.</p><div class="card" style="padding:6px 16px;overflow-x:auto"><table id="evp"></table></div>
+<h3 class="sec" style="font-size:18px">Hot pairs worldwide</h3><p class="m">Across all countries, last 30 days versus the 30 days before (needs at least two weeks of downloaded history for the change columns).</p><div class="col" id="evhot"></div>
+<h2 class="sec" id="th">Tone of coverage</h2><p class="m" id="tn1"></p><div class="k" id="tk"></div>
+<h2 class="sec">Change over time</h2><p class="m" id="ct1"></p><div class="f" id="cf"></div><div class="card"><svg id="cs" viewBox="0 0 800 260" style="width:100%;height:auto;display:block" role="img" aria-label="Tone over time"></svg><div class="m" id="cr" style="min-height:20px"></div></div>
+<h2 class="sec">Tracked pairs</h2><p class="m">Every pair that has been downloaded, ranked by how much the pair's tone moved in the last week. Click a row to open it.</p><div class="card" style="padding:6px 16px"><table id="tp"></table></div>
+<h2 class="sec">Side by side</h2><p class="m" id="sn"></p><div class="col" id="cols"></div>
+<div id="arts"></div>
+<p class="m">How to read this: tone is automatic. The charts use GDELT's average tone score (about -10 hostile to +10 friendly) for news coverage; it measures how media write, not what governments intend. The columns use Argos's own items, tagged by the local Llama model when it has run and by a simple keyword estimate otherwise (each item says which). A story names both countries when the model lists both, or when both appear by name or common alias in its text; ambiguous names such as Jordan and Georgia are matched only through the model or the curated country tag. Headline-level tagging can be wrong, and absence of a story here does not mean nothing happened.</p>
+<footer class="foot"><svg class="lg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="5.5" fill="var(--tint)"/></svg><span><b>Argos Sentinel</b> · named for Argos Panoptes, the watchman with a hundred eyes. Built from open-source signals.</span></footer>
+<script>
+const $=i=>document.getElementById(i),h=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const J=u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>null);
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const esc=/strike|attack|sanction|threat|missile|drone|retaliat|warn|tension|seiz|expel|ban(ned|s)?\b|tariff|clash|bomb|invad|escalat|hostil|blockade|embargo|ultimatum|accus/i,coo=/talks?\b|deal\b|agreement|ceasefire|summit|negotiat|\baid\b|visit|cooperat|accord|restor|release[sd]?\b|dialogue|peace|truce|alliance|partnership|welcom|reopen/i;
+const neg=/kill|dead|death|attack|war\b|crisis|threat|fear|collaps|bomb|strike|sanction|hostage|casualt|wound|terror|clash|seiz|violen/i,pos=/peace|deal\b|agree|ceasefire|growth|recover|welcom|release[sd]?\b|aid\b|restor|win|breakthrough|cooperat|talks/i;
+const kwTone=t=>{const n=neg.test(t),p=pos.test(t);return n&&!p?"negative":p&&!n?"positive":"neutral"},kwRel=t=>{const e=esc.test(t),c=coo.test(t);return e&&!c?"escalation":c&&!e?"cooperation":"neutral"};
+const avg=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const TC={negative:"var(--red)",positive:"var(--green)",neutral:"var(--label2)"};
+const spark=a=>{if(a.length<2)return"";const lo=Math.min(...a),hi=Math.max(...a),r=hi-lo||1;return `<svg class="spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polyline points="${a.map((v,i)=>(i/(a.length-1)*100).toFixed(1)+","+(28-(v-lo)/r*26).toFixed(1)).join(" ")}" fill="none" stroke="var(--tint)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`};
+Promise.all([J("news_data.json"),J("llm_news.json"),J("relations_index.json"),J("relations_data.json")]).then(([N,LN0,IX,RD])=>{
+ if(!N||!IX){$("sub").textContent="Needs news_data.json and relations_index.json (run update_all.py).";return}
+ const LN=(LN0&&LN0.rows)||{},rows=N.rows.filter(r=>!["Actor","Trade"].includes(r[1])),now=Date.parse(N.built||new Date().toISOString().slice(0,10));
+ const ids=Object.keys(IX).sort((a,b)=>IX[a].n.localeCompare(IX[b].n)),byName={};ids.forEach(i=>byName[IX[i].n.toLowerCase()]=i);
+ const opt=i=>`<option value="${i}">${h(IX[i].n)}</option>`;$("ra").innerHTML=ids.map(opt).join("");$("rb").innerHTML=ids.map(opt).join("");
+ const q=new URLSearchParams(location.search);$("ra").value=q.get("a")||LS.get("rel_a")||"US";$("rb").value=q.get("b")||LS.get("rel_b")||"IR";
+ const rxOf=iso=>{const w=(IX[iso].al||[]).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));return w.length?new RegExp("(?<![A-Za-z])("+w.join("|")+")(?![A-Za-z])","i"):null};
+
+ const COL={a:"#0a84ff",b:"#ff9f0a",pair:"#8e8e93",pair_a_media:"#30d158",pair_b_media:"#ff375f",gap:"#af52de"};
+ let on=new Set(["pair_a_media","pair_b_media"]),rng=90;
+ const sgrp=(P,flip)=>{const S=P?P.series||{}:{},g=k=>S[flip?({a:"b",b:"a",pair_a_media:"pair_b_media",pair_b_media:"pair_a_media"}[k]||k):k]||[];return g};
+ const chart=(A,B,P,flip)=>{const nm=i=>IX[i].n,g=sgrp(P,flip);
+  const names={a:nm(A)+" coverage",b:nm(B)+" coverage",pair:"Both together",pair_a_media:"Pair in "+nm(A)+" media",pair_b_media:"Pair in "+nm(B)+" media",gap:"Gap ("+nm(A)+" media minus "+nm(B)+" media)"};
+  const m={};for(const k of ["a","b","pair","pair_a_media","pair_b_media"])m[k]=Object.fromEntries(g(k));
+  m.gap={};for(const d in m.pair_a_media)if(d in m.pair_b_media)m.gap[d]=+(m.pair_a_media[d]-m.pair_b_media[d]).toFixed(2);
+  $("cf").innerHTML=Object.keys(names).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${on.has(k)}" style="${on.has(k)?"background:"+COL[k]:""}">${h(names[k])}</button>`).join("")+`<select id="cw" aria-label="Range"><option value="30">30 days</option><option value="90">90 days</option><option value="9999">All history</option></select>`;$("cw").value=String(rng);
+  $("cf").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;on.has(k)?on.delete(k):on.add(k);chart(A,B,P,flip)};$("cw").onchange=e=>{rng=+e.target.value;chart(A,B,P,flip)};
+  const all=[...new Set(Object.values(m).flatMap(o=>Object.keys(o)))].sort();const svg=$("cs");
+  if(!P||all.length<3){svg.innerHTML="";$("cr").textContent="";$("ct1").innerHTML=P?"Not enough days downloaded yet.":"No downloaded history for this pair yet. Once update_relations.py has run for it, every later run adds days, so the line keeps growing past the 3 months GDELT offers.";return}
+  const last=Date.parse(all[all.length-1]),ds=all.filter(d=>Date.parse(d)>=last-rng*864e5);
+  const keys=[...on].filter(k=>Object.keys(m[k]).length>1);let lo=1e9,hi=-1e9;keys.forEach(k=>ds.forEach(d=>{if(d in m[k]){lo=Math.min(lo,m[k][d]);hi=Math.max(hi,m[k][d])}}));if(!keys.length||lo>hi){svg.innerHTML="";$("cr").textContent="Pick at least one line.";return}
+  lo=Math.min(lo,0);hi=Math.max(hi,0);const pad=(hi-lo)*.08||1;lo-=pad;hi+=pad;const W=800,Ht=260,L=44,R=10,T=10,Bt=26,x=i=>L+i/(ds.length-1||1)*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(Ht-T-Bt);
+  let o=`<line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--label2)" stroke-dasharray="4 4" opacity=".5"/>`;
+  for(let t=Math.ceil(lo);t<=hi;t+=Math.max(1,Math.round((hi-lo)/5)))o+=`<text x="${L-6}" y="${y(t)+4}" text-anchor="end" font-size="11" fill="var(--label2)">${t}</text>`;
+  [0,Math.floor((ds.length-1)/2),ds.length-1].forEach(i=>{o+=`<text x="${x(i)}" y="${Ht-6}" text-anchor="${i===0?"start":i===ds.length-1?"end":"middle"}" font-size="11" fill="var(--label2)">${ds[i]}</text>`});
+  keys.forEach(k=>{const pts=ds.map((d,i)=>d in m[k]?x(i).toFixed(1)+","+y(m[k][d]).toFixed(1):null);let seg=[],cur=[];pts.forEach(q=>{if(q)cur.push(q);else if(cur.length){seg.push(cur);cur=[]}});if(cur.length)seg.push(cur);seg.forEach(sg=>o+=`<polyline points="${sg.join(" ")}" fill="none" stroke="${COL[k]}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"${k==="gap"?' stroke-dasharray="6 3"':""}/>`)});
+  o+=`<line id="cx" x1="0" x2="0" y1="${T}" y2="${Ht-Bt}" stroke="var(--label2)" opacity="0"/>`;svg.innerHTML=o;
+  svg.onmousemove=e=>{const r=svg.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width*W,i=Math.max(0,Math.min(ds.length-1,Math.round((fx-L)/(W-L-R)*(ds.length-1)))),d=ds[i],c=$("cx");c.setAttribute("x1",x(i));c.setAttribute("x2",x(i));c.setAttribute("opacity",".6");$("cr").innerHTML=`<b>${h(d)}</b> · `+keys.map(k=>`<span style="color:${COL[k]}">●</span> ${h(names[k])}: ${d in m[k]?(m[k][d]>0?"+":"")+m[k][d]:"–"}`).join(" · ")};
+  const first=ds.find(d=>"pair_a_media" in m&&d in m.pair_a_media),lastd=[...ds].reverse().find(d=>d in m.pair_a_media);
+  const dl=k=>{const f=ds.find(d=>d in m[k]),l=[...ds].reverse().find(d=>d in m[k]);return f&&l&&f!==l?m[k][l]-m[k][f]:null};
+  const parts=["pair_a_media","pair_b_media","pair"].map(k=>{const v=dl(k);return v==null?null:`${names[k]} <b>${v>0?"+":""}${v.toFixed(1)}</b>`}).filter(Boolean);
+  $("ct1").innerHTML=`Daily average tone, ${h(ds[0])} to ${h(ds[ds.length-1])}. Change over this range: ${parts.join(" · ")||"not enough data"}. Hover the chart for exact values; the purple gap line shows how far apart the two countries' media are on this relationship.`};
+ const movers=()=>{const rows=[];for(const [key,P] of Object.entries((RD&&RD.pairs)||{})){const [a,b]=key.split("-");if(!IX[a]||!IX[b])continue;const S=P.series||{};const w=k=>{const v=(S[k]||[]).map(x=>x[1]);return v.length>=3?{n:avg(v.slice(-7)),p:v.length>=14?avg(v.slice(-14,-7)):null}:null};const ma=w("pair_a_media"),mb=w("pair_b_media"),pp=w("pair");rows.push({key,a,b,ma,mb,pp,mv:Math.max(...[ma,mb,pp].map(x=>x&&x.p!=null?Math.abs(x.n-x.p):0))})}
+  rows.sort((p,q)=>q.mv-p.mv);const f=x=>x?`${x.n>0?"+":""}${x.n.toFixed(1)}${x.p!=null?` <span class="m" style="color:${x.n-x.p<0?"var(--red)":"var(--green)"}">(${x.n-x.p>0?"+":""}${(x.n-x.p).toFixed(1)})</span>`:""}`:"–";
+  $("tp").innerHTML=rows.length?"<tr><th>Pair</th><th>Tone in A's media</th><th>Tone in B's media</th><th>Both together</th></tr>"+rows.map(r=>`<tr data-a="${r.a}" data-b="${r.b}" style="cursor:pointer"><td><b>${h(IX[r.a].n)} ⇄ ${h(IX[r.b].n)}</b></td><td>${f(r.ma)}</td><td>${f(r.mb)}</td><td>${f(r.pp)}</td></tr>`).join(""):'<tr><td class="m">No pairs downloaded yet. update_relations.py fills this in from the pairs in relations_watch.json.</td></tr>';
+  $("tp").onclick=e=>{const t=e.target.closest("tr[data-a]");if(!t)return;$("ra").value=t.dataset.a;$("rb").value=t.dataset.b;draw();scrollTo({top:0,behavior:"smooth"})}};
+ const draw=()=>{const A=$("ra").value,B=$("rb").value,days=+$("rw").value;LS.set("rel_a",A);LS.set("rel_b",B);try{window.evRender&&evRender(A,B)}catch(e){}
+  const rA=rxOf(A),rB=rxOf(B),cut=now-days*864e5,nm=i=>IX[i].n;
+  const has=(r,iso,rx)=>{const l=LN[r[7]];if(l&&l.cc&&l.cc.length)return l.cc.includes(iso);return byName[String(r[3]).toLowerCase()]===iso||(rx&&rx.test(r[4]+" "+r[5]))};
+  const tag=r=>{const l=LN[r[7]];return l&&l.tone?{t:l.tone,rel:l.rel,src:"Llama",noise:l.noise}:{t:kwTone(r[4]+" "+r[5]),rel:kwRel(r[4]+" "+r[5]),src:"keywords"}};
+  const L={a:[],ab:[],b:[]};
+  if(A!==B)for(const r of rows){if(!r[0]||Date.parse(r[0])<cut)continue;const x=tag(r);if(x.noise)continue;const a=has(r,A,rA),b=has(r,B,rB);if(a&&b)L.ab.push([r,x]);else if(a)L.a.push([r,x]);else if(b)L.b.push([r,x])}
+  for(const k in L)L[k].sort((p,q)=>q[0][9]-p[0][9]||q[0][0].localeCompare(p[0][0]));
+  // GDELT tone series for this pair (either key order)
+  let P=RD&&RD.pairs&&(RD.pairs[A+"-"+B]||null),flip=false;if(!P&&RD&&RD.pairs&&RD.pairs[B+"-"+A]){P=RD.pairs[B+"-"+A];flip=true}
+  const S=P?P.series||{}:{},g=k=>S[flip?({a:"b",b:"a",pair_a_media:"pair_b_media",pair_b_media:"pair_a_media"}[k]||k):k]||null;
+  const cards=[["a",nm(A)+" coverage"],["b",nm(B)+" coverage"],["pair","Both together"],["pair_a_media","The pair in "+nm(A)+"'s media"],["pair_b_media","The pair in "+nm(B)+"'s media"]];
+  const avg=a=>a.reduce((s,v)=>s+v,0)/a.length;
+  $("tk").innerHTML=cards.map(([k,t])=>{const s=g(k);if(!s||s.length<3)return `<div class="card"><div class="m">${h(t)}</div><b style="font:700 22px var(--font)">–</b><div class="m">not downloaded</div></div>`;const v=s.map(x=>x[1]),w=v.slice(-7),pw=v.slice(-14,-7),m=avg(w),d=pw.length?m-avg(pw):null;return `<div class="card"><div class="m">${h(t)}</div><div class="kv"><b style="font:700 30px/1.1 var(--font)">${m>0?"+":""}${m.toFixed(1)}</b><span class="m" style="color:${d==null?"inherit":d<0?"var(--red)":"var(--green)"}">${d==null?"":(d>0?"+":"")+d.toFixed(1)+" vs prior week"}</span></div>${spark(v)}<div class="m">7-day average, ${h(s[0][0])} to ${h(s[s.length-1][0])}</div></div>`}).join("");
+  $("tn1").innerHTML=P?`GDELT news-tone averages, downloaded ${h(String(P.asof||"").slice(0,10))}. Compare the last two cards: they show the same pair seen through each country's own media. Lower means more negative.`:`No downloaded tone for ${h(nm(A))} and ${h(nm(B))} yet. update_relations.py fetches the pairs listed in relations_watch.json (add [“${h(A)}”,“${h(B)}”] there) on a network that can reach GDELT.`;
+  const tn=l=>{const c={negative:0,neutral:0,positive:0};l.forEach(x=>c[x[1].t]++);const n=l.length||1;return `<div class="bar" title="negative / neutral / positive"><i style="width:${c.negative/n*100}%;background:var(--red)"></i><i style="width:${c.neutral/n*100}%;background:var(--label2);opacity:.35"></i><i style="width:${c.positive/n*100}%;background:var(--green)"></i></div><div class="m">${c.negative} negative · ${c.neutral} neutral · ${c.positive} positive</div>`};
+  const item=([r,x])=>`<div class="ev2"><div class="m">${h(r[0])} · <span class="tag">${h(r[1])}</span> <span class="tn" style="color:${TC[x.t]}" title="Tone by ${x.src}">${h(x.t)}</span>${x.rel!=="neutral"?` <span class="tn" title="Implication for relations, by ${x.src}">${h(x.rel)}</span>`:""}</div>${(()=>{const l=String(r[6]||""),e=/^https?:\/\//.test(l),hr=e||/^[\w.\-]+\.html(#\w+)?$/.test(l)?l:"news.html";return `<a href="${h(hr)}"${e?' target="_blank" rel="noopener noreferrer"':""}>${h(r[4])}</a>`})()}</div>`;
+  const col=(t,l,more)=>`<div class="card"><h2>${h(t)}</h2><div class="m">${l.length} item${l.length===1?"":"s"}</div>${tn(l)}${more||""}${l.slice(0,15).map(item).join("")||'<p class="m">Nothing in this window.</p>'}</div>`;
+  const ab=L.ab,esn=ab.filter(x=>x[1].rel==="escalation").length,con=ab.filter(x=>x[1].rel==="cooperation").length;
+  const tens=ab.length?`<div class="m">Relations signal in these stories: <b>${esn}</b> escalation, <b>${con}</b> cooperation, ${ab.length-esn-con} neutral${ab.length?`. Net ${esn-con>0?"toward tension":esn-con<0?"toward cooperation":"balanced"}.`:""}</div>`:"";
+  $("cols").innerHTML=A===B?'<div class="card"><p class="m">Pick two different countries.</p></div>':col(nm(A)+" only",L.a)+col("Both: "+nm(A)+" and "+nm(B),ab,tens)+col(nm(B)+" only",L.b);
+  const llm=Object.keys(LN).length;$("sn").textContent=`${L.a.length+L.ab.length+L.b.length} items in this window from Argos's own feeds. Tagging: ${llm?"local Llama where available, keyword estimate otherwise":"keyword estimate only (the local Llama model has not tagged items yet)"}.`;
+  chart(A,B,P,flip);movers();
+  const ar=(P&&P.arts)||[];$("arts").innerHTML=ar.length?`<h2 class="sec">Recent headlines naming both</h2><div class="card">${ar.slice(0,20).map(a=>`<div class="ev2"><div class="m">${h(String(a[0]).slice(0,8).replace(/(\d{4})(\d\d)(\d\d)/,"$1-$2-$3"))} · ${h(a[3])}${a[4]?" · "+h(a[4]):""}</div><a href="${h(a[2])}" target="_blank" rel="noopener noreferrer">${h(a[1])}</a></div>`).join("")}</div>`:"";
+  $("sub").textContent=A===B?"":`${nm(A)} and ${nm(B)}: how each is covered, and what is said about both.`;
+ };
+ $("ra").onchange=draw;$("rb").onchange=draw;$("rw").onchange=draw;$("rs").onclick=()=>{const t=$("ra").value;$("ra").value=$("rb").value;$("rb").value=t;draw()};draw();
+});
+</script>
+<script>
+(()=>{
+const MET={tone:{n:"Tone",i:1,d:"Average tone of the news about events, about -10 hostile to +10 friendly"},gold:{n:"Goldstein",i:2,d:"Goldstein scale of the events, negative is conflict, positive is cooperation"},conf:{n:"Conflict share %",i:3,d:"Share of events that are material or verbal conflict"},ev:{n:"Volume",i:0,d:"Number of events recorded"}};
+let met="tone",IX=null,M=null,cache={},cur=[null,null],ready=null;
+const nm=i=>IX&&IX[i]?IX[i].n:i;
+const f1=v=>v==null?"–":(v>0?"+":"")+v.toFixed(1);
+const agg=(cells,from,to)=>{let n=0,t=0,g=0,c=0;for(let k=from;k<to;k++){const x=cells[k];if(!x)continue;n+=x[0];t+=x[1]*x[0];g+=x[2]*x[0];c+=x[3]*x[0]}return n?{n,tone:t/n,gold:g/n,conf:c/n}:null};
+const load=iso=>cache[iso]!==undefined?Promise.resolve(cache[iso]):J("relations_by_country/"+iso+".json").then(d=>cache[iso]=d);
+const init=()=>ready||(ready=Promise.all([J("relations_index.json"),J("relations_matrix.json")]).then(([a,b])=>{IX=a;M=b;hot();$("evm").innerHTML=Object.keys(MET).map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k===met}" title="${h(MET[k].d)}">${MET[k].n}</button>`).join("");$("evm").onclick=e=>{const b=e.target.closest("button");if(!b)return;met=b.dataset.k;[...$("evm").children].forEach(c=>c.setAttribute("aria-pressed",c.dataset.k===met));render()}}));
+const go=(a,b)=>{$("ra").value=a;$("rb").value=b;$("ra").onchange()};
+function hot(){const box=$("evhot");if(!M||!M.rows||!M.rows.length){box.innerHTML='<div class="card m">No event data yet. Run update_all.py once on a network that can reach data.gdeltproject.org.</div>';return}
+ const R=M.rows.map(r=>({a:r[0],b:r[1],n:r[2],t:r[3],g:r[4],c:r[5],p:r[6],pn:r[7]})).filter(r=>r.a!==r.b&&IX[r.a]&&IX[r.b]);
+ const L=[["Most hostile",R.filter(r=>r.n>=100).sort((x,y)=>x.t-y.t),r=>f1(r.t)+" tone"],["Biggest deterioration",R.filter(r=>r.p!=null&&r.n>=100).map(r=>({...r,d:r.t-r.p})).sort((x,y)=>x.d-y.d),r=>f1(r.d)+" vs prior"],["Biggest improvement",R.filter(r=>r.p!=null&&r.n>=100).map(r=>({...r,d:r.t-r.p})).sort((x,y)=>y.d-x.d),r=>f1(r.d)+" vs prior"]];
+ box.innerHTML=L.map(([t,rs,fm])=>`<div class="card"><b>${t}</b>${rs.slice(0,8).map(r=>`<div class="kv" style="margin-top:8px;cursor:pointer" data-a="${r.a}" data-b="${r.b}"><span>${h(nm(r.a))} → ${h(nm(r.b))}</span><span class="m">${fm(r)}</span></div>`).join("")||'<div class="m" style="margin-top:8px">Not enough history yet.</div>'}</div>`).join("");
+ box.onclick=e=>{const t=e.target.closest("[data-a]");if(t){go(t.dataset.a,t.dataset.b);scrollTo({top:0,behavior:"smooth"})}}}
+function smooth(cells,w){return cells.map((_,i)=>agg(cells,Math.max(0,i-w+1),i+1))}
+function val(x,k){return x==null?null:k==="ev"?x.n/1:x[k]}
+function chart(d,A,B){const svg=$("evc"),p=d.p[B];if(!p){svg.innerHTML="";$("evr").textContent=nm(A)+" and "+nm(B)+" have too few recorded events together to chart (the minimum is 10 in total).";return}
+ const k=met,ds=d.dates,sab=smooth(p.ab,7).map(x=>val(x,k)),sba=smooth(p.ba,7).map(x=>val(x,k));
+ const all=[...sab,...sba].filter(v=>v!=null);if(all.length<3){svg.innerHTML="";$("evr").textContent="Not enough days yet.";return}
+ let lo=Math.min(...all,k==="ev"||k==="conf"?0:0),hi=Math.max(...all,0);const pad=(hi-lo)*.08||1;lo-=pad;hi+=pad;const W=800,Ht=260,L=44,R=10,T=10,Bt=26,x=i=>L+i/(ds.length-1||1)*(W-L-R),y=v=>T+(hi-v)/(hi-lo)*(Ht-T-Bt);
+ let o=`<line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--label2)" stroke-dasharray="4 4" opacity=".5"/>`;
+ const st=Math.max(1,(hi-lo)/5);for(let t=Math.ceil(lo);t<=hi;t+=Math.max(1,Math.round(st)))o+=`<text x="${L-6}" y="${y(t)+4}" text-anchor="end" font-size="11" fill="var(--label2)">${t}</text>`;
+ [0,Math.floor((ds.length-1)/2),ds.length-1].forEach(i=>{o+=`<text x="${x(i)}" y="${Ht-6}" text-anchor="${i===0?"start":i===ds.length-1?"end":"middle"}" font-size="11" fill="var(--label2)">${ds[i]}</text>`});
+ const line=(v,c)=>{let seg=[],cu=[];v.forEach((q,i)=>{if(q==null){if(cu.length)seg.push(cu);cu=[]}else cu.push(x(i).toFixed(1)+","+y(q).toFixed(1))});if(cu.length)seg.push(cu);return seg.map(s=>`<polyline points="${s.join(" ")}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linejoin="round"/>`).join("")};
+ o+=line(sab,"#0a84ff")+line(sba,"#ff9f0a")+`<line id="evx" x1="0" x2="0" y1="${T}" y2="${Ht-Bt}" stroke="var(--label2)" opacity="0"/>`;svg.innerHTML=o;
+ const rd=$("evr"),base=`<span style="color:#0a84ff">●</span> ${h(nm(A))} toward ${h(nm(B))} &nbsp; <span style="color:#ff9f0a">●</span> ${h(nm(B))} toward ${h(nm(A))} &nbsp; `;rd.innerHTML=base+"Hover for values.";
+ svg.onmousemove=e=>{const r=svg.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width*W,i=Math.max(0,Math.min(ds.length-1,Math.round((fx-L)/(W-L-R)*(ds.length-1)))),c=$("evx");c.setAttribute("x1",x(i));c.setAttribute("x2",x(i));c.setAttribute("opacity",".6");rd.innerHTML=base+h(ds[i])+": "+(sab[i]==null?"–":sab[i].toFixed(1))+" / "+(sba[i]==null?"–":sba[i].toFixed(1))};
+ svg.onmouseleave=()=>{$("evx")&&$("evx").setAttribute("opacity","0")}}
+function table(d,A){const n=d.dates.length,w=Math.min(30,n),pw=Math.min(30,Math.max(0,n-w)),rows=[];
+ for(const o in d.p){const p=d.p[o];if(!IX[o])continue;const ab=agg(p.ab,n-w,n),ba=agg(p.ba,n-w,n);const tot=(ab?ab.n:0)+(ba?ba.n:0);if(tot<5)continue;
+  const both=agg(p.ab.map((c,i)=>{const e=p.ba[i];return c&&e?[c[0]+e[0],(c[1]*c[0]+e[1]*e[0])/(c[0]+e[0]),(c[2]*c[0]+e[2]*e[0])/(c[0]+e[0]),(c[3]*c[0]+e[3]*e[0])/(c[0]+e[0])]:c||e}),n-w,n);
+  const pb=pw>=14?agg(p.ab.map((c,i)=>{const e=p.ba[i];return c&&e?[c[0]+e[0],(c[1]*c[0]+e[1]*e[0])/(c[0]+e[0]),0,0]:c||e}),n-w-pw,n-w):null;
+  rows.push({o,tot,ab,ba,both,d:both&&pb?both.tone-pb.tone:null})}
+ rows.sort((a,b)=>b.tot-a.tot);
+ $("evpt").textContent="Partners of "+nm(A);
+ $("evp").innerHTML=rows.length?"<tr><th>Country</th><th>Events</th><th>"+h(nm(A))+" toward them</th><th>Them toward "+h(nm(A))+"</th><th>Goldstein</th><th>Conflict %</th><th>Tone change</th></tr>"+rows.slice(0,60).map(r=>`<tr data-b="${r.o}" style="cursor:pointer"><td><b>${h(nm(r.o))}</b></td><td>${r.tot}</td><td>${f1(r.ab&&r.ab.tone)}</td><td>${f1(r.ba&&r.ba.tone)}</td><td>${f1(r.both&&r.both.gold)}</td><td>${r.both?Math.round(r.both.conf):"–"}</td><td style="color:${r.d==null?"inherit":r.d<0?"var(--red)":"var(--green)"}">${f1(r.d)}</td></tr>`).join(""):"<tr><td>No partners with enough events yet.</td></tr>";
+ $("evp").onclick=e=>{const t=e.target.closest("tr[data-b]");if(t)go(A,t.dataset.b)}}
+async function render(){await init();const [A,B]=cur;if(!A)return;const d=await load(A);
+ if(!d){$("evs").textContent="No event data for "+nm(A)+" yet. Run update_all.py once on a network that can reach data.gdeltproject.org; every later run adds more days.";$("evc").innerHTML="";$("evp").innerHTML="";$("evr").textContent="";return}
+ $("evs").textContent="Source: GDELT daily event files, "+d.dates[0]+" to "+d.dates[d.dates.length-1]+" ("+d.dates.length+" days). Tone and Goldstein describe how news reports events between the two, not what governments intend. Lines are 7-day averages.";
+ table(d,A);if(A===B){$("evc").innerHTML="";$("evr").textContent="Pick two different countries.";return}chart(d,A,B)}
+window.evRender=(A,B)=>{cur=[A,B];render().catch(()=>{try{$("evs").textContent="The all-countries view could not load. The rest of this page still works."}catch(e){}})};
+})();
+</script>
+</body></html>

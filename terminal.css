@@ -1,0 +1,47 @@
+/* Argos terminal skin: scoped to body.tm (markets.html, trade.html). Own prefix: tm-. */
+body.tm{--bg:#000;--card:#0b0b0b;--card2:#141414;--label:#e8e8e8;--label2:#9a9a9a;--label3:#5a5a5a;--sep:#2a2a2a;--fill:#1a1a1a;--fill2:#262626;--tint:#ffb000;--red:#ff4d4d;--green:#2ee66b;--yellow:#ffd23f;--orange:#ff8c00;--tmamb:#ffb000;--tmdim:#7a5a10;
+ --font:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace;--r:0;--shadow:none;
+ background:#000;color:var(--label);font-family:var(--font);font-variant-numeric:tabular-nums;color-scheme:dark}
+body.tm main{max-width:1500px;padding-top:0}
+body.tm h1{font:700 13px var(--font);letter-spacing:.12em;text-transform:uppercase;color:#000;background:var(--tmamb);padding:4px 10px;margin:10px 0 0!important;display:flex;justify-content:space-between}
+body.tm h1::after{content:"MKT <GO>";opacity:.7}
+body.tm #sub{font:400 11px var(--font);color:var(--tmamb);border:1px solid var(--tmdim);border-top:0;padding:4px 10px;margin:0 0 8px}
+body.tm h2.sec{font:700 12px var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--tmamb);border-bottom:1px solid var(--tmdim);padding:3px 0;margin:18px 0 8px}
+body.tm h2.sec::before{content:"▌";margin-right:6px}
+body.tm .card,body.tm .kp,body.tm details{background:#050505;border:1px solid var(--sep);border-radius:0;box-shadow:none;padding:8px 10px}
+body.tm .card>h2,body.tm .kp h2{font:700 11px var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--tmamb);margin:0 0 6px;padding-bottom:4px;border-bottom:1px solid var(--sep)}
+body.tm .k{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:6px}
+body.tm .g{grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:8px}
+body.tm .kp .m{font:400 11px var(--font);letter-spacing:.04em;text-transform:uppercase;color:var(--label2)}
+body.tm .kv b{font:700 22px var(--font);letter-spacing:0;color:#fff}
+body.tm .lv{font:700 26px var(--font);letter-spacing:.04em;text-transform:uppercase;color:var(--tmamb)}
+body.tm .m{font:400 11px/1.4 var(--font);color:var(--label2);letter-spacing:0}
+body.tm .up2{color:var(--red)}body.tm .dn2{color:var(--green)}
+body.tm .gauge{border-radius:0;height:10px}body.tm .gauge i{border-radius:0;background:#fff;height:18px;top:-4px;width:3px}
+body.tm .pr{border-radius:0}body.tm .pr i{border-radius:0}
+body.tm .spark{height:28px}
+body.tm table{width:100%;border-collapse:collapse;font:400 12px var(--font)}
+body.tm th{font:700 11px var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--tmamb);background:#0d0d0d;border-bottom:1px solid var(--tmdim);padding:4px 8px;text-align:right;position:sticky;top:0}
+body.tm th:first-child,body.tm th:nth-child(2),body.tm td:first-child{text-align:left}
+body.tm td{padding:3px 8px;border-bottom:1px solid #151515;text-align:right;color:var(--label)}
+body.tm td.n,body.tm td:nth-child(2){text-align:left}
+body.tm tr:hover td{background:#14110a}
+body.tm td:first-child b,body.tm td:first-child{color:var(--tmamb)}
+body.tm .row{border-bottom:1px solid #151515;padding:3px 0;font-size:12px}
+body.tm .f{gap:4px;margin:6px 0}
+body.tm .chip,body.tm button,body.tm select,body.tm input{border-radius:0;font:700 11px var(--font);letter-spacing:.06em;text-transform:uppercase;background:#111;color:var(--label);border:1px solid var(--sep);min-height:30px;padding:4px 10px}
+body.tm .chip[aria-pressed=true]{background:var(--tmamb);color:#000;border-color:var(--tmamb)}
+body.tm input,body.tm select{text-transform:none;color:var(--tmamb);background:#000;border-color:var(--tmdim)}
+body.tm button:disabled{opacity:.35}
+body.tm a{color:var(--tmamb)}body.tm .ev a{color:#e8e8e8}
+body.tm .ev{border-bottom:1px solid #151515;padding:5px 0}
+body.tm .tag{background:#1a1405;color:var(--tmamb);border:1px solid var(--tmdim);border-radius:0;padding:0 5px;font-size:11px;text-transform:uppercase}
+body.tm footer.foot,body.tm main>p.m{border-top:1px solid var(--sep);padding-top:6px}
+/* ticker strip */
+#tmk{display:flex;gap:0;overflow-x:auto;white-space:nowrap;background:#050505;border:1px solid var(--tmdim);border-width:1px 0;margin:0 0 8px;scrollbar-width:none}
+#tmk::-webkit-scrollbar{display:none}
+#tmk span{display:inline-flex;gap:6px;align-items:baseline;padding:4px 12px;border-right:1px solid #1d1d1d;font:700 11px var(--font)}
+#tmk b{color:var(--tmamb);font-weight:700}#tmk i{font-style:normal;color:#fff}
+#tmk .u{color:var(--green)}#tmk .d{color:var(--red)}#tmk .z{color:var(--label2)}
+@media (max-width:760px){body.tm table{font-size:11px}body.tm .kv b{font-size:18px}body.tm h1::after{content:""}}
+@media (prefers-reduced-motion:no-preference){#tmk{scroll-behavior:smooth}}

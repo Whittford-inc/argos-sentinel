@@ -5,6 +5,8 @@ git remote remove origin 2>nul
 git remote add origin https://github.com/Whittford-inc/argos-sentinel.git
 git fetch origin main
 git reset --soft origin/main
+rem Install the hourly data workflow (GitHub only reads it from .github\workflows)
+if exist ci\refresh-data.yml (if not exist .github\workflows mkdir .github\workflows & copy /y ci\refresh-data.yml .github\workflows\refresh-data.yml >nul)
 git add -A
 git -c user.name="Micah Langford" -c user.email="micah@users.noreply.github.com" commit -m "Update Argos Sentinel (%date% %time%)"
 git push -u origin main

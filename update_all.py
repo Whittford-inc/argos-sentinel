@@ -20,15 +20,21 @@ try:
 except Exception:pass
 def save_run():
     json.dump(RUN,open("coverage_run.json","w",encoding="utf-8"),indent=1)
-def step(label,args,optional=True,sid=None):
+def step(label,args,optional=True,sid=None,timeout=900):
+    """Runs one update script. A crash, a hang or a missing file in ONE step is logged and skipped; it never stops the run
+    (unless optional=False), and it never raises."""
     print(f"\n== {label}",flush=True)
-    r=subprocess.run([sys.executable]+args)
+    try:r=subprocess.run([sys.executable]+args,timeout=timeout);code=r.returncode
+    except subprocess.TimeoutExpired:print(f"   TIMED OUT after {timeout}s ({label})",flush=True);code=124
+    except KeyboardInterrupt:print(f"   interrupted ({label}); skipping this step",flush=True);code=130
+    except Exception as e:print(f"   could not start ({label}): {e}",flush=True);code=127
     if sid:
-        RUN["steps"][sid]={"status":"ok" if r.returncode==0 else "failed","at":datetime.datetime.now().isoformat(timespec="seconds")};save_run()
-    if r.returncode:
-        print(f"   FAILED ({label}); "+("skipped, continuing" if optional else "stopping"))
+        try:RUN["steps"][sid]={"status":"ok" if code==0 else "failed","at":datetime.datetime.now().isoformat(timespec="seconds")};save_run()
+        except Exception:pass
+    if code:
+        print(f"   FAILED ({label}); "+("skipped, continuing" if optional else "stopping"),flush=True)
         if not optional:sys.exit(1)
-    return r.returncode==0
+    return code==0
 def age(s):
     try:return (TODAY-datetime.date.fromisoformat(str(s)[:10])).days
     except Exception:return None
@@ -42,6 +48,8 @@ def report():
     cm=jl("cams.json") or {};ly=jl("layers/meta.json") or {}
     rows=[
      ("CISA KEV + EPSS",k.get("dateReleased"),3,"AUTO","python3 update_all.py"),
+     ("Markets (FRED series)",str((jl("markets.json") or {}).get("asof",""))[:10] or None,3,"AUTO","python3 update_markets.py (needs fred.stlouisfed.org and exchange sites)"),
+     ("Stock listings (worldwide)",str((jl("symbols.json") or {}).get("asof",""))[:10] or None,10,"AUTO","python3 update_markets.py"),
      ("Conflict alerts (file date)",mt("conflicts.json"),3,"AUTO","python3 update_all.py (free tier; stops on HTTP 402)"),
      ("World news (72 h)",max([x.get("d","") for x in wn],default=None),1,"AI","prompts/run-in-claude.md (step 3)"),
      ("Threat stories",st.get("updated"),7,"AI","prompts/run-in-claude.md (step 4) / prompts/write-threat-story.md"),
@@ -66,19 +74,40 @@ def report():
     else:print("\nEverything is within its freshness window.")
 if "--check" in sys.argv:
     subprocess.run([sys.executable,'build_coverage.py']);subprocess.run([sys.executable,'nav.py'],stdout=subprocess.DEVNULL);report();sys.exit(0)
-step("CISA KEV + EPSS (build_brief --fetch)",["build_brief.py","--fetch"],optional=False,sid="kev")
+step("CISA KEV + EPSS (build_brief --fetch)",["build_brief.py","--fetch"],optional=True,sid="kev")  # optional so a blocked CISA download no longer stops flights, news wire and the rest; the failure is still logged and shown in coverage
+step("Markets: volatility, rates, listings (FRED, exchange lists)",["update_markets.py"],sid="markets")
+step("Relations index",["build_relations.py"],sid="relidx")
+step("All-country relations from GDELT daily events (resumable)",["update_events.py","--budget","300"],optional=True,sid="events",timeout=480)
+step("Country-pair tone (GDELT, slow, resumable)",["update_relations.py","--budget","240"],sid="relations",timeout=420)
 step("Conflict alerts (free tier)",["update_conflicts.py"],sid="conflicts")
+step("Conflict history (rolling 60 days)",["conflict_history.py"],optional=True,sid="conflict_history")
+step("Natural hazards (USGS earthquakes, GDACS)",["update_hazards.py"],optional=True,sid="hazards",timeout=150)
+step("Alerts (surges, regional bursts, pair tone drops)",["build_alerts.py"],optional=True,sid="alerts",timeout=120)
 step("MITRE ATT&CK technique table",["update_attack.py"],sid="attack")
 if "--cams" in sys.argv:step("US traffic cameras",["update_traffic_cams.py"],sid="cams")
 step("Open threat feeds (abuse.ch, IPsum, OpenPhish)",["update_intel.py"],sid="intel")
 step("Flights hourly snapshot",["update_flights.py"],sid="flights")
 step("News wire log (hourly Rewind)",["update_wire.py"],sid="wire")
-step("Build news hub and home page",["build_news.py"],optional=False)
+step("Build news hub and home page",["build_news.py"])
 step("Country risk page",["build_country_risk.py"])
 step("Source coverage ledger",["build_coverage.py"])
 step("Navigation bar on every page",["nav.py"])
+step("Local Llama tagging of country news (skips if Ollama is not running)",["update_llm_tags.py","--budget","300"],sid="llm")
+step("City-tagged news (nearest city, name match inside the story's own country)",["build_city_news.py"],optional=True,sid="cities")
+step("Map infrastructure layers",["build_infra_layers.py"])
 step("Map country news and rewind",["update_map_news.py"])
 step("Country news in the dossier",["build_country_news_full.py"])
 step("Export map layers",["export_layers.py"])
-report()
+step("Self-test: data files and rules",["selftest.py"],sid="selftest")
+try:report()
+except Exception as e:print("report skipped:",e)
 print("\nDone. Reload the site in your browser.")
+
+# live country news (slow, rate limited): start in the background at most every 6 hours so the run is not held up
+try:
+    import subprocess,time as _t
+    _p=os.path.join(HERE if "HERE" in globals() else os.path.dirname(os.path.abspath(__file__)),"country_news","index.json")
+    if not os.path.exists(_p) or _t.time()-os.path.getmtime(_p)>6*3600:
+        subprocess.Popen([sys.executable,"country_news_job.py"],cwd=os.path.dirname(os.path.abspath(__file__)),env=dict(os.environ,PYTHONUTF8="1"),stdout=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"country_news_run.txt"),"w"),stderr=subprocess.STDOUT)
+        print("country news collector started in the background")
+except Exception as e:print("country news collector not started:",e)

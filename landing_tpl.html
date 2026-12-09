@@ -6,18 +6,86 @@
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.nums .kp{padding:16px;display:block;color:inherit;text-decoration:none;transition:transform .2s}.nums a.kp:hover{transform:translateY(-2px)}.nums a.kp:focus-visible{outline:2px solid var(--accent,#0A84FF);outline-offset:2px}.nums .k:after{content:" ›"}.nums .n{font-size:34px;font-weight:700;letter-spacing:-.02em}.nums .k{color:var(--label2);font-size:14px}
 .li{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-bottom:.5px solid var(--sep);color:inherit;text-decoration:none!important;min-height:44px}.li:last-child{border:0}.li small{display:block;color:var(--label3);font-size:13px;margin-top:2px}
 .sub{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.sub a{padding:8px 14px;border-radius:99px;background:var(--fill);font-size:14px;min-height:36px;display:inline-flex;align-items:center}
+
+#kpi2{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}#kpi2 .lp-kp{padding:14px}#kpi2 .lp-n{font-size:28px}#kpi2 .lp-k{font-size:13px}#kpi2 .lp-k:after{content:""}
+.lp-stat{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}.lp-stat a,.lp-stat span{padding:6px 12px;border-radius:99px;background:var(--fill);font-size:13px;color:var(--label2);text-decoration:none;display:inline-flex;gap:6px;align-items:center}.lp-stat i{width:8px;height:8px;border-radius:50%;display:inline-block;background:#8E8E93}.lp-stat i.ok{background:#30D158}.lp-stat i.wn{background:#FF9F0A}.lp-stat i.bd{background:#FF453A}
+.lp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-top:14px}.lp-pan{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:16px 18px}.lp-pan h3{margin:0 0 8px;font-size:17px;display:flex;justify-content:space-between;align-items:baseline}.lp-pan h3 a{font-size:13px;font-weight:500}
+.lp-rw{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:.5px solid var(--sep);font-size:14px;color:inherit;text-decoration:none!important}.lp-rw:last-child{border:0}.lp-rw .lp-nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.lp-rw small{display:block;color:var(--label3);font-size:12px}.lp-rw .lp-v{font-variant-numeric:tabular-nums;font-weight:600}.lp-rw .lp-up{color:#FF453A}.lp-rw .lp-dn{color:#30D158}
+.lp-bar{height:6px;border-radius:3px;background:var(--fill);flex:0 0 90px;overflow:hidden}.lp-bar b{display:block;height:100%;background:var(--tint)}
+.lp-pill{padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600;background:var(--fill);white-space:nowrap}.lp-pill.lp-r{background:#FF453A33;color:#FF453A}.lp-pill.lp-a{background:#FF9F0A33;color:#FF9F0A}
+.lp-em{color:var(--label3);font-size:14px;padding:8px 0}
+.lp-mk{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.lp-mk div{background:var(--fill);border-radius:12px;padding:10px}.lp-mk .lp-n{font-size:20px;font-weight:700}.lp-mk .lp-k{font-size:12px;color:var(--label2)}
+#kpi2 .lp-kp{background:var(--card);border-radius:18px;box-shadow:var(--shadow);min-width:0;padding:14px;display:block;color:inherit;text-decoration:none}#kpi2 .lp-n{font-size:28px;font-weight:700;line-height:1.1}#kpi2 .lp-k{display:block;white-space:normal;overflow-wrap:anywhere;color:var(--label2);font-size:13px;margin-top:4px;line-height:1.3}
+.lp-bar{margin:0;animation:none;transform:none}.lp-bar b{background:var(--tint)}.lp-rw .lp-v,.lp-rw .lp-ch{border:0;padding:0}.lp-ch{width:44px;text-align:right;font-size:12px}
+.nums .k{display:block;white-space:normal;overflow-wrap:anywhere;margin:4px 0 0}.nums .kp{min-width:0}.lp-pan,.lp-grid>*{min-width:0}.lp-rw .lp-nm small{white-space:normal}
 </style></head><body>
-<header><a class="brand" href="index.html" aria-label="Argos Sentinel home"><b><span>Arg<svg class="eyeo" viewBox="0 5 32 22" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="16" r="5.8" fill="var(--tint)"/><circle cx="16" cy="16" r="2.3" fill="var(--bg)"/></svg>s</span><em>Sentinel</em></b></a><nav><a href="index.html" aria-current="page">Home</a><a href="globe.html">Map</a><a href="news.html">News</a></nav></header>
+<header><a class="brand" href="index.html" aria-label="Argos Sentinel home"><b><span>Arg<svg class="eyeo" viewBox="0 5 32 22" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="16" r="5.8" fill="var(--tint)"/><circle cx="16" cy="16" r="2.3" fill="var(--bg)"/></svg>s</span><em>Sentinel</em></b></a><div class="anav" id="anav"><a class="t" href="index.html">Home</a><a class="t" href="globe.html">Map</a><a class="t" href="news.html">News</a><a class="t" href="alerts.html">Alerts</a><a class="t" href="status.html">Status</a></div></header><script src="argos_nav.js"></script>
 <main>
 <section class="hero">
 <h1>Arg<svg class="eyeo" viewBox="0 5 32 22" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="16" r="5.8" fill="var(--tint)"/><circle cx="16" cy="16" r="2.3" fill="var(--bg)"/></svg>s <em>Sentinel</em></h1><p>Cyber and physical threats worldwide, in one place. __DATE__.</p></section>
 <div class="tiles">
 
-<a class="tile" href="globe.html"><h2>Threat map</h2><p>A live globe with satellite imagery and 37 layers.</p><span class="go">Open map</span></a>
+<a class="tile" href="globe.html"><h2>Threat map</h2><p>A live globe with satellite imagery and 40 layers, now including ships, power plants and cameras.</p><span class="go">Open map</span></a>
+<a class="tile" href="alerts.html"><h2>Alerts</h2><p>Surges, new regions and country-pair shifts, flagged automatically.</p><span class="go">Open alerts</span></a>
 <a class="tile" href="news.html"><h2>News and data</h2><p>Every item tagged by category and region, with a downloadable data dump.</p><span class="go">Open news</span></a>
 </div>
-<h2>At a glance</h2>
+<div class="lp-stat" id="stat"></div>
+<h2 style="margin-top:22px">Live snapshot</h2>
+<div class="nums" id="kpi2"></div>
+<div class="lp-grid">
+<div class="lp-pan"><h3>Highest-risk countries <a href="country-risk.html">Country risk</a></h3><div id="pCty"><div class="lp-em">Loading…</div></div></div>
+<div class="lp-pan"><h3>Conflict hotspots <a href="conflicts.html">Conflicts</a></h3><div id="pCf"><div class="lp-em">Loading…</div></div></div>
+<div class="lp-pan"><h3>Newest exploited vulnerabilities <a href="vulns.html">All</a></h3><div id="pKev"><div class="lp-em">Loading…</div></div></div>
+<div class="lp-pan"><h3>Threat stories <a href="stories.html">All</a></h3><div id="pSt"><div class="lp-em">Loading…</div></div></div>
+<div class="lp-pan"><h3>Markets stress <a href="markets.html">Markets</a></h3><div id="pMk"><div class="lp-em">Loading…</div></div></div>
+<div class="lp-pan"><h3>Active alerts <a href="alerts.html">Alerts</a></h3><div id="pAl"><div class="lp-em">Loading…</div></div></div>
+</div>
+<script>
+(function(){
+var E=function(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var J=function(f){return fetch(f,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})};
+function put(id,h){var e=document.getElementById(id);if(e)e.innerHTML=h}
+function fail(id){put(id,'<div class="lp-em">Not available yet. It fills in after the next update.</div>')}
+function kp(h,n,k){return '<a class="lp-kp" href="'+h+'"><div class="lp-n">'+n+'</div><div class="lp-k">'+k+'</div></a>'}
+var K={};
+Promise.all(['country_risk.json','conflicts.json','kev.json','stories.json','markets.json','alerts.json','coverage.json','selftest.json'].map(function(f){return J(f).then(function(d){K[f]=d},function(){})})).then(function(){
+var cr=K['country_risk.json'],cf=K['conflicts.json'],kv=K['kev.json'],st=K['stories.json'],mk=K['markets.json'],al=K['alerts.json'],cv=K['coverage.json'],sf=K['selftest.json'];
+// status strip
+var h='';
+if(cv){var b=String(cv.badge||'');h+='<a href="coverage.html"><i class="'+(b=='FULL'?'ok':b=='PARTIAL'?'wn':'bd')+'"></i>Coverage '+E(b.toLowerCase())+'</a>'}
+if(sf&&sf.summary){var f=sf.summary.fail||0,w=sf.summary.warn||0;h+='<a href="status.html"><i class="'+(f?'bd':w?'wn':'ok')+'"></i>Self-test '+sf.summary.ok+' ok'+(w?', '+w+' warn':'')+(f?', '+f+' fail':'')+'</a>'}
+if(al&&al.asof)h+='<span>Data as of '+E(al.asof)+'</span>';
+put('stat',h);
+// KPIs
+var k='',n7=0,rw=0,today=new Date();
+if(kv&&kv.vulnerabilities){var v=kv.vulnerabilities;n7=v.filter(function(x){return (today-new Date(x.dateAdded))/864e5<=7}).length;rw=v.filter(function(x){return x.knownRansomwareCampaignUse=='Known'}).length;
+k+=kp('vulns.html',n7,'new exploited vulnerabilities, 7 days')+kp('vulns.html',rw,'with known ransomware use (catalog)')}
+if(cf&&cf.r){var cn=cf.r.length;k+=kp('conflicts.html',cn,'conflict events in the latest snapshot')}
+if(al&&al.alerts)k+=kp('alerts.html',al.alerts.length,'active alerts');
+if(st&&st.stories){var op=st.stories.filter(function(s){return s.status!='Resolved'}).length;k+=kp('stories.html',op,'open threat stories')}
+if(mk&&mk.series&&mk.series.VIXCLS)k+=kp('markets.html',mk.series.VIXCLS.v,'VIX (market fear gauge)');
+put('kpi2',k);
+// countries
+if(cr&&cr.countries){var c=cr.countries.slice().sort(function(a,b){return b.total-a.total}).slice(0,6),mx=c[0]?c[0].total||1:1;
+put('pCty',c.map(function(x){var d=x.d_total||0;return '<a class="lp-rw" href="country-risk.html"><span class="lp-nm">'+E(x.name)+'<small>7-day probability '+E(x.p7)+'%</small></span><span class="lp-bar"><b style="width:'+Math.round(x.total/mx*100)+'%"></b></span><span class="lp-v">'+x.total.toFixed(0)+'</span><span class="'+(d>0?'up':d<0?'dn':'')+'" style="width:44px;text-align:right;font-size:12px">'+(d>0?'+':'')+d.toFixed(1)+'</span></a>'}).join(''))}else fail('pCty');
+// conflicts by country
+if(cf&&cf.r&&cf.c){var m={};cf.r.forEach(function(r){var n=cf.c[r[4]];if(n)m[n]=(m[n]||0)+1});var a=Object.keys(m).map(function(n){return[n,m[n]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,6);
+if(a.length){var t=a[0][1];put('pCf',a.map(function(x){return '<a class="lp-rw" href="conflicts.html"><span class="lp-nm">'+E(x[0])+'</span><span class="lp-bar"><b style="width:'+Math.round(x[1]/t*100)+'%"></b></span><span class="lp-v">'+x[1]+'</span></a>'}).join(''))}else fail('pCf')}else fail('pCf');
+// kev
+if(kv&&kv.vulnerabilities){var l=kv.vulnerabilities.slice().sort(function(a,b){return String(b.dateAdded).localeCompare(a.dateAdded)}).slice(0,5);
+put('pKev',l.map(function(x){return '<a class="lp-rw" href="vulns.html"><span class="lp-nm">'+E(x.vendorProject)+' '+E(x.product)+'<small>'+E(x.cveID)+' · added '+E(x.dateAdded)+' · due '+E(x.dueDate)+'</small></span>'+(x.knownRansomwareCampaignUse=='Known'?'<span class="lp-pill lp-r">ransomware</span>':'')+'</a>'}).join(''))}else fail('pKev');
+// stories
+if(st&&st.stories){var s=st.stories.slice(0,5);put('pSt',s.map(function(x){return '<a class="lp-rw" href="stories.html"><span class="lp-nm">'+E(x.title)+'<small>'+E(x.topic)+' · '+E(x.status)+'</small></span><span class="lp-pill '+(x.severity=='Critical'?'lp-r':x.severity=='High'?'lp-a':'')+'">'+E(x.severity)+'</span></a>'}).join(''))}else fail('pSt');
+// markets
+if(mk&&mk.series){var S=mk.series,items=[['VIXCLS','VIX'],['BAMLH0A0HYM2','High-yield spread'],['STLFSI4','Financial stress'],['DCOILBRENTEU','Brent oil'],['DGS10','10-yr yield'],['SP500','S&P 500']].filter(function(i){return S[i[0]]});
+put('pMk','<div class="lp-mk">'+items.map(function(i){var q=S[i[0]],c1=q.c1;return '<div><div class="lp-n">'+E(q.v)+'</div><div class="lp-k">'+i[1]+(c1!=null?' · <span class="'+(c1>0?'up':c1<0?'dn':'')+'">'+(c1>0?'+':'')+c1+(q.k=='pct'?'%':'')+'</span>':'')+'</div></div>'}).join('')+'</div>')}else fail('pMk');
+// alerts
+if(al&&al.alerts){put('pAl',al.alerts.length?al.alerts.slice(0,5).map(function(x){return '<a class="lp-rw" href="alerts.html"><span class="lp-nm">'+E(x.title||x.msg||x.text||'Alert')+'</span></a>'}).join(''):'<div class="lp-em">No active alerts. '+E((al.notes&&al.notes[0])||'')+'</div>')}else fail('pAl');
+});
+})();
+</script>
+<h2 style="margin-top:28px">At a glance</h2>
 <div class="nums"><a class="kp" href="vulns.html"><div class="n">__K7__</div><div class="k">newly exploited vulnerabilities, 7 days</div></a><a class="kp" href="conflicts.html"><div class="n">__CF__</div><div class="k">conflict alerts, latest snapshot</div></a><a class="kp" href="conflicts.html"><div class="n">__REG__</div><div class="k">most conflict alerts (__REGN__)</div></a><a class="kp" href="legal.html"><div class="n">__LG__</div><div class="k">legal and regulatory items</div></a></div>
 <h2 style="margin-top:28px">Latest</h2><div class="card" style="padding:6px 16px">__ITEMS__</div>
-<h2 style="margin-top:28px">Browse by topic</h2><div class="sub"><a href="vulns.html">Cyber vulnerabilities</a><a href="conflicts.html">Conflicts</a><a href="legal.html">Legal</a><a href="trade.html">Trade</a><a href="actors.html">Threat actors</a><a href="cameras.html">Cameras</a><a href="traffic-cams.html">Live cams</a><a href="country-news.html">By country</a><a href="news.html#data">Data dump</a></div>
+<h2 style="margin-top:28px">Browse by topic</h2><div class="sub"><a href="vulns.html">Cyber vulnerabilities</a><a href="conflicts.html">Conflicts</a><a href="legal.html">Legal</a><a href="actors.html">Threat actors</a><a href="globe.html">Infrastructure on the map</a><a href="country-news.html">By country</a><a href="news.html#data">Data dump</a></div>
 </main></body></html>

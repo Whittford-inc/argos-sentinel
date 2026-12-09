@@ -1,12 +1,33 @@
 # Updating the data
 
+## Three ways to update your dashboard
+
+Pick any. They work on their own or together.
+
+1. **Your data, no AI needed:** `update.bat` / `./update.sh` (same as `python3 update_all.py`). Downloads fresh public data and rebuilds every page.
+2. **With your own Claude:** open this folder in your Claude and paste `prompts/run-in-claude.md`. It runs the same refresh, then does the research steps (news, threat stories, legal items) that a script cannot.
+3. **New versions of the app from GitHub:** `Update-App.bat` / `./Update-App.sh`. It saves your local changes, pulls the latest code from https://github.com/Whittford-inc/argos-sentinel, puts your changes back, then refreshes the data. If you downloaded a ZIP instead of cloning, download the new ZIP and copy it over the folder (keep your `legal_items.json`, `stories.json`, `world_news.json` and `trade.json` if you edited them).
+
+## Hourly data flow (GitHub Actions)
+
+The repo refreshes itself every hour, like a small CI/CD pipeline: **restore** the last data, **refresh** (`update_all.py`), **check** (`selftest.py`), **publish** the result to a `data` branch. It runs on GitHub's servers, so feeds your own network blocks still work. The workflow lives in `ci/refresh-data.yml`; `PUSH-TO-GITHUB.bat` copies it to `.github/workflows/` (the only place GitHub reads it).
+
+- The `data` branch is one commit that is replaced each hour, so the repo does not grow. Code stays on `main`.
+- To use that data without refreshing yourself: `Get-Latest-Data.bat` / `./Get-Latest-Data.sh` (`python3 fetch_data.py`). It copies generated data and rebuilt pages into your folder, and never touches code or your hand-edited files (`legal_items.json`, `stories.json`, `world_news.json`, `trade.json`, `relations_watch.json`).
+- Research datasets (news, stories, legal, trade) are not refreshed by the pipeline; they still need Claude or you.
+- Run it now: GitHub, Actions tab, "Refresh data (hourly)", Run workflow. Each run's `coverage_run.json` summary appears on the run page.
+- Needs Actions enabled for the repo. If the push of the workflow file is refused, your Git login lacks the `workflow` permission. GitHub also pauses scheduled workflows on a repo with no activity for 60 days; re-enable in the Actions tab.
+
+## Getting new versions
+Your edits and refreshed data are never overwritten without a copy: `Update-App` saves them with `git stash` first. If putting them back conflicts, Git leaves the files marked and your changes stay in the stash (`git stash list`). For files that are only generated data (`*.json` snapshots, `*.html` pages built by scripts), the simple fix is `git checkout -- <file>` and then `update.bat`, which rebuilds them. Hand-edited files (`legal_items.json`, `stories.json`, `world_news.json`, `trade.json`) are the ones to merge by hand.
+
 ## One command
 ```
 python3 update_all.py          # Windows: update.bat   macOS/Linux: ./update.sh
 python3 update_all.py --check  # freshness report only, no network
 python3 update_all.py --cams   # also refresh US traffic cameras (slow)
 ```
-It runs every automatic step (CISA KEV + EPSS, conflict alerts, MITRE ATT&CK table), rebuilds the news hub, home page, navigation, map country news and `layers/`, then prints a freshness report: each dataset, its last data date, its age, and how to update it. Datasets that need research (world news, threat stories, legal items, trade) cannot be fetched by a script; the report marks them STALE when they age out, and `prompts/run-in-claude.md` has Claude update them all. `refresh.py`, `refresh.bat` and `refresh.sh` still work and just call `update_all.py`.
+It runs every automatic step (CISA KEV + EPSS, conflict alerts and the 60-day conflict history, GDELT daily events for Relations, USGS and GDACS hazards, alerts, flights, headlines, MITRE ATT&CK table, optional local Llama tagging, city tagging), rebuilds the news hub, home page, navigation, map country news and `layers/`, then prints a freshness report: each dataset, its last data date, its age, and how to update it. Datasets that need research (world news, threat stories, legal items, trade) cannot be fetched by a script; the report marks them STALE when they age out, and `prompts/run-in-claude.md` has Claude update them all. `refresh.py`, `refresh.bat` and `refresh.sh` still work and just call `update_all.py`.
 
 Each dataset is either **automatic** (one command), **semi-automatic** (a script plus a step you do), or **manual**. Run `python3 build_news.py` after changing any of them so the News hub and home page pick it up.
 

@@ -16,7 +16,7 @@ def age(s):
     except Exception:return None
 def mt(f):return datetime.date.fromtimestamp(os.path.getmtime(f)).isoformat() if os.path.exists(f) else None
 run=jl("coverage_run.json",{"at":None,"steps":{}}) ;steps=run.get("steps",{})
-k=jl("kev.json",{});lg=jl("legal_items.json",[]);wn=jl("world_news.json",[]);st=jl("stories.json",{});cm=jl("cams.json",{});ifd=jl("intel_feeds.json",{"feeds":{}});tr=jl("trade.json",{})
+k=jl("kev.json",{});lg=jl("legal_items.json",[]);wn=jl("world_news.json",[]);st=jl("stories.json",{});cm=jl("cams.json",{});ifd=jl("intel_feeds.json",{"feeds":{}});tr=jl("trade.json",{});mk=jl("markets.json",{});sy=jl("symbols.json",{"srcs":{}})
 # (id, source, used for, type, run-step id, latest data date, freshness limit in days, note)
 SRC=[
  ("kev","CISA Known Exploited Vulnerabilities","Cyber, News, Map","AUTO","kev",k.get("dateReleased"),3,""),
@@ -27,8 +27,10 @@ SRC=[
  ("stories","Threat stories (sources numbered per story)","Threat stories","AI","stories",st.get("updated"),7,"Researched write-ups with opened, cited sources"),
  ("legal","Legal and regulatory items (SEC, NYDFS, DOJ, FINRA, law-firm notes)","Legal, News","AI","legal",max([x.get("d","") for x in lg],default=None),14,"Summarised from the linked source"),
  ("trade","World Bank WITS (goods exports)","Trade","AI","trade",(str(tr.get("y",""))+"-12-31") if tr.get("y") else None,1500,"Annual data; the year is the data year, not an event date"),
+ ("markets","FRED (St. Louis Fed): volatility, credit, rates, FX, commodities, indices","Markets","AUTO","markets",str(mk.get("asof",""))[:10] or None,3,"Public CSV, no key. Cboe and ICE series are republished with about a one-day lag. A series that fails keeps its last good copy"),
  ("cams","LiveTrafficCam API (US traffic cameras)","Live cams","SEMI","cams",str(cm.get("asof",""))[:10] or mt("cams.json"),30,"One polite request per state"),
 ]
+SRC+=[("sym_"+k,v.get("label",k),"Markets: listed stocks and ETFs","AUTO","markets",str(sy.get("asof",""))[:10] or None,10,("Last fetch failed; showing the previous copy. " if not v.get("ok") else "")+"Official exchange list, no key") for k,v in sy.get("srcs",{}).items()]
 SRC+=[("intel_"+i,f["name"],"IOC context, story indicators","AUTO","intel",(f.get("fetched") or "")[:10] or None,3,("Last fetch failed; showing the previous copy. " if not f.get("ok") else "")+"Open feed, no key. Untrusted data") for i,f in ifd.get("feeds",{}).items()] or [("intel","Open threat feeds (abuse.ch, IPsum, OpenPhish)","IOC context, story indicators","AUTO","intel",None,3,"Not fetched yet. Run update_all.py on a computer with internet access")]
 def row(s):
     i,name,used,typ,sid,d,lim,note=s
@@ -40,6 +42,10 @@ def row(s):
     else:q="by research"
     return dict(id=i,name=name,used=used,typ=typ,q=q,qs=(r or {}).get("status"),d=d,a=a,fresh=fresh,note=note)
 rows=[row(s) for s in SRC]
+# a source that failed on its own must not hide behind a successful step (e.g. one stock exchange list failing while others worked)
+_bad={"sym_"+k for k,v in sy.get("srcs",{}).items() if not v.get("ok")}|{"intel_"+i for i,f in ifd.get("feeds",{}).items() if not f.get("ok")}
+for r in rows:
+    if r["id"] in _bad:r["qs"]="failed";r["q"]="failed (earlier copy kept)"
 # regions with news in the last 72 h
 src=open("build_news.py",encoding="utf-8").read();REG={}
 for n in ast.parse(src).body:

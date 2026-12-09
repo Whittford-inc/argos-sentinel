@@ -105,3 +105,18 @@ header b::before{display:none!important;content:none!important}
 .brand .eyeo{margin:0 .02em;width:1.1em}
 
 .lvdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}.lvdot.lR{background:var(--red)}.lvdot.lA{background:var(--orange)}.lvdot.lY{background:var(--yellow)}.lvdot.lG{background:var(--green)}.lvdot.lP{background:var(--purple)}.sc{font:600 11px var(--font);color:var(--label2);margin-right:4px}.lvb .lvdot{margin-right:5px}.att{margin:12px 0;border-left:4px solid var(--red)}.att .ah{padding:10px 0;border-top:.5px solid var(--sep)}.att .ah p{margin:4px 0 0;color:var(--label2)}.it:has(.lvdot.lR){box-shadow:inset 3px 0 0 var(--red);padding-left:10px}.it:has(.lvdot.lA){box-shadow:inset 3px 0 0 var(--orange);padding-left:10px}.it:has(.lvdot.lP){box-shadow:inset 3px 0 0 var(--purple);padding-left:10px}
+
+/* small screens: wide tables scroll inside the page instead of pushing it sideways */
+@media(max-width:760px){main table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}main td,main th{vertical-align:top}}
+@media(max-width:760px){main .card ul{padding-left:20px;margin:6px 0}}
+
+/* touch: comfortable hit areas without changing the look on desktop */
+.brand{display:inline-flex;align-items:center;min-height:44px}
+@media(pointer:coarse),(max-width:760px){
+ main a.li,main a.rw,main .lp-rw,main .sub a{min-height:44px}
+ .lp-pan h3 a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+ main summary,main select,main button,main input:not([type=checkbox]):not([type=radio]){min-height:40px}
+ main details>summary{display:flex;align-items:center}
+}
+@media(pointer:coarse),(max-width:760px){main h3>a:only-child,main h4>a:only-child{display:block;padding:11px 0}.lp-pan h3 a{min-width:44px;justify-content:center}}
+@media(max-width:760px){main table.wide td,main .cvs td,main #cov td{min-width:0}main table td,main table th{min-width:96px}main table td:first-child,main table th:first-child{min-width:44px}main table td:nth-child(2){min-width:150px}}

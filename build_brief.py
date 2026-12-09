@@ -39,7 +39,7 @@ fl=sorted(((a,b,v) for a,x in tr["x"].items() for b,v in x["p"]),key=lambda t:-t
 fl=[[tr["c"][a][2],tr["c"][b][2],v] for a,b,v in fl]
 ah=open(P("actors.html"),encoding="utf-8").read()
 m=re.search(r"const D=(\[.*?\]);\n",ah,re.S) or re.search(r"const D=(\[.*?\])\s*;",ah,re.S);A=json.loads(m.group(1)) if m else []
-idx=[["v",v["cveID"],v["vendorProject"]+" "+v["product"],"vulns.html"] for v in k]+[["a",a[0],", ".join(a[1][:4]),"actors.html"] for a in A]+[["c",c[2],"trade partners","trade.html"] for c in tr["c"].values()]
+idx=[["v",v["cveID"],v["vendorProject"]+" "+v["product"],"vulns.html"] for v in k]+[["a",a[0],", ".join(a[1][:4]),"actors.html"] for a in A]+[["c",c[2],"trade partners","globe.html"] for c in tr["c"].values()]
 kevy=[row(v,150) for v in sorted((v for v in k if age(v)<=365),key=lambda v:v["dateAdded"],reverse=True)]
 vendors=sorted({v["vendorProject"] for v in k})
 data=dict(date=today.isoformat(),n7=len(r7),n30=len(r30),avg=round(len(r90)/90*7,1),rans=len(rans30),due3=len(due3),total=len(k),

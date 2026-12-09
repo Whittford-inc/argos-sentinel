@@ -19,3 +19,12 @@ Local single-user or small-group use. Passwords: PBKDF2-SHA256, 310k iterations.
 
 ## Live cams
 `traffic-cams.html` reads `traffic_cams.json`, written by `update_traffic_cams.py`. Cameras link out to each agency's own page (never embedded), with attribution shown. Non-US cameras: link to opencctv.org (no API or reuse terms published, so nothing is pulled from it).
+
+## Navigation and map layers
+`argos_nav.js` is the only place the menu is defined. Infrastructure data is a map layer group fed by `infra_layers.json` (built by `build_infra_layers.py`, merged into the map by `update_map_news.py`).
+
+## Map economy layer, terminal skin, removed Trade page (2026-12-09)
+- **Trade is a map layer, not a page.** `trade.html` was removed. `build_infra_layers.py` reads `trade.json` (World Bank WITS, 2022) and writes a `trade` layer (group "Economy") into `infra_layers.json`: one point per exporter plus `layers.trade.fl` (partner lines) and `.c` (centroids, ISO2). `globe_trade.js` is injected by `update_map_news.py`; it draws partner arcs and shades partner countries when the layer is on and a trade point or a country is selected. Never hand-edit `globe.html`.
+- **Terminal skin.** `terminal.css` is scoped to `body.tm` (used by `markets.html`). It overrides apple.css variables only inside that class; the ticker strip is built in `markets.html` from `markets.json`.
+- **Country dossier handle.** `globe_gui.js` adds a Hide/Dossier handle (`#argosDsc`) so the panel can be collapsed to see the globe.
+- **Map layout switch** for the fixed-height side-by-side layout is at 1080px in `globe_gui.css` (the bundle itself goes side by side at a 1000px container).
