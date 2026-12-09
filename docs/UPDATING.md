@@ -38,7 +38,7 @@ Open the News page: the line under the title shows the record count and "built" 
 ## Rewind (72 hours) and Refresh now
 - Every run of `build_news.py` (which `refresh.py` calls) saves a snapshot of which records existed into `history.json` and drops snapshots older than 72 hours. The News page's Rewind slider walks through them and shows what was new or gone between snapshots.
 - History only exists from the moment you start refreshing. Refresh hourly to get a useful timeline: Windows Task Scheduler or cron `0 * * * * python3 /path/refresh.py`.
-- Signed-in users on the local server also get a **Refresh now** button on the News page. It runs `refresh.py` in the background, at most once every 5 minutes.
+- On the local server the News page also shows a **Refresh now** button. It runs `refresh.py` in the background, at most once every 5 minutes.
 - Conflict alerts come from `update_conflicts.py`, which `refresh.py` now tries on each run and skips if the free tier refuses.
 - `history.json` is git-ignored.
 

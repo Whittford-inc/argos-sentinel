@@ -1,8 +1,43 @@
 # Argos Sentinel
 
-A personal threat-intelligence site: a live 3D globe, a News hub that tags every item by category and region (cyber, conflict, legal, trade, threat actors), a data dump you can download.
+A personal threat-intelligence site that puts cyber and physical risk on one screen. A live 3D globe, a scored and color-coded news feed, threat stories, legal and regulatory tracking, and a downloadable data set, all built from free, open sources and run entirely on your own computer. Named after Argos Panoptes, the all-seeing watchman of Greek myth.
 
-It runs entirely on your own computer. Nothing is sent anywhere except the optional data refresh, which downloads public data.
+![Home](docs/screenshots/home.jpg)
+
+## What it does
+
+- **See the whole picture.** The Map shows 37 layers on a day/night globe: exploited vulnerabilities, ransomware claims, botnet hosting, armed conflict, protests, flights, satellites, weather and more, with country threat scores and hotspots.
+- **Know what matters first.** Every news item gets an importance score (0 to 100) and a color: red, amber, yellow or green, with laws in purple and non-threats in green. An attention strip puts the items you should know about at the top.
+- **Understand the story.** Each item carries a short sourced summary, a country tag, a category (Cyber, Conflict, Legal, Trade, Threat actor, World, Tech) and MITRE ATT&CK tags where they apply. Threat stories add timelines, evidence and trend reads.
+- **Go back in time.** A 72-hour rewind slider on both the News page and the Map shows how the picture changed, day by day.
+- **Take the data with you.** Filter, search, and download any view as CSV or JSON.
+
+### The map
+![Map](docs/screenshots/map.jpg)
+
+### News, scored and color-coded
+![News](docs/screenshots/news.jpg)
+
+### Threat stories
+![Threat stories](docs/screenshots/stories.jpg)
+
+## Ethical use cases
+
+Argos Sentinel only reads public, open data, and it is built for defense, awareness and research. Good uses:
+
+- **Defensive security.** Watch newly exploited vulnerabilities (CISA KEV, EPSS) and active threat actors, so you can prioritize patching and brief your team.
+- **Risk and resilience planning.** Track geopolitical, conflict and regulatory shifts that affect supply chains, travel, operations and business continuity.
+- **Compliance awareness.** Follow new laws, enforcement actions and guidance (SEC, NYDFS, DOJ, FINRA) in one place, each linked to its source.
+- **Journalism and open-source research.** Cross-check public reporting by country and date, with every item linked to its source.
+- **Humanitarian and travel safety.** Check conflict and unrest reporting before sending people or aid to a region.
+- **Teaching and training.** Show students how cyber and physical events connect, using real, current, public data.
+- **Personal awareness.** Keep yourself and your family informed about regional risks and local hazards.
+
+### Please don't
+- Use it to target, track or harass a person or a private location. The camera and license-plate layers are public lists of locations, not tools for following anyone.
+- Treat conflict alerts as verified. They are auto-classified and can be wrong. Check the source before you act.
+- Redistribute the data or imagery without checking each source's own terms.
+- Rely on it for legal, safety or security decisions without independent confirmation.
 
 ## Quick start
 
@@ -14,6 +49,9 @@ You need **Python 3.8 or newer**. There is nothing to install: no packages, no d
 Your browser opens at http://127.0.0.1:8765. To stop, close the window or press Ctrl+C.
 
 To use a different port: set `ARGOS_PORT` (for example `ARGOS_PORT=9000 python3 server.py`).
+
+## Run it from Claude
+Paste `prompts/run-in-claude.md` into Claude Code (or a Claude chat with this repo attached). It starts the server, refreshes the data, adds the last 72 hours of news with summaries, checks both rewind sliders and reports what changed.
 
 ## What you can do
 
@@ -57,7 +95,7 @@ Check each source's own terms before redistributing the data or the imagery. The
 
 - `docs/UPDATING.md`: which datasets refresh automatically (`refresh.py`), which need a script (`update_conflicts.py`), and which are edited by hand (`legal_items.json`, `trade.json`).
 - `docs/ARCHITECTURE.md`: how the pieces fit together.
-- `prompts/`: ready-to-paste prompts for any AI coding assistant (update legal items, update trade, add a news source, security review).
+- `prompts/`: ready-to-paste prompts for any AI coding assistant (update legal items, update trade, add a news source, security review, and `prompts/run-in-claude.md` to start, refresh and update the whole app from Claude).
 - `AGENTS.md` / `CLAUDE.md`: rules an AI agent reads automatically when it opens this repo.
 - `skills/argos-maintainer/SKILL.md`: a skill file for assistants that support skills.
 
