@@ -48,3 +48,15 @@ main{max-width:1800px!important;padding:16px 20px!important}
 #argosGrid iframe{flex:1;border:0;width:100%;background:#fff}
 #argosGrid .ag-f{padding:6px 14px;font-size:11px;color:#9aa;border-top:1px solid rgba(255,255,255,.12)}
 @media(max-width:900px){#argosGrid{left:8px;right:8px;width:auto;top:56px}}
+#argosCN{margin:14px 0 4px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12)}
+#argosCN .cn-h{font-size:12px;color:#9aa8b4;margin-bottom:8px}
+#argosCN .cn-b{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+#argosCN .cn-b button{font:inherit;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#d7e1ea;cursor:pointer}
+#argosCN .cn-b button.on{background:#0a84ff;border-color:#0a84ff;color:#fff}
+#argosCN .cn-r{display:grid;grid-template-columns:52px auto 1fr auto;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px}
+#argosCN .cn-d{color:#9aa8b4;font-size:12px;white-space:nowrap}
+#argosCN .cn-c{font-size:10px;padding:1px 7px;border:1px solid;border-radius:999px;white-space:nowrap}
+#argosCN .cn-t{color:#e6edf3;text-decoration:none}#argosCN a.cn-t:hover{text-decoration:underline;color:#6cb6ff}
+#argosCN .cn-s{color:#8a9aa8;font-size:11px;text-align:right;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#argosCN .cn-m{margin:10px 0;font:inherit;font-size:13px;padding:7px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#6cb6ff;cursor:pointer}
+@media(max-width:700px){#argosCN .cn-r{grid-template-columns:48px auto 1fr}#argosCN .cn-s{display:none}}

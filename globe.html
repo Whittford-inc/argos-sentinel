@@ -64,6 +64,18 @@ main{max-width:1800px!important;padding:16px 20px!important}
 #argosGrid iframe{flex:1;border:0;width:100%;background:#fff}
 #argosGrid .ag-f{padding:6px 14px;font-size:11px;color:#9aa;border-top:1px solid rgba(255,255,255,.12)}
 @media(max-width:900px){#argosGrid{left:8px;right:8px;width:auto;top:56px}}
+#argosCN{margin:14px 0 4px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12)}
+#argosCN .cn-h{font-size:12px;color:#9aa8b4;margin-bottom:8px}
+#argosCN .cn-b{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+#argosCN .cn-b button{font:inherit;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#d7e1ea;cursor:pointer}
+#argosCN .cn-b button.on{background:#0a84ff;border-color:#0a84ff;color:#fff}
+#argosCN .cn-r{display:grid;grid-template-columns:52px auto 1fr auto;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px}
+#argosCN .cn-d{color:#9aa8b4;font-size:12px;white-space:nowrap}
+#argosCN .cn-c{font-size:10px;padding:1px 7px;border:1px solid;border-radius:999px;white-space:nowrap}
+#argosCN .cn-t{color:#e6edf3;text-decoration:none}#argosCN a.cn-t:hover{text-decoration:underline;color:#6cb6ff}
+#argosCN .cn-s{color:#8a9aa8;font-size:11px;text-align:right;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#argosCN .cn-m{margin:10px 0;font:inherit;font-size:13px;padding:7px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#6cb6ff;cursor:pointer}
+@media(max-width:700px){#argosCN .cn-r{grid-template-columns:48px auto 1fr}#argosCN .cn-s{display:none}}
 </style><script id="argos-gui-js">/* Argos map: layer categories start collapsed (Cyber open) and remember what you open. Injected by update_map_news.py. */
 (function(){
 var KEY="argosLayerGroups",st={};
@@ -179,6 +191,38 @@ function chk(){var p=panel();if(p&&!p.querySelector("#argosGridBtn"))ensure()}
 function start(){new MutationObserver(function(){setTimeout(chk,80)}).observe(document.getElementById("root")||document.body,{childList:true,subtree:true});chk()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){var o=document.getElementById("argosGrid");if(o&&!o.hidden)set(false)}});
+})();
+/* Country dossier: list the country's news in the News tab itself instead of linking out. Data: country_news_full.json. */
+(function(){
+var DATA=null,loading=false,CC={};
+function load(cb){if(DATA)return cb();if(loading)return;loading=true;fetch("country_news_full.json").then(function(r){return r.ok?r.json():null}).then(function(d){DATA=d||{cc:{},cats:[]};
+(DATA.cats||[]).forEach(function(c){CC[c[0]]=[c[1],c[2]]});cb()}).catch(function(){DATA={cc:{},cats:[]};cb()})}
+function byName(n){n=n.toLowerCase();for(var k in DATA.cc)if(DATA.cc[k].n.toLowerCase()===n)return DATA.cc[k];return null}
+function fmt(d){var p=d.split("-"),m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return m[+p[1]-1]+" "+(+p[2])}
+function link(u){u=String(u||"");if(!/^https?:\/\//i.test(u))u="https://"+u;try{var x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:""}catch(e){return ""}}
+function find(){var all=document.querySelectorAll("#globe div,#globe span");for(var i=0;i<all.length;i++){var e=all[i];if(e.children.length===0&&/^\s*RECENT NEWS ABOUT /i.test(e.textContent)&&e.textContent.length<90)return e}return null}
+function render(lab){var m=/RECENT NEWS ABOUT (.+?) ·/i.exec(lab.textContent);if(!m)return;var name=m[1].trim(),box=lab.parentElement;if(!box)return;
+var ex=document.getElementById("argosCN");if(ex&&ex.getAttribute("data-n")===name&&ex.parentElement===box)return;if(ex)ex.remove();
+var rec=byName(name);if(!rec||!rec.it.length)return;
+var w=document.createElement("div");w.id="argosCN";w.setAttribute("data-n",name);
+var h=document.createElement("div");h.className="cn-h";h.textContent="All news about "+rec.n+" in the archive: "+rec.it.length+" headlines shown of "+rec.tot+" (dates are the day the story was published; the archive does not store a time of day)";w.appendChild(h);
+var bar=document.createElement("div");bar.className="cn-b";var cur="all",lim=40;var list=document.createElement("div");list.className="cn-l";
+var cnt={};rec.it.forEach(function(x){cnt[x[1]]=(cnt[x[1]]||0)+1});
+function chip(key,label){var b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=function(){cur=key;lim=40;draw();[].forEach.call(bar.children,function(c){c.classList.toggle("on",c===b)})};if(key==="all")b.className="on";bar.appendChild(b)}
+chip("all","All "+rec.it.length);(DATA.cats||[]).forEach(function(c){if(cnt[c[0]])chip(c[0],c[1]+" "+cnt[c[0]])});
+w.appendChild(bar);w.appendChild(list);
+function draw(){list.textContent="";var rows=rec.it.filter(function(x){return cur==="all"||x[1]===cur});
+rows.slice(0,lim).forEach(function(x){var r=document.createElement("div");r.className="cn-r";var d=document.createElement("span");d.className="cn-d";d.textContent=fmt(x[0]);
+var c=document.createElement("span");c.className="cn-c";var ct=CC[x[1]]||["Other","#8a9aa8"];c.textContent=ct[0];c.style.color=ct[1];c.style.borderColor=ct[1];
+var u=link(x[4]),t=u?document.createElement("a"):document.createElement("span");t.className="cn-t";t.textContent=x[3];if(u){t.href=u;t.target="_blank";t.rel="noopener noreferrer"}
+var s=document.createElement("span");s.className="cn-s";s.textContent=x[2];r.appendChild(d);r.appendChild(c);r.appendChild(t);r.appendChild(s);list.appendChild(r)});
+if(rows.length>lim){var m=document.createElement("button");m.type="button";m.className="cn-m";m.textContent="Show "+Math.min(40,rows.length-lim)+" more ("+(rows.length-lim)+" left)";m.onclick=function(){lim+=40;draw()};list.appendChild(m)}}
+draw();var after=box.querySelector("a[href*='country-news']");var at=after?after.parentElement:null;
+if(at&&at.parentElement===box&&at.nextSibling)box.insertBefore(w,at.nextSibling);else box.appendChild(w)}
+function tick(){var lab=find();var ex=document.getElementById("argosCN");if(!lab){if(ex)ex.remove();return}load(function(){render(lab)})}
+var t;function soon(){clearTimeout(t);t=setTimeout(tick,120)}
+function start(){new MutationObserver(soon).observe(document.getElementById("root")||document.body,{childList:true,subtree:true});soon()}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
 </script><script id="argos-brand">/* Brand: the eye replaces the O in ARGOS, as on the other pages. Injected by update_map_news.py. */
 (function(){

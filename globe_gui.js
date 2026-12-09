@@ -114,3 +114,35 @@ function start(){new MutationObserver(function(){setTimeout(chk,80)}).observe(do
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){var o=document.getElementById("argosGrid");if(o&&!o.hidden)set(false)}});
 })();
+/* Country dossier: list the country's news in the News tab itself instead of linking out. Data: country_news_full.json. */
+(function(){
+var DATA=null,loading=false,CC={};
+function load(cb){if(DATA)return cb();if(loading)return;loading=true;fetch("country_news_full.json").then(function(r){return r.ok?r.json():null}).then(function(d){DATA=d||{cc:{},cats:[]};
+(DATA.cats||[]).forEach(function(c){CC[c[0]]=[c[1],c[2]]});cb()}).catch(function(){DATA={cc:{},cats:[]};cb()})}
+function byName(n){n=n.toLowerCase();for(var k in DATA.cc)if(DATA.cc[k].n.toLowerCase()===n)return DATA.cc[k];return null}
+function fmt(d){var p=d.split("-"),m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return m[+p[1]-1]+" "+(+p[2])}
+function link(u){u=String(u||"");if(!/^https?:\/\//i.test(u))u="https://"+u;try{var x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:""}catch(e){return ""}}
+function find(){var all=document.querySelectorAll("#globe div,#globe span");for(var i=0;i<all.length;i++){var e=all[i];if(e.children.length===0&&/^\s*RECENT NEWS ABOUT /i.test(e.textContent)&&e.textContent.length<90)return e}return null}
+function render(lab){var m=/RECENT NEWS ABOUT (.+?) ·/i.exec(lab.textContent);if(!m)return;var name=m[1].trim(),box=lab.parentElement;if(!box)return;
+var ex=document.getElementById("argosCN");if(ex&&ex.getAttribute("data-n")===name&&ex.parentElement===box)return;if(ex)ex.remove();
+var rec=byName(name);if(!rec||!rec.it.length)return;
+var w=document.createElement("div");w.id="argosCN";w.setAttribute("data-n",name);
+var h=document.createElement("div");h.className="cn-h";h.textContent="All news about "+rec.n+" in the archive: "+rec.it.length+" headlines shown of "+rec.tot+" (dates are the day the story was published; the archive does not store a time of day)";w.appendChild(h);
+var bar=document.createElement("div");bar.className="cn-b";var cur="all",lim=40;var list=document.createElement("div");list.className="cn-l";
+var cnt={};rec.it.forEach(function(x){cnt[x[1]]=(cnt[x[1]]||0)+1});
+function chip(key,label){var b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=function(){cur=key;lim=40;draw();[].forEach.call(bar.children,function(c){c.classList.toggle("on",c===b)})};if(key==="all")b.className="on";bar.appendChild(b)}
+chip("all","All "+rec.it.length);(DATA.cats||[]).forEach(function(c){if(cnt[c[0]])chip(c[0],c[1]+" "+cnt[c[0]])});
+w.appendChild(bar);w.appendChild(list);
+function draw(){list.textContent="";var rows=rec.it.filter(function(x){return cur==="all"||x[1]===cur});
+rows.slice(0,lim).forEach(function(x){var r=document.createElement("div");r.className="cn-r";var d=document.createElement("span");d.className="cn-d";d.textContent=fmt(x[0]);
+var c=document.createElement("span");c.className="cn-c";var ct=CC[x[1]]||["Other","#8a9aa8"];c.textContent=ct[0];c.style.color=ct[1];c.style.borderColor=ct[1];
+var u=link(x[4]),t=u?document.createElement("a"):document.createElement("span");t.className="cn-t";t.textContent=x[3];if(u){t.href=u;t.target="_blank";t.rel="noopener noreferrer"}
+var s=document.createElement("span");s.className="cn-s";s.textContent=x[2];r.appendChild(d);r.appendChild(c);r.appendChild(t);r.appendChild(s);list.appendChild(r)});
+if(rows.length>lim){var m=document.createElement("button");m.type="button";m.className="cn-m";m.textContent="Show "+Math.min(40,rows.length-lim)+" more ("+(rows.length-lim)+" left)";m.onclick=function(){lim+=40;draw()};list.appendChild(m)}}
+draw();var after=box.querySelector("a[href*='country-news']");var at=after?after.parentElement:null;
+if(at&&at.parentElement===box&&at.nextSibling)box.insertBefore(w,at.nextSibling);else box.appendChild(w)}
+function tick(){var lab=find();var ex=document.getElementById("argosCN");if(!lab){if(ex)ex.remove();return}load(function(){render(lab)})}
+var t;function soon(){clearTimeout(t);t=setTimeout(tick,120)}
+function start(){new MutationObserver(soon).observe(document.getElementById("root")||document.body,{childList:true,subtree:true});soon()}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+})();
