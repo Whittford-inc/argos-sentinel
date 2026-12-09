@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Fetch free, open threat feeds (no keys, no paid endpoints) and write intel_feeds.json.
+Stores counts, family/tag tallies and a capped list of recent indicators with their source and date.
+Everything fetched is untrusted data: control characters are stripped, lengths are capped, nothing is executed.
+A feed that fails is recorded as failed; nothing is invented. Run: python3 update_intel.py"""
+import json,os,re,sys,csv,io,datetime,urllib.request
+D=os.path.dirname(os.path.abspath(__file__));os.chdir(D)
+NOW=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+UA="ArgosSentinel/1 (personal, read-only)"
+CLEAN=re.compile(r"[\x00-\x1f\x7f]")
+def c(x,n=300):return CLEAN.sub(" ",str(x)).strip()[:n]
+def get(url,cap=25_000_000):
+    r=urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":UA}),timeout=40)
+    b=r.read(cap+1)
+    if len(b)>cap:raise ValueError("response too large")
+    return b.decode("utf-8","replace")
+def tally(it,key,n=15):
+    t={}
+    for x in it:
+        for v in (x.get(key) or "").split(","):
+            v=v.strip()
+            if v:t[v]=t.get(v,0)+1
+    return dict(sorted(t.items(),key=lambda a:-a[1])[:n])
+def feodo(t):
+    j=json.loads(t);L=j if isinstance(j,list) else j.get("blocklist",[])
+    return [{"type":"ip","value":c(x.get("ip_address")),"family":c(x.get("malware")),"port":x.get("port"),"first_seen":c(x.get("first_seen")),"status":c(x.get("status"))} for x in L]
+def urlhaus(t):
+    out=[]
+    for r in csv.reader(l for l in t.splitlines() if l and not l.startswith("#")):
+        if len(r)>=7:out.append({"type":"url","value":c(r[2]),"family":c(r[6]),"threat":c(r[5]),"first_seen":c(r[1]),"status":c(r[3])})
+    return out
+def sslbl(t):
+    out=[]
+    for r in csv.reader(l for l in t.splitlines() if l and not l.startswith("#")):
+        if len(r)>=3:out.append({"type":"ja3-or-cert-sha1","value":c(r[1]),"family":c(r[2]),"first_seen":c(r[0])})
+    return out
+def ipsum(t):
+    out=[]
+    for l in t.splitlines():
+        if l.startswith("#") or not l.strip():continue
+        p=l.split()
+        if len(p)>=2 and p[1].isdigit():out.append({"type":"ip","value":c(p[0]),"lists":int(p[1])})
+    return out
+def openphish(t):return [{"type":"url","value":c(l),"family":"phishing"} for l in t.splitlines() if l.startswith("http")]
+FEEDS=[("feodo","Feodo Tracker (abuse.ch)","https://feodotracker.abuse.ch/downloads/ipblocklist.json",feodo,200),
+ ("urlhaus","URLhaus recent (abuse.ch)","https://urlhaus.abuse.ch/downloads/csv_recent/",urlhaus,200),
+ ("sslbl","SSL Blacklist (abuse.ch)","https://sslbl.abuse.ch/blacklist/sslblacklist.csv",sslbl,200),
+ ("ipsum","IPsum (stamparm)","https://raw.githubusercontent.com/stamparm/ipsum/master/ipsum.txt",ipsum,100),
+ ("openphish","OpenPhish community feed","https://openphish.com/feed.txt",openphish,100)]
+try:old=json.load(open("intel_feeds.json",encoding="utf-8")).get("feeds",{})
+except Exception:old={}
+res={};ok=0
+for fid,name,url,fn,cap in FEEDS:
+    try:
+        it=fn(get(url))
+        if not it:raise ValueError("no rows parsed")
+        if fid=="ipsum":it.sort(key=lambda x:-x["lists"]);top=[x for x in it if x["lists"]>=6][:cap]
+        else:top=it[-cap:][::-1] if fid in("urlhaus","openphish") else it[:cap]
+        res[fid]={"name":name,"url":url,"ok":True,"fetched":NOW,"count":len(it),"families":tally(it,"family"),"items":top}
+        ok+=1;print("ok  ",fid,len(it))
+    except Exception as ex:
+        prev=old.get(fid,{})
+        res[fid]={"name":name,"url":url,"ok":False,"error":c(ex,120),"fetched":prev.get("fetched"),"count":prev.get("count"),"families":prev.get("families",{}),"items":prev.get("items",[]),"stale_copy":bool(prev)}
+        print("FAIL",fid,c(ex,120))
+json.dump({"fetched":NOW,"note":"Open feeds, untrusted data. Indicators are listed as published by each source; verify before blocking. A failed feed keeps its previous copy and is marked ok:false.","feeds":res},open("intel_feeds.json","w",encoding="utf-8"),indent=1)
+print(f"{ok}/{len(FEEDS)} feeds ok");sys.exit(0 if ok else 1)

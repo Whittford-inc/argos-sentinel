@@ -18,11 +18,17 @@ Each dataset is either **automatic** (one command), **semi-automatic** (a script
 | Legal and regulatory items | Legal, News | **Manual:** edit `legal_items.json` (fields: d date, c category, h headline, s summary, src source name, u link). Prompt: `prompts/update-legal-items.md` | Web research |
 | Trade partners (2022) | Trade, News | **Manual:** replace `trade.json` with newer World Bank WITS data. Prompt: `prompts/update-trade.md` | Internet |
 | MITRE ATT&CK tags | News, Cyber, Legal, Actors | **Automatic** with `build_news.py`. `python3 update_attack.py` (internet) replaces the built-in technique table with MITRE's official data | Internet (optional) |
-| Threat stories | Threat stories | **Manual research:** edit `stories.json`, or have an AI assistant research and write one with `prompts/write-threat-story.md`. Each story needs sources opened and cited | Web research |
+| Threat stories (plus `actions` for the Rush SOC report) | Threat stories | **Manual research:** edit `stories.json`, or have an AI assistant research and write one with `prompts/write-threat-story.md`. Each story needs sources opened and cited | Web research |
 | Threat actor names | Actors | **Manual:** actors are embedded in `actors.html` | |
 | US live traffic cameras | Live cams | **Semi:** `python3 update_all.py --cams` (or `python3 update_traffic_cams.py`) (free LiveTrafficCam API, no key, up to 200 per state; one polite request per state) | Internet |
 | Cameras, military bases | Cameras | **Manual:** replace `cams.json` / `bases.json` | Your own source |
 | Map layers, country dossiers, By-country news | Map, By country | **Not updatable from this package.** They are compiled into `globe.html` and `country-news.html` | |
+
+## Coverage ledger and badge
+`build_coverage.py` (run by `update_all.py`) builds `coverage.html`: each source, when it was last queried and whether that worked, how old its data is, which regions have no news in 72 hours, and what Argos deliberately does not query. The badge is FULL, PARTIAL or MINIMAL (rules are on the page). Run history is in `coverage_run.json`.
+
+## Rush SOC report on stories
+Every story page has a **Rush SOC report** button with an audience picker (SOC, Executive, SMB). It builds in the browser a report in the SOC report layout: header block, notice, 1 Alert Banner, 2 Executive Summary, 3 Threat Dashboard, 4 Critical Vulnerability Summary (CVE IDs pattern-extracted from the story), 5 Business Line Risk Spotlight (only with `assets`), 6 IOC Package (priority table, sourced indicators, delimited export, STIX 2.1 bundle), 7 Detection Rules (only from `detections`), 8 Actions Matrix, 9 Intelligence Gaps, and Appendix A source ledger with a FULL/PARTIAL/MINIMAL badge. Exports: Markdown, CSV, JSON, STIX, PDF, and an injection-safe AI prompt. Optional story fields: `actions`, `iocs`, `detections`, `assets`, `gaps`. Indicators, rules and owners are never invented; empty sections say so.
 
 ## Scheduling
 
@@ -64,3 +70,13 @@ Each news row gets a score 0-100 and a level: Red >=70, Amber >=50, Yellow >=30,
 
 ## Rewind
 `build_news.py` backfills day-end snapshots into `history.json` (ship it with the site; the static News slider needs it). The map rewind comes from `update_map_news.py`, which merges `world_news.json` into globe.html's country news and installs the `#back=N` slider. Re-run it after every globe.html rebuild: `python3 build_news.py && python3 nav.py && python3 update_map_news.py && python3 export_layers.py`.
+
+## Source catalog
+`sources_catalog.json` lists free or open threat-intelligence sources taken from hslatman/awesome-threat-intelligence (reviewed 2026-12-09), grouped by use, with an access note and a list of sources left out (commercial, invitation-only, unverified). It is shown at the bottom of the Coverage page. Entries are catalogued, not ingested: before any is queried, check its terms and add it to `update_all.py` and the ledger.
+
+## Country risk, API, open feeds
+- **Country risk page** (`country-risk.html`, `country_risk.json`): built by `build_country_risk.py` from the map's `layers/map_scores.json`. Same index as the map: cyber, physical and combined scores, daily change, 7-day forecast and top signals.
+- **Local API and MCP** (served by `server.py`, this computer only, read-only): `GET /api/news?category=&country=&text=&min_score=&limit=`, `/api/stories?id=`, `/api/country-risk?country=&limit=`, `/api/coverage`, `/api/intel`, `/api/sources`; and `POST /mcp` (JSON-RPC: initialize, tools/list, tools/call) with tools `search_news`, `get_story`, `country_risk`, `coverage`, `open_feed_summary`. Returned text is untrusted data. An assistant should call `coverage` first and say when the badge is PARTIAL or MINIMAL.
+- **Open feeds** (`update_intel.py` -> `intel_feeds.json`): Feodo Tracker, URLhaus (recent), SSL Blacklist (abuse.ch), IPsum and the OpenPhish community feed. No keys, no paid endpoints. A failed feed keeps its previous copy and is marked failed on the Coverage page. The parsers follow the feeds' published formats and have been tested on samples only, so the first real run should be checked.
+- **Story indicators from feeds:** add `families` (for example `["Pikabot"]`) to a story. The Rush report then lists indicators from the open feeds whose published family matches, labelled `feed-listed`, with the feed and fetch date; URLs are defanged. No match means a gap is reported, not an invented indicator.
+- **Scheduled refresh:** a daily scheduled task runs `update_all.py` on your computer; `schedule_daily.bat` does the same natively on Windows.

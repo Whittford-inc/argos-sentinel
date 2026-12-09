@@ -1,0 +1,138 @@
+{
+ "badge": "PARTIAL",
+ "why": [
+  "no run recorded: CISA Known Exploited Vulnerabilities, War-Tracker free API (conflict alerts), MITRE ATT&CK technique table, Open threat feeds (abuse.ch, IPsum, OpenPhish)",
+  "no news in 72 h for: Latin America"
+ ],
+ "built": "2026-12-09",
+ "regions": {
+  "Africa": 2,
+  "Asia-Pacific": 9,
+  "Europe": 473,
+  "Latin America": 0,
+  "Middle East": 88,
+  "North America": 23
+ },
+ "sources": [
+  {
+   "id": "kev",
+   "name": "CISA Known Exploited Vulnerabilities",
+   "used": "Cyber, News, Map",
+   "typ": "AUTO",
+   "q": "no run recorded",
+   "qs": null,
+   "d": "2026-12-08T17:37:16.9325Z",
+   "a": 1,
+   "fresh": "OK",
+   "note": ""
+  },
+  {
+   "id": "epss",
+   "name": "FIRST EPSS exploit-likelihood scores",
+   "used": "Cyber (score)",
+   "typ": "AUTO",
+   "q": "no run recorded",
+   "qs": null,
+   "d": "2026-12-08T17:37:16.9325Z",
+   "a": 1,
+   "fresh": "OK",
+   "note": "Fetched in the same step as KEV"
+  },
+  {
+   "id": "conf",
+   "name": "War-Tracker free API (conflict alerts)",
+   "used": "Conflicts, News, Map",
+   "typ": "AUTO",
+   "q": "no run recorded",
+   "qs": null,
+   "d": "2026-12-09",
+   "a": 0,
+   "fresh": "OK",
+   "note": "Free tier only. Alerts are auto-classified and unverified. HTTP 402 means a paid plan is asked for: the script stops and nothing is changed"
+  },
+  {
+   "id": "attack",
+   "name": "MITRE ATT&CK technique table",
+   "used": "ATT&CK tags",
+   "typ": "AUTO",
+   "q": "no run recorded",
+   "qs": null,
+   "d": null,
+   "a": null,
+   "fresh": "n/a",
+   "note": "Optional. A built-in table is used when the download fails"
+  },
+  {
+   "id": "world",
+   "name": "Curated world and tech news (sources linked per item)",
+   "used": "News, Map",
+   "typ": "AI",
+   "q": "by research",
+   "qs": null,
+   "d": "2026-12-08",
+   "a": 1,
+   "fresh": "OK",
+   "note": "Researched by a person or an AI assistant. Every item needs a summary, a country and a link"
+  },
+  {
+   "id": "stories",
+   "name": "Threat stories (sources numbered per story)",
+   "used": "Threat stories",
+   "typ": "AI",
+   "q": "by research",
+   "qs": null,
+   "d": "2026-12-09",
+   "a": 0,
+   "fresh": "OK",
+   "note": "Researched write-ups with opened, cited sources"
+  },
+  {
+   "id": "legal",
+   "name": "Legal and regulatory items (SEC, NYDFS, DOJ, FINRA, law-firm notes)",
+   "used": "Legal, News",
+   "typ": "AI",
+   "q": "by research",
+   "qs": null,
+   "d": "2026-11-30",
+   "a": 9,
+   "fresh": "OK",
+   "note": "Summarised from the linked source"
+  },
+  {
+   "id": "trade",
+   "name": "World Bank WITS (goods exports)",
+   "used": "Trade",
+   "typ": "AI",
+   "q": "by research",
+   "qs": null,
+   "d": "2022-12-31",
+   "a": 1439,
+   "fresh": "OK",
+   "note": "Annual data; the year is the data year, not an event date"
+  },
+  {
+   "id": "cams",
+   "name": "LiveTrafficCam API (US traffic cameras)",
+   "used": "Live cams",
+   "typ": "SEMI",
+   "q": "no run recorded",
+   "qs": null,
+   "d": "2026-12-08",
+   "a": 1,
+   "fresh": "OK",
+   "note": "One polite request per state"
+  },
+  {
+   "id": "intel",
+   "name": "Open threat feeds (abuse.ch, IPsum, OpenPhish)",
+   "used": "IOC context, story indicators",
+   "typ": "AUTO",
+   "q": "no run recorded",
+   "qs": null,
+   "d": null,
+   "a": null,
+   "fresh": "unknown",
+   "note": "Not fetched yet. Run update_all.py on a computer with internet access"
+  }
+ ]
+}

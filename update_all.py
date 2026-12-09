@@ -6,16 +6,25 @@
   python3 update_all.py --cams     also refresh US traffic cameras (about 50 polite requests, slow)
 
 Automatic (needs internet): CISA KEV + EPSS, conflict alerts (free tier only), MITRE ATT&CK table.
-Rebuild (offline): news_data.json, home page, navigation, map country news, layers/ export.
+Rebuild (offline): news_data.json, home page, coverage ledger (coverage.html), navigation, map country news, layers/ export.
+Every run is logged to coverage_run.json, which feeds the Source coverage page and its FULL / PARTIAL / MINIMAL badge.
 Needs a person or an AI assistant (research + sources): world_news.json, legal_items.json, stories.json,
 trade.json. The report lists them with their age and the prompt to use; run prompts/run-in-claude.md
 in Claude to do them all in one go. Each step that fails is reported and skipped, never faked."""
 import subprocess,sys,os,json,datetime,glob
 D=os.path.dirname(os.path.abspath(__file__));os.chdir(D)
 TODAY=datetime.date.today()
-def step(label,args,optional=True):
+RUN={"at":datetime.datetime.now().isoformat(timespec="seconds"),"steps":{}}
+try:
+    RUN["steps"]=json.load(open("coverage_run.json",encoding="utf-8")).get("steps",{})  # keep earlier results for steps not run this time
+except Exception:pass
+def save_run():
+    json.dump(RUN,open("coverage_run.json","w",encoding="utf-8"),indent=1)
+def step(label,args,optional=True,sid=None):
     print(f"\n== {label}",flush=True)
     r=subprocess.run([sys.executable]+args)
+    if sid:
+        RUN["steps"][sid]={"status":"ok" if r.returncode==0 else "failed","at":datetime.datetime.now().isoformat(timespec="seconds")};save_run()
     if r.returncode:
         print(f"   FAILED ({label}); "+("skipped, continuing" if optional else "stopping"))
         if not optional:sys.exit(1)
@@ -56,12 +65,15 @@ def report():
         print('   claude -p "$(cat prompts/run-in-claude.md)"')
     else:print("\nEverything is within its freshness window.")
 if "--check" in sys.argv:
-    report();sys.exit(0)
-step("CISA KEV + EPSS (build_brief --fetch)",["build_brief.py","--fetch"],optional=False)
-step("Conflict alerts (free tier)",["update_conflicts.py"])
-step("MITRE ATT&CK technique table",["update_attack.py"])
-if "--cams" in sys.argv:step("US traffic cameras",["update_traffic_cams.py"])
+    subprocess.run([sys.executable,'build_coverage.py']);subprocess.run([sys.executable,'nav.py'],stdout=subprocess.DEVNULL);report();sys.exit(0)
+step("CISA KEV + EPSS (build_brief --fetch)",["build_brief.py","--fetch"],optional=False,sid="kev")
+step("Conflict alerts (free tier)",["update_conflicts.py"],sid="conflicts")
+step("MITRE ATT&CK technique table",["update_attack.py"],sid="attack")
+if "--cams" in sys.argv:step("US traffic cameras",["update_traffic_cams.py"],sid="cams")
+step("Open threat feeds (abuse.ch, IPsum, OpenPhish)",["update_intel.py"],sid="intel")
 step("Build news hub and home page",["build_news.py"],optional=False)
+step("Country risk page",["build_country_risk.py"])
+step("Source coverage ledger",["build_coverage.py"])
 step("Navigation bar on every page",["nav.py"])
 step("Map country news and rewind",["update_map_news.py"])
 step("Export map layers",["export_layers.py"])

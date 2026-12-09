@@ -1,0 +1,589 @@
+{
+ "source": "hslatman/awesome-threat-intelligence (Apache-2.0 list), reviewed 2026-12-09",
+ "note": "Catalogued, not ingested. Availability and terms of each source were not re-checked; check before using. Argos adds no source marked commercial.",
+ "sources": [
+  {
+   "name": "URLhaus",
+   "url": "https://urlhaus.abuse.ch",
+   "group": "Malware and C2",
+   "what": "Malicious URLs used for malware distribution",
+   "access": "Open",
+   "use": "IOC enrichment",
+   "status": "catalogued"
+  },
+  {
+   "name": "ThreatFox",
+   "url": "https://threatfox.abuse.ch/",
+   "group": "Malware and C2",
+   "what": "Community IOC sharing platform",
+   "access": "Open",
+   "use": "IOC enrichment",
+   "status": "catalogued"
+  },
+  {
+   "name": "Feodo Tracker",
+   "url": "https://feodotracker.abuse.ch/",
+   "group": "Malware and C2",
+   "what": "Botnet C2 IP blocklist (Feodo, Dridex, TrickBot and others)",
+   "access": "Open",
+   "use": "IOC enrichment",
+   "status": "catalogued"
+  },
+  {
+   "name": "SSL Blacklist",
+   "url": "https://sslbl.abuse.ch/",
+   "group": "Malware and C2",
+   "what": "Fingerprints of SSL certificates tied to malware or C2",
+   "access": "Open",
+   "use": "IOC enrichment",
+   "status": "catalogued"
+  },
+  {
+   "name": "MalwareBazaar",
+   "url": "https://bazaar.abuse.ch/",
+   "group": "Malware and C2",
+   "what": "Malware sample and hash sharing",
+   "access": "Free with registration",
+   "use": "Hash lookup",
+   "status": "catalogued"
+  },
+  {
+   "name": "Malpedia",
+   "url": "https://malpedia.caad.fkie.fraunhofer.de/",
+   "group": "Malware and C2",
+   "what": "Malware family reference and context",
+   "access": "Open",
+   "use": "Actor and malware context",
+   "status": "catalogued"
+  },
+  {
+   "name": "MalShare",
+   "url": "http://www.malshare.com/",
+   "group": "Malware and C2",
+   "what": "Public malware sample repository",
+   "access": "Free with registration",
+   "use": "Hash lookup",
+   "status": "catalogued"
+  },
+  {
+   "name": "InQuest Labs",
+   "url": "https://labs.inquest.net",
+   "group": "Malware and C2",
+   "what": "Sample search and IOC portal",
+   "access": "Open",
+   "use": "IOC enrichment",
+   "status": "catalogued"
+  },
+  {
+   "name": "Malware-Traffic-Analysis.net",
+   "url": "https://malware-traffic-analysis.net/",
+   "group": "Malware and C2",
+   "what": "Malware traffic write-ups with pcaps",
+   "access": "Open",
+   "use": "Story sourcing",
+   "status": "catalogued"
+  },
+  {
+   "name": "DigitalSide Threat-Intel",
+   "url": "https://osint.digitalside.it/",
+   "group": "Malware and C2",
+   "what": "IOCs in STIX2, CSV and MISP formats",
+   "access": "Open",
+   "use": "IOC enrichment",
+   "status": "catalogued"
+  },
+  {
+   "name": "BOTVRIJ.EU",
+   "url": "http://www.botvrij.eu/",
+   "group": "Malware and C2",
+   "what": "Open-source IOC sets",
+   "access": "Open",
+   "use": "IOC enrichment",
+   "status": "catalogued"
+  },
+  {
+   "name": "Infosec CERT-PA",
+   "url": "https://infosec.cert-pa.it",
+   "group": "Malware and C2",
+   "what": "Malware samples, blocklists and vulnerability database from the Italian public-administration CERT",
+   "access": "Open",
+   "use": "IOC enrichment",
+   "status": "catalogued"
+  },
+  {
+   "name": "Botnet Tracker (MalwareTech)",
+   "url": "https://intel.malwaretech.com/",
+   "group": "Malware and C2",
+   "what": "Tracks active botnets",
+   "access": "Open",
+   "use": "Context",
+   "status": "catalogued"
+  },
+  {
+   "name": "FireHOL IP Lists",
+   "url": "http://iplists.firehol.org/",
+   "group": "IP reputation",
+   "what": "Analysis and aggregation of 400+ public IP feeds",
+   "access": "Open",
+   "use": "IP reputation",
+   "status": "catalogued"
+  },
+  {
+   "name": "IPsum",
+   "url": "https://raw.githubusercontent.com/stamparm/ipsum/master/ipsum.txt",
+   "group": "IP reputation",
+   "what": "Malicious IPs aggregated from 30+ lists, scored by list count",
+   "access": "Open",
+   "use": "IP reputation",
+   "status": "catalogued"
+  },
+  {
+   "name": "Binary Defense IP Banlist",
+   "url": "https://www.binarydefense.com/banlist.txt",
+   "group": "IP reputation",
+   "what": "IP banlist feed",
+   "access": "Open",
+   "use": "IP reputation",
+   "status": "catalogued"
+  },
+  {
+   "name": "CI Army List",
+   "url": "http://cinsscore.com/list/ci-badguys.txt",
+   "group": "IP reputation",
+   "what": "Poorly rated IPs not on other lists",
+   "access": "Open",
+   "use": "IP reputation",
+   "status": "catalogued"
+  },
+  {
+   "name": "AbuseIPDB",
+   "url": "https://www.abuseipdb.com/",
+   "group": "IP reputation",
+   "what": "Crowd-sourced abuse reports per IP",
+   "access": "Free tier",
+   "use": "IP reputation",
+   "status": "catalogued"
+  },
+  {
+   "name": "GreyNoise",
+   "url": "http://greynoise.io/",
+   "group": "IP reputation",
+   "what": "Internet-wide scanning and background noise data",
+   "access": "Free tier",
+   "use": "Noise filtering",
+   "status": "catalogued"
+  },
+  {
+   "name": "CrowdSec Console",
+   "url": "https://app.crowdsec.net/",
+   "group": "IP reputation",
+   "what": "Crowd-sourced cyber threat intelligence",
+   "access": "Free tier",
+   "use": "IP reputation",
+   "status": "catalogued"
+  },
+  {
+   "name": "DataPlane.org",
+   "url": "https://dataplane.org/",
+   "group": "IP reputation",
+   "what": "Free internet data and feeds",
+   "access": "Open",
+   "use": "IP reputation",
+   "status": "catalogued"
+  },
+  {
+   "name": "FastIntercept",
+   "url": "https://intercept.sh/threatlists/",
+   "group": "IP reputation",
+   "what": "Free IP reputation lists",
+   "access": "Open",
+   "use": "IP reputation",
+   "status": "catalogued"
+  },
+  {
+   "name": "I-Blocklist",
+   "url": "https://www.iblocklist.com/lists",
+   "group": "IP reputation",
+   "what": "IP lists by category",
+   "access": "Open",
+   "use": "IP reputation",
+   "status": "catalogued"
+  },
+  {
+   "name": "BGP Ranking (CIRCL)",
+   "url": "https://www.circl.lu/projects/bgpranking/",
+   "group": "IP reputation",
+   "what": "Ranks ASNs by malicious content",
+   "access": "Open",
+   "use": "Network context",
+   "status": "catalogued"
+  },
+  {
+   "name": "The Spamhaus Project",
+   "url": "https://www.spamhaus.org/",
+   "group": "IP reputation",
+   "what": "Spam and malware threat lists (check terms for commercial use)",
+   "access": "Open",
+   "use": "IP reputation",
+   "status": "catalogued"
+  },
+  {
+   "name": "SANS ISC Suspicious Domains",
+   "url": "https://isc.sans.edu/suspicious_domains.html",
+   "group": "Domains and phishing",
+   "what": "Domain lists at three sensitivity levels",
+   "access": "Open",
+   "use": "Domain reputation",
+   "status": "catalogued"
+  },
+  {
+   "name": "OpenPhish Feeds",
+   "url": "https://openphish.com/phishing_feeds.html",
+   "group": "Domains and phishing",
+   "what": "Phishing URL feed (free community tier)",
+   "access": "Free tier",
+   "use": "Phishing",
+   "status": "catalogued"
+  },
+  {
+   "name": "PhishTank",
+   "url": "https://www.phishtank.com/developer_info.php",
+   "group": "Domains and phishing",
+   "what": "Community-verified phishing URLs (API key sometimes needed)",
+   "access": "Free with registration",
+   "use": "Phishing",
+   "status": "catalogued"
+  },
+  {
+   "name": "CertStream",
+   "url": "https://certstream.calidog.io/",
+   "group": "Domains and phishing",
+   "what": "Real-time certificate transparency stream",
+   "access": "Open",
+   "use": "Lookalike domains",
+   "status": "catalogued"
+  },
+  {
+   "name": "ExoneraTor",
+   "url": "https://exonerator.torproject.org/",
+   "group": "Domains and phishing",
+   "what": "Was this IP a Tor relay on a given date",
+   "access": "Open",
+   "use": "IP context",
+   "status": "catalogued"
+  },
+  {
+   "name": "Disposable Email Domains",
+   "url": "https://github.com/martenson/disposable-email-domains",
+   "group": "Domains and phishing",
+   "what": "List of disposable email domains",
+   "access": "Open",
+   "use": "Fraud context",
+   "status": "catalogued"
+  },
+  {
+   "name": "Cisco Umbrella top 1M",
+   "url": "http://s3-us-west-1.amazonaws.com/umbrella-static/index.html",
+   "group": "Domains and phishing",
+   "what": "Popular-sites list, useful to cut false positives",
+   "access": "Open",
+   "use": "Allowlist",
+   "status": "catalogued"
+  },
+  {
+   "name": "Majestic Million",
+   "url": "https://majestic.com/reports/majestic-million",
+   "group": "Domains and phishing",
+   "what": "Popular-sites list, useful to cut false positives",
+   "access": "Open",
+   "use": "Allowlist",
+   "status": "catalogued"
+  },
+  {
+   "name": "Validin DNS Database",
+   "url": "https://app.validin.com/",
+   "group": "Domains and phishing",
+   "what": "Current and historical DNS data (free API)",
+   "access": "Free tier",
+   "use": "Pivoting",
+   "status": "catalogued"
+  },
+  {
+   "name": "Emerging Threats IDS rules",
+   "url": "http://rules.emergingthreats.net/blockrules/",
+   "group": "Detection content",
+   "what": "Snort and Suricata rules",
+   "access": "Open",
+   "use": "Detection content",
+   "status": "catalogued"
+  },
+  {
+   "name": "signature-base (Neo23x0)",
+   "url": "https://github.com/Neo23x0/signature-base",
+   "group": "Detection content",
+   "what": "YARA and IOC signature database",
+   "access": "Open",
+   "use": "Detection content",
+   "status": "catalogued"
+  },
+  {
+   "name": "Yara-Rules",
+   "url": "https://github.com/Yara-Rules/rules",
+   "group": "Detection content",
+   "what": "YARA signature repository",
+   "access": "Open",
+   "use": "Detection content",
+   "status": "catalogued"
+  },
+  {
+   "name": "Icewater",
+   "url": "https://github.com/SupportIntelligence/Icewater",
+   "group": "Detection content",
+   "what": "Free YARA rules",
+   "access": "Open",
+   "use": "Detection content",
+   "status": "catalogued"
+  },
+  {
+   "name": "SIEM Rules",
+   "url": "https://www.siemrules.com",
+   "group": "Detection content",
+   "what": "Database of detection rules",
+   "access": "Open",
+   "use": "Detection content",
+   "status": "catalogued"
+  },
+  {
+   "name": "Exploitalert",
+   "url": "http://www.exploitalert.com/",
+   "group": "Vulnerabilities",
+   "what": "Latest released exploits",
+   "access": "Open",
+   "use": "Exploit watch",
+   "status": "catalogued"
+  },
+  {
+   "name": "VulDB CTI",
+   "url": "https://vuldb.com/?actor",
+   "group": "Vulnerabilities",
+   "what": "Vulnerability and actor activity data (free parts)",
+   "access": "Free tier",
+   "use": "Actor context",
+   "status": "catalogued"
+  },
+  {
+   "name": "CISA Automated Indicator Sharing (AIS)",
+   "url": "https://www.cisa.gov/ais",
+   "group": "Exchange and platforms",
+   "what": "US government indicator exchange (registration needed)",
+   "access": "Free with registration",
+   "use": "Primary source",
+   "status": "catalogued"
+  },
+  {
+   "name": "MISP",
+   "url": "http://www.misp-project.org/",
+   "group": "Exchange and platforms",
+   "what": "Open threat-sharing platform",
+   "access": "Open",
+   "use": "Platform",
+   "status": "catalogued"
+  },
+  {
+   "name": "OpenCTI",
+   "url": "https://www.opencti.io/en/",
+   "group": "Exchange and platforms",
+   "what": "Open cyber threat intelligence platform",
+   "access": "Open",
+   "use": "Platform",
+   "status": "catalogued"
+  },
+  {
+   "name": "Yeti",
+   "url": "https://yeti-platform.github.io/",
+   "group": "Exchange and platforms",
+   "what": "Open observables and TTP repository",
+   "access": "Open",
+   "use": "Platform",
+   "status": "catalogued"
+  },
+  {
+   "name": "IntelOwl",
+   "url": "https://github.com/intelowlproject/IntelOwl/",
+   "group": "Exchange and platforms",
+   "what": "Enriches an IOC across many analyzers",
+   "access": "Open",
+   "use": "Platform",
+   "status": "catalogued"
+  },
+  {
+   "name": "Cortex",
+   "url": "https://github.com/TheHive-Project/Cortex",
+   "group": "Exchange and platforms",
+   "what": "Observable analysis and active response engine",
+   "access": "Open",
+   "use": "Platform",
+   "status": "catalogued"
+  },
+  {
+   "name": "IntelMQ",
+   "url": "https://www.enisa.europa.eu/topics/csirt-cert-services/community-projects/incident-handling-automation",
+   "group": "Exchange and platforms",
+   "what": "Incident-handling automation for CERTs",
+   "access": "Open",
+   "use": "Platform",
+   "status": "catalogued"
+  },
+  {
+   "name": "n6 (CERT Polska)",
+   "url": "https://github.com/CERT-Polska/n6",
+   "group": "Exchange and platforms",
+   "what": "Network incident exchange platform",
+   "access": "Open",
+   "use": "Platform",
+   "status": "catalogued"
+  },
+  {
+   "name": "OpenTAXII",
+   "url": "https://github.com/EclecticIQ/OpenTAXII",
+   "group": "Exchange and platforms",
+   "what": "TAXII server implementation",
+   "access": "Open",
+   "use": "Platform",
+   "status": "catalogued"
+  },
+  {
+   "name": "AlienVault OTX",
+   "url": "https://otx.alienvault.com",
+   "group": "Exchange and platforms",
+   "what": "Open threat exchange with pulses (free account)",
+   "access": "Free with registration",
+   "use": "IOC enrichment",
+   "status": "catalogued"
+  },
+  {
+   "name": "Pulsedive",
+   "url": "https://pulsedive.com/",
+   "group": "Exchange and platforms",
+   "what": "Community threat intelligence platform (free tier)",
+   "access": "Free tier",
+   "use": "IOC enrichment",
+   "status": "catalogued"
+  },
+  {
+   "name": "IBM X-Force Exchange",
+   "url": "https://exchange.xforce.ibmcloud.com/",
+   "group": "Exchange and platforms",
+   "what": "Threat sharing platform (free tier)",
+   "access": "Free tier",
+   "use": "IOC enrichment",
+   "status": "catalogued"
+  },
+  {
+   "name": "Cisco Talos",
+   "url": "https://www.talosintelligence.com/",
+   "group": "Exchange and platforms",
+   "what": "Reputation lookup and research blog",
+   "access": "Open",
+   "use": "Story sourcing",
+   "status": "catalogued"
+  },
+  {
+   "name": "threatfeeds.io",
+   "url": "https://threatfeeds.io",
+   "group": "Directories",
+   "what": "Directory of free threat feeds",
+   "access": "Open",
+   "use": "Discovery",
+   "status": "catalogued"
+  },
+  {
+   "name": "STIX 2 / TAXII",
+   "url": "https://oasis-open.github.io/cti-documentation/",
+   "group": "Standards",
+   "what": "Structured threat information and its transport (Argos already exports STIX 2.1)",
+   "access": "Open",
+   "use": "Standard",
+   "status": "catalogued"
+  },
+  {
+   "name": "CAPEC",
+   "url": "https://capec.mitre.org/",
+   "group": "Standards",
+   "what": "Catalogue of attack patterns",
+   "access": "Open",
+   "use": "Standard",
+   "status": "catalogued"
+  },
+  {
+   "name": "MAEC",
+   "url": "https://maecproject.github.io/",
+   "group": "Standards",
+   "what": "Malware attribute enumeration and characterization",
+   "access": "Open",
+   "use": "Standard",
+   "status": "catalogued"
+  },
+  {
+   "name": "VERIS",
+   "url": "http://veriscommunity.net/index.html",
+   "group": "Standards",
+   "what": "Vocabulary for recording security incidents",
+   "access": "Open",
+   "use": "Standard",
+   "status": "catalogued"
+  },
+  {
+   "name": "OCSF",
+   "url": "https://ocsf.io/",
+   "group": "Standards",
+   "what": "Open cybersecurity schema framework",
+   "access": "Open",
+   "use": "Standard",
+   "status": "catalogued"
+  },
+  {
+   "name": "IODEF (RFC 5070)",
+   "url": "https://tools.ietf.org/html/rfc5070",
+   "group": "Standards",
+   "what": "Incident object description exchange format",
+   "access": "Open",
+   "use": "Standard",
+   "status": "catalogued"
+  }
+ ],
+ "excluded": [
+  {
+   "name": "Kaspersky Threat Data Feeds, Kaspersky Threat Intelligence Portal",
+   "why": "Commercial"
+  },
+  {
+   "name": "Recorded Future, ThreatConnect, EclecticIQ, Anomali STAXX, Cyware CTIX",
+   "why": "Commercial platforms"
+  },
+  {
+   "name": "Malware Patrol, SophosLabs Intelix, MetaDefender Cloud feeds, Q-Feeds, RST Cloud, Spur, FraudGuard, Focsec, Threat Jammer",
+   "why": "Commercial or paid tiers; Argos uses free and open sources only"
+  },
+  {
+   "name": "C&C Tracker (Bambenek)",
+   "why": "Licence needed for commercial use"
+  },
+  {
+   "name": "VirusShare",
+   "why": "Invitation only"
+  },
+  {
+   "name": "ELLIO IP Feed",
+   "why": "Delayed 24 hours for non-commercial use; not worth the complexity"
+  },
+  {
+   "name": "Spreadsheet-based and personal lists (APT Groups and Operations, WSTNPHX email list)",
+   "why": "Not machine-stable or not maintained by an identifiable group"
+  },
+  {
+   "name": "Facebook ThreatExchange, Blueliv, PassiveTotal/RiskIQ community, VirusBay, ThreatCrowd, Malware Domain List, MalwareDomains.com, Scumblr, Malstrom",
+   "why": "Listed in the awesome list but not verified as still available; skipped until checked"
+  }
+ ]
+}
