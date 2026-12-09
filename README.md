@@ -21,7 +21,7 @@ A personal threat-intelligence site that puts cyber and physical risk on one scr
 ### Threat stories
 ![Threat stories](docs/screenshots/stories.jpg)
 
-## Use cases
+## Ethical use cases
 
 Argos Sentinel only reads public, open data, and it is built for defense, awareness and research. Good uses:
 
@@ -71,10 +71,11 @@ There is no login. The site has no user accounts, no saved items and no database
 
 The package ships with a data snapshot. To update it (needs internet):
 
-- **Windows:** double-click `refresh.bat`
-- **macOS / Linux:** `./refresh.sh`
+- **Windows:** double-click `update.bat`
+- **macOS / Linux:** `./update.sh`
+- Check what is stale without touching anything: `python3 update_all.py --check`
 
-This downloads the latest CISA Known Exploited Vulnerabilities list and FIRST EPSS scores, then rebuilds `news_data.json` and the home page. To run it daily: Windows Task Scheduler (run `refresh.bat`) or cron (`30 6 * * * /path/to/argos-sentinel/refresh.sh`).
+This runs `update_all.py`: it downloads the latest CISA Known Exploited Vulnerabilities list, FIRST EPSS scores, conflict alerts and the MITRE ATT&CK table, rebuilds every page and the map, and prints a freshness report. World news, threat stories, legal items and trade need research; the report flags them and `prompts/run-in-claude.md` updates them. To run it daily: Windows Task Scheduler (run `update.bat`) or cron (`30 6 * * * /path/to/argos-sentinel/update.sh`).
 
 What the refresh does **not** update: conflict events (`conflicts.json`), trade figures (`trade.json`, 2022 data), the Legal items (edit the list in `legal.html`), camera and base lists, and the Map's and By-country pages' internal data. Those are snapshots from the date in `news_data.json`.
 

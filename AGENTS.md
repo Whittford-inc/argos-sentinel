@@ -29,3 +29,6 @@ Each news row gets a score 0-100 and a level: Red >=70, Amber >=50, Yellow >=30,
 
 ## Rewind
 `build_news.py` backfills day-end snapshots into `history.json` (ship it with the site; the static News slider needs it). The map rewind comes from `update_map_news.py`, which merges `world_news.json` into globe.html's country news and installs the `#back=N` slider. Re-run it after every globe.html rebuild: `python3 build_news.py && python3 nav.py && python3 update_map_news.py && python3 export_layers.py`.
+
+## One-command update
+Run `python3 update_all.py` to refresh and rebuild everything automatic, and `python3 update_all.py --check` for the freshness report. Datasets marked STALE with type AI (world news, threat stories, legal, trade) must be researched and written with sources; use prompts/run-in-claude.md.

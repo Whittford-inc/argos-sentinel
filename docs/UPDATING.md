@@ -1,24 +1,34 @@
 # Updating the data
 
+## One command
+```
+python3 update_all.py          # Windows: update.bat   macOS/Linux: ./update.sh
+python3 update_all.py --check  # freshness report only, no network
+python3 update_all.py --cams   # also refresh US traffic cameras (slow)
+```
+It runs every automatic step (CISA KEV + EPSS, conflict alerts, MITRE ATT&CK table), rebuilds the news hub, home page, navigation, map country news and `layers/`, then prints a freshness report: each dataset, its last data date, its age, and how to update it. Datasets that need research (world news, threat stories, legal items, trade) cannot be fetched by a script; the report marks them STALE when they age out, and `prompts/run-in-claude.md` has Claude update them all. `refresh.py`, `refresh.bat` and `refresh.sh` still work and just call `update_all.py`.
+
 Each dataset is either **automatic** (one command), **semi-automatic** (a script plus a step you do), or **manual**. Run `python3 build_news.py` after changing any of them so the News hub and home page pick it up.
 
 | Dataset | Used by | How to update | Needs |
 |---|---|---|---|
-| Exploited vulnerabilities (CISA KEV) and exploit-likelihood scores (EPSS) | Cyber, News, Home | **Automatic:** `refresh.bat` / `./refresh.sh` (runs `refresh.py`) | Internet |
-| Conflict alerts | Conflicts, News, Home | **Semi:** `python3 update_conflicts.py`, then `build_news.py`. Free tier only; it stops on HTTP 402 | Internet |
+| Exploited vulnerabilities (CISA KEV) and exploit-likelihood scores (EPSS) | Cyber, News, Home | **Automatic:** `python3 update_all.py` | Internet |
+| World news (72 h) with country tags, summaries, scores | News, Map | **AI or manual:** edit `world_news.json` (summary 30-400 chars and a country are required), or run `prompts/run-in-claude.md`. Then `python3 update_all.py --check` | Web research |
+| Conflict alerts | Conflicts, News, Home | **Automatic** in `update_all.py` (or `python3 update_conflicts.py`, then `build_news.py`). Free tier only; it stops on HTTP 402 | Internet |
 | Legal and regulatory items | Legal, News | **Manual:** edit `legal_items.json` (fields: d date, c category, h headline, s summary, src source name, u link). Prompt: `prompts/update-legal-items.md` | Web research |
 | Trade partners (2022) | Trade, News | **Manual:** replace `trade.json` with newer World Bank WITS data. Prompt: `prompts/update-trade.md` | Internet |
 | MITRE ATT&CK tags | News, Cyber, Legal, Actors | **Automatic** with `build_news.py`. `python3 update_attack.py` (internet) replaces the built-in technique table with MITRE's official data | Internet (optional) |
 | Threat stories | Threat stories | **Manual research:** edit `stories.json`, or have an AI assistant research and write one with `prompts/write-threat-story.md`. Each story needs sources opened and cited | Web research |
 | Threat actor names | Actors | **Manual:** actors are embedded in `actors.html` | |
-| US live traffic cameras | Live cams | **Semi:** `python3 update_traffic_cams.py` (free LiveTrafficCam API, no key, up to 200 per state; one polite request per state) | Internet |
+| US live traffic cameras | Live cams | **Semi:** `python3 update_all.py --cams` (or `python3 update_traffic_cams.py`) (free LiveTrafficCam API, no key, up to 200 per state; one polite request per state) | Internet |
 | Cameras, military bases | Cameras | **Manual:** replace `cams.json` / `bases.json` | Your own source |
 | Map layers, country dossiers, By-country news | Map, By country | **Not updatable from this package.** They are compiled into `globe.html` and `country-news.html` | |
 
 ## Scheduling
 
-- Windows: Task Scheduler, run `refresh.bat` daily.
-- macOS/Linux: `30 6 * * * /path/to/argos-sentinel/refresh.sh`
+- Windows: Task Scheduler, run `update.bat` daily.
+- macOS/Linux: `30 6 * * * /path/to/argos-sentinel/update.sh`
+- The scheduled run covers only the automatic datasets. For the research datasets, run `prompts/run-in-claude.md` in Claude whenever the report shows STALE.
 
 ## Checking a refresh worked
 
