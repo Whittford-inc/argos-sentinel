@@ -586,6 +586,87 @@
    "access": "Open",
    "use": "Tides and currents at chokepoints",
    "status": "in use"
+  },
+  {
+   "name": "Spamhaus DROP",
+   "url": "https://www.spamhaus.org/drop/",
+   "group": "IP reputation",
+   "what": "Hijacked and criminal netblocks",
+   "access": "free, no key",
+   "use": "IOC context",
+   "status": "in use"
+  },
+  {
+   "name": "DShield block list (SANS ISC)",
+   "url": "https://isc.sans.edu/",
+   "group": "IP reputation",
+   "what": "Top attacking networks",
+   "access": "free, no key",
+   "use": "IOC context",
+   "status": "in use"
+  },
+  {
+   "name": "Emerging Threats compromised IPs",
+   "url": "https://rules.emergingthreats.net/",
+   "group": "IP reputation",
+   "what": "Known compromised hosts",
+   "access": "free, no key",
+   "use": "IOC context",
+   "status": "in use"
+  },
+  {
+   "name": "CINS Army list",
+   "url": "https://cinsscore.com/",
+   "group": "IP reputation",
+   "what": "Bad actor IPs",
+   "access": "free, no key",
+   "use": "IOC context",
+   "status": "in use"
+  },
+  {
+   "name": "blocklist.de",
+   "url": "https://www.blocklist.de/",
+   "group": "IP reputation",
+   "what": "IPs attacking SSH, mail, web",
+   "access": "free, no key",
+   "use": "IOC context",
+   "status": "in use"
+  },
+  {
+   "name": "GreenSnow blocklist",
+   "url": "https://greensnow.co/",
+   "group": "IP reputation",
+   "what": "Attacker IPs",
+   "access": "free, no key",
+   "use": "IOC context",
+   "status": "in use"
+  },
+  {
+   "name": "Tor bulk exit list",
+   "url": "https://check.torproject.org/torbulkexitlist",
+   "group": "Anonymity",
+   "what": "Tor exit relays",
+   "access": "free, no key",
+   "use": "IOC context",
+   "status": "in use"
+  },
+  {
+   "name": "Phishing.Database",
+   "url": "https://github.com/mitchellkrogza/Phishing.Database",
+   "group": "Phishing",
+   "what": "Active phishing domains",
+   "access": "free, MIT",
+   "use": "IOC context",
+   "status": "in use"
+  },
+  {
+   "name": "Cybersecurity dataset lists (shramos, gfek)",
+   "url": "https://github.com/shramos/Awesome-Cybersecurity-Datasets",
+   "group": "Datasets",
+   "what": "Open labelled security datasets, summarised on the Datasets page",
+   "access": "mixed licences, see datasets.html",
+   "use": "Baselines and telemetry",
+   "status": "in use"
   }
  ],
  "excluded": [

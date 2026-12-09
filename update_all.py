@@ -86,6 +86,7 @@ step("Alerts (surges, regional bursts, pair tone drops)",["build_alerts.py"],opt
 step("MITRE ATT&CK technique table",["update_attack.py"],sid="attack")
 if "--cams" in sys.argv:step("US traffic cameras",["update_traffic_cams.py"],sid="cams")
 step("Open threat feeds (abuse.ch, IPsum, OpenPhish)",["update_intel.py"],sid="intel")
+step("Open security datasets (cached, summaries only)",["update_datasets.py"],optional=True,sid="datasets",timeout=600)
 step("Flights hourly snapshot",["update_flights.py"],sid="flights")
 step("News wire log (hourly Rewind)",["update_wire.py"],sid="wire")
 step("Build news hub and home page",["build_news.py"])

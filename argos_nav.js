@@ -36,6 +36,7 @@
     { label: "System", items: [
       ["status.html", "Status", "Last update, failures and self-test", "health run"],
       ["coverage.html", "Source coverage", "What was queried, skipped and how fresh", "sources ledger"],
+      ["datasets.html", "Datasets", "Open threat datasets ingested as summaries", "telemetry honeypot malware phishing pcap kdd"],
       ["about.html", "About and sources", "What it is, credits and licenses", "credits license help"]
     ] }
   ];

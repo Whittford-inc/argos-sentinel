@@ -42,10 +42,41 @@ def ipsum(t):
         if len(p)>=2 and p[1].isdigit():out.append({"type":"ip","value":c(p[0]),"lists":int(p[1])})
     return out
 def openphish(t):return [{"type":"url","value":c(l),"family":"phishing"} for l in t.splitlines() if l.startswith("http")]
+IPRE=re.compile(r"^\d{1,3}(?:\.\d{1,3}){3}(?:/\d{1,2})?$")
+def iplist(t):
+    out=[]
+    for l in t.splitlines():
+        l=l.split(";")[0].split("#")[0].strip().split()
+        if l and IPRE.match(l[0]):out.append({"type":"ip","value":c(l[0],50),"family":""})
+    return out
+def drop(t):
+    out=[]
+    for l in t.splitlines():
+        if l.startswith(";") or not l.strip():continue
+        p=[x.strip() for x in l.split(";")]
+        if IPRE.match(p[0]):out.append({"type":"cidr","value":c(p[0],50),"family":"hijacked/criminal netblock","ref":c(p[1] if len(p)>1 else "",30)})
+    return out
+def dshield(t):
+    out=[]
+    for l in t.splitlines():
+        p=l.split("\t")
+        if len(p)>=6 and IPRE.match(p[0].strip()):out.append({"type":"cidr","value":c(p[0].strip()+"/"+p[2].strip(),50),"family":c(p[5],4) or "?","attacks":int(p[3]) if p[3].strip().isdigit() else 0})
+    return out
+def domains(t):
+    return [{"type":"domain","value":c(l,120),"family":"phishing"} for l in t.splitlines() if l.strip() and not l.startswith("#")]
+def torexit(t):return [{"type":"ip","value":c(l,50),"family":"tor exit"} for l in t.splitlines() if IPRE.match(l.strip())]
 FEEDS=[("feodo","Feodo Tracker (abuse.ch)","https://feodotracker.abuse.ch/downloads/ipblocklist.json",feodo,200),
  ("sslbl","SSL Blacklist (abuse.ch)","https://sslbl.abuse.ch/blacklist/sslblacklist.csv",sslbl,200),
  ("ipsum","IPsum (stamparm)","https://raw.githubusercontent.com/stamparm/ipsum/master/ipsum.txt",ipsum,100),
- ("openphish","OpenPhish community feed","https://openphish.com/feed.txt",openphish,100)]
+ ("openphish","OpenPhish community feed","https://openphish.com/feed.txt",openphish,100),
+ ("spamhaus_drop","Spamhaus DROP (hijacked netblocks)","https://www.spamhaus.org/drop/drop.txt",drop,200),
+ ("dshield","DShield top attacking networks (SANS ISC)","https://feeds.dshield.org/block.txt",dshield,50),
+ ("et_comp","Emerging Threats compromised IPs","https://rules.emergingthreats.net/blockrules/compromised-ips.txt",iplist,100),
+ ("cins","CINS Army bad actors","https://cinsscore.com/list/ci-badguys.txt",iplist,100),
+ ("blocklistde","blocklist.de attackers (SSH, mail, web)","https://lists.blocklist.de/lists/all.txt",iplist,100),
+ ("greensnow","GreenSnow blocklist","https://blocklist.greensnow.co/greensnow.txt",iplist,100),
+ ("tor_exit","Tor bulk exit nodes","https://check.torproject.org/torbulkexitlist",torexit,100),
+ ("phishdb","Phishing.Database active domains","https://raw.githubusercontent.com/mitchellkrogza/Phishing.Database/master/phishing-domains-ACTIVE.txt",domains,100)]
 try:old=json.load(open("intel_feeds.json",encoding="utf-8")).get("feeds",{})
 except Exception:old={}
 res={};ok=0

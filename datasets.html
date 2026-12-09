@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Argos Sentinel · Datasets</title><meta name="claude:search" content="Open cybersecurity datasets ingested into Argos Sentinel as summaries, with every skipped set and the reason."><meta name="color-scheme" content="light dark"><link rel="stylesheet" href="apple.css"><style>
+.dsx-grp{font:700 22px var(--font);letter-spacing:-.02em;margin:28px 0 8px}
+.dsx-card{background:var(--card,#fff);border-radius:14px;padding:14px 16px;margin:0 0 10px}
+.dsx-h{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}
+.dsx-h b{font-size:16px}.dsx-tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:rgba(120,120,128,.16)}
+.dsx-ok{color:#1a7f37}.dsx-bad{color:#c62828}.dsx-s{font-size:13px;opacity:.75;margin:4px 0}
+.dsx-bar{display:flex;align-items:center;gap:8px;font-size:13px;margin:2px 0}.dsx-bar i{display:block;height:8px;border-radius:4px;background:#0A84FF;min-width:2px}
+.dsx-bar span{min-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dsx-flt{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.dsx-flt button{font:inherit;border:0;border-radius:99px;padding:6px 14px;background:rgba(120,120,128,.16);cursor:pointer}.dsx-flt button[aria-pressed=true]{background:#0A84FF;color:#fff}
+</style></head><body><main class="wrap" style="max-width:980px;margin:0 auto;padding:16px">
+<h1>Datasets</h1><p class="dsx-s" id="dsx-sum">Loading…</p>
+<div class="dsx-flt" id="dsx-flt" role="group" aria-label="Filter"></div><div id="dsx-out"></div>
+<p class="dsx-s">Source lists: <a href="https://github.com/shramos/Awesome-Cybersecurity-Datasets">Awesome-Cybersecurity-Datasets</a> and <a href="https://github.com/gfek/Real-CyberSecurity-Datasets">Real-CyberSecurity-Datasets</a>. Only summaries are kept here; raw files stay in a local folder. Several sets are old or simulated, so treat them as baselines, not current threats.</p></main>
+<script>
+(function(){var D,f="all",E=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+function N(n){return n==null?"":Number(n).toLocaleString()}
+function B(b){return b>1e9?(b/1e9).toFixed(1)+" GB":b>1e6?(b/1e6).toFixed(1)+" MB":Math.round(b/1e3)+" KB"}
+function bars(p){if(!p||!p.length)return"";var m=Math.max.apply(null,p.map(function(x){return x[1]}))||1;return p.slice(0,8).map(function(x){return'<div class="dsx-bar"><span title="'+E(x[0])+'">'+E(x[0])+'</span><i style="width:'+Math.max(2,Math.round(180*x[1]/m))+'px"></i>'+N(x[1])+'</div>'}).join("")}
+function stat(s){if(!s)return"";var o=[];["lines","rows","connections","domains","addresses","events","packets","files","unique_ipv4","features","log_files","total_rows"].forEach(function(k){if(s[k]!=null&&typeof s[k]!=="object")o.push(N(s[k])+" "+k.replace(/_/g," "))});
+ var h='<div class="dsx-s">'+E(o.join(" · "))+'</div>';
+ ["by_signature","labels","top_tlds","top_event_names","top_dst_ports","top_commands","top_error_codes","protocols","labels(-1=phishing,1=legitimate)"].forEach(function(k){if(s[k])h+='<div class="dsx-s"><b>'+E(k.replace(/_/g," "))+'</b></div>'+bars(s[k])});
+ if(s.attack_share_pct!=null)h+='<div class="dsx-s">'+s.attack_share_pct+'% of connections are attacks</div>';
+ if(s.by_folder)h+='<div class="dsx-s"><b>folders</b></div>'+bars(s.by_folder.map(function(x){return[x[0],x[1]]}));return h}
+function card(d){var st=d.status==="ingested"?'<span class="dsx-tag dsx-ok">ingested</span>':d.status==="failed"?'<span class="dsx-tag dsx-bad">failed</span>':'<span class="dsx-tag">'+E(d.status)+'</span>';
+ return'<div class="dsx-card"><div class="dsx-h"><b><a href="'+E(d.page)+'" rel="noopener">'+E(d.name)+'</a></b>'+st+'</div>'+(d.use?'<div class="dsx-s">'+E(d.use)+'</div>':'')+(d.bytes?'<div class="dsx-s">'+B(d.bytes)+(d.terms?' · '+E(d.terms):'')+'</div>':'')+(d.why?'<div class="dsx-s">'+E(d.why)+'</div>':'')+(d.note?'<div class="dsx-s">'+E(d.note)+'</div>':'')+stat(d.stats)+'</div>'}
+function draw(){var L=D.datasets.filter(function(d){return f==="all"||d.status===f}),g={};L.forEach(function(d){(g[d.group]=g[d.group]||[]).push(d)});
+ document.getElementById("dsx-out").innerHTML=Object.keys(g).sort().map(function(k){return'<h2 class="dsx-grp">'+E(k)+'</h2>'+g[k].map(card).join("")}).join("")||'<p class="dsx-s">Nothing here.</p>'}
+fetch("datasets.json").then(function(r){return r.json()}).then(function(d){D=d;var c=d.counts;document.getElementById("dsx-sum").textContent=c.ingested+" ingested, "+c.failed+" failed, "+c["link only"]+" listed with a link and the reason they are not downloaded. Built "+d.built+".";
+ var b=document.getElementById("dsx-flt");[["all","All"],["ingested","Ingested"],["failed","Failed"],["link only","Link only"]].forEach(function(x){var e=document.createElement("button");e.textContent=x[1];e.setAttribute("aria-pressed",x[0]===f);e.onclick=function(){f=x[0];[].forEach.call(b.children,function(y){y.setAttribute("aria-pressed",y===e)});draw()};b.appendChild(e)});draw()}).catch(function(){document.getElementById("dsx-sum").textContent="datasets.json not found. Run run_datasets.bat."})})();
+</script></body></html>
