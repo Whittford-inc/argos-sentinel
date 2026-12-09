@@ -21,7 +21,7 @@ A personal threat-intelligence site that puts cyber and physical risk on one scr
 ### Threat stories
 ![Threat stories](docs/screenshots/stories.jpg)
 
-## Ethical use cases
+## Use cases
 
 Argos Sentinel only reads public, open data, and it is built for defense, awareness and research. Good uses:
 
