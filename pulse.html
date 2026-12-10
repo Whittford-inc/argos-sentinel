@@ -346,7 +346,7 @@ function drawSat(time){
  var sc2=$("satcv");if(sc2.width!==Math.round(W*DPR)||sc2.height!==Math.round(H*DPR)){sc2.width=Math.round(W*DPR);sc2.height=Math.round(H*DPR)}var cx=sc2.getContext("2d");cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);
  var al=(window._it0==null||QS.get('still')||reduce)?1:Math.max(0,Math.min(1,(time-window._it0-(window.__argosBlinkMs||0)-Math.max(0,eyes.length-1)*85-2800-8200)/900));
  window._sat.al=al;if(al<=0){window._sat.vis=false;return}
- var RS=R*1.22,th=time*.00021,P=satPos(th,RS),Q=satPos(th+.01,RS),ang=Math.atan2(Q.y-P.y,Q.x-P.x);
+ var RS=R*1.1,th=time*.00021,P=satPos(th,RS),Q=satPos(th+.01,RS),ang=Math.atan2(Q.y-P.y,Q.x-P.x);
  var occl=function(q){return q.z<0&&Math.hypot(q.x-CX,q.y-CY)<R*.985};
  cx.save();cx.globalAlpha=al;
  for(var k=1;k<=46;k++){var q=satPos(th-k*.03,RS);if(occl(q))continue;cx.fillStyle="rgba(180,215,255,"+(.5*(1-k/46)).toFixed(3)+")";cx.beginPath();cx.arc(q.x,q.y,1.6*(1-k/60),0,6.2832);cx.fill()}
@@ -487,7 +487,7 @@ addEventListener("pointermove",function(e){var s=p.ownerSVGElement.getBoundingCl
   function place(){var m=document.getElementById("moon"),pr=document.querySelector(".right"),w=m.offsetWidth||40;
     var g=window._gx,gl=g?g[0]+g[1]:innerWidth*.62,pl=pr?pr.getBoundingClientRect().left:innerWidth-280,gap=pl-gl;
     var ft=document.querySelector(".foot");
-    if(innerWidth>1100){m.style.right="auto";m.style.left=Math.round(innerWidth*.241-w/2)+"px";m.style.bottom=Math.round(innerHeight*.22-w/2)+"px";m.style.zIndex="0";if(ft)ft.style.right=""}
+    if(innerWidth>700&&g&&g[1]){var R=g[1],CXg=g[0],CYg=g[2]!=null?g[2]:innerHeight/2,sz=Math.round(Math.max(26,Math.min(72,R*.13))),mx=CXg-R*1.214,my=CYg+R*.694;mx=Math.max(sz/2+8,Math.min(innerWidth-sz/2-8,mx));my=Math.max(sz/2+8,Math.min(innerHeight-sz/2-8,my));m.style.width=m.style.height=sz+"px";m.style.right="auto";m.style.left=Math.round(mx-sz/2)+"px";m.style.bottom=Math.round(innerHeight-my-sz/2)+"px";m.style.zIndex="0";if(ft)ft.style.right=""}
     else if(gap>w*1.6){m.style.right="auto";m.style.left=Math.round(gl+(gap-w)/2)+"px";m.style.bottom=Math.max(70,Math.round(innerHeight*.2))+"px";m.style.zIndex="0";if(ft)ft.style.right=""}
     else{m.style.left="auto";m.style.right="20px";m.style.bottom="14px";m.style.zIndex="3";if(ft)ft.style.right=(w+38)+"px"}}
   place();setInterval(place,700);addEventListener("resize",place);
@@ -537,7 +537,7 @@ draw(null);load();setInterval(function(){draw(cache)},600000);setInterval(load,3
  function frame(now){
   if(!run)return;var t=(now-t0)/1000+off;size();cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);
   if(t>=T){stop();return}
-  var G=geo(),R=G.R,u=clamp(Math.min(W,H)*.058,26,60);
+  var G=geo(),R=G.R,u=clamp(R*.125,22,72);
   var A=2.4,B=7.0,Cend=T-.4,sx,sy,sc,tilt=0,beam=0,time=t;
   var hx=G.X-R*.45,hy=G.Y-R*.72,tx0=G.X-R*.30,ty0=G.Y+R*.05;
   var env=t<A?eo(t/A):t<B?1:1-eo((t-B)/1.6);
