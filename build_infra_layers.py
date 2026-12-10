@@ -55,5 +55,18 @@ try:
     layers["trade"]={"label":"Trade: goods exports by country (click for partner lines)","kind":"context","asof":str(_t["y"]),"src":[["World Bank WITS (UN Comtrade based)","https://wits.worldbank.org/"]],"n":_n,"c":_tc,"fl":_tf}
 except Exception as e:
     print("trade layer skipped:",e)
+# city: one point per city with news stories or conflict alerts (city_news.json, same data as cities.html)
+try:
+    _cn=json.load(open("city_news.json",encoding="utf-8"));_n=0
+    for _iso,_rows in _cn["c"].items():
+        for r in _rows:
+            if r[5]<=0:continue
+            st=[i for i in r[6] if len(i)>3 and i[3]!="c"];al=[i for i in r[6] if len(i)>3 and i[3]=="c"]
+            d=" | ".join(i[1][:110] for i in st[:2])
+            if al:d=(d+" | " if d else "")+"%d conflict alert%s within %s km"%(len(al),"" if len(al)==1 else "s",min(i[4] for i in al))
+            pts.append(["city",round(r[2],3),round(r[1],3),3 if r[5]>=100 else 2 if r[5]>=20 else 1,"%s: %d item%s"%(r[0],r[5],"" if r[5]==1 else "s"),d,"cities.html?c="+_iso,_iso,_cn.get("asof","")]);_n+=1
+    layers["city"]={"label":"Cities: where the news is coming from","kind":"context","asof":_cn.get("asof",""),"src":[["City names and positions: GeoNames, CC BY 4.0","https://www.geonames.org/"]],"n":_n}
+except Exception as e:
+    print("city layer skipped:",e)
 json.dump({"layers":layers,"pts":pts,"built":today},open("infra_layers.json","w",encoding="utf-8"),ensure_ascii=False,separators=(",",":"))
 print("infra layers:",{k:v["n"] for k,v in layers.items()},os.path.getsize("infra_layers.json"),"bytes")

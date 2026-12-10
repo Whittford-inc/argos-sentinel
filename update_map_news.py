@@ -57,6 +57,8 @@ for _k in ("nuke","base","tcam","osm","cab","cabr"):
     s=re.sub(r'(\b'+_k+r':\{c:"#[0-9a-fA-F]+",g:)"(?:context|infra)"',r'\1"infra"',s,count=1)
 if "trade:{c:" not in s and "pgrid:{c:" in s:
     s=s.replace('ship:{c:"#4dd2ff",g:"infra",shape:"diamond",def:!1}','ship:{c:"#4dd2ff",g:"infra",shape:"diamond",def:!1},trade:{c:"#ffd23f",g:"econ",shape:"circle",def:!1}',1)
+if "city:{c:" not in s and "trade:{c:" in s:
+    s=s.replace('trade:{c:"#ffd23f",g:"econ",shape:"circle",def:!1}','trade:{c:"#ffd23f",g:"econ",shape:"circle",def:!1},city:{c:"#5ce1ff",g:"context",shape:"ring",def:!1}',1)
 if "pgrid:{c:" not in s:
     s=s.replace('osm:{c:"#c8c8c8",g:"infra",shape:"cluster",def:!1}','osm:{c:"#c8c8c8",g:"infra",shape:"cluster",def:!1},pgrid:{c:"#ffa94d",g:"infra",shape:"square",def:!1},alpr:{c:"#ff6bd6",g:"infra",shape:"circle",def:!1},ship:{c:"#4dd2ff",g:"infra",shape:"diamond",def:!1},trade:{c:"#ffd23f",g:"econ",shape:"circle",def:!1}',1)
 if '["econ","Economy"]' not in s:

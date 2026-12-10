@@ -8,6 +8,8 @@ URL = "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/en
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "actor_links.json")
 
+from attack_origin import attrib
+
 def main():
     force = "--force" in sys.argv
     if not force and os.path.exists(OUT) and time.time() - os.path.getmtime(OUT) < 20 * 3600:
@@ -28,7 +30,8 @@ def main():
         if not i: continue
         if t == "intrusion-set":
             al = [a for a in o.get("aliases", []) if a != o["name"]]
-            groups[o["id"]] = {"id": i, "n": o["name"], "a": al, "t": [], "s": [], "u": u}
+            og = attrib(o.get("description", ""))
+            groups[o["id"]] = {"id": i, "n": o["name"], "a": al, "t": [], "s": [], "u": u, "o": sorted(og), "oe": og}
         elif t in ("malware", "tool"):
             al = [a for a in o.get("x_mitre_aliases", []) if a != o["name"]]
             soft[o["id"]] = {"id": i, "n": o["name"], "a": al, "k": t, "t": [], "u": u}
