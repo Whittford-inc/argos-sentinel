@@ -49,13 +49,14 @@ def f_fedreg():
     return [{"t": c(r.get("title"), 160), "d": c(r.get("publication_date"), 10), "u": c(r.get("html_url"), 200), "x": c(", ".join(a.get("name", "") for a in r.get("agencies", [])[:2]), 100), "k": c(r.get("type"), 20)} for r in j.get("results", [])]
 def f_ransom():
     last = None
-    for u in ("https://api.ransomware.live/v2/recentvictims", "https://api.ransomware.live/recentvictims"):
+    for u in ("https://data.ransomware.live/posts.json", "https://api.ransomware.live/v2/recentvictims"):
         try:
-            j = jget(u); L = j if isinstance(j, list) else j.get("victims", [])
+            j = jget(u, cap=90_000_000); L = j if isinstance(j, list) else j.get("victims", [])
             if L: break
-        except Exception as ex: last = ex; L = None
+        except Exception as ex: last = ValueError(((str(last) + " | ") if last else "") + u.split("/")[2] + ": " + str(ex)[:80]); L = None
     if not L: raise last or ValueError("no victims returned")
     out = []
+    L = sorted([r for r in L if isinstance(r, dict)], key=lambda r: str(r.get("discovered") or r.get("published") or ""), reverse=True)
     for r in L[:400]:
         out.append({"t": c(r.get("victim") or r.get("post_title"), 100), "d": c((r.get("discovered") or r.get("published") or "")[:10], 10), "g": c(r.get("group") or r.get("group_name"), 40),
                     "country": c(r.get("country"), 4), "sector": c(r.get("activity") or r.get("sector"), 40)})
@@ -83,7 +84,16 @@ def xml_items(url, n=60):
         if len(out) >= n: break
     return out
 def f_cisa():
-    out = xml_items("https://www.cisa.gov/cybersecurity-advisories/all.xml")
+    try: out = xml_items("https://www.cisa.gov/cybersecurity-advisories/all.xml")
+    except Exception:
+        # cisa.gov refuses scripted clients; the same ICS advisories are published as CSAF JSON on GitHub
+        t = req("https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/changes.csv").decode("utf-8", "replace"); out = []
+        for ln in t.splitlines()[:60]:
+            p = [x.strip('"') for x in ln.split('","')]
+            if len(p) < 2: continue
+            out.append({"t": c("CISA ICS advisory " + p[0].split("/")[-1].replace(".json", "").upper(), 120), "u": "https://www.cisa.gov/news-events/ics-advisories/" + p[0].split("/")[-1].replace(".json", "").lower(), "d": c(p[1][:10], 10), "k": "ICS"})
+        if not out: raise ValueError("no items")
+        return out
     for x in out: x["k"] = "ICS" if re.search(r"(?i)\bICS\b|industrial control", x["t"]) else "advisory"
     if not out: raise ValueError("no items")
     return out

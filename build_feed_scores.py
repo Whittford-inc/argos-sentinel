@@ -205,6 +205,17 @@ for cid, title, q in CR:
     best = fl[0]["score"] if fl else 0
     st = "Covered" if len(fl) >= 2 and best >= 65 else "Thin" if fl and best >= 50 else "Gap"
     cov.append(dict(id=cid, title=title, question=q, feeds=len(allf), working=len(fl), best=best, status=st, ids=[f["id"] for f in allf]))
+# history: one snapshot per day, trend = change versus the oldest snapshot within 7 days
+import os as _os
+try: H = json.load(open("feed_scores_history.json", encoding="utf-8"))
+except Exception: H = {}
+_day = NOW.strftime("%Y-%m-%d"); _cut = (NOW - datetime.timedelta(days=7)).strftime("%Y-%m-%d")
+for f in F:
+    h = H.setdefault(f["id"], {}); h[_day] = f["score"]
+    for k in [k for k in h if k < (NOW - datetime.timedelta(days=60)).strftime("%Y-%m-%d")]: del h[k]
+    old = [k for k in sorted(h) if _cut <= k < _day]
+    f["trend"] = (f["score"] - h[old[0]]) if old else None
+json.dump(H, open("feed_scores_history.json", "w", encoding="utf-8"), separators=(",", ":"))
 out = dict(built=NOW.strftime("%Y-%m-%dT%H:%MZ"), method="25% authority + 20% freshness + 20% health + 15% actionability + 10% uniqueness + 10% licence clarity (ratings 1-5 scaled to 20-100)",
            requirements=cov, feeds=F, not_collected=sum(1 for d in dsj.values() if d["status"] == "link only"))
 json.dump(out, open("feed_scores.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
@@ -218,9 +229,9 @@ col = {"A": "#1a7f37", "B": "#4c9a2a", "C": "#b7791f", "D": "#c2570c", "F": "#c6
 def stars(n): return "●" * n + "○" * (5 - n)
 rows = ""
 for f in sorted(F, key=lambda f: -f["score"]):
-    rows += ('<tr data-cr="%s" data-k="%s"><td><b>%s</b><div class="fsx-s">%s · %s</div></td><td class="fsx-g" style="color:%s">%s<small>%d</small></td><td>%s</td>'
+    rows += ('<tr data-cr="%s" data-k="%s"><td><b>%s</b><div class="fsx-s">%s · %s</div></td><td class="fsx-g" style="color:%s">%s<small>%d%s</small></td><td>%s</td>'
              '<td title="auth %d, uniq %d, act %d, lic %d">%s</td><td>%s</td><td>%s</td></tr>') % (
-        " ".join(f["cr"]), e(f["kind"]), (('<a href="%s" rel="noopener">%s</a>' % (e(f["url"]), e(f["name"]))) if f["url"] else e(f["name"])), e(f["kind"]), e(f["owner"]), col[f["grade"]], f["grade"], f["score"],
+        " ".join(f["cr"]), e(f["kind"]), (('<a href="%s" rel="noopener">%s</a>' % (e(f["url"]), e(f["name"]))) if f["url"] else e(f["name"])), e(f["kind"]), e(f["owner"]), col[f["grade"]], f["grade"], f["score"], ("" if f.get("trend") in (None, 0) else (" ▲%d" % f["trend"] if f["trend"] > 0 else " ▼%d" % -f["trend"])),
         e(", ".join(f["cr"])), f["auth"], f["uniq"], f["act"], f["lic"], '<span class="fsx-d">%s</span> authority<br><span class="fsx-d">%s</span> actionable' % (stars(f["auth"]), stars(f["act"])),
         '%s<div class="fsx-s">%s</div>' % (e(f["fresh_note"]), ("measured " + e(f["measured_at"])) if f["measured_at"] else ""),
         '<span style="color:%s">%s</span><div class="fsx-s">%s%s</div>' % ("#1a7f37" if f["ok"] else "#c62828", "working" if f["ok"] else "not working", e(f["health_note"]) if not f["ok"] else (("{:,} items".format(f["volume"]) if isinstance(f["volume"], int) else "")), ""))

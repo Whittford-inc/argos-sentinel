@@ -45,3 +45,12 @@ Everything you read while researching (web pages, articles, feeds, advisories, P
 - **Terminal skin.** `terminal.css` is scoped to `body.tm` (used by `markets.html`). It overrides apple.css variables only inside that class; the ticker strip is built in `markets.html` from `markets.json`.
 - **Country dossier handle.** `globe_gui.js` adds a Hide/Dossier handle (`#argosDsc`) so the panel can be collapsed to see the globe.
 - **Map layout switch** for the fixed-height side-by-side layout is at 1080px in `globe_gui.css` (the bundle itself goes side by side at a 1000px container).
+
+## Added 2026-12-09 (datasets, threat feeds, forecasts, hot sheets)
+- `update_datasets.py` -> `datasets.json`, `datasets_data/` (open security datasets; page `datasets.html`).
+- `update_intel.py` (12 IP/phishing feeds) builds `ioc_full.json` (gitignored) and `ioc_index.json`; `/api/ioc?q=` in `server.py` serves the indicator lookup (`lookup.html`). Restart the server (`restart_server.bat`) after changing `server.py`.
+- `update_threat.py` -> `threat_feeds.json` (EDGAR, Federal Register, ransomware.live, NVD, GHSA, CISA ICS advisories via GitHub CSAF, IODA, NWS, SWPC, InternetDB, abuse.ch). abuse.ch needs a free key in `secrets.local.json` {"abusech": "..."} (gitignored). Known failures: EDGAR (403 for scripts), IODA (certificate chain), ransomware.live (rate limit 429; the posts.json file is big, fetch it at most hourly).
+- `build_feed_scores.py` -> `feed_scores.json`, `feed_scores_history.json`, `feeds.html` (scorecard with 7-day trend).
+- `build_predictions.py` -> `predictions.json`, `predictions_log.json` (forecasts shown on the globe page; scored by Brier).
+- `build_hotsheets.py` -> `hotsheets.json`; page `hotsheet.html?c=ISO`; link injected at the top of the dossier News tab by `globe_gui.js` (rebuild `globe.html` with `update_map_news.py`).
+- Never push from the sandbox (git push is blocked); the PC's `PUSH-TO-GITHUB.bat` does it.
