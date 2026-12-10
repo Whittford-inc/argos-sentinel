@@ -57,10 +57,27 @@ def cisa_csaf():
     if not out: raise ValueError("no CSAF items")
     out.sort(key=lambda x: x["d"], reverse=True)
     return out[:24]
+def easa_czib():
+    """EASA Conflict Zone Information Bulletins (official airspace warnings for EU operators). Uses the public RSS feed (no query string; robots.txt disallows only query-string URLs).
+    The feed lists current and withdrawn bulletins and carries no status, so each item says so; the page link shows validity."""
+    import re, email.utils
+    req = urllib.request.Request("https://www.easa.europa.eu/en/domains/air-operations/czibs/feed.xml", headers={"User-Agent": UA["User-Agent"], "Accept": "application/rss+xml, application/xml, text/xml"})
+    with urllib.request.urlopen(req, timeout=40) as r: x = r.read().decode("utf-8", "replace")
+    out = []
+    for it in re.findall(r"<item>(.*?)</item>", x, re.S):
+        t = re.search(r"<title>(.*?)</title>", it, re.S); l = re.search(r"<link>(.*?)</link>", it, re.S); p = re.search(r"<pubDate>(.*?)</pubDate>", it, re.S)
+        if not (t and l): continue
+        try: d = email.utils.parsedate_to_datetime(p.group(1)).date().isoformat() if p else ""
+        except Exception: d = ""
+        title = re.sub(r"<[^>]+>", "", t.group(1)).strip().replace("&amp;", "&")
+        out.append({"t": title, "u": l.group(1).strip(), "d": d, "k": "CZIB"})
+    if not out: raise ValueError("no CZIB items")
+    out.sort(key=lambda a: a["d"], reverse=True)
+    return out[:40]
 try: old = json.load(open(OUT, encoding="utf-8")).get("feeds", {})
 except Exception: old = {}
 res = {}
-for k, name, url, fn in (("feodo", "abuse.ch Feodo Tracker", "https://feodotracker.abuse.ch/", feodo), ("eonet", "NASA EONET open events", "https://eonet.gsfc.nasa.gov/", eonet), ("nhc", "NOAA NHC active storms", "https://www.nhc.noaa.gov/", nhc), ("cisa_csaf", "CISA advisories (cisagov/CSAF on GitHub)", "https://github.com/cisagov/CSAF", cisa_csaf)):
+for k, name, url, fn in (("feodo", "abuse.ch Feodo Tracker", "https://feodotracker.abuse.ch/", feodo), ("eonet", "NASA EONET open events", "https://eonet.gsfc.nasa.gov/", eonet), ("nhc", "NOAA NHC active storms", "https://www.nhc.noaa.gov/", nhc), ("cisa_csaf", "CISA advisories (cisagov/CSAF on GitHub)", "https://github.com/cisagov/CSAF", cisa_csaf), ("easa_czib", "EASA conflict zone bulletins", "https://www.easa.europa.eu/en/domains/air-operations/czibs", easa_czib)):
     try: res[k] = {"name": name, "url": url, "ok": True, "fetched": NOW, "data": fn()}
     except Exception as ex:
         p = old.get(k, {}); res[k] = {"name": name, "url": url, "ok": False, "error": str(ex)[:140], "fetched": p.get("fetched"), "data": p.get("data"), "stale_copy": bool(p.get("data"))}
