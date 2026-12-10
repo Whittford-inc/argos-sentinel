@@ -21,14 +21,28 @@ function tone(type,f0,f1,t,dur,vol,echo,filt){
  var n=o;if(filt){var f=ctx.createBiquadFilter();f.type="lowpass";f.frequency.setValueAtTime(filt[0],t);f.frequency.exponentialRampToValueAtTime(filt[1],t+dur);o.connect(f);n=f}
  n.connect(g);g.connect(bus.dry);if(echo)g.connect(bus.echo);o.start(t);o.stop(t+dur+0.05);
 }
-function boot(){
+var nB2=null;
+function nz(t,dur,f0,f1,type,vol,q,a){ /* filtered noise burst or swell */
+ if(!nB2){nB2=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate);var d=nB2.getChannelData(0),l=0;for(var i=0;i<d.length;i++){l=(l+0.02*(Math.random()*2-1))/1.02;d[i]=l*3.5}}
+ var s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=nB2;f.type=type;f.Q.value=q||1;
+ f.frequency.setValueAtTime(f0,t);if(f1&&f1!==f0)f.frequency.exponentialRampToValueAtTime(f1,t+dur);
+ var at=a||Math.min(0.05,dur/3);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+at);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+ s.connect(f);f.connect(g);g.connect(bus.dry);s.start(t,Math.random()*1.5);s.stop(t+dur+0.05);
+}
+function boot(){ /* realistic: systems spooling up, relays, servo ticks, a quiet lock-on. No musical scale. */
  var t=ctx.currentTime+0.05;
- tone("sine",48,96,t,1.6,0.55,false);                         /* sub swell */
- tone("sawtooth",90,1100,t+0.1,1.1,0.22,true,[250,6000]);     /* rising sweep */
- var sc=[523.25,659.25,783.99,987.77,1174.66,1318.5,1567.98,1975.5]; /* data blips cascade */
- sc.forEach(function(f,i){tone("sine",f,f,t+0.55+i*0.085,0.16,0.28,true)});
- for(var i=0;i<9;i++){tone("square",2200+Math.random()*2600,0,t+0.4+i*0.11+Math.random()*0.05,0.03,0.05,true)} /* telemetry chirps */
- tone("sine",880,880,t+1.45,0.9,0.35,true);tone("sine",1318.5,1318.5,t+1.52,1.0,0.3,true);tone("triangle",1760,1760,t+1.6,1.1,0.16,true); /* online chord */
+ nz(t,0.12,260,120,"lowpass",0.9,0.7);                                   /* relay clunk */
+ nz(t+0.05,2.3,70,420,"lowpass",0.55,0.8,1.4);                            /* power rumble swelling */
+ tone("sine",42,78,t+0.05,2.2,0.5,false);                                 /* deep hum */
+ tone("sine",110,470,t+0.3,1.9,0.07,false,[400,1400]);                    /* turbine spool-up */
+ tone("sine",55,235,t+0.3,1.9,0.05,false);                                /* its sub-octave */
+ nz(t+0.5,1.6,900,3800,"bandpass",0.05,3,0.9);                            /* faint rising air/electronics hiss */
+ var ticks=[0.55,0.72,0.8,1.05,1.3,1.38,1.62,1.9];
+ ticks.forEach(function(d,i){nz(t+d,0.025,3200+(i%3)*900,2400,"bandpass",0.12,6)}); /* servo / relay ticks */
+ [[0.85,1210],[1.2,1870],[1.55,1490],[1.8,2430]].forEach(function(p){tone("sine",p[1],p[1],t+p[0],0.045,0.045,false)}); /* soft telemetry pings, off-scale */
+ nz(t+2.0,0.1,200,90,"lowpass",0.7,0.7);                                  /* lock clunk */
+ tone("sine",620,600,t+2.02,0.5,0.07,true);                               /* one quiet confirm tone */
+ tone("sine",42,30,t+2.0,0.9,0.3,false);                                  /* low settle */
 }
 function tick(){if(!ctx||ctx.state!=="running"||!on())return;var n=Date.now();if(n-lastTick<70)return;lastTick=n;var t=ctx.currentTime;tone("sine",2600,2200,t,0.04,0.07,false)}
 function click(){if(!ctx||ctx.state!=="running"||!on())return;var t=ctx.currentTime;tone("sine",880,880,t,0.09,0.16,true);tone("sine",1320,1320,t+0.06,0.16,0.16,true)}
@@ -107,14 +121,24 @@ function watchEye(){
    else if(moving&&++quiet>6){moving=false;var d=start?Math.hypot(x-start[0],y-start[1]):1,n=Date.now();if(d>0.8&&n-lastS>600){lastS=n;scuttle(d)}}}
   requestAnimationFrame(f)})();
 }
+
+/* Diagnostic: "Test" plays a plain loud beep two ways (Web Audio, then a tiny WAV through an audio element) and shows what the browser reports. */
+function wavUrl(){var sr=22050,n=sr*0.5,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=function(o,t){for(var i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+ w(0,"RIFF");v.setUint32(4,36+n*2,true);w(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*2,true);
+ for(var i=0;i<n;i++){var e=Math.min(1,i/800,(n-i)/800);v.setInt16(44+i*2,Math.sin(2*Math.PI*660*i/sr)*20000*e,true)}return URL.createObjectURL(new Blob([b],{type:"audio/wav"}))}
+function testBeep(lbl){
+ var info=[];try{ensure();info.push("webaudio:"+(ctx?ctx.state:"none"));
+  var go=function(){var t=ctx.currentTime+0.02,o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=660;g.gain.value=0.5;o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+0.4)};
+  if(ctx.state==="running")go();else ctx.resume().then(go)}catch(e){info.push("webaudio error:"+e)}
+ setTimeout(function(){var a=new Audio(wavUrl());a.volume=1;var p=a.play();if(p&&p.then)p.then(function(){lbl.textContent="Test: beep 1 (Web Audio) then beep 2 (audio element) played"},function(e){lbl.textContent="Test: audio element blocked: "+e.name})},700);
+ lbl.textContent="Test: "+info.join(", ")+" (expect 2 beeps)";
+}
 function btn(){
  var b=document.createElement("button");b.type="button";b.id="argos-snd";
  b.style.cssText="position:fixed;left:12px;bottom:12px;z-index:2147482000;font:500 12px/1 system-ui,-apple-system,Segoe UI,sans-serif;padding:8px 12px;min-height:32px;border-radius:99px;border:1px solid rgba(128,128,128,.4);background:rgba(20,20,24,.72);color:#f5f5f7;cursor:pointer;backdrop-filter:blur(6px)";
  var paint=function(){b.textContent="Sound: "+(on()?"on":"off");b.setAttribute("aria-pressed",on()?"true":"false");b.setAttribute("aria-label","Interface sounds "+(on()?"on, click to turn off":"off, click to turn on"))};
  b.onclick=function(){try{localStorage.setItem(KEY,on()?"off":"on")}catch(e){}paint();if(on())chime(true)};
  paint();document.body.appendChild(b);
- var t=document.createElement("button");t.type="button";t.textContent="▶ Play";t.setAttribute("aria-label","Play the startup sound now");t.style.cssText=b.style.cssText+";left:112px";
- t.onclick=function(){played=false;try{localStorage.setItem(KEY,"on")}catch(e){}paint();chime(true)};document.body.appendChild(t);
 }
 var SEL="a,button,[role=button],.pnav a,.lay button";
 function ui(){
@@ -123,6 +147,6 @@ function ui(){
 }
 function arm(){var h=function(){chime();if(played||ctx&&ctx.state==="running"){["pointerdown","keydown","touchstart"].forEach(function(e){removeEventListener(e,h,true)})}};
  ["pointerdown","keydown","touchstart"].forEach(function(e){addEventListener(e,h,true)})}
-function start(){btn();ui();extras();hookUfo();watchEye();window.argosSndAlien=alien;chime();if(!played)arm()}
+function start(){btn();ui();extras();hookUfo();window.argosSndAlien=alien;chime();if(!played)arm()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();

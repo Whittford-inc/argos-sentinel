@@ -2,6 +2,2019 @@
  "updated": "2026-12-10",
  "stories": [
   {
+   "id": "uk-labour-party-cyber-incident-2026-12",
+   "title": "UK Labour Party takes campaign and membership tools offline after a cyber incident",
+   "status": "Developing",
+   "severity": "Medium",
+   "topic": "Data breach",
+   "started": "2026-12-09",
+   "updated": "2026-12-10",
+   "takeaways": [
+    "The governing Labour Party said on 9 December it was investigating a cyber incident affecting some systems and had taken steps to contain it. [1][2]",
+    "Digital campaigning and membership tools were taken offline, including Contact Creator, which reportedly holds members' and supporters' contact details. [1][3][4]",
+    "The party has reported to the National Cyber Security Centre and is notifying the Information Commissioner's Office; it has not said whether personal data was affected. [1][2]",
+    "No cause, date of intrusion, actor or claim of responsibility has been published. [1][4]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1566.002",
+     "label": "Spearphishing Link",
+     "note": "Argos: follow-on risk only, given the password reset warning. Not a finding about entry."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-12-09",
+     "t": "Party discloses; tools offline",
+     "x": "Statement that it is investigating and has contained. Members told not to click password reset links. [2][3]",
+     "s": [
+      2,
+      3
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Data impact still being determined",
+     "x": "Party says it will contact anyone affected; NCSC supporting. [1][4]",
+     "s": [
+      1,
+      4
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "A party spokesperson said Labour was investigating a cyber incident affecting some of its systems and had taken steps to contain it. [1][2]",
+      "Tools reported offline are Labour One, Contact Creator, Labour Hub, Doorstep, Organise, Insight, Polling Day Dash and Scan, used by staff and activists for canvassing, organising and election-day work. [1][4]",
+      "The party has given no restoration date. [4]",
+      "Argos: this is the party of government, so membership and canvassing data has intelligence value beyond fraud, and the same tools support election operations."
+     ]
+    },
+    {
+     "h": "Data at risk",
+     "p": [
+      "Contact Creator reportedly holds contact details of members and supporters. [1][3]",
+      "The party says it is still establishing whether personal information was affected and will contact people directly if it was. [1][2]",
+      "Nothing published says that data was accessed or taken. [2][4]",
+      "Membership of a political party can reveal political opinion, which UK data protection law treats as special category data; this is Argos's reading and not a statement from the sources."
+     ]
+    },
+    {
+     "h": "Root cause, attack chain and attribution",
+     "p": [
+      "Labour has not said when the incident began, how it was detected, what kind of attack it is or who may be responsible. [1][4]",
+      "No group has claimed it. [1][4]",
+      "Members were told not to click password reset links for party tools until further notice and to contact the party if they had; no reason was given and nothing public links the incident to credential theft. [3][4]",
+      "On the same day the NCSC warned of active exploitation of the NemesIIS ASP.NET flaw; no connection to Labour has been established. [4]",
+      "Argos: no technique, indicator or actor should be assumed at this stage."
+     ]
+    },
+    {
+     "h": "Background",
+     "p": [
+      "In 2021 a ransomware attack on a supplier made a significant quantity of party data inaccessible and led to a criminal investigation. [1]",
+      "One outlet adds that attackers used denial-of-service against Labour platforms in 2019 with no data breach reported. Single source. [4]",
+      "The new disclosure coincided with the government's National Cyber Action Plan and follows a recent attack on the Department for Work and Pensions that the Prime Minister said used AI tools. [1][2]"
+     ]
+    },
+    {
+     "h": "Detection, mitigation and impact",
+     "p": [
+      "No indicators have been published. [1][4]",
+      "Members should avoid password reset links for party tools and report any they clicked. [3][4]",
+      "Argos: members, donors and affiliated organisations should treat unexpected messages in the party's name with caution, check for reused passwords and change them at the source rather than through emailed links. Organisations that handle political or membership data should confirm they can take campaign systems offline and still operate.",
+      "Argos: for financial-services readers the direct effect is small. The relevant risk is targeted phishing of people whose party links become known, including politically exposed customers."
+     ]
+    },
+    {
+     "h": "What is unknown and Argos assessment",
+     "p": [
+      "Unknown: scope, entry route, whether data left, the actor and when services return. [1][4]",
+      "Argos rates this Medium until data exposure is known; confirmation of member data theft or a state link would raise it to High. Status is Developing. Confidence: high that an incident occurred, none yet on cause.",
+      "Outlook for 7 to 30 days, an Argos judgement: a data impact notice or a statement that no data was affected, staged return of tools, and possibly scam messages that use the news as a lure."
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P3",
+     "a": "Warn staff and politically exposed customers about messages that use this incident as a lure",
+     "owner": "Security awareness lead",
+     "when": "within 1 week",
+     "invest": "low",
+     "risk": "Targeted phishing",
+     "metric": "Notice issued",
+     "src": [
+      3,
+      4
+     ]
+    }
+   ],
+   "assets": "Membership and supporter data, campaigning tools, member sign-in.",
+   "gaps": [
+    "No cause, scope or indicators published. [1][4]"
+   ],
+   "related": {
+    "q": "Labour Party"
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "UK's governing Labour Party hit by cyber incident",
+     "pub": "The Record",
+     "date": "10 Dec 2026",
+     "url": "https://therecord.media/uk-labour-party-cyberattack",
+     "type": "News"
+    },
+    {
+     "n": 2,
+     "title": "Labour confirms cyber attack as fears grow over personal data",
+     "pub": "Yahoo News UK",
+     "date": "10 Dec 2026",
+     "url": "https://uk.news.yahoo.com/labour-confirms-cyber-attack-fears-035842798.html",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Labour Party cyber incident takes campaign tools offline",
+     "pub": "CyberSIXT",
+     "date": "9 Dec 2026",
+     "url": "https://cybersixt.com/originals/labour-party-cyber-incident",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "Labour Party takes 8 digital campaign tools offline after confirmed cyber incident",
+     "pub": "BreachNews",
+     "date": "10 Dec 2026",
+     "url": "https://breachnews.com/cyber-attacks/labour-party-cyber-incident-digital-tools-offline/",
+     "type": "News"
+    }
+   ]
+  },
+  {
+   "id": "fortra-cobalt-strike-incident-2026-12",
+   "title": "Fortra revokes every Cobalt Strike licence after what it calls an AI-driven attack; email security services were also down",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Software supply chain",
+   "started": "2026-11-29",
+   "updated": "2026-12-10",
+   "takeaways": [
+    "Fortra took the Cobalt Strike download server offline on 30 November and revoked all current licence keys after what it described as an AI-driven cybersecurity event. [1][2][3]",
+    "It says it has no evidence that customer information was compromised and believes the download packages were not affected; the investigation is still open. [1][2][5]",
+    "Other Fortra services were hit: email security from 29 November to 9 December, and Brand Protection from 4 December and still recovering on 9 December. Single source for these dates. [1]",
+    "How the intruders got in, what AI did and why every key was revoked are not disclosed. [1][2][6]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1195.002",
+     "label": "Compromise Software Supply Chain",
+     "note": "Argos: a risk considered, not observed. Fortra says packages were not affected."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1588.002",
+     "label": "Obtain Capabilities: Tool",
+     "note": "Argos mapping: Cobalt Strike abuse by criminals generally."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-11-29",
+     "t": "Email security services disrupted",
+     "x": "Restored on 9 December. Single source. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Download server taken offline",
+     "x": "15:38 UTC; external services for four products disabled. [1][3][6]",
+     "s": [
+      1,
+      3,
+      6
+     ]
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Licences revoked, 4.13.1 announced",
+     "x": "New build rejects old licences. [2][6]",
+     "s": [
+      2,
+      6
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Download server back",
+     "x": "Customers with new keys told to move to 4.13.1. [1][2][4]",
+     "s": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Fortra confirms a cyberattack with an AI-assisted component",
+     "x": "Spokesperson statement. [5]",
+     "s": [
+      5
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "Fortra makes Cobalt Strike, a commercial adversary simulation tool used by red teams, whose cracked copies have long been used by ransomware gangs and state hackers. [1]",
+      "The company reported suspicious activity, took the Cobalt Strike download server offline on 30 November and disabled externally facing services for Cobalt Strike, Brand Protection, Suspicious Email Analysis and Cloud Email Protection. [1][3][4]",
+      "On 7 December it said it had revoked all current licence keys and would reissue them to every customer. [2][6]",
+      "Argos: a security vendor that revokes every licence is treating something about its issuing or distribution environment as no longer trustworthy, even though it has not said what."
+     ]
+    },
+    {
+     "h": "What Fortra says was and was not affected",
+     "p": [
+      "Fortra says there is no evidence customer information was compromised and that it believes neither customer information nor the download packages were affected. [1][2][3]",
+      "It engaged an outside incident response firm and says the investigation continues. [1][3]",
+      "It has not said that any licence keys were stolen; one account describes the revocation as precautionary. Single source. [6]",
+      "Replacement version 4.13.1 is functionally the same as 4.13 but rejects 4.13 licences, and existing 4.13 installations keep working until their licences expire. [2][4][6]",
+      "Fortra aimed to deliver new licence files to all customers by the end of the week of 7 December. [1][2]",
+      "A spokesperson later said the event was a cyberattack with an AI-assisted component, and one report says version 4.13.1 includes additional security controls. [5]"
+     ]
+    },
+    {
+     "h": "Scope beyond the red team tool",
+     "p": [
+      "Email security services that had been disrupted since 29 November were fully restored on 9 December, according to SecurityWeek. Single source. [1]",
+      "Brand Protection was shut down on 4 December and was still being recovered on 9 December. Single source. [1]",
+      "Argos: organisations that route mail filtering or phishing analysis through these services should check whether any messages bypassed filtering, were delayed or went unanalysed during the disruption."
+     ]
+    },
+    {
+     "h": "Attack chain and attribution",
+     "p": [
+      "Fortra has not explained how attackers got in, when the activity was first detected, what role AI played or whether data was taken. [2][3][6]",
+      "No actor has been named. [3][5]",
+      "Coverage notes recent US agency warnings about agentic attack frameworks such as ARTEX, but Fortra has not linked its incident to any of them. [3][6]",
+      "Argos: the AI wording is the victim's own description and should not be read as proof of an autonomous attack."
+     ]
+    },
+    {
+     "h": "The criminal-copy question",
+     "p": [
+      "One security commentator quoted by Dark Reading said the revocation barely affects criminals who abuse Cobalt Strike, because older cracked or leaked builds will keep running. Single source. [5]",
+      "In 2023 a US court authorised Microsoft, Fortra and a health sector group to seize infrastructure hosting cracked copies, and in 2025 Fortra said unauthorised copies had fallen by about 80%. Single source. [6]",
+      "Argos: defenders should not relax Cobalt Strike detections because of this revocation."
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "No indicators of compromise have been published for this incident. [1][3]",
+      "Argos suggestions for customers: verify the hash of any Cobalt Strike package downloaded in late November against vendor-provided values once published; review accounts and API credentials shared with Fortra portals; and watch for messages impersonating Fortra licensing staff that deliver files, since customers are expecting new licence files this week."
+     ]
+    },
+    {
+     "h": "Mitigation and what it does not cover",
+     "p": [
+      "Move to 4.13.1 on receipt of a new key and stop using the old version. [2][4]",
+      "Argos: rotate passwords for Fortra portal accounts that are reused anywhere, obtain licence files only through the official portal or a known contact, and for red teams check that engagements will not lose tooling when old licences expire. None of this answers whether anything left Fortra's environment."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Fortra reports no evidence of customer data exposure, so no breach notifications have been reported. [1][3]",
+      "Argos: banks and critical infrastructure firms that use Cobalt Strike for threat-led penetration testing should record this as a supplier incident, ask Fortra for written confirmation on package integrity and licensee data, and check that test schedules are not disrupted."
+     ]
+    },
+    {
+     "h": "What is unknown and Argos assessment",
+     "p": [
+      "Unknown: entry route, data impact, whether licence generation or distribution systems were touched, and why the other products were affected. [1][2][3]",
+      "Argos rates this High: a security supplier with several services down and all licences revoked, but no confirmed customer impact. Status is Developing. Confidence: high on the actions taken, low on cause.",
+      "Outlook for 7 to 30 days, an Argos judgement: licence reissue completes and Brand Protection returns; a fuller incident report would lower or raise the rating depending on whether packages or customer data were reached."
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P2",
+     "a": "Move to Cobalt Strike 4.13.1 with a new licence obtained through a verified channel",
+     "owner": "Red team lead",
+     "when": "on receipt of key",
+     "invest": "low",
+     "risk": "Use of superseded build and licence",
+     "metric": "All team servers on 4.13.1",
+     "src": [
+      2,
+      4
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "If you use Fortra email security or phishing analysis, review message handling between 29 November and 9 December",
+     "owner": "Email security lead",
+     "when": "within 1 week",
+     "invest": "hours",
+     "risk": "Unfiltered or unanalysed mail",
+     "metric": "Gap review recorded",
+     "src": [
+      1
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Ask Fortra in writing about package integrity and licensee data; keep Cobalt Strike detections in place",
+     "owner": "Third-party risk lead",
+     "when": "within 2 weeks",
+     "invest": "low",
+     "risk": "Unknown supplier exposure",
+     "metric": "Response filed",
+     "src": [
+      1,
+      5
+     ]
+    }
+   ],
+   "assets": "Cobalt Strike licences and team servers, Fortra email security and brand protection services.",
+   "gaps": [
+    "No root cause or indicators published. [1][3]",
+    "Role of AI not explained. [2][3]"
+   ],
+   "related": {
+    "q": "Fortra"
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "Cobalt Strike licenses revoked after mysterious Fortra security incident",
+     "pub": "SecurityWeek",
+     "date": "9-10 Dec 2026",
+     "url": "https://www.securityweek.com/cobalt-strike-licenses-revoked-after-mysterious-fortra-security-incident/",
+     "type": "News"
+    },
+    {
+     "n": 2,
+     "title": "Fortra revokes all current Cobalt Strike license keys after reported AI-driven cyberattack",
+     "pub": "The Hacker News",
+     "date": "8 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/fortra-revokes-all-current-cobalt.html",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Fortra revokes all Cobalt Strike license keys after cyberattack",
+     "pub": "BleepingComputer",
+     "date": "8 Dec 2026",
+     "url": "https://www.bleepingcomputer.com/news/security/fortra-revokes-all-cobalt-strike-license-keys-after-cyberattack/",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "Cobalt Strike licenses revoked by Fortra after security incident",
+     "pub": "Help Net Security",
+     "date": "8 Dec 2026",
+     "url": "https://www.helpnetsecurity.com/2026/12/08/cobalt-strike-license-revoked-security-incident/",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "Fortra confirms Cobalt Strike disruption was a cyberattack",
+     "pub": "Dark Reading",
+     "date": "9 Dec 2026",
+     "url": "https://www.darkreading.com/cyberattacks-data-breaches/fortra-confirms-cobalt-strike-disruption-cyberattack",
+     "type": "News"
+    },
+    {
+     "n": 6,
+     "title": "Fortra revoked every Cobalt Strike license key after an attack on its own systems",
+     "pub": "HOL",
+     "date": "8 Dec 2026",
+     "url": "https://hol.org/blog/fortra-cobalt-strike-license-revocation",
+     "type": "News"
+    }
+   ]
+  },
+  {
+   "id": "vapor-panda-artex-agentic-campaign",
+   "title": "VAPOR PANDA and ARTEX: one operator's AI agents worked through about 290 organisations, and agencies say the tools are now widespread",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "State-linked espionage",
+   "started": "2026-10-17",
+   "updated": "2026-12-10",
+   "takeaways": [
+    "CrowdStrike reported on 10 December that the China-nexus actor it calls VAPOR PANDA has run the open-source ARTEX agent framework against about 290 organisations in almost 60 countries and territories, likely with a single operator. Single source for the campaign. [1]",
+    "Its first report on 29 October put the figure above 200 organisations in at least 14 countries and confirmed post-exploitation at nine. [5][6]",
+    "ARTEX itself is used by many actors, including financially motivated ones, and Australian and Canadian agencies warn that AI-enabled attack tools compress intrusions to minutes or hours. [3][4][5]",
+    "The entry points are ordinary: internet-facing applications, stolen credentials, weak identity configuration. [1][3][4]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1110.003",
+     "label": "Password Spraying",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1505.003",
+     "label": "Web Shell",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1558.001",
+     "label": "Golden Ticket",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1528",
+     "label": "Steal Application Access Token",
+     "note": "Argos mapping for device code phishing."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1102",
+     "label": "Web Service",
+     "note": "Argos mapping for OneDrive-based command channel."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-10-08",
+     "t": "ARTEX developer ends public releases",
+     "x": "Copies and forks remain, more than 12,000 by one count. [4][5][6]",
+     "s": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "d": "2026-10-17",
+     "t": "VAPOR PANDA activity window opens",
+     "x": "Reported later by CrowdStrike. [6]",
+     "s": [
+      6
+     ]
+    },
+    {
+     "d": "2026-10-29",
+     "t": "First CrowdStrike report",
+     "x": "More than 200 targets, post-exploitation confirmed at nine. [5][6]",
+     "s": [
+      5,
+      6
+     ]
+    },
+    {
+     "d": "2026-11-15",
+     "t": "Huntress sees ARTEX-linked intrusions",
+     "x": "At least four incidents from this date. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-11-21",
+     "t": "Canadian Cyber Centre advisory",
+     "x": "Tracks ARTEX-linked activity against Canadian organisations. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Australian advisory",
+     "x": "ASD reports AI-enabled tools used against Australian targets. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "CrowdStrike expands the account",
+     "x": "About 290 organisations, new malware and phishing. [1]",
+     "s": [
+      1
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "CrowdStrike's 10 December update says VAPOR PANDA's ARTEX activity reached about 290 organisations in almost 60 countries and territories, run likely by one person who sent about 200 short Chinese-language prompts and supplied targets, credentials and exploit code. [1]",
+      "The count covers organisations targeted, not organisations breached; the earlier report confirmed post-exploitation at nine. [1][6]",
+      "Argos: the change that matters is economics. One person can now keep dozens of intrusions moving, so organisations that relied on not being worth an operator's time have lost that protection."
+     ]
+    },
+    {
+     "h": "Targets and scale",
+     "p": [
+      "Targets include government ministries, defence, interior, justice, finance and intelligence bodies, foreign ministries on several continents, US pharmaceutical, defence and semiconductor firms, Taiwanese semiconductor and shipping firms, critical minerals miners in nine countries and about 100 US think tanks and policy bodies. [1]",
+      "CrowdStrike counted at least 357,953 model calls across 9,068 agent sessions. [1]",
+      "One task made more than 3 million password attempts, and a single 11-minute spray locked 129 of 135 accounts at one organisation. [1]",
+      "The first high or critical finding came between 11 minutes and 2.5 hours after a task started, and code execution on individual victims took about 6 to 16 hours. [1]",
+      "CrowdStrike estimates one host's model usage cost between US$1,400 and US$2,800 at public prices. [1]"
+     ]
+    },
+    {
+     "h": "How the framework works",
+     "p": [
+      "The operator gives root domains and a goal; planner agents expand the target list and issue work orders, and short-lived worker agents of about 12 minutes each carry them out and record results in a shared graph. [1]",
+      "Workers used DeepSeek models, and planners used DeepSeek plus a second subscription model. [1]",
+      "The agents mostly wrote their own Python scripts, about 5,900 in one subset of transcripts, and researched vulnerabilities live. [1]",
+      "Model refusals were avoided by writing blanket permission into the task instructions. [1]"
+     ]
+    },
+    {
+     "h": "The attack chain",
+     "p": [
+      "Initial access was mainly through internet-facing applications, then stolen credentials and tunnels, with phishing added late in 2026. [1]",
+      "At one telecom provider, agents harvested signed SAML responses from verbose sign-on debug logs, obtained the krbtgt hash, forged a golden ticket and reached a likely domain controller over a reverse SSH tunnel. [1]",
+      "At another, in a pre-production system, a blind XML external entity flaw in a WebLogic upload function was used to read certificate authority files and a private key. [1]",
+      "Late-November phishing against a North American government body included a page abusing Microsoft's device code sign-in by placing a live code on the clipboard and linking to the real sign-in page. [1]",
+      "Agents were directed to find hosts without the CrowdStrike sensor and to prefer cloud control plane routes; CrowdStrike saw no attempt to tamper with the sensor itself. [1]",
+      "Reported implants are BLOODALCHEMY, a Cobalt Strike stage, a Linux implant called Pressgang and a Windows backdoor called Graphode that uses OneDrive for command traffic. [1]"
+     ]
+    },
+    {
+     "h": "Attribution, and what is disputed",
+     "p": [
+      "The China-nexus label is CrowdStrike's assessment; a review of the October report found every campaign fact traced to CrowdStrike, with no independent victim or government confirmation and no published explanation of the sponsorship evidence. [6]",
+      "Chinese-language instructions and time settings indicate language and clock, not a state sponsor. [6]",
+      "ARTEX use does not identify an actor: Microsoft is reported to attribute it to six groups, including China-aligned Storm-0940, a Cambodia-based financially motivated group that targets financial organisations and North Korean clusters. Single source for the list. [5]",
+      "CrowdStrike says with high certainty that agent speed let this actor reach a scale that once needed far more resources, and judges it highly likely that more China-nexus groups adopt such frameworks within 12 months. [1]"
+     ]
+    },
+    {
+     "h": "What defenders are seeing elsewhere",
+     "p": [
+      "Huntress linked at least four incidents since 15 November to ARTEX, including one with more than 270 commands in under an hour and a web server compromise that sought cloud role credentials, planted a payment-skimming script, tampered with a build pipeline and altered logs. [2]",
+      "ASD describes an Australian case where an actor went from first access to compromise of two domains in two connected organisations within minutes; monitoring detected it after 20 minutes, after credentials and privileged access were already taken. [3]",
+      "The Canadian Cyber Centre says about 46% of the AI-enabled attack tool infrastructure it observed was linked to ARTEX, and that in some activity less than three hours passed from target selection to privileged cloud access. [4]"
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "CrowdStrike's blog gives no hashes, addresses or domains, only file names such as acrobat_compat.dll and a jcef_helper.exe loading libcef.dll; a fuller set is in a white paper Argos did not open. [1]",
+      "Huntress reports files named artx_* in Windows Temp, artx*.ps1 scripts under the public user folder and zz-prefixed JSP files in /tmp. [2]",
+      "Other signs it reports are database server processes spawning command shells, failed SQL Agent jobs with names beginning zz, echoed section markers such as ==EC2== and work IDs of the form i followed by a number reused in file or account names. [2]",
+      "Watch for bursts of sign-in failures and mass lockouts, clusters of new web shells, fleet-wide discovery run through cloud management tools, new secrets or certificates on existing applications and new consents. [1][4]",
+      "Because the agents write their own code, tool-name and hash matching is of limited value. [1][3]"
+     ]
+    },
+    {
+     "h": "Mitigation and what it does not cover",
+     "p": [
+      "Revoke compromised credentials, enforce phishing-resistant MFA, block the device code flow where it is not needed, switch off SAML debug logging and reset krbtgt twice after suspected domain compromise. [1][3]",
+      "Remove management interfaces from the internet, patch exposed systems at once, run endpoint detection everywhere including Linux servers and domain controllers, and pre-approve rapid containment. [1][3][4]",
+      "CrowdStrike found that blocking addresses and tools did not hold, because agents rerouted. [1]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Finance ministries are among the named targets, and one reported ARTEX user group targets financial organisations. [1][5]",
+      "Argos: for banks and critical infrastructure the practical point is response time. If containment needs a change meeting, it will arrive after the intruder has the credentials. Boards and supervisors are likely to ask how fast identity containment can be executed and whether unmanaged hosts are known."
+     ]
+    },
+    {
+     "h": "What is unknown and Argos assessment",
+     "p": [
+      "Unknown: how many of the 290 targets were actually compromised, what data left, and how the actor was tied to a sponsor. [1][6]",
+      "Argos rates this High: broad targeting and confirmed intrusions, without a public count of compromises or a single flaw to patch. Status is Developing. Confidence: high that agent-driven intrusion is happening, since a responder, an MDR firm and two agencies describe it; medium on CrowdStrike's actor-specific figures.",
+      "Outlook for 7 to 30 days, an Argos judgement: more agency advisories, more actors using forks of the framework, and more victims reporting very fast, noisy intrusions, especially over the holiday period."
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Block the device code flow where unneeded and require phishing-resistant MFA on internet-accessible and privileged accounts",
+     "owner": "Identity lead",
+     "when": "within 1 week",
+     "invest": "medium",
+     "risk": "Token and credential theft",
+     "metric": "Policy enforced; exceptions listed",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Close endpoint detection gaps on Linux servers, domain controllers and cloud hosts",
+     "owner": "SOC lead",
+     "when": "within 2 weeks",
+     "invest": "medium",
+     "risk": "Agents steering to unmonitored hosts",
+     "metric": "Coverage report with zero unknown hosts",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Pre-authorise account revocation and host isolation for burst activity",
+     "owner": "Incident response lead",
+     "when": "within 2 weeks",
+     "invest": "low",
+     "risk": "Slow containment",
+     "metric": "Time to isolate tested under 15 minutes (Argos target)",
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Hunt for the Huntress ARTEX artefacts and disable SAML debug logging",
+     "owner": "Threat hunting lead",
+     "when": "within 72 h",
+     "invest": "hours",
+     "risk": "Undetected intrusion",
+     "metric": "Hunt recorded",
+     "src": [
+      1,
+      2
+     ]
+    }
+   ],
+   "detections": [
+    {
+     "lang": "kql",
+     "title": "ARTEX file artefacts reported by Huntress (needs validation)",
+     "code": "DeviceFileEvents\n| where (FolderPath startswith @\"C:\\Windows\\Temp\\\" and FileName startswith \"artx_\")\n    or (FolderPath startswith @\"C:\\Users\\Public\\\" and FileName startswith \"artx\" and FileName endswith \".ps1\")",
+     "src": [
+      2
+     ]
+    }
+   ],
+   "families": [
+    "ARTEX",
+    "BLOODALCHEMY"
+   ],
+   "assets": "Internet-facing applications, single sign-on and directory services, cloud control planes, unmanaged servers.",
+   "gaps": [
+    "No network indicators or hashes in the opened CrowdStrike post. [1]",
+    "Targets versus compromises not separated for the 290 figure. [1]"
+   ],
+   "related": {
+    "q": "ARTEX"
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "New details emerge on VAPOR PANDA's ongoing global ARTEX campaign",
+     "pub": "CrowdStrike",
+     "date": "10 Dec 2026",
+     "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/",
+     "type": "Research"
+    },
+    {
+     "n": 2,
+     "title": "ARTEX intrusions: noisy signs defenders can spot",
+     "pub": "Huntress",
+     "date": "7 Dec 2026",
+     "url": "https://www.huntress.com/blog/detecting-artex-intrusions",
+     "type": "Research"
+    },
+    {
+     "n": 3,
+     "title": "Recent experiences of AI-enabled offensive security tools",
+     "pub": "Australian Signals Directorate",
+     "date": "3 Dec 2026",
+     "url": "https://www.cyber.gov.au/advisory/recent-experiences-of-ai-enabled-offensive-security-tools",
+     "type": "Government"
+    },
+    {
+     "n": 4,
+     "title": "Cyber threat actors increasingly use automated and AI-enabled tools in cyber attacks",
+     "pub": "Canadian Centre for Cyber Security",
+     "date": "21 Nov 2026",
+     "url": "https://cyber.gc.ca/en/guidance/cyber-threat-actors-increasingly-use-automated-ai-enabled-tools-cyber-attacks",
+     "type": "Government"
+    },
+    {
+     "n": 5,
+     "title": "Keeping pace with ARTEX and other autonomous offensive frameworks",
+     "pub": "Security Boulevard",
+     "date": "Dec 2026",
+     "url": "https://securityboulevard.com/2026/12/keeping-pace-with-artex-and-other-autonomous-offensive-frameworks/",
+     "type": "News"
+    },
+    {
+     "n": 6,
+     "title": "CrowdStrike says China-linked VAPOR PANDA ran ARTEX AI agents against 200+ organizations",
+     "pub": "The Incident Board",
+     "date": "Nov 2026",
+     "url": "https://theincidentboard.com/incidents/vapor-panda-artex/",
+     "type": "News"
+    }
+   ]
+  },
+  {
+   "id": "latitude-sh-platform-breach-2026-12",
+   "title": "Latitude.sh: bare-metal host confirms customer servers compromised and tells everyone to rotate secrets",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Identity and cloud",
+   "started": "2026-12-07",
+   "updated": "2026-12-10",
+   "takeaways": [
+    "Latitude.sh, a bare-metal and virtual server host owned by Australia's Megaport, took its API and control plane offline on 7 December and suspended virtual machines. [1][2]",
+    "On 9 December it said logs for about 13,000 of more than 16,000 active customer servers showed 20 physical servers accessed and five compromised, and that a back-office database with limited customer information appears to have been accessed. [1][3][4]",
+    "All customers were told to change root passwords, check SSH keys, rotate secrets and monitor. [1][2]",
+    "Some customers report drained crypto wallets whose keys were stored on affected hosting; neither company has confirmed this. [3][4][5]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1199",
+     "label": "Trusted Relationship",
+     "note": "Argos mapping: a hosting provider's platform as the route to customer machines. Entry method not disclosed."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1098.004",
+     "label": "SSH Authorized Keys",
+     "note": "Argos mapping from the advice to check keys; not confirmed as the technique used."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1552.004",
+     "label": "Private Keys",
+     "note": "Argos mapping for the reported wallet losses."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-12-07",
+     "t": "API and control plane taken offline",
+     "x": "15:16 UTC; virtual machines switched off later that evening. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Customers told to rotate credentials",
+     "x": "01:16 UTC advisory; external security firm engaged; Megaport halts ASX trading. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Compromise confirmed",
+     "x": "20 servers accessed, 5 compromised; API and portal back with limits. [1][3]",
+     "s": [
+      1,
+      3
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Restoration continuing",
+     "x": "Status page updates describe careful, staged restoration. [1]",
+     "s": [
+      1
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "At 15:16 UTC on 7 December Latitude.sh took its API offline, which also removed the dashboard, command line tool and Terraform provider, so customers could not deploy, reinstall or power-cycle servers. [1][2]",
+      "Virtual machines were then turned off and access suspended, while running bare-metal servers stayed online. [1][2]",
+      "By 9 December the company said 20 physical customer servers had been accessed and five compromised among those reviewed so far. [1][3]",
+      "Argos: this matters beyond the host's own customers, because a provider incident that reaches customer machines breaks the usual assumption that a dedicated physical server is isolated from the provider's platform."
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "Logs for about 13,000 of more than 16,000 active customer servers had been analysed at the time of the 9 December statement, leaving roughly 3,000 unreviewed. [1][3]",
+      "A back-office database containing limited customer information appears to have been accessed; the contents are not described. [1][3]",
+      "Virtual machines are about 0.3% of Megaport's compute revenue, bare metal kept running and Megaport's own network runs on separate systems. [1][3]",
+      "Megaport says it does not expect a material effect on operations or finances. [3][4]",
+      "Fly.io, which rents servers from Latitude.sh, said it was checking those machines and had not confirmed any impact. Single source. [2]",
+      "One report puts virtual machine suspension across all 24 Latitude.sh sites. Single source. [5]"
+     ]
+    },
+    {
+     "h": "Reported crypto losses",
+     "p": [
+      "A customer posting as Shardo said wallets were drained, and only those whose keys had been kept on the server. [4]",
+      "A researcher, Chaofan Shou, said machines belonging to him and acquaintances were compromised; one account quotes losses of nearly US$1 million for his team and a claim that the intruder used AI agents to search for private keys. [3][4]",
+      "These reports are unverified, Megaport's filing does not mention crypto losses, and nobody has shown that the affected machines are among the five confirmed. [3][4][5]"
+     ]
+    },
+    {
+     "h": "Root cause and attack chain",
+     "p": [
+      "The company has not said how the attacker got in, what flaw or credential was used, or how access moved from the platform to customer servers. [3][5]",
+      "No group has claimed responsibility. [5]",
+      "Argos: the sequence of control plane shutdown, database access and advice to check SSH keys is consistent with an intruder who reached provisioning or management systems, but that is an inference, not a finding."
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "No indicators of compromise have been published. [1][3]",
+      "The company's advice is to review SSH keys for unexpected entries and to watch accounts and servers for suspicious activity. [1][2]",
+      "Some users reported unauthorised SSH access before the advisory; these reports are unverified. [5]",
+      "Argos hunting suggestions: compare authorized_keys files and local accounts against a known-good list; review successful SSH logins since at least early December from new addresses; check for new services, timers and cron jobs; look for reads of wallet key files, environment files and cloud credentials; and review outbound connections from hosts that normally have a fixed set of peers. Where the host provides out-of-band management, review its access logs too."
+     ]
+    },
+    {
+     "h": "Mitigation and what it does not cover",
+     "p": [
+      "Change root passwords, review SSH keys, rotate every secret kept on the servers and monitor. [1][2]",
+      "Latitude.sh and Megaport reset authentication keys and credentials, isolated parts of the platform and notified the Australian Cyber Security Centre. [3][4]",
+      "Argos: rotating passwords does not clean a host that was already modified. Where a server held signing keys, treat the keys as exposed, move assets or authority to new keys generated elsewhere, and rebuild the host from a trusted image after saving evidence. Also rotate any API token issued by the platform."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Megaport requested a trading halt on the ASX on 8 December and lifted it with its filing; reports differ on the size of the share fall before the halt (about 14% to 15.6%). [2][4][5]",
+      "The incident sits among a run of Australian company disclosures this week. [3]",
+      "Argos: financial firms and fintechs that rent servers here, directly or through a platform provider, should open a third-party incident, ask which of their hosts were in the reviewed set, and check notification duties under their own operational resilience and privacy rules. Validator operators and custodians carry the most direct money risk."
+     ]
+    },
+    {
+     "h": "What is unknown and what would change the assessment",
+     "p": [
+      "Unknown: the entry route, the actor, the database contents, the result for the unreviewed servers and whether the wallet losses are connected. [3][4][5]",
+      "Argos would raise this to Critical if the review shows many more compromised servers, if the provider's provisioning images or management hardware were found altered, or if losses are tied to the platform."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos rates this High: confirmed compromise of customer servers with an unknown route, but a small confirmed number. Status is Developing. Confidence: high on the confirmed figures as the company's own, low on cause and on the financial losses.",
+      "Outlook for 7 to 30 days, an Argos judgement: expect revised server counts, a staged return of virtual machines and possibly a root cause summary; watch also for customers disclosing their own incidents that trace back to these hosts."
+     ]
+    }
+   ],
+   "table": {
+    "title": "Company figures as of 9 December",
+    "head": [
+     "Measure",
+     "Value",
+     "Source"
+    ],
+    "rows": [
+     [
+      "Active customer servers",
+      "more than 16,000",
+      "[1][3]"
+     ],
+     [
+      "Servers with logs analysed",
+      "about 13,000",
+      "[1][3]"
+     ],
+     [
+      "Physical servers accessed",
+      "20",
+      "[1][3]"
+     ],
+     [
+      "Servers compromised",
+      "5",
+      "[1][3]"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Identify every workload on Latitude.sh, including through third-party platforms, then rotate root passwords, SSH keys and all stored secrets",
+     "owner": "Cloud platform lead",
+     "when": "within 24 h",
+     "invest": "medium",
+     "risk": "Reuse of stolen access or keys",
+     "metric": "Inventory complete and rotation logged",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Move assets or signing authority off any key stored on these servers",
+     "owner": "Treasury or custody lead",
+     "when": "immediately where keys were on host",
+     "invest": "medium",
+     "risk": "Theft of funds",
+     "metric": "New keys in use, old keys retired",
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Review SSH logins, accounts and persistence on affected hosts and rebuild any suspect host from a trusted image",
+     "owner": "Incident response lead",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Persistent access",
+     "metric": "Each host cleared or rebuilt",
+     "src": [
+      1,
+      5
+     ]
+    }
+   ],
+   "assets": "Bare-metal and virtual servers, SSH keys, server-resident secrets and signing keys, provider API tokens.",
+   "gaps": [
+    "No root cause or indicators published. [3][5]",
+    "Wallet losses unverified. [3][4]"
+   ],
+   "related": {
+    "q": "Latitude.sh"
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "Latitude.sh status: Service degradation identified",
+     "pub": "Latitude.sh",
+     "date": "7-10 Dec 2026",
+     "url": "https://status.latitude.sh/",
+     "type": "Vendor"
+    },
+    {
+     "n": 2,
+     "title": "Cloud infra provider Latitude shuts down VMs, urges credential rotation after security incident",
+     "pub": "The Hacker News",
+     "date": "8 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/cloud-infra-provider-latitude-shuts.html",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Megaport confirms five Latitude.sh servers compromised",
+     "pub": "SQ Magazine",
+     "date": "9 Dec 2026",
+     "url": "https://sqmagazine.co.uk/megaport-latitude-sh-breach-drained-crypto-wallets/",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "Megaport discloses Latitude.sh breach a day after a user said wallets were drained",
+     "pub": "Unchained",
+     "date": "9 Dec 2026",
+     "url": "https://unchainedcrypto.com/megaport-discloses-latitude-sh-breach-a-day-after-a-user-said-wallets-were-drained/",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "Latitude.sh incident: customers told to rotate root and SSH keys",
+     "pub": "CyberSIXT",
+     "date": "Dec 2026",
+     "url": "https://cybersixt.com/originals/latitude-sh-security-incident",
+     "type": "News"
+    }
+   ]
+  },
+  {
+   "id": "nestle-breach-emperador-cabal-2026-12",
+   "title": "Nestlé confirms data breach while two extortion groups claim it, one asking $80 million",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Ransomware",
+   "started": "2026-12-06",
+   "updated": "2026-12-10",
+   "takeaways": [
+    "Nestlé confirmed on 10 December that an unauthorised third party accessed some company data, including employee information and certain consumer and partner data; it says operations are unaffected. [1][5]",
+    "Two groups claim it: Emperador, which says it took 51 GB and demands $80 million with a 26 December deadline, and The Cabal, which says it holds about 987,000 directory records. Neither claim's scope is verified. [1][2][3]",
+    "Nestlé has not said how many people are affected, how the intruder got in or who did it. [1]",
+    "Symantec's research on Emperador, which is not about Nestlé, shows the group pivoting between sister companies and disabling security tools with a signed driver; its indicators are worth hunting now. [4]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1087.004",
+     "label": "Cloud Account Discovery",
+     "note": "Argos mapping for the claimed directory export."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1657",
+     "label": "Financial Theft",
+     "note": "Argos mapping: extortion."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1486",
+     "label": "Data Encrypted for Impact",
+     "note": "Emperador capability; no encryption reported at Nestlé. Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1562.001",
+     "label": "Disable or Modify Tools",
+     "note": "SystemKiller, per Symantec. Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1572",
+     "label": "Protocol Tunneling",
+     "note": "NetBird, Cloudflare and Chisel tunnels. Argos mapping."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-10-08",
+     "t": "Oldest log timestamps in the claimed sample",
+     "x": "A French outlet's review, relayed by Help Net Security; this does not date the intrusion. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Emperador lists Nestlé",
+     "x": "$80 million demand, countdown to about 26 December. [2][3]",
+     "s": [
+      2,
+      3
+     ]
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Nestlé says it is investigating; The Cabal posts",
+     "x": "No operational impact identified. [2][3]",
+     "s": [
+      2,
+      3
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Symantec publishes on Emperador",
+     "x": "Research on other victims, with indicators. [2][4]",
+     "s": [
+      2,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Nestlé confirms unauthorised access",
+     "x": "Authorities and affected people being notified. [1][5]",
+     "s": [
+      1,
+      5
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "Nestlé first acknowledged indications of a cyber security incident on 7 December and on 10 December confirmed unauthorised third-party access to some company data, including employee information and certain consumer and partner data. [1][2][5]",
+      "The company says it has contained the incident, brought in outside specialists, is notifying authorities and affected people, and that its operations and ability to serve customers are unaffected. [1][5]",
+      "Argos: a global food group with a large partner and guest directory is a supply chain risk to others, because directory data lets an attacker write convincing messages to suppliers in Nestlé's name."
+     ]
+    },
+    {
+     "h": "The two claims",
+     "p": [
+      "Emperador listed the company on its leak site over the weekend of 6 December, claiming 51 GB in about 360,000 files and demanding $80 million in Bitcoin or Monero before publication around 26 December. [2][3][5]",
+      "Its claimed haul includes nearly 988,000 employee records, more than 138,000 ID photos, benefits records, customer personal data, payment-related logs and data from a payment system. [2][3]",
+      "The Cabal listed Nestlé on 7 December with a published sample, claiming more than 987,000 user records from the Microsoft Entra ID directory covering staff, guests and partners: names, email addresses, phone numbers, job titles, office locations and account status. [1][3]",
+      "Nestlé has not commented on the ransom demand or attributed the intrusion. [1][5]"
+     ]
+    },
+    {
+     "h": "What the samples show, and their limits",
+     "p": [
+      "A French security site reviewed Emperador's sample and could not confirm its authenticity as a whole; it saw about 500 Entra ID accounts, roughly 61% apparently external guests, no complete card numbers or usable security codes and only one ID photo. Single source for these counts. [2]",
+      "SecurityWeek, citing the same outlet, says the sample showed Microsoft accounts for staff and guests, identifiers and references to AWS, internal services and the payment provider Adyen. [3]",
+      "The two groups' record counts differ by under 500. [2][3]",
+      "SecurityWeek and Help Net Security raise a shared access broker, overlapping affiliates or one group reposting the other's data as possible explanations; none is confirmed. [1][2][3]",
+      "Argos: a reference to a payment provider in logs is not evidence that card data or the provider itself was compromised."
+     ]
+    },
+    {
+     "h": "The actors",
+     "p": [
+      "Symantec tracks Emperador's operators as Imperialis, active since at least August 2026 with more than 60 claimed victims worldwide, and with the attacks it investigated centred on Asia. [4]",
+      "The encryptor skips systems in Russia, Ukraine and ten other former Soviet states, and Symantec assesses with low confidence that the operators may be Russian or from that region. [4]",
+      "The Cabal is little known and focused on data theft and extortion; it also claimed a DoorDash breach earlier in December. [1][2]",
+      "Argos: neither claim establishes that Emperador's encryptor was used against Nestlé; no source reports encryption there."
+     ]
+    },
+    {
+     "h": "How Emperador has operated elsewhere",
+     "p": [
+      "In the case Symantec describes, the attackers started at a financial institution on 8 November, tested outbound tunnels, ran remote commands and mapped domain controllers and trusts. [4]",
+      "Four days before the ransomware, they tried a few credentials against a sister company's GlobalProtect VPN portal and firewall login, then harvested stored credentials from browsers, administration tools and build servers. [4]",
+      "On 12 November they used the Chisel tunnel to reach the sister company, a high-tech manufacturer, ran the security-tool killer, and scheduled the encryptor to run as SYSTEM on both organisations at nearly the same time. [4]",
+      "The killer, SystemKiller, loads a Microsoft-signed but old driver and terminates processes of at least 30 security vendors. [1][4]",
+      "The encryptor, written in Rust, deletes shadow copies, backup catalogues, restore points and event logs and stops database, backup and mail services before encrypting. [4]",
+      "Symantec says script naming and versioning are consistent with AI-assisted authoring but found no direct proof. [4]"
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "Symantec lists file hashes for the encryptor, the killer and its driver, and the Chisel binary; a selection is carried in the Rush report fields. [4]",
+      "Behaviour to hunt: a service named SystemKiller, the driver KSLDriver.sys loaded from an unusual path, a scheduled task named WUCache, a Run key named WindowsUpdate, the registry value LocalAccountTokenFilterPolicy being set across many hosts, and unapproved NetBird, Cloudflare tunnel or Chisel use. [4]",
+      "For the directory claim specifically, no source gives an access method or indicator. [1][3]",
+      "Argos: review Entra ID audit and sign-in logs for bulk directory reads through the Graph API, new application consents and guest accounts with more read rights than needed."
+     ]
+    },
+    {
+     "h": "Mitigation and what it does not cover",
+     "p": [
+      "Symantec's article states that its products block the listed files but gives no wider hardening advice. [4]",
+      "Argos: restrict who can enumerate the directory, including guests; require phishing-resistant MFA on VPN and firewall logins; enable the vulnerable-driver blocklist; keep backups offline; and separate trust between group companies. None of this recalls data already copied."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Nestlé says authorities and affected individuals are being notified but names no regulator or jurisdiction. [1][5]",
+      "Argos: partners and suppliers should expect phishing and invoice fraud that quotes real names and titles, and finance teams should verify any change of bank details by a known phone number. A leak of employee ID photos, if real, would raise identity fraud risk and data protection exposure in Switzerland and the EU."
+     ]
+    },
+    {
+     "h": "What is unknown, and conflicting accounts",
+     "p": [
+      "Unknown: number of people affected, entry route, dwell time, whether the two groups are connected and whether any ransom talks exist. [1]",
+      "The claims differ in kind: Emperador describes files, payment logs and photos, while The Cabal describes only directory records. [2][3]"
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos rates this High: the company confirms access to employee, consumer and partner data, but the volumes are attacker claims and no disruption is reported. Status is Developing. Confidence: high that data was accessed, low on how much.",
+      "Outlook, an Argos judgement: watch the 26 December deadline; a partial leak before it, a fuller company statement or regulator notices are the likeliest developments."
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "If you supply or buy from Nestlé, warn finance and staff of impersonation and verify any payment detail change out of band",
+     "owner": "Finance and security awareness leads",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Invoice fraud and phishing",
+     "metric": "Notice sent; verification rule applied",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Hunt for the Symantec Emperador hashes, SystemKiller service, WUCache task and unapproved tunnels",
+     "owner": "SOC lead",
+     "when": "within 72 h",
+     "invest": "hours",
+     "risk": "Ransomware deployment",
+     "metric": "Hunt recorded with results",
+     "src": [
+      4
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Review directory read permissions for guests and applications, and MFA on VPN and firewall logins",
+     "owner": "Identity lead",
+     "when": "within 2 weeks",
+     "invest": "medium",
+     "risk": "Directory export and credential testing",
+     "metric": "Permissions reduced; MFA gaps closed",
+     "src": [
+      3,
+      4
+     ]
+    }
+   ],
+   "iocs": [
+    {
+     "type": "sha256",
+     "value": "46e1dbba4a2fecc48c5f9208b7af92fb37f5fa2f15a81a82c10b2ea79c838c09",
+     "confidence": "Vendor-published (Emperador encryptor)",
+     "source": "Symantec"
+    },
+    {
+     "type": "sha256",
+     "value": "d336264a61c9931a4309b195b7c438884b3bdb367387ccd9970eb2b8760eda29",
+     "confidence": "Vendor-published (SystemKiller)",
+     "source": "Symantec"
+    },
+    {
+     "type": "sha256",
+     "value": "d5764d24e78914ab2a9db6b24e323342d0b37998f43add1a9e49b00992b0d645",
+     "confidence": "Vendor-published (abused signed driver)",
+     "source": "Symantec"
+    },
+    {
+     "type": "sha256",
+     "value": "e788f829b1a0141a488afb5f82b94f13035623609ca3b83f0c6985919cd9e83b",
+     "confidence": "Vendor-published (Chisel)",
+     "source": "Symantec"
+    }
+   ],
+   "families": [
+    "Emperador"
+   ],
+   "assets": "Entra ID directory, supplier and partner contacts, finance payment processes, VPN and firewall logins.",
+   "gaps": [
+    "No indicators tied to the Nestlé intrusion itself. [1][3]",
+    "Claimed volumes unverified. [1][2]"
+   ],
+   "related": {
+    "q": "Nestlé"
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "Nestlé confirms data breach after two hacking groups claim responsibility",
+     "pub": "The Record",
+     "date": "10 Dec 2026",
+     "url": "https://therecord.media/nestle-data-breach-two-groups-claim-hack",
+     "type": "News"
+    },
+    {
+     "n": 2,
+     "title": "Two hacking groups claim to have breached Nestlé, one demands $80 million",
+     "pub": "Help Net Security",
+     "date": "9 Dec 2026",
+     "url": "https://www.helpnetsecurity.com/2026/12/09/nestle-cyberattack-breach-claims/",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Nestle investigating potential cyberattack as hackers claim data theft",
+     "pub": "SecurityWeek",
+     "date": "8 Dec 2026",
+     "url": "https://www.securityweek.com/nestle-investigating-potential-cyberattack-as-hackers-claim-data-theft/",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "One breach, two victims: Emperador ransomware group pivots to sister company",
+     "pub": "Symantec Threat Hunter Team",
+     "date": "9 Dec 2026",
+     "url": "https://www.security.com/threat-intelligence/emperador-ransomware-pivots-affiliate",
+     "type": "Research"
+    },
+    {
+     "n": 5,
+     "title": "Nestlé probes data breach as hackers demand $80m ransom in crypto",
+     "pub": "Euronews",
+     "date": "10 Dec 2026",
+     "url": "https://www.euronews.com/2026/12/10/nestle-probes-data-breach-as-hackers-demand-80m-ransom-in-crypto",
+     "type": "News"
+    }
+   ]
+  },
+  {
+   "id": "woolworths-breach-outage-2026-12",
+   "title": "Woolworths: 14 million-record database breached, then online shopping shut down in a second incident during an Australian attack wave",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Data breach",
+   "started": "2026-12-04",
+   "updated": "2026-12-10",
+   "takeaways": [
+    "On 4 December Woolworths said criminals accessed a customer database of about 14 million Australian member and customer records; the number of people affected was still being assessed. [2][3][4]",
+    "On 8 December it took its supermarket website and app, Everyday Rewards, BIG W and Milkrun online services offline after finding unauthorised activity across additional systems; they were still down on 10 December. [1][5][7]",
+    "Names, dates of birth, addresses, emails, phone numbers and rewards card numbers were involved; Woolworths says card details, bank details and passwords were not. [2][3][4]",
+    "No actor is confirmed, no entry route is disclosed, and officials say they cannot tie the current Australian incidents to one culprit. [3][6]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1213",
+     "label": "Data from Information Repositories",
+     "note": "Argos mapping: database access. Entry route unknown."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1657",
+     "label": "Financial Theft",
+     "note": "Argos mapping for the reported sale listing."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1566",
+     "label": "Phishing",
+     "note": "Argos mapping for follow-on risk to customers."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-12-03",
+     "t": "ASD warns on AI-enabled attack tools",
+     "x": "Advisory describes two Australian cases; it does not name Woolworths. [8]",
+     "s": [
+      8
+     ]
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Database breach disclosed",
+     "x": "ASX notice: about 14 million records in the accessed database. [2][3]",
+     "s": [
+      2,
+      3
+     ]
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Sample published online",
+     "x": "Woolworths says a sample claimed to be its customer data appeared and is unverified. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Online services shut down",
+     "x": "Second incident across additional systems; systems isolated. [5][6]",
+     "s": [
+      5,
+      6
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Orders cancelled and refunded",
+     "x": "The chief executive apologises and says a criminal investigation is under way. [5][6]",
+     "s": [
+      5,
+      6
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Still offline",
+     "x": "Some supply chain systems restored; no date for online services. [6][7]",
+     "s": [
+      6,
+      7
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "Woolworths Group, which accounts for nearly half of Australia's grocery sales, disclosed two incidents within five days. [1]",
+      "The first, on 4 December, was unauthorised access to a customer database holding about 14 million Australian member and customer records. [2][3]",
+      "The second led the company on 8 December to shut online shopping across Woolworths Supermarkets in Australia and New Zealand, BIG W and Milkrun, along with Everyday Rewards. [5][7]",
+      "Stores remain open, but online orders cannot be fulfilled, gift cards could not be used in stores and refunds were issued. [1][5]",
+      "Argos: this is both a mass personal-data event and a loss of service at a food retailer in the weeks before Christmas, which puts it above an ordinary breach."
+     ]
+    },
+    {
+     "h": "What data is involved",
+     "p": [
+      "Woolworths listed first and last names, dates of birth, home addresses, email addresses, phone numbers and Everyday Rewards card numbers. [2][3][4]",
+      "It says credit card and banking details and passwords were not involved, and one account adds that transaction histories, passports and driver's licences were not either. [2][3]",
+      "New Zealand customers were not affected by the database access. [2][4]",
+      "The Register points out that 14 million is the size of the database and that the company was still assessing how many people were affected, so the figure should not be read as a confirmed count of stolen records. [4]",
+      "iTWire reports that the chief executive's email later described certain customer data as stolen, and that a user calling itself KrimCo listed 10.3 million records for US$100,000 to US$200,000; the listing is unverified. Single source. [3]",
+      "The company said on 4 December it had received no ransom demand and that it does not pay ransoms. Single source. [3]"
+     ]
+    },
+    {
+     "h": "The second incident and the operational effect",
+     "p": [
+      "Woolworths told the ASX on 8 December that it had identified potential unauthorised activity by cyber criminals across additional systems and had isolated them. [5]",
+      "The company has not said whether the second incident is linked to the first, whether the intruders have been removed, or when services will return. [5]",
+      "The Record reports that the alcohol chains BWS and Dan Murphy's were also affected; another account attributes that disruption to systems shared with Woolworths. [1][5]",
+      "Dan Murphy's, owned by Endeavour Group, separately disclosed on 4 December that a third party reached data of fewer than 0.5% of its loyalty members, identified on 2 December. [2]",
+      "Distribution centres in some places switched to manual processes. [5][6]",
+      "Reports of a closed support office, roster failures and stock visibility problems come from anonymous staff and suppliers and are unconfirmed. [5]",
+      "Cost estimates are not company figures: a broker put lost sales at up to about A$29 million a day, another estimated about A$9 million a day in lost gross profit in a worst case, and a television network estimate was over A$4 million a day. [5][6]"
+     ]
+    },
+    {
+     "h": "Attack chain: what can and cannot be said",
+     "p": [
+      "No entry route, malware, vulnerability or indicator has been published for either incident. [3][5]",
+      "ASD's 3 December advisory describes AI-enabled offensive tools used against Australian targets, including one case where an actor moved from first access to compromise of two domains within minutes, and another that went through third-party hosted platforms; it names no victims. [8]",
+      "The Record reports that the government has warned grocers these attacks are part of a wider campaign of AI-backed incidents. Single source. [1]",
+      "No Australian company named in the coverage has said AI was used against it. [6]",
+      "Argos: there is no public basis for linking Woolworths to ARTEX, to the NemesIIS .NET flaw or to any named group."
+     ]
+    },
+    {
+     "h": "The wider Australian wave",
+     "p": [
+      "Australia Post disclosed on 8 December that an intruder reached data on about 5 million customers and 335,000 current and former employees. [6][7]",
+      "National Australia Bank said a denial-of-service attack knocked out internet banking on 9 December, with no customer data taken and service back on 10 December. Single source. [6]",
+      "A news digest citing The Guardian counted at least 14 Australian companies reporting attacks by 10 December, naming among others retailers, aged care providers, a hotel group and the cloud provider Megaport. [7]",
+      "The Home Affairs Minister said there was no single source for the Woolworths, Australia Post and NAB attacks, and the Prime Minister said there was no indication of a state actor. Single source. [6]",
+      "The cyber security minister warned that attacks would increase in coming weeks. [7]",
+      "The government convened an emergency briefing for banks, superannuation funds and insurers. Single source. [6]"
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "Neither incident has published indicators. [3][5]",
+      "ASD advises shifting from indicator matching to behaviour: look for bursts of machine-speed activity and large volumes of unusual traffic from one source, centralise identity, cloud, DNS, proxy and endpoint logs, and run endpoint detection around the clock; most organisations reporting these AI-enabled incidents to ASD detected them with such tools. [8]",
+      "Argos: organisations with loyalty or marketing databases should alert on large or unusual exports, new service accounts and API keys, and sign-ins to data platforms from unfamiliar networks."
+     ]
+    },
+    {
+     "h": "Mitigation and what it does not cover",
+     "p": [
+      "ASD recommends removing management interfaces from the internet, separating internet-facing applications from identity and sensitive systems, enforcing MFA on every internet-accessible account including third-party and service accounts, scanning code and configuration for secrets and rotating any found. [8]",
+      "It also advises pre-approved, narrowly scoped isolation actions, an incident response retainer and tested backups. [8]",
+      "These steps reduce the chance of the next intrusion but do nothing to recall data already taken, which is why affected people should expect targeted phishing and impersonation using names, dates of birth and card numbers. This last point is Argos's judgement."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Woolworths says it notified the Australian Cyber Security Centre and the Office of the Australian Information Commissioner, and is working with ASD and the National Office of Cyber Security. [1][3]",
+      "One account says the company faces a possible class action and calls to collect less personal data. [7]",
+      "Argos: for banks and payment firms the practical exposure is fraud against their own customers. Name, date of birth, address and phone number are enough to pass weak call-centre checks, so identity verification that relies on them should be tightened now."
+     ]
+    },
+    {
+     "h": "What is unknown and what would change the assessment",
+     "p": [
+      "Open points are the number of people affected, how attackers got in, whether the two incidents share a cause, whether the dark web listing is genuine and when services return. [3][5]",
+      "Argos would raise this to Critical if payment systems or credentials were confirmed taken, if store trading were disrupted, or if a common actor or flaw behind the Australian incidents were established."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos rates this High: very large scale and a live service outage, but no payment data or passwords reported taken. Status is Developing. Confidence: high on the two incidents and the outage, low on cause and attribution.",
+      "Outlook for 7 to 30 days, an Argos judgement: expect phased restoration, a clearer count of affected people, scam waves that use the leaked fields, regulator inquiries and more disclosures from other Australian firms."
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Warn fraud and contact-centre teams that name, date of birth, address and phone number of many Australians should be treated as compromised for verification",
+     "owner": "Fraud lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Account takeover through knowledge-based checks",
+     "metric": "Verification steps updated",
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Review exposure of management interfaces and enforce MFA on all internet-accessible, third-party and service accounts",
+     "owner": "Security operations lead",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Machine-speed intrusion",
+     "metric": "No exposed admin consoles; MFA gaps closed",
+     "src": [
+      8
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Pre-approve scoped isolation actions and a manual fallback for online ordering and fulfilment",
+     "owner": "Business continuity lead",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Prolonged outage",
+     "metric": "Exercise completed",
+     "src": [
+      5,
+      8
+     ]
+    }
+   ],
+   "assets": "Loyalty and customer databases, online ordering, fulfilment and supply chain systems, call-centre identity checks.",
+   "gaps": [
+    "No entry route or indicators published. [3][5]",
+    "Link between the 4 and 8 December incidents not stated. [5]",
+    "Dark web sale listing unverified; single source. [3]"
+   ],
+   "related": {
+    "q": "Woolworths"
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "Major Australian grocery chain takes down online platforms following cyber incident",
+     "pub": "The Record",
+     "date": "10 Dec 2026",
+     "url": "https://therecord.media/major-australian-grocery-chain-takes-down-online-platforms",
+     "type": "News"
+    },
+    {
+     "n": 2,
+     "title": "Dan Murphy's, Woolworths hit in separate data breaches",
+     "pub": "InDaily",
+     "date": "4 Dec 2026",
+     "url": "https://www.indailysa.com.au/news/just-in/2026/12/04/dan-murphys-loyalty-members-targeted-in-data-breach",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Woolworths issues new statement as stolen customer data surfaces on the dark web",
+     "pub": "iTWire",
+     "date": "Dec 2026",
+     "url": "https://itwire.com/business-it-news/security/woolworths-the-fresh-hacks-people-has-issued-a-new-statement-as-stolen-customer-data-surfaces-on-the-dark-web",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "Woolworths suspends loyalty program as 14 million members' PII compromised",
+     "pub": "The Register",
+     "date": "4 Dec 2026",
+     "url": "https://www.theregister.com/cyber-crime/2026/12/04/woolworths-suspends-loyalty-program-as-14-million-members-pii-compromised/5314540",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "Woolworths cyber attack shuts its Norwest support office as internal systems stay down",
+     "pub": "The Aussie Corporate",
+     "date": "10 Dec 2026",
+     "url": "https://theaussiecorporate.com/blogs/pickandscrollnews/woolworths-cyber-attack-norwest-support-office-internal-systems",
+     "type": "News"
+    },
+    {
+     "n": 6,
+     "title": "Woolworths, Australia Post and NAB hit by cyberattacks in one week",
+     "pub": "Eastern Herald",
+     "date": "10 Dec 2026",
+     "url": "https://easternherald.com/2026/12/10/woolworths-australia-post-nab-cyber-attacks/",
+     "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "Australian companies report cyber-attacks affecting millions of customers' data",
+     "pub": "The Brief",
+     "date": "10 Dec 2026",
+     "url": "https://www.thebrief.news/en/standard/article/52190/australian-companies-report-cyber-attacks-affecting-millions-of-customers-data",
+     "type": "News"
+    },
+    {
+     "n": 8,
+     "title": "Recent experiences of AI-enabled offensive security tools",
+     "pub": "Australian Signals Directorate",
+     "date": "3 Dec 2026",
+     "url": "https://www.cyber.gov.au/advisory/recent-experiences-of-ai-enabled-offensive-security-tools",
+     "type": "Government"
+    }
+   ]
+  },
+  {
+   "id": "plume-castle-netscaler-bootkit-sharepoint",
+   "title": "PLUME CASTLE: a NetScaler bootkit that survives firmware upgrades, and memory-only tooling inside SharePoint and IIS",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "State-linked espionage",
+   "started": "2025-07",
+   "updated": "2026-12-10",
+   "takeaways": [
+    "Google Threat Intelligence Group (GTIG) and Mandiant describe a suspected China-nexus espionage cluster, PLUME CASTLE (formerly UNC6851), active in intrusions from July 2025 to July 2026 against telecom, aerospace and other organisations in North America and Europe. Single source for the actor and the campaign. [1][5]",
+    "Its FLASHHILL bootkit replaces the NetScaler boot loader and is restored during firmware upgrades by a trojanised copy of tar, so upgrading does not remove it. Single source. [1]",
+    "The group exploited SharePoint CVE-2026-56164 as a zero-day in May 2026; Microsoft fixed it in July and CISA listed it as exploited on 14 July. [1][2][3]",
+    "Argos: any organisation that runs on-premises NetScaler or SharePoint should treat this as a hunt-now item, because patching closes the way in but does not evict an actor already inside."
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1542.003",
+     "label": "Bootkit",
+     "note": "Argos mapping: FLASHHILL."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1505.003",
+     "label": "Web Shell",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1620",
+     "label": "Reflective Code Loading",
+     "note": "Argos mapping: COLDSTART."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1003.001",
+     "label": "LSASS Memory",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1649",
+     "label": "Steal or Forge Authentication Certificates",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1021.006",
+     "label": "Windows Remote Management",
+     "note": "Argos mapping."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2025-05",
+     "t": "First FLASHHILL build compiled",
+     "x": "A second build that imitates a NetScaler banner followed in July 2025. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2025-07",
+     "t": "Intrusion window studied begins",
+     "x": "GTIG and Mandiant cover July 2025 to July 2026. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-05",
+     "t": "SharePoint zero-day used",
+     "x": "CVE-2026-56164 exploited after Microsoft's May updates; Mandiant reported it to Microsoft. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-07-14",
+     "t": "Microsoft patches, CISA lists it",
+     "x": "CVE-2026-56164 is fixed in July Patch Tuesday and added to KEV. [2][3]",
+     "s": [
+      2,
+      3
+     ]
+    },
+    {
+     "d": "2026-07-15",
+     "t": "Canadian Cyber Centre alert",
+     "x": "AL26-017 gives fixed builds and hardening steps. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "PLUME CASTLE report published",
+     "x": "GTIG and Mandiant publish the tooling, indicators and YARA rules. [1][5]",
+     "s": [
+      1,
+      5
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "GTIG and Mandiant published a technical account on 10 December of long-running intrusions by a cluster they call PLUME CASTLE, which they say overlaps with the actor Microsoft tracks as Storm-2562. [1]",
+      "The report says the group paired exploitation of perimeter products, both zero-day and already-known flaws, with persistence designed to outlast the usual clean-up: a bootkit on Citrix NetScaler appliances and a framework that lives only in memory on Windows web and management servers. [1]",
+      "The named target sectors are telecommunications and aerospace among others, in North America and Europe, and the material taken included intellectual property and enterprise data. [1]",
+      "Argos: the significance for defenders is not a new vulnerability. It is that two common responses, upgrading the appliance firmware and recycling a web application pool, may respectively fail to remove the implant and destroy the evidence."
+     ]
+    },
+    {
+     "h": "Attribution and how confident it is",
+     "p": [
+      "Google calls PLUME CASTLE a suspected PRC-nexus espionage cluster and states high confidence that the described intrusions belong to one cluster, based on shared deployment of the COLDSTART framework, consistent theft of ASP.NET keys and identical PowerShell stagers. [1]",
+      "The link to China is stated at a lower level, as suspected, and the motive is assessed as intelligence collection rather than money, based on stealth, long dwell and theft of intellectual property. [1]",
+      "Google assesses with moderate confidence that the actor has strong exploit development capability or a steady outside supply of exploits. [1]",
+      "Source traffic was routed through what Google calls a suspected obfuscation network of compromised VoIP and phone-system appliances, network storage devices and home or small-office routers. [1]",
+      "Other coverage Argos opened is a summary of Google's own report, so it does not independently confirm any of this. [5]"
+     ]
+    },
+    {
+     "h": "Background and root cause: the entry points",
+     "p": [
+      "On NetScaler, Google says the actor used a suspected NetScaler vulnerability to take administrative control; the report does not name a CVE or the affected firmware versions. [1]",
+      "On SharePoint, an earlier unnamed flaw was used in early 2026 against servers that had been patched in part, and then CVE-2026-56164 was used as a zero-day in May 2026. [1]",
+      "CVE-2026-56164 is a missing-authentication flaw in on-premises SharePoint Server that lets an unauthenticated attacker raise privileges over the network. [2][4]",
+      "Tenable lists a CVSS 3.1 score of 9.8 and notes public proof-of-concept code. [4]",
+      "Fixed builds are 16.0.19725.20434 for Subscription Edition, 16.0.10417.20175 for SharePoint 2019 and 16.0.5561.1001 for SharePoint 2016. [1][2]",
+      "The Canadian Cyber Centre notes that SharePoint Server 2016 and 2019 reached end of support on 14 July 2026, the same day the fix shipped. [2]"
+     ]
+    },
+    {
+     "h": "The attack chain",
+     "p": [
+      "Path one starts at the edge: exploit the NetScaler appliance, replace its boot loader with FLASHHILL, then add hidden content-switching and authentication policies to the configuration that skip login and multi-factor checks when a particular request header is present. [1]",
+      "The actor then placed further backdoors and web shells on the appliance and tunnelled into StoreFront web servers behind it, where a module called FLOATWIRE read the ASP.NET machine keys from memory. [1]",
+      "Path two goes straight to SharePoint: exploit the server to run code inside the web worker process, plant PEATWIRE to read the machine keys and PHASEWIRE in global.asax as a spare way back in. [1]",
+      "With the keys, the actor could forge ViewState data and load the COLDSTART framework in memory. [1]",
+      "Lateral movement used the web worker and Windows Remote Management host processes to hop through jump hosts, management (SCCM) servers, Exchange and domain controllers. [1]",
+      "Credentials were read directly from LSASS memory without writing a dump file, and SCCM service accounts and Active Directory certificate services were abused to reach domain administrator. [1]",
+      "Files were collected over SMB, staged as archives named like log files under ProgramData and sent out through the chain of proxies, including a module that disguises data as image streams. [1]",
+      "The actor edited IIS logs and patched Windows' script scanning and event tracing; Google says file system timestamps exposed the log edits. [1]"
+     ]
+    },
+    {
+     "h": "Why the bootkit survives",
+     "p": [
+      "A NetScaler keeps only two storage areas across reboots and rebuilds the rest of its file system in memory from a compressed image, so ordinary file implants disappear on restart. [1]",
+      "FLASHHILL sits in the boot loader and patches that in-memory file system just before the operating system starts, leaving the stored kernel untouched. [1]",
+      "Its patches drop a web shell, re-enable PHP execution in blocked locations, switch off signature checking, create a root-level shell and replace the system's tar program. [1]",
+      "The replacement tar, called SMOKEHILL, copies the infected loader aside when a firmware upgrade unpacks a new one and puts the infected loader back before it exits. [1]",
+      "A separate Apache module backdoor, WINDHILL, suppresses its own entries in the access log. [1]",
+      "Google notes one weakness defenders can use: WINDHILL's handshake relies on a static key, so captured traffic or a dump of its shared memory can allow later decryption. [1]"
+     ]
+    },
+    {
+     "h": "COLDSTART in brief",
+     "p": [
+      "COLDSTART is a multi-stage .NET framework of nine core assemblies and about 30 modules that is designed to write no working program files to disk. [1]",
+      "It watches incoming web requests for encrypted cookies named after Windows libraries and uses them both as commands and as multi-hop proxy routes. [1]",
+      "Modules cover directory discovery, token theft, lateral movement, tunnelling, database queries, keyword file search, exfiltration and removal of traces. [1]",
+      "In one case the actor went quiet for three weeks after antivirus flagged one of its components, then returned using the zero-day. [1]"
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "Google publishes a list of addresses it describes as a suspected obfuscation network; a subset is in the Rush report indicator list, and file hashes are held in a separate collection that Argos did not open. [1]",
+      "On NetScaler, check the boot loader, a file named .sigchk.disabled under the configuration folder, the two start-up scripts, the web server configuration, unexpected shells under the Python folder and an unexpected Apache module called mod_auth_main.so. [1]",
+      "Search the NetScaler configuration, backups and high-availability sync logs for policies that match headers named Sec-Fetch-VpnAuth or Sec-Fetch-Vpnmfa. [1]",
+      "Google warns that a clean result from the NetScaler Console compromise check does not prove an appliance is clean. [1]",
+      "On Windows, hunt for unusual child processes or assembly loads from w3wp.exe and wsmprovhost.exe, outbound SMB or remote management connections from web workers, ViewState verification errors (event 1316 and code 4009), unexpected certificate enrolments and archives named as .log files in ProgramData. [1]",
+      "Default IIS logs omit the custom headers the web shells use, so enable enhanced logging or capture headers at a proxy. [1]",
+      "Google also publishes YARA rules for each component, including G_Bootkit_FLASHHILL_1, G_Archiver_SMOKEHILL_3 and G_APT_Backdoor_WINDHILL_1. [1]"
+     ]
+    },
+    {
+     "h": "Mitigation, and what the fix does not cover",
+     "p": [
+      "Capture memory from the affected web and remote-management processes before rebooting or recycling them. [1]",
+      "Patch SharePoint on every farm node, limit internet exposure and switch on AMSI scanning of request bodies. [1][2]",
+      "After removing rogue assemblies, rotate the ASP.NET machine keys twice, because stolen keys stay valid after patching. [1]",
+      "For a suspected NetScaler compromise Google advises isolating and rebuilding rather than cleaning: destroy and redeploy virtual appliances, factory reset SDX platforms, and involve vendor support for MPX hardware, where self-service resets do not reliably clear the loader. [1]",
+      "Rotate appliance administrator credentials, encryption keys, certificates and the directory accounts the appliance used, and audit high-availability peers separately. [1]"
+     ]
+    },
+    {
+     "h": "Impact for financial services and critical infrastructure",
+     "p": [
+      "The reported victims are not described as financial firms; the named sectors are telecommunications and aerospace, with others left unnamed. [1]",
+      "Argos: banks, utilities and carriers commonly publish remote access through NetScaler and run on-premises SharePoint, so the technique set applies to them even though no source places them in this campaign. A confirmed bootkit would likely be treated by regulators as a loss of control over remote authentication, with credential resets and reporting clocks to match."
+     ]
+    },
+    {
+     "h": "What is not known, and conflicting detail",
+     "p": [
+      "The NetScaler flaw used for entry, the affected firmware, the SharePoint flaw used in early 2026, the number of victims and exact entry dates are not stated. [1]",
+      "Google's page shows 10 December as its date while its metadata shows 11 December. [1]",
+      "Argos has seen no vendor statement from Citrix or Microsoft on this report yet. A named NetScaler CVE, an independent sighting of FLASHHILL or a government advisory would each change the assessment."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos rates this High, not Critical: the SharePoint flaw has had a fix since July and no new unpatched flaw is disclosed, but the persistence is unusually durable and the targets are strategic. Status is Developing. Confidence: medium-high that the tooling is real and as described, since it comes with samples and rules from an incident responder; medium on the China link; low on how widespread it is.",
+      "Argos expects over the next 7 to 30 days that other vendors and agencies publish detections or victim guidance, that scanning for the described artefacts turns up more affected appliances, and that other actors study the upgrade-surviving technique. This is a judgement, not a sourced fact."
+     ]
+    }
+   ],
+   "table": {
+    "title": "Fixed SharePoint Server builds for CVE-2026-56164",
+    "head": [
+     "Edition",
+     "Fixed build",
+     "Source"
+    ],
+    "rows": [
+     [
+      "Subscription Edition",
+      "16.0.19725.20434",
+      "[1][2]"
+     ],
+     [
+      "2019 (end of support)",
+      "16.0.10417.20175",
+      "[1][2]"
+     ],
+     [
+      "2016 (end of support)",
+      "16.0.5561.1001",
+      "[1][2]"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Hunt NetScaler appliances for FLASHHILL artefacts and the two header-triggered policies; do not rely on the Console check alone",
+     "owner": "Network security lead",
+     "when": "within 48 h",
+     "invest": "hours",
+     "risk": "Persistent edge backdoor and MFA bypass",
+     "metric": "Every appliance checked and recorded",
+     "src": [
+      1
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Confirm SharePoint nodes are at the fixed builds and hunt for rogue assemblies; capture memory before any recycle",
+     "owner": "Server platform lead",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Key theft and in-memory access",
+     "metric": "Builds verified, dumps taken where suspicious",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "On any hit: rebuild the appliance, rotate machine keys twice and reset appliance and directory service credentials",
+     "owner": "Incident response lead",
+     "when": "on detection",
+     "invest": "high",
+     "risk": "Re-entry with stolen keys",
+     "metric": "Rotation and rebuild signed off",
+     "src": [
+      1
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Block outbound SMB, WinRM and RPC from web server processes where not required",
+     "owner": "Network security lead",
+     "when": "within 2 weeks",
+     "invest": "medium",
+     "risk": "Lateral movement from web tier",
+     "metric": "Egress rules in place",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "iocs": [
+    {
+     "type": "ip",
+     "value": "104.175.8[.]179",
+     "confidence": "Suspected obfuscation network",
+     "source": "Google GTIG"
+    },
+    {
+     "type": "ip",
+     "value": "104.190.218[.]248",
+     "confidence": "Suspected obfuscation network",
+     "source": "Google GTIG"
+    },
+    {
+     "type": "ip",
+     "value": "104.195.140[.]74",
+     "confidence": "Suspected obfuscation network",
+     "source": "Google GTIG"
+    },
+    {
+     "type": "ip",
+     "value": "134.215.20[.]85",
+     "confidence": "Suspected obfuscation network",
+     "source": "Google GTIG"
+    },
+    {
+     "type": "ip",
+     "value": "136.25.55[.]216",
+     "confidence": "Suspected obfuscation network",
+     "source": "Google GTIG"
+    },
+    {
+     "type": "ip",
+     "value": "141.134.17[.]224",
+     "confidence": "Suspected obfuscation network",
+     "source": "Google GTIG"
+    },
+    {
+     "type": "ip",
+     "value": "162.221.31[.]13",
+     "confidence": "Suspected obfuscation network",
+     "source": "Google GTIG"
+    },
+    {
+     "type": "ip",
+     "value": "204.57.248[.]246",
+     "confidence": "Suspected obfuscation network",
+     "source": "Google GTIG"
+    },
+    {
+     "type": "ip",
+     "value": "50.246.30[.]1",
+     "confidence": "Suspected obfuscation network",
+     "source": "Google GTIG"
+    },
+    {
+     "type": "ip",
+     "value": "76.132.44[.]17",
+     "confidence": "Suspected obfuscation network",
+     "source": "Google GTIG"
+    }
+   ],
+   "families": [
+    "FLASHHILL",
+    "COLDSTART"
+   ],
+   "assets": "Citrix NetScaler ADC and Gateway appliances, on-premises SharePoint, IIS and StoreFront servers, Active Directory certificate services.",
+   "gaps": [
+    "NetScaler CVE and affected firmware not named. [1]",
+    "Single-source campaign: no independent confirmation found. [1][5]",
+    "File hashes are in a vendor collection that was not opened. [1]"
+   ],
+   "related": {
+    "q": "NetScaler"
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "From Edge Appliances to Fileless Windows Residency: PLUME CASTLE Deploys FLASHHILL Bootkit and COLDSTART Memory-Only Framework",
+     "pub": "Google Threat Intelligence Group and Mandiant",
+     "date": "10 Dec 2026",
+     "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework/",
+     "type": "Research"
+    },
+    {
+     "n": 2,
+     "title": "AL26-017: Critical vulnerabilities impacting Microsoft SharePoint Server",
+     "pub": "Canadian Centre for Cyber Security",
+     "date": "15 Jul 2026",
+     "url": "https://cyber.gc.ca/en/alerts-advisories/al26-017-critical-vulnerabilities-impacting-microsoft-sharepoint-server-cve-2026-56164-cve-2026-55040-cve-2026-58644",
+     "type": "Government"
+    },
+    {
+     "n": 3,
+     "title": "CISA urges immediate patching of exploited SharePoint vulnerabilities",
+     "pub": "SecurityWeek",
+     "date": "Jul 2026",
+     "url": "https://www.securityweek.com/cisa-urges-immediate-patching-of-exploited-sharepoint-vulnerabilities/",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "CVE-2026-56164",
+     "pub": "Tenable",
+     "date": "14 Jul 2026",
+     "url": "https://www.tenable.com/cve/CVE-2026-56164",
+     "type": "Vendor"
+    },
+    {
+     "n": 5,
+     "title": "Google Threat Intel exposes China-nexus PLUME CASTLE",
+     "pub": "MLQ News",
+     "date": "10 Dec 2026",
+     "url": "https://mlq.ai/news/google-threat-intel-exposes-china-nexus-plume-castle-using-flashhill-netscaler-bootkit-and-sharepoint-zero-day/",
+     "type": "News"
+    }
+   ]
+  },
+  {
    "id": "ibc-bank-social-engineering-cloud-extortion",
    "title": "International Bancshares: caller posing as staff leads to theft of bank customer data and an extortion demand",
    "status": "Developing",
@@ -8296,17 +10309,17 @@
   },
   {
    "id": "mitel-micollab-awv",
-   "title": "Mitel MiCollab: five unauthenticated conferencing flaws reach CISA KEV six days after the advisory",
+   "title": "Mitel MiCollab: five exploited conferencing flaws, then a second exploited advisory with no patch yet",
    "status": "Developing",
    "severity": "Critical",
    "topic": "Edge and collaboration software",
-   "updated": "2026-12-09",
+   "updated": "2026-12-10",
    "started": "2026-11-16",
    "takeaways": [
-    "Five flaws in the Audio, Web and Video Conferencing (AWV) component of MiCollab were added to CISA KEV on 25 Nov 2026, citing active exploitation. [1][2]",
-    "Two of them are rated critical and allow unauthenticated command execution; one is scored 10.0. [3]",
-    "Mitel published the fix and advisory MISA-2026-0012 on 16 Nov, so exploitation was confirmed within about nine days of the patch. [2][4]",
-    "CISA lists ransomware use as unknown. Patching alone is not enough: the compromise-check question remains. [3][5]"
+    "On 2 December Mitel said further vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) are being actively exploited, with no security update yet, only service-affecting hardening. [9][10]",
+    "MiCollab 10.3 (10.3.0.18) and earlier and MiVB SVI R2.1.0.9-2 and earlier are affected, so a server patched for the November flaws can still be exposed. [9][10]",
+    "The five November AWV flaws were added to CISA KEV on 25 November; two allow unauthenticated command execution and one is scored 10.0. [1][3][11]",
+    "Mitel has published no CVE identifiers, technical detail or indicators for the December advisory. [9][10]"
    ],
    "frameworks": [
     {
@@ -8333,6 +10346,14 @@
      ]
     },
     {
+     "d": "2026-11-20",
+     "t": "MS-ISAC advisory",
+     "x": "Reported no exploitation in the wild at that date. [13]",
+     "s": [
+      13
+     ]
+    },
+    {
      "d": "2026-11-24",
      "t": "Advisory revised",
      "x": "Revision 2.0 updates the CVE numbers. [2]",
@@ -8351,33 +10372,115 @@
      ]
     },
     {
+     "d": "2026-12-02",
+     "t": "Mitel reports new active exploitation, no fix",
+     "x": "MISA-2026-0015, critical, hardening guidance in KB000129466. [9]",
+     "s": [
+      9
+     ]
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Canadian Cyber Centre repeats the warning",
+     "x": "Bulletin AV26-1227, as reported. [12]",
+     "s": [
+      12
+     ]
+    },
+    {
      "d": "2026-12-09",
      "t": "Last federal deadline falls today",
      "x": "The 9 Dec deadline for CVE-2026-133311 is the final one under the KEV entries. [3]",
      "s": [
       3
      ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Argos update",
+     "x": "Story expanded with the unpatched 2 December advisory, vendor scores for the November flaws, detection and hardening guidance; five sources added. [9][10][11][12][13]",
+     "s": [
+      9,
+      10,
+      11,
+      12,
+      13
+     ]
     }
    ],
    "sections": [
     {
-     "h": "What happened",
+     "h": "What happened and why it matters",
      "p": [
-      "CISA added five Mitel MiCollab vulnerabilities to its Known Exploited Vulnerabilities catalog on 25 November 2026. [1] All five sit in the AWV conferencing component and can be attacked without logging in. [2]",
-      "Reporting differs on when the flaws became public: one outlet says disclosure was 19 Nov with the patch on 16 Nov, while the vendor advisory dates to 16 Nov. [6][4] Either way the gap between advisory and KEV listing was under ten days."
+      "There are now two exploited Mitel advisories affecting MiCollab, a unified communications server. [9][11]",
+      "The first, MISA-2026-0012 of 16 November, fixed five flaws in the Audio, Web and Video Conferencing (AWV) component that can be attacked without logging in, and CISA added all five to its exploited list on 25 November. [1][2][11]",
+      "The second, MISA-2026-0015 of 2 December, says vulnerabilities in MiCollab and MiVB SVI are being actively exploited, rates them critical and says security updates are still in development. [9]",
+      "Argos: this is the more urgent of the two now, because defenders cannot patch their way out of it."
      ]
     },
     {
-     "h": "Why it matters",
+     "h": "The December advisory",
      "p": [
-      "Conferencing and unified-communications servers are internet-facing by design and often sit outside normal patch rhythms. Mitel says restricting external access to AWV reduces exposure if patching must wait. [8]",
-      "One research firm assessed that an actor exploited the flaws before the patch was published. That is a single vendor-neutral blog, not Mitel or CISA, so treat it as unconfirmed. [5]"
+      "Affected versions are MiCollab 10.3 (10.3.0.18) and earlier and MiVB SVI R2.1.0.9-2 and earlier; products past end of support are not assessed. [9]",
+      "Mitel offers configuration guidance and a hardening script in KB000129466, to be applied to MiCollab after updating to version 10.3, with MiVB SVI also to be updated to the current version. [9]",
+      "The company warns the measures affect product functions and asks customers to weigh that against their exposure, with priority for systems reachable from untrusted networks. [9]",
+      "The advisory gives no CVE identifiers, technical description or indicators of compromise. [9]",
+      "NHS England's digital service is reported to rate the threat Medium while assessing further exploitation as highly likely. Single source. [10]",
+      "As of the 3 December KEV catalogue no entry named the new advisory or MiVB SVI; the catalogue lists only CVE identifiers, so absence does not show there is no exploitation. Single source. [10]"
      ]
     },
     {
-     "h": "Argos assessment",
+     "h": "The November flaws",
      "p": [
-      "Confidence: moderate. Exploitation is confirmed by CISA; actor, scale and any ransomware link are not public. Treat any MiCollab host that was exposed before patching as potentially compromised and review it forensically, not just patch it."
+      "Mitel scores the blind command injection CVE-2026-133323 at 10.0 and the XML injection CVE-2026-133303, which can lead to command execution using pre-staged content, at 9.0. [11]",
+      "The other three, a file upload flaw (CVE-2026-133275), an authentication weakness (CVE-2026-133311) and an authentication bypass (CVE-2026-133324), are rated medium at 5.3 to 5.9. [11]",
+      "Mitel says chaining them can significantly increase the impact, and its advisory does not itself state that any are exploited. [11]",
+      "The fix is the patch for 10.3 (10.3.0.18) described in KB000129195, or a later release; if patching must wait, restrict external access to AWV. [11]",
+      "Reporting differs on publication dates: one outlet says disclosure was 19 November with the patch on 16 November, while the vendor advisory is dated 16 November. [4][6]",
+      "One research blog assessed that an actor exploited the flaws before the patch was published; this is unconfirmed and single-source. [5]"
+     ]
+    },
+    {
+     "h": "Attack chain and attribution",
+     "p": [
+      "For the November set the published path is to reach the AWV component from the network and abuse the injection or authentication flaws without credentials; a multi-state advisory maps this to MITRE ATT&CK T1190, exploitation of a public-facing application. [11][13]",
+      "The same advisory notes that impact depends on the privileges of the compromised account and could include installing software, altering data or creating accounts. [13]",
+      "For the December flaws the component, method and post-exploitation behaviour are not public. [9][12]",
+      "No source names an actor or gives a count of compromised systems for either set, and CISA lists ransomware use as unknown for the November flaws. [3][10][12]"
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "No indicators have been published. [9][10]",
+      "Suggested checks from analysts are to inventory every MiCollab and MiVB SVI server including test, recovery and provider-run copies, confirm from outside which interfaces answer, and review firewall, proxy, web and system logs for unfamiliar sources and unexpected administrative actions. [10][12]",
+      "Also look for unattributed accounts, scheduled jobs, configuration changes and files, and outbound connections the server has never made, particularly to directory, voice or database servers. [10][12]",
+      "One analyst source suggests reviewing logs for weeks before 2 December, since the start of exploitation is not known. [10]",
+      "If compromise is suspected, preserve logs, isolate the server, contact Mitel through a partner and plan to rotate credentials it held. [10][12]"
+     ]
+    },
+    {
+     "h": "Mitigation and what it does not cover",
+     "p": [
+      "Apply the November patch and the December hardening; they address different advisories. [9][11]",
+      "Hardening restricts access to affected services and is not a fix, and it does not tell you whether the server was already entered. [9][12]",
+      "It is not clear which build Mitel means by updating to 10.3 when 10.3.0.18 and earlier are listed as affected; ask Mitel or a partner to confirm. Single source. [12]",
+      "Argos: if a function lost to hardening is not essential for external users, take the server off untrusted networks until fixed builds ship."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "The hardening can stop features, so staff need warning and fallbacks for conferencing and telephony. [9][12]",
+      "Argos: for banks, utilities and health providers a communications server holds directory credentials and call data. Where personal data may be involved, privacy reporting duties should be assessed early, and third-party-managed phone systems should be asked in writing whether the hardening is applied."
+     ]
+    },
+    {
+     "h": "What is unknown and Argos assessment",
+     "p": [
+      "Unknown: the December vulnerabilities themselves, their CVE identifiers, when fixes arrive, who is exploiting them and whether they relate to the November set. [9][10][12]",
+      "Argos rates this Critical: vendor-confirmed exploitation, no patch, internet-facing communications servers. Status is Developing. Confidence: high that exploitation is happening, low on method and scale.",
+      "Outlook for 7 to 30 days, an Argos judgement: fixed builds and CVE assignments, then a likely KEV addition and wider scanning once details appear."
      ]
     }
    ],
@@ -8501,11 +10604,108 @@
      "date": "Nov 2026",
      "url": "https://smartscope.blog/blog/mitel-micollab-5-vulnerabilities-added-cisa-kev-exploitation-2026/",
      "type": "Analysis"
+    },
+    {
+     "n": 9,
+     "title": "MISA-2026-0015: MiCollab and MiVB SVI Critical Security Update",
+     "pub": "Mitel",
+     "date": "2 Dec 2026",
+     "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+     "type": "Vendor"
+    },
+    {
+     "n": 10,
+     "title": "Mitel MiCollab and MiVB SVI exploited, no patch yet (MISA-2026-0015)",
+     "pub": "Rescana",
+     "date": "Dec 2026",
+     "url": "https://www.rescana.com/post/mitel-micollab-and-mivb-svi-exploited-no-patch-yet-misa-2026-0015-harden-now",
+     "type": "Analysis"
+    },
+    {
+     "n": 11,
+     "title": "MISA-2026-0012: MiCollab Multiple Vulnerabilities",
+     "pub": "Mitel",
+     "date": "24 Nov 2026",
+     "url": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012",
+     "type": "Vendor"
+    },
+    {
+     "n": 12,
+     "title": "Mitel MiCollab and MiVB SVI MISA-2026-0015: exploited, no fix yet",
+     "pub": "KBY Technologies",
+     "date": "6 Dec 2026",
+     "url": "https://www.kbytechnologies.com/news-security/mitel-micollab-mivb-svi-misa-2026-0015-exploited-no-fix-yet-apply-hardening",
+     "type": "News"
+    },
+    {
+     "n": 13,
+     "title": "Multiple vulnerabilities in Mitel MiCollab could allow for arbitrary code execution (2026-139)",
+     "pub": "MS-ISAC / CIS",
+     "date": "20 Nov 2026",
+     "url": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-mitel-micollab-could-allow-for-arbitrary-code-execution_2026-139",
+     "type": "Advisory"
     }
    ],
    "related": {
     "q": "Mitel"
-   }
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Apply Mitel hardening from KB000129466 to every MiCollab and MiVB SVI system, internet-reachable ones first",
+     "owner": "Unified communications lead",
+     "when": "immediately",
+     "invest": "hours",
+     "risk": "Unpatched active exploitation",
+     "metric": "All instances hardened or isolated",
+     "src": [
+      9
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Confirm the November patch (KB000129195) or a later release is installed",
+     "owner": "Unified communications lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Unauthenticated command execution",
+     "metric": "Version and patch recorded per server",
+     "src": [
+      11
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Review logs, accounts, jobs and outbound connections for signs of earlier compromise",
+     "owner": "SOC lead",
+     "when": "within 72 h",
+     "invest": "hours",
+     "risk": "Existing intrusion",
+     "metric": "Review documented",
+     "src": [
+      10,
+      12
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Watch Mitel advisories daily and schedule the fixed build when named",
+     "owner": "Vulnerability management lead",
+     "when": "ongoing",
+     "invest": "low",
+     "risk": "Delayed patching",
+     "metric": "Fix applied within 48 h of release (Argos target)",
+     "src": [
+      9,
+      12
+     ]
+    }
+   ],
+   "assets": "Mitel MiCollab and MiVoice Business virtual instances, conferencing portal, directory connector accounts.",
+   "gaps": [
+    "No CVEs, method or indicators for MISA-2026-0015. [9]",
+    "No actor or victim count. [10][12]"
+   ]
   },
   {
    "id": "geoserver-rce-chain",
