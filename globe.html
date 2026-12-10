@@ -375,6 +375,8 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 (function () {
   if (window.__argosNav) return;
   window.__argosNav = 1;
+  /* Explore-in-Data-Lab button (selection or Alt+click) */
+  try { var _s = document.createElement("script"); _s.src = "datalab_link.js"; _s.defer = true; (document.head || document.documentElement).appendChild(_s); } catch (e) {}
 
   /* [href, label, one-line description, extra search words] */
   var GROUPS = [

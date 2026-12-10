@@ -20,10 +20,10 @@ function hit(text,toks,or){var n=0;for(var i=0;i<toks.length;i++)if(text.indexOf
 function sc(title,body,toks){var s=0;toks.forEach(function(t){if(title.indexOf(t)>-1)s+=3;if(body.indexOf(t)>-1)s+=1});return s}
 
 /* Each finder returns [{g:group,t:title,m:meta,u:url,s:score,d:date}] */
-function finders(D,toks,or){var R=[];
- function add(g,t,m,u,title,body,extra){var tl=norm(title),bl=norm(body);var all=tl+" \n"+bl;if(!hit(all,toks,or))return;R.push({g:g,t:t,m:m,u:safeUrl(u),s:sc(tl,bl,toks)+(extra||0),d:(m||"").match(/\d{4}-\d{2}-\d{2}/)?(m.match(/\d{4}-\d{2}-\d{2}/)[0]):""})}
- var nd=D.news;if(nd&&nd.rows){var lv=nd.levels||{};nd.rows.forEach(function(r){var lvl=r[10];add("News and alerts feed",r[4],[r[0],r[1],r[2],r[3]].filter(Boolean).join(" · ")+(lvl&&lvl!=="G"?" · "+(lv[lvl]||lvl).split(":")[0]:""),/^https?:/.test(r[6])?r[6]:r[6],r[4]+" "+r[2],r[5]+" "+r[1],(r[9]||0)/60)});
-  var at=nd.attack||{};Object.keys(at).forEach(function(k){var n=String(at[k]).replace(/^Group:\s*/,"");add("Threat actors (MITRE ATT&CK)",n,k+" · MITRE group page","actors.html?q="+encodeURIComponent(n),n,k,6)})}
+function finders(D,toks,or){var R=[],_cid="";
+ function add(g,t,m,u,title,body,extra){var tl=norm(title),bl=norm(body);var all=tl+" \n"+bl;if(!hit(all,toks,or))return;R.push({g:g,id:_cid,t:t,m:m,u:safeUrl(u),s:sc(tl,bl,toks)+(extra||0),x:(title+" "+body).slice(0,1500),d:(m||"").match(/\d{4}-\d{2}-\d{2}/)?(m.match(/\d{4}-\d{2}-\d{2}/)[0]):""})}
+ var nd=D.news;if(nd&&nd.rows){var lv=nd.levels||{};nd.rows.forEach(function(r){_cid=r[7];var lvl=r[10];add("News and alerts feed",r[4],[r[0],r[1],r[2],r[3]].filter(Boolean).join(" · ")+(lvl&&lvl!=="G"?" · "+(lv[lvl]||lvl).split(":")[0]:""),/^https?:/.test(r[6])?r[6]:r[6],r[4]+" "+r[2],r[5]+" "+r[1],(r[9]||0)/60)});
+  _cid="";var at=nd.attack||{};Object.keys(at).forEach(function(k){var n=String(at[k]).replace(/^Group:\s*/,"");add("Threat actors (MITRE ATT&CK)",n,k+" · MITRE group page","actors.html?q="+encodeURIComponent(n),n,k,6)})}
  var st=D.stories;if(st&&st.stories)st.stories.forEach(function(s){var body=[s.topic,(s.takeaways||[]).join(" "),(s.iocs||[]).map(function(i){return i.value}).join(" "),(s.sources||[]).map(function(x){return x.title}).join(" "),(s.sections||[]).map(function(x){return(x.p||[]).join(" ")}).join(" ")].join(" ");add("Threat stories",s.title,[s.updated,s.severity,s.status,s.topic].filter(Boolean).join(" · "),"stories.html#"+s.id,s.title,body,4)});
  var al=D.alerts;if(al&&al.alerts)al.alerts.forEach(function(a){add("Alerts",a.title,[a.t,a.level,(a.countries||[]).join(", ")].filter(Boolean).join(" · "),"alerts.html",a.title,a.detail+" "+(a.countries||[]).join(" "),2)});
  var cr=D.rss;if(cr&&cr.items)cr.items.forEach(function(i){add("Security news (RSS)",i.t,[i.d,i.s].filter(Boolean).join(" · "),i.u,i.t,i.s||"",0)});
@@ -36,7 +36,12 @@ function finders(D,toks,or){var R=[];
  var pc=D.pre;if(pc&&pc.items)pc.items.forEach(function(i){add("War precursors",i.title||i.t||((i.kind||"")+" · "+(i.country||"")),[i.tier,i.country,i.d||i.date].filter(Boolean).join(" · "),i.u||i.url||"conflicts.html",(i.title||i.t||"")+" "+(i.kind||"")+" "+(i.country||""),(i.detail||"")+" "+(i.iso||""),2)});
  var cn=D.cnews;if(cn){(cn.world||[]).forEach(function(w){add("Conflict news",w.h,[w.d,w.j].filter(Boolean).join(" · "),w.u||"conflicts.html",w.h,w.j||"",1)});(cn.latest||[]).forEach(function(a){add("Conflict news",a[2],[a[0],a[1]].join(" · "),a[3]||"conflicts.html",a[2],a[1],0)})}
  var sy=D.sym;if(sy&&sy.rows)sy.rows.forEach(function(r){var tl=norm(r[0]+" "+r[1]);if(!hit(tl,toks,or))return;R.push({g:"Listed stocks and ETFs",t:r[0]+" · "+r[1],m:[r[2],r[3],r[4]?"ETF":"Stock"].join(" · "),u:"https://finance.yahoo.com/quote/"+encodeURIComponent(r[0]),s:(norm(r[0])===toks[0]?8:0)+sc(norm(r[0]),norm(r[1]),toks),d:""})});
+ [D.idx,D.stat].forEach(function(IX){if(!IX||!IX.rows)return;IX.rows.forEach(function(r){var lo=r._l;if(!lo){lo=r._l=[norm(r[1]),norm(r[2])]}var all=lo[0]+" \n"+lo[1];if(!hit(all,toks,or))return;R.push({g:r[0],t:r[1],m:[r[2],r[4]].filter(Boolean).join(" · "),u:safeUrl(r[3]),s:sc(lo[0],lo[1],toks),x:r[1]+" "+r[2],d:r[4]||""})})});
  return R}
+
+function satCard(sats){if(!sats.length)return"";var own={},cat={};sats.forEach(function(x){var p=String(x.m).split(" · ");cat[p[0]]=(cat[p[0]]||0)+1;var o=(p[1]||"").replace(/\s*\([A-Z0-9]+\)\s*$/,"")||"owner unknown";own[o]=(own[o]||0)+1});
+ var top=function(m,n){return Object.keys(m).sort(function(a,b){return m[b]-m[a]}).slice(0,n).map(function(k){return H(k)+" <b>"+m[k].toLocaleString()+"</b>"}).join(" · ")};
+ return '<div class="sx-card"><div class="sx-h"><b>Satellites: '+sats.length.toLocaleString()+' match</b> <span class="sx-m">from the map satellite layer (CelesTrak elements)</span></div><div class="sx-m" style="margin-top:4px">By owner country: '+top(own,10)+'</div><div class="sx-m" style="margin-top:4px">By type: '+top(cat,6)+'</div><div class="sx-m" style="margin-top:6px">Owner is the registered operator or launching state, not who uses the service. Many mega-constellation satellites carry no name in the source data, so a name search can undercount them.</div><div class="sx-lk"><a href="globe.html">Open the map</a></div></div>'}
 
 function countryHit(q,CR){if(!CR||!CR.countries)return null;var t=norm(q).trim();var iso=ALIAS[t]||(t.length===2?t.toUpperCase():null);var best=null;CR.countries.forEach(function(c){var n=c.name.toLowerCase();if(c.iso===iso||n===t||(t.length>=4&&n.indexOf(t)===0))best=best||c});return best}
 function bar(v){v=Math.max(0,Math.min(100,v||0));return '<span class="sx-bar"><i style="width:'+v+'%"></i></span>'}
@@ -61,22 +66,80 @@ function cveCard(cl,KEV){var v=KEV&&KEV.vulnerabilities&&KEV.vulnerabilities.fil
 
 var LIM=6;
 function render(groups,intro,cards,note){var order=Object.keys(groups).sort(function(a,b){return groups[b][0].s-groups[a][0].s||groups[b].length-groups[a].length});var tot=0;order.forEach(function(k){tot+=groups[k].length});
- var out=(cards||"")+'<p class="sx-m" style="margin:10px 0">'+H(intro)+" "+tot+" matching item"+(tot===1?"":"s")+" across "+order.length+" source type"+(order.length===1?"":"s")+"."+(note?" "+H(note):"")+"</p>";
+ var out=(cards||"")+'<div id="sx-gr" class="sx-gr"></div>'+'<p class="sx-m" style="margin:10px 0">'+H(intro)+" "+tot+" matching item"+(tot===1?"":"s")+" across "+order.length+" source type"+(order.length===1?"":"s")+"."+(note?" "+H(note):"")+"</p>";
  order.forEach(function(k,gi){var a=groups[k];a.sort(function(x,y){return y.s-x.s||String(y.d).localeCompare(String(x.d))});
   out+='<details class="sx-g"'+(gi<3?" open":"")+'><summary><b>'+H(k)+'</b> <span class="sx-m">'+a.length+"</span></summary>"+a.slice(0,LIM).map(row).join("")+(a.length>LIM?'<div class="sx-more" data-k="'+gi+'"><button type="button">Show '+(a.length-LIM)+' more</button></div>':"")+"</details>"});
  $("sx-o").innerHTML=out;
  [].forEach.call($("sx-o").querySelectorAll(".sx-more button"),function(b,i){b.onclick=function(){var k=order[+b.parentNode.dataset.k],a=groups[k];b.parentNode.outerHTML=a.slice(LIM,LIM+60).map(row).join("")+(a.length>LIM+60?'<div class="sx-m">Showing the first '+(LIM+60)+". Narrow the search to see the rest.</div>":"")}})}
 function row(r){var t=H(r.t).slice(0,300);return '<div class="sx-row">'+(r.u?'<a href="'+H(r.u)+'"'+(/^https?:/.test(r.u)?' target="_blank" rel="noopener noreferrer"':"")+">"+t+"</a>":"<span>"+t+"</span>")+'<div class="sx-m">'+H(r.m||"")+"</div></div>"}
 
-var busy=0;
+/* ---------- relationship diagram ---------- */
+var TYPES={lm:{n:"Model-tagged name (Llama, checked against the text)",c:"#7DD3C0",l:"L"},co:{n:"Country",c:"#5CE1FF",l:"C"},cve:{n:"CVE",c:"#FF7A66",l:"V"},ac:{n:"Threat actor",c:"#B8FF4D",l:"A"},rg:{n:"Ransomware group",c:"#FF9F0A",l:"R"},ip:{n:"IP address",c:"#BF5AF2",l:"I"},vd:{n:"Vendor",c:"#0A84FF",l:"M"},st:{n:"Story",c:"#C7C7CC",l:"S"},q:{n:"Your search",c:"#FFFFFF",l:"?"}};
+function esc2(s){return String(s).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
+function mkRe(names,cs){names=names.filter(Boolean);if(!names.length)return null;return new RegExp("(?:^|[^A-Za-z0-9])("+names.map(esc2).join("|")+")(?![A-Za-z0-9])",cs?"g":"gi")}
+var STOP={software:1,vulnerabilities:1,access:1,remote:1,tools:1,group:1,threat:1,windows:1,linux:1,network:1,system:1,research:1,security:1,average:1,control:1,play:1,safe:1,cloak:1,hunters:1,lynx:1,mind:1};
+function extractors(D){var ex={};
+ ex.co=D.cr&&D.cr.countries?{re:mkRe(D.cr.countries.map(function(c){return c.name.toLowerCase()}).filter(function(n){return n.length>=4})),map:function(m){var n=m.toLowerCase();var c=D.cr.countries.filter(function(x){return x.name.toLowerCase()===n})[0];return c?{k:"co:"+c.iso,l:c.name}:null}}:null;
+ var at=D.news&&D.news.attack,acn={};if(at)Object.keys(at).forEach(function(k){var n=String(at[k]).replace(/^Group:\s*/,"").trim();if(n.length>=4&&!STOP[n.toLowerCase()])acn[n]=1});ex.ac=at?{re:mkRe(Object.keys(acn),true),map:function(m){return{k:"ac:"+m.toLowerCase(),l:m}}}:null;
+ var rg={};((D.feeds&&D.feeds.feeds&&D.feeds.feeds.ransomware&&D.feeds.feeds.ransomware.items)||[]).forEach(function(i){if(i.g&&i.g.length>=3&&!STOP[i.g.toLowerCase()])rg[i.g.toLowerCase()]=i.g});ex.rg={re:mkRe(Object.keys(rg)),map:function(m){return{k:"rg:"+m.toLowerCase(),l:rg[m.toLowerCase()]||m}}};
+ var vd={};((D.kev&&D.kev.vulnerabilities)||[]).forEach(function(v){var n=String(v.vendorProject||"").toLowerCase();if(n.length>=4)vd[n]=v.vendorProject});ex.vd={re:mkRe(Object.keys(vd)),map:function(m){return{k:"vd:"+m.toLowerCase(),l:vd[m.toLowerCase()]||m}}};
+ return ex}
+function entsOf(rec,ex,D){var set={},x=rec.x||"";
+ var m;var cre=/CVE-\d{4}-\d{4,}/gi;while((m=cre.exec(x)))set["cve:"+m[0].toUpperCase()]={k:"cve:"+m[0].toUpperCase(),l:m[0].toUpperCase()};
+ var ire=/\b(?:\d{1,3}\.){3}\d{1,3}\b/g;while((m=ire.exec(x)))set["ip:"+m[0]]={k:"ip:"+m[0],l:m[0]};
+ ["co","ac","rg","vd"].forEach(function(t){var e=ex[t];if(!e||!e.re)return;e.re.lastIndex=0;var mm;var seen=0;while((mm=e.re.exec(x))&&seen<12){seen++;var o=e.map(mm[1]);if(o)set[o.k]=o}});
+ var L=D._llm&&((D._llm.rows&&rec.id&&D._llm.rows[rec.id])||(D._llm.byurl&&rec.u&&D._llm.byurl[rec.u]));
+ if(L&&!L.noise){var xl=x.toLowerCase();(L.ent||[]).forEach(function(e){var nm=String(e.name||"").trim();if(nm.length<3||e.type==="country"||!/^[A-Z0-9]/.test(nm)||/(ian|ish|ese|eli)$/.test(nm))return;D._llmSeen=(D._llmSeen||0)+1;if(xl.indexOf(nm.toLowerCase())<0){D._llmDrop=(D._llmDrop||0)+1;return}var k="lm:"+nm.toLowerCase();if(set[k]||Object.keys(set).some(function(o){return set[o].l.toLowerCase()===nm.toLowerCase()}))return;set[k]={k:k,l:nm,lm:1}})}
+ if(rec.g==="Threat stories")set["st:"+rec.t]={k:"st:"+rec.t,l:rec.t};
+ return set}
+function buildGraph(recs,qk,ql,D){var ex=extractors(D),nodes={},edges={},evid=[];
+ function node(o){var t=o.k.split(":")[0];if(!nodes[o.k])nodes[o.k]={k:o.k,t:t,l:o.l,n:0,rec:[]};return nodes[o.k]}
+ recs.slice(0,400).forEach(function(r,idx){var es=entsOf(r,ex,D);es[qk]={k:qk,l:ql};var ks=Object.keys(es);evid.push(r);ks.forEach(function(k){var n=node(es[k]);n.n++;n.rec.push(idx)});
+  for(var i=0;i<ks.length;i++)for(var j=i+1;j<ks.length;j++){var a=ks[i]<ks[j]?ks[i]:ks[j],b=a===ks[i]?ks[j]:ks[i],id=a+"|"+b;if(!edges[id])edges[id]={a:a,b:b,w:0,rec:[]};edges[id].w++;edges[id].rec.push(idx)}});
+ var list=Object.keys(nodes).map(function(k){return nodes[k]}).filter(function(n){return n.k===qk||n.n>=1});
+ list.sort(function(a,b){return(b.k===qk)-(a.k===qk)||b.n-a.n});
+ var keep={};list.slice(0,26).forEach(function(n){keep[n.k]=1});
+ var es=Object.keys(edges).map(function(k){return edges[k]}).filter(function(e){return keep[e.a]&&keep[e.b]});
+ es.sort(function(a,b){return b.w-a.w});es=es.slice(0,70);
+ var ns=list.filter(function(n){return keep[n.k]});
+ return{nodes:ns,edges:es,evid:evid,qk:qk}}
+function layout(G,W,Hh){var N=G.nodes,idx={};N.forEach(function(n,i){idx[n.k]=i;var a=i/N.length*6.2832;n.x=W/2+Math.cos(a)*W*.3*(i?1:0);n.y=Hh/2+Math.sin(a)*Hh*.3*(i?1:0);n.vx=0;n.vy=0;n.r=n.k===G.qk?20:Math.min(17,7+Math.sqrt(n.n)*2.4)});
+ var E=G.edges.map(function(e){return{a:idx[e.a],b:idx[e.b],w:e.w}});
+ for(var it=0;it<320;it++){var cool=1-it/320;
+  for(var i=0;i<N.length;i++)for(var j=i+1;j<N.length;j++){var dx=N[i].x-N[j].x,dy=N[i].y-N[j].y,d2=dx*dx+dy*dy+.01,d=Math.sqrt(d2),f=Math.min(40,5200/d2*(1+(N[i].r+N[j].r)/30));var fx=dx/d*f,fy=dy/d*f;N[i].vx+=fx;N[i].vy+=fy;N[j].vx-=fx;N[j].vy-=fy}
+  E.forEach(function(e){var A=N[e.a],B=N[e.b],dx=B.x-A.x,dy=B.y-A.y,d=Math.sqrt(dx*dx+dy*dy)+.01,L=70+110/Math.sqrt(e.w),f=(d-L)*.02*Math.min(3,1+Math.log(e.w+1)*.4);var fx=dx/d*f,fy=dy/d*f;A.vx+=fx;A.vy+=fy;B.vx-=fx;B.vy-=fy});
+  N.forEach(function(n,i){n.vx+=(W/2-n.x)*.004;n.vy+=(Hh/2-n.y)*.004;if(i===0){n.x=W/2;n.y=Hh/2;n.vx=n.vy=0;return}n.x+=Math.max(-12,Math.min(12,n.vx))*cool;n.y+=Math.max(-12,Math.min(12,n.vy))*cool;n.vx*=.55;n.vy*=.55;n.x=Math.max(n.r+(W<520?46:30),Math.min(W-n.r-(W<520?46:30),n.x));n.y=Math.max(n.r+14,Math.min(Hh-n.r-14,n.y))})}
+ return N}
+function drawGraph(G,host,D2){
+ if(!G||G.nodes.length<3){host.innerHTML='<p class="sx-m">Not enough connected items to draw a relationship diagram for this search.</p>';return}
+ var W=Math.max(300,Math.min(host.clientWidth||760,980)),nar=W<520,Hh=Math.round(nar?W*1.25:Math.max(340,Math.min(560,W*.72)));if(nar){var kp={};G.nodes.slice(0,16).forEach(function(n){kp[n.k]=1});G={nodes:G.nodes.slice(0,16),edges:G.edges.filter(function(e){return kp[e.a]&&kp[e.b]}),evid:G.evid,qk:G.qk}}
+ var N=layout(G,W,Hh),byk={};N.forEach(function(n){byk[n.k]=n});
+ var maxw=Math.max.apply(null,G.edges.map(function(e){return e.w}));
+ var svg='<svg id="sx-svg" viewBox="0 0 '+W+" "+Hh+'" width="100%" role="img" aria-label="Relationship diagram: items that are named together in the search results">';
+ G.edges.forEach(function(e,i){var A=byk[e.a],B=byk[e.b];svg+='<line class="sx-e'+((A.t==="lm"||B.t==="lm")?" sx-lm":"")+'" data-i="'+i+'" x1="'+A.x.toFixed(1)+'" y1="'+A.y.toFixed(1)+'" x2="'+B.x.toFixed(1)+'" y2="'+B.y.toFixed(1)+'" stroke-width="'+(1+4*e.w/maxw).toFixed(1)+'"/><line class="sx-eh" data-i="'+i+'" x1="'+A.x.toFixed(1)+'" y1="'+A.y.toFixed(1)+'" x2="'+B.x.toFixed(1)+'" y2="'+B.y.toFixed(1)+'"/>'});
+ N.forEach(function(n,i){var T=TYPES[n.k===G.qk&&n.t==="q"?"q":n.t]||TYPES.q,lab=n.l.length>(W<520?15:26)?n.l.slice(0,(W<520?14:25))+"…":n.l;svg+='<g class="sx-n" data-k="'+H(n.k)+'" tabindex="0" role="button" aria-label="'+H(T.n+": "+n.l+", named in "+n.n+" items")+'"><circle cx="'+n.x.toFixed(1)+'" cy="'+n.y.toFixed(1)+'" r="'+n.r.toFixed(1)+'" fill="'+T.c+'" fill-opacity="'+(n.k===G.qk?.95:.82)+'" stroke="'+(n.k===G.qk?"#fff":"rgba(0,0,0,.45)")+'" stroke-width="'+(n.k===G.qk?3:1)+'"/><text class="sx-tl" x="'+n.x.toFixed(1)+'" y="'+(n.y+4).toFixed(1)+'" text-anchor="middle">'+T.l+'</text><text class="sx-lb" x="'+n.x.toFixed(1)+'" y="'+(n.y+n.r+13).toFixed(1)+'" text-anchor="middle">'+H(lab)+'</text></g>'});
+ svg+="</svg>";
+ var present={};N.forEach(function(n){present[n.t==="q"?"q":n.t]=1});
+ var leg='<div class="sx-leg">'+Object.keys(TYPES).filter(function(k){return present[k]&&k!=="q"}).map(function(k){return'<span><i style="background:'+TYPES[k].c+'"></i>'+TYPES[k].l+" "+TYPES[k].n+"</span>"}).join("")+'<span><i style="background:#fff;border:2px solid #888"></i>Centre: your search</span></div>';
+ var lst=G.edges.slice().sort(function(a,b){return b.w-a.w}).slice(0,40).map(function(e){return"<li>"+H(byk[e.a].l)+" and "+H(byk[e.b].l)+": named together in "+e.w+" item"+(e.w>1?"s":"")+"</li>"}).join("");
+ host.innerHTML='<div class="sx-gh"><b>How these results relate</b> <span class="sx-m">Two items are joined when the same article, alert, story or feed entry names both. Line width is how many items name both. Click a circle or a line to see the evidence.</span></div>'+svg+leg+'<div id="sx-ev" class="sx-evp"></div><details class="sx-lst"><summary>Show the relationships as a list</summary><ul>'+lst+'</ul></details><p class="sx-m">'+(D2&&D2._llmSeen?"Dashed lines and L circles come from the local Llama model, which tags news items with organisations, people and places. Each name was kept only if it appears in the item text; "+(D2._llmDrop||0)+" of "+D2._llmSeen+" model tags were dropped because the text does not contain them. Model tags still make mistakes, so check the evidence. ":"")+'Names are matched as text, so a place name or product that is also a common word can create a false link. Check the evidence before relying on a connection. Being named together is not proof that two things are connected.</p>';
+ var svgel=$("sx-svg"),ev=$("sx-ev");
+ function clear(){[].forEach.call(svgel.querySelectorAll(".sx-n,.sx-e"),function(x){x.classList.remove("dim","on")})}
+ function showRecs(title,idxs,extra){var seen={},rows=[];idxs.forEach(function(i){var r=G.evid[i];if(r&&!seen[r.g+r.t]){seen[r.g+r.t]=1;rows.push(r)}});rows.sort(function(a,b){return b.s-a.s});ev.innerHTML='<div class="sx-eh2"><b>'+H(title)+"</b> <span class=\"sx-m\">"+rows.length+" item"+(rows.length===1?"":"s")+"</span>"+(extra||"")+"</div>"+rows.slice(0,8).map(function(r){return row(r)+'<div class="sx-m" style="margin:-4px 0 4px">'+H(r.g)+"</div>"}).join("")+(rows.length>8?'<div class="sx-m">Showing 8 of '+rows.length+".</div>":"")}
+ [].forEach.call(svgel.querySelectorAll(".sx-n"),function(g){var go=function(){var k=g.getAttribute("data-k"),n=byk[k];clear();var nb={};nb[k]=1;[].forEach.call(svgel.querySelectorAll(".sx-e"),function(l){var e=G.edges[+l.getAttribute("data-i")];if(e.a===k||e.b===k){l.classList.add("on");nb[e.a]=1;nb[e.b]=1}else l.classList.add("dim")});[].forEach.call(svgel.querySelectorAll(".sx-n"),function(m){if(!nb[m.getAttribute("data-k")])m.classList.add("dim")});
+  var btn=n.t==="st"||n.k===G.qk?"":' <button type="button" class="sx-ex" data-s="'+H(n.l)+'">Search “'+H(n.l.slice(0,30))+'”</button>';showRecs(n.l,n.rec,btn);var b=ev.querySelector("[data-s]");if(b)b.onclick=function(){$("sx-q").value=b.getAttribute("data-s");run(b.getAttribute("data-s"));$("sx-q").scrollIntoView({block:"center"})}};g.onclick=go;g.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
+ [].forEach.call(svgel.querySelectorAll(".sx-eh"),function(l){l.onclick=function(){var e=G.edges[+l.getAttribute("data-i")];clear();[].forEach.call(svgel.querySelectorAll(".sx-e"),function(x){x.classList.add("dim")});svgel.querySelector('.sx-e[data-i="'+l.getAttribute("data-i")+'"]').classList.remove("dim");svgel.querySelector('.sx-e[data-i="'+l.getAttribute("data-i")+'"]').classList.add("on");[].forEach.call(svgel.querySelectorAll(".sx-n"),function(m){var k=m.getAttribute("data-k");if(k!==e.a&&k!==e.b)m.classList.add("dim")});showRecs(byk[e.a].l+" and "+byk[e.b].l,e.rec)}});
+ ev.innerHTML='<p class="sx-m">Click a circle or a line to see the items behind it.</p>'}
+
+var busy=0,LAST=null,LASTD=null;
 async function run(q){q=q.trim();if(!q)return;var my=++busy;$("sx-o").innerHTML='<p class="sx-m">Searching…</p>';try{history.replaceState(null,"","#q="+encodeURIComponent(q))}catch(e){}
  var cl=classify(q),toks=tokens(q);if(cl.kind==="domain"||cl.kind==="ip"||cl.kind==="hash"||cl.kind==="cve")toks=[cl.v.toLowerCase()];
  var need={news:"news_data.json",stories:"stories.json",alerts:"alerts.json",rss:"cyber_rss.json",legal:"legal_items.json",feeds:"threat_feeds.json",pre:"precursors.json",cnews:"conflict_news.json"};
  var isId=cl.kind!=="text";if(!isId||cl.kind==="cve")need.kev="kev.json";if(cl.kind==="ip"||cl.kind==="domain"||cl.kind==="hash")need.ioc="ioc_index.json";
- need.cr="country_risk.json";if(cl.kind==="text"){need.hs="hotsheets.json";if(toks.join(" ").length<=40)need.sym="symbols.json"}
+ need.cr="country_risk.json";need.idx="search_index.json";need.llm="llm_news.json";need.stat="search_static.json";if(cl.kind==="text"){need.hs="hotsheets.json";if(toks.join(" ").length<=40)need.sym="symbols.json"}
  var keys=Object.keys(need),vals=await Promise.all(keys.map(function(k){return J(need[k])}));var D={};keys.forEach(function(k,i){D[k]=vals[i]});
  var api=null;if(cl.kind==="ip"||cl.kind==="domain"||cl.kind==="hash"){try{var r=await fetch("/api/ioc?q="+encodeURIComponent(cl.v),{cache:"no-store"});if(r.ok){var d=await r.json();if(d&&Array.isArray(d.hits))api=d}}catch(e){}}
- if(my!==busy)return;
+ if(my!==busy)return;D._llm=D.llm;
  var cards="",c=cl.kind==="text"?countryHit(q,D.cr):null;
  if(c)cards+=countryCard(c,D.hs,D.alerts);
  if(cl.kind==="cve")cards+=cveCard(cl,D.kev);
@@ -86,11 +149,14 @@ async function run(q){q=q.trim();if(!q)return;var my=++busy;$("sx-o").innerHTML=
   (D.feeds&&D.feeds.feeds&&D.feeds.feeds.ransomware&&D.feeds.feeds.ransomware.items||[]).forEach(function(i){if(i.country===c.iso)res.push({g:"Ransomware claims",t:(i.g||"Unknown group")+" · "+(i.n||"")+" claims · "+(i.sector||""),m:(i.d||"")+" · leak-site claims against victims in "+c.name+", unverified",u:"ransomware.html",s:3,d:i.d||""})})}
  var note="";if(!res.length&&toks.length>1){res=finders(D,toks,true);or=true;note="No item contained every word, so these match at least one."}
  var g={};res.forEach(function(x){(g[x.g]=g[x.g]||[]).push(x)});
+ if(g["Satellites"])cards+=satCard(g["Satellites"]);
  var what=c?"Detected: country.":cl.kind==="cve"?"Detected: CVE.":cl.kind==="ip"?"Detected: IP address.":cl.kind==="domain"?"Detected: domain.":cl.kind==="hash"?"Detected: file hash.":"Searching words across every source.";
  if(!res.length&&!cards){$("sx-o").innerHTML='<p class="sx-m">Nothing found for “'+H(q)+'”. Argos can only find what its feeds hold. Try a shorter or different spelling, or the other name for an actor or product.</p>';return}
- render(g,what,cards,note)}
+ render(g,what,cards,note);
+ var qk=c?"co:"+c.iso:cl.kind==="cve"?"cve:"+cl.v:cl.kind==="ip"?"ip:"+cl.v:"q:"+toks.join(" "),ql=c?c.name:cl.kind==="cve"||cl.kind==="ip"?cl.v:q;
+ var gin=[];Object.keys(g).forEach(function(k){gin=gin.concat(g[k].slice().sort(function(a,b){return b.s-a.s}).slice(0,40))});LASTD=D;D._llmSeen=0;D._llmDrop=0;try{LAST=buildGraph(gin,qk,ql,D);drawGraph(LAST,$("sx-gr"),D)}catch(e){$("sx-gr").innerHTML=""}}
 
-function init(){var f=$("sx-f");if(!f)return;f.onsubmit=function(e){e.preventDefault();run($("sx-q").value)};
+function init(){var f=$("sx-f");if(!f)return;var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){if(LAST&&$("sx-gr"))drawGraph(LAST,$("sx-gr"),LASTD)},250)});f.onsubmit=function(e){e.preventDefault();run($("sx-q").value)};
  [].forEach.call(document.querySelectorAll(".sx-ex"),function(b){b.onclick=function(){$("sx-q").value=b.textContent;run(b.textContent)}});
  var m=/[#&]q=([^&]*)/.exec(location.hash);if(m){var q=decodeURIComponent(m[1]);$("sx-q").value=q;run(q)}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init()})();

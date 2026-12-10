@@ -23,7 +23,8 @@ section[hidden],#empty[hidden]{display:none}
 #tab td,#tab th{white-space:nowrap}#tab td:first-child{white-space:normal;min-width:220px}#tab tbody tr{cursor:pointer}#tab tbody tr:hover{background:var(--fill)}#tab svg{width:96px;height:24px;display:block}
 .sc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 </style>
-<style id="sxcss">.sx-w{margin:14px 0 8px}.sx-f{display:flex;gap:8px;flex-wrap:wrap}.sx-f input[type=search]{flex:1;min-width:220px;font:inherit;padding:12px 14px;border-radius:12px;border:.5px solid rgba(120,120,128,.4);background:var(--card,var(--bg2,#fff));color:inherit}.sx-f button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:0 20px;min-height:44px;background:var(--tint,#0A84FF);color:#fff;cursor:pointer}
+<style id="sxcss">.sx-gr{margin:14px 0}.sx-gh{margin-bottom:6px}#sx-svg{display:block;background:var(--card,rgba(120,120,128,.08));border-radius:14px;border:.5px solid rgba(120,120,128,.3)}#sx-svg .sx-e{stroke:#8e8e93;stroke-opacity:.5;fill:none;pointer-events:none}#sx-svg .sx-e.sx-lm{stroke-dasharray:5 4}#sx-svg .sx-e.on{stroke:#5CE1FF;stroke-opacity:1}#sx-svg .sx-e.dim{stroke-opacity:.12}#sx-svg .sx-eh{stroke:transparent;stroke-width:14;cursor:pointer}#sx-svg .sx-n{cursor:pointer;outline:none}#sx-svg .sx-n.dim{opacity:.22}#sx-svg .sx-n:focus circle{stroke:#fff;stroke-width:3}#sx-svg .sx-tl{font:700 11px system-ui,sans-serif;fill:#08090C;pointer-events:none}#sx-svg .sx-lb{font:11px system-ui,sans-serif;fill:currentColor;pointer-events:none;paint-order:stroke;stroke:var(--bg,#fff);stroke-width:3px}.sx-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;margin:8px 0}.sx-leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}.sx-evp{margin:8px 0}.sx-eh2{margin:4px 0 6px}.sx-lst{margin:8px 0;font-size:13px}.sx-lst summary{cursor:pointer;min-height:32px}.sx-jump{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}.sx-jump a{font:500 13px var(--font);padding:6px 12px;border-radius:99px;background:var(--fill,rgba(120,120,128,.16));color:inherit;text-decoration:none;min-height:32px;display:inline-flex;align-items:center}details.sx-fold{margin:18px 0 0}details.sx-fold>summary{cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center}details.sx-fold>summary::-webkit-details-marker{display:none}details.sx-fold>summary:after{content:"Show";margin-left:auto;font-size:13px;opacity:.6}details.sx-fold[open]>summary:after{content:"Hide"}details.sx-fold>summary h2{margin:0}h2.sec{scroll-margin-top:70px}
+.sx-w{margin:14px 0 8px}.sx-f{display:flex;gap:8px;flex-wrap:wrap}.sx-f input[type=search]{flex:1;min-width:220px;font:inherit;padding:12px 14px;border-radius:12px;border:.5px solid rgba(120,120,128,.4);background:var(--card,var(--bg2,#fff));color:inherit}.sx-f button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:0 20px;min-height:44px;background:var(--tint,#0A84FF);color:#fff;cursor:pointer}
 .sx-ex{font:500 13px var(--font);border:0;border-radius:99px;background:var(--fill,rgba(120,120,128,.16));color:inherit;padding:6px 12px;min-height:34px;cursor:pointer}.sx-chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
 .sx-m{font-size:12.5px;color:var(--label2,rgba(120,120,128,.95));line-height:1.4}.sx-card{background:var(--card,var(--bg2,rgba(120,120,128,.1)));border:.5px solid rgba(120,120,128,.3);border-radius:14px;padding:12px 16px;margin:10px 0}.sx-h b{font:700 20px var(--font)}.sx-v{font:700 17px var(--font);margin:6px 0}.sx-bad{color:#c62828}.sx-ok{color:#1a7f37}
 .sx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0;font-size:12.5px}.sx-grid b{display:block;font:700 20px var(--font)}.sx-bar{display:block;height:5px;border-radius:3px;background:rgba(120,120,128,.2);margin-top:3px}.sx-bar i{display:block;height:100%;border-radius:3px;background:var(--tint,#0A84FF)}
@@ -33,35 +34,38 @@ section[hidden],#empty[hidden]{display:none}
 <header><a class="brand" href="index.html" aria-label="Argos Sentinel home"><b><span>Arg<svg class="eyeo" viewBox="0 5 32 22" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="16" r="5.8" fill="var(--tint)"/><circle cx="16" cy="16" r="2.3" fill="var(--bg)"/></svg>s</span><em>Sentinel</em></b></a><div class="anav" id="anav"><a class="t" href="index.html">Home</a><a class="t" href="globe.html">Map</a><a class="t" href="news.html">News</a><a class="t" href="alerts.html">Alerts</a><a class="t" href="status.html">Status</a></div></header><script src="argos_nav.js"></script>
 <main>
 <h1 style="margin:8px 0">Data Lab</h1>
-<p class="m" id="sub">Looking for what changed, what is trending and what may come next across CISA KEV, ransomware claims and GDELT country events. Built <span id="built"></span>.</p>
-<div class="col" id="stats"></div>
-<h2 class="sec">Search everything</h2>
-<p class="m">Type anything: a country, an IP address, a domain, a file hash, a CVE, a threat actor, a company or a plain keyword. Argos pulls every matching item from the data it already holds and links each one to its source. It cannot find what its feeds do not contain, and a match shows that something names the term, not that it is proven.</p>
+<p class="m" id="sub">Search anything, or scan what changed and what may come next. Built <span id="built"></span>.</p>
+<nav class="sx-jump" aria-label="On this page"><a href="#s-search">Search</a><a href="#s-finds">Findings</a><a href="#s-conv">Converge</a><a href="#s-explore">Explore</a><a href="#s-all">All signals</a><a href="#s-rec">Track record</a></nav>
+<h2 class="sec" id="s-search">Search everything</h2>
+<p class="m">Type a country, IP, domain, hash, CVE, actor, company or keyword. Results come from data Argos already holds, each linked to its source, followed by a diagram of how they connect. A match means something names the term, not that it is proven.</p>
 <div class="sx-w"><form class="sx-f" id="sx-f" role="search"><input id="sx-q" type="search" placeholder="Iran, 193.47.62.149, CVE-2026-142748, ransomware, APT28…" autocomplete="off" spellcheck="false" aria-label="Search all Argos data"><button type="submit">Search</button></form><div class="sx-chips"><button class="sx-ex" type="button">Germany</button><button class="sx-ex" type="button">193.47.62.149</button><button class="sx-ex" type="button">CVE-2026-142748</button><button class="sx-ex" type="button">ransomware</button><button class="sx-ex" type="button">tanker</button></div><div id="sx-o" aria-live="polite"></div></div>
-<h2 class="sec">Findings and predictions</h2>
+<div class="col" id="stats" style="margin-top:18px"></div>
+<h2 class="sec" id="s-finds">Findings and predictions</h2>
 <p class="m">Only results that survive false-discovery control (q below 0.05) are listed. Each forecast shows how it did in a backtest against a simple last-week forecast. If it did no better, it says so.</p>
 <div id="finds"></div>
-<h2 class="sec">Where signals converge</h2>
+<h2 class="sec" id="s-conv">Where signals converge</h2>
 <p class="m">Countries where more than one source is moving the wrong way at once, or one source shows several flags. This is a place to look, not proof of a link.</p>
 <div id="conv"></div>
-<h2 class="sec">Explore and overlay</h2>
+<h2 class="sec" id="s-explore">Explore and overlay</h2>
+<p class="m">Pick data series to chart against each other, with forecasts and lead and lag.</p>
 <div class="card">
-<div class="ctl"><input id="q" type="search" placeholder="Search series: GB, ransomware, Russia, Microsoft..." autocomplete="off"><select id="mode"><option value="raw">Raw values</option><option value="idx">Index (start = 100)</option><option value="z">Standardised (z-score)</option></select><label class="chk"><input type="checkbox" id="ma" checked> 7-day average</label><label class="chk"><input type="checkbox" id="fcs" checked> Forecast</label><select id="span"><option value="0">All history</option><option value="90">Last 90 days</option><option value="45" selected>Last 45 days</option></select><button class="chip" id="csv">Export CSV</button></div>
+<div class="ctl"><input id="q" type="search" placeholder="Find a series to chart: GB, ransomware, Russia…" aria-label="Find a series to chart" autocomplete="off"><select id="mode"><option value="raw">Raw values</option><option value="idx">Index (start = 100)</option><option value="z">Standardised (z-score)</option></select><label class="chk"><input type="checkbox" id="ma" checked> 7-day average</label><label class="chk"><input type="checkbox" id="fcs" checked> Forecast</label><select id="span"><option value="0">All history</option><option value="90">Last 90 days</option><option value="45" selected>Last 45 days</option></select><button class="chip" id="csv">Export CSV</button></div>
 <div id="hits" class="hits"></div>
 <div id="picked" class="picked"></div>
 <svg id="plot" viewBox="0 0 900 330" role="img" aria-label="Overlay chart"></svg>
 <div id="tip" class="m" style="min-height:20px"></div>
 <div id="cc"></div>
 </div>
-<h2 class="sec">All signals</h2>
+<details class="sx-fold" id="s-all"><summary><h2 class="sec">All signals</h2></summary>
 <div class="card" style="padding:10px 16px">
 <div class="ctl"><input id="tq" type="search" placeholder="Filter table"><select id="td"><option value="">All sources</option><option value="kev">CISA KEV</option><option value="rw">Ransomware</option><option value="gdelt">GDELT</option></select><label class="chk"><input type="checkbox" id="tsig" checked> Significant only</label></div>
 <div style="overflow:auto;max-height:560px"><table id="tab"><thead><tr><th>Series</th><th>Recent</th><th>Expected</th><th>Change</th><th>q (level)</th><th>Trend</th><th>Next 7d</th><th>Last 45d</th></tr></thead><tbody></tbody></table></div>
 </div>
-<h2 class="sec">Forecast track record</h2>
-<div class="card" id="rec"></div>
-<h2 class="sec">Method and limits</h2>
-<div class="card" id="meth"></div>
+</details>
+<details class="sx-fold" id="s-rec"><summary><h2 class="sec">Forecast track record</h2></summary>
+<div class="card" id="rec"></div></details>
+<details class="sx-fold" id="s-meth"><summary><h2 class="sec">Method and limits</h2></summary>
+<div class="card" id="meth"></div></details>
 </main>
 <footer class="foot"><svg class="lg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="5.5" fill="var(--tint)"/></svg><span><b>Argos Sentinel</b> · named for Argos Panoptes, the watchman with a hundred eyes. Built from open-source signals.</span></footer>
 <script>

@@ -113,6 +113,7 @@ step("Map ransomware layer",["update_map_rw.py"],optional=True,sid="maprw",timeo
 step("Export map layers",["export_layers.py"])
 step("Conflict news feed file",["build_conflict_news.py"],optional=True,sid="conflictnews",timeout=60)
 step("War precursors file",["build_precursors.py"],optional=True,sid="precursors",timeout=60)
+step("Search index (satellites, news, map layers)",["build_search_index.py"],optional=True,sid="searchindex",timeout=120)
 step("Pulse summary file (the one small file Pulse loads)",["build_pulse_summary.py"],optional=True,sid="pulsesummary",timeout=60)
 step("Self-test: data files and rules",["selftest.py"],sid="selftest")
 try:report()
