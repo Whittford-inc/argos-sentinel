@@ -316,7 +316,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
       var inp = Q.querySelector("input"), ul = Q.querySelector("ul"), all = flat(), cur = 0, shown = [];
       var draw = function () {
         var q = inp.value.toLowerCase().split(/\s+/).filter(Boolean);
-        shown = all.filter(function (r) { var hay = (r[1] + " " + r[2] + " " + r[3]).toLowerCase(); return q.every(function (w) { return hay.indexOf(w) > -1; }); }).slice(0, 12);
+        shown = all.filter(function (r) { var hay = (r[1] + " " + r[2] + " " + r[3]).toLowerCase(); return q.every(function (w) { return hay.indexOf(w) > -1; }); }).map(function (r, i) { var l = r[1].toLowerCase(); return [q.length && q.every(function (w) { return l.indexOf(w) === 0; }) ? 0 : q.length && q.every(function (w) { return l.indexOf(w) > -1; }) ? 1 : 2, i, r]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; }).slice(0, 12);
         var raw = inp.value.trim();
         if (raw) shown.push(["datalab.html#q=" + encodeURIComponent(raw), "Search all data for \u201c" + raw + "\u201d", "Data Lab", ""]);
         if (cur >= shown.length) cur = 0;
