@@ -27,17 +27,15 @@
       ["actors.html", "Threat actors", "Groups, aliases, software and techniques", "mitre attack apt"]
     ] },
     { label: "World", items: [
-      ["datalab.html", "Data Lab", "Trends, shifts, overlays and forecasts across all sources", "trend forecast predict correlation analysis statistics"],
       ["conflicts.html", "Conflicts", "Events, regions and timelines", "war strikes drones acled"],
       ["hotsheet.html", "Country hot sheets", "What is going on and why it matters, per country", "summary brief country dossier"],
       ["relations.html", "Country relations", "How countries treat each other over time", "sentiment tone gdelt diplomacy"],
       ["country-risk.html", "Country risk", "Cyber and physical risk index", "score forecast"],
       ["country-news.html", "News by country", "Headlines for each country", "region"],
-      ["cities.html", "Cities", "Where a country's news comes from", "map location"]
-    ] },
-    { label: "Markets", items: [
+      ["cities.html", "Cities", "Where a country's news comes from", "map location"],
       ["markets.html", "Markets", "Volatility, yield curve and cross-asset panels", "stocks economy stress trade exports partners"]
     ] },
+    { label: "Data Lab", href: "datalab.html", kw: "trends shifts overlays forecast predict correlation analysis statistics search" },
     { label: "Alerts", href: "alerts.html", badge: 1, kw: "surge burst watchlist notify" },
     { label: "System", items: [
       ["status.html", "Status", "Last update, failures and self-test", "health run"],
@@ -186,7 +184,8 @@
     fetch("alerts.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.alerts || !j.alerts.length) return;
       var rd = {}; try { JSON.parse(localStorage.getItem("alert_read") || "[]").forEach(function (i) { rd[i] = 1; }); } catch (e) {}
-      var un = j.alerts.filter(function (x) { return !rd[x.id]; });
+      var mu = {}; try { mu = JSON.parse(localStorage.getItem("alert_mute") || "{}"); } catch (e) {}
+      var un = j.alerts.filter(function (x) { return !rd[x.id] && !(mu[x.id] > Date.now()); });
       if (!un.length) return;
       var hi = un.some(function (x) { return x.level === "high"; });
       var s = el("span", "an-bd" + (hi ? " an-hi" : ""), un.length > 99 ? "99+" : String(un.length));
@@ -291,6 +290,8 @@
       var draw = function () {
         var q = inp.value.toLowerCase().split(/\s+/).filter(Boolean);
         shown = all.filter(function (r) { var hay = (r[1] + " " + r[2] + " " + r[3]).toLowerCase(); return q.every(function (w) { return hay.indexOf(w) > -1; }); }).slice(0, 12);
+        var raw = inp.value.trim();
+        if (raw) shown.push(["datalab.html#q=" + encodeURIComponent(raw), "Search all data for \u201c" + raw + "\u201d", "Data Lab", ""]);
         if (cur >= shown.length) cur = 0;
         ul.innerHTML = shown.map(function (r, i) { return '<li><a href="' + esc(r[0]) + '" class="' + (i === cur ? "on" : "") + '"><span>' + esc(r[1]) + '</span><small>' + esc(r[2]) + '</small></a></li>'; }).join("") || '<li style="padding:14px 12px;color:var(--label2,#a1a1a6)">No matching page</li>';
       };

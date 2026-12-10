@@ -194,9 +194,13 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     if (!a || !window.fetch) return;
     fetch("alerts.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.alerts || !j.alerts.length) return;
-      var hi = j.alerts.some(function (x) { return x.level === "high"; });
-      var s = el("span", "an-bd" + (hi ? " an-hi" : ""), j.alerts.length > 99 ? "99+" : String(j.alerts.length));
-      s.setAttribute("aria-label", j.alerts.length + " alerts");
+      var rd = {}; try { JSON.parse(localStorage.getItem("alert_read") || "[]").forEach(function (i) { rd[i] = 1; }); } catch (e) {}
+      var mu = {}; try { mu = JSON.parse(localStorage.getItem("alert_mute") || "{}"); } catch (e) {}
+      var un = j.alerts.filter(function (x) { return !rd[x.id] && !(mu[x.id] > Date.now()); });
+      if (!un.length) return;
+      var hi = un.some(function (x) { return x.level === "high"; });
+      var s = el("span", "an-bd" + (hi ? " an-hi" : ""), un.length > 99 ? "99+" : String(un.length));
+      s.setAttribute("aria-label", un.length + " unread alerts");
       a.appendChild(s);
     }).catch(function () {});
   }
@@ -297,6 +301,8 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
       var draw = function () {
         var q = inp.value.toLowerCase().split(/\s+/).filter(Boolean);
         shown = all.filter(function (r) { var hay = (r[1] + " " + r[2] + " " + r[3]).toLowerCase(); return q.every(function (w) { return hay.indexOf(w) > -1; }); }).slice(0, 12);
+        var raw = inp.value.trim();
+        if (raw) shown.push(["datalab.html#q=" + encodeURIComponent(raw), "Search all data for \u201c" + raw + "\u201d", "Data Lab", ""]);
         if (cur >= shown.length) cur = 0;
         ul.innerHTML = shown.map(function (r, i) { return '<li><a href="' + esc(r[0]) + '" class="' + (i === cur ? "on" : "") + '"><span>' + esc(r[1]) + '</span><small>' + esc(r[2]) + '</small></a></li>'; }).join("") || '<li style="padding:14px 12px;color:var(--label2,#a1a1a6)">No matching page</li>';
       };

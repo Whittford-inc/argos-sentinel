@@ -18,9 +18,29 @@ section[hidden],#empty[hidden]{display:none}
 <main><h1 style="margin:8px 0">What's new</h1><p class="m" id="sub">Loading…</p>
 <div class="f" id="wf"><select id="wb" aria-label="Compare against"></select><select id="wc" aria-label="Category"><option value="">All categories</option></select></div>
 <div class="k" id="wk"></div>
+<h2 class="sec">Stories, exploited vulnerabilities and alerts</h2><div id="wx" class="card"><p class="m">Loading…</p></div>
 <h2 class="sec" id="wh">New items</h2><div id="wl"></div>
 <p class="m" id="wn"></p>
 <footer class="foot"><svg class="lg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="5.5" fill="var(--tint)"/></svg><span><b>Argos Sentinel</b> · named for Argos Panoptes, the watchman with a hundred eyes. Built from open-source signals.</span></footer>
+<script>
+(function(){
+var prev=null;try{prev=localStorage.getItem("argos_last_visit")}catch(e){}
+var since=prev?prev.slice(0,10):new Date(Date.now()-3*864e5).toISOString().slice(0,10);
+var lab=prev?"since your last visit ("+prev.slice(0,10)+")":"in the last 3 days";
+var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var g=function(u){return fetch(u,{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})};
+Promise.all([g("stories.json"),g("kev.json"),g("alerts.json")]).then(function(r){
+ var st=((r[0]||{}).stories||[]).filter(function(x){return String(x.updated||"").slice(0,10)>=since});
+ var kv=((r[1]||{}).vulnerabilities||[]).filter(function(x){return String(x.dateAdded||"")>=since});
+ var al=((r[2]||{}).alerts||[]).filter(function(a){return a.level==="high"});
+ var out="<p class='m'>Showing changes "+E(lab)+".</p>";
+ out+="<h3>Stories ("+st.length+")</h3>"+(st.length?"<ul>"+st.slice(0,12).map(function(x){return "<li><a href='stories.html#"+E(x.id)+"'>"+E(x.title)+"</a> <span class='m'>· "+E(x.severity)+" · updated "+E(String(x.updated).slice(0,10))+"</span></li>"}).join("")+"</ul>":"<p class='m'>None.</p>");
+ out+="<h3>Added to CISA KEV ("+kv.length+")</h3>"+(kv.length?"<ul>"+kv.slice(0,15).map(function(x){return "<li><a href='datalab.html#q="+encodeURIComponent(x.cveID)+"'>"+E(x.cveID)+"</a> "+E(x.vendorProject)+" "+E(x.product)+" <span class='m'>· due "+E(x.dueDate)+(x.knownRansomwareCampaignUse==="Known"?" · ransomware use known":"")+"</span></li>"}).join("")+(kv.length>15?"<li class='m'>and "+(kv.length-15)+" more</li>":"")+"</ul>":"<p class='m'>None.</p>");
+ out+="<h3>High-level alerts now ("+al.length+")</h3>"+(al.length?"<ul>"+al.slice(0,8).map(function(a){return "<li>"+E(a.title)+"</li>"}).join("")+"</ul><p class='m'><a href='alerts.html'>Open alerts</a></p>":"<p class='m'>None.</p>");
+ document.getElementById("wx").innerHTML=out;
+});
+})();
+</script>
 <script>
 const $=i=>document.getElementById(i),h=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const J=u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>null);

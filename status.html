@@ -19,6 +19,7 @@ section[hidden],#empty[hidden]{display:none}
 <div id="ban" class="card" hidden style="border-left:4px solid var(--orange)"></div>
 <div class="g"><div class="card"><h2>Last update</h2><div id="st1"></div></div><div class="card"><h2>Self-test</h2><div id="st2"></div></div></div>
 <div class="g" style="margin-top:12px"><div class="card"><h2>Local Llama tagging</h2><div id="st3"></div></div><div class="card"><h2>Markets data</h2><div id="st4"></div></div></div>
+<h2 class="sec">Publishing and feeds</h2><div class="g"><div class="card"><h2>GitHub Pages deploy</h2><div id="st6"><p class="m">Checking…</p></div></div><div class="card"><h2>News feeds</h2><div id="st7"><p class="m">Checking…</p></div></div></div>
 <h2 class="sec">Sources</h2><div class="card" style="padding:6px 16px"><table id="st5"></table></div>
 <p class="m">This page reads the same files the updater writes (coverage_run.json, coverage.json, selftest.json, markets.json, symbols.json, llm_tags.json, llm_news.json). Nothing here is estimated: a missing file is shown as missing.</p>
 <footer class="foot"><svg class="lg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="5.5" fill="var(--tint)"/></svg><span><b>Argos Sentinel</b> · named for Argos Panoptes, the watchman with a hundred eyes. Built from open-source signals.</span></footer>
@@ -40,5 +41,24 @@ Promise.all([J("coverage_run.json"),J("coverage.json"),J("selftest.json"),J("mar
  $("sub").textContent=issues.length?issues.length+" thing"+(issues.length>1?"s":"")+" need attention.":"Everything checked is current.";
  if(issues.length){$("ban").hidden=false;$("ban").innerHTML="<b>Some data is stale or missing</b><ul style='margin:6px 0 0 18px'>"+issues.map(i=>"<li>"+h(i)+"</li>").join("")+"</ul>"}
 });
+</script>
+<script>
+(function(){
+const $=i=>document.getElementById(i),h=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const G=u=>fetch(u,{headers:{Accept:"application/vnd.github+json"}}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+const R="Whittford-inc/argos-sentinel";
+Promise.all([G("https://api.github.com/repos/"+R+"/pages/builds/latest").catch(()=>G("https://api.github.com/repos/"+R+"/deployments?environment=github-pages&per_page=1").then(d=>d&&d[0]?{status:"deployed (workflow)",commit:d[0].sha,updated_at:d[0].updated_at}:{err:"no deployment recorded"})).catch(e=>({err:e})),G("https://api.github.com/repos/"+R+"/commits/main").catch(e=>({err:e}))]).then(([b,c])=>{
+ if(b.err||c.err){$("st6").innerHTML='<p class="m">GitHub did not answer (HTTP '+h(b.err||c.err)+'). Unauthenticated calls are rate limited; try again later.</p>';return}
+ const same=b.commit&&c.sha&&b.commit===c.sha;
+ const ok=/^(built|deployed)/.test(b.status);
+ $("st6").innerHTML='<div class="kv"><span>Latest build</span><b>'+h(b.status)+'</b></div><div class="kv"><span>Built commit</span><span class="m">'+h(String(b.commit||"").slice(0,7))+'</span></div><div class="kv"><span>Latest on main</span><span class="m">'+h(String(c.sha||"").slice(0,7))+'</span></div><p class="m">'+(ok&&same?"The live site is on the latest commit.":ok?"A newer commit is on main; the site build is still catching up or the last build is older.":"The last build did not finish cleanly: "+h((b.error&&b.error.message)||b.status))+' Updated '+h(b.updated_at||"")+'.</p>';
+});
+fetch("cyber_rss.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
+ const f=d.feeds||d.health||[];const arr=Array.isArray(f)?f:Object.entries(f).map(([k,v])=>Object.assign({name:k},v));
+ if(!arr.length){$("st7").innerHTML='<p class="m">No per-feed health recorded yet.</p>';return}
+ const bad=arr.filter(x=>x.ok===false||x.status==="fail");
+ $("st7").innerHTML='<div class="kv"><span>Feeds loading</span><b>'+(arr.length-bad.length)+' of '+arr.length+'</b></div>'+(bad.length?'<p class="m">Not loading: '+bad.map(x=>h(x.name)).join(", ")+'</p>':'<p class="m">All feeds answered on the last fetch.</p>');
+}).catch(()=>{$("st7").innerHTML='<p class="m">cyber_rss.json missing.</p>'});
+})();
 </script>
 </body></html>

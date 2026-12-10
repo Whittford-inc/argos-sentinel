@@ -2,6 +2,2085 @@
  "updated": "2026-12-10",
  "stories": [
   {
+   "id": "ransomware-uk-retail-n0n-2026-12",
+   "title": "UK and retail ransomware claims spike: a batch of n0n listings, mostly unverified, plus a Brain Cipher burst",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Ransomware",
+   "updated": "2026-12-10",
+   "started": "2026-11-30",
+   "covers": [
+    "dl:rw:country:GB",
+    "dl:rw:sector:Retail & E-Commerce",
+    "dl:rw:g:BrainCipher",
+    "dl:rw:country:CH"
+   ],
+   "takeaways": [
+    "Argos data shows 76 UK ransomware claims in seven days against about 10 expected, and 74 retail claims against about 28. [9]",
+    "A single batch matters here: two trackers show about two dozen UK-tagged n0n listings dated 9 December, many of them retailers. [1][5]",
+    "These are claims. n0n has a record of inflating its numbers, and one security vendor judged its public image as a major threat to be false. [3][4]",
+    "A separate rise comes from Brain Cipher, which Argos counts at 23 claims in a week against about 1.5 expected, with listings clustered on 8 and 9 December. [7][8][9]",
+    "Retailers named by n0n should check third-party search and marketing platforms and their dashboard accounts without waiting for proof. [2]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1078",
+     "label": "Valid Accounts",
+     "note": "Reported for n0n by ProvenData; not confirmed."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1657",
+     "label": "Financial Theft",
+     "note": "Argos mapping of the extortion objective."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1021.001",
+     "label": "Remote Desktop Protocol",
+     "note": "Reported for n0n by ProvenData; not confirmed."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-09-18",
+     "t": "n0n posts its first listings",
+     "x": "Leak-site activity begins. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
+     "d": "2026-11-10",
+     "t": "Bitdefender reports on n0n's exposed server",
+     "x": "It judged the group far less capable than its victim count suggested. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Argos detects a shift in UK claims",
+     "x": "Daily average moves from about 1.2 to about 8.4. [9]",
+     "s": [
+      9
+     ]
+    },
+    {
+     "d": "2026-12-03",
+     "t": "UK announces a planned ransom-payment ban",
+     "x": "For the public sector and critical national infrastructure, with reporting duties for medium and large firms. [6]",
+     "s": [
+      6
+     ]
+    },
+    {
+     "d": "2026-12-04",
+     "t": "n0n adds numbered placeholders",
+     "x": "43 placeholders, 31 described as British or Irish retailers. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-12-07",
+     "t": "n0n names 26 organisations",
+     "x": "16 retailers or consumer brands; it claims to hold shopper search logs. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "UK-tagged batch and Brain Cipher listings",
+     "x": "Trackers show UK n0n entries dated 9 December; Brain Cipher listings appear on 8 and 9 December. [1][7]",
+     "s": [
+      1,
+      7
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "Argos Data Lab flagged four unusual rises in leak-site claims for the week to 9 December: United Kingdom (76 against about 10 expected), retail and e-commerce (74 against about 28), Brain Cipher (23 against about 1.5) and Switzerland (10 against 3). [9]",
+      "External trackers point to a main driver for the UK and retail figures. On Ransomnews, all 26 entries dated 9 December in n0n's recent list are tagged UK; CTIWatch shows 24 UK claims dated that day on its first page, 15 of them retail. [1][5]",
+      "Argos view: the spike is real as a count of listings, but it is not evidence that dozens of British retailers were hit by ransomware that week. A batch of posts by one group moves the line."
+     ]
+    },
+    {
+     "h": "Who n0n is, and how much to believe",
+     "p": [
+      "n0n began listing victims on 18 September and had posted several hundred claims by early December; trackers give different totals, such as about 670 on two sites and 392 in a count dated 7 December. [1][4][5]",
+      "Many entries are anonymised placeholders numbered as companies, and Ransomnews marks only two incidents as verified on its group page. [5]",
+      "Bitdefender examined a file server the group left exposed and found indications it had targeted just over 20 victims, far fewer than listed; it also found AI tooling used for scripting and reconnaissance, and hard-coded encryption keys reused across campaigns. [3]",
+      "ProvenData states that no encryptor sample, ransom note or extension has been published, which conflicts with Bitdefender's statement that an encryptor was identified, though unclear how often it is used. [3][4]",
+      "Not everything is invented: Comparitech counted 124 named n0n victims in November, seven of them confirmed by the organisation, including a breach Next acknowledged through a third-party technology company. [10]"
+     ]
+    },
+    {
+     "h": "The retail claims and a possible common supplier",
+     "p": [
+      "On 7 December n0n listed 26 organisations, 16 of them retailers or consumer brands, saying it holds shopper search logs, search terms with revenue, and in some cases emails or IP addresses; it does not claim passwords or card numbers. [2]",
+      "Ransomnews found that 8 of the 12 retail sites it could load run code from the search vendor Bloomreach. Bloomreach has reported no breach. [2]",
+      "Ransomnews offers two possible routes, a vendor compromise or dashboard logins stolen by infostealer malware; neither is established. [2]",
+      "The overlap is from one outlet's homepage checks and is single-source. [2]"
+     ]
+    },
+    {
+     "h": "Brain Cipher",
+     "p": [
+      "Breachsense has tracked Brain Cipher victims since July 2024 and shows 29 posted in the last 30 days, with a historical spread led by the United States and Canada, and financial services the largest classified sector. [8]",
+      "Ransomware.live shows listings on 8 and 9 December including United States, Canadian and British organisations, and states these are unverified claims by the group. [7]",
+      "Argos found no victim confirmation or technical report explaining the burst, so its cause is unknown. A batch publication of older intrusions is possible; that is a hypothesis."
+     ]
+    },
+    {
+     "h": "Switzerland",
+     "p": [
+      "Argos found no public reporting that explains the Swiss rise of 10 claims against 3 expected, and treats it as a small-number signal to watch. [9]"
+     ]
+    },
+    {
+     "h": "Attack chain, as far as it is supported",
+     "p": [
+      "For n0n, ProvenData reports likely credential theft by infostealers, use of valid accounts and RDP for movement, and staging with legitimate administration tools; all are marked reported rather than confirmed. [4]",
+      "Its listings also claim destroyed backups, deleted cloud data and reset administrator access, which are unverified. [4]",
+      "The group pressures victims through third parties and a leak site with staged exposure statuses. [4]"
+     ]
+    },
+    {
+     "h": "Scale in context",
+     "p": [
+      "Comparitech recorded 1,122 attacks in November, a monthly high after 1,040 in October, of which 74 were confirmed by victims. [10]",
+      "Retail reached 92 claims in November, above the previous high of 88 in February 2025. [10]",
+      "Comparitech counts only claims that name a victim and warns that listings can lag the attack by a month or more. [10]"
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "No source gives validated indicators for these intrusions. [3][4]",
+      "Hunt for sign-ins to VPN and cloud accounts with credentials exposed by infostealers, vendor accounts active at odd times, unusual RDP sessions, large outbound transfers and bulk deletion or password changes. [4]",
+      "Retailers using hosted search or marketing platforms: review dashboard users, exports and new accounts since October, and rotate API keys. [2]",
+      "ProvenData notes third-party Sigma and YARA rules exist but have not been validated against n0n activity, so Argos does not reproduce them. [4]"
+     ]
+    },
+    {
+     "h": "Mitigation, and what it does not cover",
+     "p": [
+      "Require single sign-on and multi-factor authentication on vendor dashboards and remote access, and rotate exposed keys. [2][4]",
+      "Because the group may take data without encrypting, backups alone do not address the harm; exfiltration monitoring and supplier controls matter. This is Argos's judgement."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "The UK government announced on 3 December plans to ban ransom payments by public bodies and critical national infrastructure providers and to require medium and large private firms to report attacks. These are plans, not law in force. [6]",
+      "Ransomnews notes that a confirmed export containing personal data may trigger GDPR or US state notification duties. [2]",
+      "Argos view for financial services: some listings are finance or data firms; treat a supplier's appearance as a prompt to ask for facts, not as proof of compromise, and expect customer phishing that quotes order details. [1][2]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "Whether the named organisations were breached, where the data came from, whether any single supplier links them, and how many listings duplicate older claims. [2][3]",
+      "Victim statements or a supplier disclosure would change the assessment in either direction."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity is High because many well-known organisations are named and some earlier n0n claims proved real; it is not Critical because verification is thin. Status is Developing.",
+      "Confidence: high that listings surged, medium that n0n drives most of the UK and retail rise (Argos did not reconcile its own count claim by claim), low on the underlying breaches.",
+      "Outlook for 7 to 30 days: Argos Data Lab projects about 43 UK claims (80% range 41.5 to 60.5) and about 93 retail claims in the next seven days; a statistical projection of listings, which a single batch can break. [9]"
+     ]
+    }
+   ],
+   "charts": [
+    {
+     "title": "Claims in seven days: observed in Argos data",
+     "unit": "claims",
+     "items": [
+      [
+       "UK",
+       76
+      ],
+      [
+       "Retail & e-commerce",
+       74
+      ],
+      [
+       "Brain Cipher",
+       23
+      ],
+      [
+       "Switzerland",
+       10
+      ]
+     ],
+     "note": "Categories overlap; a claim can count in more than one bar. Claims are not confirmed incidents. [9]"
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "If you or a supplier are listed, open an incident record and ask for evidence; do not rely on the listing alone",
+     "owner": "Incident response lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Missed real breach or false alarm",
+     "metric": "Each listing assessed",
+     "src": [
+      2,
+      5
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Review hosted search and marketing dashboards, users and exports since October; rotate API keys and require SSO",
+     "owner": "E-commerce platform owner",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Supplier-side data export",
+     "metric": "Access review complete",
+     "src": [
+      2
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Hunt for infostealer-exposed credentials in VPN, cloud and RDP sign-ins",
+     "owner": "SOC lead",
+     "when": "within 7 days",
+     "invest": "medium",
+     "risk": "Valid-account intrusion",
+     "metric": "Exposed accounts reset",
+     "src": [
+      4
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "UK public bodies and CNI: brief leadership on the planned payment ban and reporting duty",
+     "owner": "Governance lead",
+     "when": "within 30 days",
+     "invest": "low",
+     "risk": "Response plan assumes payment",
+     "metric": "Plan updated",
+     "src": [
+      6
+     ]
+    }
+   ],
+   "iocs": [],
+   "assets": "Retail and e-commerce platforms, third-party search and marketing tools, UK organisations.",
+   "gaps": [
+    "No victim-confirmed list for the December batch. [1][5]",
+    "The Swiss rise is unexplained. [9]",
+    "Brain Cipher cause unknown. [7][8]",
+    "Sources disagree on whether n0n has an encryptor. [3][4]"
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "N0n ransomware victims",
+     "pub": "CTIWatch",
+     "date": "10 Dec 2026",
+     "url": "https://ctiwatch.com/threats/N0n/victims",
+     "type": "Tracker"
+    },
+    {
+     "n": 2,
+     "title": "n0n retailer claims: 8 of 12 sites run Bloomreach",
+     "pub": "Ransomnews",
+     "date": "8 Dec 2026",
+     "url": "https://ransomnews.com/n0n-retail-claims-bloomreach-search-data-2026/",
+     "type": "Analysis"
+    },
+    {
+     "n": 3,
+     "title": "Bitdefender Threat Debrief, November 2026",
+     "pub": "Bitdefender",
+     "date": "10 Nov 2026",
+     "url": "https://bitdefender.com/en-us/blog/businessinsights/bitdefender-threat-debrief-november-2026",
+     "type": "Research"
+    },
+    {
+     "n": 4,
+     "title": "N0n ransomware: data extortion and incident response",
+     "pub": "ProvenData",
+     "date": "Dec 2026",
+     "url": "https://www.provendata.com/blog/n0n-ransomware",
+     "type": "Analysis"
+    },
+    {
+     "n": 5,
+     "title": "N0n ransomware group: victims, status, activity",
+     "pub": "Ransomnews (tracker)",
+     "date": "10 Dec 2026",
+     "url": "https://ransomnews.com/ransomtracker/group/n0n/",
+     "type": "Tracker"
+    },
+    {
+     "n": 6,
+     "title": "UK announces ransomware payment ban for public sector organisations",
+     "pub": "BleepingComputer",
+     "date": "3 Dec 2026",
+     "url": "https://bleepingcomputer.com/news/security/uk-will-ban-public-sector-orgs-from-paying-ransomware-gangs",
+     "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "Victim listing page with recent Braincipher claims",
+     "pub": "Ransomware.live",
+     "date": "9 Dec 2026",
+     "url": "https://www.ransomware.live/id/bWlsZXNkYXZpc29uLmNvbUBCcmFpbkNpcGhlcg",
+     "type": "Tracker"
+    },
+    {
+     "n": 8,
+     "title": "Brain Cipher ransomware: victims and activity",
+     "pub": "Breachsense",
+     "date": "10 Dec 2026",
+     "url": "https://www.breachsense.com/ransomware-groups/brain-cipher/",
+     "type": "Tracker"
+    },
+    {
+     "n": 9,
+     "title": "Argos Data Lab",
+     "pub": "Argos Sentinel",
+     "date": "10 Dec 2026",
+     "url": "datalab.html",
+     "type": "Argos data"
+    },
+    {
+     "n": 10,
+     "title": "Ransomware roundup, November 2026",
+     "pub": "Comparitech",
+     "date": "Dec 2026",
+     "url": "https://comparitech.com/news/ransomware-roundup-november-2026",
+     "type": "Research"
+    }
+   ],
+   "related": {
+    "q": "ransomware"
+   }
+  },
+  {
+   "id": "us-unemployment-portals-ai-attacks-2026-12",
+   "title": "US unemployment systems: AI-assisted attacks reported in 17 states, with claim and bank-detail fraud signals",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Fraud and public sector",
+   "updated": "2026-12-10",
+   "started": "2026-12-04",
+   "takeaways": [
+    "Attacks reported to have begun on 4 December hit the unemployment insurance systems of at least 17 US states, and at least seven took portals offline. [1][2][3]",
+    "The Labor Department's Office of Inspector General says it is investigating with a \"whole-of-government response\". [4]",
+    "An unnamed state official reported spikes in claims filed in dead people's names and unusual changes to claimants' email and bank details. [1][3]",
+    "The AI element is reported, not demonstrated: no source names the tools, the technique or the attackers. [1][4]",
+    "Banks should expect altered payout destinations and money-mule activity around benefit payments; that is an Argos judgement."
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1078",
+     "label": "Valid Accounts",
+     "note": "Argos mapping of the reported account takeovers."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1098",
+     "label": "Account Manipulation",
+     "note": "Argos mapping of changed credentials, MFA settings and bank details."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1657",
+     "label": "Financial Theft",
+     "note": "Argos mapping of the likely objective; theft is not confirmed."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-12-04",
+     "t": "Attacks reported to begin",
+     "x": "A Friday, according to the official quoted by AP. [1][3]",
+     "s": [
+      1,
+      3
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Texas portal outage and account-takeover reports",
+     "x": "The Texas Workforce Commission had kept its portal and other systems offline since the previous week; users reported changed logins, MFA settings and bank details. [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "States brief the Labor Department",
+     "x": "A call between state workforce agencies and the department set out the 17-state figure; AP found sites down in at least nine states that evening. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Texas and Maryland confirm cyber incidents; OIG confirms investigation",
+     "x": "Maryland took its BEACON system offline. [3][4]",
+     "s": [
+      3,
+      4
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "State unemployment insurance websites in at least 17 states were hit over about six days, according to an official who spoke to the Associated Press and to figures from a state and Labor Department call first reported by the Washington Post. [1][2]",
+      "At least seven states took their sites down. [1][4]",
+      "AP found sites offline on Wednesday evening in Kansas, Maryland, Missouri, New Jersey, Pennsylvania, South Carolina, South Dakota, Texas and Wisconsin, and said it was not clear that all nine outages were due to attacks. [1][4]",
+      "Argos view: these portals decide where money is paid. An attacker who changes the bank account on a claimant record does not need to break a bank."
+     ]
+    },
+    {
+     "h": "What is known about the method",
+     "p": [
+      "Texas users reported that login credentials and multi-factor settings had been changed without permission, and some found bank details altered, including people who had not filed for years. [5]",
+      "The official described spikes in claims from deceased people and unusual numbers of email and banking changes, with the activity varying by state. [1][3]",
+      "No vendor flaw, CVE, malware or intrusion route has been named in the reporting Argos read. [1][4]",
+      "AP's accounts call the attacks AI or AI-assisted, on an official's word and in AP's own framing; the specific tools are not identified. [1][4]",
+      "Argos reading: the symptoms fit automated account takeover and identity fraud more than an intrusion into state back-end systems. That is a hypothesis, not a finding, and it would be wrong if a state reports server compromise."
+     ]
+    },
+    {
+     "h": "State and federal statements",
+     "p": [
+      "The Texas Workforce Commission says it is responding to a cyber incident with Texas Cyber Command, the governor's office and the Department of Information Resources, and that payments to eligible claimants continue. [3]",
+      "It did not say whether the incident is tied to the account takeovers or whether a ransom was demanded. [3][5]",
+      "Maryland Governor Wes Moore acknowledged outages in multiple states including his own and said the state was taking every precaution. [2][3]",
+      "Wisconsin said it took its portal offline to protect claimant information and that claims are still being processed. [1][4]",
+      "Inspector General Anthony D'Esposito said federal and state agencies are working together to protect the programmes and hold those responsible to account. [4]"
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "No attacker is identified. [1][2]",
+      "Haywood Talcove of LexisNexis Risk Solutions Government suggested the actors may be overseas; AP presents this as his view, and his firm sells fraud-prevention services to government. [1][4]",
+      "It is also not clear whether the incidents in different states are one campaign. [1]"
+     ]
+    },
+    {
+     "h": "Detection and hunting for banks and benefit agencies",
+     "p": [
+      "No indicators have been published. [1][4]",
+      "The behaviours the sources describe give usable signals: changes to email, MFA and bank details on dormant claimant accounts, and claims filed for deceased people. [1][5]",
+      "Argos suggestion for agencies: review all profile and payee changes made since at least 4 December, hold first payments to changed accounts, and match claimants against death records.",
+      "Argos suggestion for banks: watch for state benefit credits arriving in accounts whose holder name does not match the payee, several claimants paying into one account, and new accounts receiving benefit deposits followed by rapid transfers out."
+     ]
+    },
+    {
+     "h": "Mitigation, and what it does not cover",
+     "p": [
+      "Talcove advises agencies to block AI agents for now and flags state revenue departments as a concern. [1][4]",
+      "Claimants in affected states are being told to use telephone lines while sites are down; Texas points users to its Tele-Center. [1][5]",
+      "Argos view: blocking automated agents does not undo bank details already changed, and taking a portal offline does not stop payments already scheduled to an attacker's account. Review scheduled payments separately. Claimants should change reused passwords and check payee details when portals return."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "For claimants the immediate cost is access: filing and account services are interrupted in several states, although Texas and Wisconsin say processing or payments continue. [1][3]",
+      "It is unclear whether the disruption will affect the Labor Department's weekly jobless claims figures, which markets watch. [2]",
+      "Argos view for financial institutions: raise fraud monitoring on government benefit deposits now, and make sure suspicious-activity escalation covers synthetic and deceased-identity claims."
+     ]
+    },
+    {
+     "h": "Conflicting or uncertain points",
+     "p": [
+      "The count of states offline differs by method: seven that took systems down per the call figures, nine that AP found offline, and Forbes saw outage notices on six portals with Kansas unreachable. [1][2]",
+      "The 17-state figure traces to a Labor Department call and an unnamed official; Argos found no published official list. [1][2]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "How access was obtained, whether data was stolen, how many fraudulent claims were filed or paid, which states make up the 17, and what AI tooling was involved. [1][4]",
+      "A technical advisory from federal agencies, or a state confirming a software exploit, would change this assessment."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity is High: a multi-state disruption of a payment programme with fraud signals, but no confirmed losses. Status is Developing.",
+      "Confidence: high that several states had outages and that Texas and Maryland had cyber incidents; medium on the 17-state scale; low on the role of AI.",
+      "Outlook for 7 to 30 days: expect staged portal restoration with forced password or MFA resets, more states disclosing, possible fraud-loss figures, and phishing aimed at claimants. This is judgement."
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Banks: add monitoring rules for benefit deposits to mismatched, shared or newly opened accounts",
+     "owner": "Fraud operations lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Benefit fraud cash-out",
+     "metric": "Rule live and alerts triaged",
+     "src": [
+      1,
+      5
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Agencies: review credential, MFA and bank-detail changes since 4 December and hold payments to changed accounts",
+     "owner": "Programme integrity lead",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Diverted payments",
+     "metric": "All changes reviewed",
+     "src": [
+      1,
+      5
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Agencies: require step-up verification for payee changes and rate-limit automated sign-in",
+     "owner": "Identity lead",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Automated account takeover",
+     "metric": "Control enforced on payee change",
+     "src": [
+      1,
+      5
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Warn staff and customers about fake reset messages that refer to the outages",
+     "owner": "Security awareness lead",
+     "when": "within 72 h",
+     "invest": "low",
+     "risk": "Follow-on phishing",
+     "metric": "Notice sent",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "iocs": [],
+   "assets": "State benefit portals, claimant identities and bank details; receiving banks.",
+   "gaps": [
+    "No technical advisory or indicators are public. [1][4]",
+    "AI involvement is not demonstrated. [1]",
+    "The Washington Post original could not be opened; its figures come through Forbes and The Next Web. [2][3]"
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "AI attacks hit at least 17 states’ unemployment systems and 7 take portals offline, AP source says",
+     "pub": "Associated Press via SecurityWeek",
+     "date": "10 Dec 2026",
+     "url": "https://www.securityweek.com/ai-attacks-hit-at-least-17-states-unemployment-systems-and-7-take-portals-offline-ap-source-says/",
+     "type": "News"
+    },
+    {
+     "n": 2,
+     "title": "Cyberattacks target unemployment systems across at least 17 states",
+     "pub": "Forbes",
+     "date": "10 Dec 2026",
+     "url": "https://www.forbes.com/sites/siladityaray/2026/12/10/cyberattacks-target-unemployment-systems-in-at-least-17-states-forcing-several-offline/",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "AI attacks hit 17 US states’ unemployment systems, an official tells AP",
+     "pub": "The Next Web",
+     "date": "10 Dec 2026",
+     "url": "https://thenextweb.com/news/unemployment-systems-ai-attacks-17-states-portals-offline",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "US Labor Department says it’s investigating AI-assisted attacks that hit state unemployment systems",
+     "pub": "Associated Press via Yahoo Finance",
+     "date": "10 Dec 2026",
+     "url": "https://ca.finance.yahoo.com/news/us-labor-department-says-investigating-143149897.html",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "Texas Workforce Commission systems remain offline following account takeover reports",
+     "pub": "SC World",
+     "date": "8 Dec 2026",
+     "url": "https://www.scworld.com/brief/texas-workforce-commission-systems-remain-offline-following-account-takeover-reports",
+     "type": "News"
+    }
+   ],
+   "related": {
+    "q": "unemployment"
+   }
+  },
+  {
+   "id": "hashicorp-ci-hcp-terraform-breach",
+   "title": "HashiCorp: bot accounts stole CI secrets, then HCP Terraform was suspended over unauthorized access",
+   "status": "Developing",
+   "severity": "Critical",
+   "topic": "Software supply chain",
+   "updated": "2026-12-10",
+   "started": "2026-12-05",
+   "takeaways": [
+    "On 5 December two HashiCorp bot accounts pushed secret-stealing code into 12 of the company's GitHub repositories. [3][5]",
+    "On 9 December HashiCorp reported unauthorized access inside HCP Terraform, its hosted service, and suspended it; no restoration date has been given. [1][2]",
+    "HashiCorp says it has found no evidence that published releases were compromised, and that self-managed Vault, Terraform and its other on-premises products are not affected. [1][2]",
+    "It has not said whether the two events are connected, how the attacker got in, or whether customer data was read. [1][2]",
+    "Argos advises HCP Terraform users not to wait: inventory what the service held, prepare to rotate long-lived cloud keys, and keep automated upgrades off. [2][6]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1195.002",
+     "label": "Compromise Software Supply Chain",
+     "note": "Argos mapping: the targeted secrets could affect software distribution; no malicious release is reported."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1078",
+     "label": "Valid Accounts",
+     "note": "Argos mapping of the bot account use."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1552",
+     "label": "Unsecured Credentials",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1567",
+     "label": "Exfiltration Over Web Service",
+     "note": "Argos mapping."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-12-05",
+     "t": "Malicious workflows pushed to 12 repositories",
+     "x": "First branch at 13:59 UTC, last payload at 19:54 UTC. HashiCorp says it identified the activity the same day. [3][2]",
+     "s": [
+      3,
+      2
+     ]
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Bulletin HCSEC-2026-64 and release restrictions",
+     "x": "HashiCorp restricted new releases and began rotating potentially exposed credentials, including signing credentials. [1][4]",
+     "s": [
+      1,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Signing key finding",
+     "x": "No evidence the Signore1 signing key was compromised or exfiltrated, and no unauthorized successful release signing found from 4 to 8 December. [1][6]",
+     "s": [
+      1,
+      6
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "HCP Terraform suspended",
+     "x": "Unauthorized access found in the HCP Terraform environment. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Still suspended",
+     "x": "The Terraform Registry was also degraded for about three hours overnight with no stated cause. [1]",
+     "s": [
+      1
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "HCP Terraform, formerly Terraform Cloud, is HashiCorp's hosted service for building cloud infrastructure from code. HashiCorp, an IBM subsidiary, suspended it on 9 December after finding unauthorized access. [1][2]",
+      "Four days earlier the company had detected malicious activity in the continuous integration (CI) systems it uses to build and sign software. [2][4]",
+      "Argos view: this matters twice over. A hosted Terraform service can hold infrastructure state and cloud credentials for its customers, and the vendor's build pipeline feeds tools that run with high privilege in many estates. Neither downstream harm is reported so far.",
+      "Argos rates it by the potential reach and the vendor's own decision to take the service offline."
+     ]
+    },
+    {
+     "h": "The CI intrusion, step by step",
+     "p": [
+      "1. Access: the attacker used two long-lived machine accounts, hc-github-team-secure-vault-core and hashibot-web (T1078). StepSecurity could not determine how the first was compromised. [3][4]",
+      "2. Plant: new branches carried GitHub Actions workflows and Go test files into repositories including Vault, Consul, Packer and the AWS, Google, Azure and HCP Terraform providers; the code ran in CI without being merged. [3][5]",
+      "3. Collect: payloads read named secrets and cloud identity (OIDC) tokens (T1552). [3]",
+      "4. Adapt: after some runs were held for approval, the attacker moved from sending data to outside hosts to writing it into build artifacts and job logs, switching technique several times in about 80 minutes. [3]",
+      "5. Spread: later payloads targeted the developer portal and its Vercel builds, and Packer, where four secrets were printed to the log. [3]",
+      "Targeted names included release keys, signing-service credentials, a Terraform Registry sync token, Artifactory credentials, a GitHub App private key and an elevated GitHub token. [3][5]"
+     ]
+    },
+    {
+     "h": "What was actually taken: the accounts differ",
+     "p": [
+      "SecurityWeek reports that Aikido confirmed credential exfiltration from the AWS, Google and Azure providers, Vault, Packer and the developer portal, with some secrets exposed in public GitHub logs, plus a token that could allow changes to download links. [4]",
+      "StepSecurity is more cautious: a successful job does not prove data reached the attacker, and it had not read the run logs. [3]",
+      "OpenSourceMalware confirms a narrower set: long-term AWS keys printed in Packer logs and still downloadable on 10 December, a short-lived HCP Vault token and an already expired Azure secret, with others likely or exposed but unconfirmed. [5]",
+      "HashiCorp says its GPG signing key was not taken, as relayed by OpenSourceMalware, and neither it nor the researchers have found a malicious release. [4][5]"
+     ]
+    },
+    {
+     "h": "The HCP Terraform access",
+     "p": [
+      "HashiCorp says it took steps to contain the activity, including suspending services, and is still investigating scope. [1][2]",
+      "It states that self-managed Vault, Terraform, Packer, Boundary, Consul and Nomad are out of scope. [2][6]",
+      "It says it will notify customers if it finds an impact on them. [6]",
+      "No source says the HCP Terraform access came from the stolen CI secrets. Linking the two is an inference Argos does not make. [1][2][5]"
+     ]
+    },
+    {
+     "h": "Indicators and hunting",
+     "p": [
+      "Addresses and domains reported: 32.197.127[.]15 (ports 8443 and 18739), 82.47.0[.]124 (from Aikido), and from HashiCorp's bulletin 154.192.25[.]245, 84.75.40[.]249 and euploading[.]com; localhost.run tunnel subdomains of app.lhr[.]life were also used. [1][3]",
+      "Branch names begin probe- or ci/ and log markers include PROBEOK, PROBEERR and TOKEN_B64:. StepSecurity also lists file hashes for 30 attacker files. [3]",
+      "HashiCorp's bulletin could not be opened by Argos, so copy indicators from it directly before blocking. [6]",
+      "For your own pipelines: alert on new or changed workflows, composite actions and test files on non-default branches, and on commit author identities never seen on an account. [3]"
+     ]
+    },
+    {
+     "h": "Mitigation, and what it does not cover",
+     "p": [
+      "HashiCorp advises reviewing activity logs, pinning Terraform dependencies with lock files, fetching providers only from official channels and pausing automated upgrades. [2][4]",
+      "Scalr, a competing vendor, adds: rotate cloud keys and tokens stored as variables, suspend the version-control connection, block OIDC trust from HCP Terraform and search cloud audit logs. [1]",
+      "A separate guide notes that as of 10 December HashiCorp had not asked users to rotate credentials, and warns against copying secrets to local machines while the service is down. [6]",
+      "For GitHub: restrict secrets to protected branches, tie OIDC trust to a ref or workflow rather than a repository, replace long-lived bot users with GitHub Apps, and allow-list runner egress; egress rules would not have stopped artifact or log leaks. [3]",
+      "What this does not cover: lock files protect against a changed provider, not against secrets already read from a hosted workspace."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Teams that run infrastructure changes through HCP Terraform cannot use it while it is suspended. [1][2]",
+      "Argos view for banks, insurers and utilities: treat this as both a supplier outage and a possible supplier security incident. Invoke the third-party process, record out-of-band infrastructure changes, and assess notification clocks under the rules that apply to you (for example operational resilience and ICT third-party rules), without assuming data was taken."
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "What was accessed in HCP Terraform and for how long, whether customer state or variables were read, how the bot accounts were compromised, which credentials have been rotated, and when releases and the service return. [1][2]",
+      "The assessment would worsen with evidence of customer data access or a tampered release, and improve if HashiCorp reports that customer workspaces were not reached."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity is Critical: a widely used infrastructure platform is offline because of unauthorized access, days after its build secrets were targeted. This reflects potential reach, not proven customer harm. Status is Developing.",
+      "Confidence: high that both events occurred; low on customer impact.",
+      "Outlook for 7 to 30 days: expect staged restoration with mandatory credential or integration resets, a fuller bulletin, and delayed product releases. Watch for phishing that imitates reset notices. This is judgement."
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Inventory every HCP Terraform workspace, its variables, VCS links and tokens; rotate long-lived cloud keys first",
+     "owner": "Cloud platform lead",
+     "when": "within 24 h",
+     "invest": "medium",
+     "risk": "Use of secrets held by the service",
+     "metric": "All keys listed and rotated or risk-accepted",
+     "src": [
+      1,
+      6
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Review cloud audit, CI, DNS and proxy logs for the listed indicators and unexplained HCP identity activity",
+     "owner": "SOC lead",
+     "when": "within 24 h",
+     "invest": "hours",
+     "risk": "Undetected misuse",
+     "metric": "Review recorded",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Pause automated Terraform, provider and tool upgrades; commit lock files and use read-only lock mode",
+     "owner": "DevOps lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Pulling a tampered release",
+     "metric": "Pipelines pinned",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Suspend HCP VCS connections and OIDC trust until HashiCorp reports scope",
+     "owner": "Cloud security lead",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Re-entry through trust links",
+     "metric": "Trust disabled and logged",
+     "src": [
+      1
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Move CI bot users to short-lived app tokens and restrict secrets to protected branches",
+     "owner": "Application security lead",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Same attack on your repos",
+     "metric": "No long-lived bot tokens with secret access",
+     "src": [
+      3
+     ]
+    }
+   ],
+   "iocs": [
+    {
+     "type": "ip",
+     "value": "32.197.127.15",
+     "confidence": "researcher report",
+     "source": "StepSecurity"
+    },
+    {
+     "type": "ip",
+     "value": "154.192.25.245",
+     "confidence": "vendor bulletin, relayed",
+     "source": "HCSEC-2026-64 via StepSecurity and Scalr"
+    },
+    {
+     "type": "ip",
+     "value": "84.75.40.249",
+     "confidence": "vendor bulletin, relayed",
+     "source": "HCSEC-2026-64 via StepSecurity and Scalr"
+    },
+    {
+     "type": "ip",
+     "value": "82.47.0.124",
+     "confidence": "single researcher",
+     "source": "Aikido via StepSecurity"
+    },
+    {
+     "type": "domain",
+     "value": "euploading.com",
+     "confidence": "vendor bulletin, relayed",
+     "source": "HCSEC-2026-64 via StepSecurity and Scalr"
+    }
+   ],
+   "detections": [
+    {
+     "lang": "kql",
+     "title": "Connections to reported HashiCorp CI intrusion infrastructure (needs validation)",
+     "code": "DeviceNetworkEvents\n| where Timestamp > datetime(2026-12-01)\n| where RemoteIP in (\"32.197.127.15\",\"154.192.25.245\",\"84.75.40.249\",\"82.47.0.124\") or RemoteUrl has \"euploading.com\"",
+     "src": [
+      1,
+      3
+     ]
+    }
+   ],
+   "assets": "HCP Terraform workspaces, Terraform pipelines, cloud credentials and GitHub Actions.",
+   "gaps": [
+    "HashiCorp's bulletin and status page were not opened directly; statements are relayed. [1][2][6]",
+    "Scope of HCP Terraform access is unknown. [1]",
+    "Researchers differ on what was confirmed stolen. [3][4][5]",
+    "Scalr sells a competing product. [1]"
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "HashiCorp breach (HCSEC-2026-64): HCP Terraform suspended, what to do now",
+     "pub": "Scalr (competing vendor)",
+     "date": "10 Dec 2026",
+     "url": "https://scalr.com/learning-center/hashicorp-ci-breach-what-terraform-users-should-do",
+     "type": "Analysis"
+    },
+    {
+     "n": 2,
+     "title": "HCP Terraform breached, HashiCorp suspends service to contain intrusion",
+     "pub": "Help Net Security",
+     "date": "10 Dec 2026",
+     "url": "https://www.helpnetsecurity.com/2026/12/10/hashicorp-hcp-terraform-breach-service-suspended/",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Seven payloads in 80 minutes: how the HashiCorp CI attacker adapted",
+     "pub": "StepSecurity",
+     "date": "7 Dec 2026, updated 8 Dec",
+     "url": "https://www.stepsecurity.io/blog/hashicorp-ci-bot-compromise-timeline",
+     "type": "Research"
+    },
+    {
+     "n": 4,
+     "title": "HashiCorp restricts software releases following cyberattack",
+     "pub": "SecurityWeek",
+     "date": "8 Dec 2026",
+     "url": "https://www.securityweek.com/hashicorp-restricts-software-releases-following-cyberattack/",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "Two hacks in four days: HashiCorp's CI security debt comes due",
+     "pub": "OpenSourceMalware",
+     "date": "10 Dec 2026",
+     "url": "https://opensourcemalware.com/blog/hashicorp-suffers-multiple-hacks",
+     "type": "Research"
+    },
+    {
+     "n": 6,
+     "title": "HCP Terraform unauthorized access: what to do now",
+     "pub": "ITD Security Guides",
+     "date": "10 Dec 2026",
+     "url": "https://itdef.net/en/learn/hashicorp-ci-systems-security-incident-2026",
+     "type": "Analysis"
+    }
+   ],
+   "related": {
+    "q": "HashiCorp"
+   }
+  },
+  {
+   "id": "linux-bpf-reuseport-52910-cas",
+   "title": "Linux kernel CVE-2026-52910 reaches KEV after an AI-assisted intruder tried it during single sign-on break-ins",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Identity and cloud",
+   "updated": "2026-12-10",
+   "started": "2026-10-04",
+   "takeaways": [
+    "CISA added CVE-2026-52910, a race condition in the Linux kernel that can give a local user root, to KEV on 9 December with a federal deadline of 12 December. [3][4]",
+    "The only exploitation described publicly is three attempts to escape a container at a US logistics company on 4 October, with no evidence they succeeded. [1][5]",
+    "Those attempts were part of a campaign CrowdStrike observed against Apereo CAS single sign-on servers, where two insurers were also breached and about 9,000 one-time-password seeds were dumped at one of them. [1]",
+    "Fixed kernels have existed upstream since June and in Ubuntu now; Red Hat lists RHEL 8, 9 and 10 as affected with the fix deferred. [2][4][5]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1068",
+     "label": "Exploitation for Privilege Escalation",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1611",
+     "label": "Escape to Host",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1558.003",
+     "label": "Kerberoasting",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1098.004",
+     "label": "SSH Authorized Keys",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1552.004",
+     "label": "Private Keys",
+     "note": "Argos mapping."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-06-19",
+     "t": "CVE published and stable kernels fixed",
+     "x": "Reported by researcher Eulgyu Kim with a reproducer. [4][5]",
+     "s": [
+      4,
+      5
+     ]
+    },
+    {
+     "d": "2026-09-08",
+     "t": "Apereo CAS advisory",
+     "x": "A CAS disclosure that CrowdStrike says closely matches the entry flaw later used; fix in 7.3.8.3 on the 7.3 line. [1][4]",
+     "s": [
+      1,
+      4
+     ]
+    },
+    {
+     "d": "2026-10-04",
+     "t": "Logistics company intrusion and kernel exploit attempts",
+     "x": "Three container-escape attempts between 04:02 and 04:13 UTC. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-10-05",
+     "t": "Multinational insurer intrusion",
+     "x": "About 9,000 TOTP seeds and signing material taken. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-10-09",
+     "t": "US insurer intrusion",
+     "x": "Credential decryption, Kerberoasting and theft of a wildcard TLS key. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-07",
+     "t": "CrowdStrike publishes the campaign",
+     "x": "NVD later references the report for the kernel flaw. [1][3]",
+     "s": [
+      1,
+      3
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "CISA adds CVE-2026-52910 to KEV",
+     "x": "Forensic triage required under BOD 26-04; due 12 December. [3][4]",
+     "s": [
+      3,
+      4
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "CVE-2026-52910 sat as a routine kernel bug from June until CISA listed it as exploited on 9 December. [3][4]",
+      "CISA gave no exploitation details; the public evidence is a CrowdStrike report that the NVD entry references. [3]",
+      "The flaw needs the attacker to be running code on the machine already, so it is a second-stage tool: it turns a foothold, such as a compromised web application in a container, into control of the host. [4][5]",
+      "Argos view: the kernel flaw is the KEV item, but the larger story for most readers is the intrusion campaign around it, which reached identity infrastructure at insurers."
+     ]
+    },
+    {
+     "h": "Root cause and affected versions",
+     "p": [
+      "The SO_REUSEPORT feature lets several sockets share a port, with a small BPF filter choosing which socket receives a packet. When a classic BPF filter was replaced or detached, the kernel freed it immediately instead of waiting for an RCU grace period, so a packet being processed at that moment could read freed memory. [2][4]",
+      "The upstream fix delays the free by one grace period; eBPF programs already used that path. [2][4]",
+      "The kernel CVE team scores it 7.8, and its record says an unprivileged local user can reach the code without CAP_NET_ADMIN or a user namespace. [4][5]",
+      "Scores conflict: Ubuntu shows 6.4 while rating its priority High, and Red Hat scores it 6.4 with Moderate impact, saying eBPF is restricted to root on RHEL. HOL argues that restriction does not clearly cover the classic BPF path and advises treating RHEL as exposed. [2][4][5]",
+      "The affected code arrived in Linux 4.5; fixed stable releases are 5.10.259, 5.15.210, 6.1.176, 6.6.143, 6.12.94, 6.18.36 and 7.0.13, and 7.1 onward. [4][5]",
+      "HOL notes Siemens also lists certain SIMATIC S7-1500 CPU 1518 MFP models and the S7-1500 TM MFP Linux subsystem; this was seen in one opened source. [4]"
+     ]
+    },
+    {
+     "h": "The campaign: attack chain step by step",
+     "p": [
+      "Between 4 and 9 October CrowdStrike watched an unknown actor, working with a human-guided LLM agent, compromise Apereo CAS at three organisations. [1]",
+      "1. Entry (T1190): most likely an unauthenticated Spring Expression Language injection in CAS theme handling, which had no CVE when CrowdStrike wrote. [1]",
+      "2. Foothold at the logistics firm: a looping TLS reverse shell built from BusyBox tools, then a download of a custom Java toolkit. [1]",
+      "3. Identity abuse: a directory dump, four account passwords overwritten and sign-on tickets minted for six downstream applications. [1]",
+      "4. Escape attempt (T1068, T1611): a modified public kernel exploit saved as /tmp/poc, run three times against Ubuntu 24.04; CrowdStrike judged it likely failed. [1]",
+      "5. At the multinational insurer: about 9,000 TOTP seeds, Kerberos keytabs and SAML, OAuth and JWT signing material, SSH key persistence, tunnelling attempts and an 80-command clean-up. [1]",
+      "6. At the US insurer: reverse engineering of a proprietary credential-encryption class in about six minutes, Active Directory reconnaissance, Kerberoasting of six service accounts, LAPS password extraction and theft of a wildcard TLS private key, with no files written for the decryption step. [1]",
+      "Public exploit code matters here: Rescana reports that exploit code published for another kernel flaw in September also contained an escape for this one. [5]"
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "CrowdStrike names no adversary. It links the three cases by the targeted software, overlapping command infrastructure and language artefacts. [1]",
+      "Some artefacts suggest a Turkish-speaking operator, but the working hours do not fit Turkish business hours, so this is weak. [1]",
+      "With moderate confidence it assesses that the tooling was likely a custom or fine-tuned model, and notes that the absence of refusals does not prove no frontier model was used. [1]",
+      "All campaign detail comes from one vendor; the other sources repeat it. [1][3]"
+     ]
+    },
+    {
+     "h": "Indicators and hunting, as CrowdStrike lists them",
+     "p": [
+      "Command server 84.75.40[.]95, with port 8443 for the reverse shell and 8444 for the exploit payload channel. [1]",
+      "Exploit binary SHA-256 a69d65015a03d12c92875baf311ff000f7937089aeda55165d17fc1208dacc6b; files /tmp/poc, /tmp/poc.log, /tmp/.x2 and /home/tomcat/.ssh/tun; SSH key comment root@blackfyre. [1]",
+      "Behaviour to alert on: shells or network tools spawned by the CAS Java process, new entries in service-account authorized_keys files, reverse SSH from application hosts, and bulk reads of keytabs, SAML keys or TOTP stores. [1]",
+      "Kernel side: Rescana suggests looking for oops or KASAN messages naming reuseport_select_sock, root processes from web or service accounts, and new UID 0 accounts or setuid files, reviewing logs from 19 June. [5]"
+     ]
+    },
+    {
+     "h": "Mitigation, and what it does not cover",
+     "p": [
+      "Install the distribution's fixed kernel and reboot; an installed package does not protect until it is booted. [5]",
+      "Put container hosts and shared build runners first, since containers share the host kernel and a new container image does not fix it. [4]",
+      "No formal configuration workaround appears in the sources; where no fix exists, limit who can run code and watch the vendor page. [4][5]",
+      "Update Apereo CAS to 7.3.8.3 or later, restrict its outbound traffic and remove interpreters it does not need. [1]",
+      "What the kernel patch does not cover: it does nothing about the CAS entry flaw or about secrets already taken. If CAS was exposed, Argos advises treating TOTP seeds, signing keys and keytabs as candidates for rotation."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Two of the three breached organisations in the report are insurers, so financial services is a demonstrated target of the campaign rather than a theoretical one. [1]",
+      "Federal civilian agencies must patch by 12 December and carry out forensic triage. [3][4]",
+      "Argos view: stolen signing material lets an attacker mint trusted sessions, so regulated firms should assess notification duties on the identity breach, not only on the kernel flaw."
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "No source reports a successful root compromise through this flaw, and CISA has not said what evidence it relied on. [3][5]",
+      "It is not known how many other organisations were hit, when Red Hat will ship a fix, or which other distribution kernels the public exploit works on. [4][6]",
+      "The assessment would rise with a confirmed successful escape or wider use of the public exploit."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity is High rather than Critical: exploitation needs local access and the observed attempts apparently failed, but public exploit code exists and shared container hosts raise the stakes. Status is Developing.",
+      "Confidence: high on the flaw and fixes; medium on in-the-wild use beyond the one reported case.",
+      "Outlook for 7 to 30 days: expect more attempts that chain web application bugs to this escape on unpatched hosts, and distribution updates for the remaining gaps. This is judgement."
+     ]
+    }
+   ],
+   "table": {
+    "title": "Distribution status",
+    "head": [
+     "Distribution",
+     "Fixed version or state",
+     "Source"
+    ],
+    "rows": [
+     [
+      "Ubuntu 26.04 LTS",
+      "7.0.0-31.31",
+      "[2]"
+     ],
+     [
+      "Ubuntu 24.04 LTS",
+      "6.8.0-146.146",
+      "[2]"
+     ],
+     [
+      "Ubuntu 22.04 LTS",
+      "5.15.0-198.208",
+      "[2]"
+     ],
+     [
+      "Ubuntu 20.04 LTS (Pro)",
+      "5.4.0-242.262",
+      "[2]"
+     ],
+     [
+      "Debian bookworm / trixie",
+      "6.1.176-1 / 6.12.94-1",
+      "[5]"
+     ],
+     [
+      "RHEL 8, 9, 10",
+      "Affected, fix deferred",
+      "[4][5]"
+     ],
+     [
+      "Amazon Linux 2",
+      "Core kernel pending",
+      "[5]"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Patch and reboot container hosts, build runners and internet-facing Linux servers; verify the running kernel",
+     "owner": "Linux platform lead",
+     "when": "by 12 Dec",
+     "invest": "medium",
+     "risk": "Local privilege escalation and container escape",
+     "metric": "uname -r shows a fixed build",
+     "src": [
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "If you run Apereo CAS: upgrade to 7.3.8.3 or later and restrict egress",
+     "owner": "Identity platform lead",
+     "when": "within 24 h",
+     "invest": "medium",
+     "risk": "Entry used in the campaign",
+     "metric": "Version and egress rule verified",
+     "src": [
+      1
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Hunt for the listed indicators and CAS child processes since early October",
+     "owner": "SOC lead",
+     "when": "within 72 h",
+     "invest": "hours",
+     "risk": "Undetected intrusion",
+     "metric": "Hunt recorded",
+     "src": [
+      1,
+      5
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "If CAS shows compromise, rotate TOTP seeds, signing keys, keytabs and TLS keys",
+     "owner": "Identity platform lead",
+     "when": "within 7 days",
+     "invest": "high",
+     "risk": "Reuse of stolen trust material",
+     "metric": "Rotation completed",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "iocs": [
+    {
+     "type": "ip",
+     "value": "84.75.40.95",
+     "confidence": "single vendor report (October activity)",
+     "source": "CrowdStrike, 7 Dec 2026"
+    },
+    {
+     "type": "sha256",
+     "value": "a69d65015a03d12c92875baf311ff000f7937089aeda55165d17fc1208dacc6b",
+     "confidence": "single vendor report",
+     "source": "CrowdStrike, 7 Dec 2026"
+    }
+   ],
+   "detections": [
+    {
+     "lang": "sigma",
+     "title": "Shell or network tool spawned by CAS Java process (needs validation)",
+     "code": "title: Suspicious child of CAS Java process (needs validation)\nstatus: experimental\nlogsource:\n  category: process_creation\n  product: linux\ndetection:\n  parent:\n    ParentImage|endswith: '/java'\n  child:\n    Image|endswith:\n      - '/sh'\n      - '/bash'\n      - '/busybox'\n      - '/nc'\n      - '/ssh'\n      - '/python3'\n      - '/jshell'\n  condition: parent and child\nfalsepositives:\n  - Other Java applications; scope to CAS hosts\nlevel: high",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "assets": "Linux container hosts and application servers; Apereo CAS single sign-on and its secrets.",
+   "gaps": [
+    "Campaign detail rests on one vendor. [1]",
+    "CISA KEV page and NVD record not opened directly. [3]",
+    "The Ubuntu page was read only in its first part. [2]"
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "LLM-assisted campaign against Apereo CAS demonstrates iterative AI capabilities",
+     "pub": "CrowdStrike",
+     "date": "7 Dec 2026",
+     "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/",
+     "type": "Research"
+    },
+    {
+     "n": 2,
+     "title": "CVE-2026-52910",
+     "pub": "Ubuntu Security",
+     "date": "9 Dec 2026",
+     "url": "https://ubuntu.com/security/CVE-2026-52910",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 3,
+     "title": "Linux kernel flaw targeted in LLM-assisted attacks added to CISA KEV",
+     "pub": "SecurityWeek",
+     "date": "10 Dec 2026",
+     "url": "https://www.securityweek.com/linux-kernel-flaw-targeted-in-llm-assisted-attacks-added-to-cisa-kev/",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "CVE-2026-52910: CISA lists the Linux kernel reuseport flaw from the Apereo CAS break-ins as exploited",
+     "pub": "HOL",
+     "date": "Dec 2026",
+     "url": "https://hol.org/blog/cve-2026-52910-linux-kernel-kev",
+     "type": "Analysis"
+    },
+    {
+     "n": 5,
+     "title": "Linux kernel BPF reuseport flaw exploited: local users can gain root",
+     "pub": "Rescana",
+     "date": "Dec 2026",
+     "url": "https://www.rescana.com/post/linux-kernel-bpf-reuseport-cve-2026-52910-flaw-exploited-local-users-can-gain-root-update-kernels-now",
+     "type": "Analysis"
+    },
+    {
+     "n": 6,
+     "title": "Linux kernel CVE-2026-52910 is on CISA's exploited list: the fixed kernel for each branch and Ubuntu release",
+     "pub": "wpnews",
+     "date": "Dec 2026",
+     "url": "https://wpnews.pro/news/linux-kernel-cve-2026-52910-is-on-cisa-s-exploited-list-the-fixed-kernel-for-and",
+     "type": "News"
+    }
+   ],
+   "related": {
+    "q": "Linux"
+   }
+  },
+  {
+   "id": "ivanti-itsm-deserialization-126124",
+   "title": "Ivanti ITSM CVE-2026-126124: CVSS 10 code execution without login, and a probe within a day",
+   "status": "Developing",
+   "severity": "Critical",
+   "topic": "Edge and collaboration software",
+   "updated": "2026-12-10",
+   "started": "2026-11-08",
+   "takeaways": [
+    "Ivanti disclosed CVE-2026-126124 on 8 December: deserialization of untrusted data in IT Service Management lets a remote attacker with no account run code, scored CVSS 10.0. [4][5]",
+    "Cloud tenants were moved to the fixed build 2026.3.1.3 on 8 November; on-premises 2025.3, 2025.4, 2026.1 and 2026.2 stay vulnerable until the matching \"Nov 2026 Security Patch\", which shipped on 8 December. [4][6]",
+    "Previdian captured one exploitation attempt on a decoy server on 9 December but cannot say whether it aimed at this flaw or at two similar September flaws. [2][3]",
+    "Ivanti said at disclosure it had no evidence of exploitation, and the flaw was not in CISA KEV as of the 9 December catalogue. [2][5]",
+    "No workaround is listed, so on-premises owners should patch now and check for the September fixes too. [4][5]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1059.001",
+     "label": "PowerShell",
+     "note": "Argos mapping of the behaviour Previdian reported."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-09-08",
+     "t": "Two earlier unauthenticated deserialization flaws disclosed",
+     "x": "CVE-2026-12744 and CVE-2026-12745, CVSS 9.8, in the same product. [3][5]",
+     "s": [
+      3,
+      5
+     ]
+    },
+    {
+     "d": "2026-11-08",
+     "t": "Ivanti cloud service fixed",
+     "x": "Hosted tenants moved to 2026.3.1.3, a month before public disclosure. [4][6]",
+     "s": [
+      4,
+      6
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Public disclosure and on-premises patches",
+     "x": "Ivanti advisory for the flaw and three SQL injection bugs; the Canadian Cyber Centre issued AV26-1242. [1][4][5]",
+     "s": [
+      1,
+      4,
+      5
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Decoy server receives a deserialization payload",
+     "x": "Reported by Previdian; not attributed to a specific CVE. [2][3]",
+     "s": [
+      2,
+      3
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "CISA rating shows no known exploitation",
+     "x": "CISA SSVC data in the CVE record: exploitation none, automatable yes, technical impact total; not in KEV. [5]",
+     "s": [
+      5
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "Ivanti published fixes on 8 December for CVE-2026-126124, a flaw that lets an unauthenticated remote attacker execute code on an IT Service Management server. [4][5]",
+      "Ivanti rates it Critical with a CVSS 3.1 base score of 10.0, and the vector marks scope as changed, meaning impact can reach beyond the vulnerable component. [5][6]",
+      "A day later Previdian reported hostile traffic against a decoy ITSM server carrying a deserialization payload. [2][3]",
+      "Argos view: a service desk holds tickets, user and asset data and often stored connections to directory and mail systems, so code execution on it is a short path into the rest of the estate. Treat it as a tier-0 style application."
+     ]
+    },
+    {
+     "h": "Root cause and affected versions",
+     "p": [
+      "The weakness is deserialization of untrusted data (CWE-502): the server rebuilds objects from data an attacker controls. [5][6]",
+      "Affected are IT Service Management before 2026.3.1.3, and on-premises 2025.3, 2025.4, 2026.1 and 2026.2 before their November 2026 Security Patch. [1][2]",
+      "The same advisory covers three SQL injection flaws, CVE-2026-126125, -126126 and -126127, each rated 8.8 and requiring a logged-in user. [4][6]",
+      "Researcher Mohamed Elawadly is credited with reporting the flaw through Ivanti's responsible disclosure programme. [5][6]",
+      "A trap for patch teams: the fix is named for November but shipped on 8 December, and the release number in the admin console does not change, so a team that finished November maintenance may not have it. Check the installed patch list; the patch comes from the Ivanti License System. [6]",
+      "Ivanti gives no further technical detail, and no public write-up or proof of concept was found by the sources that looked. [6]",
+      "Releases older than 2025.3 are not listed in the affected or fixed lists; ask Ivanti rather than assume they are safe. [5]"
+     ]
+    },
+    {
+     "h": "What was observed against the decoy",
+     "p": [
+      "Previdian captured a malicious HTTP POST containing a JSON-based .NET deserialization payload aimed at an ITSM honeypot. [3]",
+      "The payload tried to run Windows commands through PowerShell and to make an outbound request to an external server, apparently to test whether code execution works. [2][3]",
+      "Previdian is withholding the payload and has published no source address, path, domain or hash. [3]",
+      "The traffic could fit any of three flaws, this one or the two from September, and Previdian has not classified any of the three as known exploited. [2][3]",
+      "SecurityWeek found no other public reports of exploitation for any of them. [2]",
+      "So the accurate statement today is that someone is trying deserialization attacks against ITSM, not that CVE-2026-126124 is confirmed exploited. [2][3]"
+     ]
+    },
+    {
+     "h": "Attack chain (what is supported and what is inference)",
+     "p": [
+      "Supported: an unauthenticated request reaches a server that deserializes it, and code runs (T1190). [4][5]",
+      "Supported for the decoy only: command execution through PowerShell and an outbound callback to confirm success (T1059.001). [3]",
+      "Argos inference, not reported: after a successful test an intruder would harvest stored service credentials and use the service desk to reach directory, mail and managed endpoints. No source describes post-exploitation here."
+     ]
+    },
+    {
+     "h": "Scope, scale and exploitation probability",
+     "p": [
+      "No source Argos read gives a count of exposed on-premises ITSM servers, a victim, or a named attacker. [2][5]",
+      "Rescana reports an EPSS estimate of about 3.0% (88th percentile), while a HOL post dated 9 December says no EPSS score had yet been published; the difference is likely timing. [5][6]",
+      "EPSS is a probability estimate, not evidence of exploitation. [5]"
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "Previdian suggests looking for cmd.exe or powershell.exe started by ITSM application processes and for non-interactive PowerShell. [3]",
+      "Also look for unexpected outbound HTTP from ITSM servers, especially on non-standard ports, and for deserialization errors or odd JSON requests in application logs. [3]",
+      "Previdian stresses that one signal alone does not prove compromise; correlate application, endpoint and network data. [3]",
+      "Rescana suggests reviewing logs from 8 November, or from 8 September if the September patch went in late. [5]",
+      "No indicators of compromise are available; HOL reports Ivanti has none to share. [6]"
+     ]
+    },
+    {
+     "h": "Mitigation, and what it does not cover",
+     "p": [
+      "Install the November 2026 Security Patch for your on-premises branch, or confirm 2026.3.1.3 or later. [1][2]",
+      "Cloud customers need no action for this flaw according to Ivanti, as relayed by Rescana. [5]",
+      "Confirm the September fixes or 2026.2 are in place as well, since the decoy traffic may target those. [3][5]",
+      "Rescana's own interim advice, not Ivanti's, is to take on-premises ITSM off the internet or limit it to trusted networks or VPN, and to block outbound connections the service does not need. [5]",
+      "If compromise is suspected, preserve logs and a disk image, isolate, patch and rotate the credentials the server stores. [5]",
+      "What patching does not cover: it closes the entry point but does not evict anyone who used it, and it does not rotate any secret already read. This is an Argos caution."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Financial institutions and utilities that host ITSM themselves carry this risk directly; suppliers that run it on-premises hold your tickets and contact data. [5]",
+      "Rescana suggests asking suppliers whether they run ITSM on-premises, whether November and September patches are installed, whether servers are internet-exposed, whether logs since 8 November were reviewed, and how fast they would notify you. [5]",
+      "CISA has not added the flaw to KEV, so no federal KEV deadline applies at the time of writing. [5]"
+     ]
+    },
+    {
+     "h": "What is not known, and conflicting accounts",
+     "p": [
+      "Argos could not open Ivanti's own advisory; vendor statements here come through the Canadian Cyber Centre notice, news reports and research posts that quote it. [1][4][5]",
+      "Unknown: which flaw the decoy traffic targets, whether any real server has been compromised, the vulnerable endpoint, and how many servers are exposed. [3][6]",
+      "The assessment would change with a confirmed victim, a public proof of concept, or a KEV listing."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity is Critical: maximum score, no login, a product with a privileged place in IT, and hostile deserialization traffic within a day. Exploitation of this specific CVE is not confirmed, and Argos keeps that distinction. Status is Developing.",
+      "Confidence: high on the flaw and fixed versions, low on whether it is being exploited.",
+      "Outlook for 7 to 30 days: expect more scanning, and a meaningful chance of published technical analysis from patch comparison followed by real intrusions against unpatched servers. This is judgement, not reporting."
+     ]
+    }
+   ],
+   "table": {
+    "title": "Fixed Ivanti ITSM versions",
+    "head": [
+     "Deployment",
+     "Fixed in",
+     "Note"
+    ],
+    "rows": [
+     [
+      "Cloud",
+      "2026.3.1.3",
+      "Applied by Ivanti on 8 November [4]"
+     ],
+     [
+      "On-prem 2025.3",
+      "2025.3 Nov 2026 Security Patch",
+      "Released 8 December [1][4]"
+     ],
+     [
+      "On-prem 2025.4",
+      "2025.4 Nov 2026 Security Patch",
+      "Released 8 December [1][4]"
+     ],
+     [
+      "On-prem 2026.1",
+      "2026.1 Nov 2026 Security Patch",
+      "Released 8 December [1][4]"
+     ],
+     [
+      "On-prem 2026.2",
+      "2026.2 Nov 2026 Security Patch",
+      "Released 8 December [1][4]"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Find all on-premises ITSM servers and verify the November 2026 Security Patch in the installed patch list",
+     "owner": "IT operations lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Unauthenticated code execution",
+     "metric": "Every server shows the patch",
+     "src": [
+      1,
+      6
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Remove internet reachability or restrict to VPN and trusted networks until patched; block unneeded outbound traffic",
+     "owner": "Network lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Remote exploitation and callbacks",
+     "metric": "External access test fails",
+     "src": [
+      5
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Hunt for shells started by ITSM processes, odd outbound HTTP and deserialization errors since 8 November",
+     "owner": "SOC lead",
+     "when": "within 72 h",
+     "invest": "hours",
+     "risk": "Undetected compromise",
+     "metric": "Hunt recorded per server",
+     "src": [
+      3,
+      5
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Ask suppliers running on-prem ITSM about patch state and log review",
+     "owner": "Third-party risk manager",
+     "when": "within 7 days",
+     "invest": "low",
+     "risk": "Supplier-held data",
+     "metric": "Written answers received",
+     "src": [
+      5
+     ]
+    }
+   ],
+   "iocs": [],
+   "detections": [
+    {
+     "lang": "sigma",
+     "title": "Shell spawned by web application worker on ITSM server (needs validation)",
+     "code": "title: Shell spawned by ITSM web process (needs validation)\nstatus: experimental\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  parent:\n    ParentImage|endswith: '\\w3wp.exe'\n  child:\n    Image|endswith:\n      - '\\cmd.exe'\n      - '\\powershell.exe'\n  condition: parent and child\nfalsepositives:\n  - Legitimate ITSM automation; confirm which processes your install uses\nlevel: high",
+     "src": [
+      3
+     ]
+    }
+   ],
+   "assets": "On-premises Ivanti IT Service Management (Neurons for ITSM) servers and their stored directory, mail and integration credentials.",
+   "gaps": [
+    "Ivanti advisory not opened directly. [1][5]",
+    "The detection rule assumes the application runs under IIS (w3wp.exe); no source names the process, so adjust before use. [3]",
+    "No indicators, endpoint or proof of concept are public. [3][6]"
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Ivanti security advisory (AV26-1242)",
+     "pub": "Canadian Centre for Cyber Security",
+     "date": "8 Dec 2026",
+     "url": "https://cyber.gc.ca/en/alerts-advisories/ivanti-security-advisory-av26-1242",
+     "type": "Advisory"
+    },
+    {
+     "n": 2,
+     "title": "Hackers target Ivanti ITSM a day after max-severity flaw comes to light",
+     "pub": "SecurityWeek",
+     "date": "9 Dec 2026",
+     "url": "https://www.securityweek.com/hackers-target-ivanti-itsm-a-day-after-max-severity-flaw-comes-to-light/",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Ivanti ITSM targeted following critical vulnerability disclosure",
+     "pub": "Previdian",
+     "date": "9 Dec 2026",
+     "url": "https://blog.previdian.com/ivanti-itsm-exploitation-attempts/",
+     "type": "Research"
+    },
+    {
+     "n": 4,
+     "title": "Ivanti, SAP, and WatchGuard patch critical flaws",
+     "pub": "The Hacker News",
+     "date": "9 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/ivanti-sap-and-watchguard-patch.html",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "Ivanti IT Service Management flaw lets attackers run code without logging in",
+     "pub": "Rescana",
+     "date": "9 Dec 2026",
+     "url": "https://www.rescana.com/post/ivanti-it-service-management-cve-2026-126124-flaw-lets-attackers-run-code-without-logging-in-patch-now",
+     "type": "Analysis"
+    },
+    {
+     "n": 6,
+     "title": "Ivanti's help desk servers can be taken over with no login",
+     "pub": "HOL",
+     "date": "9 Dec 2026",
+     "url": "https://hol.org/blog/cve-2026-126124-ivanti-itsm-rce",
+     "type": "Analysis"
+    }
+   ],
+   "related": {
+    "q": "Ivanti"
+   }
+  },
+  {
+   "id": "turntag-struvite-rockwell-plcs",
+   "title": "TURNTAG: ICS malware rewrote alarm and process settings on internet-exposed Rockwell PLCs",
+   "status": "Developing",
+   "severity": "Critical",
+   "topic": "Network and OT devices",
+   "updated": "2026-12-10",
+   "started": "2026-07-26",
+   "takeaways": [
+    "Dragos disclosed TURNTAG on 9 December and calls it the tenth known ICS malware; it attributes it to a group it tracks as STRUVITE. [1][3]",
+    "In late July a first wave locked operators out of nearly 2,000 MicroLogix controllers at more than 100 US water utilities, and a second wave ran TURNTAG against about 300 CompactLogix controllers, altering values on about 97% of them. [1][5]",
+    "No software exploit and no credentials were needed: the controllers only had to be reachable from the internet. [1][3]",
+    "Because second-wave controllers kept running, changed settings can go unnoticed until the physical process is affected; comparing live values with a known-good baseline is the check that matters. [1][5]",
+    "Attribution is not settled: public discussion points at the Iran-linked CyberAv3ngers persona, but Dragos says it has not corroborated any connection. [1][5][6]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T0883",
+     "label": "Internet Accessible Device",
+     "note": "AA26-097A uses this ID for the related April campaign; Argos applies it to TURNTAG."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T0836",
+     "label": "Modify Parameter",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T0838",
+     "label": "Modify Alarm Settings",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T0878",
+     "label": "Alarm Suppression",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T0801",
+     "label": "Monitor Process State",
+     "note": "Argos mapping."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-03",
+     "t": "Dragos starts tracking the activity",
+     "x": "Separate activity threads that Dragos later unified as STRUVITE. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-04-07",
+     "t": "US agencies warn of Iranian-affiliated PLC targeting",
+     "x": "Advisory AA26-097A describes disruption of internet-facing Rockwell PLCs; it predates TURNTAG and does not name it. [7]",
+     "s": [
+      7
+     ]
+    },
+    {
+     "d": "2026-07-26",
+     "t": "Wave 1: MicroLogix lockouts",
+     "x": "Passwords and IP addresses changed on MicroLogix 1100 and 1400 controllers on 26 and 27 July. The FBI and EPA date reported activity from 27 July. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-07-28",
+     "t": "Wave 2: TURNTAG runs against CompactLogix",
+     "x": "Runs from 28 to 31 July. The same day, Minnesota reported a coordinated attack on more than 30 water systems. [1][4]",
+     "s": [
+      1,
+      4
+     ]
+    },
+    {
+     "d": "2026-07-30",
+     "t": "FBI and EPA public warning",
+     "x": "Utilities in at least seven states had reported incidents, some with degraded water operations. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-08-03",
+     "t": "Exposure snapshot",
+     "x": "Forescout counted 4,407 controllers exposing EtherNet/IP port 44818 on Shodan. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
+     "d": "2026-11",
+     "t": "Dragos finds the tool and its logs",
+     "x": "The logs showed an automated, large-scale campaign in July. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Dragos publishes TURNTAG and STRUVITE",
+     "x": "First public description of the malware. [1][3]",
+     "s": [
+      1,
+      3
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "In late July 2026 STRUVITE ran two waves of attacks against internet-exposed Rockwell Automation programmable logic controllers (PLCs) at water, wastewater, oil and gas and manufacturing sites. [1][3]",
+      "The first wave was noisy. Attackers changed passwords and IP addresses on MicroLogix 1100 and 1400 controllers, so operators lost the ability to monitor and control them, and victims reported switching to manual operation, issuing boil-water advisories and shutting plants. [1][5]",
+      "The second wave was quiet. TURNTAG overwrote configuration values and critical states on CompactLogix controllers without locking operators out, and the controllers kept running. [1][3]",
+      "Argos view: the second wave is the more dangerous pattern, because a controller that looks healthy gives nobody a reason to look. Anyone who closed their July response after restoring locked MicroLogix units should check CompactLogix values as well."
+     ]
+    },
+    {
+     "h": "How the tool works and what it needs",
+     "p": [
+      "Dragos describes TURNTAG as a low-sophistication capability that talks directly to industrial controllers and overwrites values they use to run a physical process. [1]",
+      "The Hacker News, summarising the research, says it is a small Python tool that uses native industrial protocol functions to read and write controller tags and configuration values, much as an operator would. [3]",
+      "The only precondition Dragos states is internet reachability; the tool needs no exploit and no credentials. [1]",
+      "Targets were picked by exposure and location rather than as specific named sites. [1]",
+      "The Hacker News also reports that TURNTAG failed against CompactLogix controllers with CIP Security, an authentication and integrity layer for the industrial protocol, enabled. This detail was seen in one source Argos opened. [3]",
+      "Dragos notes that the effect at any given site depends on controller programming, independent safety systems and operator response. [1]"
+     ]
+    },
+    {
+     "h": "Attack chain, step by step",
+     "p": [
+      "1. Find: locate controllers reachable from the internet and prepare, for each target, the tags and the values to write (T0883, Argos mapping). [1][3]",
+      "2. Record: read and store each tag's current value (T0801). [3]",
+      "3. Overwrite: write the new values and log which writes succeeded (T0836). [3]",
+      "4. Verify: a second script re-reads the tags to confirm which still hold the attacker's values. [3]",
+      "The reported changes were extended alarm and fault timers, forced bypass and shutdown-status bits, limits moved out of range, equipment switched on, and alarm notifications disabled or redirected (T0838, T0878). [3]",
+      "Dragos observed at least 21 operations over four days, as relayed by The Hacker News. [3]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "Dragos counts nearly 2,000 locked-out MicroLogix controllers and more than 100 water utilities in the first wave. [1]",
+      "State counts differ by date and source: the FBI and EPA reported at least seven states on 30 July, while Dragos says public reporting identified affected systems in at least 12 states. [1][2]",
+      "The FBI and EPA describe loss of pressure and flooding, and note that pressure loss can let untreated groundwater seep into pipes. [2]",
+      "At least one organisation found modified project files and ladder logic discrepancies across several sites, and the agencies warned that similar third-party network setups could let the actors repeat success across many customers. [2]",
+      "The wider activity has reported impacts in more than two dozen countries, mostly the United States, across water, oil and gas and electricity. [1][5]",
+      "On exposure, Forescout found 4,407 devices on port 44818 on 3 August: 65% in the US, 12% in Canada and 3% in Spain, with more than 70% of the US devices on mobile carrier networks, often behind cellular modems. [4]",
+      "MicroLogix 1400 made up 50% of exposed devices, CompactLogix 1769 22%, and MicroLogix 1100 and ControlLogix 5590 8% each. [4]"
+     ]
+    },
+    {
+     "h": "Who did it: what is claimed and what is disputed",
+     "p": [
+      "Dragos tracks STRUVITE as its own group and says it has not corroborated any connection to CyberAv3ngers or to the group Dragos calls BAUXITE. [1][5]",
+      "The Hacker News describes STRUVITE as sharing overlaps with that persona, which reads more strongly than the wording on the Dragos page Argos opened. [3]",
+      "A Gadget Review article reports that a Telegram channel associated with CyberAv3ngers claimed responsibility, which it says is not independent technical attribution; Argos saw this claim in one source. [6]",
+      "US agencies had attributed an April 2026 campaign against internet-facing CompactLogix and Micro850 PLCs to Iranian-affiliated APT actors; that advisory describes extraction of project files and manipulation of operator displays, not TURNTAG. [7]",
+      "On AI: The Hacker News reports a low-confidence Dragos assessment that a large language model helped generate target values, configuration files and scripts, and Gadget Review reports a Dragos researcher judging parts of the code likely AI-assisted, with human operators running the campaign. [3][6]",
+      "The public Dragos blog as Argos read it does not discuss model use, so treat it as an assessment rather than a finding. [1]"
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "Dragos published no indicators of compromise on its public page. [1]",
+      "Its guidance is to inventory CompactLogix and ControlLogix controllers, confirm which are internet-reachable, and review EtherNet/IP and CIP sessions between controllers and external addresses. [1]",
+      "The FBI and EPA list these warning signs: unexpected changes to PLC IP addresses or passwords, newly enabled passwords, loss of view or control, ladder logic discrepancies or modified project files, unusual IP addresses on PLC networks, and suspicious activity on cellular modems. [2]",
+      "AA26-097A advises monitoring ports 44818, 2222, 102 and 502, and port 22 where the April actors installed Dropbear SSH. [7]",
+      "That advisory lists 135.136.1[.]133 (March 2026) and 185.82.73[.]162, .164, .165, .167, .168, .170 and .171 (January 2025 to March 2026) and says to investigate before blocking. These belong to the April campaign, not to TURNTAG, and Argos does not carry them as TURNTAG indicators. [7]",
+      "Argos hunting step: export current tag values, timers, limits, bypass bits and alarm routing, and compare them with the last engineering-approved baseline dated before 26 July. A mismatch with no change record is the lead."
+     ]
+    },
+    {
+     "h": "Mitigation, and what it does not cover",
+     "p": [
+      "Remove PLCs from direct internet exposure behind a secure gateway or jump host, and secure cellular modems with strong authentication and logging. [2][7]",
+      "Set strong unique passwords, restrict PLC access with firewall rules, and keep key switches in run mode except during authorised changes. [2]",
+      "Keep tested offline copies of logic and configurations, and check backups for malicious logic before restoring. [2][7]",
+      "Forescout adds private carrier APNs or VPNs for cellular gateways, allowlists for port 44818 and Modbus, and plans to replace the discontinued MicroLogix 1100. [4]",
+      "Enable CIP Security where the hardware supports it. [3]",
+      "What this does not cover: removing exposure today does not undo values already written, and a backup taken after July may preserve the attacker's settings. Argos treats baseline validation as a separate task from network hardening."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "For water, energy and manufacturing operators the harm is physical and operational: manual running, boil-water advisories, shutdowns, pressure loss and flooding have all been reported. [1][2]",
+      "The FBI asks victims to report to a field office, IC3 or CISA. [2]",
+      "Argos view for financial services: the direct exposure is small, but branches, data centres and payment operations depend on local water and power. Ask critical suppliers and facilities teams whether any building, cooling or pumping controller is reachable over a cellular modem, and include a loss-of-water scenario in resilience testing."
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "The full technical analysis, including any indicators, sits in material for Dragos customers. [1]",
+      "Argos could not open CISA's own web copy of AA26-097A and relied on the 7 April PDF on IC3; a 22 July update exists and was not read. [7]",
+      "Not known: how many altered CompactLogix controllers have since been restored, which sites outside water were affected, and whether any physical damage resulted from the second wave.",
+      "The assessment would change with a government attribution naming STRUVITE or TURNTAG, evidence of renewed runs, or a variant that works against CIP Security."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity is Critical because the technique needs only exposure, it has already disrupted water service, and its quiet form can sit unnoticed. Status is Developing because the disclosure is one day old and attribution is open.",
+      "Confidence: high that the first wave happened, since a researcher account and a government warning agree; medium on the second wave and its figures, because the reports Argos read all trace to Dragos research; low on attribution.",
+      "Outlook for the next 7 to 30 days: expect government or vendor follow-up and renewed scanning of exposed EtherNet/IP devices as the method becomes widely understood. The tool is simple enough that imitation is plausible. These are judgements, not reported facts."
+     ]
+    }
+   ],
+   "charts": [
+    {
+     "title": "Controllers exposing port 44818 by country, 3 August 2026",
+     "unit": "devices",
+     "items": [
+      [
+       "United States",
+       2844
+      ],
+      [
+       "Canada",
+       513
+      ],
+      [
+       "Spain",
+       146
+      ],
+      [
+       "Italy",
+       109
+      ],
+      [
+       "Australia",
+       96
+      ]
+     ],
+     "note": "Shodan data as reported by Forescout; exposure is not compromise. [4]"
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "List every Rockwell controller reachable from the internet, including those behind cellular modems, and remove that reachability",
+     "owner": "OT lead",
+     "when": "within 24 h",
+     "invest": "medium",
+     "risk": "Direct tag writes and lockouts",
+     "metric": "No controller answers on 44818 from outside",
+     "src": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Compare current tags, timers, limits, bypass bits and alarm routing with a pre-26 July approved baseline",
+     "owner": "Control engineering lead",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Silent altered values",
+     "metric": "Every difference explained or corrected",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Review EtherNet/IP and CIP sessions from external addresses",
+     "owner": "OT security monitoring lead",
+     "when": "within 72 h",
+     "invest": "hours",
+     "risk": "Undetected past access",
+     "metric": "Review recorded per site",
+     "src": [
+      1,
+      7
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Set unique passwords, restrict access lists, keep key switches in run mode, enable CIP Security where supported",
+     "owner": "OT lead",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Repeat access",
+     "metric": "Controls verified on all sites",
+     "src": [
+      2,
+      3,
+      7
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Verify offline backups are clean and test manual operation",
+     "owner": "Operations manager",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Restoring bad logic; loss of service",
+     "metric": "Restore and manual drill completed",
+     "src": [
+      2,
+      4
+     ]
+    }
+   ],
+   "iocs": [],
+   "detections": [
+    {
+     "lang": "snort",
+     "title": "External connection to industrial protocol ports (needs validation)",
+     "code": "alert tcp $EXTERNAL_NET any -> $HOME_NET [44818,2222,102,502] (msg:\"ARGOS external session to OT controller port - needs validation\"; flow:to_server; sid:9100001; rev:1;)",
+     "src": [
+      1,
+      7
+     ]
+    }
+   ],
+   "assets": "Rockwell MicroLogix 1100/1400 and CompactLogix PLCs, cellular gateways, remote water and utility sites.",
+   "gaps": [
+    "No TURNTAG indicators are public. [1]",
+    "Second-wave counts rest on Dragos research. [1][3]",
+    "CIP Security resistance was seen in one opened source. [3]",
+    "The 22 July update to AA26-097A was not read. [7]"
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "TURNTAG ICS malware: what Dragos recommends asset owners look for and do",
+     "pub": "Dragos",
+     "date": "9 Dec 2026",
+     "url": "https://www.dragos.com/blog/turntag-ics-malware-struvite",
+     "type": "Research"
+    },
+    {
+     "n": 2,
+     "title": "Malicious cyber actors targeting water and wastewater sector internet-facing PLCs, causing operational disruptions",
+     "pub": "FBI and EPA",
+     "date": "30 Jul 2026",
+     "url": "https://www.fbi.gov/investigate/cyber/alerts/2026/malicious-cyber-actors-targeting-water-and-wastewater-sector-internet--facing-programmable-logic-controllers-causing-operational-disruptions",
+     "type": "Advisory"
+    },
+    {
+     "n": 3,
+     "title": "New TURNTAG malware alters alarm and safety settings on internet-exposed Rockwell PLCs",
+     "pub": "The Hacker News",
+     "date": "9 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "OT security analysis: exposed devices attacked in US water systems",
+     "pub": "Forescout",
+     "date": "5 Aug 2026",
+     "url": "https://www.forescout.com/blog/ot-security-analysis-exposed-devices-attacked-in-us-water-systems/",
+     "type": "Research"
+    },
+    {
+     "n": 5,
+     "title": "TURNTAG malware targets US water utilities through exposed industrial controllers",
+     "pub": "Security Affairs",
+     "date": "Dec 2026",
+     "url": "https://securityaffairs.com/205155/malware/turntag-malware-targets-us-water-utilities-through-exposed-industrial-controllers.html",
+     "type": "News"
+    },
+    {
+     "n": 6,
+     "title": "Malware used by Iran to hack U.S. water utilities was likely written by AI",
+     "pub": "Gadget Review via Yahoo News",
+     "date": "Dec 2026",
+     "url": "https://www.yahoo.com/news/us/articles/malware-used-iran-hack-u-150532280.html",
+     "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "AA26-097A: Iranian-affiliated actors exploit programmable logic controllers",
+     "pub": "FBI, CISA, NSA, EPA, DOE, CNMF (IC3 copy)",
+     "date": "7 Apr 2026",
+     "url": "https://ic3.gov/CSA/2026/260407.pdf?amp=",
+     "type": "Advisory"
+    }
+   ],
+   "related": {
+    "q": "Rockwell"
+   }
+  },
+  {
    "id": "nemesiis-aspnet-rce",
    "title": "NemesIIS: mass exploitation of IIS servers running ASP.NET, with ransomware attempts",
    "status": "Developing",
