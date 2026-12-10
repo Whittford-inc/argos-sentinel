@@ -45,7 +45,8 @@ def f_edgar():
                 it = str(g(r, "item", "items", "form_item"))
                 out.append({"t": c(g(r, "company", "company_name", "name", "entity"), 100), "d": c(str(g(r, "filed", "filed_at", "filing_date", "date"))[:10], 10), "u": c(g(r, "url", "link", "edgar_url", "source"), 200), "k": "8-K Item " + c(it, 8), "tk": c(g(r, "ticker"), 10)})
             if out: return out
-        except Exception: pass
+            raise ValueError("8k returned no usable rows; keys: " + (",".join(sorted(L[0].keys()))[:120] if L and isinstance(L[0], dict) else str(type(j))))
+        except Exception as ex: raise ValueError("ransomware.live 8k: " + str(ex)[:140])
     q = urllib.parse.urlencode({"q": '"Item 1.05"', "forms": "8-K", "dateRange": "custom", "startdt": day(45), "enddt": day(0)})
     j = jget("https://efts.sec.gov/LATEST/search-index?" + q); out = []
     for h in j.get("hits", {}).get("hits", []):
@@ -69,6 +70,14 @@ def f_ransom():
     try: P = json.load(open("threat_private.json", encoding="utf-8"))
     except Exception: P = {}
     st = P.setdefault("rw", {})
+    if len(st) < 400:  # one-time backfill of the last three months so 30 and 90 day counts are real from day one
+        for k in range(3):
+            d0 = NOW.replace(day=1) - datetime.timedelta(days=30 * k)
+            try:
+                B = pro("/victims/?year=%d&month=%d" % (d0.year, d0.month)); B = B if isinstance(B, list) else (B.get("victims") or B.get("data") or [])
+                L = list(L) + [x for x in B if isinstance(x, dict)]
+            except Exception: pass
+            time.sleep(2)
     for r in L:
         if not isinstance(r, dict): continue
         rid = str(g(r, "id", "victim_id", "permalink", "post_url") or (str(g(r, "victim", "post_title")) + str(g(r, "discovered", "published"))))
@@ -188,6 +197,17 @@ def f_bazaar():
     if j.get("query_status") != "ok": raise ValueError("MalwareBazaar: " + c(j.get("query_status"), 80))
     return [{"t": c(r.get("sha256_hash"), 64), "d": c(r.get("first_seen"), 19), "g": c(r.get("signature"), 40), "k": c(r.get("file_type"), 12), "x": c(",".join(r.get("tags") or []), 60)} for r in j.get("data", [])[:300]]
 
+# Fair-use guard: poll AT the stated limit, never faster, even on manual reruns.
+# ransomware.live: no more often than every 30 min. abuse.ch dumps refresh every 5 min.
+MINGAP = {"ransomware": 30, "edgar": 30, "threatfox": 5, "urlhaus": 5, "bazaar": 5}
+def too_soon(fid, p):
+    gap = MINGAP.get(fid)
+    if not gap or not p.get("ok") or not p.get("fetched"): return False
+    try:
+        t = datetime.datetime.strptime(p["fetched"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=datetime.timezone.utc)
+        return (NOW - t).total_seconds() < gap * 60
+    except Exception: return False
+
 FEEDS = [
  ("edgar", "SEC EDGAR 8-K Item 1.05 cyber incident disclosures", "https://www.sec.gov/edgar/search/", f_edgar, "d"),
  ("fedreg", "Federal Register: cybersecurity documents", "https://www.federalregister.gov/", f_fedreg, "d"),
@@ -210,6 +230,8 @@ if __name__ == "__main__":
     res = dict(old); ok = 0
     for fid, name, url, fn, _ in FEEDS:
         if only and fid not in only: continue
+        if too_soon(fid, old.get(fid, {})):
+            print("skip", fid, "(fetched recently; fair-use gap)"); continue
         try:
             it = fn()
             res[fid] = {"name": name, "url": url, "ok": True, "fetched": NOWS, "count": len(it), "tags": tally(it, "g"), "sectors": tally(it, "sector"), "countries": tally(it, "country"), "severities": tally(it, "sev"), "items": it[:150]}

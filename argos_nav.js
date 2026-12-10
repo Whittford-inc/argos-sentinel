@@ -20,6 +20,7 @@
     ] },
     { label: "Cyber", items: [
       ["vulns.html", "Exploited vulnerabilities", "CISA KEV with exploit-likelihood scores", "cve kev epss ransomware"],
+      ["ransomware.html", "Ransomware", "Claims by group, country and sector; SEC 8-K filings", "leak site groups victims 8-K"],
       ["lookup.html", "Indicator lookup", "Check an IP, domain or CVE against every feed", "ioc ip domain cve search threat"],
       ["actors.html", "Threat actors", "Groups, aliases, software and techniques", "mitre attack apt"]
     ] },

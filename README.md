@@ -48,6 +48,8 @@ Argos Sentinel only reads public, open data, and it is built for defense, awaren
 
 ## Quick start
 
+**Fastest:** run `setup.bat` (Windows) or `./setup.sh` (macOS/Linux). It checks Python, downloads the latest data and runs a self-test. The full guide, with a diagram of how the code fits together, is in [docs/HOW-TO-RUN.md](docs/HOW-TO-RUN.md).
+
 You need **Python 3.8 or newer**. There is nothing to install: no packages, no database server.
 
 - **Windows:** double-click `start.bat`
