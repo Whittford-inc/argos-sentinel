@@ -2,6 +2,195 @@
  "updated": "2026-12-10",
  "stories": [
   {
+   "id": "nemesiis-aspnet-rce",
+   "title": "NemesIIS: mass exploitation of IIS servers running ASP.NET, with ransomware attempts",
+   "status": "Developing",
+   "severity": "Critical",
+   "topic": "Web servers",
+   "updated": "2026-12-10",
+   "started": "2026-12-08",
+   "takeaways": [
+    "CVE-2026-142748 (CVSS 9.8) lets an unauthenticated attacker run code with one web request on IIS servers running classic ASP.NET; ASP.NET Core and .NET 5 and later are not affected. [1][2][3]",
+    "Exploitation was under way on 9 Dec; Huntress counted more than 1,579 affected servers in about 1,437 organisations by 21:00 UTC that day. [1]",
+    "Bitdefender saw several attempted ransomware deployments, including Mallox. [3]",
+    "Install the 8 Dec .NET Framework update and restart the server; the fix is not complete until the restart. [1][2][3]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1505.003",
+     "label": "Web Shell",
+     "note": "Argos mapping from reported webshells."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-12-08",
+     "t": "Microsoft ships the fix",
+     "x": "Part of the December .NET Framework security updates. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Exploitation begins",
+     "x": "Bitdefender dates the first activity it saw to 08:44 UTC. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "CISA adds it to KEV",
+     "x": "Federal deadline 12 Dec. [2]",
+     "s": [
+      2
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened",
+     "p": [
+      "The flaw is in how ASP.NET compiles pages on first request. Affected versions are .NET Framework 3.5 and 4.6.2 through 4.8.1. [1][2]",
+      "Most compromised servers Huntress saw were only probed; a minority received webshells, credential theft, cryptominers or remote access tools. [1]",
+      "Bitdefender reports one automated campaign that loaded a Cobalt Strike beacon in memory. [3]",
+      "Windows Server 2012 and 2012 R2 are reported affected with no fix listed. Single source. [2]"
+     ]
+    },
+    {
+     "h": "Checking for compromise",
+     "p": [
+      "Look for unexpected child processes of w3wp.exe, new files or webshells in web folders, and w3wp.exe starting vbc.exe. [1][2][3]",
+      "HTTP status codes do not show whether an attempt worked. [1][2]",
+      "If compromise is suspected, isolate the host and preserve logs before restarting, then rotate credentials and ASP.NET machine keys. [1][2]"
+     ]
+    },
+    {
+     "h": "Argos assessment",
+     "p": [
+      "Confidence: high. Three vendors report exploitation independently. Argos rates this Critical: no login, public exploit code and automated mass activity. Patching does not remove an attacker already present. Lateral movement and data theft have not been shown so far. [1][3]"
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Install the December .NET Framework update on internet-facing IIS servers first, then restart",
+     "owner": "Server lead",
+     "when": "within 24 h",
+     "invest": "medium",
+     "risk": "Remote code execution",
+     "metric": "All IIS hosts patched and rebooted",
+     "src": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Hunt for w3wp.exe child processes, webshells and the listed addresses since 9 Dec",
+     "owner": "SOC lead",
+     "when": "within 24 h",
+     "invest": "hours",
+     "risk": "Existing compromise",
+     "metric": "Every IIS host reviewed",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Where compromise is found, rotate credentials and ASP.NET machine keys",
+     "owner": "Incident lead",
+     "when": "on finding",
+     "invest": "medium",
+     "risk": "Re-entry with stolen keys",
+     "metric": "Keys rotated on all farm nodes",
+     "src": [
+      1,
+      2
+     ]
+    }
+   ],
+   "iocs": [
+    {
+     "type": "domain",
+     "value": "kaquanhao.oss-cn-hongkong[.]aliyuncs[.]com",
+     "confidence": "vendor-reported",
+     "source": "Huntress"
+    },
+    {
+     "type": "ip",
+     "value": "129.226.91[.]205:8081",
+     "confidence": "vendor-reported",
+     "source": "Huntress"
+    },
+    {
+     "type": "ip",
+     "value": "38.102.85[.]181",
+     "confidence": "vendor-reported",
+     "source": "Huntress"
+    },
+    {
+     "type": "ip",
+     "value": "45.39.198[.]18",
+     "confidence": "vendor-reported",
+     "source": "Huntress"
+    },
+    {
+     "type": "ip",
+     "value": "38.33.137[.]0/24",
+     "confidence": "vendor-reported",
+     "source": "Bitdefender"
+    }
+   ],
+   "gaps": [
+    "No actor has been named. [1]",
+    "The count of affected servers is a vendor snapshot and was still rising. [1]",
+    "Argos did not open the Microsoft advisory."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Exploitation of NemesIIS (CVE-2026-142748) targets IIS servers running ASP.NET",
+     "pub": "Huntress",
+     "date": "9 Dec 2026",
+     "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
+     "type": "Research"
+    },
+    {
+     "n": 2,
+     "title": "NemesIIS: find and fix exploited ASP.NET servers now",
+     "pub": "Qualys",
+     "date": "9 Dec 2026",
+     "url": "https://blog.qualys.com/vulnerabilities-threat-research/2026/12/09/nemesiis-cve-2026-142748-find-and-fix-exploited-asp-net-servers-now",
+     "type": "Research"
+    },
+    {
+     "n": 3,
+     "title": "Technical advisory: NemesIIS pre-authentication RCE",
+     "pub": "Bitdefender",
+     "date": "9 Dec 2026",
+     "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
+     "type": "Research"
+    }
+   ],
+   "related": {
+    "q": ".NET"
+   }
+  },
+  {
    "id": "f5-bigip-apm-vdi-rce",
    "title": "F5 BIG-IP APM: exploited unauthenticated code execution on virtual-desktop gateways",
    "status": "Developing",
@@ -70,7 +259,7 @@
     {
      "h": "Argos assessment",
      "p": [
-      "Confidence: high that the flaw is exploited and which builds are affected. Argos rates this Critical because it needs no login and sits on an internet-facing gateway; status is Developing because the attacker, start date and scale are unknown. Argos did not open the F5 advisory itself and relies on the three reports below."
+      "Confidence: high that the flaw is exploited and which builds are affected. Argos rates this Critical because it needs no login and sits on an internet-facing gateway; status is Developing because the attacker, start date and scale are unknown. Argos could not load the F5 advisory itself and relies on the three reports below."
      ]
     }
    ],
@@ -155,7 +344,7 @@
    "gaps": [
     "Attacker, start date and number of victims are unknown. [2][3]",
     "The triggering request is undisclosed. [3]",
-    "F5 advisories K000163963 and K000163962 were not opened by Argos."
+    "The F5 advisories could not be read directly (the page did not load), so F5 statements come from the three reports."
    ],
    "sources": [
     {
@@ -196,9 +385,9 @@
    "updated": "2026-12-10",
    "started": "2026-12-09",
    "takeaways": [
-    "CVE-2026-131530 lets an unauthenticated attacker run commands as root by sending a crafted email through the gateway; Cisco reports active exploitation. [1][3]",
-    "The CVSS score is 6.5, but Cisco rates it Critical because it is a chain of weaknesses. [1][2][3]",
-    "The fix is Anti-Spam engine 3.13.3-118 or later; there are no workarounds. [1][2]",
+    "CVE-2026-131530 lets an unauthenticated attacker run commands as root by sending a crafted email through the gateway; Cisco reports active exploitation. [1][3][4]",
+    "The CVSS score is 6.5, but Cisco rates it Critical because it is a chain of weaknesses. [1][2][3][4]",
+    "The fix is Anti-Spam engine 3.13.3-118 or later; there are no workarounds. [1][2][4]",
     "It is the third Secure Email Gateway flaw known to be targeted since September. [3]"
    ],
    "frameworks": [
@@ -301,8 +490,7 @@
    ],
    "gaps": [
     "No attacker, victim count or start date has been published. [2][3]",
-    "No network indicators or hashes have been published. [2]",
-    "The Cisco advisory was not opened by Argos."
+    "No network indicators or hashes have been published. [2]"
    ],
    "sources": [
     {
@@ -328,6 +516,14 @@
      "date": "10 Dec 2026",
      "url": "https://www.securityweek.com/cisco-warns-of-another-exploited-secure-email-gateway-vulnerability/",
      "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "Cisco Secure Email Gateway code injection vulnerability",
+     "pub": "Cisco",
+     "date": "9 Dec 2026",
+     "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW",
+     "type": "Advisory"
     }
    ],
    "related": {

@@ -121,7 +121,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .left{gap:8px}.left .tilea{padding:9px 12px}.left .bars{height:24px;margin-top:4px}.left .tile .n{font-size:26px}.left a.legend{display:block;margin-top:2px}
 #left2{top:600px!important}
 @media (min-width:701px){#right2{top:300px!important}}
-</style></head><body class="pre">
+</style><style id="footfix">@media(min-width:1101px){body .foot{right:24px!important;left:auto!important;bottom:8px!important;width:330px!important;max-width:330px!important;font-size:10.5px!important;line-height:1.35!important;text-align:right}#right2{max-height:calc(100vh - 300px - 120px)!important;overflow-y:auto!important}}@media(min-width:701px) and (max-width:1100px){body .foot{position:static!important;width:auto!important;max-width:none!important;margin:12px 16px;text-align:left}}</style>
+</head><body class="pre">
 <canvas id="gl"></canvas><canvas id="cv"></canvas><canvas id="satcv" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6"></canvas><div id="moon" role="button" tabindex="0" aria-label="Astronomy headlines"></div><style>#moon{pointer-events:auto!important;cursor:pointer}#moon:hover{filter:drop-shadow(0 0 16px rgba(200,215,255,.5))}
 #mnews{position:fixed;z-index:9;width:min(330px,calc(100vw - 24px));max-height:min(60vh,460px);overflow:auto;padding:12px 14px 10px;border-radius:14px;background:rgba(14,18,28,.86);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 50px rgba(0,0,0,.55);color:var(--ink,#f2f4f8);font-size:12.5px;line-height:1.4;opacity:0;transform:translateY(8px) scale(.98);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
 #mnews.on{opacity:1;transform:none;pointer-events:auto}
