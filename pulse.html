@@ -137,7 +137,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 <div id="tip"></div><div class="glass" id="pt" role="dialog" aria-live="polite"></div>
 <div class="ui" id="ui">
  <a class="skip" href="#main">Skip to the overview</a><div class="top" role="banner"><h1 aria-label="Argos Sentinel Pulse"><span aria-hidden="true">Arg<svg class="leye" viewBox="0 5 32 22" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><circle cx="16" cy="16" r="5.8" fill="#B8FF4D"/><circle class="lp" cx="16" cy="16" r="2.3" fill="#05070b"/></svg>s</span><span class="sub" aria-hidden="true">Sentinel</span><span class="view" aria-hidden="true">Pulse</span></h1></div>
- <nav class="pnav" id="pnav" aria-label="Pulse sections"><a href="globe.html">Map</a><a href="news.html">News</a><a href="vulns.html">Vulnerabilities</a><a href="ransomware.html">Ransomware</a><a href="conflicts.html">Conflicts</a><a href="datalab.html">Data Lab</a><a href="stories.html">Stories</a><a href="alerts.html">Alerts</a><a href="markets.html">Markets</a><a href="status.html">Status</a></nav>
+ <nav class="pnav" id="pnav" aria-label="Pulse sections"><a href="globe.html">Map</a><a href="news.html">News</a><a href="vulns.html">Vulnerabilities</a><a href="ransomware.html">Ransomware</a><a href="conflicts.html">Conflicts</a><a href="datalab.html">Data Lab</a><a href="stories.html">Stories</a><a href="alerts.html">Alerts</a><a href="markets.html">Markets</a><a href="status.html">Status</a><a href="#" id="pnq" role="button" aria-label="Search all pages" style="border:1px solid rgba(255,255,255,.28)">Search pages &#8981;</a></nav>
  <div class="lead glass" id="lead" role="region" aria-label="Summary"></div>
  <div class="side" id="right2" role="complementary" aria-label="Headlines, cyber and risk"></div><div class="side" id="left2" role="complementary" aria-label="Internet threats, natural events and markets"><div id="swbox"></div><div id="lbody"></div></div>
  <div class="lay" id="lay"><button data-k="rw" class="on"><i style="background:#c77dff"></i>Ransomware</button><button data-k="gps" class="on"><i style="background:#ffd60a"></i>GPS jamming</button><button data-k="sw" class="on"><i style="background:#5ee08a"></i>Space weather</button></div><div class="clock"><b id="clk">--:--</b><span id="clkd"></span></div>
@@ -598,21 +598,41 @@ draw(null);load();setInterval(function(){draw(cache)},600000);setInterval(load,3
 </script>
 <a id="sstar" href="science.html" aria-label="Science news" title="Science news"><b class="tail"></b><i></i></a>
 <style>
-#sstar{position:fixed;z-index:1;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;display:block;cursor:pointer;pointer-events:auto;outline:none}
-#sstar i{position:absolute;left:13px;top:13px;width:2px;height:2px;background:#fff;opacity:.8;animation:sstw 3.7s ease-in-out infinite}
-#sstar .tail{position:absolute;left:14px;top:14px;width:90px;height:1.5px;margin-top:-.5px;transform-origin:0 50%;background:linear-gradient(90deg,rgba(255,255,255,.9),rgba(255,255,255,0));opacity:0;pointer-events:none}
-#sstar:hover i,#sstar:focus-visible i{box-shadow:0 0 6px 2px rgba(255,255,255,.55);opacity:1}
-@keyframes sstw{0%,100%{opacity:.62}50%{opacity:.95}}
-@media(prefers-reduced-motion:reduce){#sstar i{animation:none}}
+#sstar{position:fixed;z-index:1;left:0;top:0;width:64px;height:64px;margin:-32px 0 0 -32px;display:block;cursor:pointer;pointer-events:auto;outline:none}
+#sstar i{position:absolute;left:0;top:0;width:64px;height:64px;display:block;transition:filter .3s ease}
+#sstar svg{display:block;overflow:visible}
+#sstar .tail{position:absolute;left:32px;top:32px;width:110px;height:1.5px;margin-top:-.5px;transform-origin:0 50%;background:linear-gradient(90deg,rgba(255,255,255,.9),rgba(255,255,255,0));opacity:0;pointer-events:none}
+#sstar:hover i,#sstar:focus-visible i{filter:brightness(1.5) drop-shadow(0 0 7px rgba(170,200,255,.7))}
+#sstar .spin{animation:sgspin 140s linear infinite}
+#sstar .tw{animation:sgtw 3.4s ease-in-out infinite}
+@keyframes sgspin{to{transform:rotate(360deg)}}
+@keyframes sgtw{0%,100%{opacity:.35}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){#sstar .spin,#sstar .tw{animation:none}}
 </style>
+<script>
+(function(){var el=document.querySelector("#sstar i");if(!el)return;
+ var seed=7;function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}
+ var o='<svg viewBox="-32 -32 64 64" width="64" height="64" aria-hidden="true"><defs><radialGradient id="sg1"><stop offset="0" stop-color="#fff6dc" stop-opacity=".95"/><stop offset=".35" stop-color="#ffe2a8" stop-opacity=".45"/><stop offset="1" stop-color="#ffd48a" stop-opacity="0"/></radialGradient><radialGradient id="sg2"><stop offset="0" stop-color="#9ec3ff" stop-opacity=".30"/><stop offset=".6" stop-color="#6f8fe8" stop-opacity=".12"/><stop offset="1" stop-color="#6f8fe8" stop-opacity="0"/></radialGradient></defs><g transform="rotate(-28)"><g transform="scale(1,.52)"><circle r="31" fill="url(#sg2)"/><g class="spin">';
+ for(var k=0;k<120;k++){var arm=k%2,t=Math.pow(rnd(),.85),r=2.5+t*26,th=t*3.9+arm*Math.PI+(rnd()-.5)*.55,x=r*Math.cos(th),y=r*Math.sin(th),rs=(.3+rnd()*.75)*(1.25-t*.5),c=t<.3?"#fff1cf":t<.6?"#e6eeff":"#b9d3ff",op=(.45+rnd()*.55)*(1-t*.35);
+  o+='<circle cx="'+x.toFixed(2)+'" cy="'+y.toFixed(2)+'" r="'+rs.toFixed(2)+'" fill="'+c+'" opacity="'+op.toFixed(2)+'"'+(k%9===0?' class="tw" style="animation-delay:-'+(rnd()*3).toFixed(1)+'s"':'')+'/>'}
+ for(var j=0;j<10;j++){var a2=rnd()*6.283,r2=6+rnd()*18;o+='<circle cx="'+(r2*Math.cos(a2)).toFixed(2)+'" cy="'+(r2*Math.sin(a2)).toFixed(2)+'" r="2.2" fill="#fff" opacity=".12"/><circle cx="'+(r2*Math.cos(a2)).toFixed(2)+'" cy="'+(r2*Math.sin(a2)).toFixed(2)+'" r="1" fill="#fff"/>'}
+ o+='<circle r="7" fill="url(#sg1)"/><circle r="1.6" fill="#fffaf0"/></g></g></g></svg>';
+ el.innerHTML=o})();
+</script>
 <script>
 (function(){
  var st=document.getElementById("sstar");if(!st)return;
  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,bx=0,by=0,busy=false;
- function place(){if(busy)return;var g=window._gx,pr=document.querySelector(".right"),W=innerWidth,H=innerHeight,x,y;
-  if(g&&g[1]&&W>700){var R=g[1],gl=g[0]+R,pl=pr?pr.getBoundingClientRect().left:W-280;x=pl-gl>60?(gl+pl)/2:g[0]+R*1.12;y=(g[2]!=null?g[2]:H/2)-R*.8}
-  else{x=W-34;y=Math.round(H*.30)}
-  bx=Math.max(24,Math.min(W-24,x));by=Math.max(30,Math.min(H-60,y));st.style.transform="translate("+bx.toFixed(1)+"px,"+by.toFixed(1)+"px)"}
+ function free(x,y){var W=innerWidth,H=innerHeight;if(x<40||y<40||x>W-40||y>H-40)return false;
+  return [[0,0],[28,0],[-28,0],[0,28],[0,-28],[20,20],[-20,-20]].every(function(d){var e=document.elementFromPoint(x+d[0],y+d[1]);return !e||e===document.documentElement||e===document.body||e.tagName==="CANVAS"||st.contains(e)||e.id==="moon"})}
+ function place(){if(busy)return;var g=window._gx,W=innerWidth,H=innerHeight,c=[];
+  if(g&&g[1]&&W>700){var cx=g[0],cy=g[2]!=null?g[2]:H/2,R=g[1];
+   [[-50,1.16],[-62,1.2],[-40,1.2],[-70,1.3],[-30,1.3],[-52,1.4],[-80,1.15],[-20,1.2],[-90,1.2],[-60,1.5]].forEach(function(p){var a=p[0]*Math.PI/180;c.push([cx+Math.cos(a)*R*p[1],cy+Math.sin(a)*R*p[1]])});
+   [[W*.30,H*.14],[W*.72,H*.12],[W*.5,H*.07]].forEach(function(p){c.push(p)})}
+  else{c.push([W-34,Math.round(H*.30)],[W-34,Math.round(H*.45)])}
+  var pick=null;if(free(bx,by)&&bx>0)pick=[bx,by];else for(var i=0;i<c.length;i++){if(free(c[i][0],c[i][1])){pick=c[i];break}}
+  if(!pick)pick=c[0]||[W-34,Math.round(H*.30)];
+  bx=Math.max(40,Math.min(W-40,pick[0]));by=Math.max(40,Math.min(H-60,pick[1]));st.style.transform="translate("+bx.toFixed(1)+"px,"+by.toFixed(1)+"px)"}
  place();setInterval(place,700);addEventListener("resize",place);
  /* every 3 minutes the star falls like a shooting star, then fades back in at its place */
  function fall(){if(reduce||document.hidden||busy||!st.animate)return;busy=true;
@@ -628,4 +648,9 @@ draw(null);load();setInterval(function(){draw(cache)},600000);setInterval(load,3
  setInterval(fall,180000);window.argosStarFall=fall;
 })();
 </script>
+<button type="button" id="pnq2" aria-label="Search all pages">Search pages &#8981;</button>
+<style>#pnq2{position:fixed;z-index:6;right:14px;top:84px;display:none;font:500 12px -apple-system,system-ui,sans-serif;padding:7px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.28);background:var(--glass,rgba(20,24,34,.7));color:var(--ink,#f2f4f8);cursor:pointer;backdrop-filter:blur(14px)}
+@media(max-width:1250px){#pnq2{display:block}}@media(max-width:700px){#pnq2{top:112px;right:12px}}</style>
+<script>(function(){function go(e){e.preventDefault();e.stopPropagation();if(window.argosQuick)window.argosQuick()}
+ ["pnq","pnq2"].forEach(function(i){var b=document.getElementById(i);if(b)b.addEventListener("click",go)})})();</script>
 <script src="pulse_sound.js"></script></body></html>

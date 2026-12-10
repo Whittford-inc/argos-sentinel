@@ -2,6 +2,1998 @@
  "updated": "2026-12-10",
  "stories": [
   {
+   "id": "solarwinds-whd-2026-4-critical",
+   "title": "SolarWinds Web Help Desk 2026.4: three critical flaws fixed in a product attackers have used before",
+   "status": "Developing",
+   "severity": "Critical",
+   "topic": "Enterprise software",
+   "started": "2026-12-10",
+   "updated": "2026-12-10",
+   "takeaways": [
+    "SolarWinds released Web Help Desk 2026.4 on 10 December, fixing four of its own flaws and two in third-party components; all four SolarWinds flaws affect 2026.2.1 and earlier. [1][2][3]",
+    "Three are rated critical: a privilege escalation to administrator (CVE-2026-127238, 9.8) and two code execution flaws (CVE-2026-28333, 9.9, and CVE-2026-28334, 9.1). [1][2][3][4]",
+    "The vendor text says the privilege escalation needs an authenticated user, but its own CVSS vector says no privileges are required; plan for the worse reading until SolarWinds resolves it. [2]",
+    "No source read reports exploitation of the December flaws, but Web Help Desk was exploited earlier in 2026 in intrusions that reached domain compromise. [7][10]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1068",
+     "label": "Exploitation for Privilege Escalation",
+     "note": "Argos mapping."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-01-28",
+     "t": "Earlier critical round patched",
+     "x": "SolarWinds fixed six Web Help Desk flaws, four of them critical, in version 2026.1. [9]",
+     "s": [
+      9
+     ]
+    },
+    {
+     "d": "2026-02-03",
+     "t": "CVE-2025-40551 added to KEV",
+     "x": "CISA listed the unauthenticated deserialization flaw with a 6 February federal deadline. [8]",
+     "s": [
+      8
+     ]
+    },
+    {
+     "d": "2026-02-06",
+     "t": "Intrusions described",
+     "x": "Microsoft reported multi-stage intrusions through exposed Web Help Desk servers, and Huntress published a second account on 8 February. [7]",
+     "s": [
+      7
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Web Help Desk 2026.4 released",
+     "x": "SolarWinds published the release and advisories; Canada's Cyber Centre issued AV26-1259 the same day. [1][6]",
+     "s": [
+      1,
+      6
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "On 10 December SolarWinds released Web Help Desk (WHD) 2026.4 and published advisories for four vulnerabilities in the product. [1][2][3]",
+      "Canada's Cyber Centre issued an advisory the same day for CVE-2026-28333 and CVE-2026-127238 and asked administrators to apply updates. [6]",
+      "WHD is SolarWinds' help desk and IT service management product, and attackers used internet-exposed copies of it as a way into networks earlier this year. [7]",
+      "Argos view: a help desk holds tickets that often contain passwords, screenshots and details of internal systems, and it usually runs inside the network with directory connections. A takeover path on it deserves emergency handling even before exploitation is reported."
+     ]
+    },
+    {
+     "h": "The four SolarWinds flaws",
+     "p": [
+      "CVE-2026-127238 is a broken access control flaw that may let a user escalate privileges to administrator; SolarWinds scores it 9.8. [1][2]",
+      "CVE-2026-28333 is remote code execution when the application processes an injected malicious payload; it needs an authenticated user and scores 9.9, with a changed scope in the vector. [1][3]",
+      "CVE-2026-28334 is a second code execution flaw of the same description that needs a user with administrator rights and scores 9.1. [1][4]",
+      "CVE-2026-28332 is an unauthenticated disclosure of sensitive information; the advisory does not say what information. [5]",
+      "SolarWinds credits its Intigriti bug bounty programme for the three critical items and also names Piotr Bazydlo of watchTowr for CVE-2026-28333. [1][3]"
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "SolarWinds has published no technical root cause in the release notes or advisory pages read. [1][2][3][4]",
+      "A vulnerability aggregator records CVE-2026-28333 under CWE-749, exposed dangerous method or function (single source). [10]",
+      "For context, earlier WHD code execution flaws were rooted in the product's AjaxProxy function: SecurityWeek reported in January that CVE-2024-28986 and the later bypasses CVE-2024-28988 and CVE-2025-26399 all traced to it. [9]",
+      "No source read says the December flaws involve AjaxProxy, so that link should not be assumed. [1][9]"
+     ]
+    },
+    {
+     "h": "Affected versions and fix",
+     "p": [
+      "The advisories list WHD 2026.2.1 and all previous versions as affected and 2026.4 as the fixed release. [2][3][4][5]",
+      "The same release fixes two third-party issues: CVE-2026-29057, request smuggling in Next.js (6.3), and CVE-2026-21226, unsafe deserialization in the Python Azure Core library (7.5). [1]",
+      "The release notes also say the previous maximum memory setting is kept on upgrade and that people skipping versions should review the aggregated notes first. [1]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "None of the vendor pages gives a count of customers or exposed servers. [1][2][3]",
+      "The Cyber Centre's advisory carries no victim, sector or country information. [6]",
+      "Argos view: exposure matters more than install base here. A WHD server reachable from the internet gives an outsider a login page and whatever unauthenticated functions sit behind it; one reachable only from the internal network still gives any intruder or malicious insider a route to administrator and code execution."
+     ]
+    },
+    {
+     "h": "Likely attack chain and ATT&CK mapping",
+     "p": [
+      "Argos view: no attack using these flaws has been described in the sources, so what follows is a reading of the advisories, not an observed chain.",
+      "Step one would be reaching the web application and either reading information without login (CVE-2026-28332) or obtaining any account (T1190 and T1078, Argos mapping). [5]",
+      "Step two would be raising that account to administrator through CVE-2026-127238, or going straight to code execution with a low-privilege account through CVE-2026-28333 (T1068, T1059, Argos mapping). [2][3]",
+      "CVE-2026-28334 gives an administrator a further code execution route, which would matter to an attacker who already stole an administrator password. [4]"
+     ]
+    },
+    {
+     "h": "What earlier intrusions through Web Help Desk looked like",
+     "p": [
+      "These events concern older WHD flaws, not the December ones, but they show what a foothold on this product has led to. [7]",
+      "Microsoft described the WHD service starting PowerShell, which used BITS to fetch a payload, followed by Zoho ManageEngine remote management tools, domain enumeration, reverse SSH and RDP persistence, a scheduled task running a QEMU virtual machine as SYSTEM, credential dumping and in at least one case DCSync. [7]",
+      "Huntress described Zoho remote tooling, an outdated Velociraptor build used for command and control, Cloudflared tunnels, data sent to an attacker's Elastic Cloud instance and disabling of Defender and the firewall. [7]",
+      "Microsoft could not say which flaw gave initial access because the hosts were open to several at once. [7]",
+      "Huntress saw similarities to the Warlock ransomware group; Microsoft's report named no group. [7]"
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "SolarWinds publishes no indicators or detection guidance for the December flaws on the pages read. [1][2][3]",
+      "Behaviour from the earlier intrusions is still worth hunting on any WHD host: the service spawning PowerShell or cmd.exe, BITS downloads, unapproved Zoho or Velociraptor installs, wab.exe loading an unexpected sspicli.dll, QEMU scheduled tasks, Cloudflared tunnels and registry changes that switch off Defender or the firewall. [7]",
+      "Argos view: also review the WHD user list for administrator accounts created or promoted recently, since the access control flaw ends at administrator."
+     ]
+    },
+    {
+     "h": "Mitigation and what the fix does not cover",
+     "p": [
+      "Upgrade to 2026.4; the advisory pages read offer no workaround. [2][3][4]",
+      "Argos view: if the upgrade must wait, remove the application from the internet, limit it to management or staff networks and disable unused local accounts. These steps reduce who can reach it but do not fix any of the flaws.",
+      "An upgrade does not remove accounts, remote tools or scheduled tasks an intruder already added, so check for them on servers that were exposed. [7]",
+      "Argos view: if compromise is suspected, treat the service account, directory bind credentials and any passwords pasted into tickets as exposed."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "The government advisory read sets no deadline, and an aggregator reports CVE-2026-28333 is not in CISA's exploited catalog. [6][10]",
+      "Under the earlier listing of CVE-2025-40551, federal civilian agencies were given three days, which shows how fast the deadline can arrive once exploitation is confirmed. [8]",
+      "Argos view: banks, insurers and utilities should treat WHD as a tier-one internal system for patching because a help desk touches identity, endpoints and staff data. Third parties and managed service providers that run WHD for clients belong in the same check."
+     ]
+    },
+    {
+     "h": "Conflicting accounts",
+     "p": [
+      "For CVE-2026-127238 the advisory describes an authenticated user, while the CVSS vector on the same page gives no privileges required. [2]",
+      "For CVE-2026-28332 the release notes show 7.5 High while the advisory page shows 5.3 Medium. [1][5]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "Unknown: whether any of the four flaws has been used, how they are triggered, what data CVE-2026-28332 exposes and whether a public exploit exists. [1][5]",
+      "On 10 December the aggregator read reported no public exploit and no observed attack traffic for CVE-2026-28333, and cautions that missing evidence is not evidence of safety (single source). [10]",
+      "Argos view: the assessment would rise if CISA lists any of these CVEs, if exploit code appears or if SolarWinds confirms CVE-2026-127238 needs no login."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity is Critical and status Developing: three critical scores in an internet-facing capable product with a recent record of real intrusions, and no workaround. [1][7]",
+      "Argos view, moderate confidence: technical write-ups or proof-of-concept code are likely within 7 to 30 days, because a researcher from watchTowr is credited and earlier WHD flaws drew quick attention.",
+      "Argos view, low confidence: exploitation within the same window is possible, most likely against servers still exposed to the internet and not yet on 2026.4."
+     ]
+    }
+   ],
+   "table": {
+    "title": "SolarWinds flaws fixed in Web Help Desk 2026.4",
+    "head": [
+     "CVE",
+     "Effect",
+     "Access needed (per advisory)",
+     "CVSS"
+    ],
+    "rows": [
+     [
+      "CVE-2026-28333",
+      "Code execution",
+      "Authenticated user",
+      "9.9"
+     ],
+     [
+      "CVE-2026-127238",
+      "Escalation to administrator",
+      "Text: authenticated; vector: none",
+      "9.8"
+     ],
+     [
+      "CVE-2026-28334",
+      "Code execution",
+      "Administrator",
+      "9.1"
+     ],
+     [
+      "CVE-2026-28332",
+      "Information disclosure",
+      "None",
+      "5.3 (release notes: 7.5)"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Find every Web Help Desk server and take internet access away from any not yet on 2026.4",
+     "owner": "IT service management owner",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Remote takeover",
+     "metric": "No unpatched instance reachable from the internet",
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Upgrade to Web Help Desk 2026.4 after reading the upgrade notes",
+     "owner": "IT service management owner",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Escalation and code execution",
+     "metric": "All instances report 2026.4",
+     "src": [
+      1
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Hunt WHD hosts for PowerShell or cmd child processes, unapproved remote tools and new scheduled tasks",
+     "owner": "SOC lead",
+     "when": "within 72 h",
+     "invest": "hours",
+     "risk": "Earlier undetected intrusion",
+     "metric": "Each host reviewed and signed off",
+     "src": [
+      7
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Review WHD administrator accounts and rotate the service and directory credentials on any exposed server",
+     "owner": "Identity lead",
+     "when": "within 1 week",
+     "invest": "low",
+     "risk": "Persisting access",
+     "metric": "Account list reconciled and credentials rotated",
+     "src": [
+      2,
+      7
+     ]
+    }
+   ],
+   "gaps": [
+    "No exploitation status is stated by SolarWinds. [1][2]",
+    "No technical detail or indicators are published for the December flaws. [1]",
+    "The vendor advisory PDFs were not opened."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Web Help Desk 2026.4 release notes",
+     "pub": "SolarWinds",
+     "date": "10 Dec 2026",
+     "url": "https://documentation.solarwinds.com/en/success_center/whd/content/release_notes/whd_2026-4_release_notes.htm",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 2,
+     "title": "CVE-2026-127238: Web Help Desk broken access control",
+     "pub": "SolarWinds",
+     "date": "10 Dec 2026",
+     "url": "https://www.solarwinds.com/trust-center/security-advisories/CVE-2026-127238",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 3,
+     "title": "CVE-2026-28333: Web Help Desk remote code execution",
+     "pub": "SolarWinds",
+     "date": "10 Dec 2026",
+     "url": "https://www.solarwinds.com/trust-center/security-advisories/CVE-2026-28333",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 4,
+     "title": "CVE-2026-28334: Web Help Desk remote code execution",
+     "pub": "SolarWinds",
+     "date": "10 Dec 2026",
+     "url": "https://www.solarwinds.com/trust-center/security-advisories/CVE-2026-28334",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 5,
+     "title": "CVE-2026-28332: Web Help Desk sensitive information disclosure",
+     "pub": "SolarWinds",
+     "date": "10 Dec 2026",
+     "url": "https://www.solarwinds.com/trust-center/security-advisories/CVE-2026-28332",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 6,
+     "title": "SolarWinds security advisory (AV26-1259)",
+     "pub": "Canadian Centre for Cyber Security",
+     "date": "10 Dec 2026",
+     "url": "https://cyber.gc.ca/en/alerts-advisories/solarwinds-security-advisory-av26-1259",
+     "type": "Government advisory"
+    },
+    {
+     "n": 7,
+     "title": "SolarWinds Web Help Desk exploited for RCE in multi-stage attacks on exposed servers",
+     "pub": "The Hacker News",
+     "date": "9 Feb 2026",
+     "url": "https://thehackernews.com/2026/02/solarwinds-web-help-desk-exploited-for.html",
+     "type": "News"
+    },
+    {
+     "n": 8,
+     "title": "CISA adds actively exploited SolarWinds Web Help Desk RCE to KEV catalog",
+     "pub": "The Hacker News",
+     "date": "4 Feb 2026",
+     "url": "https://thehackernews.com/2026/02/cisa-adds-actively-exploited-solarwinds.html",
+     "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "SolarWinds patches critical Web Help Desk vulnerabilities",
+     "pub": "SecurityWeek",
+     "date": "29 Jan 2026",
+     "url": "https://www.securityweek.com/solarwinds-patches-critical-web-help-desk-vulnerabilities/",
+     "type": "News"
+    },
+    {
+     "n": 10,
+     "title": "CVE-2026-28333 threat record",
+     "pub": "OffSeq Threat Radar",
+     "date": "10 Dec 2026",
+     "url": "https://radar.offseq.com/threat/solarwinds-web-help-desk-was-found-to-be-affected-by-a-remote-code-execution-vulnerability-when-an-db145af2c5dfb7e2",
+     "type": "Aggregator"
+    }
+   ],
+   "related": {
+    "q": "SolarWinds"
+   }
+  },
+  {
+   "id": "orjson-unpatched-flaws-2026-12",
+   "title": "orjson: five unpatched flaws in a Python JSON library downloaded about eight million times a day",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Software supply chain",
+   "started": "2026-12-10",
+   "updated": "2026-12-10",
+   "takeaways": [
+    "Trail of Bits and OpenAI disclosed flaws in orjson on 10 December; no fixed upstream release exists. [1][2]",
+    "Memory bugs in orjson.dumps() can crash a service and, in testing, led to code execution; CERT/CC records the potential for remote code execution. [1][6]",
+    "A key-cache flaw in orjson.loads() can make one request change the field names another request reads, including inside a validly signed login token. [1][2]",
+    "The maintainer did not confirm or fix the reports sent from August; replacing the library or moving to a temporary fork are the offered routes. [1][4]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1195.001",
+     "label": "Compromise Software Dependencies and Development Tools",
+     "note": "Argos mapping for dependency exposure only; no malicious package is involved."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-07-25",
+     "t": "Trail of Bits finds the first issue",
+     "x": "First emailed to the maintainer on 6 August. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-08-14",
+     "t": "Release 3.12.0 ships without a fix",
+     "x": "OpenAI reported independently on 19 August, and the maintainer sent one reply on 26 August that confirmed nothing. [1][4]",
+     "s": [
+      1,
+      4
+     ]
+    },
+    {
+     "d": "2026-10-07",
+     "t": "Release 3.13.0 ships without a fix",
+     "x": "CERT/CC notified the maintainer on 19 October and received no response. [1][6]",
+     "s": [
+      1,
+      6
+     ]
+    },
+    {
+     "d": "2026-11-17",
+     "t": "Disclosure deadline passes",
+     "x": "No further maintainer reply. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "CERT/CC publishes VU#691395",
+     "x": "Covers the two serializer overflows; revised on 10 December. [6]",
+     "s": [
+      6
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Public disclosure",
+     "x": "Trail of Bits publishes details and a temporary fork, meteorjson. [1]",
+     "s": [
+      1
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "On 10 December Trail of Bits and OpenAI made public a set of flaws in orjson, a fast JSON library for Python, with no patched release available. [1][2]",
+      "Trail of Bits says the library can allow arbitrary code execution when serializing untrusted data and lets attackers alter what an application reads when parsing untrusted JSON. [1]",
+      "Five CVE identifiers are involved: CVE-2026-111182, CVE-2026-111186 and CVE-2026-111189 from OpenAI's numbering authority, and CVE-2026-120505 and CVE-2026-120506 from CERT.org. [1][4]",
+      "Argos view: this is a hard case for vulnerability management. A scanner will flag the package, but there is no version to upgrade to, and most teams will not know they run it."
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "CERT/CC describes two heap out-of-bounds writes in the serializer: the check made before writing each closing bracket uses a debug assertion that is removed from release builds, so deeply nested arrays can write past the buffer. [6]",
+      "The second is that the NumPy float64 path reserves 8 bytes per element although the text for one value can need up to 24. [6]",
+      "A third serializer overflow involves lists that mix strings and numbers. [2][3]",
+      "On the parsing side, orjson caches object keys using a weak hash, without comparing the strings, and the cache survives from one call to the next. [3][4]",
+      "As a result a crafted key can cause a later, unrelated document to be read with different field names. [1][3]",
+      "The fifth issue is a use-after-free read that needs the application to pass an already released memoryview to orjson.loads(). [2][3]"
+     ]
+    },
+    {
+     "h": "Affected versions",
+     "p": [
+      "Ranges differ by flaw: the key-cache bug is recorded for 2.0.10 to 3.13.0, the memoryview bug for 3.5.0 to 3.13.0, the mixed-list overflow for 3.12.0 and 3.13.0, and the nested-array overflow for 3.10.6 to 3.13.0 plus some 3.8.x builds. [2][3]",
+      "Trail of Bits lists 3.13.0, the 3.12 and 3.11 series and releases back to at least 3.10.6, and warns that older versions may also be affected, so downgrading is not a fix. [1]",
+      "Argos view: treat any installation up to and including 3.13.0 as in scope."
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "Trail of Bits counts about 3,000 packages that depend on orjson directly, about 17,000 indirectly and roughly eight million downloads a day. [1][4]",
+      "The Hacker News cites more than 238 million downloads in the past month from PyPI Stats, which counts downloads and not installations. [2]",
+      "A Cloud Security Alliance research digest, generated by an automated pipeline without human review, names Python services, API gateways, model-serving stacks and agent frameworks as places it can appear (single source). [5]",
+      "No source gives a count of exposed applications. [1][2]"
+     ]
+    },
+    {
+     "h": "Attack chain and ATT&CK mapping",
+     "p": [
+      "Authorization abuse: the attacker needs to control all or part of a key name inside a signed token; in the Trail of Bits example the standard json module reads admin as false while orjson returns admin as true. [1][4]",
+      "The signature is not broken or forged; the same bytes are simply read differently. [2]",
+      "Cross-user effect: because the cache persists, one request can change how another user's later request is parsed. [1][4]",
+      "Code execution: an attacker who can shape data passed to orjson.dumps() triggers a heap overflow, with outcomes from a crash to leaked data from an earlier request and, with a suitable memory layout, code execution (T1190, Argos mapping). [2][6]",
+      "Argos view: the parsing flaw is likely to matter more to banks than the memory bugs, because it needs no memory-corruption skill and attacks the step that decides who a user is."
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "No source reports exploitation in the wild, and no threat actor is involved in any account read. [2][4]",
+      "The reporters are Alexis Challande of Trail of Bits and OpenAI researchers, who found the issues independently. [6]",
+      "Both teams say they used the GPT-5.6, GPT-6 and GPT-6 Cyber models in discovery. [1][4]"
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "To find the dependency, Trail of Bits suggests uv tree --frozen --invert --package orjson, or the Required-by field of python3 -m pip show orjson. [1]",
+      "Check manifests, lockfiles and container images, including transitive dependencies. [2]",
+      "No indicators of compromise or detection rules have been published. [3]",
+      "Argos view: for services that cannot move quickly, look for unexplained crashes in Python workers that use orjson, and for authorization decisions that do not match the claims issued by the identity system."
+     ]
+    },
+    {
+     "h": "Mitigation and what it does not cover",
+     "p": [
+      "Trail of Bits recommends moving to the standard json module or pydantic_core where performance and interface needs allow, noting orjson is about ten times faster and supports NumPy directly. [1]",
+      "It has published meteorjson, a fork that keeps the orjson 3.13 interface, and commits to fixing confirmed vulnerabilities only until 31 May 2027. [1][4]",
+      "An optional compatibility shim redirects imports for transitive users, but it can fail if orjson loads first and does not remove the original package. [1][2]",
+      "CERT/CC suggests validating data before orjson.dumps(), keeping nesting under 200 levels, checking NumPy arrays and running with minimal privileges in a sandbox. [6]",
+      "Those interim controls address the serializer bugs only; the sources offer no workaround for the parsing flaw other than changing library. [2][3]",
+      "Argos view: a security fork is a new supplier. Pin it by hash, record it in the software bill of materials and set an exit date before May 2027."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "None of the five CVEs was in CISA's exploited catalog on 10 December, according to one analysis (single source). [3]",
+      "The records carry no CVSS scores, so risk tools that rank by score may place them low. [3]",
+      "Argos view: financial firms should treat this as a third-party and open-source dependency risk with no remediation date, record a risk decision for each exposed service and ask software suppliers whether their products include orjson."
+     ]
+    },
+    {
+     "h": "Conflicting accounts",
+     "p": [
+      "CERT/CC assigns the nested-array flaw to CVE-2026-120505 and the NumPy flaw to CVE-2026-120506, while The Hacker News and another analysis report that the published record under 120506 describes the nested-array flaw. [2][3][6]",
+      "Trail of Bits reports code execution in testing, while CERT/CC words it as demonstrated potential and says exploitability depends on how the application uses the library. [1][6]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "Unknown: whether the maintainer will respond or release a fix, how many real applications let attacker-controlled data reach the vulnerable paths and whether exploit code will spread. [1][6]",
+      "Argos view: the assessment would rise on reports of exploitation or a working exploit against a widely used framework, and fall if a fixed upstream release appears."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity is High and status Developing. It is not rated Critical because no exploitation is reported and impact depends on how each application uses the library. [2][6]",
+      "Argos view, moderate confidence: within 7 to 30 days several popular frameworks are likely to drop or replace orjson or open that discussion, and scanners will begin flagging it widely.",
+      "Argos view, low confidence: targeted abuse of the key-cache flaw against token handling is possible but would be hard to see from outside."
+     ]
+    }
+   ],
+   "table": {
+    "title": "Reported affected ranges",
+    "head": [
+     "Flaw",
+     "CVE",
+     "Versions"
+    ],
+    "rows": [
+     [
+      "Key-cache substitution (parser)",
+      "CVE-2026-111182",
+      "2.0.10 to 3.13.0"
+     ],
+     [
+      "Mixed string and number array overflow",
+      "CVE-2026-111186",
+      "3.12.0, 3.13.0"
+     ],
+     [
+      "Released memoryview read",
+      "CVE-2026-111189",
+      "3.5.0 to 3.13.0"
+     ],
+     [
+      "Nested-array overflow",
+      "CVE-2026-120505 or 120506 (disputed)",
+      "3.10.6 to 3.13.0, some 3.8.x"
+     ],
+     [
+      "NumPy float64 overflow",
+      "CVE-2026-120505 or 120506 (disputed)",
+      "No published range"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Inventory orjson in code, lockfiles and images, including transitive use",
+     "owner": "Application security lead",
+     "when": "within 48 h",
+     "invest": "hours",
+     "risk": "Unknown exposure",
+     "metric": "Every service marked uses or does not use orjson",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Move token, authorization and other untrusted parsing off orjson",
+     "owner": "Development lead",
+     "when": "within 1 week",
+     "invest": "medium",
+     "risk": "Authorization bypass through key substitution",
+     "metric": "No identity or payment path parses untrusted JSON with orjson",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Replace orjson or adopt a pinned meteorjson build where replacement must wait",
+     "owner": "Development lead",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Memory corruption and code execution",
+     "metric": "Exposed services carry no orjson up to 3.13.0",
+     "src": [
+      1
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Ask software suppliers whether their products bundle orjson",
+     "owner": "Third-party risk lead",
+     "when": "within 2 weeks",
+     "invest": "low",
+     "risk": "Hidden supplier exposure",
+     "metric": "Replies recorded for critical suppliers",
+     "src": [
+      2,
+      5
+     ]
+    }
+   ],
+   "gaps": [
+    "No exploitation in the wild is reported. [2]",
+    "No upstream fix or maintainer statement exists. [1][6]",
+    "The CVE records themselves were not opened."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Unpatched critical vulnerabilities in orjson",
+     "pub": "Trail of Bits",
+     "date": "10 Dec 2026",
+     "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+     "type": "Original research"
+    },
+    {
+     "n": 2,
+     "title": "Python library with 238 million monthly downloads has unpatched code execution flaws",
+     "pub": "The Hacker News",
+     "date": "10 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Five orjson flaws (CVE-2026-111182, VU#691395) have no upstream patch",
+     "pub": "Hashgraph Online",
+     "date": "10 Dec 2026",
+     "url": "https://hol.org/blog/orjson-unpatched-rce",
+     "type": "Analysis"
+    },
+    {
+     "n": 4,
+     "title": "Trail of Bits and OpenAI disclose unpatched orjson code execution flaws",
+     "pub": "Let's Data Science",
+     "date": "10 Dec 2026",
+     "url": "https://letsdatascience.com/news/trail-of-bits-and-openai-disclose-unpatched-orjson-code-exec-ca328cd3",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "Frontier Ready Digest",
+     "pub": "Cloud Security Alliance Labs",
+     "date": "10 Dec 2026",
+     "url": "https://labs.cloudsecurityalliance.org/research/frontier-ready-digest-20261210/",
+     "type": "Automated digest"
+    },
+    {
+     "n": 6,
+     "title": "VU#691395: Heap-based buffer overflow in orjson",
+     "pub": "CERT/CC",
+     "date": "8 Dec 2026",
+     "url": "https://kb.cert.org/vuls/id/691395",
+     "type": "Government-funded CERT advisory"
+    }
+   ],
+   "related": {
+    "q": "orjson"
+   }
+  },
+  {
+   "id": "jira-dc-path-traversal-21606",
+   "title": "Jira Data Center: attackers probing unauthenticated file-read flaws in builds that fixed October's critical bug",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Enterprise software",
+   "started": "2026-11-17",
+   "updated": "2026-12-10",
+   "takeaways": [
+    "CVE-2026-21606 and CVE-2026-21607 let someone without a login read files inside the Jira web application; Atlassian rates both High, 8.7 on CVSS 4.0. [3][4]",
+    "Canada's Cyber Centre said on 7 December that exploitation attempts against both are being observed. [1]",
+    "A public proof of concept has been out since 25 November. [3][5]",
+    "The named affected builds, 10.3.26 and 11.3.12, are the same ones issued in October to fix the critical file-access flaw CVE-2026-21589, so teams that patched in October need to patch again. [2][3]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1552.001",
+     "label": "Credentials In Files",
+     "note": "Argos mapping for secrets stored under the web application directory."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-10-05",
+     "t": "Atlassian fixes CVE-2026-21589",
+     "x": "A critical arbitrary file access flaw; Jira fixes included 10.3.26 and 11.3.12. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-11-17",
+     "t": "November bulletin",
+     "x": "CVE-2026-21606 and CVE-2026-21607 disclosed with fixes in 10.3.27 and 11.3.13. [3][6]",
+     "s": [
+      3,
+      6
+     ]
+    },
+    {
+     "d": "2026-11-25",
+     "t": "Public proof of concept",
+     "x": "Released for CVE-2026-21606. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Horizon3 analysis",
+     "x": "Root cause described; no in-the-wild exploitation confirmed at that date. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Exploitation attempts reported",
+     "x": "Canada's Cyber Centre updates AV26-1166; SecurityOnline reports Shadowserver seeing attempts on honeypots. [1][4]",
+     "s": [
+      1,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "December bulletin raises the bar",
+     "x": "New fixed releases listed, including Jira 10.3.28 and 11.3.14. [8]",
+     "s": [
+      8
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "Atlassian disclosed two path traversal flaws in Jira Data Center in its 17 November bulletin, CVE-2026-21606 and CVE-2026-21607. [3][6]",
+      "On 7 December the Canadian Centre for Cyber Security updated its advisory to say open-source reporting indicates exploitation attempts are being observed for both. [1]",
+      "Neither flaw needs a login or any action by a user. [3][4]",
+      "Argos view: the November bulletin listed hundreds of entries, most in third-party components, so these two are easy to have missed. [6]"
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "Horizon3 traces CVE-2026-21606 to a request filter registered by the bundled Issue Collector plugin for two legacy jQuery resource addresses under /download. [3][5]",
+      "The filter forwards the rest of the path without checking it, so double-encoded parent-directory sequences escape the intended folder and reach files elsewhere in the web application. [3]",
+      "SecurityOnline names the class as LegacyJQueryProviderFilter and says the fix updates the Issue Collector plugin so it forwards only when the whole path matches a legacy address (single source). [4]",
+      "The trigger for the companion CVE-2026-21607 has not been described in the sources read. [5]"
+     ]
+    },
+    {
+     "h": "The October flaw and why versions matter",
+     "p": [
+      "On 5 October Atlassian addressed CVE-2026-21589, a critical (9.3) unauthenticated file access flaw across Jira, Jira Service Management, Confluence, Bitbucket, Bamboo, Crowd, Crucible and Fisheye. [2]",
+      "Its Jira fixes were 9.12.40, 10.3.26 and 11.3.12. [2]",
+      "Atlassian's text says CVE-2026-21606 was introduced in 10.3.26 and 11.3.12. [4][5]",
+      "Argos view: read together, an organisation that rushed the October fix may be running exactly the builds the November flaws affect. Argos has not seen Atlassian state a causal link between the two."
+     ]
+    },
+    {
+     "h": "Affected versions and fixes",
+     "p": [
+      "Jira Software Data Center 10.3.26 and 11.3.12 are named as affected, and Jira Service Management Data Center is listed in the same bulletin. [3][4]",
+      "Fixes for the November flaws are 10.3.27 and 11.3.13 or later. [3][4]",
+      "The Cyber Centre's December advisory now lists later releases, Jira Data Center and Jira Service Management 10.3.28 and 11.3.14 on the long-term lines, among its minimum fixed versions. [8]",
+      "Jira Cloud is reported as unaffected (single source). [4]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "SecurityOnline reports that Shadowserver counted 332 exposed Jira addresses on 6 December, led by the United States, Iran and Germany (single source). [4]",
+      "That figure is an exposure count as reported, not a count of vulnerable or compromised systems. [4]",
+      "No victim, sector or data theft has been reported. [1][4]"
+     ]
+    },
+    {
+     "h": "Attack chain and ATT&CK mapping",
+     "p": [
+      "Reconnaissance and access: an unauthenticated request to a legacy jQuery resource address under /download carries a double-encoded traversal (T1190, Argos mapping). [3][4]",
+      "Collection: the attacker reads files in the web application directory, including protected WEB-INF configuration. [3]",
+      "Possible credential access: files there can hold secrets that administrators added, such as Crowd single sign-on application credentials (T1552.001, Argos mapping). [3][5]",
+      "Limits: files in the Jira home directory, including dbconfig.xml and attachments, are not reachable this way. [3]"
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "No actor has been named in any source read. [1][4]",
+      "Argos view: a public proof of concept and a scanner template usually mean the early probing comes from many unrelated parties. [4]"
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "Review web and proxy logs for unauthenticated /download requests with double-encoded traversal or WEB-INF references. [4][5]",
+      "Threadlinqs describes a rule that flags HTTP 200 responses to requests combining a WEB-INF reference with traversal encoding, with authorised scanner runs as an expected false positive (single source). [5]",
+      "For the October flaw, CERT-EU advised checking access logs for '..' next to '/', '\\\\' or '::', decoding URLs first; run that search too if the October patch was late. [2]",
+      "No source read publishes verified attacker addresses or file hashes. [4]"
+     ]
+    },
+    {
+     "h": "Mitigation and what the fix does not cover",
+     "p": [
+      "Upgrade to a current fixed release; the sources report no vendor workaround for the November flaws other than upgrading. [5]",
+      "Argos view: until then, take the instance off the internet or block traversal sequences at a proxy or WAF. This is a general precaution and is not confirmed by Atlassian for these CVEs.",
+      "CERT-EU advised removing unpatched instances from the internet for the October flaw, including ones that require a login. [2]",
+      "Patching does not make a copied secret safe, so rotate anything stored in the web application directory if logs show successful traversal. [5]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos view: Jira often holds change records, incident tickets and security findings, and its single sign-on credentials can reach the identity directory. Financial and critical-infrastructure operators should record whether any internet-facing instance returned a successful traversal request, because that answer decides whether this is a patching task or an incident.",
+      "As of 3 December neither CVE was in CISA's exploited catalog, according to Threadlinqs (single source). [5]"
+     ]
+    },
+    {
+     "h": "Conflicting accounts",
+     "p": [
+      "On exploitation: the Cyber Centre reports attempts, SecurityOnline marks both as exploited in the wild and Action1 calls CVE-2026-21606 actively exploited, while Horizon3 had confirmed none as of 3 December. [1][3][4][7]",
+      "On impact: Atlassian's label is arbitrary read and write, yet the described impact is confidentiality only, with none on integrity. [3][5][7]",
+      "On versions: the bulletin is reported to list broader ranges, including 9.12.16 to 9.12.42, than the two builds named in the CVE text, so check the exact build against the bulletin. [5]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "Unknown: whether any attempt has succeeded against a real organisation, what was read and who is behind the probing. [1][4]",
+      "Argos view: Atlassian's own bulletin was not opened for this story, so its statements come through agencies and researchers.",
+      "Argos view: the assessment would rise to Critical on confirmed credential theft or follow-on intrusion, or a CISA exploited-catalog listing."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity is High and status Developing: unauthenticated, public exploit code and agency-reported attempts, held below Critical because the read is confined to the web application directory. [1][3]",
+      "Argos view, moderate to high confidence: scanning will continue and widen over the next 7 to 30 days.",
+      "Argos view, low to moderate confidence: some instances with Crowd or other secrets in readable files will be used for follow-on access."
+     ]
+    }
+   ],
+   "table": {
+    "title": "Jira Data Center fix levels as reported",
+    "head": [
+     "Issue",
+     "Disclosed",
+     "Jira long-term fixes"
+    ],
+    "rows": [
+     [
+      "CVE-2026-21589 (critical)",
+      "5 Oct",
+      "10.3.26, 11.3.12"
+     ],
+     [
+      "CVE-2026-21606 and 21607",
+      "17 Nov",
+      "10.3.27, 11.3.13"
+     ],
+     [
+      "December bulletin",
+      "9 Dec",
+      "10.3.28, 11.3.14"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "List Jira and Jira Service Management Data Center builds and their internet exposure",
+     "owner": "Platform owner",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Unpatched exposed instance",
+     "metric": "Every instance has build and exposure recorded",
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Upgrade to the current fixed release, internet-facing first",
+     "owner": "Platform owner",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Unauthenticated file read",
+     "metric": "No instance below 10.3.28 or 11.3.14 on those lines",
+     "src": [
+      4,
+      8
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Search logs since 25 November for traversal requests under /download",
+     "owner": "SOC lead",
+     "when": "within 48 h",
+     "invest": "hours",
+     "risk": "Missed successful read",
+     "metric": "Search completed and hits triaged",
+     "src": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Rotate secrets held in the web application directory where traversal succeeded",
+     "owner": "Identity lead",
+     "when": "within 1 week",
+     "invest": "medium",
+     "risk": "Reuse of copied credentials",
+     "metric": "Affected credentials rotated",
+     "src": [
+      3,
+      5
+     ]
+    }
+   ],
+   "detections": [
+    {
+     "lang": "kql",
+     "title": "Traversal requests under /download on Jira (needs validation; field names depend on your web log table)",
+     "code": "W3CIISLog // replace with your proxy or web log table\n| where csUriStem has \"/download\"\n| where csUriStem has_any (\"%252e\", \"%252f\", \"%2e%2e\", \"WEB-INF\")",
+     "src": [
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "gaps": [
+    "No confirmed victim or successful compromise is reported. [1]",
+    "Atlassian's bulletin was not opened directly.",
+    "No verified indicators are public. [4]"
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Atlassian security advisory (AV26-1166) – Update 1",
+     "pub": "Canadian Centre for Cyber Security",
+     "date": "7 Dec 2026",
+     "url": "https://cyber.gc.ca/en/alerts-advisories/atlassian-security-advisory-av26-1166",
+     "type": "Government advisory"
+    },
+    {
+     "n": 2,
+     "title": "Security Advisory 2026-015: critical vulnerability in multiple Atlassian products",
+     "pub": "CERT-EU",
+     "date": "6 Oct 2026",
+     "url": "https://cert.europa.eu/publications/security-advisories/2026-015/",
+     "type": "Government advisory"
+    },
+    {
+     "n": 3,
+     "title": "CVE-2026-21606: Jira Data Center path traversal",
+     "pub": "Horizon3.ai",
+     "date": "3 Dec 2026",
+     "url": "https://horizon3.ai/attack-research/vulnerabilities/cve-2026-21606/",
+     "type": "Original research"
+    },
+    {
+     "n": 4,
+     "title": "CVE-2026-21606: Jira path traversal actively exploited",
+     "pub": "SecurityOnline",
+     "date": "8 Dec 2026",
+     "url": "https://securityonline.info/cve-2026-21606-jira-data-center-path-traversal/",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "TL-2026-7441: Atlassian Jira Data Center unauthenticated path traversal",
+     "pub": "Threadlinqs",
+     "date": "3 Dec 2026",
+     "url": "https://intel.threadlinqs.com/threat/TL-2026-7441",
+     "type": "Research"
+    },
+    {
+     "n": 6,
+     "title": "Atlassian releases November 2026 security updates",
+     "pub": "GBHackers",
+     "date": "18 Nov 2026",
+     "url": "https://gbhackers.com/atlassian-releases-november-2026-security-updates/",
+     "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "Vulnerability digest December 2026: third-party updates",
+     "pub": "Action1",
+     "date": "8 Dec 2026",
+     "url": "https://www.action1.com/patch-tuesday/vulnerability-digest-december-2026-third-party-updates/",
+     "type": "Vendor blog"
+    },
+    {
+     "n": 8,
+     "title": "Atlassian security advisory (AV26-1258)",
+     "pub": "Canadian Centre for Cyber Security",
+     "date": "10 Dec 2026",
+     "url": "https://cyber.gc.ca/en/alerts-advisories/atlassian-security-advisory-av26-1258",
+     "type": "Government advisory"
+    }
+   ],
+   "related": {
+    "q": "Atlassian"
+   }
+  },
+  {
+   "id": "linux-use-after-rebirth-143204",
+   "title": "Linux 'Use-After-Rebirth': public root exploits for two kernel TCP/IP flaws while Ubuntu and Red Hat had no fix",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Operating systems",
+   "started": "2026-12-09",
+   "updated": "2026-12-10",
+   "takeaways": [
+    "Researcher Hyunwoo Kim published details and exploits for CVE-2026-143204 and CVE-2026-143466, which let an ordinary local user become root on affected Linux systems. [1][2]",
+    "Neither needs a user namespace, so the common step of restricting namespaces is not a full workaround. [1][6]",
+    "Upstream stable kernels and Debian 12 and 13 had fixes on 10 December; Ubuntu and Red Hat did not. [3][7]",
+    "Severity is disputed: both are scored 7.8, but Red Hat rates CVE-2026-143204 Moderate and describes only denial of service. [5][6]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1068",
+     "label": "Exploitation for Privilege Escalation",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1611",
+     "label": "Escape to Host",
+     "note": "Argos mapping for the researcher's container escape claim."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-09-08",
+     "t": "Upstream fixes committed",
+     "x": "Commits blocking the TCP role change and removing IPV6_ADDRFORM are dated this day on the researcher's page. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Embargo ends",
+     "x": "Kim posts to oss-security and publishes exploits. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Distribution status",
+     "x": "Debian 12 and 13 fixed; Ubuntu and RHEL still unfixed according to TuxCare and The Hacker News. [6][7]",
+     "s": [
+      6,
+      7
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "On 9 December Hyunwoo Kim disclosed a class of Linux kernel TCP/IP bugs he calls Use-After-Rebirth, after an embargo expired. [1]",
+      "Two have CVE identifiers, CVE-2026-143204 and CVE-2026-143466; Kim describes seven findings with exploits behind them. [2][6]",
+      "He says they allow local privilege escalation on Linux servers and container escape. [1]",
+      "Argos view: any shared server, build runner or container host where outsiders or many users can run code is the exposed case, and public exploit code removes most of the skill barrier."
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "The bugs appear when a socket is reused after its role or address family changes and state from its earlier life survives, leading to use of freed kernel memory. [1][2]",
+      "CVE-2026-143204 involves TCP sockets moving between listening and connected states, for example connect, then connect with AF_UNSPEC, then listen. [1][4]",
+      "CVE-2026-143466 involves the IPV6_ADDRFORM option, which converts an IPv6 socket to IPv4 and can leave a later child socket pointing at the parent's freed IPv6 state. [1]",
+      "The underlying features date to the earliest kernel history in the current repository, from 2005, although the individual defects were introduced at different times. [2][6]",
+      "The fixes remove behaviour instead of patching around it: the role change now returns an error and the IPV6_ADDRFORM conversion is gone. [1][3][4]"
+     ]
+    },
+    {
+     "h": "Affected systems and tested results",
+     "p": [
+      "No formal affected-version range is given by the researcher; the public exploit targets Ubuntu 26.04 with kernel 7.0.0-30-generic. [2][6]",
+      "TuxCare, a vendor that sells patching services, reports root through CVE-2026-143204 on Ubuntu 26.04, Debian 13 and EL10, and on Ubuntu 24.04 where Canonical Livepatch hardening is absent (single source). [7]",
+      "In its tests EL8, EL9 and Debian 12 were vulnerable but root was not reproduced, and CVE-2026-143466 gave root only on Ubuntu 26.04 while crashing other kernels (single source). [7]",
+      "TuxCare also reports that 7.0.0-31 blocks the public exploit but still contains the bug (single source). [7]",
+      "Kim says CVE-2026-143204 also gave root to an ordinary app on a Samsung Galaxy S26 Ultra running a One UI 9.5 beta; he withheld that exploit and the claim is not independently verified. [1][6]"
+     ]
+    },
+    {
+     "h": "Fix status",
+     "p": [
+      "Debian lists 6.1.194-1 for bookworm (DLA-4974-1) and 6.12.121-1 for trixie (DSA-6688-1) as fixed for both CVEs. [3][4]",
+      "Stable backports for CVE-2026-143204 are listed as 6.1.194, 6.6.164, 6.12.120, 6.18.66 and 7.3.7 (single source). [8]",
+      "The 5.10 and 5.15 long-term branches are reported as retired, so users there need a supported branch or a vendor backport (single source). [6]",
+      "Ubuntu showed both as unresolved at publication, and TuxCare reports no fix for RHEL 7 to 10 on 10 December. [6][7]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "No count of affected systems is published. [2][6]",
+      "Argos view: because the vulnerable code is old and in the core network stack, assume most general-purpose Linux kernels without the September fixes are affected until your distributor says otherwise."
+     ]
+    },
+    {
+     "h": "Attack chain and ATT&CK mapping",
+     "p": [
+      "Precondition: code execution as an unprivileged local user; these are not remote flaws. [5][6]",
+      "The attacker drives a socket through the role or family change, triggers the use of freed memory and gains root (T1068, Argos mapping). [1][2]",
+      "From a container, the researcher says the same bugs allow escape to the host (T1611, Argos mapping). [1]",
+      "Argos view: realistic chains pair this with a web application flaw, a stolen SSH key or a malicious build job that first provides the local account."
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "No exploitation in the wild had been reported at publication. [6][7][8]",
+      "No threat actor is associated with these flaws in any source read. [8]"
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "No indicators of compromise have been published. [8]",
+      "Threadlinqs offers a rule for IPV6_ADDRFORM socket option calls made by non-root processes, the trigger for CVE-2026-143466, and notes it needs an audit rule to produce events (single source). [8]",
+      "That covers only one of the two flaws. [8]",
+      "Argos view: also alert on unexplained kernel oops or panic messages on multi-user hosts, since failed attempts crashed kernels in testing. [7]"
+     ]
+    },
+    {
+     "h": "Mitigation and what it does not cover",
+     "p": [
+      "Install the distributor's fixed kernel, reboot and confirm the running version. [6][7]",
+      "The fixes change interfaces, so test software that relies on the blocked TCP transitions or on IPV6_ADDRFORM. [1][6]",
+      "TuxCare suggests kernel.panic_on_oops=1, which turns the CVE-2026-143466 exploit into a crash, and user.max_user_namespaces=0, which blocks one route for CVE-2026-143204 only on some kernels and breaks rootless containers (single source). [7]",
+      "Red Hat says no mitigation meets its criteria. [5]",
+      "Patching does not remove access an attacker already gained. [6]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos view: banks and operators should prioritise container nodes, CI runners, jump hosts and shared analytics servers. Where the distributor has no fix, record a time-limited exception and cut the number of identities that can run code on those hosts.",
+      "Argos view: a panic-on-oops setting trades a root compromise for an outage, which availability owners must approve before it is applied to critical services."
+     ]
+    },
+    {
+     "h": "Conflicting accounts",
+     "p": [
+      "Red Hat describes CVE-2026-143204 as a local availability problem with no effect on confidentiality or integrity, while its own page lists a preliminary 7.8 vector with high impact on both. [5]",
+      "The researcher and TuxCare report root through the same flaw. [1][7]",
+      "TuxCare says disabling user namespaces blocks one route on some kernels, while other accounts say namespace restriction is not a workaround; both can be true because the bugs do not require namespaces. [6][7][8]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "Unknown: when Ubuntu and Red Hat will ship fixes, whether other distributions' kernels are exploitable and how reliable the exploits are outside the tested builds. [6][7]",
+      "The researcher says the two patches address most of the bug class, so some related paths remain. [2]"
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity is High and status Developing: public root exploits and missing vendor fixes, limited by the need for local access and no reported attacks. [2][6]",
+      "Argos view, moderate to high confidence: major distributors will ship kernels within 7 to 30 days.",
+      "Argos view, moderate confidence: the exploits will be adapted to more kernel builds and used as a second stage after other intrusions, much as CVE-2026-52910 was tried in recent single sign-on break-ins covered in a separate Argos story."
+     ]
+    }
+   ],
+   "table": {
+    "title": "TuxCare test results, default settings (vendor testing, single source)",
+    "head": [
+     "Distribution",
+     "CVE-2026-143204",
+     "CVE-2026-143466"
+    ],
+    "rows": [
+     [
+      "Ubuntu 26.04",
+      "Root on 7.0.0-30",
+      "Root"
+     ],
+     [
+      "Ubuntu 24.04",
+      "Root without Livepatch hardening",
+      "Crash"
+     ],
+     [
+      "Debian 13",
+      "Root",
+      "Crash"
+     ],
+     [
+      "EL10",
+      "Root",
+      "Crash"
+     ],
+     [
+      "EL8, EL9, Debian 12",
+      "Vulnerable, root not reproduced",
+      "Crash"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Patch Debian hosts and any kernel with a vendor fix, multi-user and container hosts first",
+     "owner": "Infrastructure lead",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Local root and host escape",
+     "metric": "Running kernel confirmed fixed after reboot",
+     "src": [
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Restrict who can run code on unfixed shared, CI and container hosts",
+     "owner": "Platform owner",
+     "when": "within 48 h",
+     "invest": "low",
+     "risk": "Exploit use by low-privilege accounts",
+     "metric": "Access list reviewed and reduced",
+     "src": [
+      7
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Add audit logging for IPV6_ADDRFORM calls by non-root processes and alert on kernel oops",
+     "owner": "SOC lead",
+     "when": "within 1 week",
+     "invest": "hours",
+     "risk": "Undetected attempts",
+     "metric": "Events reaching the SIEM from priority hosts",
+     "src": [
+      8
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Test applications against the new socket behaviour before wide rollout",
+     "owner": "Application owner",
+     "when": "within 2 weeks",
+     "invest": "medium",
+     "risk": "Outage from interface change",
+     "metric": "Test sign-off for services using the old calls",
+     "src": [
+      1,
+      6
+     ]
+    }
+   ],
+   "detections": [
+    {
+     "lang": "sigma",
+     "title": "IPV6_ADDRFORM socket option set by a non-root process (needs validation; requires an auditd setsockopt rule)",
+     "code": "title: IPV6_ADDRFORM setsockopt by non-root process\nstatus: experimental\nlogsource:\n  product: linux\n  service: auditd\ndetection:\n  sel:\n    type: SYSCALL\n    SYSCALL: setsockopt\n    a1: '29'   # IPPROTO_IPV6, hex\n    a2: '1'    # IPV6_ADDRFORM\n  root:\n    uid: 0\n  condition: sel and not root\nlevel: high",
+     "src": [
+      8
+     ]
+    }
+   ],
+   "gaps": [
+    "No exploitation in the wild and no indicators are published. [8]",
+    "Distribution status changes quickly; Ubuntu and Red Hat pages for fixes should be rechecked.",
+    "The Samsung and container escape claims are unverified. [6]"
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Linux TCP/IP Use-After-Rebirth (oss-security post)",
+     "pub": "oss-security / Hyunwoo Kim",
+     "date": "9 Dec 2026",
+     "url": "https://www.openwall.com/lists/oss-security/2026/12/09/12",
+     "type": "Original research"
+    },
+    {
+     "n": 2,
+     "title": "Use-After-Rebirth write-up",
+     "pub": "Hyunwoo Kim (GitHub V4bel/UAR)",
+     "date": "9 Dec 2026",
+     "url": "https://github.com/V4bel/UAR",
+     "type": "Original research"
+    },
+    {
+     "n": 3,
+     "title": "CVE-2026-143466 security tracker",
+     "pub": "Debian",
+     "date": "Dec 2026",
+     "url": "https://security-tracker.debian.org/tracker/CVE-2026-143466",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 4,
+     "title": "CVE-2026-143204 security tracker",
+     "pub": "Debian",
+     "date": "Dec 2026",
+     "url": "https://security-tracker.debian.org/tracker/CVE-2026-143204",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 5,
+     "title": "CVE-2026-143204",
+     "pub": "Red Hat",
+     "date": "Dec 2026",
+     "url": "https://access.redhat.com/security/cve/cve-2026-143204",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 6,
+     "title": "Two new Linux TCP/IP bugs give a low-privilege account root without a user namespace",
+     "pub": "The Hacker News",
+     "date": "10 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/two-new-linux-tcpip-bugs-give-low.html",
+     "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "Use-After-Rebirth exploits give local root on Ubuntu, Debian and EL10",
+     "pub": "TuxCare",
+     "date": "10 Dec 2026",
+     "url": "https://tuxcare.com/blog/use-after-rebirth-cve-2026-143204-linux-root/",
+     "type": "Vendor blog"
+    },
+    {
+     "n": 8,
+     "title": "TL-2026-7951: Linux kernel TCP use-after-free flaws",
+     "pub": "Threadlinqs",
+     "date": "10 Dec 2026",
+     "url": "https://intel.threadlinqs.com/threat/TL-2026-7951",
+     "type": "Research"
+    }
+   ],
+   "related": {
+    "q": "Linux kernel"
+   }
+  },
+  {
+   "id": "bahrain-iran-strikes-2026-12",
+   "title": "Bahrain and Iran: strikes resumed in November, an industrial site burned, and Manama is back at the Security Council",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Conflict and geopolitics",
+   "started": "2026-02-28",
+   "updated": "2026-12-10",
+   "covers": [
+    "alert:pair-BH-IR-2026-12-08",
+    "alert:pair-BH-IR-2026-12-09"
+   ],
+   "takeaways": [
+    "After relative calm from September to mid-November, Iran resumed drone and missile attacks on Bahrain, which hosts the US Navy's Fifth Fleet. [1][5]",
+    "On 21 November Bahrain said an Iranian attack set a civilian industrial facility on fire; Iran's Revolutionary Guards said they were targeting US radars. [2]",
+    "On 8 December Bahrain asked the UN Security Council to make Iran comply with its resolutions and stop the attacks. [3]",
+    "Iran's foreign minister says Gulf strikes are aimed at US bases used against Iran, while saying talks with Gulf states have begun. [4]"
+   ],
+   "frameworks": [],
+   "timeline": [
+    {
+     "d": "2026-02-28",
+     "t": "War begins",
+     "x": "US and Israeli strikes on Iran are followed by Iranian missile and drone attacks on Bahrain. [1][7]",
+     "s": [
+      1,
+      7
+     ]
+    },
+    {
+     "d": "2026-09",
+     "t": "Lull",
+     "x": "Strikes on Gulf states pause from September until mid-November. [1][5]",
+     "s": [
+      1,
+      5
+     ]
+    },
+    {
+     "d": "2026-11-16",
+     "t": "High court verdicts",
+     "x": "Bahrain's High Criminal Court convicts defendants in a case about a group allegedly linked to the Revolutionary Guards. [6]",
+     "s": [
+      6
+     ]
+    },
+    {
+     "d": "2026-11-17",
+     "t": "Third attack in five days",
+     "x": "Bahrain and US Central Command report drones intercepted; Iran claims a radar hit. [5][9]",
+     "s": [
+      5,
+      9
+     ]
+    },
+    {
+     "d": "2026-11-21",
+     "t": "Industrial facility hit",
+     "x": "Fire at a civilian industrial site, no injuries reported. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Radar loss reported",
+     "x": "The New York Times, as relayed by Militarnyi, reports a US Patriot radar was destroyed on 21 November. [8]",
+     "s": [
+      8
+     ]
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Doha Forum",
+     "x": "Iran's foreign minister restates conditions for talks and defends strikes on US bases. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Security Council",
+     "x": "Bahrain calls for enforcement of resolutions on Iran. [3]",
+     "s": [
+      3
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "Bahrain, the smallest Gulf Cooperation Council economy and home of the US Fifth Fleet, has been one of Iran's most frequent targets since the war that began on 28 February. [1][2]",
+      "Attacks resumed in mid-November after a pause since September. [1][5]",
+      "On 8 December Bahrain's UN ambassador, Jamal Fares Al Rowaiei, asked the Security Council to ensure Iran complies with its resolutions and immediately halts attacks on Bahrain and its neighbours. [3]",
+      "Argos Data Lab shows average event tone from Bahrain toward Iran at -7.1 over the last 30 days against -4.1 in the 30 days before, on about 430 events; tone describes news reporting, not government intent. [99]",
+      "Argos view: the data move matches a real change on the ground, the return of strikes and Bahrain's diplomatic response, not only a change in coverage."
+     ]
+    },
+    {
+     "h": "Background",
+     "p": [
+      "Iran's first attacks followed the US and Israeli strikes of 28 February, and a US base and civilian areas in Bahrain were among targets. [1][7]",
+      "Attacks continued after a US-Iran ceasefire announcement in April, and Iran struck US sites in Bahrain again in June and July. [7]",
+      "A drone damaged a Bahraini desalination plant on 8 March (single source, encyclopaedia entry). [7]",
+      "L'Orient-Le Jour reports Bahrain's public debt is projected near 163 percent of GDP in 2026, leaving little room to absorb war damage (single source). [1]"
+     ]
+    },
+    {
+     "h": "The November attacks",
+     "p": [
+      "On 17 November US Central Command said several Iranian one-way attack drones aimed at Bahrain were intercepted with no damage to US equipment or injury to personnel, and called Iran's claim of a radar hit false. [5]",
+      "Gulf News counted that as the third drone attack on Bahrain in five days. [9]",
+      "Bahrain invoked its right to self-defence under Article 51 of the UN Charter and asked the Security Council to act. [9]",
+      "On 21 November Bahrain's interior ministry said an attack set a civilian industrial facility on fire, with damage but no injuries; the ministry did not name the site, and a photo caption places the fire in Sitra. [2]",
+      "The Revolutionary Guards said they had hit US positions at the Riffa and Awali bases and two Patriot radars, calling it a response to US drone flights over Iran and a strike on a radar on Hengam Island. [2]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "No reliable running total of casualties or damage for the November attacks was found. [2][5]",
+      "An encyclopaedia entry reports more than 51 injuries and a small number of deaths in Bahrain up to 11 June; Argos has not confirmed this elsewhere. [7]",
+      "The Gulf Cooperation Council said an attack on Bahrain infringes the security of all member states. [9]",
+      "Jordan, Egypt, Saudi Arabia and Qatar condemned the 16 November attack. [9]"
+     ]
+    },
+    {
+     "h": "Shipping and the wider war",
+     "p": [
+      "Al Jazeera reports the Strait of Hormuz is the focus of a deadlock: Iran is trying to blockade it, US forces escort shipping and maintain a counter-blockade of Iranian ports. [2]",
+      "Before the war about a fifth of world oil passed through the strait. [2]",
+      "Iran's conditions for ending the war and reopening the strait include a halt on all fronts, an end to sanctions and the blockade, release of frozen assets, compensation, guarantees and a larger role in managing the strait with Oman. [4]",
+      "A Qatari delegation held talks in Tehran around 21 November, with no details released. [2]"
+     ]
+    },
+    {
+     "h": "Inside Bahrain",
+     "p": [
+      "On 16 November the High Criminal Court gave sentences from 15 years to life to defendants convicted of running a group allegedly linked to the Revolutionary Guards, with fines and asset seizures. [6]",
+      "The charges described by prosecutors include fundraising without licence, contact with Iran and planning to change the system of government by force. [6]",
+      "Gulf News relays the prosecution's account through the state news agency and does not state the number of defendants. [6]",
+      "Argos view: other reporting seen in search results puts the number in the dozens and cites rights groups' concern, but those pages could not be opened, so Argos does not rely on them. Court findings should be read with that gap in mind."
+     ]
+    },
+    {
+     "h": "Cyber relevance",
+     "p": [
+      "No source opened for this story reports a cyber attack on Bahraini organisations in connection with these events. [2][3]",
+      "Argos view: firms with operations, data centres or suppliers in Bahrain should still assume higher risk of phishing, disruptive activity and hacktivist claims while strikes continue. This is a judgement from the conflict pattern, not an observed campaign."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos view: Bahrain is a regional financial centre, so banks and insurers should confirm staff safety procedures, remote working capacity and failover outside the country, and test them against loss of power or water and short-notice shelter alerts.",
+      "Argos view: energy, desalination and industrial operators across the Gulf should treat civilian facilities as exposed to damage whether or not they are the intended target, given the 21 November fire. [2]",
+      "Argos view: shipping, trade finance and insurance exposure runs through Hormuz, where no settlement is in place. [2][4]"
+     ]
+    },
+    {
+     "h": "Conflicting accounts",
+     "p": [
+      "Iran says it struck radars; Central Command denied a hit on 17 November. [5]",
+      "For 21 November, a US official first told CBS there was no damage to US facilities, the New York Times later cited two officials saying a Patriot radar was destroyed, and the Pentagon spokesman called most of that report inaccurate without addressing the radar claim. [8]",
+      "Iran's foreign minister says the targets are US bases, while Bahrain reports civilians and vital facilities attacked. [3][4]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "Unknown: whether attacks occurred in early December, the name and condition of the facility hit on 21 November, and what Iran and Gulf states are discussing. [2][4]",
+      "Argos view: the assessment would rise on casualties, damage to energy or water infrastructure or a Bahraini or allied strike on Iran, and fall on a ceasefire or a Hormuz arrangement."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity is High, above the Medium given by the automated alert, because attacks have physically damaged a civilian industrial site in a financial centre. Status is Developing. [2][99]",
+      "Argos view, moderate confidence: further intermittent drone and missile attacks are likely over the next 7 to 30 days while US forces operate from Bahrain and talks remain stalled.",
+      "Argos view, low confidence: Iran's stated opening to Gulf states reduces pressure on some neighbours before it reduces pressure on Bahrain."
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Confirm staff safety, shelter-alert and remote working plans for Bahrain sites",
+     "owner": "Business continuity lead",
+     "when": "within 1 week",
+     "invest": "low",
+     "risk": "Harm to staff and disruption",
+     "metric": "Plan tested and contacts verified",
+     "src": [
+      2,
+      5
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Check failover for systems and suppliers hosted in Bahrain",
+     "owner": "Technology resilience lead",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Loss of a regional site",
+     "metric": "Recovery test completed",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Review Gulf shipping and trade finance exposure against a continued Hormuz deadlock",
+     "owner": "Risk lead",
+     "when": "within 30 days",
+     "invest": "low",
+     "risk": "Delayed cargo and counterparty stress",
+     "metric": "Exposure report delivered",
+     "src": [
+      2,
+      4
+     ]
+    }
+   ],
+   "gaps": [
+    "Events in early December beyond diplomacy were not confirmed.",
+    "No confirmed casualty total exists after June. [7]",
+    "No cyber activity tied to this is reported."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "War with Iran exposes Bahrain's economic, security vulnerabilities",
+     "pub": "L'Orient Today",
+     "date": "7 Dec 2026",
+     "url": "https://today.lorientlejour.com/article/1556664/war-with-iran-exposes-bahrains-economic-security-vulnerabilities.html",
+     "type": "News"
+    },
+    {
+     "n": 2,
+     "title": "Bahrain says Iranian attack causes fire at industrial facility",
+     "pub": "Al Jazeera",
+     "date": "21 Nov 2026",
+     "url": "https://www.aljazeera.com/news/2026/11/21/bahrain-says-iranian-attack-causes-fire-at-industrial-facility",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Bahrain calls for UN sanctions on Iran",
+     "pub": "News of Bahrain",
+     "date": "8 Dec 2026",
+     "url": "https://www.newsofbahrain.com/en/article/bahrain-calls-for-un-sanctions-on-iran",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "'If they are serious': Araghchi reiterates conditions for renewed US talks",
+     "pub": "TRT World",
+     "date": "5 Dec 2026",
+     "url": "https://www.trtworld.com/article/a390da126193",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "US rejects Iran's claim of radar strike as Bahrain reports drone interceptions",
+     "pub": "Gulf News",
+     "date": "17 Nov 2026",
+     "url": "https://gulfnews.com/world/mena/us-rejects-irans-claim-of-radar-strike-as-bahrain-reports-drone-interceptions-1.500750618",
+     "type": "News"
+    },
+    {
+     "n": 6,
+     "title": "Bahrain court sentences defendants in alleged Iran-linked terror group case",
+     "pub": "Gulf News",
+     "date": "16 Nov 2026",
+     "url": "https://gulfnews.com/world/gulf/bahrain/bahrain-court-sentences-defendants-in-alleged-iran-linked-terror-group-case-1.500749114",
+     "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "2026 Iranian strikes on Bahrain",
+     "pub": "Wikipedia",
+     "date": "Nov 2026",
+     "url": "https://en.wikipedia.org/wiki/2026_Iranian_strikes_on_Bahrain",
+     "type": "Encyclopaedia"
+    },
+    {
+     "n": 8,
+     "title": "Iran destroys Patriot radar in Bahrain, US officials acknowledge loss - NYT",
+     "pub": "Militarnyi",
+     "date": "4 Dec 2026",
+     "url": "https://militarnyi.com/en/news/iran-destroys-patriot-radar-in-bahrain-u-s-officials-acknowledge-loss-nyt/",
+     "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "US-Iran tensions: Trump warns Iran as Bahrain faces drone attacks",
+     "pub": "Gulf News",
+     "date": "18 Nov 2026",
+     "url": "https://gulfnews.com/world/mena/us-iran-tensions-trump-warns-iran-major-price-tehran-denies-dirty-bomb-plot-bahrain-drone-attacks-1.500749924",
+     "type": "News"
+    },
+    {
+     "n": 99,
+     "title": "Argos Data Lab / alerts",
+     "pub": "Argos Sentinel",
+     "date": "10 Dec 2026",
+     "url": "alerts.html",
+     "type": "Argos data"
+    }
+   ],
+   "related": {
+    "q": "Bahrain"
+   }
+  },
+  {
+   "id": "chaos-ransomware-takedown-2026-12",
+   "title": "Chaos ransomware: leak sites seized and four arrested in Ukraine, but suspects remain at large",
+   "status": "Developing",
+   "severity": "Medium",
+   "topic": "Ransomware",
+   "started": "2025-07-24",
+   "updated": "2026-12-10",
+   "takeaways": [
+    "German authorities announced on 8 December that they and international partners had taken down the technical infrastructure of the Chaos ransomware group. [1][2]",
+    "Ukrainian cyber police arrested four suspects aged 24 to 34 and at least three more identified suspects remain at large. [1][2]",
+    "Investigators say Chaos is the group that earlier ran as Royal and BlackSuit, linked to more than 670 victims worldwide. [1][2]",
+    "Its entry method, a phone call posing as IT support after flooding a user with spam, is still the part defenders should act on. [5][6]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1598.004",
+     "label": "Spearphishing Voice",
+     "note": "As mapped by Cisco Talos."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1219",
+     "label": "Remote Access Tools",
+     "note": "As mapped by Cisco Talos."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1486",
+     "label": "Data Encrypted for Impact",
+     "note": "As mapped by Cisco Talos."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2025-02",
+     "t": "Chaos appears",
+     "x": "First seen in February or March 2025. [1][6]",
+     "s": [
+      1,
+      6
+     ]
+    },
+    {
+     "d": "2025-07-24",
+     "t": "BlackSuit infrastructure seized",
+     "x": "Four servers and nine domains taken, about 900,000 US dollars frozen or seized; Talos publishes its Chaos analysis the same month. [1][6]",
+     "s": [
+      1,
+      6
+     ]
+    },
+    {
+     "d": "2026-04",
+     "t": "Some Chaos sites seized",
+     "x": "A first German-led action against Chaos leak and extortion sites. [2][3]",
+     "s": [
+      2,
+      3
+     ]
+    },
+    {
+     "d": "2026-11-18",
+     "t": "Arrests announced in Ukraine",
+     "x": "Police and the FBI report four detentions after 66 searches. [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Operation Checkmate announcement",
+     "x": "Lower Saxony police and prosecutors announce the takedown. [1][3]",
+     "s": [
+      1,
+      3
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "On 8 December the Central Office for Cybercrime Lower Saxony and the state criminal police announced that the technical infrastructure of the Chaos ransomware group had been shut down with international partners. [1]",
+      "The group's leak and extortion sites on Tor were seized under a court order and now show a law enforcement banner. [1][3]",
+      "Partners named include Germany's federal police, Europol, the FBI, US Homeland Security Investigations and cyber units from Poland, France and Ukraine. [1][3]",
+      "Argos view: this removes the group's publishing and pressure channel and some of its people, but the same operators have rebuilt under a new name before, so it should not lower anyone's guard."
+     ]
+    },
+    {
+     "h": "Background and lineage",
+     "p": [
+      "German investigators say Chaos is the same group whose infrastructure was taken down as BlackSuit in July 2025 and which earlier operated as Royal. [1][2]",
+      "Cisco Talos assessed in July 2025, with moderate confidence, that Chaos was a BlackSuit rebrand or run by former members, citing similar encryption parameters, ransom note structure and tooling. [6]",
+      "Talos also says this group is unrelated to the older Chaos ransomware builder and likely uses the name to cause confusion. [6]",
+      "Threadlinqs reports that Ukrainian police trace the line back to Quantum in 2022 (single source). [4]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "German authorities count more than 670 victims worldwide, 40 of them in Germany, ransom demands above 500 million US dollars and estimated damage of about 370 million US dollars. [1][3]",
+      "Under the Chaos name specifically, only one German company is known, and most victims are in the United States. [1][2]",
+      "Ukrainian police reported that at least 28 companies paid more than 40.5 million US dollars. [4][5]",
+      "They named oil and gas, pharmaceuticals, manufacturing, logistics, finance and critical infrastructure among targets. [5]",
+      "The Record cites earlier Royal and BlackSuit attacks on the city of Dallas, dozens of US schools and colleges, Kadokawa and Tampa Bay's zoo. [2]"
+     ]
+    },
+    {
+     "h": "Attack chain and ATT&CK mapping",
+     "p": [
+      "Initial access: victims are flooded with spam, then speak to a caller posing as IT security staff who has them open Microsoft Quick Assist (T1598.004). [6]",
+      "Ukrainian police describe an impersonation platform using AI-generated voice messages that persuaded staff to share credentials or install remote access software. [5]",
+      "Discovery and persistence: built-in commands such as nltest and net view, followed by remote management tools including AnyDesk, ScreenConnect, OptiTune, Syncro and Splashtop (T1219). [6]",
+      "Command and control: a reverse SSH tunnel from the Windows OpenSSH client to port 443 with host key checking disabled (T1105 and related). [6]",
+      "Exfiltration: GoodSync, run under the file name wininit.exe, copies recent files from shares to attacker cloud storage (T1567.002). [6]",
+      "Impact: shadow copies are deleted and files are encrypted selectively across local and network resources (T1490, T1486). [6]"
+     ]
+    },
+    {
+     "h": "The people and the cases",
+     "p": [
+      "The four detained in Ukraine are aged 24 to 34, and German authorities have not released identities, nationalities, roles or charges. [1][2]",
+      "Ukrainian charges are reported as participation in a criminal organisation and unauthorised interference with information systems, with up to 15 years' imprisonment. [5]",
+      "Police describe an investigation covering at least 27 people from Ukraine, Kazakhstan, Russia and other countries, within a wider network of more than 60. [5]",
+      "These are allegations; no conviction is reported. [2][5]"
+     ]
+    },
+    {
+     "h": "Indicators and hunting",
+     "p": [
+      "Talos lists the .chaos file extension, the ransom note readme.chaos.txt, the command and control address 45[.]61[.]134[.]36 on port 443 and the contact address win88@thesecure[.]biz. [6]",
+      "These date from July 2025 and are likely stale for blocking; use them for retrospective searches. [6]",
+      "Talos also names Snort and ClamAV signatures for the family. [6]",
+      "Threadlinqs suggests alerting when Quick Assist is followed by a remote management tool on the same host within an hour, noting help desk activity as a false positive source (single source). [4]"
+     ]
+    },
+    {
+     "h": "Mitigation and what the takedown does not cover",
+     "p": [
+      "Disable Quick Assist and unapproved remote access tools where not needed, and verify any inbound IT support call through a known number. [4][6]",
+      "The Lower Saxony police advise prompt updates, two-factor authentication and backups with at least one copy offline, and ask victims to report attacks. [1]",
+      "A seizure does not remove access already planted in networks or recover data already stolen. [1][6]",
+      "The state police president warned that taking down infrastructure does not end a group's activity. [1]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos view: financial institutions and critical-infrastructure operators should treat help desk impersonation as a live control gap whatever happens to this brand. Test the call-back process, restrict who can start remote sessions, and keep evidence that MFA and security tools cannot be removed by an ordinary administrator, since Talos saw attempts to uninstall them. [6]",
+      "Argos view: past victims of Royal, BlackSuit or Chaos may wish to ask counsel whether seized infrastructure affects their notification or restitution position."
+     ]
+    },
+    {
+     "h": "Conflicting accounts",
+     "p": [
+      "Search counts differ: 66 in the Ukrainian announcement and 70 in the German statement. [1][5]",
+      "Reporting on the Ukrainian announcement says police did not confirm that the suspects belonged to BlackSuit or Chaos, while German investigators attribute the operation to that lineage. [1][5]",
+      "Damage of about 370 million and demands above 500 million US dollars measure different things and should not be added or compared. [1][3]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "Unknown: the roles of the four, whether core developers or leaders are among them, who the other three are and whether victim decryption keys were recovered. [1][2]",
+      "Argos view: the assessment would change on extraditions, charges against leadership, a recovery tool or a new brand showing the same tradecraft."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity is Medium and status Developing: this is a law enforcement success, not a new threat, but part of the group is still free. [1][2]",
+      "Argos view, moderate confidence: no revival under the Chaos name within 7 to 30 days.",
+      "Argos view, low to moderate confidence: members or affiliates resume the same phone-based intrusion method under another name within months."
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P2",
+     "a": "Restrict or disable Quick Assist and unapproved remote management tools",
+     "owner": "Endpoint lead",
+     "when": "within 2 weeks",
+     "invest": "medium",
+     "risk": "Voice-phishing remote access",
+     "metric": "Only approved remote tools can run",
+     "src": [
+      4,
+      6
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Enforce a call-back check for any IT support contact and brief staff on spam flooding followed by calls",
+     "owner": "Service desk lead",
+     "when": "within 2 weeks",
+     "invest": "low",
+     "risk": "Impersonation of IT staff",
+     "metric": "Spot tests pass",
+     "src": [
+      5,
+      6
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Search history for the Talos indicators and for reverse SSH tunnels on port 443",
+     "owner": "SOC lead",
+     "when": "within 30 days",
+     "invest": "hours",
+     "risk": "Dormant access from past intrusion",
+     "metric": "Search completed and logged",
+     "src": [
+      6
+     ]
+    }
+   ],
+   "iocs": [
+    {
+     "type": "ip",
+     "value": "45[.]61[.]134[.]36",
+     "confidence": "historical (July 2025)",
+     "source": "Cisco Talos"
+    }
+   ],
+   "families": [
+    "Chaos"
+   ],
+   "gaps": [
+    "Suspects' roles and charges in Germany are undisclosed. [2]",
+    "Indicators are from July 2025. [6]",
+    "The Ukrainian police release itself was not opened."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Operation Checkmate schaltet nach BlackSuit auch Chaos ab (joint press release, republished)",
+     "pub": "ZCN and LKA Niedersachsen (via meinestadt.de)",
+     "date": "8 Dec 2026",
+     "url": "https://aktuell.meinestadt.de/niedersachsen/polizeimeldungen/851722879",
+     "type": "Law enforcement statement"
+    },
+    {
+     "n": 2,
+     "title": "German police dismantle Chaos ransomware network, four arrested in Ukraine",
+     "pub": "The Record",
+     "date": "10 Dec 2026",
+     "url": "https://therecord.media/germany-ransomware-blacksuit-chaos",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Police seize BlackSuit successor ransomware sites, arrest four",
+     "pub": "CyberSIXT",
+     "date": "8 Dec 2026",
+     "url": "https://cybersixt.com/originals/chaos-ransomware-takedown",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "TL-2026-7934: Chaos ransomware network dismantled",
+     "pub": "Threadlinqs",
+     "date": "10 Dec 2026",
+     "url": "https://intel.threadlinqs.com/threat/TL-2026-7934",
+     "type": "Research"
+    },
+    {
+     "n": 5,
+     "title": "Ukraine, FBI arrest ransomware gang members tied to $40M in ransoms",
+     "pub": "ScyScan",
+     "date": "18 Nov 2026",
+     "url": "https://www.scyscan.com/news/ukraine-fbi-arrest-ransomware-gang-members-tied-to-40m-in-ransoms/",
+     "type": "News"
+    },
+    {
+     "n": 6,
+     "title": "Unmasking the new Chaos RaaS group attacks",
+     "pub": "Cisco Talos",
+     "date": "Jul 2025",
+     "url": "https://blog.talosintelligence.com/new-chaos-ransomware/",
+     "type": "Original research"
+    }
+   ],
+   "related": {
+    "q": "Chaos ransomware"
+   }
+  },
+  {
    "id": "uk-labour-party-cyber-incident-2026-12",
    "title": "UK Labour Party takes campaign and membership tools offline after a cyber incident",
    "status": "Developing",
@@ -10713,13 +12705,14 @@
    "status": "Developing",
    "severity": "Critical",
    "topic": "Edge and collaboration software",
-   "updated": "2026-12-09",
+   "updated": "2026-12-10",
    "started": "2026-10-19",
    "takeaways": [
-    "CISA added two GeoServer entry-point flaws to KEV on 27 Nov 2026 with a 30 Nov federal deadline. [1][2]",
-    "Fixes shipped 19 Oct, roughly five weeks before public disclosure, so patched sites were protected before exploitation began. [3][4]",
-    "watchTowr saw honeypot hits on 25 Nov, two days before KEV listing. [2][4]",
-    "This is at least the fifth GeoServer exploitation cycle since 2024 (CVE-2024-36401, an Aug 2026 zero-day, CVE-2025-58360). [2][5]"
+    "CISA added CVE-2026-120705 (file read through WFS) and CVE-2026-129243 (service security rule bypass) to KEV on 27 November 2026, with a 30 November federal deadline. [1][2]",
+    "The maintainers' chain has five steps, starts with no account and ends in code execution, and works against a default installation according to watchTowr. [1][7]",
+    "Upgrade to 3.0.2, 2.28.6 or 2.27.7. The August releases (3.0.1, 2.28.5, 2.27.6) are still affected. [8]",
+    "Public reporting up to 7 December showed probing but no confirmed forged session or code execution from these flaws; a clean log does not prove a server was untouched. [8][2]",
+    "Argos view: treat any internet-reachable GeoServer that ran a vulnerable build after 25 November as probed, and hunt before closing the ticket."
    ],
    "frameworks": [
     {
@@ -10730,9 +12723,21 @@
     },
     {
      "name": "MITRE ATT&CK",
+     "id": "T1552.001",
+     "label": "Unsecured Credentials: Credentials In Files",
+     "note": "Argos mapping for reading the remember-me key and password digest from the data directory."
+    },
+    {
+     "name": "MITRE ATT&CK",
      "id": "T1078",
      "label": "Valid Accounts",
-     "note": "Argos mapping; a flaw lets attackers forge admin authentication via a hard-coded signing key."
+     "note": "Argos mapping; forged administrator remember-me cookie."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1059",
+     "label": "Command and Scripting Interpreter",
+     "note": "Argos mapping for the final code execution step; sources describe code execution, not a specific interpreter."
     }
    ],
    "timeline": [
@@ -10747,7 +12752,7 @@
     {
      "d": "2025-12-11",
      "t": "CVE-2025-58360 added to KEV",
-     "x": "Unauthenticated XXE flaw in GeoServer 2.26.1 and earlier. [5]",
+     "x": "Unauthenticated XXE flaw in the WMS GetMap endpoint; federal deadline 1 January 2026. [5]",
      "s": [
       5
      ]
@@ -10762,12 +12767,29 @@
      ]
     },
     {
+     "d": "2026-08-02",
+     "t": "Chain reported privately",
+     "x": "Researcher Jonah Burgess (CryptoCat) of Rapid7 reports the five-step chain. [1][7]",
+     "s": [
+      1,
+      7
+     ]
+    },
+    {
+     "d": "2026-09-29",
+     "t": "Eye Security reports its chain",
+     "x": "Single-source date. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
      "d": "2026-10-19",
      "t": "Fixes released: 3.0.2, 2.28.6, 2.27.7",
-     "x": "The 2.27 series is end of life. [3][4]",
+     "x": "Fixed builds appear between 17 October and 2 November across branches; the 2.27 series is end of life. [2][3]",
      "s": [
-      3,
-      4
+      2,
+      3
      ]
     },
     {
@@ -10781,10 +12803,10 @@
     {
      "d": "2026-11-25",
      "t": "watchTowr honeypot hits begin",
-     "x": "Exploitation against WFS endpoints observed. [2][4]",
+     "x": "watchTowr saw several addresses create, check and delete stored queries. [1][6]",
      "s": [
-      2,
-      4
+      1,
+      6
      ]
     },
     {
@@ -10795,26 +12817,144 @@
       1,
       2
      ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "CVE records and vendor FAQ updated",
+     "x": "One write-up says the four missing CVE records were published; watchTowr updated its FAQ the same day. [8][7]",
+     "s": [
+      8,
+      7
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Argos update: story deepened",
+     "x": "Added root cause per CVE, the five-step chain, hunting detail, actor caveats and conflicting accounts; corrected the count of earlier exploitation cycles and several citation numbers. [7][8]",
+     "s": [
+      7,
+      8
+     ]
     }
    ],
    "sections": [
     {
-     "h": "What happened",
+     "h": "What happened and why it matters",
      "p": [
-      "Two GeoServer flaws were confirmed exploited and added to KEV on 27 Nov. [1] One is an authorization bypass triggered by prefixing a service name (CVSS 8.8). [2] A third related flaw allows forged admin authentication through a hard-coded signing key (CVSS 9.2). [1]",
-      "The CSA research note describes a five-CVE chain that yields unauthenticated remote code execution. [4]"
+      "GeoServer is open-source software that publishes maps and geospatial data over web services. On 27 November 2026 CISA added two of its flaws to the Known Exploited Vulnerabilities catalog: CVE-2026-120705, an unauthenticated file read and server-side request forgery reachable with a single Web Feature Service (WFS) request, and CVE-2026-129243, a bypass of the rules that restrict WFS operations. [1][2]",
+      "The two listed flaws matter because of what follows them. Combined with a predictable signing key and an administrator-level code execution bug, they form a path from an anonymous request to code running on the server. [1][7]",
+      "Fixed builds were available from 19 October, about five weeks before the advisories of 23 and 24 November, so the exposure that remains is mostly servers that did not take a routine upgrade. [2][3]",
+      "Argos view: the advisories turned an ordinary maintenance release into an urgent one overnight. Teams that upgrade only when an advisory appears were behind from the first day."
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "CVE-2026-129243 arises because prefixing a service name, for example x/WFS instead of WFS, gets past service-level security rules, including those that limit stored-query management to administrators. [7][1]",
+      "CVE-2026-120705 arises because the saved text of a stored query is parsed again as XML when it is used through GetFeatureById, which lets an injected XInclude read local files. [7][4]",
+      "CVE-2026-129245, rated 9.2 and the only critical item in the chain, is the remember-me signing key being hard-coded as the word 'geoserver'. An attacker who can also read the administrator password digest can forge an administrator session. [1][6][7]",
+      "CVE-2026-129244 (6.9) leaks the data directory path through an error message, which tells the attacker where to aim the file read. CVE-2026-129242 (8.6) is unsafe deserialization in the JDBC user and role services that gives an administrator code execution. [1][7]",
+      "A separate administrator-only flaw, CVE-2026-120704 (7.2), also gives code execution by loading an uploaded native library through JDBC configuration. Eye Security's three-step chain uses it as the last step on both Linux and Windows. [1]",
+      "One lesser point is disputed: the reporting differs on which data directory file holds the signing material and which holds password hashes, so responders should treat both users.xml and security/config.xml as exposed. [1][4]"
+     ]
+    },
+    {
+     "h": "Affected products, versions and preconditions",
+     "p": [
+      "Affected releases are GeoServer 3.0.0 to 3.0.1, 2.28.0 to 2.28.5, and 2.27.6 and earlier. [6][7][8]",
+      "The fixes are 3.0.2, 2.28.6 and 2.27.7. The 2.27 line is end of life and 2.27.7 is described as a mitigation only, so those sites should plan a move to 2.28.6 or 3.0.2. [8][3]",
+      "Decryption Digest states that 2.26.x and earlier receive no patch of their own because they are end of life (single-source on that wording). [4]",
+      "Products that embed GeoTools also need gt-metadata 33.7, 34.6 or 35.2 for the file-read fix. [1][8]",
+      "The precondition for the anonymous path is that an untrusted network can reach the WFS endpoint. A bypass of service-level rules does not unlock layers protected by data security rules (single-source). [8]",
+      "Rescana notes that the 2.28.6 and 2.27.7 release notes do not list CVE-2026-129245, and advises applying the remember-me mitigation as well (single-source). watchTowr and another write-up treat the fixed releases as covering the whole chain, so verify the key behaviour on your own build. [3][7][8]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "Eye Security counted more than 3,000 GeoServer instances reachable from the internet, a count of exposed rather than vulnerable or compromised servers, with no breakdown by version, country or sector in these sources. [2][6]",
+      "Argos view: GeoServer tends to sit in mapping portals run by government, utilities, transport, defence and research bodies. Financial firms are more likely to meet it inside location analytics or through a supplier than as a headline system."
+     ]
+    },
+    {
+     "h": "Attack chain step by step",
+     "p": [
+      "Step 1, reconnaissance: a WFS stored query is made to fail so that the error discloses the data directory path (CVE-2026-129244, ATT&CK T1190, Argos mapping). [7][1]",
+      "Step 2, bypass: the request names the service as x/WFS to get past the administrator-only rule on stored queries (CVE-2026-129243). [7][1]",
+      "Step 3, file read: an anonymous stored query carrying XInclude reads configuration and user files (CVE-2026-120705, T1552.001). [7][4]",
+      "Step 4, authentication: the known signing key and the administrator password digest are used to forge a remember-me session (CVE-2026-129245, T1078). [1][7]",
+      "Step 5, execution: as administrator, a JDBC user or role service pointing at an uploaded database file triggers deserialization (CVE-2026-129242, T1059). Only this final step runs code. [1][6]"
+     ]
+    },
+    {
+     "h": "Actors and attribution",
+     "p": [
+      "No actor has been publicly tied to exploitation of the November flaws. [7]",
+      "SOCRadar reported a separate campaign it calls WeaveLotus, active in August and September 2026, with five confirmed intrusions (three in Thailand, two in the Philippines) and reconnaissance against more than 30 Indonesian organisations in military, government and legislative sectors. [2]",
+      "Its GeoServer entry is assessed as likely CVE-2024-36401, not the November chain. It also used default JasperReports credentials, an old osTicket flaw, exposed Laravel debugging and an old Keycloak release. [2]",
+      "Attribution is unsettled: The Hacker News describes the campaign as Vietnam-sponsored, while SOCRadar's own reading is cautious and rests on Vietnamese-language comments and UTC+7 working hours. [2][1]",
+      "Argos view: do not use WeaveLotus to explain a probe against the new flaws. It shows that GeoServer is on at least one intruder's target list, nothing more."
+     ]
+    },
+    {
+     "h": "Observed exploitation and competing accounts",
+     "p": [
+      "watchTowr reported probing from early 25 November, two days after the first advisories: several addresses created stored queries, checked them and deleted them in an error-based test. [1][6]",
+      "The Hacker News quotes watchTowr as naming CVE-2026-129244 in that context, while other reporting ties the activity to the CISA-listed pair. [1][3]",
+      "Accounts differ on how far it has gone. Rescana described probes only with no compromise reported, and a write-up updated on 7 December found no public report of progress to forged sessions or code execution. [3][8]",
+      "watchTowr's FAQ, updated 8 December, marks CVE-2026-129245 as exploited alongside the two KEV entries, and its text elsewhere is inconsistent about whether all five are exploited and whether that CVE is in KEV (single-source). [7]",
+      "Argos view: plan as though the key forgery is usable now, because the file read that feeds it is confirmed exploited, but do not report remote code execution in the wild as established."
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "No source publishes attacker IP addresses or file hashes for the November activity. [3][2]",
+      "Look for stored queries you did not create under wfs/query and workspaces/*/wfs/query in the data directory. The public proof of concept names its queries gssec followed by 24 hex characters and sends the User-Agent GeoServer-RCE-PoC (single-source). [8][2]",
+      "Search web logs since 19 October for WFS requests whose service parameter contains a slash, stored-query creation from unknown addresses, and unexplained administrator logins. [3][2]",
+      "Inspect for POSTs to /geoserver/ows or /geoserver/wfs containing xi:include, anonymous CreateStoredQuery calls, and reads of security/config.xml, users.xml or masterpw.info. [4]",
+      "On the host, check for new users, roles or JDBC user and role services, administrator sessions from remember-me cookies, recently uploaded SQLite or HSQLDB files and new native libraries. [2][7]",
+      "A negative result is weak. Request bodies are often not logged, the observed probes deleted their queries, the proof of concept cleans up after itself, and a User-Agent is trivial to change. [2][8]"
+     ]
+    },
+    {
+     "h": "Mitigation and what the fix does not cover",
+     "p": [
+      "Upgrade first. If that has to wait, block service parameter values containing a slash at the reverse proxy, restrict anonymous WFS, remove rememberme from the web filter chain, and limit /rest/resource and /rest/security to trusted networks. These are stopgaps. [7][8][2]",
+      "Changing the signing key on an unpatched server does not help while the file read still works, because the new key can be read too. [8]",
+      "The upgrade replaces the key with a random one and drops existing remember-me sessions. Clusters should set the same GEOSERVER_REMEMBERME_KEY on every node. [6][7]",
+      "The upgrade does not undo earlier access. Where a reachable unpatched server shows signs of probing, change administrator passwords, rotate credentials stored in the data directory including data store passwords and the master password, and remove services or files you did not create. [2][4][8]",
+      "Run GeoServer as a low-privilege account and filter its outbound traffic to limit what a file read, forged request or code execution can reach. [2]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "The 30 November deadline binds US federal civilian agencies. [1][2]",
+      "Argos view: for banks, insurers and infrastructure operators the KEV listing is a reasonable internal benchmark for remediation time, and examiners commonly ask how listed flaws were handled. The sources report no breach notification or regulatory action tied to these flaws.",
+      "Argos view: the data at risk is not only map layers. Data store credentials in the GeoServer data directory can open the databases behind it, which may hold customer locations, asset records or network diagrams. Scope the impact by what those accounts can read."
      ]
     },
     {
      "h": "Trend",
      "p": [
-      "GeoServer has been exploited repeatedly since 2024, which makes it a recurring target rather than a one-off. [2] The pattern is fast weaponization after advisories: here, two days from public advisory to observed exploitation. [2][4]"
+      "GeoServer has been a repeat target: CVE-2024-36401, a remote code execution flaw rated 9.8, entered KEV in July 2024. [2]",
+      "CVE-2025-58360, an unauthenticated XML external entity flaw rated 8.2 in the WMS GetMap endpoint, was added in December 2025. Canada's Cyber Centre had reported active exploitation on 28 November 2025. [5]",
+      "A further flaw, CVE-2026-76904 (9.8), was exploited as a zero-day about three months before the November listing. [1][6]"
      ]
     },
     {
-     "h": "Argos assessment",
+     "h": "What is not yet known",
      "p": [
-      "Confidence: high that exploitation is real; low on attribution. The CSA note names a campaign called WeaveLotus; that label comes from one source and is not corroborated here."
+      "Public reporting opened for this update does not show who is probing, whether any server was taken to code execution through the new chain, how many of the exposed instances remain unpatched, or any attacker infrastructure. [8][3]",
+      "Argos view: the assessment would rise on a confirmed intrusion using the full chain, a KEV addition for CVE-2026-129245 or CVE-2026-129242, or a published web shell or hash set. It would ease if exposure scans showed most instances upgraded."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos view: confidence is high that the file read and rule bypass are exploited, moderate that the signing key forgery is being attempted, and low on code execution and attribution.",
+      "Argos view: over the next 7 to 30 days expect mass scanning with the public proof of concept, then selective follow-through on high-value hosts. Unpatched internet-facing servers should be treated as incident candidates, not only patch items."
      ]
     }
    ],
@@ -10850,17 +12990,17 @@
      [
       "3.0",
       "3.0.2",
-      "Released 19 Oct 2026"
+      "Affected: 3.0.0 to 3.0.1"
      ],
      [
       "2.28",
       "2.28.6",
-      "Released 19 Oct 2026"
+      "Affected: 2.28.0 to 2.28.5"
      ],
      [
       "2.27",
       "2.27.7",
-      "End of life series"
+      "End of life; mitigation only"
      ]
     ]
    },
@@ -10912,11 +13052,100 @@
      "date": "Nov 2026",
      "url": "https://www.csoonline.com/article/4253667/new-geoserver-rce-exploit-chain-seen-in-the-wild-two-days-after-disclosure.html",
      "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "GeoServer CVE-2026-129245 chain FAQ",
+     "pub": "watchTowr",
+     "date": "25 Nov 2026, updated 8 Dec 2026",
+     "url": "https://watchtowr.com/intelligence/geoserver-cve-2026-129245-faq/",
+     "type": "Vendor research"
+    },
+    {
+     "n": 8,
+     "title": "CVE-2026-120705: GeoServer unauthenticated RCE chain added to CISA KEV",
+     "pub": "HOL",
+     "date": "27 Nov 2026, updated Dec 2026",
+     "url": "https://hol.org/blog/cve-2026-120705-geoserver-unauthenticated-rce-chain-cisa-kev",
+     "type": "Analysis"
     }
    ],
    "related": {
     "q": "GeoServer"
-   }
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Inventory GeoServer (including embedded copies and suppliers) and upgrade to 3.0.2, 2.28.6 or 2.27.7",
+     "owner": "Infrastructure / application owner",
+     "when": "Immediately",
+     "invest": "Maintenance window",
+     "risk": "Anonymous file read leading to administrator access",
+     "metric": "Zero reachable instances on affected versions",
+     "src": [
+      7,
+      8
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Until upgraded, block slashes in the service parameter, restrict anonymous WFS and remove the remember-me filter",
+     "owner": "Network / application security",
+     "when": "Same day",
+     "invest": "Proxy rule and config change",
+     "risk": "Chain remains reachable",
+     "metric": "Rules in place and tested",
+     "src": [
+      7,
+      8
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Hunt the data directory and web logs back to 19 October",
+     "owner": "SOC",
+     "when": "Within 48 hours",
+     "invest": "Analyst time",
+     "risk": "Earlier access survives the patch",
+     "metric": "Every exposed instance reviewed",
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Rotate administrator passwords and data store credentials where probing is found; set a shared remember-me key on clusters",
+     "owner": "Application owner / IAM",
+     "when": "After upgrade",
+     "invest": "Credential rotation",
+     "risk": "Stolen credentials reused",
+     "metric": "Rotation recorded",
+     "src": [
+      2,
+      6,
+      8
+     ]
+    }
+   ],
+   "detections": [
+    {
+     "lang": "Log hunt",
+     "title": "Slash-prefixed WFS service and proof-of-concept markers",
+     "code": "GET/POST /geoserver/ows or /geoserver/wfs\n  service parameter contains \"/\"  (e.g. x/WFS)\n  body contains xi:include or CreateStoredQuery from anonymous client\nUser-Agent: GeoServer-RCE-PoC\nstored query name: gssec + 24 hex characters",
+     "src": [
+      3,
+      4,
+      8
+     ]
+    }
+   ],
+   "gaps": [
+    "No attacker IP addresses or hashes published for the November activity.",
+    "No confirmed intrusion using the full chain.",
+    "Conflicting accounts on exploitation of CVE-2026-129245.",
+    "No count of unpatched exposed instances."
+   ]
   },
   {
    "id": "exchange-owa-xss",
