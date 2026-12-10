@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T02:24:21+00:00",
+ "at": "2026-12-10T03:23:59+00:00",
  "checks": [
   {
    "id": "json",
@@ -17,7 +17,7 @@
    "id": "news_ids",
    "label": "News row ids are unique",
    "status": "ok",
-   "detail": "4558 rows"
+   "detail": "4602 rows"
   },
   {
    "id": "news_shape",
@@ -41,7 +41,7 @@
    "id": "symbols",
    "label": "Stock listings well formed",
    "status": "ok",
-   "detail": "20895 rows, 0 malformed"
+   "detail": "20891 rows, 0 malformed"
   },
   {
    "id": "symbols_src",
@@ -58,8 +58,8 @@
   {
    "id": "steps",
    "label": "Last update: every step succeeded",
-   "status": "warn",
-   "detail": "failed: maprw"
+   "status": "ok",
+   "detail": "all steps ok"
   },
   {
    "id": "llm",
@@ -83,12 +83,12 @@
    "id": "cities",
    "label": "City-tagged news exists",
    "status": "ok",
-   "detail": "3306 stories placed in cities across 45 countries (as of 2026-12-09)"
+   "detail": "3322 stories placed in cities across 46 countries (as of 2026-12-09)"
   }
  ],
  "summary": {
-  "ok": 11,
-  "warn": 3,
+  "ok": 12,
+  "warn": 2,
   "fail": 0
  }
 }

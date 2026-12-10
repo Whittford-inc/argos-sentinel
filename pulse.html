@@ -9,7 +9,9 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}#cv{cursor:gr
 .ui{position:fixed;inset:0;pointer-events:none;transition:opacity .5s}.hide .ui{opacity:0}
 .glass{background:var(--glass);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border:.5px solid var(--line);border-radius:18px;padding:14px 16px}
 .top{position:absolute;left:24px;top:20px;display:flex;align-items:baseline;gap:14px;pointer-events:auto}
-.top h1{margin:0;font:600 13px/1 -apple-system,system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase}
+.top h1{margin:0;font:600 19px/1 -apple-system,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase}
+.top h1 .view{margin-left:.9em;padding-left:.9em;border-left:1px solid rgba(255,255,255,.22);color:var(--mut);font-weight:500;font-size:12px;letter-spacing:.32em}
+.top h1 .leye{width:1.25em;height:.9em;vertical-align:-.12em;margin:0 .38em 0 -.05em;overflow:visible;filter:drop-shadow(0 0 6px rgba(10,132,255,.5))}
 .top a{color:var(--mut);text-decoration:none;font-size:12px}.top a:hover{color:var(--ink)}
 .clock{position:absolute;right:24px;top:18px;text-align:right;font-variant-numeric:tabular-nums}.clock b{display:block;font:300 34px/1 -apple-system,system-ui,sans-serif;letter-spacing:-.02em}.clock span{color:var(--mut);font-size:12px}
 .left{position:absolute;left:24px;top:64px;width:250px;display:flex;flex-direction:column;gap:10px}
@@ -55,13 +57,15 @@ body.pre .left,body.pre .right,body.pre #left2,body.pre #right2,body.pre #lay,bo
 .foot{bottom:12px!important;line-height:1.4;max-width:460px;opacity:.8}.help{bottom:14px!important;opacity:.8;line-height:1.4}
 #left2{bottom:56px!important}
 @media (max-height:760px){#left2{display:none}}
+[data-href]{cursor:pointer}.glass[data-href]{transition:border-color .25s,transform .25s,box-shadow .25s}.glass[data-href]:hover{border-color:rgba(100,210,255,.55);transform:translateY(-2px);box-shadow:0 10px 30px -14px rgba(10,132,255,.55)}
+.side a.rw:hover,.side a.it:hover,.side .kg a:hover{background:rgba(255,255,255,.07);border-radius:10px}.right .card{cursor:pointer}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
 .blinking,.right .card .k .d{animation:blink 1.5s infinite;animation-timing-function:ease-in-out}
 @media (max-height:900px){.legend{display:none}#left2{top:440px}}
 </style></head><body class="pre">
 <canvas id="gl"></canvas><canvas id="cv"></canvas><div id="tip"></div><div class="glass" id="pt" role="dialog" aria-live="polite"></div>
 <div class="ui" id="ui">
- <div class="top"><h1>Argos Pulse</h1></div>
+ <div class="top"><h1 aria-label="Argos Sentinel Pulse"><span aria-hidden="true">Arg<svg class="leye" viewBox="0 5 32 22" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><circle cx="16" cy="16" r="5.8" fill="#0A84FF"/><circle class="lp" cx="16" cy="16" r="2.3" fill="#05070b"/></svg>s Sentinel</span><span class="view" aria-hidden="true">Pulse</span></h1></div>
  <div class="pnav" id="pnav"><a href="globe.html">Map</a><a href="news.html">News</a><a href="vulns.html">Vulnerabilities</a><a href="ransomware.html">Ransomware</a><a href="conflicts.html">Conflicts</a><a href="datalab.html">Data Lab</a><a href="stories.html">Stories</a><a href="alerts.html">Alerts</a><a href="markets.html">Markets</a><a href="status.html">Status</a></div>
  <div class="side" id="right2"></div><div class="side" id="left2"><div id="swbox"></div><div id="lbody"></div></div>
  <div class="lay" id="lay"><button data-k="rw" class="on"><i style="background:#c77dff"></i>Ransomware</button><button data-k="gps" class="on"><i style="background:#ffd60a"></i>GPS jamming</button><button data-k="sw" class="on"><i style="background:#5ee08a"></i>Space weather</button></div><div class="clock"><b id="clk">--:--</b><span id="clkd"></span></div>
@@ -187,6 +191,7 @@ function build(){
  function tile(n,l,extra){return'<div class="glass"><div class="tile"><span class="n">'+n+'</span><span class="l">'+l+'</span></div>'+(extra||"")+'</div>'}
  var fsl=((D.fs&&D.fs.feeds)||[]);var open=fsl.filter(function(f){return f.ok}).length;
  $("left").innerHTML=tile(nR+nA,"Red and amber items<br>last two days",'<div class="bars">'+bars.map(function(v){return'<i style="height:'+Math.max(3,Math.round(v/mx*38))+'px"></i>'}).join("")+'</div>')+tile(hi,"High-level alerts<br>surges and tone drops")+tile(kev,"Exploited vulns added<br>CISA KEV, 7 days")+tile(q5,"Earthquakes M5+<br>last 24 hours")+(rw?tile(rw,"Ransomware claims<br>30 days, unverified"):"")+(fsl.length?'<div class="legend">The ring of eyes is Argos watching its own feeds: '+open+" of "+fsl.length+' open. Colour is the feed grade, A to F. A closed eye is a feed that failed or needs a key.</div>':"");
+ (function(){var hs=["news.html","alerts.html","vulns.html","globe.html","ransomware.html"];[].forEach.call($("left").querySelectorAll(".glass"),function(g,i){if(hs[i])g.dataset.href=hs[i]});var lg=$("left").querySelector(".legend");if(lg)lg.dataset.href="coverage.html"})();
  eyes=fsl.map(function(f,i){return{f:f,i:i,col:f.ok?(GC[f.grade]||"#64d2ff"):(f.needs_key?"#ff9f0a":"#ff453a")}});
  var t=D.risk.slice().sort(function(a,b){return b.total-a.total});
  if(t[0])sit.push("Highest combined risk right now: "+t[0].name+", "+t[0].total.toFixed(0)+" out of 100"+(t[0].d_total?(t[0].d_total>0?", up ":", down ")+Math.abs(t[0].d_total).toFixed(1)+" on the day":"")+".");
@@ -265,6 +270,7 @@ function drawEye(x,y,s,open,col,sh){cx.save();cx.translate(x,y);var w=12*s,h=5.5
 function drawEyes(time){if(!eyes.length)return;var RR=R*1.34,la=Math.sin(cur.lat*D2R),tilt=(la<0?-1:1)*Math.max(.16,Math.abs(la)),ez=Math.min(1.7,.7+.3*(R/R0)),N=eyes.length,rot=time*.00012;if(window._et0==null)window._et0=time;var te=time-window._et0;
  eyes.forEach(function(ey,i){var p=Math.max(0,Math.min(1,(te-(window.__argosBlinkMs||0)-i*85)/2800)),ee=1-Math.pow(1-p,3),inv=1-ee;ey.ee=ee;var th=i/N*6.2832+rot-inv*11,rr=RR*(1+inv*2.2),x=Math.cos(th)*rr,s=Math.sin(th);ey.sx=CX+x;ey.sy=CY+s*rr*tilt;ey.z=s;var inDisk=Math.hypot(ey.sx-CX,ey.sy-CY)<R*.985;ey.vis=!(s<0&&inDisk)});
  eyes.slice().sort(function(a,b){return a.z-b.z}).forEach(function(ey){if(!ey.vis)return;var sc=.8+.28*(ey.z+1)/2*1.0,ph=(time*.00028*(.7+(ey.i%5)*.11)+ey.i*1.7)%1,open=ey.f.ok?(ph>.955?Math.max(.08,Math.abs(ph-.9775)/.0225):1):.14;var sh=(ey.z<0?.55:1)*Math.min(1,ey.ee*1.6);if(ey.ee<=0)return;var pop=ey.ee<1?1+Math.sin(ey.ee*3.14159)*.6:1;if(ey.ee>=1&&ey.ee<1.0001){}drawEye(ey.sx,ey.sy,sc*ez*pop*(.35+.65*ey.ee)*(hover===ey?1.5:1),ey.ee<1?Math.max(open,ey.ee):open,ey.col,sh)})}
+document.addEventListener('click',function(e){if(e.target.closest('a,button'))return;var g=e.target.closest&&e.target.closest('[data-href]');if(g&&g.dataset.href)location.href=g.dataset.href});
 function frame(time){
  var k=reduce?1:.055;cur.z+=(tgt.z-cur.z)*k;cur.lat+=(tgt.lat-cur.lat)*k;var dl=((tgt.lon-cur.lon+540)%360)-180;cur.lon+=dl*k;
  var dtm=Math.min(60,time-(window._lt||time));window._lt=time;if(!QS.get('still')&&!drag&&!(paused&&window._sp)){tgt.lon+=dtm*(overview?.0045:.0012)}
@@ -313,10 +319,11 @@ var news=K["news_data.json"],dl=K["datalab.json"],st=K["stories.json"],sc=K["sto
 var rows=(news&&news.rows)||[],today=new Date(),r2="",l2="";
 // RIGHT: headlines, risk, hotspots, newest KEV, stories, alerts, data lab
 var L=rows.filter(function(r){return(r[1]==="Cyber"||r[1]==="Conflict"||r[1]==="Legal")&&r[0]}).sort(function(x,y){return x[0]<y[0]?1:x[0]>y[0]?-1:(y[9]||0)-(x[9]||0)}).slice(0,6);
-if(L.length)r2+=box("Latest headlines",L.map(function(r){var u=ok(r[6]);return'<a class="it" '+(u?'href="'+E(u)+'" target="_blank" rel="noopener"':'href="news.html"')+'><span class="tag2">'+E(r[1])+"</span>"+E(r[4])+"<small>"+E(r[0])+(r[3]?" · "+E(r[3]):"")+"</small></a>"}).join(""),["All news","news.html"]);
+var NI={"United States":"US","USA":"US"};if(cr&&cr.countries)cr.countries.forEach(function(c){NI[c.name]=c.iso});var hsh=function(n){return NI[n]?"hotsheet.html?c="+NI[n]:"conflicts.html"};
+ if(L.length)r2+=box("Latest headlines",L.map(function(r){var u=ok(r[6]);return'<a class="it" '+(u?'href="'+E(u)+'" target="_blank" rel="noopener"':'href="news.html"')+'><span class="tag2">'+E(r[1])+"</span>"+E(r[4])+"<small>"+E(r[0])+(r[3]?" · "+E(r[3]):"")+"</small></a>"}).join(""),["All news","news.html"]);
 if(cr&&cr.countries){var c=cr.countries.slice().sort(function(x,y){return y.total-x.total}).slice(0,6),mx=c[0]?c[0].total||1:1;r2+=box("Highest-risk countries",c.map(function(x){var d=x.d_total||0;return'<a class="rw" href="hotsheet.html?c='+E(x.iso)+'"><span class="nm">'+E(x.name)+"<small>7-day probability "+E(x.p7)+'%</small></span><span class="bar"><i style="width:'+Math.round(x.total/mx*100)+'%"></i></span><span class="v">'+x.total.toFixed(0)+'</span><span class="ch '+(d>0?"up":d<0?"dn":"")+'">'+(d>0?"+":"")+d.toFixed(1)+"</span></a>"}).join(""),["Country risk","country-risk.html"])}
-if(cf&&cf.r&&cf.c){var m={};cf.r.forEach(function(r){var n=cf.c[r[4]];if(n)m[n]=(m[n]||0)+1});var h=Object.keys(m).map(function(n){return[n,m[n]]}).sort(function(x,y){return y[1]-x[1]}).slice(0,6);if(h.length){var t0=h[0][1];r2+=box("Conflict hotspots",h.map(function(x){return'<a class="rw" href="conflicts.html"><span class="nm">'+E(x[0])+'</span><span class="bar"><i style="width:'+Math.round(x[1]/t0*100)+'%"></i></span><span class="v" style="width:34px">'+x[1]+"</span></a>"}).join(""),["Conflicts","conflicts.html"])}}
-if(kv&&kv.vulnerabilities){var K5=kv.vulnerabilities.slice().sort(function(x,y){return String(y.dateAdded).localeCompare(x.dateAdded)}).slice(0,5);r2+=box("Newest exploited vulnerabilities",K5.map(function(x){return'<a class="rw" href="vulns.html"><span class="nm">'+E(x.vendorProject)+" "+E(x.product)+"<small>"+E(x.cveID)+" · added "+E(x.dateAdded)+" · due "+E(x.dueDate)+"</small></span>"+(x.knownRansomwareCampaignUse=="Known"?'<span class="pill r">ransomware</span>':"")+"</a>"}).join(""),["All vulnerabilities","vulns.html"])}
+if(cf&&cf.r&&cf.c){var m={};cf.r.forEach(function(r){var n=cf.c[r[4]];if(n)m[n]=(m[n]||0)+1});var h=Object.keys(m).map(function(n){return[n,m[n]]}).sort(function(x,y){return y[1]-x[1]}).slice(0,6);if(h.length){var t0=h[0][1];r2+=box("Conflict hotspots",h.map(function(x){return'<a class="rw" href="'+hsh(x[0])+'"><span class="nm">'+E(x[0])+'</span><span class="bar"><i style="width:'+Math.round(x[1]/t0*100)+'%"></i></span><span class="v" style="width:34px">'+x[1]+"</span></a>"}).join(""),["Conflicts","conflicts.html"])}}
+if(kv&&kv.vulnerabilities){var K5=kv.vulnerabilities.slice().sort(function(x,y){return String(y.dateAdded).localeCompare(x.dateAdded)}).slice(0,5);r2+=box("Newest exploited vulnerabilities",K5.map(function(x){return'<a class="rw" href="vulns.html?q='+encodeURIComponent(x.cveID)+'"><span class="nm">'+E(x.vendorProject)+" "+E(x.product)+"<small>"+E(x.cveID)+" · added "+E(x.dateAdded)+" · due "+E(x.dueDate)+"</small></span>"+(x.knownRansomwareCampaignUse=="Known"?'<span class="pill r">ransomware</span>':"")+"</a>"}).join(""),["All vulnerabilities","vulns.html"])}
 if(st&&st.stories){var need=sc&&sc.uncovered!=null?sc.uncovered:0;r2+=box("Threat stories",st.stories.slice(0,5).map(function(x){return'<a class="rw" href="stories.html"><span class="nm">'+E(x.title)+"<small>"+E(x.topic)+" · "+E(x.status)+'</small></span><span class="pill '+(x.severity=="Critical"?"r":x.severity=="High"?"a":"")+'">'+E(x.severity)+"</span></a>"}).join("")+(need?'<a class="more" href="stories.html">'+need+" more signals flagged with no story yet &rarr;</a>":""),["All stories","stories.html"])}
 if(al&&al.alerts&&al.alerts.length)r2+=box("Active alerts",al.alerts.slice(0,5).map(function(x){return'<a class="rw" href="alerts.html"><span class="nm">'+E(x.title||x.msg||x.text||"Alert")+"</span></a>"}).join(""),["All alerts","alerts.html"]);
 if(dl&&dl.findings&&dl.findings.length){var Fd=dl.findings.filter(function(f){return f.adverse}).slice(0,3);r2+=box("Data Lab: biggest moves",Fd.map(function(f){return'<a class="it" href="datalab.html">'+E(f.label)+"<small>"+E(f.text.split(". ")[0])+"</small></a>"}).join(""),["Trends, overlays and forecasts","datalab.html"])}
@@ -337,4 +344,6 @@ $("lbody").innerHTML=l2});
 var cur=location.pathname.split("/").pop();document.querySelectorAll("#pnav a").forEach(function(x){if(x.getAttribute("href")===cur)x.className="on"});
 })();
 </script>
-</body></html>
+<script>(function(){var p=document.querySelector(".leye .lp"),tx=0,ty=0,cx=0,cy=0,last=0,idle=0;if(!p)return;
+addEventListener("pointermove",function(e){var s=p.ownerSVGElement.getBoundingClientRect(),dx=e.clientX-(s.left+s.width/2),dy=e.clientY-(s.top+s.height/2),m=Math.hypot(dx,dy)||1,k=Math.min(1,m/160);tx=dx/m*k;ty=dy/m*k;last=performance.now()},{passive:true});
+(function f(n){if(n-last>1800&&n>idle){tx=Math.random()*2-1;ty=(Math.random()*2-1)*.8;idle=n+900+Math.random()*1700}cx+=(tx-cx)*.14;cy+=(ty-cy)*.14;p.style.transform="translate("+(cx*3.4).toFixed(2)+"px,"+(cy*1.7).toFixed(2)+"px)";requestAnimationFrame(f)})(0)})();</script></body></html>

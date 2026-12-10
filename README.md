@@ -115,6 +115,8 @@ If your network blocks some of these hosts (for example a corporate proxy that i
 - `*.html`, `apple.css`, `argos.js` the site
 - `*.json` data snapshots
 
+A fuller map of the folder is in [docs/STRUCTURE.md](docs/STRUCTURE.md).
+
 ## Data sources and credits
 
 GDELT Project (daily event files, country-pair relations); GeoNames (city gazetteer, CC BY 4.0); USGS earthquake feeds and GDACS disaster alerts; CISA Known Exploited Vulnerabilities; FIRST EPSS; MITRE ATT&CK group names; World Bank WITS (trade, 2022); Natural Earth country shapes; NASA Blue Marble and Black Marble imagery; a US ALPR location list and a US foreign military bases list from public GitHub sources; conflict alerts from the War-Tracker free API; legal and regulatory items summarised from SEC, NYDFS, DOJ, FINRA and law-firm publications, each linking to its source.
@@ -128,6 +130,10 @@ Check each source's own terms before redistributing the data or the imagery. The
 - The free conflict source returns about one day per run, so history builds up slowly.
 - Alerts and notifications only work while the page is open.
 - Feeds you cannot reach stay empty or stale; check the Status page.
+
+## Security
+
+Found a security problem? Please report it privately; see [SECURITY.md](SECURITY.md).
 
 ## License
 

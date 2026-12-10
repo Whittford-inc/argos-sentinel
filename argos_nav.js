@@ -363,3 +363,22 @@ document.head.appendChild(s)}catch(_){}})();
 
 /* shared motion effects */
 (function(){if(window.__argosFx)return;var s=document.createElement("script");s.src="argos_fx.js";document.head.appendChild(s)})();
+
+/* an-center: on full-width compiled pages (map, by-country) keep the menu centred like the other pages */
+(function(){var s=document.createElement("style");s.id="an-center";s.textContent="header[data-brand] .anav{margin-left:auto;margin-right:auto}";document.head.appendChild(s)})();
+
+/* an-pill: the main menu is a glass pill, same look as the Pulse page menu */
+(function(){var s=document.createElement("style");s.id="an-pill";s.textContent=
+"header .anav{gap:4px;padding:5px;border-radius:99px;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);border:.5px solid rgba(60,60,67,.18)}"+
+"header .anav .an-t{font:500 12.5px -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;padding:6px 11px;min-height:0;border-radius:99px}"+
+"@media (prefers-color-scheme:dark){header .anav{background:rgba(18,22,32,.56);border:.5px solid rgba(255,255,255,.10)}"+
+"header .anav .an-t{color:rgba(235,240,255,.58)}header .anav .an-t:hover,header .anav .an-g.an-open>.an-t{color:#f2f4f8;background:rgba(255,255,255,.10)}"+
+"header .anav .an-t[aria-current],header .anav .an-g.an-cur>.an-t{color:#f2f4f8;background:rgba(255,255,255,.14)}}";
+document.head.appendChild(s)})();
+
+
+/* an-brand: bigger logo, and the menu truly centred (logo and an equal spacer share the free space) */
+(function(){var s=document.createElement("style");s.id="an-brand";s.textContent=
+"header .brand b{font-size:clamp(18px,2vw,25px)!important}header .brand .eyeo{width:1.1em}header[data-brand] h1{font-size:clamp(18px,2vw,25px)!important}"+
+"@media (min-width:900px){header>.brand,header[data-brand]>h1{flex:1 1 0;min-width:0}header>.anav{flex:0 0 auto;margin-left:0!important;margin-right:0!important;order:1}header::after{content:'';flex:1 1 0;order:2;min-width:0}}";
+document.head.appendChild(s)})();
