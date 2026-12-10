@@ -39,11 +39,14 @@ ef = jl("extra_feeds.json", {}).get("feeds", {}).get("easa_czib", {})
 for e in (ef.get("data") or []):
     try: d = dt.date.fromisoformat(e["d"])
     except Exception: continue
-    if (T - d).days > 150: continue
+    if e.get("st") == "Withdrawn": continue
+    if e.get("vu") and e["vu"] < today: continue
+    known = e.get("st") == "Active"
+    if not known and (T - d).days > 150: continue
     ic = name_iso(e["t"])
+    det = ("Active per EASA; revised " + e["d"] + (", valid until " + e["vu"] if e.get("vu") else "") + ". EASA tells EU airlines to avoid or take great care in this airspace.") if known else ("Issued or revised " + e["d"] + ". Status not confirmed: open the bulletin for its validity.")
     items.append({"tier": "official", "kind": "Airspace warning", "iso": ic, "country": names.get(ic, "") or e["t"].replace("Airspace of the ", "").replace("Airspace of ", ""),
-      "title": e["t"] + ": EASA conflict zone bulletin", "detail": "Issued or revised " + e["d"] + ". EASA tells EU airlines to avoid or take care in this airspace. The feed does not say whether a bulletin has since been withdrawn; open it for its validity date.",
-      "date": e["d"], "src": "EASA", "url": e["u"], "recent": (T - d).days <= 30})
+      "title": e["t"] + ": EASA conflict zone bulletin", "detail": det, "date": e["d"], "src": "EASA", "url": e["u"], "recent": (T - d).days <= 30})
 # 2. GPS interference (GPSJam)
 gps = jl("layers/map_gps.json", []); cnt = {}
 for r in gps:
