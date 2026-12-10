@@ -1,6 +1,6 @@
 {
  "source": "hslatman/awesome-threat-intelligence (Apache-2.0 list), reviewed 2026-12-09",
- "note": "Catalogued, not ingested. Availability and terms of each source were not re-checked; check before using. Argos adds no source marked commercial.",
+ "note": "Catalogued, not ingested. Availability and terms of each source were not re-checked; check before using. Argos adds no source marked commercial. Entries marked added 2026-12-09 come from docs/data_sources_all_time_2026-12-09.csv; only those marked 'in use' are fetched.",
  "sources": [
   {
    "name": "URLhaus",
@@ -667,6 +667,1276 @@
    "access": "mixed licences, see datasets.html",
    "use": "Baselines and telemetry",
    "status": "in use"
+  },
+  {
+   "name": "CISA cybersecurity advisories RSS",
+   "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml",
+   "group": "Vulnerabilities",
+   "what": "Public feed",
+   "access": "Open",
+   "use": "Security news headlines (cyber_rss.json)",
+   "status": "in use",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "CISA news RSS",
+   "url": "https://www.cisa.gov/news.xml",
+   "group": "Vulnerabilities",
+   "what": "Public feed",
+   "access": "Open",
+   "use": "Security news headlines (cyber_rss.json)",
+   "status": "in use",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "CVE Services API (CVE Program)",
+   "url": "https://cveawg.mitre.org/api/cve/",
+   "group": "Vulnerabilities",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "CVE credits for AI-identified tagging (secondary to the bulk list)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Exploit-DB files_exploits.csv (Exploit-DB project on GitLab)",
+   "url": "https://gitlab.com/exploit-database/exploitdb/-/raw/main/files_exploits.csv",
+   "group": "Vulnerabilities",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Exploitation Heuristics Page (public exploit-code signal)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "AI-finder attribution lists (AISLE, XBOW, ZeroPath, depthfirst, Hacktron AI, Bugflation Big Sleep tracker, CIRCL credits, Sonatype research, YFarmX register)",
+   "url": "https://aisle.com/",
+   "group": "Vulnerabilities",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Exploitation Heuristics Page (AI-identified CVE tagging, Likely tier)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Microsoft Security Response Center (MSRC) update guide",
+   "url": "https://msrc.microsoft.com/update-guide/",
+   "group": "Vulnerabilities",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email (cited CVE advisories)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Microsoft Tech Community (Exchange blog)",
+   "url": "https://techcommunity.microsoft.com/",
+   "group": "Vulnerabilities",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email (cited vendor posts)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "VulnCheck advisories",
+   "url": "https://www.vulncheck.com/advisories/",
+   "group": "Vulnerabilities",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email (cited advisory)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "ransomware.live (public victims dataset)",
+   "url": "https://data.ransomware.live/victims.json",
+   "group": "Ransomware",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Daily brief; consolidated email; Ransomware & Breaches Page; Threat Pressure Index; globe ransomware claims by country (counts only, unverified)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "BleepingComputer RSS",
+   "url": "https://www.bleepingcomputer.com/feed/",
+   "group": "Security news and research",
+   "what": "Public feed",
+   "access": "Open",
+   "use": "Security news headlines (cyber_rss.json)",
+   "status": "in use",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "The Hacker News (FeedBurner RSS)",
+   "url": "https://feeds.feedburner.com/TheHackersNews",
+   "group": "Security news and research",
+   "what": "Public feed",
+   "access": "Open",
+   "use": "Security news headlines (cyber_rss.json)",
+   "status": "in use",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "SecurityWeek (FeedBurner RSS)",
+   "url": "https://feeds.feedburner.com/securityweek",
+   "group": "Security news and research",
+   "what": "Public feed",
+   "access": "Open",
+   "use": "Security news headlines (cyber_rss.json)",
+   "status": "in use",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "The Record RSS",
+   "url": "https://therecord.media/feed",
+   "group": "Security news and research",
+   "what": "Public feed",
+   "access": "Open",
+   "use": "Security news headlines (cyber_rss.json)",
+   "status": "in use",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Dark Reading RSS",
+   "url": "https://www.darkreading.com/rss.xml",
+   "group": "Security news and research",
+   "what": "Public feed",
+   "access": "Open",
+   "use": "Security news headlines (cyber_rss.json)",
+   "status": "in use",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Krebs on Security RSS",
+   "url": "https://krebsonsecurity.com/feed/",
+   "group": "Security news and research",
+   "what": "Public feed",
+   "access": "Open",
+   "use": "Security news headlines (cyber_rss.json)",
+   "status": "in use",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Cisco Talos blog RSS",
+   "url": "https://blog.talosintelligence.com/rss/",
+   "group": "Security news and research",
+   "what": "Public feed",
+   "access": "Open",
+   "use": "Security news headlines (cyber_rss.json)",
+   "status": "in use",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Unit 42 (Palo Alto Networks) RSS",
+   "url": "https://unit42.paloaltonetworks.com/feed/",
+   "group": "Security news and research",
+   "what": "Public feed",
+   "access": "Open",
+   "use": "Security news headlines (cyber_rss.json)",
+   "status": "in use",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Microsoft Security blog RSS",
+   "url": "https://www.microsoft.com/en-us/security/blog/feed/",
+   "group": "Security news and research",
+   "what": "Public feed",
+   "access": "Open",
+   "use": "Security news headlines (cyber_rss.json)",
+   "status": "in use",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Google Threat Intelligence (FeedBurner RSS)",
+   "url": "https://feeds.feedburner.com/threatintelligence/pvexyqv7v0v",
+   "group": "Security news and research",
+   "what": "Public feed",
+   "access": "Open",
+   "use": "Security news headlines (cyber_rss.json)",
+   "status": "in use",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Kaspersky Securelist RSS",
+   "url": "https://securelist.com/feed/",
+   "group": "Security news and research",
+   "what": "Public feed",
+   "access": "Open",
+   "use": "Security news headlines (cyber_rss.json)",
+   "status": "in use",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "ESET WeLiveSecurity RSS",
+   "url": "https://www.welivesecurity.com/en/rss/feed/",
+   "group": "Security news and research",
+   "what": "Public feed",
+   "access": "Open",
+   "use": "Security news headlines (cyber_rss.json)",
+   "status": "in use",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Check Point Research RSS",
+   "url": "https://research.checkpoint.com/feed/",
+   "group": "Security news and research",
+   "what": "Public feed",
+   "access": "Open",
+   "use": "Security news headlines (cyber_rss.json)",
+   "status": "in use",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Recorded Future blog RSS",
+   "url": "https://www.recordedfuture.com/feed",
+   "group": "Security news and research",
+   "what": "Public feed",
+   "access": "Open",
+   "use": "Security news headlines (cyber_rss.json)",
+   "status": "in use",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "FBI IC3 public service announcements RSS",
+   "url": "https://www.ic3.gov/PSA/RSS",
+   "group": "Security news and research",
+   "what": "Public feed",
+   "access": "Open",
+   "use": "Security news headlines (cyber_rss.json)",
+   "status": "in use",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "FS-ISAC newsroom RSS",
+   "url": "https://www.fsisac.com/newsroom/rss.xml",
+   "group": "Security news and research",
+   "what": "Public feed",
+   "access": "Open",
+   "use": "Security news headlines (cyber_rss.json)",
+   "status": "in use",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Help Net Security",
+   "url": "https://www.helpnetsecurity.com/",
+   "group": "Security news and research",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email or daily brief (cited article)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "The Register",
+   "url": "https://www.theregister.com/",
+   "group": "Security news and research",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email or daily brief (cited article)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Cybersecurity News",
+   "url": "https://cybersecuritynews.com/",
+   "group": "Security news and research",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email or daily brief (cited article)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "SOCRadar blog",
+   "url": "https://socradar.io/",
+   "group": "Security news and research",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email or daily brief (cited article)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Bitsight blog",
+   "url": "https://www.bitsight.com/blog/",
+   "group": "Security news and research",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email or daily brief (cited article)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Aikido Security blog",
+   "url": "https://www.aikido.dev/blog/",
+   "group": "Security news and research",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email or daily brief (cited article)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Origotech",
+   "url": "https://origotech.dev/",
+   "group": "Security news and research",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email or daily brief (cited article)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Zimperium blog",
+   "url": "https://zimperium.com/",
+   "group": "Security news and research",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email or daily brief (cited article)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Gurucul research",
+   "url": "https://partner.gurucul.com/",
+   "group": "Security news and research",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email or daily brief (cited article)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Have I Been Pwned",
+   "url": "https://haveibeenpwned.com/",
+   "group": "Security news and research",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email or daily brief (cited article)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "ANY.RUN (cited via The Hacker News)",
+   "url": "https://any.run/",
+   "group": "Security news and research",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email or daily brief (cited article)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Wiz blog",
+   "url": "https://www.wiz.io/blog/",
+   "group": "Security news and research",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email or daily brief (cited article)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "New York State Department of Financial Services (NYDFS)",
+   "url": "https://www.dfs.ny.gov/",
+   "group": "Legal and regulatory",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email, legal news section (cited)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "UK government (GOV.UK)",
+   "url": "https://www.gov.uk/",
+   "group": "Legal and regulatory",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email, legal news section (cited)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "UK Information Commissioner's Office (ICO)",
+   "url": "https://ico.org.uk/",
+   "group": "Legal and regulatory",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email, legal news section (cited)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Office of the Australian Information Commissioner (OAIC)",
+   "url": "https://www.oaic.gov.au/",
+   "group": "Legal and regulatory",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email, legal news section (cited)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Australian Prudential Regulation Authority (APRA)",
+   "url": "https://www.apra.gov.au/",
+   "group": "Legal and regulatory",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email, legal news section (cited)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Monetary Authority of Singapore (MAS)",
+   "url": "https://www.mas.gov.sg/",
+   "group": "Legal and regulatory",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email, legal news section (cited)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "EBA (EU financial regulator)",
+   "url": "https://www.eba.europa.eu/",
+   "group": "Legal and regulatory",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email, legal news section (cited)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "European Commission (press corner and digital strategy)",
+   "url": "https://ec.europa.eu/commission/presscorner/",
+   "group": "Legal and regulatory",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email, legal news section (cited)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Irish Data Protection Commission",
+   "url": "https://www.dataprotection.ie/",
+   "group": "Legal and regulatory",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email, legal news section (cited)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "California Privacy Protection Agency",
+   "url": "https://privacy.ca.gov/",
+   "group": "Legal and regulatory",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email, legal news section (cited)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Canadian Centre for Cyber Security",
+   "url": "https://www.cyber.gc.ca/",
+   "group": "Legal and regulatory",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email, legal news section (cited)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Bloomberg Law",
+   "url": "https://news.bloomberglaw.com/",
+   "group": "Legal and regulatory",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email, legal news section (cited)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Law.com",
+   "url": "https://www.law.com/",
+   "group": "Legal and regulatory",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email, legal news section (cited)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Data Protection Report",
+   "url": "https://www.dataprotectionreport.com/",
+   "group": "Legal and regulatory",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email, legal news section (cited)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Amazon / AWS (What's New and security blog)",
+   "url": "https://aws.amazon.com/about-aws/whats-new/",
+   "group": "Tech news",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email, recent tech news section (cited)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Google (Cloud blog and blog)",
+   "url": "https://cloud.google.com/blog/",
+   "group": "Tech news",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email, recent tech news section (cited)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "InfoQ",
+   "url": "https://www.infoq.com/",
+   "group": "Tech news",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email, recent tech news section (cited)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Ars Technica",
+   "url": "https://arstechnica.com/",
+   "group": "Tech news",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email, recent tech news section (cited)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "CIO Dive",
+   "url": "https://www.ciodive.com/",
+   "group": "Tech news",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email, recent tech news section (cited)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Techzine",
+   "url": "https://www.techzine.eu/",
+   "group": "Tech news",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email, recent tech news section (cited)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "CloudNewsWired",
+   "url": "https://cloudnewswired.com/",
+   "group": "Tech news",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email, recent tech news section (cited)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Hugging Face blog",
+   "url": "https://huggingface.co/blog/",
+   "group": "Tech news",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email, recent tech news section (cited)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "CNBC Top News RSS",
+   "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=100003114",
+   "group": "Business and world news",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe news ticker",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "BBC Business RSS",
+   "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+   "group": "Business and world news",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe markets and policy news panel",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "The Guardian Business RSS",
+   "url": "https://www.theguardian.com/business/rss",
+   "group": "Business and world news",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe markets and policy news panel",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "MarketWatch top stories RSS",
+   "url": "https://feeds.marketwatch.com/marketwatch/topstories/",
+   "group": "Business and world news",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe markets and policy news panel",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Fortune RSS",
+   "url": "https://fortune.com/feed/",
+   "group": "Business and world news",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe markets and policy news panel",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Business Insider RSS",
+   "url": "https://feeds.businessinsider.com/custom/all",
+   "group": "Business and world news",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe markets and policy news panel",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Reuters",
+   "url": "https://www.reuters.com/",
+   "group": "Business and world news",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email (cited article)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "The Straits Times",
+   "url": "https://www.straitstimes.com/",
+   "group": "Business and world news",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email (cited article)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Yonhap News Agency",
+   "url": "https://en.yna.co.kr/",
+   "group": "Business and world news",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email (cited article)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Money Today (mt.co.kr)",
+   "url": "https://www.mt.co.kr/",
+   "group": "Business and world news",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email (cited article)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Caixin Global",
+   "url": "https://www.caixinglobal.com/",
+   "group": "Business and world news",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email (cited article)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "The Chosun Daily",
+   "url": "https://www.chosun.com/",
+   "group": "Business and world news",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email (cited article)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Euronext news",
+   "url": "https://live.euronext.com/",
+   "group": "Business and world news",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email (cited article)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Finance Magnates",
+   "url": "https://www.financemagnates.com/",
+   "group": "Business and world news",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email (cited article)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Hindustan Times",
+   "url": "https://www.hindustantimes.com/",
+   "group": "Business and world news",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email (cited article)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "ET Now",
+   "url": "https://www.etnownews.com/",
+   "group": "Business and world news",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email (cited article)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Calcalist Tech",
+   "url": "https://www.calcalistech.com/",
+   "group": "Business and world news",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email (cited article)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Atlanta Journal-Constitution",
+   "url": "https://www.ajc.com/",
+   "group": "Business and world news",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email (cited article)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "7NEWS Australia",
+   "url": "https://7news.com.au/",
+   "group": "Business and world news",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email (cited article)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Mediaweek Australia",
+   "url": "https://www.mediaweek.com.au/",
+   "group": "Business and world news",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email (cited article)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Olhar Digital",
+   "url": "https://olhardigital.com.br/",
+   "group": "Business and world news",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email (cited article)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Mercado Livre newsroom",
+   "url": "https://news.mercadolivre.com/",
+   "group": "Business and world news",
+   "what": "Cited publication, not ingested",
+   "access": "Open",
+   "use": "Consolidated email (cited article)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "NASA EONET (Earth Observatory Natural Event Tracker)",
+   "url": "https://eonet.gsfc.nasa.gov/api/v3/events",
+   "group": "Geopolitical and physical",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe natural events layer",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "NASA FIRMS VIIRS active fire (NOAA-20, 24h)",
+   "url": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_Global_24h.csv",
+   "group": "Geopolitical and physical",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe active fire clusters layer",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "U.S. State Department travel advisories (Consular Affairs API)",
+   "url": "https://cadataapi.state.gov/api/TravelAdvisories",
+   "group": "Geopolitical and physical",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe travel advisory choropleth",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "CDC Travelers' Health notices RSS",
+   "url": "https://wwwnc.cdc.gov/travel/rss/notices.xml",
+   "group": "Geopolitical and physical",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe travel health notices layer",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "NetBlocks RSS",
+   "url": "https://netblocks.org/feed",
+   "group": "Geopolitical and physical",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe internet disruption reports layer",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "OONI aggregation API",
+   "url": "https://api.ooni.io/api/v1/aggregation",
+   "group": "Geopolitical and physical",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe internet censorship anomalies layer",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Polymarket (gamma API, geopolitics events)",
+   "url": "https://gamma-api.polymarket.com/events?tag_slug=geopolitics",
+   "group": "Geopolitical and physical",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe prediction-markets panel",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "NOAA National Hurricane Center (CurrentStorms and forecast track/cone KMZ)",
+   "url": "https://www.nhc.noaa.gov/CurrentStorms.json",
+   "group": "Weather and disaster",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe tropical cyclones and forecast tracks layers",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "NASA GIBS IMERG precipitation rate (30 min)",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi",
+   "group": "Weather and disaster",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe precipitation layer",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "MeteoAlarm (EUMETNET) legacy Atom feeds",
+   "url": "https://feeds.meteoalarm.org/feeds/",
+   "group": "Weather and disaster",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe MeteoAlarm severe weather warnings layer (Europe)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "CelesTrak GP data via ReTLEctor cache (active satellite catalog)",
+   "url": "https://retlector.eu/active/json",
+   "group": "Satellites and aircraft",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe satellites layer (all active objects, SGP4 in browser)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Orbicentral GP API (CelesTrak-format secondary)",
+   "url": "https://www.orbicentral.net/gp.php?GROUP=active&FORMAT=json",
+   "group": "Satellites and aircraft",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe satellites layer (secondary)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "SatNOGS DB (TLE and satellite API)",
+   "url": "https://db.satnogs.org/api/tle/?format=json",
+   "group": "Satellites and aircraft",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Early satellite element fetch (map/sat/fetch_sat.sh)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "TLE API (tle.ivanstanojevic.me)",
+   "url": "https://tle.ivanstanojevic.me/api/tle",
+   "group": "Satellites and aircraft",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Early satellite element fetch (map/sat/fetch_sat.sh)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "CelesTrak direct (celestrak.org / celestrak.com)",
+   "url": "https://celestrak.org/NORAD/elements/gp.php",
+   "group": "Satellites and aircraft",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Satellite elements",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "adsb.lol (public ADS-B)",
+   "url": "https://api.adsb.lol/v2/mil",
+   "group": "Satellites and aircraft",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe military aircraft layer; civil aviation layers",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "adsb.fi open data (public ADS-B)",
+   "url": "https://opendata.adsb.fi/api/v2/",
+   "group": "Satellites and aircraft",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe military aircraft layer; civil aviation supplement",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "adsbdb public API (callsign route and airline)",
+   "url": "https://api.adsbdb.com/v0/callsign/",
+   "group": "Satellites and aircraft",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe flight labels and flight panel (airline, route)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "OurAirports airports.csv",
+   "url": "https://davidmegginson.github.io/ourairports-data/airports.csv",
+   "group": "Satellites and aircraft",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe flight route city names; FAA airport layer placement",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "NASA GIBS Blue Marble and VIIRS Black Marble (WMS)",
+   "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi",
+   "group": "Imagery and basemap",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe base maps (Day and night, Blue Marble, Night lights)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "World Bank Open Data API (indicators incl. UNODC homicide rate, battle-related deaths)",
+   "url": "https://api.worldbank.org/v2/country/all/indicator/",
+   "group": "Economic and country reference",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe country dossier (30-year economic trends, reserves) and Crime tab",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "V-Dem democracy and human rights indices via Our World in Data",
+   "url": "https://ourworldindata.org/grapher/electoral-democracy-index.csv",
+   "group": "Economic and country reference",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe country dossier, Political tab and choropleth",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "UN World Population Prospects via Our World in Data",
+   "url": "https://ourworldindata.org/grapher/population-with-un-projections.csv",
+   "group": "Economic and country reference",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe country dossier, population and UN 2050 projection",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Energy Institute Statistical Review via Our World in Data (oil and gas proved reserves)",
+   "url": "https://ourworldindata.org/grapher/oil-proved-reserves.csv",
+   "group": "Economic and country reference",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe country dossier, Reserves tab",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "USDA FAS Production, Supply and Distribution (PSD)",
+   "url": "https://apps.fas.usda.gov/psdonline/downloads/psd_alldata_csv.zip",
+   "group": "Economic and country reference",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe country dossier, food ending stocks",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "USGS Mineral Commodity Summaries 2026 (ScienceBase data release)",
+   "url": "https://www.sciencebase.gov/catalog/file/get/696a75d5d4be0228872d3bf8",
+   "group": "Economic and country reference",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe country dossier, critical minerals",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Federal Reserve RSS (press releases, speeches)",
+   "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+   "group": "Economic and country reference",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe monetary-authority and policy releases panel",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "ECB press RSS",
+   "url": "https://www.ecb.europa.eu/rss/press.html",
+   "group": "Economic and country reference",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe monetary-authority and policy releases panel",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "BoE RSS (news, speeches)",
+   "url": "https://www.bankofengland.co.uk/rss/news",
+   "group": "Economic and country reference",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe monetary-authority and policy releases panel",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "BoJ RSS (what's new)",
+   "url": "https://www.boj.or.jp/en/rss/whatsnew.xml",
+   "group": "Economic and country reference",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe monetary-authority and policy releases panel",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "FBI Wanted API",
+   "url": "https://api.fbi.gov/wanted/v1/list",
+   "group": "Sanctions, wanted and crime",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe Wanted layer and country dossier Wanted tab (official lists, country level)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "EU Most Wanted (Europol / ENFAST)",
+   "url": "https://eumostwanted.eu/",
+   "group": "Sanctions, wanted and crime",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe Wanted layer and dossier Wanted tab",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "US Treasury OFAC Specially Designated Nationals list and address file",
+   "url": "https://www.treasury.gov/ofac/downloads/sdn.csv",
+   "group": "Sanctions, wanted and crime",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe designated groups and sanctioned entities layers; dossier Crime tab",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "UN Security Council Consolidated List (XML)",
+   "url": "https://scsanctions.un.org/resources/xml/en/consolidated.xml",
+   "group": "Sanctions, wanted and crime",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe sanctioned entities layer; dossier sanctions section",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Global Organized Crime Index 2025 (GI-TOC)",
+   "url": "https://ocindex.net/assets/downloads/global_oc_index.xlsx",
+   "group": "Sanctions, wanted and crime",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe dossier Crime tab and organized crime choropleth",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Wikidata Query Service (criminal organizations, heads of government)",
+   "url": "https://query.wikidata.org/sparql",
+   "group": "Sanctions, wanted and crime",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe dossier Crime and Political tabs",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "US Department of Justice press releases RSS",
+   "url": "https://www.justice.gov/news/rss?type=press_release&m=1",
+   "group": "Sanctions, wanted and crime",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe dossier Crime tab official headlines; country news archive (cached feed)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Europol RSS",
+   "url": "https://www.europol.europa.eu/rss.xml",
+   "group": "Sanctions, wanted and crime",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe dossier Crime tab official headlines; country news archive (cached feed)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "FBI top stories RSS",
+   "url": "https://www.fbi.gov/feeds/fbi-top-stories/rss.xml",
+   "group": "Sanctions, wanted and crime",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe dossier Crime tab official headlines; country news archive (cached feed)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "OpenStreetMap via Overpass API mirror (maps.mail.ru)",
+   "url": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+   "group": "Infrastructure and cameras",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe surveillance cameras layer (metros); military bases layer",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "TeleGeography Submarine Cable Map API (landing points and routes)",
+   "url": "https://www.submarinecablemap.com/api/v3/",
+   "group": "Infrastructure and cameras",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe submarine cable landing points and routes layers",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "FAA NAS Status (airport delays and closures)",
+   "url": "https://nasstatus.faa.gov/api/airport-status-information",
+   "group": "Infrastructure and cameras",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Globe FAA airport delays and closures layer (US)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Internet Cyber Health Index (ICHI)",
+   "url": "https://ichi.global/",
+   "group": "Linked references",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Index Sites Page (outbound links and descriptions only, no data ingested)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "DefenceLevel Index",
+   "url": "https://defencelevel.com/index",
+   "group": "Linked references",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Index Sites Page (outbound links and descriptions only, no data ingested)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "CIS / MS-ISAC cybersecurity alert level",
+   "url": "https://www.cisecurity.org/cybersecurity-threats",
+   "group": "Linked references",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Index Sites Page (outbound links and descriptions only, no data ingested)",
+   "status": "catalogued",
+   "added": "2026-12-09"
+  },
+  {
+   "name": "Live attack maps (Check Point, Kaspersky, Radware, FortiGuard, Cloudflare Radar, NETSCOUT, Digital Attack Map, Imperva)",
+   "url": "https://threatmap.checkpoint.com/",
+   "group": "Linked references",
+   "what": "Listed from the 2026-12-09 source list",
+   "access": "Open",
+   "use": "Index Sites Page (outbound links and descriptions only, no data ingested)",
+   "status": "catalogued",
+   "added": "2026-12-09"
   }
  ],
  "excluded": [
@@ -701,6 +1971,58 @@
   {
    "name": "Facebook ThreatExchange, Blueliv, PassiveTotal/RiskIQ community, VirusBay, ThreatCrowd, Malware Domain List, MalwareDomains.com, Scumblr, Malstrom",
    "why": "Listed in the awesome list but not verified as still available; skipped until checked"
+  },
+  {
+   "name": "abuse.ch ThreatFox",
+   "why": "Needs an account key; Argos uses keyless sources only"
+  },
+  {
+   "name": "abuse.ch MalwareBazaar",
+   "why": "Needs an account key; Argos uses keyless sources only"
+  },
+  {
+   "name": "abuse.ch URLhaus",
+   "why": "Needs an account key; Argos uses keyless sources only"
+  },
+  {
+   "name": "crt.sh (certificate transparency search)",
+   "why": "robots.txt disallows automated access"
+  },
+  {
+   "name": "CrowdStrike blog RSS",
+   "why": "Retired from the source list on 2026-12-09"
+  },
+  {
+   "name": "SentinelOne Labs RSS",
+   "why": "Retired from the source list on 2026-12-09"
+  },
+  {
+   "name": "The DFIR Report RSS",
+   "why": "Retired from the source list on 2026-12-09"
+  },
+  {
+   "name": "Proofpoint newsroom feed",
+   "why": "Retired from the source list on 2026-12-09"
+  },
+  {
+   "name": "ReliefWeb (UN OCHA) RSS feeds",
+   "why": "robots.txt disallows automated access"
+  },
+  {
+   "name": "Joint Typhoon Warning Center (public RSS and warning text)",
+   "why": "robots.txt returned 403, treated as unavailable"
+  },
+  {
+   "name": "airplanes.live (public ADS-B)",
+   "why": "Returned HTTP 403 (access denied) to automated requests"
+  },
+  {
+   "name": "IMF DataMapper API",
+   "why": "Returned HTTP 403 (access denied) to automated requests"
+  },
+  {
+   "name": "INTERPOL Red Notices (public site)",
+   "why": "Returned HTTP 403 (access denied) to automated requests"
   }
  ]
 }

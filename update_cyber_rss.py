@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Security news and advisory headlines -> cyber_rss.json (headline, link, source, date only; full articles stay on the publishers' sites).
+Keyless public RSS/Atom feeds from the 2026-12-09 source list (docs/data_sources_all_time_2026-12-09.csv). Standard library only.
+Fetches at most once every 55 minutes; a failing feed is skipped, its health is recorded, and the last good items are kept."""
+import json, os, time, re, urllib.request, datetime as dt
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
+H = os.path.dirname(os.path.abspath(__file__)); P = lambda f: os.path.join(H, f)
+OUT = P("cyber_rss.json")
+FEEDS = [("CISA advisories", "https://www.cisa.gov/cybersecurity-advisories/all.xml"), ("CISA news", "https://www.cisa.gov/news.xml"),
+ ("BleepingComputer", "https://www.bleepingcomputer.com/feed/"), ("The Hacker News", "https://feeds.feedburner.com/TheHackersNews"),
+ ("SecurityWeek", "https://feeds.feedburner.com/securityweek"), ("The Record", "https://therecord.media/feed"),
+ ("Dark Reading", "https://www.darkreading.com/rss.xml"), ("Krebs on Security", "https://krebsonsecurity.com/feed/"),
+ ("Cisco Talos", "https://blog.talosintelligence.com/rss/"), ("Unit 42", "https://unit42.paloaltonetworks.com/feed/"),
+ ("Microsoft Security blog", "https://www.microsoft.com/en-us/security/blog/feed/"), ("Google Threat Intelligence", "https://feeds.feedburner.com/threatintelligence/pvexyqv7v0v"),
+ ("Securelist", "https://securelist.com/feed/"), ("ESET WeLiveSecurity", "https://www.welivesecurity.com/en/rss/feed/"),
+ ("Check Point Research", "https://research.checkpoint.com/feed/"), ("Recorded Future", "https://www.recordedfuture.com/feed"),
+ ("FBI IC3 PSAs", "https://www.ic3.gov/PSA/RSS"), ("FS-ISAC newsroom", "https://www.fsisac.com/newsroom/rss.xml")]
+try:
+    if time.time() - os.path.getmtime(OUT) < 55 * 60:
+        print("cyber rss: fresh (< 55 min old), skipped"); raise SystemExit(0)
+except OSError:
+    pass
+UA = {"User-Agent": "ArgosSentinel/1.0 (personal, open-source; +https://github.com/Whittford-inc/argos-sentinel)", "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml"}
+ln = lambda e: e.tag.split("}")[-1]
+def txt(e, n):
+    for c in e:
+        if ln(c) == n: return (c.text or "").strip()
+    return ""
+def link(e):
+    for c in e:
+        if ln(c) == "link":
+            if c.text and c.text.strip().startswith("http"): return c.text.strip()
+            if c.get("href", "").startswith("http") and c.get("rel", "alternate") == "alternate": return c.get("href")
+    return ""
+def when(e):
+    for n in ("pubDate", "published", "updated", "date"):
+        v = txt(e, n)
+        if not v: continue
+        try: return parsedate_to_datetime(v).astimezone(dt.timezone.utc)
+        except Exception: pass
+        try: return dt.datetime.fromisoformat(v.replace("Z", "+00:00")).astimezone(dt.timezone.utc)
+        except Exception: pass
+    return None
+old = {}
+try: old = json.load(open(OUT, encoding="utf-8"))
+except Exception: pass
+items, health = [], {}
+for name, u in FEEDS:
+    try:
+        with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=25) as r:
+            root = ET.fromstring(r.read())
+        n = 0
+        for e in root.iter():
+            if ln(e) not in ("item", "entry"): continue
+            t = re.sub(r"\s+", " ", txt(e, "title")); l = link(e); d = when(e)
+            if not t or not l or not d: continue
+            items.append({"t": t[:180], "u": l, "s": name, "d": d.strftime("%Y-%m-%dT%H:%MZ")}); n += 1
+        health[name] = {"ok": n > 0, "n": n}
+    except Exception as ex:
+        health[name] = {"ok": False, "n": 0, "err": str(ex)[:60]}
+now = dt.datetime.now(dt.timezone.utc); stamp = now.strftime("%Y-%m-%dT%H:%MZ")
+for name, hh in health.items():
+    hh["last_ok"] = stamp if hh["ok"] else ((old.get("feeds") or {}).get(name) or {}).get("last_ok", "")
+items += [x for x in (old.get("items") or []) if x.get("s") in {n for n, _ in FEEDS}]   # keep the last good copy of every feed
+cut = (now - dt.timedelta(days=30)).strftime("%Y-%m-%dT%H:%MZ")
+seen, out = set(), []
+for x in sorted(items, key=lambda x: x["d"], reverse=True):
+    k = x["u"].split("?")[0].rstrip("/")
+    if k in seen or x["d"] < cut or x["d"] > stamp: continue
+    seen.add(k); out.append(x)
+if not out: raise SystemExit("cyber rss: nothing fetched, kept the last copy")
+data = {"asof": stamp, "feeds": health, "items": out[:400]}
+tmp = OUT + ".tmp"; json.dump(data, open(tmp, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); os.replace(tmp, OUT)
+print("cyber rss: %d items from %d/%d feeds" % (len(data["items"]), sum(1 for h in health.values() if h["ok"]), len(FEEDS)))
