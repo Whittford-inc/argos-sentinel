@@ -451,4 +451,5 @@ addEventListener("pointermove",function(e){var s=p.ownerSVGElement.getBoundingCl
 draw(null);load();setInterval(function(){draw(cache)},600000);setInterval(load,3600000);
 })();
 </script>
-<script src="argos_dodge.js"></script></body></html>
+<script src="argos_dodge.js"></script><div id="ld" role="status" aria-live="polite" style="position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:30;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:99px;background:rgba(28,28,30,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#f5f5f7;font:500 14px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;pointer-events:none"><i style="width:14px;height:14px;border:2px solid rgba(255,255,255,.25);border-top-color:#0A84FF;border-radius:50%;animation:ldspin .8s linear infinite"></i>Loading live data…</div><style>@keyframes ldspin{to{transform:rotate(360deg)}}</style><script>(function(){var n=0,t=setInterval(function(){var l=document.querySelector(".left"),ok=l&&l.children.length>0&&document.querySelector("canvas#gl");if(ok||++n>80){clearInterval(t);var e=document.getElementById("ld");if(e)e.remove()}},300)})()</script>
+</body></html>

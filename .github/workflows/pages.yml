@@ -25,6 +25,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Bring back accumulated history (needed by What's new)
+        run: |
+          git fetch --depth=1 origin data && git checkout FETCH_HEAD -- history.json conflicts_history.json || echo "no history yet"
+
       - name: Assemble site
         run: |
           mkdir _site
