@@ -22,26 +22,29 @@
 <script>
 const D=__DATA__;
 const $=i=>document.getElementById(i),h=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const enc=encodeURIComponent,IS=D.iso||{};
+const cl=n=>{n=String(n);const i=IS[n]||IS[n.split(",").pop().trim()];return i?`hotsheet.html?c=${i}`:`conflicts.html`};
+const A=(u,x,x2)=>`<a href="${u}"${/^http/.test(u)?' target="_blank" rel="noopener"':''}>${x}</a>`;
 const dstr=new Date(D.date+"T12:00:00").toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
 $("dt").textContent=dstr+" · cyber data through "+D.maxd;
 const nz=Math.round((D.n7/D.avg-1)*100),tempo=D.n7>D.avg*1.2?"above":D.n7<D.avg*.8?"below":"in line with";
 const tp=D.rg[0],pct=Math.round(tp[1]/D.n*100),topT=D.ty[0][0],f0=D.fl[0];
 const B=[
-`<b>Cyber:</b> ${D.n7} vulnerabilities were added to CISA's exploited list in the last 7 days, ${tempo} the 90-day weekly average of ${D.avg}. ${D.due3} have federal fix deadlines within 3 days.`,
-`<b>Ransomware:</b> ${D.rans} of the ${D.n30} flaws added in the last 30 days ${D.rans==1?"is":"are"} confirmed in ransomware campaigns.`,
-`<b>Conflict:</b> ${D.n} geolocated events in the latest snapshot; ${pct}% are in ${tp[0]}. The most common type is ${topT.toLowerCase()}s.`,
-`<b>Trade:</b> the largest goods flow in the dataset is ${h(f0[0])} to ${h(f0[1])}, about US$${Math.round(f0[2])} billion in 2022.`];
+`<b>Cyber:</b> ${D.n7} vulnerabilities were added to CISA's <a href="vulns.html">exploited list</a> in the last 7 days, ${tempo} the 90-day weekly average of ${D.avg}. ${D.due3} have <a href="vulns.html">federal fix deadlines</a> within 3 days.`,
+`<b><a href="ransomware.html">Ransomware</a>:</b> ${D.rans} of the ${D.n30} flaws added in the last 30 days ${D.rans==1?"is":"are"} <a href="vulns.html?q=ransomware">confirmed in ransomware campaigns</a>.`,
+`<b><a href="conflicts.html">Conflict</a>:</b> ${D.n} geolocated events in the latest snapshot; ${pct}% are in <a href="${cl(tp[0])}">${h(tp[0])}</a>. The most common type is ${topT.toLowerCase()}s.`,
+`<b><a href="globe.html">Trade</a>:</b> the largest goods flow in the dataset is ${h(f0[0])} to ${h(f0[1])}, about US$${Math.round(f0[2])} billion in 2022.`];
 $("nw").innerHTML=B.map(x=>`<li>${x}</li>`).join("");
-$("kp").innerHTML=[[D.n7,"exploited flaws added, 7 days",D.n7>D.avg*1.2?"up":""],[D.rans,"ransomware-linked, last 30 days",D.rans?"up":"ok"],[D.due3,"fix deadlines within 3 days",D.due3?"up":"ok"],[D.n,"conflict events in snapshot",""]].map(([n,l,c])=>`<div class="kp"><div class="n ${c}">${n}</div><div class="l">${l}</div></div>`).join("");
-$("wl").innerHTML=D.watch.map(v=>`<div class="v"><b>${h(v[1])} ${h(v[2])}</b>${v[5]?'<span class="tag rw">ransomware</span>':""}${v[6]!=null?`<span class="tag">EPSS ${v[6]}%</span>`:""}<span class="m"> ${v[0]} · added ${v[3]} · due ${v[4]}</span><p>${h(v[7])}</p></div>`).join("");
-const bars=(a,col,fmt)=>{const m=a[0][1];return a.map(([k,v])=>`<div class="row"><span>${h(k)}</span><span class="m">${fmt?fmt(v):v}</span></div><div class="bar" style="width:${v/m*100}%;background:${col}"></div>`).join("")};
+$("kp").innerHTML=[[D.n7,"exploited flaws added, 7 days",D.n7>D.avg*1.2?"up":""],[D.rans,"ransomware-linked, last 30 days",D.rans?"up":"ok"],[D.due3,"fix deadlines within 3 days",D.due3?"up":"ok"],[D.n,"conflict events in snapshot",""]].map(([n,l,c],i)=>`<a class="kp" style="text-decoration:none;color:inherit;display:block" href="${["vulns.html","vulns.html?q=ransomware","vulns.html","conflicts.html"][i]}"><div class="n ${c}">${n}</div><div class="l">${l}</div></a>`).join("");
+$("wl").innerHTML=D.watch.map(v=>`<div class="v"><b><a href="vulns.html?q=${enc(v[0])}">${h(v[1])} ${h(v[2])}</a></b>${v[5]?'<span class="tag rw">ransomware</span>':""}${v[6]!=null?`<span class="tag">EPSS ${v[6]}%</span>`:""}<span class="m"> <a href="https://nvd.nist.gov/vuln/detail/${v[0]}" target="_blank" rel="noopener">${v[0]}</a> · added ${v[3]} · due ${v[4]}</span><p>${h(v[7])}</p></div>`).join("");
+const bars=(a,col,fmt,lk)=>{const m=a[0][1];return a.map(([k,v])=>`<div class="row"><span>${lk?`<a href="${lk(k)}">${h(k)}</a>`:h(k)}</span><span class="m">${fmt?fmt(v):v}</span></div><div class="bar" style="width:${v/m*100}%;background:${col}"></div>`).join("")};
 const s=new Date(D.span[0]*6e4),e=new Date(D.span[1]*6e4);
 $("cs").textContent=`${D.n} events, ${s.toISOString().slice(5,16).replace("T"," ")} to ${e.toISOString().slice(5,16).replace("T"," ")} UTC`;
-$("rg").innerHTML=bars(D.rg,"var(--red)");$("pl").innerHTML=bars(D.places,"var(--teal)");
-$("vd").innerHTML=bars(D.vend,"var(--green)");$("fl").innerHTML=bars(D.fl.map(f=>[f[0]+" → "+f[1],f[2]]),"var(--teal)",v=>"$"+Math.round(v)+"B");
+$("rg").innerHTML=bars(D.rg,"var(--red)",0,cl);$("pl").innerHTML=bars(D.places,"var(--teal)",0,k=>cl(k));
+$("vd").innerHTML=bars(D.vend,"var(--green)",0,k=>"vulns.html?q="+enc(k));$("fl").innerHTML=bars(D.fl.map(f=>[f[0]+" → "+f[1],f[2]]),"var(--teal)",v=>"$"+Math.round(v)+"B",k=>"globe.html");
 // what changed since last visit
 try{const last=localStorage.getItem("argos_seen"),now=D.recent.map(r=>r[0]);const seen=last?JSON.parse(last):null;
- if(seen){const nw=D.recent.filter(r=>!seen.includes(r[0]));$("chg").hidden=false;$("chg").innerHTML=`<h2>Changed since your last visit</h2>`+(nw.length?nw.slice(0,8).map(r=>`<div class="row"><span>${h(r[1])} ${h(r[2])} <span class="m">${r[0]}</span></span><span class="m">${r[3]}</span></div>`).join(""):'<span class="m">No new exploited vulnerabilities since you were last here.</span>')}
+ if(seen){const nw=D.recent.filter(r=>!seen.includes(r[0]));$("chg").hidden=false;$("chg").innerHTML=`<h2>Changed since your last visit</h2>`+(nw.length?nw.slice(0,8).map(r=>`<div class="row"><span><a href="vulns.html?q=${enc(r[0])}">${h(r[1])} ${h(r[2])}</a> <span class="m">${r[0]}</span></span><span class="m">${r[3]}</span></div>`).join(""):'<span class="m">No new exploited vulnerabilities since you were last here.</span>')}
  localStorage.setItem("argos_seen",JSON.stringify(now))}catch(_){}
 // copy + print
 const plain=()=>"ARGOS SENTINEL DAILY BRIEF — "+dstr+"\n\n"+B.map(x=>"• "+x.replace(/<[^>]+>/g,"")).join("\n")+"\n\nWATCH LIST\n"+D.watch.map(v=>`- ${v[0]} ${v[1]} ${v[2]}${v[5]?" [ransomware]":""} (due ${v[4]})`).join("\n")+"\n\nSources: CISA KEV, FIRST EPSS, War-Tracker, World Bank WITS.";

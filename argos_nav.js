@@ -352,3 +352,14 @@
   document.addEventListener("DOMContentLoaded", function () { setH(); setTimeout(setH, 400); setTimeout(setH, 1500); });
   setInterval(setH, 2000);
 })();
+
+/* Logo eye swirls in on every page load (skipped when the visitor prefers reduced motion). */
+(function(){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var s=document.createElement("style");s.id="argos-swirl";
+s.textContent="@keyframes argosSwirl{0%{transform:rotate(-540deg) translateX(46px) scale(.1);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}@keyframes argosOrbit{to{transform:rotate(360deg)}}.brand .eyeo{animation:argosSwirl 1.5s cubic-bezier(.16,.84,.3,1) 1.1s both;transform-origin:50% 50%;transform-box:fill-box}.brand:hover .eyeo{animation:argosOrbit 1.2s linear infinite}";
+document.head.appendChild(s)}catch(_){}})();
+
+/* site-wide blink on load */
+(function(){if(window.__argosBlink)return;var s=document.createElement("script");s.src="argos_blink.js";document.head.appendChild(s)})();
+
+/* shared motion effects */
+(function(){if(window.__argosFx)return;var s=document.createElement("script");s.src="argos_fx.js";document.head.appendChild(s)})();

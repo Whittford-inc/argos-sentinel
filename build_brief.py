@@ -46,6 +46,12 @@ data=dict(date=today.isoformat(),n7=len(r7),n30=len(r30),avg=round(len(r90)/90*7
  watch=[row(v) for v in watch],recent=[row(v)[:6] for v in recent[:40]],vend=vend,rg=rg.most_common(),ty=ty.most_common(5),n=len(cf["r"]),
  span=[min(ts)+off,max(ts)+off],places=places,fl=fl,groups=len(A),idx=idx,maxd=max(v["dateAdded"] for v in k),kevy=kevy,vendors=vendors,
  cf={"t":cf["t"],"c":cf["c"],"r":cf["r"],"off":off},actors=[[a[0],a[1][:6]] for a in A],tc={c:[x[2]] for c,x in tr["c"].items()},tx={a:[x["t"],x["p"][:5]] for a,x in tr["x"].items()})
+try:
+    _cr=json.load(open(P("country_risk.json"),encoding="utf-8"))["countries"]
+    data["iso"]={c["name"]:c["iso"] for c in _cr}
+    for _a,_b in (("United States","US"),("USA","US"),("UK","GB"),("Palestine","PS"),("Russia","RU"),("Türkiye","TR"),("Turkey","TR")):
+        data["iso"].setdefault(_a,_b)
+except Exception:data["iso"]={}
 tpl=open(P("brief_tpl.html"),encoding="utf-8").read()
 html=tpl.replace("__DATA__",json.dumps(data,separators=(",",":")).replace("</","<\\/"))
 open(P("brief.html"),"w",encoding="utf-8").write(html)

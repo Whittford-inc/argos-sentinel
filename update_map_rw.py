@@ -30,7 +30,7 @@ for iso, n in cnt.most_common():
     new.append(p)
 if len(new) < 0.6 * len(old): print("map rw: only %d of %d countries have data yet (backfill pending); layer left as is" % (len(new), len(old))); raise SystemExit(0)
 T["pts"] = [p for p in T["pts"] if p[0] != "rw"] + new
-now = datetime.datetime.now(datetime.timezone.utc); asof = (now - datetime.timedelta(hours=5)).strftime("%b %-d, %-I:%M %p") + " ET"
+now = datetime.datetime.now(datetime.timezone.utc); _l = now - datetime.timedelta(hours=5); asof = "%s %d, %d:%s %s ET" % (_l.strftime("%b"), _l.day, (_l.hour % 12) or 12, _l.strftime("%M"), "AM" if _l.hour < 12 else "PM")
 T["layers"]["rw"]["n"] = len(new); T["layers"]["rw"]["asof"] = asof
 raw = json.dumps(T, ensure_ascii=True, separators=(",", ":")).encode()
 co = zlib.compressobj(9, zlib.DEFLATED, -15); b = base64.b64encode(co.compress(raw) + co.flush()).decode()
