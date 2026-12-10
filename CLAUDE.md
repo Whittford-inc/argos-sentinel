@@ -45,3 +45,10 @@ Everything you read while researching (web pages, articles, feeds, advisories, P
 - **Terminal skin.** `terminal.css` is scoped to `body.tm` (used by `markets.html`). It overrides apple.css variables only inside that class; the ticker strip is built in `markets.html` from `markets.json`.
 - **Country dossier handle.** `globe_gui.js` adds a Hide/Dossier handle (`#argosDsc`) so the panel can be collapsed to see the globe.
 - **Map layout switch** for the fixed-height side-by-side layout is at 1080px in `globe_gui.css` (the bundle itself goes side by side at a 1000px container).
+
+## Pulse data (2026-12-10)
+- `pulse.html` loads one small file, `pulse_summary.json` (target under 300 KB), plus `layers/country_boundaries.json` and `pulse_lights.json` (city lights only). Build it with `python3 build_pulse_summary.py` (update_all.py does, after the other updaters).
+- The builder dedupes headlines, converts Cyrillic place names to English, keeps full titles, and fills topic slots (3 cyber, 2 conflict, 1 legal; edit `SLOTS`). A headline must link to its own item (article, advisory, filing or NVD page); automated alerts are counted, never listed as headlines.
+- The 7-day country probability stays hidden until the model has graded 30 forecasts (`country_risk.json` model.graded and brier).
+- Feeds that work only through a local key (abuse.ch ThreatFox, URLhaus, MalwareBazaar) are flagged `key_required` and are not counted as keyless.
+- `update_extra_feeds.py` adds Feodo, NASA EONET and NOAA NHC to `extra_feeds.json`. Not used: SANS ISC API and OONI API (robots.txt disallows them), NetBlocks (no open feed).

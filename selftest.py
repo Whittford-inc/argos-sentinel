@@ -37,6 +37,15 @@ if S:
     fails=[k for k,v in (S.get("srcs") or {}).items() if not v.get("ok")]
     add("symbols","Stock listings well formed","fail" if badrow else "ok","%d rows, %d malformed"%(len(S.get("rows",[])),badrow))
     add("symbols_src","All stock-list sources refreshed","warn" if fails else "ok",("failed, showing earlier copy: "+", ".join(fails)) if fails else "all sources ok")
+# 3b Pulse summary: present, small, fresh
+PS=load("pulse_summary.json")
+if not PS:add("pulse","Pulse summary file present","fail","pulse_summary.json missing: run build_pulse_summary.py")
+else:
+    kb=os.path.getsize(P("pulse_summary.json"))/1024
+    try:hh=(dt.datetime.now(dt.timezone.utc)-dt.datetime.strptime(PS["built"],"%Y-%m-%dT%H:%MZ").replace(tzinfo=dt.timezone.utc)).total_seconds()/3600
+    except Exception:hh=None
+    nolink=[h["t"][:40] for h in PS.get("headlines",[]) if not str(h.get("u","")).startswith("http")]
+    add("pulse","Pulse summary small, fresh, every headline linked","fail" if kb>300 or nolink else "warn" if hh is None or hh>6 else "ok","%.0f KB, %s hours old, %d headlines, %d without a link, stale: %s"%(kb,"?" if hh is None else int(hh),len(PS.get("headlines",[])),len(nolink),"; ".join(PS.get("stale",[])[:4]) or "none"))
 # 4 pages referenced from the home page exist
 try:
     ix=open(P("pulse.html"),encoding="utf-8").read();miss=sorted({x for x in re.findall(r'href="([\w.\-]+\.html)',ix) if not os.path.exists(P(x))})

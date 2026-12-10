@@ -16,7 +16,7 @@
    "url": "https://threatfox.abuse.ch/",
    "group": "Malware and C2",
    "what": "Community IOC sharing platform",
-   "access": "Open",
+   "access": "Free abuse.ch Auth-Key required since 2025; works only where a local key is set. Not counted as keyless.",
    "use": "IOC enrichment",
    "status": "catalogued"
   },
@@ -26,8 +26,8 @@
    "group": "Malware and C2",
    "what": "Botnet C2 IP blocklist (Feodo, Dridex, TrickBot and others)",
    "access": "Open",
-   "use": "IOC enrichment",
-   "status": "catalogued"
+   "use": "Pulse: botnet C2 counts by family (update_extra_feeds.py)",
+   "status": "in use"
   },
   {
    "name": "SSL Blacklist",
@@ -1484,8 +1484,8 @@
    "group": "Geopolitical and physical",
    "what": "Listed from the 2026-12-09 source list",
    "access": "Open",
-   "use": "Globe natural events layer",
-   "status": "catalogued",
+   "use": "Pulse: open natural events (update_extra_feeds.py)",
+   "status": "in use",
    "added": "2026-12-09"
   },
   {
@@ -1554,8 +1554,8 @@
    "group": "Weather and disaster",
    "what": "Listed from the 2026-12-09 source list",
    "access": "Open",
-   "use": "Globe tropical cyclones and forecast tracks layers",
-   "status": "catalogued",
+   "use": "Pulse: active tropical storms (update_extra_feeds.py)",
+   "status": "in use",
    "added": "2026-12-09"
   },
   {
@@ -2023,6 +2023,26 @@
   {
    "name": "INTERPOL Red Notices (public site)",
    "why": "Returned HTTP 403 (access denied) to automated requests"
+  },
+  {
+   "name": "SANS ISC Infocon / API (isc.sans.edu/api)",
+   "why": "robots.txt disallows /api; checked 2026-12-10"
+  },
+  {
+   "name": "OONI aggregation API (api.ooni.io)",
+   "why": "robots.txt disallows /api/v1/aggregation and asks for a 300 second crawl delay; checked 2026-12-10"
+  },
+  {
+   "name": "NetBlocks",
+   "why": "No open machine-readable feed (reports are posted on social media only)"
+  },
+  {
+   "name": "U.S. State Department travel advisories feed",
+   "why": "robots.txt could not be read on 2026-12-10, so not fetched; the advisory level already enters country risk"
+  },
+  {
+   "name": "OFAC SDN and UN consolidated sanctions list changes",
+   "why": "Not added yet: no verified keyless change feed; OFAC robots allows the site but the change endpoint was not confirmed"
   }
  ]
 }

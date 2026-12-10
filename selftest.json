@@ -1,5 +1,5 @@
 {
- "at": "2026-12-10T09:29:17+00:00",
+ "at": "2026-12-10T10:34:34+00:00",
  "checks": [
   {
    "id": "json",
@@ -17,7 +17,7 @@
    "id": "news_ids",
    "label": "News row ids are unique",
    "status": "ok",
-   "detail": "4618 rows"
+   "detail": "4585 rows"
   },
   {
    "id": "news_shape",
@@ -50,6 +50,12 @@
    "detail": "failed, showing earlier copy: moex, sse"
   },
   {
+   "id": "pulse",
+   "label": "Pulse summary small, fresh, every headline linked",
+   "status": "ok",
+   "detail": "46 KB, 0 hours old, 6 headlines, 0 without a link, stale: Feodo, EONET, NHC; feed: IODA internet outage signals (24 h); feed: abuse.ch URLhaus recent URLs; rss: CISA advisories"
+  },
+  {
    "id": "links",
    "label": "Home page links point to existing pages",
    "status": "ok",
@@ -65,7 +71,7 @@
    "id": "llm",
    "label": "Local Llama tagging has run",
    "status": "ok",
-   "detail": "192 headlines tagged by llama3.1:8b"
+   "detail": "216 headlines tagged by llama3.1:8b"
   },
   {
    "id": "llm_review",
@@ -83,11 +89,11 @@
    "id": "cities",
    "label": "City-tagged news exists",
    "status": "ok",
-   "detail": "3292 stories placed in cities across 45 countries (as of 2026-12-10)"
+   "detail": "3263 stories placed in cities across 45 countries (as of 2026-12-10)"
   }
  ],
  "summary": {
-  "ok": 12,
+  "ok": 13,
   "warn": 2,
   "fail": 0
  }
