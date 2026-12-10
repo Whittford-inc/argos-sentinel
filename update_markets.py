@@ -7,7 +7,7 @@
 Each source is fetched on its own. A source that fails keeps the previous copy of its data and is reported; nothing is ever
 invented or filled in. Exit code 1 only if nothing at all could be refreshed. SEC asks for a contact in the User-Agent:
 set the ARGOS_CONTACT environment variable (an email or URL) if you want to identify yourself."""
-import urllib.request,urllib.error,csv,io,json,os,sys,time,datetime as dt
+import urllib.request,urllib.error,csv,io,json,os,sys,time,ssl,hashlib,urllib.parse,datetime as dt
 D=os.path.dirname(os.path.abspath(__file__));os.chdir(D)
 CONTACT=os.environ.get("ARGOS_CONTACT","personal dashboard")
 UA={"User-Agent":"ArgosSentinel/1.0 ("+CONTACT+")","Accept":"*/*"}
@@ -164,10 +164,32 @@ def read_xlsx(path):  # path or file-like object
             cells[cn(c.get("r"))]=val.strip()
         if cells:rows.append([cells.get(i,"") for i in range(max(cells)+1)])
     return rows
+# Moscow Exchange serves a certificate issued by Russia's government CA, which operating systems do not trust.
+# That root (certs/moex_root_ca.pem) is trusted ONLY for requests to iss.moex.com, only if its SHA-256 matches the
+# value below, and is never added to the system store. Certificate and host name checks stay on. Delete the file to turn this off.
+MOEX_HOST="iss.moex.com"
+MOEX_CA=os.path.join("certs","moex_root_ca.pem")
+MOEX_CA_SHA256="d26d2d0231b7c39f92cc738512ba54103519e4405d68b5bd703e9788ca8ecf31"
+class _MoexOnly(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        u=urllib.parse.urlsplit(newurl)
+        if u.scheme!="https" or u.hostname!=MOEX_HOST:raise ValueError("MOEX redirected off "+MOEX_HOST)
+        return super().redirect_request(req,fp,code,msg,headers,newurl)
+def get_moex(u,t=60):
+    x=urllib.parse.urlsplit(u)
+    if x.scheme!="https" or x.hostname!=MOEX_HOST:raise ValueError("get_moex is only for https://"+MOEX_HOST)
+    try:return get(u,t)
+    except urllib.error.URLError as e:
+        if not isinstance(e.reason,ssl.SSLCertVerificationError) or not os.path.exists(MOEX_CA):raise
+    pem=open(MOEX_CA,encoding="ascii").read()
+    if pem.count("BEGIN CERTIFICATE")!=1 or hashlib.sha256(ssl.PEM_cert_to_DER_cert(pem.strip())).hexdigest()!=MOEX_CA_SHA256:
+        raise ValueError(MOEX_CA+" does not match the pinned fingerprint; not used")
+    op=urllib.request.build_opener(urllib.request.HTTPSHandler(context=ssl.create_default_context(cadata=pem)),_MoexOnly())
+    return op.open(urllib.request.Request(u,headers=UA),timeout=t).read()
 def src_moex():
     out=[]
     for board,etf in (("TQBR",0),("TQTF",1)):
-        j=json.loads(get(f"https://iss.moex.com/iss/engines/stock/markets/shares/boards/{board}/securities.json?iss.meta=off&iss.only=securities&securities.columns=SECID,SHORTNAME,SECNAME",60))
+        j=json.loads(get_moex(f"https://iss.moex.com/iss/engines/stock/markets/shares/boards/{board}/securities.json?iss.meta=off&iss.only=securities&securities.columns=SECID,SHORTNAME,SECNAME",60))
         cols=j["securities"]["columns"];i=cols.index("SECID");n=cols.index("SECNAME");sn=cols.index("SHORTNAME")
         for r in j["securities"]["data"]:
             if r[i]:out.append([str(r[i])+".ME",(r[n] or r[sn] or "").strip(),"Moscow Exchange","RU",etf,0,0])
@@ -184,10 +206,17 @@ def src_szse():
     return out
 def src_sse():
     H=dict(UA);H["Referer"]="https://www.sse.com.cn/assortment/stock/list/share/"
-    q="STOCK_TYPE=1&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPLB_GPGK_GPLB_C&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageSize=10000&pageHelp.pageNo=1&pageHelp.endPage=1"
-    j=json.loads(urllib.request.urlopen(urllib.request.Request("https://query.sse.com.cn/sseQuery/commonQuery.do?"+q,headers=H),timeout=60).read())
-    res=j.get("result") or []
-    out=[[str(r["A_STOCK_CODE"]).strip().zfill(6)+".SS",(r.get("FULL_NAME") or r.get("COMPANY_ABBR") or "").strip(),"Shanghai SE","CN",0,0,0] for r in res if r.get("A_STOCK_CODE")]
+    out=[]
+    for board in ("1","8"):  # 1 = main board A shares, 8 = STAR Market
+        q="STOCK_TYPE="+board+"&REG_PROVINCE=&CSRC_CODE=&STOCK_CODE=&sqlId=COMMON_SSE_CP_GPJCTPZ_GPLB_GP_L&COMPANY_STATUS=2%2C4%2C5%2C7%2C8&type=inParams&isPagination=true&pageHelp.cacheSize=1&pageHelp.beginPage=1&pageHelp.pageSize=10000&pageHelp.pageNo=1&pageHelp.endPage=1"
+        for attempt in (1,2,3):  # SSE is far away and its TLS handshake sometimes times out
+            try:
+                j=json.loads(urllib.request.urlopen(urllib.request.Request("https://query.sse.com.cn/sseQuery/commonQuery.do?"+q,headers=H),timeout=60).read());break
+            except OSError as e:
+                if attempt==3 or isinstance(getattr(e,"reason",e),ssl.SSLCertVerificationError):raise
+                time.sleep(5*attempt)
+        res=j.get("result") or []
+        out+=[[str(r["A_STOCK_CODE"]).strip().zfill(6)+".SS",(r.get("SEC_NAME_FULL") or r.get("FULL_NAME") or r.get("SEC_NAME_CN") or r.get("COMPANY_ABBR") or "").strip(),"Shanghai SE","CN",0,0,0] for r in res if str(r.get("A_STOCK_CODE") or "").strip().isdigit()]
     if len(out)<1000:raise ValueError(f"only {len(out)} SSE rows parsed")
     return out
 def src_dropin(spec,fname):
