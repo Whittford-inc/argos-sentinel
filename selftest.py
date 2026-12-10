@@ -39,9 +39,9 @@ if S:
     add("symbols_src","All stock-list sources refreshed","warn" if fails else "ok",("failed, showing earlier copy: "+", ".join(fails)) if fails else "all sources ok")
 # 4 pages referenced from the home page exist
 try:
-    ix=open(P("index.html"),encoding="utf-8").read();miss=sorted({x for x in re.findall(r'href="([\w.\-]+\.html)',ix) if not os.path.exists(P(x))})
+    ix=open(P("pulse.html"),encoding="utf-8").read();miss=sorted({x for x in re.findall(r'href="([\w.\-]+\.html)',ix) if not os.path.exists(P(x))})
     add("links","Home page links point to existing pages","fail" if miss else "ok",", ".join(miss) or "no dead links")
-except Exception as e:add("links","Home page links point to existing pages","warn","index.html unreadable")
+except Exception as e:add("links","Home page links point to existing pages","warn","pulse.html unreadable")
 # 5 update steps and local model
 R=load("coverage_run.json")
 if R:

@@ -8,7 +8,7 @@
 
   /* [href, label, one-line description, extra search words] */
   var GROUPS = [
-    { label: "Home", href: "index.html", kw: "start overview" },
+    { label: "Home", href: "pulse.html", kw: "start pulse landing situation room" },
     { label: "Map", href: "globe.html", kw: "globe layers satellites flights infrastructure ships shipping power grid plants cameras bases cables nuclear" },
     { label: "News", items: [
       ["news.html", "All news", "One scored feed for every category", "headlines feed"],
@@ -26,7 +26,6 @@
     ] },
     { label: "World", items: [
       ["datalab.html", "Data Lab", "Trends, shifts, overlays and forecasts across all sources", "trend forecast predict correlation analysis statistics"],
-      ["pulse.html", "Pulse", "Wall-display situation room for a big screen", "wall tv ambient dashboard live situation"],
       ["conflicts.html", "Conflicts", "Events, regions and timelines", "war strikes drones acled"],
       ["hotsheet.html", "Country hot sheets", "What is going on and why it matters, per country", "summary brief country dossier"],
       ["relations.html", "Country relations", "How countries treat each other over time", "sentiment tone gdelt diplomacy"],

@@ -120,8 +120,8 @@ e=html.escape
 tpl=open(P("landing_tpl.html"),encoding="utf-8").read()
 items="".join(f'<a class="li" href="news.html?cat={e(r[1])}"><span class="tag">{e(r[1])}</span><span>{e(r[4])}<small>{e(r[0])}{" · "+e(r[3]) if r[3] else ""}</small></span></a>' for r in latest)
 tpl=(tpl.replace("__DATE__",TODAY.strftime("%A, %B ")+str(TODAY.day)+TODAY.strftime(", %Y")).replace("__K7__",str(k7)).replace("__CF__",str(cnt["Conflict"])).replace("__REG__",e(topreg[0])).replace("__REGN__",str(topreg[1])).replace("__LG__",str(cnt["Legal"])).replace("__ITEMS__",items))
-open(P("index.html"),"w",encoding="utf-8").write(tpl)
-print("index.html landing")
+open(P("index.html"),"w",encoding="utf-8").write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Argos Sentinel</title><meta http-equiv="refresh" content="0;url=pulse.html"><meta name="color-scheme" content="dark"><style>html{background:#000}</style></head><body><script>location.replace("pulse.html"+location.search+location.hash)</script><a href="pulse.html">Open Argos Pulse</a></body></html>\n')
+print("index.html opens Pulse")
 
 # ---- news hub page ----
 nt=open(P("news_tpl.html"),encoding="utf-8").read()
