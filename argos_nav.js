@@ -192,6 +192,20 @@
       s.setAttribute("aria-label", un.length + " unread alerts");
       a.appendChild(s);
     }).catch(function () {});
+    try {
+      if (localStorage.getItem("argos.dl.watch")) {
+        var ws = document.createElement("script"); ws.src = "argos_watch.js";
+        ws.onload = function () { setTimeout(function () {
+          window.argosWatchHits().then(function (H) {
+            var n = H.reduce(function (t, x) { return t + x.n; }, 0); if (!n) return;
+            var b = a.querySelector(".an-bd"), cur = b ? parseInt(b.textContent, 10) || 0 : 0;
+            if (!b) { b = el("span", "an-bd", ""); a.appendChild(b); }
+            b.textContent = String(Math.min(99, cur + n)); b.setAttribute("aria-label", (cur + n) + " unread alerts and watched-search hits");
+          }); }, 1200);
+        };
+        document.head.appendChild(ws);
+      }
+    } catch (e) {}
   }
 
   function wire(root, mb, qs) {
