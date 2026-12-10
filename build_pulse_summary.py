@@ -153,7 +153,8 @@ kevp = [{"cve": v["cveID"], "v": v.get("vendorProject", ""), "p": v.get("product
 nvd = [x for x in feeds.get("nvd", {}).get("items", []) if x.get("sev") == "CRITICAL"]
 nvd = sorted(nvd, key=lambda x: (x.get("d", ""), x.get("score") or 0), reverse=True)[:6]
 crit = [{"t": x["t"], "u": x["u"], "d": x.get("d"), "sc": x.get("score"), "x": (x.get("x") or "")[:200]} for x in nvd]
-cisa = [{"t": x["t"], "u": x["u"], "d": x.get("d"), "k": x.get("k")} for x in sorted(feeds.get("cisa_adv", {}).get("items", []), key=lambda x: x.get("d", ""), reverse=True)[:6]]
+_cs = (((ex.get("feeds") or {}).get("cisa_csaf") or {}).get("data")) or feeds.get("cisa_adv", {}).get("items", [])
+cisa = [{"t": x["t"], "u": x["u"], "d": x.get("d"), "k": x.get("k")} for x in sorted(_cs, key=lambda x: x.get("d", ""), reverse=True)[:6]]
 edgar = [{"t": x["t"], "u": x["u"], "d": x.get("d", "")} for x in feeds.get("edgar", {}).get("items", [])[:6]]
 rssmix = dedupe([{"t": x["t"], "u": x["u"], "src": x["s"], "d": x.get("d", "")[:16]} for x in sorted(rss.get("items", []), key=lambda x: x.get("d", ""), reverse=True)])[:10]
 ef = (ex.get("feeds") or {})

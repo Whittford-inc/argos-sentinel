@@ -36,10 +36,31 @@ def nhc():
     for s in j.get("activeStorms", []):
         out.append({"t": (s.get("classification", "") + " " + s.get("name", "")).strip(), "u": (s.get("publicAdvisory") or {}).get("url") or "https://www.nhc.noaa.gov/", "w": s.get("intensity"), "p": s.get("pressure"), "d": (s.get("lastUpdate") or "")[:16]})
     return out
+def cisa_csaf():
+    """CISA advisories from the cisagov/CSAF GitHub repository (cisa.gov itself refuses scripted clients). OT = ICS advisories, IT = vendor and CISA advisories."""
+    base = "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/"
+    def raw(u):
+        with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40) as r: return r.read().decode("utf-8", "replace")
+    out = []
+    for kind in ("OT", "IT"):
+        lines = [l.replace('"', "").split(",") for l in raw(base + kind + "/white/changes.csv").splitlines() if l.strip()]
+        for p in lines[:10]:
+            if len(p) < 2: continue
+            try:
+                j = json.loads(raw(base + kind + "/white/" + p[0].strip()))
+                d = j.get("document", {}); title = d.get("title") or p[0]
+                ref = next((r.get("url") for r in d.get("references", []) if r.get("category") == "self" and str(r.get("url", "")).startswith("http")), "")
+                slug = p[0].split("/")[-1].replace(".json", "").lower()
+                url = ref or ("https://www.cisa.gov/news-events/ics-advisories/" + slug if kind == "OT" else "https://github.com/cisagov/CSAF/blob/develop/csaf_files/IT/white/" + p[0].strip())
+                out.append({"t": title, "u": url, "d": (d.get("tracking", {}).get("current_release_date") or p[1])[:10], "k": "ICS" if kind == "OT" else "Advisory"})
+            except Exception: continue
+    if not out: raise ValueError("no CSAF items")
+    out.sort(key=lambda x: x["d"], reverse=True)
+    return out[:24]
 try: old = json.load(open(OUT, encoding="utf-8")).get("feeds", {})
 except Exception: old = {}
 res = {}
-for k, name, url, fn in (("feodo", "abuse.ch Feodo Tracker", "https://feodotracker.abuse.ch/", feodo), ("eonet", "NASA EONET open events", "https://eonet.gsfc.nasa.gov/", eonet), ("nhc", "NOAA NHC active storms", "https://www.nhc.noaa.gov/", nhc)):
+for k, name, url, fn in (("feodo", "abuse.ch Feodo Tracker", "https://feodotracker.abuse.ch/", feodo), ("eonet", "NASA EONET open events", "https://eonet.gsfc.nasa.gov/", eonet), ("nhc", "NOAA NHC active storms", "https://www.nhc.noaa.gov/", nhc), ("cisa_csaf", "CISA advisories (cisagov/CSAF on GitHub)", "https://github.com/cisagov/CSAF", cisa_csaf)):
     try: res[k] = {"name": name, "url": url, "ok": True, "fetched": NOW, "data": fn()}
     except Exception as ex:
         p = old.get(k, {}); res[k] = {"name": name, "url": url, "ok": False, "error": str(ex)[:140], "fetched": p.get("fetched"), "data": p.get("data"), "stale_copy": bool(p.get("data"))}

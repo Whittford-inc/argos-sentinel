@@ -1937,6 +1937,16 @@
    "use": "Index Sites Page (outbound links and descriptions only, no data ingested)",
    "status": "catalogued",
    "added": "2026-12-09"
+  },
+  {
+   "name": "CISA advisories via cisagov/CSAF (GitHub)",
+   "url": "https://github.com/cisagov/CSAF",
+   "group": "Vulnerabilities",
+   "what": "CISA ICS (OT) and IT advisories as CSAF JSON; cisa.gov and its RSS refuse scripted clients (HTTP 403)",
+   "access": "Open",
+   "use": "Pulse CISA advisories panel (update_extra_feeds.py)",
+   "status": "in use",
+   "added": "2026-12-10"
   }
  ],
  "excluded": [
@@ -2043,6 +2053,10 @@
   {
    "name": "OFAC SDN and UN consolidated sanctions list changes",
    "why": "Not added yet: no verified keyless change feed; OFAC robots allows the site but the change endpoint was not confirmed"
+  },
+  {
+   "name": "CISA RSS feeds (cisa.gov/cybersecurity-advisories/all.xml, cisa.gov/news.xml)",
+   "why": "HTTP 403 to automated requests; replaced by the cisagov/CSAF GitHub repository"
   }
  ]
 }

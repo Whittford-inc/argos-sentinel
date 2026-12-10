@@ -7,7 +7,8 @@ import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 H = os.path.dirname(os.path.abspath(__file__)); P = lambda f: os.path.join(H, f)
 OUT = P("cyber_rss.json")
-FEEDS = [("CISA advisories", "https://www.cisa.gov/cybersecurity-advisories/all.xml"), ("CISA news", "https://www.cisa.gov/news.xml"),
+# CISA RSS (advisories, news) removed: cisa.gov returns HTTP 403 to scripted clients. CISA advisories now come from cisagov/CSAF on GitHub (update_extra_feeds.py).
+FEEDS = [
  ("BleepingComputer", "https://www.bleepingcomputer.com/feed/"), ("The Hacker News", "https://feeds.feedburner.com/TheHackersNews"),
  ("SecurityWeek", "https://feeds.feedburner.com/securityweek"), ("The Record", "https://therecord.media/feed"),
  ("Dark Reading", "https://www.darkreading.com/rss.xml"), ("Krebs on Security", "https://krebsonsecurity.com/feed/"),
