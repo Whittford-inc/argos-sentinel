@@ -71,6 +71,21 @@ if HZ:
     for g in HZ.get("gdacs",[]):
         if g[1] in("orange","red") and (g[4] or "")[:16].replace("T"," ")>=cut:A.append({"id":"gdacs-%s-%s"%(g[4],g[2][:20]),"kind":"hazard","level":"high" if g[1]=="red" else "medium","title":"%s alert (%s): %s"%(g[1].title(),g[0],g[2]),"detail":"GDACS %s-level %s event in %s, from %s. Source: GDACS."%(g[1],g[0],g[3] or "unknown area",g[4]),"countries":[g[3]] if g[3] else [],"t":g[4]})
 else:out["notes"].append("No hazards.json yet (earthquakes and disasters); run update_hazards.py.")
+# ---- cyber: new KEV entries and feeds that stopped working ----
+KV=load("kev.json",None)
+if KV:
+    today=dt.datetime.now(dt.timezone.utc).date()
+    new=[v for v in KV.get("vulnerabilities",[]) if v.get("dateAdded") and (today-dt.date.fromisoformat(v["dateAdded"])).days<=2]
+    if new:
+        rw=[v for v in new if v.get("knownRansomwareCampaignUse")=="Known"]
+        vend=collections.Counter(v.get("vendorProject","?") for v in new).most_common(4)
+        A.append({"id":"kev-%s-%d"%(today.isoformat(),len(new)),"kind":"cyber","level":"high" if rw else "medium","title":"CISA added %d known-exploited vulnerabilit%s to KEV"%(len(new),"y" if len(new)==1 else "ies"),
+                  "detail":"Added in the last 3 days: "+", ".join("%s (%d)"%(a,b) for a,b in vend)+(". %d used in ransomware campaigns."%len(rw) if rw else ".")+" Federal agencies must patch by the due date; treat as exploited now.","countries":[],"t":"cyber"})
+for fn_,key in (("intel_feeds.json","feeds"),("threat_feeds.json","feeds")):
+    d=load(fn_,{})
+    bad=[f.get("name",k) for k,f in (d.get(key) or {}).items() if not f.get("ok") and not f.get("needs_key")]
+    if bad:A.append({"id":"feedfail-%s-%s"%(fn_[:5],dt.date.today().isoformat()),"kind":"feed","level":"medium" if len(bad)<4 else "high","title":"%d threat feed%s not updating"%(len(bad),"" if len(bad)==1 else "s"),
+                     "detail":"Last fetch failed for: "+"; ".join(bad[:8])+". Earlier copies are kept and marked on the Feed scorecard.","countries":[],"t":"feed"})
 order={"high":0,"medium":1,"low":2};A.sort(key=lambda a:(order[a["level"]],a["title"]))
 tmp=P("alerts.json.tmp");json.dump(out,open(tmp,"w",encoding="utf-8"),ensure_ascii=False,separators=(",",":"));os.replace(tmp,P("alerts.json"))
 print("alerts:",len(A),"| notes:",len(out["notes"]))

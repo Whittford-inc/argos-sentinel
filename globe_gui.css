@@ -8,7 +8,7 @@
 @media(min-width:1080px){
 main{max-width:1800px!important;padding:16px 20px!important}
 #globe>div>div:nth-child(2){height:calc(100vh - 160px)!important;min-height:640px;max-height:1400px}
-#globe>div>div:nth-child(2)>div:nth-child(1),#globe>div>div:nth-child(2)>div:nth-child(3){overflow-y:auto!important;background:rgba(255,255,255,.025)!important;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+#globe>div>div:nth-child(2)>div:nth-child(1),#globe>div>div:nth-child(2)>div:nth-child(3){overflow-y:auto!important;max-height:none!important;background:rgba(255,255,255,.025)!important;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
 #globe>div>div:nth-child(2)>div:nth-child(1){flex-basis:240px!important;padding:12px!important;border-right:.5px solid rgba(255,255,255,.08)}
 #globe>div>div:nth-child(2)>div:nth-child(3){flex-basis:300px!important;border-left:.5px solid rgba(255,255,255,.08)}
 #globe>div>div:nth-child(2)>div:nth-child(2){display:flex!important;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 42%,#101b27 0%,#080c11 70%)!important}
@@ -63,3 +63,19 @@ main{max-width:1800px!important;padding:16px 20px!important}
 #argosCN .cn-sp{flex-basis:100%;height:0}
 
 #argosCN .cn-cities{display:inline-block;margin:0 0 8px;font-size:12px;color:#4cc2ff;text-decoration:none}#argosCN .cn-cities:hover{text-decoration:underline}
+/* Argos forecasts strip (replaces the third-party prediction-market card) */
+#argosPred{padding:12px 16px 14px;border-top:.5px solid rgba(255,255,255,.08);font:13px/1.35 -apple-system,system-ui,sans-serif;color:#d7e1ea}
+#argosPred .ap-h{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:8px}
+#argosPred .ap-t{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#7d8b99}
+#argosPred .ap-n{font-size:11px;color:#7d8b99}
+#argosPred .ap-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+#argosPred .ap-c{background:rgba(255,255,255,.04);border:.5px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+#argosPred .ap-q{font-weight:600;color:#f5f7fa}
+#argosPred .ap-p{font:700 22px -apple-system,system-ui,sans-serif;color:#7fb8ff}
+#argosPred .ap-m{font-size:11px;color:#9aa8b5}
+#argosPred .ap-b{font-size:11.5px;color:#aeb9c4}
+#argosPred .ap-k{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:1px 7px;border-radius:99px;background:rgba(127,184,255,.16);color:#7fb8ff;margin-right:6px}
+#argosPred .ap-k.an{background:rgba(255,200,87,.16);color:#ffc857}
+
+a.cn-hot{display:block;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:rgba(10,132,255,.16);border:.5px solid rgba(10,132,255,.5);color:#7fb8ff;font-weight:600;text-decoration:none}
+a.cn-hot:hover{background:rgba(10,132,255,.26)}

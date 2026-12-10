@@ -36,7 +36,46 @@ def _risk(q):
     d=_j("country_risk.json",{"countries":[]});k=(q.get("country") or [""])[0].lower();n=int((q.get("limit") or ["20"])[0]) if (q.get("limit") or ["20"])[0].isdigit() else 20
     cs=[c for c in d["countries"] if not k or k in c["name"].lower() or k==c["iso"].lower()]
     return {"built":d.get("built"),"formula":d.get("formula"),"countries":cs[:max(1,min(200,n))]}
-API={"/api/news":_news,"/api/stories":_story,"/api/country-risk":_risk,"/api/coverage":lambda q:_j("coverage.json",{}),"/api/intel":lambda q:_j("intel_feeds.json",{"feeds":{},"note":"no feed run recorded"}),"/api/sources":lambda q:_j("sources_catalog.json",{})}
+def _ioc(q):
+    import ipaddress,re as _re
+    s=((q.get("q") or [""])[0]).strip().lower()[:200]
+    out={"q":s,"hits":[],"note":""}
+    if not s:return out
+    if _re.match(r"^cve-\d{4}-\d{4,}$",s):
+        out["type"]="cve"
+        for v in (_j("kev.json",{}) or {}).get("vulnerabilities",[]):
+            if v.get("cveID","").lower()==s:out["hits"].append({"feed":"CISA KEV","detail":"%s %s: %s. Added %s, due %s. Ransomware use: %s"%(v.get("vendorProject"),v.get("product"),v.get("vulnerabilityName"),v.get("dateAdded"),v.get("dueDate"),v.get("knownRansomwareCampaignUse"))})
+        for fid,f in ((_j("threat_feeds.json",{}) or {}).get("feeds",{})).items():
+            for it in f.get("items",[]):
+                if s in (it.get("t","")+" "+it.get("x","")).lower():out["hits"].append({"feed":f.get("name",fid),"detail":(it.get("x") or it.get("t",""))[:200]+(" (severity %s)"%it["sev"] if it.get("sev") else "")})
+        return out
+    full=_j("ioc_full.json",None);idx=_j("ioc_index.json",{})
+    names=(full or {}).get("names",{});ids=(full or {}).get("feeds",[])
+    try:ipaddress.ip_address(s);out["type"]="ip"
+    except ValueError:out["type"]="domain"
+    if full:
+        if out["type"]=="ip":
+            m=full["ip"].get(s,0)
+            for i,f in enumerate(ids):
+                if m>>i&1:out["hits"].append({"feed":names.get(f,f),"detail":"listed"+(" (on %d lists, IPsum)"%full["ipsum"][s] if f=="ipsum" and s in full["ipsum"] else "")})
+            a=ipaddress.ip_address(s)
+            for cd,k in full["cidr"]:
+                try:
+                    if a in ipaddress.ip_network(cd,strict=False):out["hits"].append({"feed":names.get(ids[k],ids[k]),"detail":"inside listed network "+cd})
+                except ValueError:pass
+        else:
+            parts=s.split(".")
+            for j in range(len(parts)-1):
+                d=".".join(parts[j:]);m=full["domain"].get(d,0)
+                for i,f in enumerate(ids):
+                    if m>>i&1:out["hits"].append({"feed":names.get(f,f),"detail":"listed"+(" (parent domain %s)"%d if d!=s else "")})
+    else:
+        out["note"]="Full local index not built yet; showing only the corroborated list."
+        for a,fs,sc in idx.get("corroborated",[]):
+            if a==s:out["hits"]+= [{"feed":n,"detail":"listed"} for n in fs]
+    out["lists"]=len({h["feed"] for h in out["hits"]})
+    return out
+API={"/api/ioc":_ioc,"/api/news":_news,"/api/stories":_story,"/api/country-risk":_risk,"/api/coverage":lambda q:_j("coverage.json",{}),"/api/intel":lambda q:_j("intel_feeds.json",{"feeds":{},"note":"no feed run recorded"}),"/api/sources":lambda q:_j("sources_catalog.json",{})}
 TOOLS=[("search_news","Search Argos news rows by category, country, text and minimum score.","/api/news",{"category":"string","country":"string","text":"string","min_score":"integer","limit":"integer"}),
  ("get_story","List threat stories, or return one by id with its sources and timeline.","/api/stories",{"id":"string"}),
  ("country_risk","Country risk index (cyber, physical, combined, daily change, 7-day forecast).","/api/country-risk",{"country":"string","limit":"integer"}),

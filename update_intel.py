@@ -79,11 +79,12 @@ FEEDS=[("feodo","Feodo Tracker (abuse.ch)","https://feodotracker.abuse.ch/downlo
  ("phishdb","Phishing.Database active domains","https://raw.githubusercontent.com/mitchellkrogza/Phishing.Database/master/phishing-domains-ACTIVE.txt",domains,100)]
 try:old=json.load(open("intel_feeds.json",encoding="utf-8")).get("feeds",{})
 except Exception:old={}
-res={};ok=0
+res={};ok=0;FULLS={}
 for fid,name,url,fn,cap in FEEDS:
     try:
         it=fn(get(url))
         if not it:raise ValueError("no rows parsed")
+        FULLS[fid]=it
         if fid=="ipsum":it.sort(key=lambda x:-x["lists"]);top=[x for x in it if x["lists"]>=6][:cap]
         else:top=it[-cap:][::-1] if fid in("urlhaus","openphish") else it[:cap]
         res[fid]={"name":name,"url":url,"ok":True,"fetched":NOW,"count":len(it),"families":tally(it,"family"),"items":top}
@@ -92,5 +93,34 @@ for fid,name,url,fn,cap in FEEDS:
         prev=old.get(fid,{})
         res[fid]={"name":name,"url":url,"ok":False,"error":c(ex,120),"fetched":prev.get("fetched"),"count":prev.get("count"),"families":prev.get("families",{}),"items":prev.get("items",[]),"stale_copy":bool(prev)}
         print("FAIL",fid,c(ex,120))
+# ---- corroboration index: how many independent lists name each indicator ----
+import ipaddress
+from urllib.parse import urlparse
+def build_index():
+    ids=[f for f in FULLS];ip={};ipsum={};cidr=[];dom={}
+    for k,fid in enumerate(ids):
+        for x in FULLS[fid]:
+            v=x.get("value","");t=x.get("type")
+            if t=="ip":
+                ip[v]=ip.get(v,0)|(1<<k)
+                if fid=="ipsum":ipsum[v]=x.get("lists",1)
+            elif t=="cidr":cidr.append([v,k])
+            elif t=="domain":dom[v.lower()]=dom.get(v.lower(),0)|(1<<k)
+            elif t=="url":
+                try:
+                    h=(urlparse(v).hostname or "").lower()
+                    if h:dom[h]=dom.get(h,0)|(1<<k)
+                except Exception:pass
+    names={f:next((n for i,n,u,fn,cp in FEEDS if i==f),f) for f in ids}
+    json.dump({"asof":NOW,"feeds":ids,"names":names,"ip":ip,"ipsum":ipsum,"cidr":cidr,"domain":dom},open("ioc_full.json","w",encoding="utf-8"),separators=(",",":"))
+    cor=[]
+    for a,m in ip.items():
+        fs=[ids[i] for i in range(len(ids)) if m>>i&1]
+        if len(fs)>=2:cor.append([a,[names[f] for f in fs],ipsum.get(a,0)])
+    cor.sort(key=lambda r:(-len(r[1]),-r[2]))
+    json.dump({"asof":NOW,"note":"IPs named by two or more independent lists, strongest first (capped). Full index is local only (ioc_full.json).","counts":{"ips":len(ip),"cidrs":len(cidr),"domains":len(dom),"corroborated_ips":len(cor)},"corroborated":cor[:3000]},open("ioc_index.json","w",encoding="utf-8"),separators=(",",":"))
+    print("ioc index:",len(ip),"ips,",len(cidr),"cidrs,",len(dom),"domains,",len(cor),"corroborated")
+try:build_index()
+except Exception as ex:print("ioc index failed:",c(ex,120))
 json.dump({"fetched":NOW,"note":"Open feeds, untrusted data. Indicators are listed as published by each source; verify before blocking. A failed feed keeps its previous copy and is marked ok:false.","feeds":res},open("intel_feeds.json","w",encoding="utf-8"),indent=1)
 print(f"{ok}/{len(FEEDS)} feeds ok");sys.exit(0 if ok else 1)

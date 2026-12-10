@@ -130,7 +130,7 @@ function find(){var all=document.querySelectorAll("#globe div,#globe span");for(
 function render(lab,lv0){var m=/RECENT NEWS ABOUT (.+?) ·/i.exec(lab.textContent);if(!m)return;var name=m[1].trim(),box=lab.parentElement;if(!box)return;
 var ex=document.getElementById("argosCN");if(ex&&ex.getAttribute("data-n")===name&&ex.parentElement===box)return;if(ex)ex.remove();
 var rec0=byName(name);if(!rec0)return;if(lv0===undefined){live(rec0.iso,function(lv){render(lab,lv||null)});return}var rec={n:rec0.n,tot:rec0.tot,iso:rec0.iso,it:merged(rec0,lv0),lv:lv0};if(!rec.it.length)return;
-var w=document.createElement("div");w.id="argosCN";w.setAttribute("data-n",name);
+var w=document.createElement("div");w.id="argosCN";w.setAttribute("data-n",name);var hs=document.createElement("a");hs.className="cn-hot";hs.href="hotsheet.html?c="+encodeURIComponent(rec.iso);hs.target="_blank";hs.rel="noopener";hs.textContent="Country hot sheet for "+rec.n+": what is going on and why it matters \u2192";var old=document.querySelector("a.cn-hot");if(old&&old.parentNode)old.parentNode.removeChild(old);if(lab&&lab.parentNode)lab.parentNode.insertBefore(hs,lab);else w.appendChild(hs);
 var h=document.createElement("div");h.className="cn-h";h.textContent="News about "+rec.n+": "+rec.it.length+" headlines"+(rec.lv?" ("+rec.lv.items.length+" live with times, updated "+when(rec.lv.asof)+"; the rest from the 90-day archive, dates only)":" from the 90-day archive (capped; dates only)")+". \u201cRelevant\u201d keeps stories that name the country, its people or its leaders.";w.appendChild(h);
 var cl=document.createElement("a");cl.className="cn-cities";cl.href="cities.html?c="+encodeURIComponent(rec.iso);cl.target="_blank";cl.rel="noopener";cl.textContent="Where in "+rec.n+" is this coming from? Open the city view \u2192";w.appendChild(cl);
 var bar=document.createElement("div");bar.className="cn-b";var scope=rec.it.some(function(x){return x[5]})?"rel":"all",cur="all",lim=40;var list=document.createElement("div");list.className="cn-l";
@@ -178,4 +178,27 @@ function sync(){var p=find();
 var t;function soon(){clearTimeout(t);t=setTimeout(sync,80)}
 function start(){new MutationObserver(soon).observe(document.getElementById("root")||document.body,{childList:true,subtree:true});addEventListener("resize",soon);soon()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+})();
+/* Argos forecasts strip: hides the third-party prediction-market card and shows predictions.json instead */
+(function(){
+  var data=null,busy=false;
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function card(x){var an=x.method==="analyst";
+    return '<div class="ap-c"><div><span class="ap-k'+(an?' an':'')+'">'+(an?'Analyst':'Model')+'</span><span class="ap-m">settles '+esc(x.resolves)+'</span></div>'+
+      '<div class="ap-q">'+esc(x.q)+'</div><div class="ap-p">'+Math.round(x.p*100)+'%</div>'+
+      '<div class="ap-b">'+esc(x.basis)+(x.why?' <b>Adjustment:</b> '+esc(x.why):'')+'</div></div>'}
+  function render(){
+    var g=document.getElementById("globe");if(!g||!data)return;
+    var old=[].filter.call(g.querySelectorAll("div"),function(d){return d.id!=="argosPred"&&d.parentElement&&d.parentElement.parentElement===g&&/^\s*Prediction markets/i.test(d.textContent||"")&&d.children.length});
+    old.forEach(function(d){if(d.style.display!=="none")d.style.display="none"});
+    var host=old[0]||null;if(!host)return;
+    var el=document.getElementById("argosPred");
+    if(!el){el=document.createElement("div");el.id="argosPred";host.parentNode.insertBefore(el,host.nextSibling)}
+    if(el.dataset.built===data.built)return;el.dataset.built=data.built;
+    var t=data.track||{},tr=function(k,n){var r=t[k]||{};return r.n?n+': '+r.n+' settled, Brier '+r.brier:n+': none settled yet'};
+    el.innerHTML='<div class="ap-h"><span class="ap-t">Argos forecasts</span><span class="ap-n">Built '+esc(data.built)+' · issued once, settled from Argos data · '+esc(tr("model","Model"))+' · '+esc(tr("analyst","Analyst"))+' · Brier 0 is perfect, 0.25 is a coin flip</span></div><div class="ap-g">'+(data.open||[]).map(card).join("")+'</div>';
+  }
+  function load(){fetch("predictions.json?"+Date.now()).then(function(r){return r.json()}).then(function(d){data=d;render()}).catch(function(){})}
+  function start(){load();setInterval(load,600000);new MutationObserver(function(){if(busy)return;busy=true;setTimeout(function(){busy=false;render()},300)}).observe(document.body,{childList:true,subtree:true})}
+  if(document.body)start();else document.addEventListener("DOMContentLoaded",start);
 })();

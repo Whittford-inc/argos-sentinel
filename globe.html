@@ -68,7 +68,7 @@ document.body.appendChild(b);var r=b.querySelector("#argosRs"),t=b.querySelector
 @media(min-width:1080px){
 main{max-width:1800px!important;padding:16px 20px!important}
 #globe>div>div:nth-child(2){height:calc(100vh - 160px)!important;min-height:640px;max-height:1400px}
-#globe>div>div:nth-child(2)>div:nth-child(1),#globe>div>div:nth-child(2)>div:nth-child(3){overflow-y:auto!important;background:rgba(255,255,255,.025)!important;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+#globe>div>div:nth-child(2)>div:nth-child(1),#globe>div>div:nth-child(2)>div:nth-child(3){overflow-y:auto!important;max-height:none!important;background:rgba(255,255,255,.025)!important;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
 #globe>div>div:nth-child(2)>div:nth-child(1){flex-basis:240px!important;padding:12px!important;border-right:.5px solid rgba(255,255,255,.08)}
 #globe>div>div:nth-child(2)>div:nth-child(3){flex-basis:300px!important;border-left:.5px solid rgba(255,255,255,.08)}
 #globe>div>div:nth-child(2)>div:nth-child(2){display:flex!important;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 42%,#101b27 0%,#080c11 70%)!important}
@@ -123,6 +123,22 @@ main{max-width:1800px!important;padding:16px 20px!important}
 #argosCN .cn-sp{flex-basis:100%;height:0}
 
 #argosCN .cn-cities{display:inline-block;margin:0 0 8px;font-size:12px;color:#4cc2ff;text-decoration:none}#argosCN .cn-cities:hover{text-decoration:underline}
+/* Argos forecasts strip (replaces the third-party prediction-market card) */
+#argosPred{padding:12px 16px 14px;border-top:.5px solid rgba(255,255,255,.08);font:13px/1.35 -apple-system,system-ui,sans-serif;color:#d7e1ea}
+#argosPred .ap-h{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:8px}
+#argosPred .ap-t{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#7d8b99}
+#argosPred .ap-n{font-size:11px;color:#7d8b99}
+#argosPred .ap-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+#argosPred .ap-c{background:rgba(255,255,255,.04);border:.5px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+#argosPred .ap-q{font-weight:600;color:#f5f7fa}
+#argosPred .ap-p{font:700 22px -apple-system,system-ui,sans-serif;color:#7fb8ff}
+#argosPred .ap-m{font-size:11px;color:#9aa8b5}
+#argosPred .ap-b{font-size:11.5px;color:#aeb9c4}
+#argosPred .ap-k{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:1px 7px;border-radius:99px;background:rgba(127,184,255,.16);color:#7fb8ff;margin-right:6px}
+#argosPred .ap-k.an{background:rgba(255,200,87,.16);color:#ffc857}
+
+a.cn-hot{display:block;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:rgba(10,132,255,.16);border:.5px solid rgba(10,132,255,.5);color:#7fb8ff;font-weight:600;text-decoration:none}
+a.cn-hot:hover{background:rgba(10,132,255,.26)}
 </style><script id="argos-gui-js">/* Argos map: layer categories start collapsed (Cyber open) and remember what you open. Injected by update_map_news.py. */
 (function(){
 var KEY="argosLayerGroups",st={};
@@ -255,7 +271,7 @@ function find(){var all=document.querySelectorAll("#globe div,#globe span");for(
 function render(lab,lv0){var m=/RECENT NEWS ABOUT (.+?) ·/i.exec(lab.textContent);if(!m)return;var name=m[1].trim(),box=lab.parentElement;if(!box)return;
 var ex=document.getElementById("argosCN");if(ex&&ex.getAttribute("data-n")===name&&ex.parentElement===box)return;if(ex)ex.remove();
 var rec0=byName(name);if(!rec0)return;if(lv0===undefined){live(rec0.iso,function(lv){render(lab,lv||null)});return}var rec={n:rec0.n,tot:rec0.tot,iso:rec0.iso,it:merged(rec0,lv0),lv:lv0};if(!rec.it.length)return;
-var w=document.createElement("div");w.id="argosCN";w.setAttribute("data-n",name);
+var w=document.createElement("div");w.id="argosCN";w.setAttribute("data-n",name);var hs=document.createElement("a");hs.className="cn-hot";hs.href="hotsheet.html?c="+encodeURIComponent(rec.iso);hs.target="_blank";hs.rel="noopener";hs.textContent="Country hot sheet for "+rec.n+": what is going on and why it matters \u2192";var old=document.querySelector("a.cn-hot");if(old&&old.parentNode)old.parentNode.removeChild(old);if(lab&&lab.parentNode)lab.parentNode.insertBefore(hs,lab);else w.appendChild(hs);
 var h=document.createElement("div");h.className="cn-h";h.textContent="News about "+rec.n+": "+rec.it.length+" headlines"+(rec.lv?" ("+rec.lv.items.length+" live with times, updated "+when(rec.lv.asof)+"; the rest from the 90-day archive, dates only)":" from the 90-day archive (capped; dates only)")+". \u201cRelevant\u201d keeps stories that name the country, its people or its leaders.";w.appendChild(h);
 var cl=document.createElement("a");cl.className="cn-cities";cl.href="cities.html?c="+encodeURIComponent(rec.iso);cl.target="_blank";cl.rel="noopener";cl.textContent="Where in "+rec.n+" is this coming from? Open the city view \u2192";w.appendChild(cl);
 var bar=document.createElement("div");bar.className="cn-b";var scope=rec.it.some(function(x){return x[5]})?"rel":"all",cur="all",lim=40;var list=document.createElement("div");list.className="cn-l";
@@ -304,6 +320,29 @@ var t;function soon(){clearTimeout(t);t=setTimeout(sync,80)}
 function start(){new MutationObserver(soon).observe(document.getElementById("root")||document.body,{childList:true,subtree:true});addEventListener("resize",soon);soon()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
+/* Argos forecasts strip: hides the third-party prediction-market card and shows predictions.json instead */
+(function(){
+  var data=null,busy=false;
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function card(x){var an=x.method==="analyst";
+    return '<div class="ap-c"><div><span class="ap-k'+(an?' an':'')+'">'+(an?'Analyst':'Model')+'</span><span class="ap-m">settles '+esc(x.resolves)+'</span></div>'+
+      '<div class="ap-q">'+esc(x.q)+'</div><div class="ap-p">'+Math.round(x.p*100)+'%</div>'+
+      '<div class="ap-b">'+esc(x.basis)+(x.why?' <b>Adjustment:</b> '+esc(x.why):'')+'</div></div>'}
+  function render(){
+    var g=document.getElementById("globe");if(!g||!data)return;
+    var old=[].filter.call(g.querySelectorAll("div"),function(d){return d.id!=="argosPred"&&d.parentElement&&d.parentElement.parentElement===g&&/^\s*Prediction markets/i.test(d.textContent||"")&&d.children.length});
+    old.forEach(function(d){if(d.style.display!=="none")d.style.display="none"});
+    var host=old[0]||null;if(!host)return;
+    var el=document.getElementById("argosPred");
+    if(!el){el=document.createElement("div");el.id="argosPred";host.parentNode.insertBefore(el,host.nextSibling)}
+    if(el.dataset.built===data.built)return;el.dataset.built=data.built;
+    var t=data.track||{},tr=function(k,n){var r=t[k]||{};return r.n?n+': '+r.n+' settled, Brier '+r.brier:n+': none settled yet'};
+    el.innerHTML='<div class="ap-h"><span class="ap-t">Argos forecasts</span><span class="ap-n">Built '+esc(data.built)+' · issued once, settled from Argos data · '+esc(tr("model","Model"))+' · '+esc(tr("analyst","Analyst"))+' · Brier 0 is perfect, 0.25 is a coin flip</span></div><div class="ap-g">'+(data.open||[]).map(card).join("")+'</div>';
+  }
+  function load(){fetch("predictions.json?"+Date.now()).then(function(r){return r.json()}).then(function(d){data=d;render()}).catch(function(){})}
+  function start(){load();setInterval(load,600000);new MutationObserver(function(){if(busy)return;busy=true;setTimeout(function(){busy=false;render()},300)}).observe(document.body,{childList:true,subtree:true})}
+  if(document.body)start();else document.addEventListener("DOMContentLoaded",start);
+})();
 </script><script id="argos-brand">/* Brand: the eye replaces the O in ARGOS, as on the other pages. Injected by update_map_news.py. */
 (function(){
 var EYE='<svg viewBox="0 5 32 22" aria-hidden="true" style="width:1.1em;height:.78em;vertical-align:-.04em;margin:0 .03em;overflow:visible"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/><circle cx="16" cy="16" r="5.8" fill="#0A84FF"/><circle cx="16" cy="16" r="2.3" fill="#08090C"/></svg>';
@@ -335,10 +374,12 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     ] },
     { label: "Cyber", items: [
       ["vulns.html", "Exploited vulnerabilities", "CISA KEV with exploit-likelihood scores", "cve kev epss ransomware"],
+      ["lookup.html", "Indicator lookup", "Check an IP, domain or CVE against every feed", "ioc ip domain cve search threat"],
       ["actors.html", "Threat actors", "Groups, aliases, software and techniques", "mitre attack apt"]
     ] },
     { label: "World", items: [
       ["conflicts.html", "Conflicts", "Events, regions and timelines", "war strikes drones acled"],
+      ["hotsheet.html", "Country hot sheets", "What is going on and why it matters, per country", "summary brief country dossier"],
       ["relations.html", "Country relations", "How countries treat each other over time", "sentiment tone gdelt diplomacy"],
       ["country-risk.html", "Country risk", "Cyber and physical risk index", "score forecast"],
       ["country-news.html", "News by country", "Headlines for each country", "region"],
@@ -352,6 +393,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
       ["status.html", "Status", "Last update, failures and self-test", "health run"],
       ["coverage.html", "Source coverage", "What was queried, skipped and how fresh", "sources ledger"],
       ["datasets.html", "Datasets", "Open threat datasets ingested as summaries", "telemetry honeypot malware phishing pcap kdd"],
+      ["feeds.html", "Feed scorecard", "Every feed scored, with the requirement it answers", "feeds score collection requirements register quality"],
       ["about.html", "About and sources", "What it is, credits and licenses", "credits license help"]
     ] }
   ];

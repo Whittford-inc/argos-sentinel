@@ -20,10 +20,12 @@
     ] },
     { label: "Cyber", items: [
       ["vulns.html", "Exploited vulnerabilities", "CISA KEV with exploit-likelihood scores", "cve kev epss ransomware"],
+      ["lookup.html", "Indicator lookup", "Check an IP, domain or CVE against every feed", "ioc ip domain cve search threat"],
       ["actors.html", "Threat actors", "Groups, aliases, software and techniques", "mitre attack apt"]
     ] },
     { label: "World", items: [
       ["conflicts.html", "Conflicts", "Events, regions and timelines", "war strikes drones acled"],
+      ["hotsheet.html", "Country hot sheets", "What is going on and why it matters, per country", "summary brief country dossier"],
       ["relations.html", "Country relations", "How countries treat each other over time", "sentiment tone gdelt diplomacy"],
       ["country-risk.html", "Country risk", "Cyber and physical risk index", "score forecast"],
       ["country-news.html", "News by country", "Headlines for each country", "region"],
@@ -37,6 +39,7 @@
       ["status.html", "Status", "Last update, failures and self-test", "health run"],
       ["coverage.html", "Source coverage", "What was queried, skipped and how fresh", "sources ledger"],
       ["datasets.html", "Datasets", "Open threat datasets ingested as summaries", "telemetry honeypot malware phishing pcap kdd"],
+      ["feeds.html", "Feed scorecard", "Every feed scored, with the requirement it answers", "feeds score collection requirements register quality"],
       ["about.html", "About and sources", "What it is, credits and licenses", "credits license help"]
     ] }
   ];
