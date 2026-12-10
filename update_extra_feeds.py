@@ -58,19 +58,40 @@ def cisa_csaf():
     out.sort(key=lambda x: x["d"], reverse=True)
     return out[:24]
 def easa_czib():
-    """EASA Conflict Zone Information Bulletins (official airspace warnings for EU operators). Uses the public RSS feed (no query string; robots.txt disallows only query-string URLs).
-    The feed lists current and withdrawn bulletins and carries no status, so each item says so; the page link shows validity."""
+    """EASA Conflict Zone Information Bulletins (official airspace warnings for EU operators), read from EASA's public listing page (no query string; robots.txt disallows only
+    query-string URLs). The page carries status (Active/Withdrawn), revision date and valid-until date, so only Active bulletins are kept. Falls back to the RSS feed, which has no status."""
     import re, email.utils
-    req = urllib.request.Request("https://www.easa.europa.eu/en/domains/air-operations/czibs/feed.xml", headers={"User-Agent": UA["User-Agent"], "Accept": "application/rss+xml, application/xml, text/xml"})
-    with urllib.request.urlopen(req, timeout=40) as r: x = r.read().decode("utf-8", "replace")
+    H = {"User-Agent": UA["User-Agent"], "Accept": "text/html,application/rss+xml,application/xml"}
+    def fetch(u):
+        with urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=40) as r: return r.read().decode("utf-8", "replace")
+    def iso(x):
+        try: d, m, y = x.strip().split("/"); return "%s-%s-%s" % (y, m, d)
+        except Exception: return ""
+    out = []
+    try:
+        page = fetch("https://www.easa.europa.eu/en/domains/air-operations/czibs")
+        for r in re.findall(r"<tr>(.*?)</tr>", page, re.S):
+            t = re.search(r'class="cz-title">(.*?)</div>', r, re.S)
+            if not t: continue
+            dd = dict(re.findall(r'views-field-field-easa-conflict-zone-(up-date|revdate|until)">\s*([\d/]*)', r))
+            st = re.search(r'class="cz-status cz-status-([A-Za-z]+)"', r); n = re.search(r'class="czib_number">(.*?)</div>', r, re.S); h = re.search(r'href="(/en/domains/air-operations/czibs/[^"]+)"', r)
+            if not (st and h): continue
+            title = re.sub(r"<[^>]+>", "", t.group(1)).strip().replace("&amp;", "&")
+            out.append({"t": title, "u": "https://www.easa.europa.eu" + h.group(1), "d": iso(dd.get("revdate", "")) or iso(dd.get("up-date", "")), "issued": iso(dd.get("up-date", "")), "vu": iso(dd.get("until", "")), "n": re.sub(r"<[^>]+>", "", n.group(1)).strip() if n else "", "st": st.group(1), "k": "CZIB"})
+    except Exception: out = []
+    if len(out) >= 3:
+        act = [o for o in out if o["st"] == "Active"]
+        if not act: raise ValueError("no active CZIBs parsed")
+        act.sort(key=lambda a: a["d"], reverse=True)
+        return act[:40]
+    x = fetch("https://www.easa.europa.eu/en/domains/air-operations/czibs/feed.xml")
     out = []
     for it in re.findall(r"<item>(.*?)</item>", x, re.S):
         t = re.search(r"<title>(.*?)</title>", it, re.S); l = re.search(r"<link>(.*?)</link>", it, re.S); p = re.search(r"<pubDate>(.*?)</pubDate>", it, re.S)
         if not (t and l): continue
         try: d = email.utils.parsedate_to_datetime(p.group(1)).date().isoformat() if p else ""
         except Exception: d = ""
-        title = re.sub(r"<[^>]+>", "", t.group(1)).strip().replace("&amp;", "&")
-        out.append({"t": title, "u": l.group(1).strip(), "d": d, "k": "CZIB"})
+        out.append({"t": re.sub(r"<[^>]+>", "", t.group(1)).strip().replace("&amp;", "&"), "u": l.group(1).strip(), "d": d, "st": "Unknown", "k": "CZIB"})
     if not out: raise ValueError("no CZIB items")
     out.sort(key=lambda a: a["d"], reverse=True)
     return out[:40]
