@@ -10,6 +10,8 @@ on:
 
 permissions:
   contents: write              # needed to update the 'data' branch
+  pages: write                 # deploy the refreshed site to GitHub Pages
+  id-token: write
 
 concurrency:
   group: argos-data-refresh
@@ -19,6 +21,9 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     env:
       PYTHONUTF8: "1"
     steps:
@@ -44,3 +49,27 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+
+      # Put the freshly refreshed site on GitHub Pages, so it stays current even when the PC is off.
+      - name: Assemble site
+        run: |
+          mkdir _site
+          cp -t _site *.html *.js *.css *.json *.ico 2>/dev/null || true
+          for d in layers relations_by_country docs exchange_lists; do
+            [ -d "$d" ] && cp -r "$d" _site/ || true
+          done
+          touch _site/.nojekyll
+          du -sh _site
+
+      - name: Refuse to publish if a secret pattern is present
+        run: |
+          if grep -rIlE "ghp_[A-Za-z0-9]{6}|github_pat_|BEGIN (RSA|EC) PRIVATE" _site; then
+            echo "Secret pattern found, not publishing"; exit 1
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
