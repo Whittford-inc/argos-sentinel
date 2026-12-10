@@ -185,9 +185,12 @@
     if (!a || !window.fetch) return;
     fetch("alerts.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.alerts || !j.alerts.length) return;
-      var hi = j.alerts.some(function (x) { return x.level === "high"; });
-      var s = el("span", "an-bd" + (hi ? " an-hi" : ""), j.alerts.length > 99 ? "99+" : String(j.alerts.length));
-      s.setAttribute("aria-label", j.alerts.length + " alerts");
+      var rd = {}; try { JSON.parse(localStorage.getItem("alert_read") || "[]").forEach(function (i) { rd[i] = 1; }); } catch (e) {}
+      var un = j.alerts.filter(function (x) { return !rd[x.id]; });
+      if (!un.length) return;
+      var hi = un.some(function (x) { return x.level === "high"; });
+      var s = el("span", "an-bd" + (hi ? " an-hi" : ""), un.length > 99 ? "99+" : String(un.length));
+      s.setAttribute("aria-label", un.length + " unread alerts");
       a.appendChild(s);
     }).catch(function () {});
   }
