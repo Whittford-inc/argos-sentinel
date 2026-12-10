@@ -3356,6 +3356,890 @@
    "related": {
     "q": "NYDFS"
    }
+  },
+  {
+   "id": "teamcity-agent-auth-bypass",
+   "title": "TeamCity CVE-2026-136858: build agents can be impersonated, and attackers were probing within a day",
+   "status": "Developing",
+   "severity": "Critical",
+   "topic": "Software supply chain",
+   "updated": "2026-12-10",
+   "started": "2026-12-02",
+   "takeaways": [
+    "JetBrains disclosed CVE-2026-136858 (CVSS 9.1) on 2 Dec: an unauthenticated attacker who can reach a TeamCity On-Premises server over HTTP(S) can impersonate an authorized build agent. [1][3][7]",
+    "watchTowr reports exploitation attempts against its honeypots on 3 Dec, about a day after disclosure; the attacker needs to guess a live agent ID. [1][2][5]",
+    "The prize is the build itself: an impersonated agent receives the jobs meant for it, along with the credentials and tokens those jobs carry. [2][4]",
+    "CISA added the flaw to KEV on 10 Dec with a federal deadline of 13 Dec; fixes are in 2026.1.7, 2026.2.3 and 2026.3. [6][7]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1195",
+     "label": "Supply Chain Compromise",
+     "note": "Argos mapping: the risk is tampered builds and stolen pipeline secrets, not yet observed."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-11-24",
+     "t": "Flaw reported to JetBrains",
+     "x": "Researcher Jiawei Guo reported it privately (per Help Net Security). [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-12-02",
+     "t": "JetBrains publishes the advisory and fixed builds",
+     "x": "Some outlets date the disclosure 3 Dec. TeamCity Cloud was already patched server-side. [3][4][7]",
+     "s": [
+      3,
+      4,
+      7
+     ]
+    },
+    {
+     "d": "2026-12-03",
+     "t": "watchTowr sees exploitation attempts",
+     "x": "Observed on its Attacker Eye honeypot network, roughly a day after disclosure. [1][2][7]",
+     "s": [
+      1,
+      2,
+      7
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "CISA adds the flaw to KEV",
+     "x": "Federal deadline 13 Dec (Argos reads this from the KEV feed). [6]",
+     "s": [
+      6
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened",
+     "p": [
+      "CVE-2026-136858 is an authentication bypass in the agent registration process of TeamCity On-Premises. A build agent is the worker that runs the job the server assigns it, so impersonating one lets an attacker receive jobs intended for a trusted worker. [2][4]",
+      "Affected servers are those before 2026.1.7, 2026.2.3 and 2026.3. The patch release covers 29 vulnerabilities in all, six Critical and 23 High. [6]",
+      "The weakness class is insecure direct object reference (CWE-639): exploitation requires the successful guess of an active build agent ID, which is why some reports describe it as needing a guessable identifier rather than credentials. [5][6]"
+     ]
+    },
+    {
+     "h": "Why a build agent matters",
+     "p": [
+      "CSO Online reports attackers can intercept development credentials and access tokens passed to build agents during workflows. Help Net Security frames the flaw as opening the door to a software supply chain attack. [3][4]",
+      "Argos assessment: what an attacker does with a hijacked agent depends on what the pipeline holds. Signing keys, cloud deploy tokens and package-registry credentials are the realistic targets. No source Argos read reports a tampered build or a downstream victim yet. Confidence: medium."
+     ]
+    },
+    {
+     "h": "Is it exploited? The sources disagree on detail",
+     "p": [
+      "watchTowr says it saw attempted in-the-wild exploitation on 3 Dec and lists the flaw as exploited. BleepingComputer and SecurityWeek relay that finding. [1][2][7]",
+      "Argos could not open JetBrains' own advisory. In the coverage Argos read, JetBrains' position on exploitation is not established, and watchTowr's wording is about attempts on honeypots, not confirmed compromise of customer servers. [1][2]",
+      "CISA's KEV listing is the stronger signal that exploitation is real; the entry marks ransomware use as unknown. [6]"
+     ]
+    },
+    {
+     "h": "Context: the second pre-authentication agent flaw this year",
+     "p": [
+      "CSO Online notes this is the second pre-authentication flaw in TeamCity's agent functionality exploited in the wild this year. The first, CVE-2026-63077, was a critical remote-code-execution flaw in the agent polling protocol patched in July. [4]",
+      "Help Net Security adds that TeamCity On-Premises has previously been targeted by both state-sponsored and financially motivated actors through the authentication bypass flaws CVE-2023-42793 and CVE-2024-27198. [3]"
+     ]
+    },
+    {
+     "h": "Argos assessment",
+     "p": [
+      "Argos rates this Critical: no account is needed, the target is a CI/CD server that holds secrets, and attempts started within a day. Status is Developing because no victim, attacker or tampered artifact has been named. Confidence: high that attempts are real, medium on impact."
+     ]
+    }
+   ],
+   "table": {
+    "title": "Fixed TeamCity On-Premises builds",
+    "head": [
+     "Branch",
+     "Fixed in",
+     "Notes"
+    ],
+    "rows": [
+     [
+      "2026.1.x",
+      "2026.1.7",
+      "Update to this build or later [6]"
+     ],
+     [
+      "2026.2.x",
+      "2026.2.3",
+      "Update to this build or later [6]"
+     ],
+     [
+      "2026.3",
+      "2026.3",
+      "Not affected from this release [6]"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Inventory every internet-reachable TeamCity On-Premises server and its version",
+     "owner": "Platform engineering lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Unknown exposure",
+     "metric": "Every server listed with build",
+     "src": [
+      6
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Upgrade to 2026.1.7, 2026.2.3 or 2026.3 (a patch plugin exists for 2021.2 and later, no restart)",
+     "owner": "Platform engineering lead",
+     "when": "by 13 Dec",
+     "invest": "medium",
+     "risk": "Agent impersonation",
+     "metric": "All servers fixed or plugin applied",
+     "src": [
+      1,
+      2,
+      6
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Restrict /app/agents to trusted IP ranges until patched",
+     "owner": "Network lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Exposed agent registration",
+     "metric": "Path blocked from the internet",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Search teamcity-server.log for warnings about a different authorization token; treat hits as compromise",
+     "owner": "SOC lead",
+     "when": "within 24 h",
+     "invest": "hours",
+     "risk": "Undetected impersonation",
+     "metric": "Log review recorded",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "If any hit or unpatched exposure: rotate secrets that pipelines used (signing, cloud, registry tokens) and review recent builds",
+     "owner": "Application security lead",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Tampered builds, stolen secrets",
+     "metric": "Secrets rotated, builds reviewed",
+     "src": [
+      3,
+      4
+     ]
+    }
+   ],
+   "iocs": [],
+   "gaps": [
+    "JetBrains' advisory and the NVD record could not be opened; JetBrains statements come through news reports. [1][2]",
+    "No attacker, victim count or tampered build has been reported. [1][2][4]",
+    "The exact request and how agent IDs are guessed are undisclosed.",
+    "Reports differ by a day on the disclosure date (2 vs 3 Dec). [3][7]"
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "JetBrains TeamCity vulnerability exploited one day after disclosure",
+     "pub": "SecurityWeek",
+     "date": "4 Dec 2026",
+     "url": "https://securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure",
+     "type": "News"
+    },
+    {
+     "n": 2,
+     "title": "Critical JetBrains TeamCity flaw exploited to hijack build agents",
+     "pub": "BleepingComputer",
+     "date": "4 Dec 2026",
+     "url": "https://bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Critical TeamCity flaw lets unauthenticated attackers pose as build agents, grab secrets (CVE-2026-136858)",
+     "pub": "Help Net Security",
+     "date": "3 Dec 2026",
+     "url": "https://helpnetsecurity.com/2026/12/03/teamcity-vulnerability-cve-2026-136858-fixed",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "JetBrains TeamCity flaw exploited in the wild to steal dev credentials",
+     "pub": "CSO Online",
+     "date": "Dec 2026",
+     "url": "https://www.csoonline.com/article/4256998/jetbrains-teamcity-flaw-exploited-in-the-wild-to-steal-dev-credentials.html",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "Critical JetBrains TeamCity flaw lets attackers take over build agents",
+     "pub": "The Hacker News",
+     "date": "Dec 2026",
+     "url": "https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html",
+     "type": "News"
+    },
+    {
+     "n": 6,
+     "title": "CVE-2026-136858 – JetBrains TeamCity",
+     "pub": "Action1",
+     "date": "Dec 2026",
+     "url": "https://www.action1.com/vulnerabilities/cve-2026-136858/",
+     "type": "Research"
+    },
+    {
+     "n": 7,
+     "title": "JetBrains TeamCity CVE-2026-136858: agent authentication bypass, exploitation attempts",
+     "pub": "Rescana",
+     "date": "Dec 2026",
+     "url": "https://www.rescana.com/post/jetbrains-teamcity-cve-2026-136858-agent-authentication-bypass-exploitation-attempts-update-now",
+     "type": "Research"
+    }
+   ],
+   "related": {
+    "q": "TeamCity"
+   }
+  },
+  {
+   "id": "fortimanager-auth-bypass-147577",
+   "title": "FortiManager CVE-2026-147577: unauthenticated code execution on the device that manages your firewalls, already exploited",
+   "status": "Developing",
+   "severity": "Critical",
+   "topic": "Edge and remote access",
+   "updated": "2026-12-10",
+   "started": "2026-12-09",
+   "takeaways": [
+    "Fortinet advisory FG-IR-26-290 (CVE-2026-147577, CVSS 9.6) says crafted HTTP or HTTPS requests to the administrative interface let an unauthenticated attacker run code or commands; it was found exploited on FortiManager. [1][2][3]",
+    "Affected: FortiManager and FortiAnalyzer, including cloud editions, on 8.0.1 to 8.0.2 and 7.6.8. Fixed in 8.0.3 and 7.6.9. [1][3]",
+    "Fortinet lists four IP addresses and an added file, /tmp/a_auth_keys.bak, as indicators and says there is no virtual patch. [1][3][4]",
+    "CISA added the flaw to KEV on 10 Dec with a federal deadline of 13 Dec. Attacker, start date and victims are not stated. [1][3]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-11-30",
+     "t": "Fixed builds 8.0.3 and 7.6.9 released",
+     "x": "Per the advisory's fix versions; Argos has not seen a statement about why the fixes shipped before the advisory. [1][3]",
+     "s": [
+      1,
+      3
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Fortinet publishes FG-IR-26-290",
+     "x": "Later revised to say exploitation was observed on FortiManager. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "CISA adds it to KEV",
+     "x": "Federal deadline 13 Dec, forensic triage requested (Argos reads this from the KEV feed). [1]",
+     "s": [
+      1
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened",
+     "p": [
+      "The flaw is improper authentication (CWE-287) in the administrative interface GUI. Fortinet scores it CVSS 9.6, while NVD scores it 9.8. [1][3]",
+      "Fortinet says the vulnerability was found exploited on FortiManager. FortiAnalyzer and the cloud editions are affected by the same flaw, but exploitation is reported only against FortiManager. [1][3]",
+      "It was found internally by Theo Leleu of Fortinet Product Security. [1][4]"
+     ]
+    },
+    {
+     "h": "Why FortiManager is a high-value target",
+     "p": [
+      "FortiManager centrally manages FortiGate devices. A 2024 precedent, CVE-2024-47575, was exploited against more than 50 organizations, with attackers automating the theft of managed-device IPs, credentials and configurations. [4] That is context, not a statement that the same actor is involved here. Argos has no attribution."
+     ]
+    },
+    {
+     "h": "Checking for compromise",
+     "p": [
+      "Fortinet lists these indicators exactly: IP addresses 166.88.100.226, 13.193.195.208, 96.126.191.254 and 107.149.105.246, plus the added file /tmp/a_auth_keys.bak. Check for the file with: diagnose system filesystem list tmp. [1][3][4]",
+      "Absence of the indicators does not rule out compromise. Fortinet's advisory does not say what the attackers did after access, and Argos found no report naming a victim. [1][3]"
+     ]
+    },
+    {
+     "h": "Mitigation if you cannot upgrade today",
+     "p": [
+      "Fortinet's workarounds: limit administrative access with local-in policies, set trusted hosts for every administrator, or disable the HTTP/HTTPS administrative interface. There is no virtual patch. [1][3]"
+     ]
+    },
+    {
+     "h": "Same-day related advisories",
+     "p": [
+      "Fortinet published further FortiManager and FortiAnalyzer advisories the same day: FG-IR-26-295 (CVE-2026-149137, path traversal in clusterd, 9.8), FG-IR-26-294 (CVE-2026-149136, OFTP authentication, 8.3), and denial-of-service issues FG-IR-26-293 and FG-IR-26-292 with fixes pending in 8.0.4 and 7.6.10. These are not reported as exploited. [1]"
+     ]
+    },
+    {
+     "h": "Argos assessment",
+     "p": [
+      "Argos rates this Critical: unauthenticated, network-reachable, confirmed exploited, on a management plane that controls other security devices. Status is Developing because the attacker, timeline and scale are unknown. Confidence: high on exploitation, low on impact."
+     ]
+    }
+   ],
+   "table": {
+    "title": "CVE-2026-147577 affected and fixed builds",
+    "head": [
+     "Product",
+     "Affected",
+     "Fixed"
+    ],
+    "rows": [
+     [
+      "FortiManager and FortiAnalyzer 8.0",
+      "8.0.1 to 8.0.2",
+      "8.0.3 [1][3]"
+     ],
+     [
+      "FortiManager and FortiAnalyzer 7.6",
+      "7.6.8",
+      "7.6.9 [1][3]"
+     ],
+     [
+      "7.4 and 7.2",
+      "Not affected",
+      "n/a [1]"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Find every FortiManager and FortiAnalyzer, including cloud, and its build; restrict the admin interface to management networks now",
+     "owner": "Network lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Internet-reachable admin interface",
+     "metric": "No admin interface exposed",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Run diagnose system filesystem list tmp and search logs for the four IPs before and after upgrading",
+     "owner": "SOC lead",
+     "when": "within 24 h",
+     "invest": "hours",
+     "risk": "Missed compromise",
+     "metric": "Check recorded for every unit",
+     "src": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Upgrade to 8.0.3 or 7.6.9",
+     "owner": "Network lead",
+     "when": "by 13 Dec",
+     "invest": "medium",
+     "risk": "Remote code execution",
+     "metric": "All units on fixed builds",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "If the file or IPs are found: treat managed FortiGate credentials and configs as exposed and rotate",
+     "owner": "Incident lead",
+     "when": "immediately on hit",
+     "invest": "high",
+     "risk": "Downstream device compromise",
+     "metric": "Credentials rotated",
+     "src": [
+      4
+     ]
+    }
+   ],
+   "iocs": [
+    {
+     "type": "ipv4",
+     "value": "166.88.100.226",
+     "note": "Listed by Fortinet [1][3]"
+    },
+    {
+     "type": "ipv4",
+     "value": "13.193.195.208",
+     "note": "Listed by Fortinet [1][3]"
+    },
+    {
+     "type": "ipv4",
+     "value": "96.126.191.254",
+     "note": "Listed by Fortinet [1][3]"
+    },
+    {
+     "type": "ipv4",
+     "value": "107.149.105.246",
+     "note": "Listed by Fortinet [1][3]"
+    },
+    {
+     "type": "file",
+     "value": "/tmp/a_auth_keys.bak",
+     "note": "Added file; check with diagnose system filesystem list tmp [1][3]"
+    }
+   ],
+   "gaps": [
+    "Attacker, start date, victim count and post-exploitation activity are not stated. [1][3]",
+    "How the flaw is triggered is undisclosed.",
+    "Fortinet does not explain what /tmp/a_auth_keys.bak does. [4]",
+    "Exploitation against FortiAnalyzer is not reported. [3]"
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Authentication bypass in administrative interface (FG-IR-26-290)",
+     "pub": "Fortinet FortiGuard PSIRT",
+     "date": "9 Dec 2026",
+     "url": "https://fortiguard.com/psirt/FG-IR-26-290",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 2,
+     "title": "Fortinet, F5 and Palo Alto Networks confirm attacks on their products",
+     "pub": "Help Net Security",
+     "date": "10 Dec 2026",
+     "url": "https://www.helpnetsecurity.com/2026/12/10/fortinet-f5-palo-alto-attacks-confirmed/",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Fortinet FortiManager flaw exploited to run commands without logging in",
+     "pub": "Rescana",
+     "date": "10 Dec 2026",
+     "url": "https://www.rescana.com/post/fortinet-fortimanager-cve-2026-147577-flaw-exploited-to-run-commands-without-logging-in-upgrade-now",
+     "type": "Research"
+    },
+    {
+     "n": 4,
+     "title": "Critical Fortinet FortiManager and FortiAnalyzer vulnerability actively exploited in attacks",
+     "pub": "Cyber Security News",
+     "date": "10 Dec 2026",
+     "url": "https://cybersecuritynews.com/fortimanager-vulnerability-exploited/",
+     "type": "News"
+    }
+   ],
+   "related": {
+    "q": "Fortinet"
+   }
+  },
+  {
+   "id": "panos-saml-signature-0342",
+   "title": "PAN-OS CVE-2026-0342: forged SAML responses can crash firewalls, and Palo Alto reports exploit attempts",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Edge and remote access",
+   "updated": "2026-12-10",
+   "started": "2026-12-09",
+   "takeaways": [
+    "Palo Alto Networks says CVE-2026-0342 (CVSS 8.3, CWE-347) is an improper SAML signature validation flaw and that it is aware of exploit attempts on unpatched devices without mitigations. [1][2][3]",
+    "Only firewalls with a SAML authentication profile in active use are exposed; a crafted response can reboot the firewall, and repeated attempts can leave it in maintenance mode. [1][3][4]",
+    "Eight hotfixes are out; thirteen more are due 16 Dec. CISA added the flaw to KEV with a federal deadline of 24 Dec. [1][2][5]",
+    "No attacker, success count or public indicators have been reported. [1][3]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1499",
+     "label": "Endpoint Denial of Service",
+     "note": "Argos mapping: reboot and maintenance-mode impact."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-12-09",
+     "t": "Palo Alto publishes the advisory and first hotfixes",
+     "x": "Advisory reports exploit attempts; NVD record followed. [1][2][5]",
+     "s": [
+      1,
+      2,
+      5
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "CISA adds the flaw to KEV",
+     "x": "Federal deadline 24 Dec. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
+     "d": "2026-12-16",
+     "t": "Further hotfixes due",
+     "x": "Thirteen more builds, including 12.1.4-h16 and 12.1.7-h16. [2][5]",
+     "s": [
+      2,
+      5
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened",
+     "p": [
+      "PAN-OS does not properly verify digital signatures in its SAML implementation, the standard that lets a service rely on an identity provider for sign-in. [3]",
+      "An unauthenticated actor who can reach an active SAML authentication service can cause a denial of service or make the firewall send unauthorized requests to internal services. [1][2][4]",
+      "Affected products are PAN-OS on PA-Series, VM-Series and Panorama, and Prisma Access on 10.2, 11.2 and 12.1. Cloud NGFW is not affected. [2][5]"
+     ]
+    },
+    {
+     "h": "Who is exposed",
+     "p": [
+      "Exposure depends on configuration: a SAML profile in active use for the GlobalProtect portal or gateway, management sign-in, Captive Portal, authentication policy rules or Panorama. [1][2] An obscure reference such as Captive Portal is as exploitable as the profile on the GlobalProtect portal. [4]"
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "Palo Alto's Threat IDs 510056, 510059 and 510060 cover the issue in content version 9183-10399 or later and need SSL decryption to work. [2]",
+      "Other signals: unplanned firewall reboots, bursts of SAML failures, and new firewall-originated connections to internal services. [2] Argos found no published indicators of compromise. [1][4]"
+     ]
+    },
+    {
+     "h": "Mitigation",
+     "p": [
+      "Restrict management access, or switch to non-SAML authentication profiles, which breaks single sign-on. [2] Upgrade to the fixed builds in the table when available."
+     ]
+    },
+    {
+     "h": "Note on a companion flaw",
+     "p": [
+      "Some outlets mention a second December flaw, CVE-2026-0343, described as authenticated remote code execution. Argos could not confirm it from the sources it read in full. [1]"
+     ]
+    },
+    {
+     "h": "Argos assessment",
+     "p": [
+      "Argos rates this High, not Critical: the observed impact is denial of service and unauthorized internal requests, and only SAML-enabled firewalls are exposed. It becomes more serious for organizations whose firewalls front GlobalProtect or management sign-in. Confidence: high that attempts are real, low on any success. Argos could not open Palo Alto's own page, so vendor statements come from excerpts and secondary reports."
+     ]
+    }
+   ],
+   "table": {
+    "title": "Fixed PAN-OS builds listed so far",
+    "head": [
+     "Branch",
+     "Fixed builds available 9 Dec",
+     "Pending (16 Dec)"
+    ],
+    "rows": [
+     [
+      "12.2",
+      "12.2.4-h5 [1][2]",
+      "none listed"
+     ],
+     [
+      "12.1",
+      "12.1.10-h7, 12.1.11-h1 [1][2][5]",
+      "12.1.4-h16, 12.1.7-h16 [5]"
+     ],
+     [
+      "11.2",
+      "11.2.7-h26, 11.2.16-h4 [1][2]",
+      "check advisory"
+     ],
+     [
+      "11.1",
+      "11.1.16-h8 [1][2]",
+      "check advisory"
+     ],
+     [
+      "10.2",
+      "10.2.10-h46, 10.2.18-h16 [1][2]",
+      "check advisory"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "List every firewall and Panorama with a SAML profile in use (GlobalProtect, management, Captive Portal, auth policy)",
+     "owner": "Network security lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Unknown exposure",
+     "metric": "Every SAML-enabled device listed",
+     "src": [
+      2,
+      4
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Install the matching hotfix or restrict management access in the meantime",
+     "owner": "Network security lead",
+     "when": "by 24 Dec (sooner for internet-facing)",
+     "invest": "medium",
+     "risk": "Reboot and maintenance-mode outage",
+     "metric": "All exposed devices fixed or mitigated",
+     "src": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Enable Threat IDs 510056, 510059, 510060 where SSL decryption is in place; alert on unplanned reboots and SAML failure bursts",
+     "owner": "SOC lead",
+     "when": "within 72 h",
+     "invest": "low",
+     "risk": "Missed attempts",
+     "metric": "Detections live",
+     "src": [
+      2
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Plan for the 16 Dec hotfixes on branches without a fix yet",
+     "owner": "Network security lead",
+     "when": "by 16 Dec",
+     "invest": "low",
+     "risk": "Branch left unpatched",
+     "metric": "Plan agreed",
+     "src": [
+      2,
+      5
+     ]
+    }
+   ],
+   "iocs": [],
+   "gaps": [
+    "Palo Alto's advisory page could not be opened in full; details come from excerpts and secondary reports. [1]",
+    "Attacker, success count and any exploit indicators are not published. [1][3][4]",
+    "Which exact SAML flow the exploit attempts used is not stated."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "CVE-2026-0342 PAN-OS: Improper Signature Validation Vulnerability",
+     "pub": "Palo Alto Networks",
+     "date": "9 Dec 2026",
+     "url": "https://security.paloaltonetworks.com/CVE-2026-0342",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 2,
+     "title": "Fortinet, F5 and Palo Alto Networks confirm attacks on their products",
+     "pub": "Help Net Security",
+     "date": "10 Dec 2026",
+     "url": "https://www.helpnetsecurity.com/2026/12/10/fortinet-f5-palo-alto-attacks-confirmed/",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Palo Alto Networks warns of active PAN-OS exploit attempts that could crash firewalls",
+     "pub": "Cyber Security News",
+     "date": "10 Dec 2026",
+     "url": "https://cybersecuritynews.com/pan-os-exploit-crash-firewalls/",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "Palo Alto PAN-OS CVE-2026-0342 SAML flaw is exploited, on CISA KEV",
+     "pub": "HOL",
+     "date": "10 Dec 2026",
+     "url": "https://hol.org/blog/cve-2026-0342-pan-os-saml",
+     "type": "Research"
+    },
+    {
+     "n": 5,
+     "title": "PAN-OS SAML flaw CVE-2026-0342: patch and exploit status",
+     "pub": "Brandefense",
+     "date": "10 Dec 2026",
+     "url": "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-0342/",
+     "type": "Research"
+    }
+   ],
+   "related": {
+    "q": "PAN-OS"
+   }
+  },
+  {
+   "id": "whatsapp-ad-reply-ip-leak",
+   "title": "WhatsApp CVE-2026-23871: a low-severity Android flaw a scammer may have used to look more credible",
+   "status": "Monitoring",
+   "severity": "Low",
+   "topic": "Messaging and fraud",
+   "updated": "2026-12-10",
+   "started": "2026-11-20",
+   "takeaways": [
+    "WhatsApp fixed CVE-2026-23871 (CVSS 3.5) in Android versions before 2.26.17.4: incomplete validation of ad-reply URLs could make a device reveal its IP information to an attacker. [1][2][3]",
+    "WhatsApp's security team found it while disrupting a scam campaign and believes a scammer used it to make scam messages seem more credible. [1][2]",
+    "WhatsApp did not disclose the scale of the activity or whether it succeeded. [2]",
+    "CISA added it to KEV on 9 Dec with a federal deadline of 23 Dec. [3]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1590",
+     "label": "Gather Victim Network Information",
+     "note": "Argos mapping: IP exposure aids profiling."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-11",
+     "t": "WhatsApp November advisory lists three flaws",
+     "x": "Includes CVE-2026-23871, an SQL injection (CVE-2026-102769) and an attestation issue (CVE-2026-44908), the latter two with no exploitation evidence. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "CISA adds CVE-2026-23871 to KEV",
+     "x": "Deadline 23 Dec (Argos reads this from the KEV feed). [3]",
+     "s": [
+      3
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened",
+     "p": [
+      "When a crafted Click to WhatsApp ad-reply message is rendered in a message thread, the app can fetch media from an attacker-controlled URL, so the attacker's server sees the recipient's IP information. WhatsApp and WhatsApp Business for Android before 2.26.17.4 are affected. [1][2][3]",
+      "WhatsApp's advisory says the flaw may have been abused in conjunction with specific spam messages. [1][3]"
+     ]
+    },
+    {
+     "h": "What it does and does not give an attacker",
+     "p": [
+      "An IP address indicates the carrier or network and roughly the city. It does not by itself reveal exact location, identity, messages or account access. [4] WhatsApp has not explained how the address helped the scammer; any theory about credibility or targeting is reasoning, not a reported fact. [2]"
+     ]
+    },
+    {
+     "h": "Conflicting wording on exploitation",
+     "p": [
+      "WhatsApp's spokesperson said a scammer was believed to be using the flaw. [1][2] Some secondary coverage says WhatsApp found no evidence of in-the-wild exploitation, which appears to refer to a different November flaw, a delivery-receipt timing side channel. Argos treats exploitation of CVE-2026-23871 as suspected by the vendor and recognized by CISA's listing. [2][3]"
+     ]
+    },
+    {
+     "h": "Argos assessment",
+     "p": [
+      "Argos rates this Low: CVSS 3.5, one piece of leaked network information, fixed by a normal app update. It is worth tracking because it appears in KEV, so federal and regulated organizations with Android fleets may have to prove version compliance. Confidence: high on the flaw, low on how it was abused."
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P2",
+     "a": "Confirm WhatsApp and WhatsApp Business for Android are at 2.26.17.4 or later on managed devices",
+     "owner": "Mobile device lead",
+     "when": "by 23 Dec",
+     "invest": "low",
+     "risk": "KEV compliance gap",
+     "metric": "All managed Android devices current",
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Remind staff to ignore unexpected ad-reply or order messages from unknown businesses",
+     "owner": "Security awareness lead",
+     "when": "next cycle",
+     "invest": "low",
+     "risk": "Scam credibility",
+     "metric": "Notice sent",
+     "src": [
+      1,
+      4
+     ]
+    }
+   ],
+   "iocs": [],
+   "gaps": [
+    "Scale and success of the abuse are undisclosed. [2]",
+    "WhatsApp's own advisory page was seen only as a search excerpt. [3]",
+    "No indicators or sender details were published."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "WhatsApp fixes flaw uncovered while disrupting scam campaign",
+     "pub": "SecurityWeek",
+     "date": "Nov 2026",
+     "url": "https://www.securityweek.com/whatsapp-fixes-flaw-uncovered-while-disrupting-scam-campaign/",
+     "type": "News"
+    },
+    {
+     "n": 2,
+     "title": "WhatsApp patches 3 security flaws",
+     "pub": "The Hacker News",
+     "date": "Nov 2026",
+     "url": "https://thehackernews.com/2026/11/whatsapp-patches-3-security-flaws.html",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "WhatsApp security advisories 2026",
+     "pub": "WhatsApp",
+     "date": "Nov 2026",
+     "url": "https://www.whatsapp.com/security/advisories/2026",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 4,
+     "title": "WhatsApp fixes Android flaw that could expose users' IP addresses through ad replies",
+     "pub": "CyberDelegate",
+     "date": "Nov 2026",
+     "url": "https://www.cyberdelegate.com/whatsapp-fixes-android-flaw-that-could-expose-users-ip-addresses-through-ad-replies/",
+     "type": "News"
+    }
+   ],
+   "related": {
+    "q": "WhatsApp"
+   }
   }
  ]
 }

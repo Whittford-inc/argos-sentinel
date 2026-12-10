@@ -16,7 +16,14 @@ FEEDS = [
  ("Microsoft Security blog", "https://www.microsoft.com/en-us/security/blog/feed/"), ("Google Threat Intelligence", "https://feeds.feedburner.com/threatintelligence/pvexyqv7v0v"),
  ("Securelist", "https://securelist.com/feed/"), ("ESET WeLiveSecurity", "https://www.welivesecurity.com/en/rss/feed/"),
  ("Check Point Research", "https://research.checkpoint.com/feed/"), ("Recorded Future", "https://www.recordedfuture.com/feed"),
- ("FBI IC3 PSAs", "https://www.ic3.gov/PSA/RSS"), ("FS-ISAC newsroom", "https://www.fsisac.com/newsroom/rss.xml")]
+ ("FBI IC3 PSAs", "https://www.ic3.gov/PSA/RSS"), ("FS-ISAC newsroom", "https://www.fsisac.com/newsroom/rss.xml"),
+ # Vendor and researcher security blogs added 2026-12-10 (public RSS/Atom, headline + link only). A feed that fails is skipped and shown as not ok on the feeds page.
+ ("CrowdStrike blog", "https://www.crowdstrike.com/en-us/blog/feed"), ("SentinelOne Labs", "https://www.sentinelone.com/labs/feed/"),
+ ("watchTowr Labs", "https://labs.watchtowr.com/rss/"), ("Huntress blog", "https://www.huntress.com/blog/rss.xml"),
+ ("Sophos News", "https://news.sophos.com/en-us/feed/"), ("Malwarebytes Labs", "https://www.malwarebytes.com/blog/feed/index.xml"),
+ ("Trend Micro Research", "https://feeds.trendmicro.com/TrendMicroResearch"), ("Rapid7 blog", "https://www.rapid7.com/blog/rss/"),
+ ("SANS Internet Storm Center", "https://isc.sans.edu/rssfeed.xml"), ("Google Project Zero", "https://googleprojectzero.blogspot.com/feeds/posts/default"),
+ ("Schneier on Security", "https://www.schneier.com/feed/atom/"), ("Help Net Security", "https://www.helpnetsecurity.com/feed/")]
 try:
     if time.time() - os.path.getmtime(OUT) < 55 * 60:
         print("cyber rss: fresh (< 55 min old), skipped"); raise SystemExit(0)
