@@ -30,9 +30,22 @@ SECRETS = {}
 try: SECRETS = json.load(open("secrets.local.json", encoding="utf-8"))
 except Exception: pass
 ABKEY = os.environ.get("ARGOS_ABUSECH_KEY") or SECRETS.get("abusech")
+RWKEY = os.environ.get("ARGOS_RWLIVE_KEY") or SECRETS.get("ransomware_live")
+PRO = "https://api-pro.ransomware.live"
+def pro(path): return jget(PRO + path, headers={"X-Api-Key": RWKEY})  # their fair-use policy: cached 30 min, so call at most hourly; never publish their raw rows
 class NeedKey(Exception): pass
 
 def f_edgar():
+    if RWKEY:
+        try:
+            j = pro("/8k"); L = j if isinstance(j, list) else (j.get("filings") or j.get("data") or []); out = []
+            g = lambda r, *k: next((r.get(x) for x in k if r.get(x)), "")
+            for r in L[:150]:
+                if not isinstance(r, dict): continue
+                it = str(g(r, "item", "items", "form_item"))
+                out.append({"t": c(g(r, "company", "company_name", "name", "entity"), 100), "d": c(str(g(r, "filed", "filed_at", "filing_date", "date"))[:10], 10), "u": c(g(r, "url", "link", "edgar_url", "source"), 200), "k": "8-K Item " + c(it, 8), "tk": c(g(r, "ticker"), 10)})
+            if out: return out
+        except Exception: pass
     q = urllib.parse.urlencode({"q": '"Item 1.05"', "forms": "8-K", "dateRange": "custom", "startdt": day(45), "enddt": day(0)})
     j = jget("https://efts.sec.gov/LATEST/search-index?" + q); out = []
     for h in j.get("hits", {}).get("hits", []):
@@ -48,18 +61,35 @@ def f_fedreg():
     j = jget("https://www.federalregister.gov/api/v1/documents.json?" + q)
     return [{"t": c(r.get("title"), 160), "d": c(r.get("publication_date"), 10), "u": c(r.get("html_url"), 200), "x": c(", ".join(a.get("name", "") for a in r.get("agencies", [])[:2]), 100), "k": c(r.get("type"), 20)} for r in j.get("results", [])]
 def f_ransom():
-    last = None
-    for u in ("https://data.ransomware.live/posts.json", "https://api.ransomware.live/v2/recentvictims"):
-        try:
-            j = jget(u, cap=90_000_000); L = j if isinstance(j, list) else j.get("victims", [])
-            if L: break
-        except Exception as ex: last = ValueError(((str(last) + " | ") if last else "") + u.split("/")[2] + ": " + str(ex)[:80]); L = None
-    if not L: raise last or ValueError("no victims returned")
-    out = []
-    L = sorted([r for r in L if isinstance(r, dict)], key=lambda r: str(r.get("discovered") or r.get("published") or ""), reverse=True)
-    for r in L[:400]:
-        out.append({"t": c(r.get("victim") or r.get("post_title"), 100), "d": c((r.get("discovered") or r.get("published") or "")[:10], 10), "g": c(r.get("group") or r.get("group_name"), 40),
-                    "country": c(r.get("country"), 4), "sector": c(r.get("activity") or r.get("sector"), 40)})
+    if not RWKEY: raise NeedKey("needs the ransomware.live PRO key (secrets.local.json {\"ransomware_live\": \"...\"})")
+    j = pro("/victims/recent"); L = j if isinstance(j, list) else (j.get("victims") or j.get("data") or [])
+    if not L: raise ValueError("no victims returned")
+    g = lambda r, *k: next((r.get(x) for x in k if r.get(x)), "")
+    # raw victim rows stay in a local, gitignored store; only counts by country, group and sector are published
+    try: P = json.load(open("threat_private.json", encoding="utf-8"))
+    except Exception: P = {}
+    st = P.setdefault("rw", {})
+    for r in L:
+        if not isinstance(r, dict): continue
+        rid = str(g(r, "id", "victim_id", "permalink", "post_url") or (str(g(r, "victim", "post_title")) + str(g(r, "discovered", "published"))))
+        st[rid] = {"d": c(str(g(r, "discovered", "published", "attackdate"))[:10], 10), "g": c(g(r, "group", "group_name"), 40), "country": c(g(r, "country"), 4).upper(), "sector": c(g(r, "activity", "sector"), 40)}
+    cut = day(95)
+    for k in [k for k, v in st.items() if v["d"] and v["d"] < cut]: del st[k]
+    json.dump(P, open("threat_private.json", "w", encoding="utf-8"), separators=(",", ":"))
+    agg = {}
+    for v in st.values():
+        if v["d"] and v["d"] < day(30): continue
+        a = agg.setdefault((v["country"], v["g"], v["sector"]), {"n": 0, "d": ""}); a["n"] += 1; a["d"] = max(a["d"], v["d"])
+    out = [{"t": "%d claims" % a["n"], "n": a["n"], "d": a["d"], "g": k[1], "country": k[0], "sector": k[2]} for k, a in sorted(agg.items(), key=lambda kv: -kv[1]["n"])[:400]]
+    gw = {}
+    for v in st.values():
+        if not v["g"] or not v["d"]: continue
+        e = gw.setdefault(v["g"], {"n7": 0, "n30": 0, "n90": 0, "last": ""})
+        for w, dd in (("n7", 7), ("n30", 30), ("n90", 90)):
+            if v["d"] >= day(dd): e[w] += 1
+        e["last"] = max(e["last"], v["d"])
+    out += [{"t": "group " + k, "k": "group", "g": k, "n7": e["n7"], "n30": e["n30"], "n90": e["n90"], "d": e["last"], "country": ""} for k, e in sorted(gw.items(), key=lambda kv: -kv[1]["n30"])[:60]]
+    if not out: raise ValueError("no usable rows; fields seen: " + ",".join(sorted(L[0].keys()))[:150])
     return out
 def f_nvd():
     st = (NOW - datetime.timedelta(days=3)).strftime("%Y-%m-%dT%H:%M:%S.000"); en = NOW.strftime("%Y-%m-%dT%H:%M:%S.000")

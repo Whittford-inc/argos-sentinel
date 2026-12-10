@@ -77,10 +77,15 @@ for iso in sorted(name):
         src.append("relations.html")
     rv = [x for x in rwitems if (x.get("country") or "").upper() == iso]
     if rv:
-        sc = collections.Counter(x.get("sector") for x in rv if x.get("sector")).most_common(2); gp = collections.Counter(x.get("g") for x in rv if x.get("g")).most_common(2)
-        go.append("Ransomware leak-site claims: %d recent victims%s%s (unverified)." % (len(rv), (", sectors " + ", ".join(s for s, _ in sc)) if sc else "", (", groups " + ", ".join(g for g, _ in gp)) if gp else ""))
+        sc = collections.Counter(); gp = collections.Counter()
+        for x in rv:
+            if x.get("sector"): sc[x["sector"]] += int(x.get("n") or 1)
+            if x.get("g"): gp[x["g"]] += int(x.get("n") or 1)
+        sc = sc.most_common(2); gp = gp.most_common(2)
+        nrv = sum(int(x.get("n") or 1) for x in rv)
+        go.append("Ransomware leak-site claims: %d recent victims%s%s (unverified)." % (nrv, (", sectors " + ", ".join(s for s, _ in sc)) if sc else "", (", groups " + ", ".join(g for g, _ in gp)) if gp else ""))
         src.append("ransomware.live")
-        if len(rv) >= 3: why.append(("ransomware", "%d claimed ransomware victims recently: suppliers and partners there may be disrupted or have exposed data (rule: 3 or more)." % len(rv)))
+        if nrv >= 3: why.append(("ransomware", "%d claimed ransomware victims recently: suppliers and partners there may be disrupted or have exposed data (rule: 3 or more)." % nrv))
     ou = [x for x in idi if x.get("t", "").upper().endswith("/" + iso) or x.get("t", "").upper() == iso]
     if ou:
         go.append("Internet outage signal detected in the last 24 hours."); why.append(("infrastructure", "An outage signal can mean an attack, a shutdown or physical damage; connectivity to this country may be unreliable."))
