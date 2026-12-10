@@ -100,6 +100,7 @@ step("Data Lab: trends, shifts and forecasts",["build_datalab.py"],optional=True
 step("Space weather (NOAA Kp and storm scales)",["update_spaceweather.py"],optional=True,sid="spaceweather",timeout=60)
 step("Moon phase (US Naval Observatory)",["update_moon.py"],optional=True,sid="moon",timeout=60)
 step("Astronomy headlines (NASA, EarthSky)",["update_astro_news.py"],optional=True,sid="astronews",timeout=90)
+step("Science headlines (NASA, Nature, Science and others)",["update_science_news.py"],optional=True,sid="scinews",timeout=150)
 step("Security news and advisory headlines (public RSS)",["update_cyber_rss.py"],optional=True,sid="cyberrss",timeout=150)
 step("Extra feeds: Feodo botnet C2, NASA EONET, NOAA NHC",["update_extra_feeds.py"],optional=True,sid="extrafeeds",timeout=150)
 step("Story detector: what needs a story",["detect_stories.py"],optional=True,sid="stories",timeout=60)

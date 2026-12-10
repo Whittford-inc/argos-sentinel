@@ -67,7 +67,6 @@ function extras(){
   new MutationObserver(function(){var now=!!(el.className.indexOf("on")>-1||el.className.indexOf("open")>-1||el.className.indexOf("show")>-1);if(now&&!was)whoosh();was=now}).observe(el,{attributes:true,attributeFilter:["class"]})});
  var f=document.getElementById("foot"),lastR=0;
  if(f)new MutationObserver(function(){var n=Date.now();if(n-lastR>60000&&n-loadT>8000){lastR=n;refresh()}}).observe(f,{childList:true,characterData:true,subtree:true});
- setInterval(ping,60000);
  window.argosSndAlert=alertTone;window.argosSndWhoosh=whoosh;
 }
 
@@ -133,6 +132,12 @@ function testBeep(lbl){
  setTimeout(function(){var a=new Audio(wavUrl());a.volume=1;var p=a.play();if(p&&p.then)p.then(function(){lbl.textContent="Test: beep 1 (Web Audio) then beep 2 (audio element) played"},function(e){lbl.textContent="Test: audio element blocked: "+e.name})},700);
  lbl.textContent="Test: "+info.join(", ")+" (expect 2 beeps)";
 }
+
+/* Satellite ping: a clean sonar ping each time the satellite comes round into view from behind the planet. */
+function satPing(){if(!ok())return;var t=ctx.currentTime;tone("sine",1760,1740,t,1.1,0.16,true);tone("sine",3520,3500,t,0.35,0.03,false)}
+function watchSat(){
+ var was=false;(function f(){var s=window._sat,v=!!(s&&s.vis&&s.al>0.5&&!document.hidden);if(v&&!was)satPing();was=v;requestAnimationFrame(f)})();
+}
 function btn(){
  var b=document.createElement("button");b.type="button";b.id="argos-snd";
  b.style.cssText="position:fixed;left:12px;bottom:12px;z-index:2147482000;font:500 12px/1 system-ui,-apple-system,Segoe UI,sans-serif;padding:8px 12px;min-height:32px;border-radius:99px;border:1px solid rgba(128,128,128,.4);background:rgba(20,20,24,.72);color:#f5f5f7;cursor:pointer;backdrop-filter:blur(6px)";
@@ -147,6 +152,6 @@ function ui(){
 }
 function arm(){var h=function(){chime();if(played||ctx&&ctx.state==="running"){["pointerdown","keydown","touchstart"].forEach(function(e){removeEventListener(e,h,true)})}};
  ["pointerdown","keydown","touchstart"].forEach(function(e){addEventListener(e,h,true)})}
-function start(){btn();ui();extras();hookUfo();window.argosSndAlien=alien;chime();if(!played)arm()}
+function start(){btn();ui();extras();hookUfo();watchSat();window.argosSndAlien=alien;chime();if(!played)arm()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();

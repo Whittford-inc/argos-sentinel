@@ -32,6 +32,7 @@
       ["relations.html", "Country relations", "How countries treat each other over time", "sentiment tone gdelt diplomacy"],
       ["country-risk.html", "Country risk", "Cyber and physical risk index", "score forecast"],
       ["country-news.html", "News by country", "Headlines for each country", "region"],
+      ["science.html", "Science news", "Headlines from NASA, Nature, Science, Quanta, ESA and more", "research space physics biology"],
       ["regional.html", "Local news", "States, provinces, counties and districts in 35 countries", "regional state county local province district"],
       ["cities.html", "Cities", "Where a country's news comes from", "map location"],
       ["markets.html", "Markets", "Volatility, yield curve and cross-asset panels", "stocks economy stress trade exports partners"]
