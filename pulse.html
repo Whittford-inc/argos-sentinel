@@ -537,7 +537,7 @@ draw(null);load();setInterval(function(){draw(cache)},600000);setInterval(load,3
  function frame(now){
   if(!run)return;var t=(now-t0)/1000+off;size();cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);
   if(t>=T){stop();return}
-  var G=geo(),R=G.R,u=clamp(R*.125,22,72);
+  var G=geo(),R=G.R,u=clamp(R*.04,9,26);
   var A=2.4,B=7.0,Cend=T-.4,sx,sy,sc,tilt=0,beam=0,time=t;
   var hx=G.X-R*.45,hy=G.Y-R*.72,tx0=G.X-R*.30,ty0=G.Y+R*.05;
   var env=t<A?eo(t/A):t<B?1:1-eo((t-B)/1.6);
@@ -555,7 +555,7 @@ draw(null);load();setInterval(function(){draw(cache)},600000);setInterval(load,3
   /* scan */
   if(t>A-.2&&t<B+.3){
    var q2=clamp((t-A)/(B-A),0,1),ba=beam;
-   var txx=tx0+(q2-.5)*R*.55,tyy=ty0+Math.sin(q2*9)*R*.05,bw=R*.2;
+   var txx=tx0+(q2-.5)*R*.55,tyy=ty0+Math.sin(q2*9)*R*.05,bw=R*.1;
    cx.save();cx.beginPath();cx.arc(G.X,G.Y,R,0,6.2832);cx.clip();
    cx.fillStyle="rgba(184,255,77,"+((.05+.04*Math.sin(time*9))*ba).toFixed(3)+")";cx.fillRect(G.X-R,G.Y-R,2*R,2*R);
    var frac=(q2*2.2)%1,ly=G.Y-R+2*R*(frac<.5?frac*2:2-frac*2);
