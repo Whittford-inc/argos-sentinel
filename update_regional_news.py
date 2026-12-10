@@ -17,9 +17,11 @@ os.makedirs(P("regional_news"), exist_ok=True)
 tasks = [(c, a1) for c in AP for a1 in AP[c]]
 tasks.sort(key=lambda t: ST.get(t[0] + "." + t[1], 0))
 def fetch(q):
-    u = "https://api.gdeltproject.org/api/v2/doc/doc?" + urllib.parse.urlencode({"query": q, "mode": "artlist", "format": "json", "maxrecords": 75, "timespan": "3d", "sort": "datedesc"})
-    req = urllib.request.Request(u, headers={"User-Agent": "ArgosSentinel/1.0 (personal, open-source; +https://github.com/Whittford-inc/argos-sentinel)"})
-    return json.loads(urllib.request.urlopen(req, timeout=40).read().decode("utf-8", "replace") or "{}").get("articles", [])
+    u = "https://api.gdeltproject.org/api/v2/doc/doc?" + urllib.parse.urlencode({"query": q, "mode": "ArtList", "format": "json", "maxrecords": int(os.environ.get("ARGOS_REGIONAL_MAX", "75")), "timespan": os.environ.get("ARGOS_REGIONAL_SPAN", "3d"), "sort": "DateDesc"})
+    req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (Argos Sentinel personal dashboard)"})
+    b = urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
+    if not b.lstrip().startswith("{"): raise ValueError("rate-limit or non-JSON reply: " + b[:80].replace("\n", " "))
+    return json.loads(b).get("articles", [])
 cut = (dt.datetime.utcnow() - dt.timedelta(days=KEEP_DAYS)).strftime("%Y%m%d")
 files, done = {}, 0
 for c, a1 in tasks[:BUDGET]:
@@ -27,7 +29,7 @@ for c, a1 in tasks[:BUDGET]:
     f = files.get(c) or (json.load(open(P("regional_news/%s.json" % c), encoding="utf-8")) if os.path.exists(P("regional_news/%s.json" % c)) else {"country": CN.get(c, c), "places": {}})
     files[c] = f
     try: arts = fetch('"%s" "%s"' % (name, CN.get(c, c)))
-    except Exception as e: print("regional: %s.%s failed: %s" % (c, a1, e)); ST[c + "." + a1] = time.time() - 3000; time.sleep(GAP); continue
+    except Exception as e: print("regional: %s.%s failed: %s" % (c, a1, e), flush=True); ST[c + "." + a1] = time.time() - 3000; time.sleep(60 if "429" in str(e) else 12); continue
     place = f["places"].setdefault(a1, {"name": name, "items": []})
     have = {i["u"] for i in place["items"]}
     low = [(n, n.lower()) for n in pl.get("admin2", [])]
@@ -38,7 +40,12 @@ for c, a1 in tasks[:BUDGET]:
         place["items"].append({"t": t[:240], "u": u, "s": a.get("domain", ""), "d": (a.get("seendate") or "")[:8], "l": a.get("language", ""), "c": [n for n, l in low if l in tl][:3], "may_be_other_place": True})
         have.add(u)
     place["items"] = [i for i in place["items"] if i["d"] >= cut][:400]
-    ST[c + "." + a1] = time.time(); done += 1; time.sleep(GAP)
+    ST[c + "." + a1] = time.time(); done += 1
+    print("regional: ok %s.%s %d items" % (c, a1, len(place["items"])), flush=True)
+    if done % 25 == 0:
+        for c2, f2 in files.items(): json.dump(f2, open(P("regional_news/%s.json" % c2), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        json.dump(ST, open(P("regional_state.json"), "w"))
+    time.sleep(GAP)
 for c, f in files.items():
     f["asof"] = dt.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ"); f["source"] = "GDELT DOC 2.0 (headline matches on place name; counties matched by name in the headline only)"
     json.dump(f, open(P("regional_news/%s.json" % c), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
