@@ -74,36 +74,55 @@ function render(groups,intro,cards,note){var order=Object.keys(groups).sort(func
 function row(r){var t=H(r.t).slice(0,300);return '<div class="sx-row">'+(r.u?'<a href="'+H(r.u)+'"'+(/^https?:/.test(r.u)?' target="_blank" rel="noopener noreferrer"':"")+">"+t+"</a>":"<span>"+t+"</span>")+'<div class="sx-m">'+H(r.m||"")+"</div></div>"}
 
 /* ---------- relationship diagram ---------- */
-var TYPES={lm:{n:"Model-tagged name (Llama, checked against the text)",c:"#7DD3C0",l:"L"},co:{n:"Country",c:"#5CE1FF",l:"C"},cve:{n:"CVE",c:"#FF7A66",l:"V"},ac:{n:"Threat actor",c:"#B8FF4D",l:"A"},rg:{n:"Ransomware group",c:"#FF9F0A",l:"R"},ip:{n:"IP address",c:"#BF5AF2",l:"I"},vd:{n:"Vendor",c:"#0A84FF",l:"M"},st:{n:"Story",c:"#C7C7CC",l:"S"},q:{n:"Your search",c:"#FFFFFF",l:"?"}};
+var TYPES={hub:{n:"Data source (what matched)",c:"#8E8E93",l:"D"},mw:{n:"Malware family",c:"#FF5FA2",l:"W"},sc:{n:"Sector",c:"#FFD60A",l:"T"},tq:{n:"ATT&CK technique",c:"#64D2FF",l:"K"},it:{n:"Matching record",c:"#D1D1D6",l:""},lm:{n:"Model-tagged name (Llama, checked against the text)",c:"#7DD3C0",l:"L"},co:{n:"Country",c:"#5CE1FF",l:"C"},cve:{n:"CVE",c:"#FF7A66",l:"V"},ac:{n:"Threat actor",c:"#B8FF4D",l:"A"},rg:{n:"Ransomware group",c:"#FF9F0A",l:"R"},ip:{n:"IP address",c:"#BF5AF2",l:"I"},vd:{n:"Vendor",c:"#0A84FF",l:"M"},st:{n:"Story",c:"#C7C7CC",l:"S"},q:{n:"Your search",c:"#FFFFFF",l:"?"}};
 function esc2(s){return String(s).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
 function mkRe(names,cs){names=names.filter(Boolean);if(!names.length)return null;return new RegExp("(?:^|[^A-Za-z0-9])("+names.map(esc2).join("|")+")(?![A-Za-z0-9])",cs?"g":"gi")}
 var STOP={software:1,vulnerabilities:1,access:1,remote:1,tools:1,group:1,threat:1,windows:1,linux:1,network:1,system:1,research:1,security:1,average:1,control:1,play:1,safe:1,cloak:1,hunters:1,lynx:1,mind:1};
-function extractors(D){var ex={};
- ex.co=D.cr&&D.cr.countries?{re:mkRe(D.cr.countries.map(function(c){return c.name.toLowerCase()}).filter(function(n){return n.length>=4})),map:function(m){var n=m.toLowerCase();var c=D.cr.countries.filter(function(x){return x.name.toLowerCase()===n})[0];return c?{k:"co:"+c.iso,l:c.name}:null}}:null;
+var COAL={"united states":"US","america":"US","american":"US","americans":"US","u.s.":"US","britain":"GB","british":"GB","united kingdom":"GB","england":"GB","russian":"RU","russians":"RU","iranian":"IR","iranians":"IR","chinese":"CN","israeli":"IL","israelis":"IL","ukrainian":"UA","ukrainians":"UA","north korean":"KP","north korea":"KP","south korea":"KR","south korean":"KR","german":"DE","french":"FR","indian":"IN","japanese":"JP","saudi":"SA","turkish":"TR","turkiye":"TR","pakistani":"PK","syrian":"SY","iraqi":"IQ","lebanese":"LB","yemeni":"YE","houthi":"YE","houthis":"YE","palestinian":"PS","gaza":"PS","taiwanese":"TW","emirates":"AE","dprk":"KP","prc":"CN","kremlin":"RU","moscow":"RU","tehran":"IR","beijing":"CN","kyiv":"UA","pyongyang":"KP"};
+var COCS={"US":"US","USA":"US","U.S.":"US","UK":"GB","UAE":"AE","DPRK":"KP"};
+function extractors(D){var ex={},nm={};
+ if(D.cr&&D.cr.countries)D.cr.countries.forEach(function(c){var n=c.name.toLowerCase();if(n.length>=4)nm[n]=c.iso});Object.keys(COAL).forEach(function(k){nm[k]=COAL[k]});
+ var cname={};if(D.cr&&D.cr.countries)D.cr.countries.forEach(function(c){cname[c.iso]=c.name});
+ ex.cname=cname;
+ ex.co=D.cr?{re:mkRe(Object.keys(nm)),map:function(m){var iso=nm[m.toLowerCase()];return iso?{k:"co:"+iso,l:cname[iso]||iso}:null}}:null;
+ ex.cocs=new RegExp("(?:^|[^A-Za-z0-9.])("+Object.keys(COCS).map(esc2).join("|")+")(?![A-Za-z0-9])","g");
  var at=D.news&&D.news.attack,acn={};if(at)Object.keys(at).forEach(function(k){var n=String(at[k]).replace(/^Group:\s*/,"").trim();if(n.length>=4&&!STOP[n.toLowerCase()])acn[n]=1});ex.ac=at?{re:mkRe(Object.keys(acn),true),map:function(m){return{k:"ac:"+m.toLowerCase(),l:m}}}:null;
  var rg={};((D.feeds&&D.feeds.feeds&&D.feeds.feeds.ransomware&&D.feeds.feeds.ransomware.items)||[]).forEach(function(i){if(i.g&&i.g.length>=3&&!STOP[i.g.toLowerCase()])rg[i.g.toLowerCase()]=i.g});ex.rg={re:mkRe(Object.keys(rg)),map:function(m){return{k:"rg:"+m.toLowerCase(),l:rg[m.toLowerCase()]||m}}};
+ var mw={};["threatfox","bazaar"].forEach(function(k){((D.feeds&&D.feeds.feeds&&D.feeds.feeds[k]&&D.feeds.feeds[k].items)||[]).forEach(function(i){var g=String(i.g||"").trim();if(g.length>=4&&!STOP[g.toLowerCase()]&&!/^(n\/a|unknown|none)$/i.test(g))mw[g.toLowerCase()]=g})});ex.mw={re:mkRe(Object.keys(mw)),map:function(m){return{k:"mw:"+m.toLowerCase(),l:mw[m.toLowerCase()]||m}}};
  var vd={};((D.kev&&D.kev.vulnerabilities)||[]).forEach(function(v){var n=String(v.vendorProject||"").toLowerCase();if(n.length>=4)vd[n]=v.vendorProject});ex.vd={re:mkRe(Object.keys(vd)),map:function(m){return{k:"vd:"+m.toLowerCase(),l:vd[m.toLowerCase()]||m}}};
  return ex}
-function entsOf(rec,ex,D){var set={},x=rec.x||"";
- var m;var cre=/CVE-\d{4}-\d{4,}/gi;while((m=cre.exec(x)))set["cve:"+m[0].toUpperCase()]={k:"cve:"+m[0].toUpperCase(),l:m[0].toUpperCase()};
+function entsOf(rec,ex,D){var set={},x=rec.x||"",m;
+ var cre=/CVE-\d{4}-\d{4,}/gi;while((m=cre.exec(x)))set["cve:"+m[0].toUpperCase()]={k:"cve:"+m[0].toUpperCase(),l:m[0].toUpperCase()};
  var ire=/\b(?:\d{1,3}\.){3}\d{1,3}\b/g;while((m=ire.exec(x)))set["ip:"+m[0]]={k:"ip:"+m[0],l:m[0]};
- ["co","ac","rg","vd"].forEach(function(t){var e=ex[t];if(!e||!e.re)return;e.re.lastIndex=0;var mm;var seen=0;while((mm=e.re.exec(x))&&seen<12){seen++;var o=e.map(mm[1]);if(o)set[o.k]=o}});
+ var tre=/\bT1\d{3}(?:\.\d{3})?\b/g;while((m=tre.exec(x)))set["tq:"+m[0]]={k:"tq:"+m[0],l:m[0]};
+ var are=/\b(APT\s?\d{1,2}|UNC\d{3,4}|FIN\d{1,2}|TA\d{3}|Storm-\d{4}|DEV-\d{4})\b/g;while((m=are.exec(x))){var an=m[1].replace(/\s/g,"");set["ac:"+an.toLowerCase()]={k:"ac:"+an.toLowerCase(),l:an}}
+ ["co","ac","rg","mw","vd"].forEach(function(t){var e=ex[t];if(!e||!e.re)return;e.re.lastIndex=0;var mm,seen=0;while((mm=e.re.exec(x))&&seen<14){seen++;var o=e.map(mm[1]);if(o)set[o.k]=o}});
+ if(ex.cocs){ex.cocs.lastIndex=0;var cm;while((cm=ex.cocs.exec(x))){var iso=COCS[cm[1]];if(iso)set["co:"+iso]={k:"co:"+iso,l:ex.cname[iso]||iso}}}
+ if(rec.g==="Ransomware claims"){var p=String(rec.t).split(" · ");if(p[2]&&/^[A-Z]{2}$/.test(p[2])){set["co:"+p[2]]={k:"co:"+p[2],l:ex.cname[p[2]]||p[2]}}if(p[3]&&p[3].length>2)set["sc:"+p[3].toLowerCase()]={k:"sc:"+p[3].toLowerCase(),l:p[3]};if(p[0]&&p[0]!=="Unknown group")set["rg:"+p[0].toLowerCase()]={k:"rg:"+p[0].toLowerCase(),l:p[0]}}
  var L=D._llm&&((D._llm.rows&&rec.id&&D._llm.rows[rec.id])||(D._llm.byurl&&rec.u&&D._llm.byurl[rec.u]));
  if(L&&!L.noise){var xl=x.toLowerCase();(L.ent||[]).forEach(function(e){var nm=String(e.name||"").trim();if(nm.length<3||e.type==="country"||!/^[A-Z0-9]/.test(nm)||/(ian|ish|ese|eli)$/.test(nm))return;D._llmSeen=(D._llmSeen||0)+1;if(xl.indexOf(nm.toLowerCase())<0){D._llmDrop=(D._llmDrop||0)+1;return}var k="lm:"+nm.toLowerCase();if(set[k]||Object.keys(set).some(function(o){return set[o].l.toLowerCase()===nm.toLowerCase()}))return;set[k]={k:k,l:nm,lm:1}})}
  if(rec.g==="Threat stories")set["st:"+rec.t]={k:"st:"+rec.t,l:rec.t};
  return set}
-function buildGraph(recs,qk,ql,D){var ex=extractors(D),nodes={},edges={},evid=[];
- function node(o){var t=o.k.split(":")[0];if(!nodes[o.k])nodes[o.k]={k:o.k,t:t,l:o.l,n:0,rec:[]};return nodes[o.k]}
- recs.slice(0,400).forEach(function(r,idx){var es=entsOf(r,ex,D);es[qk]={k:qk,l:ql};var ks=Object.keys(es);evid.push(r);ks.forEach(function(k){var n=node(es[k]);n.n++;n.rec.push(idx)});
-  for(var i=0;i<ks.length;i++)for(var j=i+1;j<ks.length;j++){var a=ks[i]<ks[j]?ks[i]:ks[j],b=a===ks[i]?ks[j]:ks[i],id=a+"|"+b;if(!edges[id])edges[id]={a:a,b:b,w:0,rec:[]};edges[id].w++;edges[id].rec.push(idx)}});
- var list=Object.keys(nodes).map(function(k){return nodes[k]}).filter(function(n){return n.k===qk||n.n>=1});
- list.sort(function(a,b){return(b.k===qk)-(a.k===qk)||b.n-a.n});
- var keep={};list.slice(0,26).forEach(function(n){keep[n.k]=1});
- var es=Object.keys(edges).map(function(k){return edges[k]}).filter(function(e){return keep[e.a]&&keep[e.b]});
- es.sort(function(a,b){return b.w-a.w});es=es.slice(0,70);
- var ns=list.filter(function(n){return keep[n.k]});
- return{nodes:ns,edges:es,evid:evid,qk:qk}}
-function layout(G,W,Hh){var N=G.nodes,idx={};N.forEach(function(n,i){idx[n.k]=i;var a=i/N.length*6.2832;n.x=W/2+Math.cos(a)*W*.3*(i?1:0);n.y=Hh/2+Math.sin(a)*Hh*.3*(i?1:0);n.vx=0;n.vy=0;n.r=n.k===G.qk?20:Math.min(17,7+Math.sqrt(n.n)*2.4)});
+/* Graph: centre = your search; hubs = one per kind of data that matched; entities = countries, actors, groups, malware, CVEs, techniques, IPs, vendors, sectors, stories; items = the best matching records. */
+function buildGraph(recs,qk,ql,D,counts){var ex=extractors(D),nodes={},edges={};
+ function node(k,t,l){if(!nodes[k])nodes[k]={k:k,t:t,l:l,n:0,rec:[]};return nodes[k]}
+ function edge(a,b,idx){var lo=a<b?a:b,hi=a<b?b:a,id=lo+"|"+hi,e=edges[id]||(edges[id]={a:lo,b:hi,w:0,rec:[]});idx.forEach(function(i){if(e.rec.indexOf(i)<0){e.rec.push(i);e.w++}})}
+ var qt=qk.split(":")[0];node(qk,qt,ql).n=recs.length;
+ var hubIdx={},ent={};
+ recs.forEach(function(r,i){(hubIdx[r.g]=hubIdx[r.g]||[]).push(i);var es=entsOf(r,ex,D);Object.keys(es).forEach(function(k){if(k===qk)return;var e=ent[k]||(ent[k]={o:es[k],rec:[],grp:{}});e.rec.push(i);e.grp[r.g]=1;r._e=r._e||[];r._e.push(k)})});
+ var CYB=/ransomware|security news|threat|alerts|exploited|threatfox|malwarebazaar|indicators|ioc|nvd|github advisories|ics|advisor|wire log|stories|actors|precursors|c2|corroborated|attack/i,cnt=function(g){return(counts&&counts[g])||hubIdx[g].length};
+ var all=Object.keys(hubIdx),cy=all.filter(function(g){return CYB.test(g)}).sort(function(a,b){return cnt(b)-cnt(a)}).slice(0,9),ot=all.filter(function(g){return cy.indexOf(g)<0}).sort(function(a,b){return cnt(b)-cnt(a)}).slice(0,7),hubs=cy.concat(ot);
+ hubs.forEach(function(g){var h=node("hub:"+g,"hub",g);h.n=(counts&&counts[g])||hubIdx[g].length;h.rec=hubIdx[g].slice();edge(qk,"hub:"+g,hubIdx[g])});
+ var QUOTA={co:10,ac:6,rg:6,mw:5,cve:6,tq:4,ip:4,vd:4,sc:4,st:4,lm:4},used={};
+ var ks=Object.keys(ent).sort(function(a,b){var A=ent[a],B=ent[b];return(B.rec.length+2*Object.keys(B.grp).length)-(A.rec.length+2*Object.keys(A.grp).length)}).filter(function(k){var t=k.split(":")[0];used[t]=(used[t]||0)+1;return used[t]<=(QUOTA[t]||3)}).slice(0,40);
+ var keep={};ks.forEach(function(k){keep[k]=1;var e=ent[k],n=node(k,k.split(":")[0],e.o.l);n.n=e.rec.length;n.rec=e.rec.slice();
+  hubs.forEach(function(g){var ix=e.rec.filter(function(i){return recs[i].g===g});if(ix.length)edge("hub:"+g,k,ix)})});
+ hubs.forEach(function(g){var top=hubIdx[g].slice(0,2);top.forEach(function(i){var r=recs[i],k="it:"+i,n=node(k,"it",r.t);n.n=1;n.rec=[i];edge("hub:"+g,k,[i]);(r._e||[]).forEach(function(ek){if(keep[ek])edge(k,ek,[i])})})});
+ var order={q:0,hub:1,it:3},list=Object.keys(nodes).map(function(k){return nodes[k]});
+ list.sort(function(a,b){var A=a.k===qk?0:a.t==="hub"?1:a.t==="it"?3:2,B=b.k===qk?0:b.t==="hub"?1:b.t==="it"?3:2;return A-B||b.n-a.n});
+ var es=Object.keys(edges).map(function(k){return edges[k]});
+ return{nodes:list,edges:es,evid:recs,qk:qk}}
+function layout(G,W,Hh){var N=G.nodes,idx={};N.forEach(function(n,i){idx[n.k]=i;var a=i/N.length*6.2832;n.x=W/2+Math.cos(a)*W*.3*(i?1:0);n.y=Hh/2+Math.sin(a)*Hh*.3*(i?1:0);n.vx=0;n.vy=0;n.r=n.k===G.qk?20:n.t==="hub"?Math.min(20,10+Math.sqrt(n.n)*1.1):n.t==="it"?5:Math.min(15,7+Math.sqrt(n.n)*2)});
  var E=G.edges.map(function(e){return{a:idx[e.a],b:idx[e.b],w:e.w}});
  for(var it=0;it<320;it++){var cool=1-it/320;
   for(var i=0;i<N.length;i++)for(var j=i+1;j<N.length;j++){var dx=N[i].x-N[j].x,dy=N[i].y-N[j].y,d2=dx*dx+dy*dy+.01,d=Math.sqrt(d2),f=Math.min(40,5200/d2*(1+(N[i].r+N[j].r)/30));var fx=dx/d*f,fy=dy/d*f;N[i].vx+=fx;N[i].vy+=fy;N[j].vx-=fx;N[j].vy-=fy}
@@ -112,12 +131,12 @@ function layout(G,W,Hh){var N=G.nodes,idx={};N.forEach(function(n,i){idx[n.k]=i;
  return N}
 function drawGraph(G,host,D2){
  if(!G||G.nodes.length<3){host.innerHTML='<p class="sx-m">Not enough connected items to draw a relationship diagram for this search.</p>';return}
- var W=Math.max(300,Math.min(host.clientWidth||760,980)),nar=W<520,Hh=Math.round(nar?W*1.25:Math.max(340,Math.min(560,W*.72)));if(nar){var kp={};G.nodes.slice(0,16).forEach(function(n){kp[n.k]=1});G={nodes:G.nodes.slice(0,16),edges:G.edges.filter(function(e){return kp[e.a]&&kp[e.b]}),evid:G.evid,qk:G.qk}}
+ var W=Math.max(300,Math.min(host.clientWidth||760,980)),nar=W<520,Hh=Math.round(nar?W*1.25:Math.max(340,Math.min(560,W*.72)));if(nar){var kp={};G.nodes.slice(0,26).forEach(function(n){kp[n.k]=1});G={nodes:G.nodes.slice(0,26),edges:G.edges.filter(function(e){return kp[e.a]&&kp[e.b]}),evid:G.evid,qk:G.qk}}
  var N=layout(G,W,Hh),byk={};N.forEach(function(n){byk[n.k]=n});
  var maxw=Math.max.apply(null,G.edges.map(function(e){return e.w}));
  var svg='<svg id="sx-svg" viewBox="0 0 '+W+" "+Hh+'" width="100%" role="img" aria-label="Relationship diagram: items that are named together in the search results">';
  G.edges.forEach(function(e,i){var A=byk[e.a],B=byk[e.b];svg+='<line class="sx-e'+((A.t==="lm"||B.t==="lm")?" sx-lm":"")+'" data-i="'+i+'" x1="'+A.x.toFixed(1)+'" y1="'+A.y.toFixed(1)+'" x2="'+B.x.toFixed(1)+'" y2="'+B.y.toFixed(1)+'" stroke-width="'+(1+4*e.w/maxw).toFixed(1)+'"/><line class="sx-eh" data-i="'+i+'" x1="'+A.x.toFixed(1)+'" y1="'+A.y.toFixed(1)+'" x2="'+B.x.toFixed(1)+'" y2="'+B.y.toFixed(1)+'"/>'});
- N.forEach(function(n,i){var T=TYPES[n.k===G.qk&&n.t==="q"?"q":n.t]||TYPES.q,lab=n.l.length>(W<520?15:26)?n.l.slice(0,(W<520?14:25))+"…":n.l;svg+='<g class="sx-n" data-k="'+H(n.k)+'" tabindex="0" role="button" aria-label="'+H(T.n+": "+n.l+", named in "+n.n+" items")+'"><circle cx="'+n.x.toFixed(1)+'" cy="'+n.y.toFixed(1)+'" r="'+n.r.toFixed(1)+'" fill="'+T.c+'" fill-opacity="'+(n.k===G.qk?.95:.82)+'" stroke="'+(n.k===G.qk?"#fff":"rgba(0,0,0,.45)")+'" stroke-width="'+(n.k===G.qk?3:1)+'"/><text class="sx-tl" x="'+n.x.toFixed(1)+'" y="'+(n.y+4).toFixed(1)+'" text-anchor="middle">'+T.l+'</text><text class="sx-lb" x="'+n.x.toFixed(1)+'" y="'+(n.y+n.r+13).toFixed(1)+'" text-anchor="middle">'+H(lab)+'</text></g>'});
+ N.forEach(function(n,i){var T=TYPES[n.k===G.qk&&n.t==="q"?"q":n.t]||TYPES.q,lab=n.l.length>(W<520?15:26)?n.l.slice(0,(W<520?14:25))+"…":n.l;svg+='<g class="sx-n" data-k="'+H(n.k)+'" tabindex="0" role="button" aria-label="'+H(T.n+": "+n.l+", named in "+n.n+" items")+'"><circle cx="'+n.x.toFixed(1)+'" cy="'+n.y.toFixed(1)+'" r="'+n.r.toFixed(1)+'" fill="'+T.c+'" fill-opacity="'+(n.k===G.qk?.95:.82)+'" stroke="'+(n.k===G.qk?"#fff":"rgba(0,0,0,.45)")+'" stroke-width="'+(n.k===G.qk?3:1)+'"/><text class="sx-tl" x="'+n.x.toFixed(1)+'" y="'+(n.y+4).toFixed(1)+'" text-anchor="middle">'+T.l+'</text><text class="sx-lb" x="'+n.x.toFixed(1)+'" y="'+(n.y+n.r+13).toFixed(1)+'" text-anchor="middle">'+(n.t==="it"?"":H(lab))+'</text><title>'+H(n.l)+'</title></g>'});
  svg+="</svg>";
  var present={};N.forEach(function(n){present[n.t==="q"?"q":n.t]=1});
  var leg='<div class="sx-leg">'+Object.keys(TYPES).filter(function(k){return present[k]&&k!=="q"}).map(function(k){return'<span><i style="background:'+TYPES[k].c+'"></i>'+TYPES[k].l+" "+TYPES[k].n+"</span>"}).join("")+'<span><i style="background:#fff;border:2px solid #888"></i>Centre: your search</span></div>';
@@ -127,7 +146,7 @@ function drawGraph(G,host,D2){
  function clear(){[].forEach.call(svgel.querySelectorAll(".sx-n,.sx-e"),function(x){x.classList.remove("dim","on")})}
  function showRecs(title,idxs,extra){var seen={},rows=[];idxs.forEach(function(i){var r=G.evid[i];if(r&&!seen[r.g+r.t]){seen[r.g+r.t]=1;rows.push(r)}});rows.sort(function(a,b){return b.s-a.s});ev.innerHTML='<div class="sx-eh2"><b>'+H(title)+"</b> <span class=\"sx-m\">"+rows.length+" item"+(rows.length===1?"":"s")+"</span>"+(extra||"")+"</div>"+rows.slice(0,8).map(function(r){return row(r)+'<div class="sx-m" style="margin:-4px 0 4px">'+H(r.g)+"</div>"}).join("")+(rows.length>8?'<div class="sx-m">Showing 8 of '+rows.length+".</div>":"")}
  [].forEach.call(svgel.querySelectorAll(".sx-n"),function(g){var go=function(){var k=g.getAttribute("data-k"),n=byk[k];clear();var nb={};nb[k]=1;[].forEach.call(svgel.querySelectorAll(".sx-e"),function(l){var e=G.edges[+l.getAttribute("data-i")];if(e.a===k||e.b===k){l.classList.add("on");nb[e.a]=1;nb[e.b]=1}else l.classList.add("dim")});[].forEach.call(svgel.querySelectorAll(".sx-n"),function(m){if(!nb[m.getAttribute("data-k")])m.classList.add("dim")});
-  var btn=n.t==="st"||n.k===G.qk?"":' <button type="button" class="sx-ex" data-s="'+H(n.l)+'">Search “'+H(n.l.slice(0,30))+'”</button>';showRecs(n.l,n.rec,btn);var b=ev.querySelector("[data-s]");if(b)b.onclick=function(){$("sx-q").value=b.getAttribute("data-s");run(b.getAttribute("data-s"));$("sx-q").scrollIntoView({block:"center"})}};g.onclick=go;g.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
+  var btn=n.t==="st"||n.t==="it"||n.t==="hub"||n.k===G.qk?"":' <button type="button" class="sx-ex" data-s="'+H(n.l)+'">Search “'+H(n.l.slice(0,30))+'”</button>';showRecs(n.l,n.rec,btn);var b=ev.querySelector("[data-s]");if(b)b.onclick=function(){$("sx-q").value=b.getAttribute("data-s");run(b.getAttribute("data-s"));$("sx-q").scrollIntoView({block:"center"})}};g.onclick=go;g.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
  [].forEach.call(svgel.querySelectorAll(".sx-eh"),function(l){l.onclick=function(){var e=G.edges[+l.getAttribute("data-i")];clear();[].forEach.call(svgel.querySelectorAll(".sx-e"),function(x){x.classList.add("dim")});svgel.querySelector('.sx-e[data-i="'+l.getAttribute("data-i")+'"]').classList.remove("dim");svgel.querySelector('.sx-e[data-i="'+l.getAttribute("data-i")+'"]').classList.add("on");[].forEach.call(svgel.querySelectorAll(".sx-n"),function(m){var k=m.getAttribute("data-k");if(k!==e.a&&k!==e.b)m.classList.add("dim")});showRecs(byk[e.a].l+" and "+byk[e.b].l,e.rec)}});
  ev.innerHTML='<p class="sx-m">Click a circle or a line to see the items behind it.</p>'}
 
@@ -154,7 +173,7 @@ async function run(q){q=q.trim();if(!q)return;var my=++busy;$("sx-o").innerHTML=
  if(!res.length&&!cards){$("sx-o").innerHTML='<p class="sx-m">Nothing found for “'+H(q)+'”. Argos can only find what its feeds hold. Try a shorter or different spelling, or the other name for an actor or product.</p>';return}
  render(g,what,cards,note);
  var qk=c?"co:"+c.iso:cl.kind==="cve"?"cve:"+cl.v:cl.kind==="ip"?"ip:"+cl.v:"q:"+toks.join(" "),ql=c?c.name:cl.kind==="cve"||cl.kind==="ip"?cl.v:q;
- var gin=[];Object.keys(g).forEach(function(k){gin=gin.concat(g[k].slice().sort(function(a,b){return b.s-a.s}).slice(0,40))});LASTD=D;D._llmSeen=0;D._llmDrop=0;try{LAST=buildGraph(gin,qk,ql,D);drawGraph(LAST,$("sx-gr"),D)}catch(e){$("sx-gr").innerHTML=""}}
+ var gcount={};Object.keys(g).forEach(function(k){gcount[k]=g[k].length});var gin=[];Object.keys(g).forEach(function(k){gin=gin.concat(g[k].slice().sort(function(a,b){return b.s-a.s}).slice(0,150))});LASTD=D;D._llmSeen=0;D._llmDrop=0;try{LAST=buildGraph(gin,qk,ql,D,gcount);drawGraph(LAST,$("sx-gr"),D)}catch(e){$("sx-gr").innerHTML=""}}
 
 function init(){var f=$("sx-f");if(!f)return;var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(function(){if(LAST&&$("sx-gr"))drawGraph(LAST,$("sx-gr"),LASTD)},250)});f.onsubmit=function(e){e.preventDefault();run($("sx-q").value)};
  [].forEach.call(document.querySelectorAll(".sx-ex"),function(b){b.onclick=function(){$("sx-q").value=b.textContent;run(b.textContent)}});
