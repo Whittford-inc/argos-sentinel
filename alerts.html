@@ -32,18 +32,19 @@ const seen=()=>{try{return new Set(JSON.parse(LS.get("alert_seen")||"[]"))}catch
 function wl(){$("wl").innerHTML=W.map((w,i)=>`<button class="chip" data-i="${i}" aria-pressed="true" title="Remove">${h(w)} ✕</button>`).join("")+`<input id="wi" placeholder="Add a country or word, press Enter" aria-label="Add to watchlist" size="28">`;
  $("wl").onclick=e=>{const b=e.target.closest("button[data-i]");if(b){W.splice(+b.dataset.i,1);LS.set("alert_watch",JSON.stringify(W));wl();draw()}};
  $("wi").onkeydown=e=>{if(e.key==="Enter"&&e.target.value.trim()){W.push(e.target.value.trim().slice(0,40));LS.set("alert_watch",JSON.stringify([...new Set(W)]));W=[...new Set(W)];wl();draw();$("wi").focus()}}}
-function notifyBtn(){const p=typeof Notification==="undefined"?"unsupported":Notification.permission;$("nt").textContent="Desktop notifications: "+(p==="granted"?"on":p==="unsupported"?"not supported here":p==="denied"?"blocked in the browser":"off");$("nt").setAttribute("aria-pressed",p==="granted")}
+function nOn(){return typeof Notification!=="undefined"&&Notification.permission==="granted"&&LS.get("argos_notify")!=="off"}
+function notifyBtn(){const p=typeof Notification==="undefined"?"unsupported":Notification.permission;const on=nOn();$("nt").textContent="Desktop notifications: "+(p==="unsupported"?"not supported here":p==="denied"?"blocked in the browser (allow them in site settings)":on?"on (click to turn off)":"off (click to turn on)");$("nt").setAttribute("aria-pressed",on)}
 function draw(){if(!D)return;const lv=$("lv").value,kd=$("kd").value,rk={high:0,medium:1,low:2};
  const rows=D.alerts.filter(a=>(!kd||a.kind===kd)&&(!lv||rk[a.level]<=rk[lv])&&(!only||watched(a)));
  $("al").innerHTML=rows.map(a=>`<div class="card ${a.level}"><b>${h(a.title)}</b> <span class="m">· ${h(a.level)} · ${h(a.kind)}${watched(a)?" · on your watchlist":""}</span><div class="m" style="margin-top:6px">${h(a.detail)}</div>${a.sowhat?`<div style="margin-top:6px"><b>So what:</b> ${h(a.sowhat)}</div>`:""}${a.lat!=null?`<div class="m">Location ${a.lat}, ${a.lon} · <a href="conflicts.html">open the conflict map</a></div>`:""}</div>`).join("")||'<div class="card m">No alerts match.</div>';
  $("nn").textContent=(D.notes||[]).join(" ")}
 fetch("alerts.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;$("sub").textContent=d.alerts.length+" alerts · computed "+d.asof+" UTC"+(d.history_days!=null?" · conflict history "+d.history_days+" days":"");
  const s=seen(),fresh=d.alerts.filter(a=>!s.has(a.id)&&watched(a)&&a.level!=="low");
- if(typeof Notification!=="undefined"&&Notification.permission==="granted")fresh.slice(0,3).forEach(a=>{try{new Notification("Argos: "+a.title,{body:a.detail.slice(0,140)})}catch(e){}});
+ if(nOn())fresh.slice(0,3).forEach(a=>{try{new Notification("Argos: "+a.title,{body:a.detail.slice(0,140)})}catch(e){}});
  LS.set("alert_seen",JSON.stringify(d.alerts.map(a=>a.id).slice(-300)));draw()}).catch(()=>{$("sub").textContent="No alerts file yet. Run update_all.py, or python build_alerts.py."});
 $("wo").setAttribute("aria-pressed",only);$("wo").onclick=()=>{only=!only;LS.set("alert_only",only?"1":"0");$("wo").setAttribute("aria-pressed",only);draw()};
 $("lv").onchange=$("kd").onchange=draw;
-$("nt").onclick=()=>{if(typeof Notification!=="undefined"&&Notification.permission==="default")Notification.requestPermission().then(notifyBtn)};
+$("nt").onclick=()=>{if(typeof Notification==="undefined")return;if(Notification.permission==="default"){Notification.requestPermission().then(r=>{if(r==="granted")LS.set("argos_notify","on");notifyBtn()})}else if(Notification.permission==="granted"){LS.set("argos_notify",nOn()?"off":"on");notifyBtn()}};
 wl();notifyBtn();
 </script>
 </body></html>
