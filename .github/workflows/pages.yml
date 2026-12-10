@@ -1,0 +1,49 @@
+# Publishes the static site to GitHub Pages. Only front-end files and generated data are
+# copied; scripts, raw datasets, backups and logs never leave the repo.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble site
+        run: |
+          mkdir _site
+          cp -t _site *.html *.js *.css *.json *.ico 2>/dev/null || true
+          for d in layers relations_by_country docs exchange_lists; do
+            [ -d "$d" ] && cp -r "$d" _site/ || true
+          done
+          touch _site/.nojekyll
+          du -sh _site
+
+      - name: Refuse to publish if a secret pattern is present
+        run: |
+          if grep -rIlE "ghp_[A-Za-z0-9]{6}|github_pat_|BEGIN (RSA|EC) PRIVATE" _site; then
+            echo "Secret pattern found, not publishing"; exit 1
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
