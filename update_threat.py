@@ -38,14 +38,22 @@ class NeedKey(Exception): pass
 def f_edgar():
     if RWKEY:
         try:
-            j = pro("/8k"); L = j if isinstance(j, list) else (j.get("filings") or j.get("data") or []); out = []
+            j = pro("/8k"); out = []
+            def _lst(x, d=0):
+                if isinstance(x, list) and x and isinstance(x[0], dict): return x
+                if isinstance(x, dict) and d < 2:
+                    for v in x.values():
+                        r = _lst(v, d + 1)
+                        if r: return r
+                return []
+            L = _lst(j)
             g = lambda r, *k: next((r.get(x) for x in k if r.get(x)), "")
             for r in L[:150]:
                 if not isinstance(r, dict): continue
                 it = str(g(r, "item", "items", "form_item"))
                 out.append({"t": c(g(r, "company", "company_name", "name", "entity"), 100), "d": c(str(g(r, "filed", "filed_at", "filing_date", "date"))[:10], 10), "u": c(g(r, "url", "link", "edgar_url", "source"), 200), "k": "8-K Item " + c(it, 8), "tk": c(g(r, "ticker"), 10)})
             if out: return out
-            raise ValueError("8k returned no usable rows; keys: " + (",".join(sorted(L[0].keys()))[:120] if L and isinstance(L[0], dict) else str(type(j))))
+            raise ValueError("8k: no usable rows; " + ("row keys: " + ",".join(sorted(L[0].keys()))[:110] if L and isinstance(L[0], dict) else "top-level keys: " + (",".join(list(j.keys()))[:110] if isinstance(j, dict) else str(type(j)))))
         except Exception as ex: raise ValueError("ransomware.live 8k: " + str(ex)[:140])
     q = urllib.parse.urlencode({"q": '"Item 1.05"', "forms": "8-K", "dateRange": "custom", "startdt": day(45), "enddt": day(0)})
     j = jget("https://efts.sec.gov/LATEST/search-index?" + q); out = []
@@ -234,7 +242,7 @@ if __name__ == "__main__":
             print("skip", fid, "(fetched recently; fair-use gap)"); continue
         try:
             it = fn()
-            res[fid] = {"name": name, "url": url, "ok": True, "fetched": NOWS, "count": len(it), "tags": tally(it, "g"), "sectors": tally(it, "sector"), "countries": tally(it, "country"), "severities": tally(it, "sev"), "items": it[:150]}
+            res[fid] = {"name": name, "url": url, "ok": True, "fetched": NOWS, "count": len(it), "tags": tally(it, "g"), "sectors": tally(it, "sector"), "countries": tally(it, "country"), "severities": tally(it, "sev"), "items": it[:(900 if fid == "ransomware" else 150)]}
             ok += 1; print("ok  ", fid, len(it))
         except Exception as ex:
             p = old.get(fid, {}); nk = isinstance(ex, NeedKey)

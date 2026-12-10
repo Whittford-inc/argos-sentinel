@@ -32,7 +32,7 @@ def fetch(day):
         p=os.path.join(SRC,name);return open(p,"rb").read() if os.path.exists(p) else None
     u="https://data.gdeltproject.org/events/"+name
     try:
-        with urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0 (Argos Sentinel personal dashboard)"}),timeout=120) as r:return r.read()
+        with urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"ArgosSentinel/1.0 (personal, open-source)"}),timeout=120) as r:return r.read()
     except Exception as e:
         print("  %s: %s"%(name,type(e).__name__+" "+str(e)[:90]));return None
 today=dt.datetime.now(dt.timezone.utc).date()

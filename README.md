@@ -78,6 +78,8 @@ Paste `prompts/run-in-claude.md` into Claude Code (or a Claude chat with this re
 |---|---|
 | Home | Headline numbers and the latest items |
 | Map | 3D globe with day and night imagery and many threat layers |
+| Data Lab | Trend and level-shift tests with false-discovery control, backtested 7-day forecasts, overlay with lead/lag analysis, and a forecast track record (`build_datalab.py`) |
+| Pulse | Full-screen wall display for a big or ultrawide monitor: a lit, rotating 3D Earth with the real day and night line, city lights, risk glow, animated tension arcs, quake rings, a rotating feed of red and amber items, and a ring of eyes showing the health of Argos's own data feeds. Drag to turn, scroll to zoom. Keys: Space, arrows, O, F, H |
 | News | One feed with category chips, a region filter, search, a data-table view, and CSV or JSON download. Sub-pages: Cyber, Conflicts, Legal, Trade, Threat actors, Cameras, By country |
 
 The site also works without the server: open `index.html` directly. Everything works that way except the Refresh button, though some browsers block data loading from `file://`, so the server is recommended.

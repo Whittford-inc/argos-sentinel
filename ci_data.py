@@ -11,7 +11,7 @@ import os, shutil, subprocess, sys, tempfile, time
 
 BRANCH = "data"
 # Ignored by git but needed from one run to the next (history that accumulates).
-PERSIST = ["history.json", "flights_hist", "relations_events", "conflicts_history.json", "predictions_log.json", "feed_scores_history.json"]
+PERSIST = ["history.json", "flights_hist", "relations_events", "conflicts_history.json", "predictions_log.json", "datalab_log.json", "feed_scores_history.json"]
 SKIP_PREFIX = (".github/", "__pycache__/", ".git/")
 SKIP_SUFFIX = (".pyc", ".log", ".tmp")
 MAX_BYTES = 90 * 1024 * 1024

@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Argos Sentinel · Data Lab</title><meta name="claude:search" content="Data Lab: trends, level shifts, forecasts and overlay of KEV, ransomware and GDELT series"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme:dark)"><link rel="stylesheet" href="apple.css"><script>const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>location.reload())</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230A0A0F%22/%3E%3Cpath%20d%3D%22M3%2016C7%2010%2011%208%2016%208s9%202%2013%208c-4%206-8%208-13%208S7%2022%203%2016Z%22%20fill%3D%22none%22%20stroke%3D%22%23F5F7FA%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%225%22%20fill%3D%22%230A84FF%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222%22%20fill%3D%22%230A0A0F%22/%3E%3C/svg%3E"><style>
+h2.sec{font:700 22px var(--font);letter-spacing:-.02em;margin:28px 0 8px}
+section[hidden],#empty[hidden]{display:none}
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.kv b{font:700 30px/1.1 var(--font);letter-spacing:-.03em}
+.up2{color:var(--red)}.dn2{color:var(--green)}.fl{color:var(--label2)}
+.spark{width:100%;height:34px;display:block;margin-top:6px}
+.pr{height:6px;border-radius:3px;background:var(--fill);margin:8px 0 2px;position:relative}.pr i{position:absolute;top:-2px;width:10px;height:10px;border-radius:50%;background:var(--tint);margin-left:-5px}
+.gauge{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--green),var(--yellow),var(--orange),var(--red));position:relative;margin:14px 0 8px}.gauge i{position:absolute;top:-5px;width:6px;height:24px;border-radius:3px;background:var(--label);margin-left:-3px}
+.lv{font:700 34px var(--font);letter-spacing:-.03em}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 12px;border-radius:99px;background:var(--fill);color:var(--label);font:500 14px var(--font);cursor:pointer;border:0}.chip[aria-pressed=true]{background:var(--tint);color:#fff}
+#ct td,#ct th,#st td,#st th{white-space:nowrap}#ct td.n,#st td.n{white-space:normal;min-width:180px}
+#ct svg{width:110px;height:26px;display:block}
+.ev a{color:var(--label);text-decoration:none;font-weight:500}.ev a:hover{text-decoration:underline}
+.col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}@media(max-width:900px){.col{grid-template-columns:1fr}}.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:6px 0 10px;background:var(--fill)}.bar i{display:block;height:100%}.tn{font:600 12px var(--font);padding:1px 8px;border-radius:99px;background:var(--fill)}.sw{border:0;background:var(--fill);border-radius:99px;min-height:34px;padding:6px 14px;font:600 16px var(--font);cursor:pointer;color:var(--label)}.ev2{margin:10px 0;padding-top:10px;border-top:1px solid var(--fill)}.ev2 a{color:var(--label);text-decoration:none;font-weight:500}.ev2 a:hover{text-decoration:underline}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}.ctl input[type=search],.ctl select{min-height:36px;padding:6px 12px;border-radius:10px;border:1px solid var(--sep,#d2d2d7);background:var(--bg2,var(--fill));color:var(--label);font:400 14px var(--font)}.ctl input[type=search]{flex:1;min-width:200px}
+.chk{font:400 14px var(--font);color:var(--label2);display:inline-flex;gap:6px;align-items:center}
+.hits{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.hits .chip{font-size:13px;min-height:30px}
+.picked{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.pk{display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border-radius:99px;font:500 13px var(--font);color:#fff}.pk button{background:none;border:0;color:#fff;cursor:pointer;font-size:15px}
+#plot{width:100%;height:auto;display:block}#plot text{font:11px var(--font);fill:var(--label2)}
+.fcard{padding:14px 16px;margin:10px 0}.fcard h3{margin:0 0 4px;font:600 17px var(--font);letter-spacing:-.01em}.fcard p{margin:4px 0}.fcard .pr2{color:var(--tint);font-weight:500}
+.tag{display:inline-block;font:600 11px var(--font);padding:2px 8px;border-radius:99px;margin-right:6px;background:var(--fill);color:var(--label2);vertical-align:middle}.tag.bad{background:rgba(255,59,48,.14);color:var(--red)}
+#tab td,#tab th{white-space:nowrap}#tab td:first-child{white-space:normal;min-width:220px}#tab tbody tr{cursor:pointer}#tab tbody tr:hover{background:var(--fill)}#tab svg{width:96px;height:24px;display:block}
+.sc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+</style>
+</head><body>
+<header><a class="brand" href="index.html" aria-label="Argos Sentinel home"><b><span>Arg<svg class="eyeo" viewBox="0 5 32 22" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="16" r="5.8" fill="var(--tint)"/><circle cx="16" cy="16" r="2.3" fill="var(--bg)"/></svg>s</span><em>Sentinel</em></b></a><div class="anav" id="anav"><a class="t" href="index.html">Home</a><a class="t" href="globe.html">Map</a><a class="t" href="news.html">News</a><a class="t" href="alerts.html">Alerts</a><a class="t" href="status.html">Status</a></div></header><script src="argos_nav.js"></script>
+<main>
+<h1 style="margin:8px 0">Data Lab</h1>
+<p class="m" id="sub">Looking for what changed, what is trending and what may come next across CISA KEV, ransomware claims and GDELT country events. Built <span id="built"></span>.</p>
+<div class="col" id="stats"></div>
+<h2 class="sec">Findings and predictions</h2>
+<p class="m">Only results that survive false-discovery control (q below 0.05) are listed. Each forecast shows how it did in a backtest against a simple last-week forecast. If it did no better, it says so.</p>
+<div id="finds"></div>
+<h2 class="sec">Where signals converge</h2>
+<p class="m">Countries where more than one source is moving the wrong way at once, or one source shows several flags. This is a place to look, not proof of a link.</p>
+<div id="conv"></div>
+<h2 class="sec">Explore and overlay</h2>
+<div class="card">
+<div class="ctl"><input id="q" type="search" placeholder="Search series: GB, ransomware, Russia, Microsoft..." autocomplete="off"><select id="mode"><option value="raw">Raw values</option><option value="idx">Index (start = 100)</option><option value="z">Standardised (z-score)</option></select><label class="chk"><input type="checkbox" id="ma" checked> 7-day average</label><label class="chk"><input type="checkbox" id="fcs" checked> Forecast</label><select id="span"><option value="0">All history</option><option value="90">Last 90 days</option><option value="45" selected>Last 45 days</option></select><button class="chip" id="csv">Export CSV</button></div>
+<div id="hits" class="hits"></div>
+<div id="picked" class="picked"></div>
+<svg id="plot" viewBox="0 0 900 330" role="img" aria-label="Overlay chart"></svg>
+<div id="tip" class="m" style="min-height:20px"></div>
+<div id="cc"></div>
+</div>
+<h2 class="sec">All signals</h2>
+<div class="card" style="padding:10px 16px">
+<div class="ctl"><input id="tq" type="search" placeholder="Filter table"><select id="td"><option value="">All sources</option><option value="kev">CISA KEV</option><option value="rw">Ransomware</option><option value="gdelt">GDELT</option></select><label class="chk"><input type="checkbox" id="tsig" checked> Significant only</label></div>
+<div style="overflow:auto;max-height:560px"><table id="tab"><thead><tr><th>Series</th><th>Recent</th><th>Expected</th><th>Change</th><th>q (level)</th><th>Trend</th><th>Next 7d</th><th>Last 45d</th></tr></thead><tbody></tbody></table></div>
+</div>
+<h2 class="sec">Forecast track record</h2>
+<div class="card" id="rec"></div>
+<h2 class="sec">Method and limits</h2>
+<div class="card" id="meth"></div>
+</main>
+<footer class="foot"><svg class="lg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="5.5" fill="var(--tint)"/></svg><span><b>Argos Sentinel</b> · named for Argos Panoptes, the watchman with a hundred eyes. Built from open-source signals.</span></footer>
+<script>
+(function(){
+var COL=["#0a84ff","#ff453a","#30d158","#ff9f0a"];var D=null,sel=[],$=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function addDays(s,n){var d=new Date(s+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function fmt(x,n){if(x==null||isNaN(x))return"–";var a=Math.abs(x);return a>=100||Math.abs(x-Math.round(x))<1e-9?String(Math.round(x)):x.toFixed(n==null?1:n)}
+function ma(v,w){return v.map(function(_,i){var s=0,c=0;for(var j=Math.max(0,i-w+1);j<=i;j++)if(v[j]!=null){s+=v[j];c++}return c?s/c:null})}
+function spark(v,col){var a=v.slice(-45),m=a.filter(function(x){return x!=null});if(m.length<3)return"";var lo=Math.min.apply(0,m),hi=Math.max.apply(0,m),r=(hi-lo)||1,p=[];a.forEach(function(x,i){if(x!=null)p.push((i/(a.length-1)*96).toFixed(1)+","+(22-(x-lo)/r*20).toFixed(1))});return'<svg viewBox="0 0 96 24"><polyline fill="none" stroke="'+col+'" stroke-width="1.6" points="'+p.join(" ")+'"/></svg>'}
+fetch("datalab.json").then(function(r){return r.json()}).then(function(d){D=d;init()}).catch(function(e){$("finds").innerHTML='<div class="card">Run build_datalab.py to create datalab.json. ('+esc(e)+')</div>'});
+function init(){
+$("built").textContent=D.built.replace("T"," ");var s=D.summary,r=D.record;
+$("stats").innerHTML=[["Series analysed",s.tested],["Level shifts (q<0.05)",s.sig_level],["Trends (q<0.05)",s.sig_trend],["Forecasts with skill",s.skilled+" of "+s.forecasts],["Forecasts settled",r.n+" ("+r.open+" open)"]].map(function(a){return'<div class="card"><div class="m">'+a[0]+'</div><b style="font:700 26px var(--font)">'+a[1]+'</b></div>'}).join("");
+$("finds").innerHTML=D.findings.length?D.findings.map(function(f){return'<div class="card fcard" data-id="'+esc(f.id)+'"><h3>'+(f.adverse?'<span class="tag bad">adverse</span>':'')+'<span class="tag">'+({kev:"KEV",rw:"Ransomware",gdelt:"GDELT"}[f.dom])+'</span>'+esc(f.label)+'</h3><p>'+esc(f.text)+'</p>'+(f.pred?'<p class="pr2">'+esc(f.pred)+'</p>':'')+'<button class="chip">Plot this</button></div>'}).join(""):'<div class="card">No significant findings right now.</div>';
+document.querySelectorAll(".fcard .chip").forEach(function(b){b.onclick=function(){pick(b.parentNode.dataset.id);$("plot").scrollIntoView({behavior:"smooth",block:"center"})}});
+$("conv").innerHTML=D.convergence.length?'<div class="card" style="padding:6px 16px"><table style="width:100%"><tr><th>Country</th><th>Sources</th><th>Flags</th><th>Strongest</th></tr>'+D.convergence.map(function(c){return'<tr><td><b>'+esc(c.name)+'</b></td><td>'+c.domains.join(", ")+'</td><td>'+c.n+'</td><td>'+c.flags.slice(0,3).map(function(f){return'<a href="#" class="cl" data-id="'+esc(f.id)+'">'+esc(f.l)+'</a>'}).join("; ")+'</td></tr>'}).join("")+'</table></div>':'<div class="card">None right now.</div>';
+document.querySelectorAll(".cl").forEach(function(a){a.onclick=function(e){e.preventDefault();pick(a.dataset.id)}});
+renderTab();
+$("rec").innerHTML=r.n?'<p style="margin:0">'+r.n+' forecasts have been checked against what happened. The actual value landed inside the 80% range <b>'+Math.round(r.inside*100)+'%</b> of the time (ideal: about 80%) and was closer than the last-week baseline <b>'+Math.round(r.beat_naive*100)+'%</b> of the time. '+r.open+' more are waiting for their week to end.</p>':'<p style="margin:0">No forecast has been settled yet. '+r.open+' are logged and will be scored automatically as their week ends, so this record builds up honestly over time.</p>';
+var m=D.method;$("meth").innerHTML='<ul style="margin:0;padding-left:18px;line-height:1.55"><li><b>Level shift.</b> '+esc(m.level)+'</li><li><b>Trend.</b> '+esc(m.trend)+'</li><li><b>Change point.</b> '+esc(m.shift)+'</li><li><b>False alarms.</b> '+esc(m.fdr)+'</li><li><b>Forecast.</b> '+esc(m.forecast)+'</li><li><b>Overlay correlation.</b> Computed on day-to-day changes, not raw levels, with a ±1.96/√n band. Two rising lines correlate almost by default, so the raw level is never used.</li><li><b>Limits.</b> '+esc(m.limits)+'</li></ul>';
+["q","mode","ma","fcs","span"].forEach(function(i){$(i).oninput=$(i).onchange=function(){i==="q"?hits():plot()}});
+["tq","td","tsig"].forEach(function(i){$(i).oninput=$(i).onchange=renderTab});$("csv").onclick=csv;
+var f=D.findings.slice(0,2);if(f.length)f.forEach(function(x){pick(x.id)});else hits();
+}
+function hits(){var q=$("q").value.trim().toLowerCase();if(!q){$("hits").innerHTML="";return}var ids=Object.keys(D.series).filter(function(i){return(D.series[i].l+" "+(D.series[i].iso||"")).toLowerCase().indexOf(q)>=0}).slice(0,14);$("hits").innerHTML=ids.map(function(i){return'<button class="chip" data-id="'+esc(i)+'">'+esc(D.series[i].l)+'</button>'}).join("")||'<span class="m">No match.</span>';document.querySelectorAll("#hits .chip").forEach(function(b){b.onclick=function(){pick(b.dataset.id)}})}
+function pick(id){if(!D.series[id])return;if(sel.indexOf(id)<0){if(sel.length>=4)sel.shift();sel.push(id)}plot()}
+function unpick(id){sel=sel.filter(function(x){return x!==id});plot()}
+function geom(){var all=sel.map(function(i){return D.series[i]});if(!all.length)return null;var end=all.map(function(s){return addDays(s.s,s.v.length-1)}).sort()[0];var sp=+$("span").value;var starts=all.map(function(s){return s.s}).sort().pop();var n=Math.round((new Date(end)-new Date(starts))/864e5)+1;if(sp&&n>sp){starts=addDays(end,-(sp-1));n=sp}return{start:starts,end:end,n:n}}
+function series(id,g){var s=D.series[id],o=Math.round((new Date(g.start)-new Date(s.s))/864e5);var v=s.v.slice(o,o+g.n).map(function(x){return x==null&&s.kind==="count"?0:x});return v}
+function plot(){var svg=$("plot");$("picked").innerHTML=sel.map(function(id,k){return'<span class="pk" style="background:'+COL[k]+'">'+esc(D.series[id].l)+'<button data-id="'+esc(id)+'" aria-label="Remove">×</button></span>'}).join("");document.querySelectorAll(".pk button").forEach(function(b){b.onclick=function(){unpick(b.dataset.id)}});
+var g=geom();if(!g){svg.innerHTML='<text x="450" y="165" text-anchor="middle">Pick a finding or search for a series to plot it.</text>';$("cc").innerHTML="";return}
+var mode=$("mode").value,W=900,H=330,L=48,R=16,T=14,B=28,pw=W-L-R,ph=H-T-B,extra=$("fcs").checked?7:0,tot=g.n+extra;
+var lines=sel.map(function(id){var v=series(id,g);if($("ma").checked)v=ma(v,7);var m=v.filter(function(x){return x!=null}),base=m.length?m[0]:1,mu=m.reduce(function(a,b){return a+b},0)/(m.length||1),sd=Math.sqrt(m.reduce(function(a,b){return a+(b-mu)*(b-mu)},0)/(m.length||1))||1;var tf=function(x){return x==null?null:mode==="idx"?(base?x/base*100:null):mode==="z"?(x-mu)/sd:x};return{id:id,v:v.map(tf),tf:tf}});
+var ys=[];lines.forEach(function(l){l.v.forEach(function(x){if(x!=null)ys.push(x)})});var fc=[];if(extra)sel.forEach(function(id,k){var r=D.res[id],f=r&&r.fc;if(!f||f.status!=="ok")return;var s=D.series[id],cnt=s.kind==="count",per=cnt?f.point/7:f.point,lo=cnt?f.lo/7:f.lo,hi=cnt?f.hi/7:f.hi;var t=lines[k].tf;fc.push({k:k,p:t(per),lo:t(lo),hi:t(hi)});[lo,hi,per].forEach(function(x){var y=t(x);if(y!=null)ys.push(y)})});
+if(!ys.length){svg.innerHTML="";return}var y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys);if(y0===y1){y0-=1;y1+=1}var pad=(y1-y0)*.06;y0-=pad;y1+=pad;if(mode==="raw"&&y0<0&&Math.min.apply(0,ys)>=0)y0=0;
+var X=function(i){return L+i/(tot-1||1)*pw},Y=function(v){return T+(1-(v-y0)/(y1-y0))*ph},h="";
+for(var t=0;t<=4;t++){var yv=y0+(y1-y0)*t/4,yy=Y(yv);h+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="currentColor" opacity=".1"/><text x="'+(L-6)+'" y="'+(yy+4)+'" text-anchor="end">'+fmt(yv,mode==="z"?1:(Math.abs(yv)<10?1:0))+'</text>'}
+for(var t2=0;t2<=5;t2++){var i2=Math.round(t2/5*(g.n-1));h+='<text x="'+X(i2)+'" y="'+(H-8)+'" text-anchor="middle">'+addDays(g.start,i2).slice(5)+'</text>'}
+if(extra)h+='<rect x="'+X(g.n-1)+'" y="'+T+'" width="'+(X(tot-1)-X(g.n-1))+'" height="'+ph+'" fill="currentColor" opacity=".05"/><text x="'+(X(g.n-1)+4)+'" y="'+(T+11)+'">forecast</text>';
+lines.forEach(function(l,k){var d="",pen=false;l.v.forEach(function(x,i){if(x==null){pen=false;return}d+=(pen?"L":"M")+X(i).toFixed(1)+","+Y(x).toFixed(1);pen=true});h+='<path d="'+d+'" fill="none" stroke="'+COL[k]+'" stroke-width="2" stroke-linejoin="round"/>';var cp=D.res[l.id]&&D.res[l.id].cp;if(cp){var ci=Math.round((new Date(cp.d)-new Date(g.start))/864e5);if(ci>=0&&ci<g.n)h+='<line x1="'+X(ci)+'" x2="'+X(ci)+'" y1="'+T+'" y2="'+(T+ph)+'" stroke="'+COL[k]+'" stroke-dasharray="4 3" opacity=".7"/><text x="'+(X(ci)+3)+'" y="'+(T+ph-4)+'" fill="'+COL[k]+'">shift</text>'}});
+fc.forEach(function(f){var c=COL[f.k],lv=lines[f.k].v,last=null,li=-1;for(var i=lv.length-1;i>=0;i--)if(lv[i]!=null){last=lv[i];li=i;break}if(f.p==null)return;h+='<polygon points="'+X(g.n-1)+","+Y(f.hi)+" "+X(tot-1)+","+Y(f.hi)+" "+X(tot-1)+","+Y(f.lo)+" "+X(g.n-1)+","+Y(f.lo)+'" fill="'+c+'" opacity=".15"/><line x1="'+X(li)+'" y1="'+Y(last)+'" x2="'+X(tot-1)+'" y2="'+Y(f.p)+'" stroke="'+c+'" stroke-width="2" stroke-dasharray="5 4"/>'});
+svg.innerHTML=h;
+$("tip").textContent=mode==="raw"&&sel.length>1&&new Set(sel.map(function(i){return D.series[i].u})).size>1?"These series use different units; switch to Index or Standardised to compare their shapes.":"Dashed vertical lines mark detected shifts. Shaded area is the 80% forecast range.";
+cross(g)}
+function cross(g){var el=$("cc");if(sel.length<2){el.innerHTML="";return}var a=series(sel[0],g),b=series(sel[1],g);function diff(v){var o=[];for(var i=1;i<v.length;i++)o.push(v[i]!=null&&v[i-1]!=null?v[i]-v[i-1]:null);return o}var da=diff(a),db=diff(b),n=da.length,band=1.96/Math.sqrt(n),rows=[],best=null;
+for(var L=-7;L<=7;L++){var xs=[],ys=[];for(var i=0;i<n;i++){var j=i+L;if(j<0||j>=n)continue;if(da[i]!=null&&db[j]!=null){xs.push(da[i]);ys.push(db[j])}}if(xs.length<14){rows.push(null);continue}var mx=xs.reduce(function(p,c){return p+c},0)/xs.length,my=ys.reduce(function(p,c){return p+c},0)/ys.length,sxy=0,sxx=0,syy=0;for(var k=0;k<xs.length;k++){sxy+=(xs[k]-mx)*(ys[k]-my);sxx+=(xs[k]-mx)*(xs[k]-mx);syy+=(ys[k]-my)*(ys[k]-my)}var r=sxx&&syy?sxy/Math.sqrt(sxx*syy):0;rows.push(r);if(!best||Math.abs(r)>Math.abs(best.r))best={L:L,r:r}}
+var W=900,H=120,bw=W/15,h="",mid=60;rows.forEach(function(r,i){if(r==null)return;var hgt=Math.abs(r)*mid*1.6;h+='<rect x="'+(i*bw+6)+'" y="'+(r>=0?mid-hgt:mid)+'" width="'+(bw-12)+'" height="'+hgt+'" fill="'+(Math.abs(r)>band?COL[0]:"#8e8e93")+'" opacity="'+(Math.abs(r)>band?1:.5)+'"/><text x="'+(i*bw+bw/2)+'" y="'+(H-4)+'" text-anchor="middle">'+(i-7)+'</text>'});
+h+='<line x1="0" x2="'+W+'" y1="'+mid+'" y2="'+mid+'" stroke="currentColor" opacity=".3"/><line x1="0" x2="'+W+'" y1="'+(mid-band*mid*1.6)+'" y2="'+(mid-band*mid*1.6)+'" stroke="currentColor" stroke-dasharray="3 3" opacity=".4"/><line x1="0" x2="'+W+'" y1="'+(mid+band*mid*1.6)+'" y2="'+(mid+band*mid*1.6)+'" stroke="currentColor" stroke-dasharray="3 3" opacity=".4"/>';
+var txt=best&&Math.abs(best.r)>band?'Strongest link: correlation '+best.r.toFixed(2)+' when <b>'+esc(D.series[sel[1]].l)+'</b> is shifted '+(best.L===0?'by 0 days (same day)':best.L>0?best.L+' day(s) <b>after</b>':(-best.L)+' day(s) <b>before</b>')+(best.L===0?"":' <b>'+esc(D.series[sel[0]].l)+'</b>')+'. ':'No lag clears the noise band, so no reliable link between the first two series is shown. ';
+el.innerHTML='<h3 style="font:600 16px var(--font);margin:14px 0 4px">Lead and lag: '+esc(D.series[sel[0]].l)+' vs '+esc(D.series[sel[1]].l)+'</h3><svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto">'+h+'</svg><p class="m" style="margin:4px 0 0">'+txt+'Bars are correlations of day-to-day changes at each lag in days; dashed lines are the ±1.96/√n noise band (n='+n+'). Testing 15 lags means about one bar in twenty can cross the band by luck, so treat a lone weak bar as a lead to check, not a finding.</p>'}
+function csv(){var g=geom();if(!g)return;var rows=["date,"+sel.map(function(i){return'"'+D.series[i].l.replace(/"/g,'""')+'"'}).join(",")],cols=sel.map(function(i){return series(i,g)});for(var i=0;i<g.n;i++)rows.push(addDays(g.start,i)+","+cols.map(function(c){return c[i]==null?"":c[i]}).join(","));var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.join("\n")],{type:"text/csv"}));a.download="argos_datalab.csv";a.click()}
+function renderTab(){var q=$("tq").value.toLowerCase(),dm=$("td").value,sg=$("tsig").checked;var ids=Object.keys(D.res).filter(function(i){var r=D.res[i],s=D.series[i];if(r.sparse)return false;if(dm&&s.dom!==dm)return false;if(q&&(s.l+" "+(s.iso||"")).toLowerCase().indexOf(q)<0)return false;if(sg&&!((r.q!=null&&r.q<.05)||(r.tq!=null&&r.tq<.05)))return false;return true});ids.sort(function(a,b){return Math.min(D.res[a].q==null?1:D.res[a].q,D.res[a].tq==null?1:D.res[a].tq)-Math.min(D.res[b].q==null?1:D.res[b].q,D.res[b].tq==null?1:D.res[b].tq)});
+$("tab").tBodies[0].innerHTML=ids.slice(0,150).map(function(i){var r=D.res[i],s=D.series[i],f=r.fc&&r.fc.status==="ok"?r.fc:null;var chg=r.ratio!=null?(r.ratio>=1?"×"+fmt(r.ratio,1):"×"+fmt(r.ratio,2)):(r.d!=null?(r.d>0?"+":"")+r.d+" sd":"–");var col=r.dir>0?"var(--red)":"var(--green)";return'<tr data-id="'+esc(i)+'"><td>'+esc(s.l)+'</td><td>'+fmt(r.rec,2)+'</td><td>'+fmt(r.exp,2)+'</td><td style="color:'+col+'">'+chg+'</td><td>'+(r.q==null?"–":r.q<.001?"<0.001":r.q.toFixed(3))+'</td><td>'+(r.tau==null?"–":(r.tau>0?"↑ ":"↓ ")+Math.abs(r.tau)+(r.tq!=null&&r.tq<.05?" *":""))+'</td><td>'+(f?fmt(f.point,1)+(f.skill>0?"":" ~"):"–")+'</td><td>'+spark(s.v.map(function(x){return x}),"var(--tint)")+'</td></tr>'}).join("")||'<tr><td colspan="8">Nothing matches.</td></tr>';
+document.querySelectorAll("#tab tbody tr[data-id]").forEach(function(tr){tr.onclick=function(){pick(tr.dataset.id);$("plot").scrollIntoView({behavior:"smooth",block:"center"})}})}
+})();
+</script>
+</body></html>
