@@ -6,7 +6,7 @@ A personal threat-intelligence site that puts cyber and physical risk on one scr
 
 ## What it does
 
-- **See the whole picture.** The Map shows 37 layers on a day/night globe: exploited vulnerabilities, ransomware claims, botnet hosting, armed conflict, protests, flights, satellites, weather and more, with country threat scores and hotspots.
+- **See the whole picture.** The Map shows 41 layers on a day/night globe: exploited vulnerabilities, ransomware claims, botnet hosting, armed conflict, protests, flights, satellites, weather and more, with country threat scores and hotspots.
 - **Know what matters first.** Every news item gets an importance score (0 to 100) and a color: red, amber, yellow or green, with laws in purple and non-threats in green. An attention strip puts the items you should know about at the top.
 - **Understand the story.** Each item carries a short sourced summary, a country tag, a category (Cyber, Conflict, Legal, Trade, Threat actor, World, Tech) and MITRE ATT&CK tags where they apply. Threat stories add timelines, evidence and trend reads.
 - **Country risk, API and feeds.** A country risk page, a local read-only API and MCP endpoint for AI assistants, and open threat feeds (abuse.ch, IPsum, OpenPhish) that feed indicators into the Rush report when a story names a malware family.
