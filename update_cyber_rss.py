@@ -23,7 +23,19 @@ FEEDS = [
  ("Sophos News", "https://news.sophos.com/en-us/feed/"), ("Malwarebytes Labs", "https://www.malwarebytes.com/blog/feed/index.xml"),
  ("Trend Micro Research", "https://feeds.trendmicro.com/TrendMicroResearch"), ("Rapid7 blog", "https://www.rapid7.com/blog/rss/"),
  ("SANS Internet Storm Center", "https://isc.sans.edu/rssfeed.xml"), ("Google Project Zero", "https://googleprojectzero.blogspot.com/feeds/posts/default"),
- ("Schneier on Security", "https://www.schneier.com/feed/atom/"), ("Help Net Security", "https://www.helpnetsecurity.com/feed/")]
+ ("Schneier on Security", "https://www.schneier.com/feed/atom/"), ("Help Net Security", "https://www.helpnetsecurity.com/feed/"),
+ # National CERT and agency advisories, vendor PSIRTs and vulnerability sources added 2026-12-10 (public, keyless). Unverified addresses fail soft.
+ ("NCSC UK", "https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml"), ("CCCS Canada alerts", "https://www.cyber.gc.ca/api/cccs/rss/v1/get?feed=alerts_advisories&lang=en"),
+ ("CERT-EU advisories", "https://cert.europa.eu/publications/security-advisories-rss"), ("CERT-FR alerts", "https://www.cert.ssi.gouv.fr/alerte/feed/"),
+ ("CERT-FR advisories", "https://www.cert.ssi.gouv.fr/avis/feed/"), ("JPCERT/CC", "https://www.jpcert.or.jp/english/rss/jpcert-en.rdf"),
+ ("Zero Day Initiative advisories", "https://www.zerodayinitiative.com/rss/published/"), ("Fortinet PSIRT", "https://filestore.fortinet.com/fortiguard/rss/ir.xml"),
+ ("Cisco security advisories", "https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml"), ("Palo Alto Networks advisories", "https://security.paloaltonetworks.com/rss.xml"),
+ ("GitHub security advisories", "https://github.com/advisories.atom"),
+ ("ACSC advisories (Australia)", "https://www.cyber.gov.au/rss/advisories"), ("ACSC alerts (Australia)", "https://www.cyber.gov.au/rss/alerts"),
+ ("ACSC news (Australia)", "https://www.cyber.gov.au/acsc/view-all-content/news/rss"),
+ ("BSI press and news (Germany)", "https://www.bsi.bund.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/RSSNewsfeed_Presse_Veranstaltungen.xml?nn=910128"),
+ ("CERT-Bund vulnerability notices (BSI)", "https://wid.cert-bund.de/content/public/securityAdvisory/rss"), ("CERT-Bund citizen notices (BSI)", "https://wid.cert-bund.de/content/public/buergercert/rss"),
+ ("CERT.at warnings (Austria)", "https://cert.at/cert-at.de.warnings.rss_2.0.xml")]
 try:
     if time.time() - os.path.getmtime(OUT) < 55 * 60:
         print("cyber rss: fresh (< 55 min old), skipped"); raise SystemExit(0)

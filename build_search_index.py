@@ -52,6 +52,10 @@ for w in L("world_news.json") or []:
     add("World news", w.get("h"), "%s · %s · %s" % (w.get("c", ""), w.get("j", ""), w.get("s", "")), w.get("u", ""), w.get("d", ""))
 d = L("astro_news.json")
 for i in (d or {}).get("items", []): add("Space and astronomy news", i.get("t"), i.get("s", ""), i.get("u", ""), i.get("d", ""))
+# arXiv cs.CR research papers
+d = L("arxiv_cs_cr.json")
+for q in (d or {}).get("papers", []):
+    add("Research papers (arXiv cs.CR)", q.get("t"), "%s · %s · %s" % (", ".join(q.get("a", [])[:4]), " ".join(q.get("c", [])), q.get("s", "")), q.get("id", ""), q.get("d", ""))
 # extra feeds
 d = L("extra_feeds.json")
 for k, lab in (("eonet", "Natural events (NASA EONET)"), ("cisa_csaf", "ICS vendor advisories (CSAF)"), ("easa_czib", "Airspace conflict bulletins (EASA)"), ("nhc", "Hurricane Center")):
