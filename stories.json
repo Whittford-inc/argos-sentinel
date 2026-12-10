@@ -1,6 +1,339 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "stories": [
+  {
+   "id": "f5-bigip-apm-vdi-rce",
+   "title": "F5 BIG-IP APM: exploited unauthenticated code execution on virtual-desktop gateways",
+   "status": "Developing",
+   "severity": "Critical",
+   "topic": "Edge and remote access",
+   "updated": "2026-12-10",
+   "started": "2026-12-09",
+   "takeaways": [
+    "F5 says CVE-2026-145717, rated CVSS 9.8, has been exploited; it lets an unauthenticated attacker run code when APM is provisioned and a VDI profile is configured. [1][3]",
+    "CISA added it to KEV on 9 Dec with a federal deadline of 12 Dec and calls for forensic triage. [1][3]",
+    "The fixes are engineering hotfixes, and F5 warns that a clean check does not prove a device was untouched. [2][3]",
+    "A second exploited F5 flaw, CVE-2026-144435 in AI Guardrails and AI Red Team, needs high-level admin access and a non-default setting. [1][2]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-12-09",
+     "t": "F5 publishes both advisories",
+     "x": "BIG-IP APM and AI Guardrails flaws disclosed, both reported as exploited. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "CISA adds both to KEV",
+     "x": "Deadlines 12 Dec (APM) and 23 Dec (AI Guardrails). [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Unverified exploit repository appears",
+     "x": "SOCRadar reports a GitHub repository labelled as a working exploit whose own README says no public proof of concept exists. Single source. [2]",
+     "s": [
+      2
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened",
+     "p": [
+      "The APM flaw is an eval injection in the Traffic Management Microkernel, so exposure is on the traffic-facing virtual server rather than the management interface. [1][2]",
+      "Affected builds are 21.1.0, 17.5.0 to 17.5.1 and 17.1.0 to 17.1.3. Versions past end of technical support were not evaluated, so they should not be assumed safe. [2][3]",
+      "The AI Guardrails flaw is a server-side request forgery fixed in 10.160.5.1. It applies only when a non-default setting that allows private workflow URLs is switched on. [1][2]"
+     ]
+    },
+    {
+     "h": "Checking for compromise",
+     "p": [
+      "F5 points to unexpected changes under /etc/bigstart/scripts/ (notably wocplugin and wocplugin.startup.pre), iControl SOAP entries from 127.0.0.1 with an empty user field followed by a wocplugin start, and TMM crashes with SIGSEGV at fault address 0x4. Some of these can occur in normal operation. [2][3]",
+      "F5 has released no IP addresses, domains or file hashes. [2][3]"
+     ]
+    },
+    {
+     "h": "Argos assessment",
+     "p": [
+      "Confidence: high that the flaw is exploited and which builds are affected. Argos rates this Critical because it needs no login and sits on an internet-facing gateway; status is Developing because the attacker, start date and scale are unknown. Argos did not open the F5 advisory itself and relies on the three reports below."
+     ]
+    }
+   ],
+   "table": {
+    "title": "Hotfixes for CVE-2026-145717",
+    "head": [
+     "Branch",
+     "Affected",
+     "Engineering hotfix"
+    ],
+    "rows": [
+     [
+      "21.x",
+      "21.1.0",
+      "21.1.0.4.0.48.3-ENG"
+     ],
+     [
+      "17.5.x",
+      "17.5.0-17.5.1",
+      "17.5.1.11.0.177.12-ENG or 17.5.1.10.0.104.35-ENG"
+     ],
+     [
+      "17.1.x",
+      "17.1.0-17.1.3",
+      "17.1.3.7.0.57.4-ENG or 17.1.3.6.0.17.20-ENG"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Find BIG-IP systems with APM and a VDI profile, internet-facing first",
+     "owner": "Network lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Unknown exposure",
+     "metric": "Every APM virtual server listed with build",
+     "src": [
+      2
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Collect logs and run the F5 System Scanner before patching",
+     "owner": "SOC lead",
+     "when": "within 24 h",
+     "invest": "hours",
+     "risk": "Evidence lost on reboot or upgrade",
+     "metric": "Evidence saved off-device",
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Install the matching hotfix, or ask F5 Support for the interim iRule",
+     "owner": "Network lead",
+     "when": "by 12 Dec",
+     "invest": "medium",
+     "risk": "Remote code execution",
+     "metric": "All affected devices on a fixed build or mitigated",
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Upgrade AI Guardrails and Red Team to 10.160.5.1 and set CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL to False where not needed",
+     "owner": "Application security lead",
+     "when": "by 23 Dec",
+     "invest": "low",
+     "risk": "Requests to internal services",
+     "metric": "Fixed version and setting confirmed",
+     "src": [
+      1,
+      2
+     ]
+    }
+   ],
+   "gaps": [
+    "Attacker, start date and number of victims are unknown. [2][3]",
+    "The triggering request is undisclosed. [3]",
+    "F5 advisories K000163963 and K000163962 were not opened by Argos."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "F5 warns of actively exploited bugs in its BIG-IP and AI security products",
+     "pub": "CSO Online",
+     "date": "10 Dec 2026",
+     "url": "https://www.csoonline.com/article/4259121/f5-warns-of-actively-exploited-bugs-in-its-big-ip-and-ai-security-products.html",
+     "type": "News"
+    },
+    {
+     "n": 2,
+     "title": "F5 confirms exploitation of BIG-IP APM RCE and AI Guardrails flaw",
+     "pub": "SOCRadar",
+     "date": "10 Dec 2026",
+     "url": "https://socradar.io/blog/f5-big-ip-apm-cve-2026-145717-ai-guardrails-exploited/",
+     "type": "Research"
+    },
+    {
+     "n": 3,
+     "title": "F5 BIG-IP APM flaw exploited for remote code execution",
+     "pub": "Rescana",
+     "date": "9 Dec 2026",
+     "url": "https://www.rescana.com/post/f5-big-ip-apm-cve-2026-145717-flaw-exploited-for-remote-code-execution-install-hotfix-now",
+     "type": "Research"
+    }
+   ],
+   "related": {
+    "q": "F5"
+   }
+  },
+  {
+   "id": "cisco-seg-antispam-rce",
+   "title": "Cisco Secure Email Gateway: a crafted email can give root, and attackers are using it",
+   "status": "Developing",
+   "severity": "Critical",
+   "topic": "Email infrastructure",
+   "updated": "2026-12-10",
+   "started": "2026-12-09",
+   "takeaways": [
+    "CVE-2026-131530 lets an unauthenticated attacker run commands as root by sending a crafted email through the gateway; Cisco reports active exploitation. [1][3]",
+    "The CVSS score is 6.5, but Cisco rates it Critical because it is a chain of weaknesses. [1][2][3]",
+    "The fix is Anti-Spam engine 3.13.3-118 or later; there are no workarounds. [1][2]",
+    "It is the third Secure Email Gateway flaw known to be targeted since September. [3]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-09",
+     "t": "Earlier gateway zero-day",
+     "x": "CVE-2026-76461 disclosed as exploited. Single source. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-10",
+     "t": "Second gateway flaw",
+     "x": "CVE-2026-76519 reported. Single source. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Cisco advisory and KEV listing",
+     "x": "Federal deadline 12 Dec. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened",
+     "p": [
+      "The flaw is in how the Anti-Spam engine parses email headers, and affects physical and virtual appliances regardless of configuration. [1][2]",
+      "The engine update needs no restart; appliances with automatic updates receive it. Cisco Secure Email Cloud Gateway customers need take no action to get the fix. [1][2]"
+     ]
+    },
+    {
+     "h": "Checking for compromise",
+     "p": [
+      "Cisco advises checking system logs; the command is grep \"System Security\" system_logs on each cluster member. [2]",
+      "Root access lets an attacker hide evidence, so also review logs held off the appliance. If one cluster member is compromised, restore them all, because cluster SSH keys may be exposed. [1][3]"
+     ]
+    },
+    {
+     "h": "Argos assessment",
+     "p": [
+      "Confidence: high on the flaw and fix. Argos rates it Critical despite the 6.5 score because one email can lead to root and exploitation is confirmed. Cisco has not said the three recent gateway flaws are connected. [3]"
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Confirm Anti-Spam engine is 3.13.3-118 or later on every gateway (antispamstatus)",
+     "owner": "Email admin",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Remote root via email",
+     "metric": "All members report a fixed version",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Run the system log check and review off-device firewall logs",
+     "owner": "SOC lead",
+     "when": "within 24 h",
+     "invest": "hours",
+     "risk": "Existing compromise; updating may not remove it",
+     "metric": "Result recorded per appliance",
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "If compromised, preserve evidence, rebuild and renew credentials and keys",
+     "owner": "Incident lead",
+     "when": "on finding",
+     "invest": "high",
+     "risk": "Persistence and lateral movement",
+     "metric": "Rebuilt appliances, rotated keys",
+     "src": [
+      1,
+      2
+     ]
+    }
+   ],
+   "gaps": [
+    "No attacker, victim count or start date has been published. [2][3]",
+    "No network indicators or hashes have been published. [2]",
+    "The Cisco advisory was not opened by Argos."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Attackers exploit Cisco Secure Email Gateway flaw that enables root access",
+     "pub": "Help Net Security",
+     "date": "10 Dec 2026",
+     "url": "https://www.helpnetsecurity.com/2026/12/10/cve-2026-131530-cisco-email-gateway-exploitation/",
+     "type": "News"
+    },
+    {
+     "n": 2,
+     "title": "Cisco Secure Email Gateway flaw exploited for root access",
+     "pub": "Rescana",
+     "date": "9 Dec 2026",
+     "url": "https://www.rescana.com/post/cisco-secure-email-gateway-cve-2026-131530-flaw-exploited-for-root-access-update-anti-spam-engine-now",
+     "type": "Research"
+    },
+    {
+     "n": 3,
+     "title": "Cisco warns of another exploited Secure Email Gateway vulnerability",
+     "pub": "SecurityWeek",
+     "date": "10 Dec 2026",
+     "url": "https://www.securityweek.com/cisco-warns-of-another-exploited-secure-email-gateway-vulnerability/",
+     "type": "News"
+    }
+   ],
+   "related": {
+    "q": "Cisco"
+   }
+  },
   {
    "frameworks": [],
    "updated": "2026-12-09",
@@ -1065,12 +1398,12 @@
    "status": "Developing",
    "severity": "High",
    "topic": "Email infrastructure",
-   "updated": "2026-12-09",
+   "updated": "2026-12-10",
    "started": "2026-05-15",
    "takeaways": [
     "CVE-2026-145693, an XSS flaw in Outlook on the web (CVSS 9.3), was disclosed 6–7 Dec 2026 and added to KEV on 7 Dec. [1][2]",
     "Microsoft said the mitigation is identical to the one used for CVE-2026-42897 in May. [2]",
-    "No permanent patch existed as of 7 Dec. [3]",
+    "No permanent patch existed after the 8 Dec security updates; mitigation is still required. [3][9]",
     "CISA has flagged 20 Exchange flaws as exploited in five years, 14 of them also used by ransomware gangs. [4]"
    ],
    "frameworks": [
@@ -1112,6 +1445,23 @@
      "x": "Federal deadline 10 Dec. [2]",
      "s": [
       2
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Patch Tuesday ships without a fix",
+     "x": "Microsoft's Exchange team says the permanent fix is not yet available. [9]",
+     "s": [
+      9
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Federal deadline to act",
+     "x": "CISA deadline for the KEV entry. [2][9]",
+     "s": [
+      2,
+      9
      ]
     }
    ],
@@ -1237,6 +1587,14 @@
      "date": "Dec 2026",
      "url": "https://cisecurity.org/advisory/a-vulnerability-in-microsoft-exchange-server-could-allow-for-arbitrary-code-execution_2026-145",
      "type": "Advisory"
+    },
+    {
+     "n": 9,
+     "title": "December 2026 Patch Tuesday leaves Exchange zero-day open",
+     "pub": "TechAIWire",
+     "date": "Dec 2026",
+     "url": "https://techaiwire.com/articles/microsoft-december-2026-patch-tuesday-exchange-cve-2026-145693-no-patch/",
+     "type": "News"
     }
    ],
    "related": {

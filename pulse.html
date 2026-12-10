@@ -111,6 +111,8 @@ a.tilea{color:inherit;text-decoration:none;display:block;pointer-events:auto}a.t
 .lead{position:absolute;left:50%;top:96px;transform:translateX(-50%);width:min(620px,calc(100vw - 720px));pointer-events:auto;padding:10px 14px;font-size:13px;line-height:1.4}
 .lead ul,.leadbox ul{margin:0 0 4px;padding-left:16px}.lead li,.leadbox li{margin:2px 0}.lead .m,.leadbox .m{color:var(--mut);font:400 10.5px var(--mono)}
 .leadbox{display:none}.side .glass.leadbox{font-size:13px}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px;font:600 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}.lt{background:rgba(245,247,250,.08);border:1px solid var(--line);color:var(--ink);border-radius:8px;min-width:28px;height:24px;font:600 14px/1 var(--ui);cursor:pointer}.lt:hover{border-color:#B8FF4D}
+.lead.min,.leadbox.min{width:auto!important;min-width:0}.lead.min .lb,.leadbox.min .lb{display:none}.lead.min .lh,.leadbox.min .lh{margin:0}.lead.min{padding:6px 10px!important}
 .m{color:var(--mut);font-size:11px;margin:6px 0 0}.stl{color:#FF7A66;text-decoration:none}.stl:hover{text-decoration:underline}
 .skip{position:absolute;left:8px;top:-60px;z-index:100;background:#B8FF4D;color:#08090C;padding:8px 12px;border-radius:8px;font:600 13px var(--ui);pointer-events:auto}.skip:focus{top:8px}
 .hint{display:none;font:500 11px var(--mono);color:#08090C;background:#B8FF4D;padding:6px 12px;border-radius:99px;text-decoration:none}
@@ -406,12 +408,16 @@ function kp(h,n,k){return'<a href="'+h+'"><b>'+n+"</b><span>"+k+"</span></a>"}
 function ext(u){return' href="'+E(u)+'" target="_blank" rel="noopener noreferrer"'}
 function day(d){return E(String(d||"").slice(0,10))}
 function pill(t,c){return'<span class="pill'+(c?" "+c:"")+'">'+E(t)+"</span>"}
+function lget(){try{return localStorage.getItem("pulse_lead_min")==="1"}catch(e){return false}}
+function lset(v){try{localStorage.setItem("pulse_lead_min",v?"1":"0")}catch(e){}}
+function lmin(v){[].forEach.call(document.querySelectorAll(".lead,.leadbox"),function(el){el.classList.toggle("min",v);var b=el.querySelector(".lt");if(b){b.innerHTML=v?"+":"&minus;";b.setAttribute("aria-expanded",v?"false":"true");b.setAttribute("aria-label",v?"Show summary":"Minimize summary")}});try{if(innerWidth<=700&&$("lead"))document.documentElement.style.setProperty("--leadb",Math.round($("lead").getBoundingClientRect().bottom+8)+"px")}catch(e){}}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".lt");if(!b)return;var v=!b.closest(".lead,.leadbox").classList.contains("min");lset(v);lmin(v)});
 var TAG={cyber:["News &amp; OSINT","tg-c"],kev:["Vulnerabilities","tg-v"],conflict:["Threat","tg-t"],legal:["Legal","tg-l"]};
 function tag(it){var k=it.k==="cyber"&&it.src==="CISA KEV"?"kev":it.k;var t=TAG[k]||TAG.cyber;return'<span class="tag2 '+t[1]+'">'+t[0]+"</span>"}
 window.PSP.then(function(S){window._S=S;if(!S){$("right2").innerHTML=box("Data not loaded","<p class=\"m\">pulse_summary.json is missing. Run update_all.py, which builds it.</p>");return}
 var r2="",l2="";
 // top summary
-var LEAD="";if(S.lead){LEAD="<ul>"+S.lead.map(function(x){return"<li>"+E(x)+"</li>"}).join("")+'</ul><span class="m">'+E(S.lead_note||"")+(S.stale&&S.stale.length?' <a class="stl" href="status.html">'+S.stale.length+" feed"+(S.stale.length>1?"s":"")+" stale or failing</a>":"")+"</span>";if($("lead"))$("lead").innerHTML=LEAD;r2+='<section class="glass leadbox" aria-label="Summary">'+LEAD+"</section>"}
+var LEAD="";if(S.lead){LEAD="<ul>"+S.lead.map(function(x){return"<li>"+E(x)+"</li>"}).join("")+'</ul><span class="m">'+E(S.lead_note||"")+(S.stale&&S.stale.length?' <a class="stl" href="status.html">'+S.stale.length+" feed"+(S.stale.length>1?"s":"")+" stale or failing</a>":"")+"</span>";var LH=function(x){return'<div class="lh"><b>Summary</b><button type="button" class="lt" aria-expanded="true" aria-label="Minimize summary" title="Minimize or restore">&minus;</button></div><div class="lb">'+x+"</div>"};if($("lead"))$("lead").innerHTML=LH(LEAD);r2+='<section class="glass leadbox" aria-label="Summary">'+LH(LEAD)+"</section>";lmin(!!lget())}
 // headlines
 var H=S.headlines||[];
 if(H.length)r2+=box("Latest headlines",H.map(function(r){return'<a class="it"'+ext(r.u)+">"+tag(r)+E(r.t)+"<small>"+E(r.src)+" &middot; "+day(r.d)+(r.c?" &middot; "+E(r.c):"")+"</small></a>"}).join(""),["All news","news.html"],"news");
