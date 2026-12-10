@@ -32,9 +32,11 @@
       ["relations.html", "Country relations", "How countries treat each other over time", "sentiment tone gdelt diplomacy"],
       ["country-risk.html", "Country risk", "Cyber and physical risk index", "score forecast"],
       ["country-news.html", "News by country", "Headlines for each country", "region"],
+      ["regional.html", "Local news", "States, provinces, counties and districts in 35 countries", "regional state county local province district"],
       ["cities.html", "Cities", "Where a country's news comes from", "map location"],
       ["markets.html", "Markets", "Volatility, yield curve and cross-asset panels", "stocks economy stress trade exports partners"]
     ] },
+    { label: "Dossier", href: "dossier.html", kw: "dossier threat topic actor profile rundown context" },
     { label: "Data Lab", href: "datalab.html", kw: "trends shifts overlays forecast predict correlation analysis statistics search" },
     { label: "Alerts", href: "alerts.html", badge: 1, kw: "surge burst watchlist notify" },
     { label: "System", items: [

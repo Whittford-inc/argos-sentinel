@@ -2,6 +2,826 @@
  "updated": "2026-12-10",
  "stories": [
   {
+   "id": "australia-post-breach-2026-12",
+   "title": "Australia Post: data on about 5 million customers and 335,000 staff accessed through test environments",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Data breach",
+   "started": "2026-12-04",
+   "updated": "2026-12-10",
+   "takeaways": [
+    "Australia Post identified unauthorised access on 4 December and disclosed it on 8 December. [1][2]",
+    "The company says no banking, card, tax file number or identity document data was involved. [1][2]",
+    "The chief executive is reported to have said the intruders entered two pre-production environments. Single source. [6]",
+    "Accounts differ on which customer and staff fields were exposed and how many staff are affected. [1][4][5][7]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1213",
+     "label": "Data from Information Repositories",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1566",
+     "label": "Phishing",
+     "note": "Argos mapping for the likely follow-on risk."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-12-04",
+     "t": "Incident identified",
+     "x": "Company statement. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Public notice and customer contact",
+     "x": "[1][4]",
+     "s": [
+      1,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Government questions the notification",
+     "x": "Attorney-General says she learnt of it from media. Single source. [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Entry point described",
+     "x": "Two pre-production environments, as reported. [6]",
+     "s": [
+      6
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "Australia Post says it identified a cyber security incident involving unauthorised access to customer and team member data on Friday 4 December, and that it has been contained with no effect on operations, products or services. [1][2]",
+      "About 5 million customers and 335,000 current and former employees are affected, roughly 5.3 million people. [2][3]",
+      "Argos view: a government-owned postal operator holds the name and address data that makes delivery scams convincing, and the disclosure landed in the Christmas parcel peak."
+     ]
+    },
+    {
+     "h": "How access happened",
+     "p": [
+      "The chief executive, Paul Graham, is reported to have said the intruders entered two pre-production environments used for testing customer middleware and making payroll software changes, which were then shut down. [6]",
+      "He said the core systems that run the business were not infiltrated. [6][7]",
+      "The initial vulnerability or credential used has not been published. [7]",
+      "Argos view: if confirmed, this is the familiar problem of real personal data in non-production systems with weaker protection."
+     ]
+    },
+    {
+     "h": "What data was exposed",
+     "p": [
+      "The company statement lists name, address and email address for customers. [1]",
+      "For staff it lists name, email, phone number, address and date of birth, and possibly salary and superannuation fund name. [1]",
+      "It says banking and card details, tax file numbers, passports and driver's licences were not involved. [1]"
+     ]
+    },
+    {
+     "h": "Where accounts differ",
+     "p": [
+      "Several outlets report that some customer records also held phone numbers, and one adds delivery instructions, which go beyond the statement's customer fields. [4][5][6]",
+      "Some reports say staff next-of-kin details were taken. [5][6]",
+      "The ABC reports that the company said no date of birth information was taken, while the company statement lists date of birth for staff. [1][5]",
+      "Staff numbers are given as 335,000, more than 300,000 and about 388,000. [2][5][7]",
+      "Argos treats the company's written statement as the baseline and the wider field list as unresolved."
+     ]
+    },
+    {
+     "h": "Actor and extortion",
+     "p": [
+      "No attacker has been identified, and the company is reported to have received no ransom demand. [5]",
+      "Some residents reported unexplained card charges labelled Australia Post; the company says the case it checked was card fraud unrelated to this incident, and the broadcaster had not verified the charges with banks. [5]"
+     ]
+    },
+    {
+     "h": "Government and regulatory response",
+     "p": [
+      "The company says it notified authorities and regulators, including the Office of the Australian Information Commissioner. [1]",
+      "It is reported to have also informed the national cybercrime agency and the Australian Federal Police. [7]",
+      "The ABC reports the federal government is examining whether reporting guidelines were met, with Attorney-General Michelle Rowland saying she learnt of the attack through media. [5]",
+      "The chief executive says the company followed its notification obligations. [5][7]",
+      "The Cyber Security Minister, Tony Burke, urged people to use stronger passwords and multi-factor authentication. [7]"
+     ]
+    },
+    {
+     "h": "Wider context",
+     "p": [
+      "The incident came as other Australian organisations, including Woolworths, were dealing with separate cyber attacks. [4][7]",
+      "No source establishes a link between them. [4][7]",
+      "The Australian Cyber Security Centre figures cited in reporting show more than 82,000 cybercrime reports in 2025-26. [7]"
+     ]
+    },
+    {
+     "h": "Likely attack chain and fraud risk",
+     "p": [
+      "Only the entry environments and the data accessed are described; there is no published technical chain or indicator. [6][7]",
+      "The company warns of suspicious calls, emails and texts and says to verify requests through official channels. [1][4]",
+      "Argos mapping: the likely next step is targeted phishing (T1566) using real names and addresses, including fake redelivery fees and bank impersonation. This is judgement."
+     ]
+    },
+    {
+     "h": "What organisations and people should do",
+     "p": [
+      "Be wary of messages that use accurate personal details, use unique passwords and enable multi-factor authentication. [1][4]",
+      "Affected people can contact the company's support lines or IDCARE. [1]",
+      "Argos view for banks: brief contact-centre and fraud teams on delivery-themed scams, and for any organisation: check that test and payroll staging systems do not hold live personal data, and that employees whose salary and fund details were exposed are warned about payroll-diversion and superannuation fraud."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos view: expect scrutiny under Australian privacy law of why this data was reachable from pre-production systems, and of notification timing to government as owner. Financial firms with Australian customers should consider the exposed fields when relying on knowledge-based identity checks."
+     ]
+    },
+    {
+     "h": "What is not known and what would change the assessment",
+     "p": [
+      "Entry method, the attacker, whether data was copied out or published, and the final field list are all open. [5][7]",
+      "A leak-site claim, published data or evidence of banking data would raise severity."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "High: very large scale and sensitive staff data, but no financial or identity document data reported. Confidence is high that the breach occurred and moderate on its detail.",
+      "Outlook for 7 to 30 days: scam campaigns using the theme are likely, along with regulatory questions and refined counts. This is judgement."
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Warn staff and customers about delivery-themed and bank-impersonation scams",
+     "owner": "Fraud lead",
+     "when": "within 48 h",
+     "invest": "low",
+     "risk": "Account and payment fraud",
+     "metric": "Advisory issued",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Audit pre-production and payroll test systems for live personal data",
+     "owner": "Data protection lead",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Bulk exposure from weaker environments",
+     "metric": "Environments reviewed and masked",
+     "src": [
+      6
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Review identity checks that rely on name, address, email or date of birth",
+     "owner": "Fraud lead",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Impersonation",
+     "metric": "Checks updated",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "assets": "Customer contact data, employee records, pre-production and payroll test environments.",
+   "gaps": [
+    "No indicators or technical detail published. [7]",
+    "Exposed field list disputed between sources. [1][5]"
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Cyber security incident",
+     "pub": "Australia Post",
+     "date": "8 Dec 2026",
+     "url": "https://auspost.com.au/disruptions-and-updates/domestic-service-updates/cyber-security-incident",
+     "type": "Company statement"
+    },
+    {
+     "n": 2,
+     "title": "Australia Post data breach impacts 5.3 million people",
+     "pub": "SecurityWeek",
+     "date": "9 Dec 2026",
+     "url": "https://www.securityweek.com/australia-post-data-breach-impacts-5-3-million-people/",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "5.3 million people affected by Australia Post data breach",
+     "pub": "Security Affairs",
+     "date": "9 Dec 2026",
+     "url": "https://securityaffairs.com/205106/data-breach/5-3-million-people-affected-by-australia-post-data-breach.html",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "Could you be affected by the Australia Post cyber attack?",
+     "pub": "SBS News",
+     "date": "9 Dec 2026",
+     "url": "https://www.sbs.com.au/news/article/australia-post-cyber-attack-data-breach-what-to-know/z1y3j1qj8",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "People caught in AusPost cyber attack report suspicious credit card transactions",
+     "pub": "ABC News",
+     "date": "9 Dec 2026",
+     "url": "https://www.abc.net.au/news/2026-12-09/government-investigating-australia-post-reporting-cyber-attack/107478526",
+     "type": "News"
+    },
+    {
+     "n": 6,
+     "title": "Australia Post says 5.3M personal records exposed in cyberattack",
+     "pub": "FreightWaves",
+     "date": "10 Dec 2026",
+     "url": "https://www.freightwaves.com/news/australia-post-says-5-3m-personal-records-exposed-in-cyberattack",
+     "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "'Trust breached': Australia Post apologises for hack",
+     "pub": "CityNews",
+     "date": "9 Dec 2026",
+     "url": "https://citynews.com.au/2026/serious-questions-hack-hits-australia-post-customers/",
+     "type": "News"
+    }
+   ],
+   "related": {
+    "q": "Australia Post"
+   }
+  },
+  {
+   "id": "apache-httpd-2-4-72-http2",
+   "title": "Apache HTTP Server 2.4.72 fixes 14 flaws, one a critical HTTP/2 memory bug on servers that look up client hostnames",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Web servers",
+   "started": "2026-12-09",
+   "updated": "2026-12-10",
+   "takeaways": [
+    "CVE-2026-137827 can corrupt memory, crash a server process and possibly run code on Apache 2.4.17 to 2.4.71. [1][2]",
+    "It applies only where HTTP/2 is on and the server does reverse DNS lookups of clients, for example through Require host or HostnameLookups On. [1][2]",
+    "Version 2.4.72 also fixes certificate and authentication checks that are not limited to HTTP/2 lookups. [1]",
+    "No exploitation or public exploit had been reported. [2][4]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1499.004",
+     "label": "Application or System Exploitation",
+     "note": "Argos mapping for the crash outcome."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-11-24",
+     "t": "Flaw reported to Apache",
+     "x": "By Bartlomiej Dmitruk of striga.ai. [2][4]",
+     "s": [
+      2,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Fix committed",
+     "x": "Single source. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Apache 2.4.72 released",
+     "x": "Fourteen security fixes. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "CERT-FR advisory",
+     "x": "Urges upgrade. [3]",
+     "s": [
+      3
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "The Apache HTTP Server project released version 2.4.72 on 9 December with fixes for 14 vulnerabilities: one rated critical, four important, four moderate and five low. [1]",
+      "CERT-FR's advisory lists the risks as including remote code execution, privilege escalation, security bypass and remote denial of service. [3]",
+      "Argos view: Apache is widely embedded in appliances, hosting platforms and vendor products, so the work is finding every copy rather than patching the obvious web servers."
+     ]
+    },
+    {
+     "h": "Root cause of the critical flaw",
+     "p": [
+      "mod_http2 handles each HTTP/2 stream on a secondary connection copied from the main one, and the copy keeps pointers to the same client address objects. [4]",
+      "A reverse DNS lookup writes the host name into that shared object; the memory pool behind it is not safe for concurrent use, so parallel lookups can corrupt it. [4]",
+      "The project describes the outcome as heap corruption and a crashed child process, possibly leading to remote code execution. [1][4]",
+      "The fix gives each secondary connection its own copy of the address data. [4]"
+     ]
+    },
+    {
+     "h": "Preconditions and who is exposed",
+     "p": [
+      "HTTP/2 must be enabled and a request must trigger a reverse lookup of the client address. [1][2]",
+      "HTTP/2 is off by default and HostnameLookups ships as Off, but a Require host access rule triggers lookups regardless of that setting. [2]",
+      "HTTP/1.1-only servers, and setups where a proxy ends HTTP/2 and speaks HTTP/1.1 to Apache, are described as not exposed. [4]",
+      "Standalone mod_http2 releases from GitHub are also affected, and no fixed standalone release is named. [2]",
+      "No source gives a count of exposed servers. [2][4]"
+     ]
+    },
+    {
+     "h": "The other fixes that matter",
+     "p": [
+      "CVE-2026-130807 (important) is a use-after-free in mod_ssl that an unauthenticated client can trigger with a TLS error on an HTTP/2 connection with requests in progress; it can crash a process and possibly run code, and does not need DNS lookups. [1][2]",
+      "CVE-2026-121991 (important) can let a client certificate be accepted without verification where SSLVerifyClient is set per directory, bypassing certificate-based access control. [1]",
+      "CVE-2026-106165 allows a race to bypass a per-location client certificate requirement on HTTP/2, and CVE-2026-128881 can probabilistically bypass Basic or Digest authentication where authentication caching is used. [1]",
+      "CVE-2026-138782 and CVE-2026-141404 let remote clients crash server processes through HTTP/2. [1]",
+      "An earlier critical mod_http2 flaw, CVE-2026-119618, was fixed on 11 November. [2]"
+     ]
+    },
+    {
+     "h": "Attack chain",
+     "p": [
+      "For CVE-2026-137827 the path is: find an HTTP/2 server, request a resource guarded by a host-name rule, open many parallel streams, and corrupt memory (T1190). [1][4]",
+      "No working exploit for code execution has been published. [2][4]",
+      "Argos view: reliably turning a race condition into code execution is harder than crashing a process, so denial of service is the nearer risk."
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "Check the version with httpd -v or apache2 -v, the module with apachectl -M, and search the configuration for Protocols, HostnameLookups and Require host. [4]",
+      "No indicators of compromise are published, and a successful attack may leave no access log entry. [4]",
+      "Watch error logs, core dumps and kernel messages for child process crashes, and access logs for bursts of HTTP/2 requests to host-restricted paths; neither proves exploitation. [4]"
+     ]
+    },
+    {
+     "h": "Mitigation, and what it does not cover",
+     "p": [
+      "Upgrade to 2.4.72; the project's page lists no workaround. [1]",
+      "Distributions may backport fixes without changing the version number, so check the package advisory. [4]",
+      "As an interim step one researcher suggests setting Protocols http/1.1, or keeping HTTP/2 and replacing Require host with Require ip. [4]",
+      "Turning off HTTP/2 does not fix the issues outside it, and removing a host rule also removes an access control, so put an equivalent rule in place first. [2]",
+      "Debian 12 had a fixed package while Debian 13 was still listed as vulnerable when reported. [2]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos view: banks and utilities that use client certificates on Apache for partner or administrative access should treat the certificate-check flaws as access control weaknesses, not just availability bugs. Record which internet-facing and partner-facing instances are affected and ask appliance vendors when they will ship the update."
+     ]
+    },
+    {
+     "h": "What is not known and what would change the assessment",
+     "p": [
+      "The project had not published a CVSS score for the critical flaw when one source checked. [4]",
+      "Exploit code, observed attacks or a KEV listing would raise this to Critical."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "High: the vendor rates the flaw critical, but it needs a non-default combination and no attack is known. Confidence is high on versions and conditions.",
+      "Outlook for 7 to 30 days: expect distribution and appliance updates, and likely proof-of-concept crash code. This is judgement."
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Inventory Apache instances with HTTP/2 and Require host or HostnameLookups On; upgrade them first",
+     "owner": "Server lead",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Memory corruption and outage",
+     "metric": "Exposed instances upgraded",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Upgrade remaining instances, prioritising those using client certificates or cached authentication",
+     "owner": "Server lead",
+     "when": "within 14 days",
+     "invest": "medium",
+     "risk": "Access control bypass",
+     "metric": "All instances on 2.4.72 or a backport",
+     "src": [
+      1
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Request fix dates from vendors shipping Apache inside products",
+     "owner": "Third-party risk lead",
+     "when": "within 30 days",
+     "invest": "hours",
+     "risk": "Hidden exposure",
+     "metric": "Responses recorded",
+     "src": [
+      3
+     ]
+    }
+   ],
+   "assets": "Apache HTTP Server 2.4.x front ends, reverse proxies, client-certificate gateways and appliances embedding Apache.",
+   "gaps": [
+    "No exposure count. [2]",
+    "No indicators published. [4]"
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Apache HTTP Server 2.4 vulnerabilities",
+     "pub": "Apache Software Foundation",
+     "date": "9 Dec 2026",
+     "url": "https://httpd.apache.org/security/vulnerabilities_24.html?idU=1",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 2,
+     "title": "Apache patches critical HTTP/2 flaw that could allow RCE on servers using reverse DNS lookups",
+     "pub": "The Hacker News",
+     "date": "10 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Multiples vulnérabilités dans Apache HTTP Server (CERTFR-2026-AVI-1714)",
+     "pub": "CERT-FR",
+     "date": "10 Dec 2026",
+     "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1714/",
+     "type": "Government advisory"
+    },
+    {
+     "n": 4,
+     "title": "Apache HTTP Server HTTP/2 RCE (CVE-2026-137827)",
+     "pub": "Ostorlab",
+     "date": "9 Dec 2026",
+     "url": "https://blog.ostorlab.co/apache-http-server-http2-rce-cve-2026-137827.html",
+     "type": "Research"
+    }
+   ],
+   "related": {
+    "q": "Apache"
+   }
+  },
+  {
+   "id": "watchguard-december-2026-fireware-wsm",
+   "title": "WatchGuard: pre-login VPN code execution on Fireboxes and a 9.9 flaw in the management server, fixed before any reported attack",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Network edge",
+   "started": "2026-12-08",
+   "updated": "2026-12-10",
+   "takeaways": [
+    "WatchGuard published fixes on 8 December for more than 40 flaws in Fireware OS and WatchGuard System Manager. [2][5]",
+    "CVE-2026-93887 (CVSS 4.0 9.3) allows unauthenticated code execution on a Firebox that has IKEv2 mobile VPN with EAP-MSCHAPv2 enabled. [1]",
+    "CVE-2026-142511 (9.9) lets an unauthenticated attacker read and change management server configuration and credential store entries; updating firewalls does not fix it. [3][4]",
+    "WatchGuard says it knows of no exploitation, but two earlier pre-login flaws in the same VPN process reached CISA's exploited list in late 2025. [1][3]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1133",
+     "label": "External Remote Services",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1552",
+     "label": "Unsecured Credentials",
+     "note": "Argos mapping for exposure of stored keys and certificates."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-08-27",
+     "t": "First of three rounds of VPN daemon patches",
+     "x": "CVE-2026-19315. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-09-29",
+     "t": "Second round",
+     "x": "Two further integer underflows. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "December advisories and Fireware 2026.5",
+     "x": "No exploitation known to the vendor. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Not on the CISA exploited list",
+     "x": "As checked by one vendor. [6]",
+     "s": [
+      6
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "WatchGuard's 8 December release covers its Firebox firewalls and the System Manager (WSM) software that administers them. [2][5]",
+      "The release notes for Fireware 2026.5 link each resolved security issue to a vendor advisory and include several pre-authentication bugs in the VPN daemon, the SIP proxy and the management connection. [2]",
+      "Firewalls and their management servers are attractive targets because they sit at the network edge and hold keys and rules for everything behind them. [3][5]",
+      "Argos view: nothing here is known to be exploited, so this is the window in which patching is cheap compared with incident response."
+     ]
+    },
+    {
+     "h": "The VPN flaw: root cause and preconditions",
+     "p": [
+      "CVE-2026-93887 is a heap overflow in the EAP-MSCHAPv2 authentication phase of IKEv2; the advisory also classifies it as an integer underflow leading to an out-of-bounds write. [1][3]",
+      "It is exploitable remotely by sending crafted network traffic, with no login or user action, and only when Mobile VPN with IKEv2 using EAP-MSCHAPv2 is enabled. [1]",
+      "Affected releases are 12.0 up to 12.12.5, 2025.1 up to 2026.5, and on T15 and T35 models 12.0 up to 12.5.23; fixes are 12.12.5, 2026.5 and 12.5.23. [1]",
+      "It was found by Laurent Gaffie of Secorizon. [1]",
+      "A second 9.3 flaw in the same daemon, CVE-2026-133164, can leak heap memory and may allow code execution, and is reported to need no particular configuration. [3][4]",
+      "A CISA assessment attached to the CVE record rates CVE-2026-93887 as automatable with total technical impact; this was seen in one source. [3]",
+      "This is reported as the third round of VPN daemon patches since late August, after CVE-2026-19315 on 27 August and two integer underflows on 29 September. [3]",
+      "Seven of the December advisories involve that daemon. [3]",
+      "The two earlier flaws that reached the exploited list were CVE-2025-9242 and CVE-2025-14733. [3]"
+     ]
+    },
+    {
+     "h": "The management server flaws",
+     "p": [
+      "CVE-2026-142511 (9.9) is missing authentication on the Management Server agent interface: whoever can reach it can view and modify configuration and credential store entries. [3][4]",
+      "CVE-2026-129093 (9.3) is an authentication bypass that exposes Log Server encryption keys and CA-signed certificates with their private keys. [3][4]",
+      "CVE-2026-129112 (9.4) is an injection that allows creation of a Super Administrator account. [3][5]",
+      "All affect WSM from 12.0 before 2026.5. [3][4]",
+      "CVE-2026-129183 (9.5) is a stack overflow in the link between a managed Firebox and its Management Server; an attacker positioned on that path could crash the process and may run code as root. [4]"
+     ]
+    },
+    {
+     "h": "Other items worth checking",
+     "p": [
+      "CVE-2026-129184 (9.3) is a signature verification flaw that allows authentication bypass on IKEv1 VPNs using DSA certificates. [3][5]",
+      "CVE-2026-103596 (9.2) is a server-side request forgery in the WebFTP proxy through which a malicious FTP server can make the Firebox connect to internal addresses. [3][5]",
+      "The release also fixes local privilege escalation bugs in several kernel modules and denial-of-service issues in proxies and the web login. [2]",
+      "The release notes also list pre-authentication flaws in the VPN daemon involving a stack overflow, a type confusion, an out-of-bounds read and a null pointer dereference, plus a pre-authentication stack overflow in the SIP proxy (CVE-2026-142510). [2]",
+      "Further entries cover a path traversal in certificate import and Access Portal session cookie replay. [2]"
+     ]
+    },
+    {
+     "h": "Possible attack chain",
+     "p": [
+      "No attack, exploit code or indicator has been published. [1][5]",
+      "Argos reading of the flaws: an attacker could scan for IKEv2 responders, trigger the overflow before authentication (T1190, T1133), and from the firewall move inward; separately, an attacker with reach to an exposed management server could take stored keys and certificates (T1552) or add an administrator.",
+      "This is a description of what the flaws would permit, not of observed activity."
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "Confirm for each appliance whether IKEv2 mobile VPN with EAP-MSCHAPv2 is enabled and which version is running, and review VPN and appliance logs for unusual authentication or service behaviour during the exposure window. [6]",
+      "After upgrading WSM, review administrator accounts and stored certificates, because patching removes neither an account already created nor a certificate already copied. [3]",
+      "Argos suggestion: also look for unexplained restarts of the VPN daemon and new connections to management ports from addresses outside your administration range."
+     ]
+    },
+    {
+     "h": "Mitigation, and what it does not cover",
+     "p": [
+      "Upgrade Fireboxes first where IKEv2 mobile VPN is in use, and put the WSM upgrade to 2026.5 in the same window. [3]",
+      "The vendor advisory for the VPN flaw lists no workaround. [1]",
+      "Until patched, one analysis advises blocking external access to WSM ports and disabling unused IKEv1 and proxy rules. [5]",
+      "Keep the path between managed Fireboxes and the Management Server inside networks you control. [3]",
+      "On T15 and T35 models, check the advisory for CVE-2026-129183 directly: it is reported to name no fixed build for them even though other advisories give 12.5.23. [3][4]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "System Manager exposure reaches private keys and certificates, so a compromise could outlast the patch. [3][4]",
+      "Argos view: WatchGuard appliances are common in branch offices and smaller organisations, including suppliers to banks and utilities. Third-party risk teams should ask managed service providers for version evidence, and regulated firms should record the exposure assessment."
+     ]
+    },
+    {
+     "h": "What is not known and where accounts differ",
+     "p": [
+      "The number of exposed appliances is not given in any opened source. [1][5]",
+      "Counts differ slightly: reports give 46 vulnerabilities, while the release-note list resolves 47 items. [2][5]",
+      "The prerequisite for CVE-2026-129112 also differs: the release notes call it unauthenticated, while two reports say an account on the server is needed. [2][3][5]",
+      "A public exploit, a KEV listing or vendor-confirmed attacks would move this to Critical."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity is High: several pre-login critical flaws on edge devices, with no exploitation reported. Status is Developing.",
+      "Confidence: high on versions and the VPN precondition, which come from the vendor; moderate on management server details drawn partly from secondary analysis.",
+      "Outlook for 7 to 30 days: given the exploitation of earlier flaws in the same daemon, patch analysis and scanning are plausible within weeks. This is judgement."
+     ]
+    }
+   ],
+   "table": {
+    "title": "Highest-scored items",
+    "head": [
+     "CVE",
+     "Component",
+     "CVSS 4.0",
+     "Fixed in",
+     "Source"
+    ],
+    "rows": [
+     [
+      "CVE-2026-142511",
+      "WSM Management Server",
+      "9.9",
+      "WSM 2026.5",
+      "[5]"
+     ],
+     [
+      "CVE-2026-129183",
+      "Firebox-to-server connection",
+      "9.5",
+      "2026.5 / 12.12.5",
+      "[5]"
+     ],
+     [
+      "CVE-2026-129112",
+      "WSM Management Server",
+      "9.4",
+      "WSM 2026.5",
+      "[5]"
+     ],
+     [
+      "CVE-2026-93887",
+      "IKEv2 EAP-MSCHAPv2",
+      "9.3",
+      "2026.5 / 12.12.5 / 12.5.23",
+      "[1]"
+     ],
+     [
+      "CVE-2026-133164",
+      "VPN daemon",
+      "9.3",
+      "2026.5 / 12.12.5 / 12.5.23",
+      "[5]"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Upgrade Fireboxes running IKEv2 mobile VPN to a fixed Fireware release",
+     "owner": "Network security lead",
+     "when": "within 48 h",
+     "invest": "medium",
+     "risk": "Unauthenticated code execution",
+     "metric": "All affected appliances report a fixed version",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Upgrade System Manager to 2026.5 and block external access to its ports",
+     "owner": "Network security lead",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Configuration and key theft",
+     "metric": "Version verified; ports unreachable externally",
+     "src": [
+      3,
+      5
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Review WSM administrator accounts and certificates; reissue if exposure is possible",
+     "owner": "SOC lead",
+     "when": "within 7 days",
+     "invest": "hours",
+     "risk": "Persistence and stolen trust material",
+     "metric": "Account review signed off",
+     "src": [
+      3
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Ask managed service providers for WatchGuard version evidence",
+     "owner": "Third-party risk lead",
+     "when": "within 14 days",
+     "invest": "hours",
+     "risk": "Supplier exposure",
+     "metric": "Responses recorded",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "assets": "WatchGuard Firebox firewalls, mobile VPN gateways, System Manager servers and their certificates.",
+   "gaps": [
+    "No indicators or exploit details published. [1]",
+    "Individual advisories for the management server flaws were not opened. [3]",
+    "No exposure count available. [5]"
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "CVE-2026-93887: Fireware OS pre-authentication heap overflow in IKEv2 EAP-MSCHAPv2",
+     "pub": "WatchGuard PSIRT",
+     "date": "8 Dec 2026",
+     "url": "https://psirt.watchguard.com/CVE-2026-93887",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 2,
+     "title": "Resolved issues and enhancements in Fireware v2026.5",
+     "pub": "WatchGuard",
+     "date": "8 Dec 2026",
+     "url": "https://www.watchguard.com/support/release-notes/fireware/2026/en_US/2026_5/Content/Fireware/en-US/resolved_issues.html",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 3,
+     "title": "WatchGuard's December 8 fixes: a pre-auth Firebox VPN flaw and a 9.9 hole in System Manager",
+     "pub": "HOL",
+     "date": "8 Dec 2026",
+     "url": "https://hol.org/blog/watchguard-fireware-iked-eap-mschapv2-rce-cluster",
+     "type": "Analysis"
+    },
+    {
+     "n": 4,
+     "title": "Ivanti, SAP, and WatchGuard patch critical flaws",
+     "pub": "The Hacker News",
+     "date": "9 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/ivanti-sap-and-watchguard-patch.html",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "WatchGuard December 2026 patches fix 46 flaws",
+     "pub": "SecurityOnline",
+     "date": "8 Dec 2026",
+     "url": "https://securityonline.info/watchguard-fireware-os-vulnerabilities-cve-2026-142511/",
+     "type": "News"
+    },
+    {
+     "n": 6,
+     "title": "WatchGuard Fireware IKEv2 remote code execution (CVE-2026-93887)",
+     "pub": "Brandefense",
+     "date": "10 Dec 2026",
+     "url": "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-93887/",
+     "type": "Analysis"
+    }
+   ],
+   "related": {
+    "q": "WatchGuard"
+   }
+  },
+  {
    "id": "china-coast-guard-pressure-2026-12",
    "title": "China at sea: a water-cannon clash off Luzon and Senkaku entries drive a jump in conflict reporting aimed at Beijing",
    "status": "Developing",
@@ -91,7 +911,8 @@
       "China's Mao Ning said the vessel was carrying out normal scientific research in waters under Chinese jurisdiction, that the Philippine ship approached despite repeated warnings and that the response was justified, lawful, professional and standard. [2][3]",
       "China rejects the 2016 ruling that found no legal basis for its historic-rights claims. [3]",
       "The Philippine Coast Guard says the Chinese vessels had left the zone by 7 December. [3]",
-      "USNI News reported three Chinese research and test vessels inside the Philippine zone as of 6 December. [1]"
+      "USNI News reported three Chinese research and test vessels inside the Philippine zone as of 6 December. [1]",
+      "The Philippine Coast Guard places the Chinese vessels about 110 nautical miles north-west of Burgos from 26 November. [3]"
      ]
     },
     {
@@ -121,6 +942,17 @@
      ]
     },
     {
+     "h": "The longer pattern",
+     "p": [
+      "China has held the Paracel Islands since a 1974 naval clash with South Vietnam, gained six Spratly features after a 1988 clash and ended a 2012 standoff in control of Scarborough Shoal, as summarised in the same compilation. [6]",
+      "It cites CSIS tracking of 933 Chinese coast guard ship-days at Scarborough in the first half of 2026, against 1,099 in all of 2025, which if accurate means a much faster tempo this year. [6]",
+      "It also cites Taiwanese coast guard counts of 89 Chinese entries into Kinmen's restricted waters since the start of 2025, a figure the author marks as still developing. [6]",
+      "Earlier this year, it reports, China's coast guard began special law-enforcement operations east of Taiwan in June, and a July confrontation at Second Thomas Shoal reportedly left a Philippine sailor struck with a baton. [6]",
+      "Large drills around Taiwan in late December 2025 declared live-fire zones that affected 857 international flights over two days, according to reporting the compilation cites. [6]",
+      "All figures in this section come through one secondary source and should be checked against the originals before being quoted onward. [6]"
+     ]
+    },
+    {
      "h": "Business, financial-services and infrastructure impact",
      "p": [
       "No source opened reports disruption to commercial shipping, flights, cables or markets from this episode. [1][3]",
@@ -133,7 +965,8 @@
      "p": [
       "The sources do not establish what the research vessel was collecting. [1][2]",
       "The Argos indicator counts the conflict share of news events with China as target and cannot say which incident drove it. [99]",
-      "The assessment would worsen with injuries, a collision, naval involvement, a PLA exercise around Taiwan or an incident invoking the US-Philippine alliance; it would ease with a quiet fortnight and resumed bilateral talks."
+      "The assessment would worsen with injuries, a collision, naval involvement, a PLA exercise around Taiwan or an incident invoking the US-Philippine alliance; it would ease with a quiet fortnight and resumed bilateral talks.",
+      "Sources use two names for the Chinese cutter involved: USNI and the Manila Bulletin identify it as hull 4304, while the South China Morning Post quotes a Chinese account naming the vessel Zhongjian. [1][2][4]"
      ]
     },
     {
@@ -298,7 +1131,9 @@
       "A truce Pakistan helped broker in June has since collapsed, and both sides accuse each other of violations. [1]",
       "Iran wants the US naval blockade of its ports lifted and the war ended on all fronts before shipping returns to normal; Washington wants safe passage assured and says Iran's nuclear programme must be part of initial talks. [1]",
       "The US Treasury says Iran has loaded no oil onto ships since August, and the rial passed 3 million to the dollar in the week of the summit. [2]",
-      "Some ECO members have joined US pressure, with Turkey revoking Bank Mellat's licence and halting Mahan Air flights and Azerbaijan barring Iranian airlines. [2]"
+      "Some ECO members have joined US pressure, with Turkey revoking Bank Mellat's licence and halting Mahan Air flights and Azerbaijan barring Iranian airlines. [2]",
+      "Iran is reviewing the proposals now being relayed but keeps its conditions for reopening the strait. [1]",
+      "Overland routes can carry only a small fraction of Iran's pre-war exports, according to analysts quoted in agency reporting, which limits how far land neighbours can offset the blockade. [2]"
      ]
     },
     {
@@ -317,7 +1152,11 @@
       "A district official called it a temporary measure to support counterterrorism, and provincial officials also cited smuggling. [3]",
       "Iran's Foreign Ministry instead spoke of technical issues. [3]",
       "By 26 October some Pakistani exports and previously loaded Iranian trucks were moving, but Iran's ambassador said Iran had placed no restrictions and blamed a change to Pakistan's import form procedure, and Pakistan's Foreign Ministry did not say whether the border was open. [4]",
-      "Argos did not open any source confirming the status of both crossings in December, so treat current trade conditions as unverified."
+      "Argos did not open any source confirming the status of both crossings in December, so treat current trade conditions as unverified.",
+      "The mechanics are documented: a Pakistani Commerce Ministry memorandum dated 16 October withdrew an earlier waiver on the electronic import form for Iranian goods with immediate effect. [4]",
+      "The Quetta Chamber of Commerce and Industry put the number of stranded trucks at about 2,000. [3]",
+      "Several hundred trucks carrying liquefied petroleum gas had reportedly reached the Gabd crossing without being cleared. [4]",
+      "One outside analyst warned that a long closure could test Pakistan's standing as mediator. [3]"
      ]
     },
     {
@@ -326,7 +1165,9 @@
       "Pakistan's Balochistan has seen a sharp rise in attacks and Iran's neighbouring Sistan-Baluchestan has seen attacks on security forces, some claimed by Jaish al-Adl; Tehran wants Islamabad to do more against anti-Iranian groups near the border. [3]",
       "One analysis says Jaish al-Adl and three smaller Baloch groups merged in December 2025 into a People's Fighters Front, and cites the rights group HRANA for at least 63 armed incidents and 94 dead in Sistan-Baluchestan and Kerman between 31 March and 10 October. [5]",
       "The same analysis reports Pakistan recorded 225 militant attacks in September, its highest monthly figure in 12 years; these figures come from one source. [5]",
-      "The two states exchanged missile strikes over militant groups in January 2024, which is why cross-border violence is watched closely. [5]"
+      "The two states exchanged missile strikes over militant groups in January 2024, which is why cross-border violence is watched closely. [5]",
+      "Recent incidents listed by the analysis include a roadside bomb near Zahedan that killed a senior Iranian police official, the abduction of at least 20 policemen in Mastung and a bombing that killed a Pakistani army major in Gwadar district. [5]",
+      "Its author estimates a grinding insurgency as the likeliest path at about 55%, a militant sanctuary near Pakistan at 25% and an economic ceasefire at 20%; these are one writer's scenarios, not measurements. [5]"
      ]
     },
     {
@@ -567,7 +1408,10 @@
       "The Congressional Research Service says the US has used sanctions and maritime enforcement since December 2025 to exert de facto control over Cuba's access to foreign energy. [1]",
       "Venezuela had been a major supplier until US forces seized President Nicolas Maduro on 3 January 2026. [3][4]",
       "Since September Treasury has sanctioned Banco Exterior de Cuba, energy and nickel importers, military-linked research centres and Banco Internacional de Comercio, and has issued new regulations that ban indirect financial transactions with listed entities and remove the so-called U-turn authorisation. [1]",
-      "On 5 November it determined that foreign persons operating in Cuba's electronics, manufacturing, marine or technology sectors may be sanctioned. [1]"
+      "On 5 November it determined that foreign persons operating in Cuba's electronics, manufacturing, marine or technology sectors may be sanctioned. [1]",
+      "Longer-running measures include restoring Cuba to the state sponsors of terrorism list in early 2025, a June 2025 memorandum restricting travel and financial transactions, a January 2026 national emergency declaration and May 2026 sanctions aimed at foreigners doing business with the island. [4]",
+      "The September changes also removed authorisations for group people-to-people travel and professional meetings. [1]",
+      "On 2 December a presidential determination withheld certain fiscal 2027 assistance because of Cuba's lowest-tier rating on trafficking in persons. [1]"
      ]
     },
     {
@@ -576,7 +1420,9 @@
       "Cuba's UN ambassador says fuel shortages have caused power cuts of up to 20 hours. [6]",
       "The UN's economic commission for Latin America projected a 10.3% contraction of Cuban GDP in 2026. [4]",
       "The New Humanitarian reports food prices up nearly 51% in the year to October and cites OCHA that power and fuel shortages threaten food assistance for one million people and impede delivery of aid already on the island. [7]",
-      "The UN allocated 4 million dollars from its emergency fund for Cuba in October. [1]"
+      "The UN allocated 4 million dollars from its emergency fund for Cuba in October. [1]",
+      "A rights group cited by The New Humanitarian found eight in ten people skip at least one meal a day, and the World Food Programme estimates Cuba imports about 70% of its food. [7]",
+      "A Spain-based rights group counted 1,353 political prisoners as of October. [1]"
      ]
     },
     {
@@ -594,7 +1440,11 @@
      "p": [
       "CBS reporting cited by the research service said in September that the Army Reserve was examining support for Southern Command planning of possible military options. [1]",
       "Reuters flight data, as cited by Al Jazeera, shows more US surveillance flights near Cuba this year. [3]",
-      "No military operation against Cuba had been announced as of 8 December. [5]"
+      "No military operation against Cuba had been announced as of 8 December. [5]",
+      "In November Trump told a rally the United States would take care of Cuba on the way back from Iran. [4]",
+      "In October Secretary of State Marco Rubio urged Cubans seeking change to work with the CIA. [3]",
+      "CIA Director John Ratcliffe said on 5 December that in May he had warned Cuban officials not to let what happened to Maduro happen to them; this was seen in one source. [5]",
+      "In Congress, some joint resolutions describe Coast Guard blockade or quarantine activity around Cuba as hostilities, which the research service does not independently confirm. [1]"
      ]
     },
     {
@@ -3603,7 +4453,7 @@
    "started": "2026-12-08",
    "takeaways": [
     "CVE-2026-142748 (CVSS 9.8) lets an unauthenticated attacker run code with one web request on IIS servers running classic ASP.NET; ASP.NET Core and .NET 5 and later are not affected. [1][2][3]",
-    "Exploitation was under way on 9 Dec; Huntress counted more than 1,579 affected servers in about 1,437 organisations by 21:00 UTC that day. [1]",
+    "Huntress counted 3,004 affected servers by 14:34 UTC on 10 December, up from more than 1,579 at 21:00 UTC the day before. [1]",
     "Bitdefender saw several attempted ransomware deployments, including Mallox. [3]",
     "Install the 8 Dec .NET Framework update and restart the server; the fix is not complete until the restart. [1][2][3]"
    ],
@@ -3619,24 +4469,38 @@
      "id": "T1505.003",
      "label": "Web Shell",
      "note": "Argos mapping from reported webshells."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1059.001",
+     "label": "PowerShell",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1105",
+     "label": "Ingress Tool Transfer",
+     "note": "Argos mapping."
     }
    ],
    "timeline": [
     {
      "d": "2026-12-08",
      "t": "Microsoft ships the fix",
-     "x": "Part of the December .NET Framework security updates. [1][2]",
+     "x": "Part of the December security updates; no exploitation detected at publication. [1][2][6]",
      "s": [
       1,
-      2
+      2,
+      6
      ]
     },
     {
      "d": "2026-12-09",
-     "t": "Exploitation begins",
-     "x": "Bitdefender dates the first activity it saw to 08:44 UTC. [3]",
+     "t": "Exploitation reported",
+     "x": "Bitdefender dates the first activity it saw to 08:44 UTC; Unit 42 saw mass scanning with a modified public exploit. [3][5]",
      "s": [
-      3
+      3,
+      5
      ]
     },
     {
@@ -3646,30 +4510,135 @@
      "s": [
       2
      ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "CERT-EU advisory",
+     "x": "Covers NemesIIS and IIS2Bleed. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Follow-on activity widens",
+     "x": "Huntress reports 3,004 affected servers and a reverse shell on a domain controller. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Argos update",
+     "x": "Story expanded with the exploit mechanism, exposure figures, post-exploitation detail, IIS2Bleed and more indicators; four sources added. [4][5][6][7]",
+     "s": [
+      4,
+      5,
+      6,
+      7
+     ]
     }
    ],
    "sections": [
     {
-     "h": "What happened",
+     "h": "What happened and why it matters",
      "p": [
-      "The flaw is in how ASP.NET compiles pages on first request. Affected versions are .NET Framework 3.5 and 4.6.2 through 4.8.1. [1][2]",
-      "Most compromised servers Huntress saw were only probed; a minority received webshells, credential theft, cryptominers or remote access tools. [1]",
-      "Bitdefender reports one automated campaign that loaded a Cobalt Strike beacon in memory. [3]",
-      "Windows Server 2012 and 2012 R2 are reported affected with no fix listed. Single source. [2]"
+      "Microsoft shipped a fix on 8 December for CVE-2026-142748, a critical code injection flaw in ASP.NET on .NET Framework, saying then that exploitation had not been detected. [6][7]",
+      "By the next day several firms reported exploitation, and CISA added the flaw to its exploited list. [2][6][7]",
+      "One unauthenticated web request can run code with the rights of the application pool. [5][6]"
      ]
     },
     {
-     "h": "Checking for compromise",
+     "h": "Root cause and attack chain",
      "p": [
-      "Look for unexpected child processes of w3wp.exe, new files or webshells in web folders, and w3wp.exe starting vbc.exe. [1][2][3]",
-      "HTTP status codes do not show whether an attempt worked. [1][2]",
-      "If compromise is suspected, isolate the host and preserve logs before restarting, then rotate credentials and ASP.NET machine keys. [1][2]"
+      "The flaw is in how ASP.NET compiles pages on first request. [1][2][4]",
+      "Unit 42 describes three steps in a single GET request: an address over 259 characters with multi-dot segments slips past a path safety check toward built-in .aspx files; a cookieless session token with a ..? sequence makes IIS and ASP.NET read path and query differently; and encoded quotes and line separators then reach the runtime compiler, which builds and runs injected VB.NET code through vbc.exe inside w3wp.exe (T1190). [5]",
+      "Because the pages abused exist on standard Windows installs, a custom ASP.NET site is not required. [4][5]"
      ]
     },
     {
-     "h": "Argos assessment",
+     "h": "Affected versions and scope",
      "p": [
-      "Confidence: high. Three vendors report exploitation independently. Argos rates this Critical: no login, public exploit code and automated mass activity. Patching does not remove an attacker already present. Lateral movement and data theft have not been shown so far. [1][3]"
+      "Affected versions are .NET Framework 3.5 and 4.6.2 through 4.8.1 on supported Windows 10, Windows 11 and Windows Server 2016 to 2025; ASP.NET Core and .NET 5 and later are not affected. [4][5][6]",
+      "Researchers also report Windows Server 2012 and 2012 R2 as affected with no fix listed. [2][4]",
+      "Unit 42 counted more than 1.2 million internet-exposed ASP.NET instances, on about 869,000 IP addresses, running an affected version line in the week before the patch; exposure does not mean each was unpatched or exploitable. [5]",
+      "Huntress's running count rose from 532 servers at 16:37 UTC on 9 December to more than 1,579 at 21:00, 2,261 at 02:30 on 10 December and 3,004, across about 2,724 organisations, at 14:34. [1]",
+      "Exchange Server and SharePoint Server run on ASP.NET and are protected by the .NET Framework update. [4]"
+     ]
+    },
+    {
+     "h": "What attackers are doing",
+     "p": [
+      "Early on, most servers Huntress saw were only probed. Its later updates report machine key theft, webshells, XMRig miners, NukeRAT, GodPotato privilege escalation, a PowerShell reverse shell on a domain controller and a backdoor using Ethereum for instructions on more than 100 hosts. [1]",
+      "Rapid7 saw confirmation commands at every affected customer, searches for ASP.NET machine keys and, in some environments, a PowerShell download leading to a Cobalt Strike beacon injected into svchost.exe and werfault.exe (T1059.001, T1055). [7]",
+      "Bitdefender also reports a Cobalt Strike campaign and several attempts to deploy Mallox ransomware as SYSTEM. [3]",
+      "Unit 42 saw internal network sweeps, downloads using PowerShell and certutil (T1105), and tools it calls TDGate and FinalNimAgent. [5]",
+      "Stolen machine keys can be used to keep access after patching. [5][7]",
+      "Huntress says small keyed webshells named _vti_ plus six hexadecimal characters and .aspx survive both patching and IIS restarts (T1505.003). [1]"
+     ]
+    },
+    {
+     "h": "Actor",
+     "p": [
+      "No actor has been named. [5]",
+      "Unit 42 notes that infrastructure delivering TDGate had been used against Confluence before this flaw was disclosed, which it does not treat as attribution. [5]"
+     ]
+    },
+    {
+     "h": "The second IIS flaw: IIS2Bleed",
+     "p": [
+      "The same release fixed CVE-2026-145705 (7.5), an out-of-bounds read in HTTP.sys reached through HTTP/2 or HTTP/3 range requests that can leak memory or file cache content, or crash the system. [4][6]",
+      "Leaking web.config requires HTTP/2 or HTTP/3, a short 8.3 file name and runAllManagedModulesForAllRequests not set to true; an explicit machine key in that file can then lead to code execution. [4]",
+      "It is a separate Windows update, so installing only the .NET one leaves it open. [4][6]",
+      "Talos had not seen it exploited. [6]"
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "Look for unexpected child processes of w3wp.exe such as vbc.exe, cmd.exe or whoami.exe, and for new files or webshells in web folders. [1][3][4][6]",
+      "In web logs, hunt very long paths with /.../ or ..\\ sequences, cookieless tokens such as (X(A)), and encoded Unicode quotes or line separators such as %E2%80%A8; CERT-EU calls these leads rather than validated indicators. [4][6]",
+      "Search web folders for _vti_??????.aspx files and logs for cmd.exe output redirected to C:\\Windows\\TEMP\\o_ followed by six characters. [1]",
+      "Bitdefender advises checking the whole 38.33.137.0/24 range, outbound TCP 4999 from PowerShell, connections to port 21053, and executables in System32 named svchost. plus five random characters. [3]",
+      "Fuller indicator lists are published by Huntress and in Bitdefender's public repository. [1][3]",
+      "An error status such as HTTP 500 does not mean the attempt failed. [1][5]",
+      "Rapid7 saw the commands cmd /c whoami&echo RCE:&set /a <8 digits>-1 and cmd /c echo NEMESIIS-RCE:<token>-<HOST>$&whoami. [7]",
+      "Cisco lists Snort 2 rules 67593 to 67595 and Snort 3 rules 301786 to 301788, 67593 and 67594. [6]",
+      "For IIS2Bleed, look for 404 responses on names such as WEB~1.CON followed by 206 responses to the same client. [4][6]"
+     ]
+    },
+    {
+     "h": "Mitigation, and what the fix does not cover",
+     "p": [
+      "Install the .NET Framework update and restart; then install the Windows update for HTTP.sys. [4][6]",
+      "If compromise is suspected, isolate the host and preserve logs before restarting. [1][2]",
+      "After checking for compromise, rotate machine keys and secrets on servers that were reachable before patching, using the same new key across a web farm; rotation ends sessions and can make older encrypted data unreadable. [4]",
+      "Web application firewall rules are a stopgap that variants may evade. [4][6]",
+      "Remove ASP.NET where it is not needed, and isolate or retire servers with no fix. [4]",
+      "Patching does not remove an attacker already present. [1][4]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos view: classic ASP.NET still runs many customer portals, internal line-of-business applications and operator web consoles. Financial firms should treat an internet-facing server unpatched since 9 December as potentially compromised, assess data held or reachable, and start incident classification under their reporting rules. Suppliers' hosted applications belong in the same check."
+     ]
+    },
+    {
+     "h": "What is not known and where accounts differ",
+     "p": [
+      "The total number of compromised servers is unknown; the vendor counts are snapshots measuring different things. [1][5]",
+      "Huntress's post also mentions about 400 servers in an earlier section without reconciling it with the later totals. [1]",
+      "Microsoft's advisory said no exploitation at publication, while firms reported attacks from 9 December. [6][7]",
+      "Argos did not open the Microsoft advisory.",
+      "A confirmed data theft or ransomware outbreak at scale would raise urgency further."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Confidence: high. Several vendors report exploitation independently. Critical: no login, public exploit code and automated mass activity. [1][3][5][7]",
+      "Outlook for 7 to 30 days: expect ransomware and access brokers to reuse keys and webshells planted this week, including on servers that were later patched. This is judgement."
      ]
     }
    ],
@@ -3713,6 +4682,19 @@
       1,
       2
      ]
+    },
+    {
+     "priority": "P2",
+     "a": "Install the December Windows update for HTTP.sys (CVE-2026-145705) on IIS and HTTP.sys hosts",
+     "owner": "Server lead",
+     "when": "within 7 days",
+     "invest": "medium",
+     "risk": "Memory and web.config leakage",
+     "metric": "All HTTP.sys hosts patched",
+     "src": [
+      4,
+      6
+     ]
     }
    ],
    "iocs": [
@@ -3745,11 +4727,137 @@
      "value": "38.33.137[.]0/24",
      "confidence": "vendor-reported",
      "source": "Bitdefender"
+    },
+    {
+     "type": "ip",
+     "value": "38.107.226[.]234",
+     "confidence": "vendor-reported",
+     "source": "Rapid7"
+    },
+    {
+     "type": "ip",
+     "value": "23.166.88[.]228",
+     "confidence": "vendor-reported",
+     "source": "Rapid7"
+    },
+    {
+     "type": "ip",
+     "value": "68.168.29[.]23",
+     "confidence": "vendor-reported",
+     "source": "Rapid7"
+    },
+    {
+     "type": "ip",
+     "value": "67.220.7[.]79",
+     "confidence": "vendor-reported",
+     "source": "Rapid7"
+    },
+    {
+     "type": "ip",
+     "value": "23.166.88[.]28",
+     "confidence": "vendor-reported",
+     "source": "Rapid7"
+    },
+    {
+     "type": "ip",
+     "value": "38.114.120[.]119",
+     "confidence": "vendor-reported",
+     "source": "Rapid7"
+    },
+    {
+     "type": "ip",
+     "value": "38.91.106[.]108",
+     "confidence": "vendor-reported",
+     "source": "Rapid7"
+    },
+    {
+     "type": "ip",
+     "value": "38.75.137[.]171",
+     "confidence": "vendor-reported",
+     "source": "Rapid7"
+    },
+    {
+     "type": "ip",
+     "value": "68.168.29[.]21",
+     "confidence": "vendor-reported",
+     "source": "Rapid7"
+    },
+    {
+     "type": "ip",
+     "value": "23.166.88[.]129",
+     "confidence": "vendor-reported",
+     "source": "Rapid7"
+    },
+    {
+     "type": "ip",
+     "value": "169.197.142[.]15",
+     "confidence": "vendor-reported",
+     "source": "Rapid7"
+    },
+    {
+     "type": "ip",
+     "value": "67.220.73[.]34",
+     "confidence": "vendor-reported",
+     "source": "Rapid7"
+    },
+    {
+     "type": "ip",
+     "value": "38.143.66[.]60",
+     "confidence": "vendor-reported",
+     "source": "Rapid7"
+    },
+    {
+     "type": "ip",
+     "value": "67.220.85[.]202",
+     "confidence": "vendor-reported",
+     "source": "Rapid7"
+    },
+    {
+     "type": "ip",
+     "value": "68.164.5[.]119",
+     "confidence": "vendor-reported",
+     "source": "Rapid7"
+    },
+    {
+     "type": "ip",
+     "value": "38.91.107[.]112",
+     "confidence": "vendor-reported",
+     "source": "Rapid7"
+    },
+    {
+     "type": "ip",
+     "value": "38.33.137[.]165",
+     "confidence": "vendor-reported",
+     "source": "Rapid7"
+    },
+    {
+     "type": "sha256",
+     "value": "49802358d111c1e28a9919f50cc3e42f146381ec27bf3135c32035866ff3f377",
+     "confidence": "vendor-reported",
+     "source": "Rapid7"
+    },
+    {
+     "type": "sha1",
+     "value": "184c24db0ae29cc0411c4e69675a94f40c16c224",
+     "confidence": "vendor-reported",
+     "source": "Rapid7"
+    },
+    {
+     "type": "md5",
+     "value": "46c4c75c8187157b3ba1fdfa649a0ed0",
+     "confidence": "vendor-reported",
+     "source": "Rapid7"
+    },
+    {
+     "type": "domain",
+     "value": "td-pool-01.f1push-eino.workers[.]dev",
+     "confidence": "vendor-reported",
+     "source": "Huntress"
     }
    ],
    "gaps": [
-    "No actor has been named. [1]",
-    "The count of affected servers is a vendor snapshot and was still rising. [1]",
+    "No actor has been named. [5]",
+    "Total compromised servers unknown; vendor counts are snapshots. [1][5]",
     "Argos did not open the Microsoft advisory."
    ],
    "sources": [
@@ -3776,11 +4884,44 @@
      "date": "9 Dec 2026",
      "url": "https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
      "type": "Research"
+    },
+    {
+     "n": 4,
+     "title": "Security Advisory 2026-024: critical vulnerabilities in Microsoft IIS, .NET Framework and HTTP.sys",
+     "pub": "CERT-EU",
+     "date": "9 Dec 2026",
+     "url": "https://www.cert.europa.eu/publications/security-advisories/2026-024/",
+     "type": "Government advisory"
+    },
+    {
+     "n": 5,
+     "title": "NemesIIS: critical unauthenticated vulnerability in Microsoft IIS ASP.NET actively exploited",
+     "pub": "Palo Alto Networks Unit 42",
+     "date": "9 Dec 2026",
+     "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
+     "type": "Research"
+    },
+    {
+     "n": 6,
+     "title": "CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)",
+     "pub": "Cisco Talos",
+     "date": "9 Dec 2026",
+     "url": "https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/",
+     "type": "Research"
+    },
+    {
+     "n": 7,
+     "title": "NemesIIS (CVE-2026-142748): critical unauthenticated remote code execution in .NET Framework",
+     "pub": "Rapid7",
+     "date": "9 Dec 2026",
+     "url": "https://www.rapid7.com/blog/post/etr-nemesiis-cve-2026-142748-critical-unauthenticated-remote-code-execution-in-microsoft-net-framework/",
+     "type": "Research"
     }
    ],
    "related": {
     "q": ".NET"
-   }
+   },
+   "assets": "Internet-facing IIS servers with classic ASP.NET, including portals, Exchange and SharePoint; ASP.NET machine keys and web.config secrets."
   },
   {
    "id": "f5-bigip-apm-vdi-rce",
@@ -3992,19 +5133,28 @@
    ],
    "timeline": [
     {
-     "d": "2026-09",
-     "t": "Earlier gateway zero-day",
-     "x": "CVE-2026-76461 disclosed as exploited. Single source. [3]",
+     "d": "2025-12-17",
+     "t": "Earlier Spam Quarantine zero-day",
+     "x": "CVE-2025-20393. Single source. [5]",
      "s": [
-      3
+      5
+     ]
+    },
+    {
+     "d": "2026-09-14",
+     "t": "SQL injection flaw exploited",
+     "x": "CVE-2026-76461 added to the exploited list. [9]",
+     "s": [
+      9
      ]
     },
     {
      "d": "2026-10",
-     "t": "Second gateway flaw",
-     "x": "CVE-2026-76519 reported. Single source. [3]",
+     "t": "File reputation flaw exploited",
+     "x": "CVE-2026-76519. [6][8]",
      "s": [
-      3
+      6,
+      8
      ]
     },
     {
@@ -4015,27 +5165,111 @@
       1,
       2
      ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Argos update",
+     "x": "Story expanded: root cause, earlier flaw history, compromise handling and impact; five sources added. [4][5]",
+     "s": [
+      4,
+      5
+     ]
     }
    ],
    "sections": [
     {
-     "h": "What happened",
+     "h": "What happened and why it matters",
      "p": [
-      "The flaw is in how the Anti-Spam engine parses email headers, and affects physical and virtual appliances regardless of configuration. [1][2]",
-      "The engine update needs no restart; appliances with automatic updates receive it. Cisco Secure Email Cloud Gateway customers need take no action to get the fix. [1][2]"
+      "On 9 December Cisco published an advisory for CVE-2026-131530 and said its security response team had become aware of active exploitation this month. [4][7]",
+      "An unauthenticated attacker can send an email with code hidden in certain SMTP headers and end up running commands as root on the gateway. [4][7]",
+      "Cisco says it found the flaw during internal security scanning. [4][5]",
+      "CISA added it to the exploited list the same day with a federal deadline of 12 December. [1][2][6]",
+      "Argos view: the delivery route is ordinary inbound mail, which the appliance exists to accept, so closing management ports does not remove this exposure."
      ]
     },
     {
-     "h": "Checking for compromise",
+     "h": "Root cause, affected products and preconditions",
      "p": [
-      "Cisco advises checking system logs; the command is grep \"System Security\" system_logs on each cluster member. [2]",
-      "Root access lets an attacker hide evidence, so also review logs held off the appliance. If one cluster member is compromised, restore them all, because cluster SSH keys may be exposed. [1][3]"
+      "The Anti-Spam engine in AsyncOS applies insufficient protection when parsing email headers; Cisco classifies the weakness as CWE-95, improper neutralisation of directives in dynamically evaluated code. [4]",
+      "Physical and virtual Secure Email Gateway appliances with an Anti-Spam engine older than 3.13.3-118 are affected in any configuration. [4][7]",
+      "Secure Email and Web Manager and Secure Web Appliance are not affected. [4][7]",
+      "The CVSS 3.1 score is 6.5 with low confidentiality and integrity impact, yet Cisco rates the advisory Critical because several Medium weaknesses chain to root. [4][7]",
+      "The Cisco bug ID is CSCwy13840. [4]"
      ]
     },
     {
-     "h": "Argos assessment",
+     "h": "Scope: who is affected",
      "p": [
-      "Confidence: high on the flaw and fix. Argos rates it Critical despite the 6.5 score because one email can lead to root and exploitation is confirmed. Cisco has not said the three recent gateway flaws are connected. [3]"
+      "No source gives a count of exposed or compromised appliances. [5][6]",
+      "Cisco's investigation found signs of possible compromise on some devices in its own Secure Email Cloud; it says it contacted those customers, began remediation and told them to renew credentials and cryptographic material. [4][5]",
+      "The cloud service already has the fixed engine. [4][7]"
+     ]
+    },
+    {
+     "h": "A run of exploited gateway flaws",
+     "p": [
+      "In September CVE-2026-76461 (9.8), a SQL injection reached through crafted email, was exploited to run commands as root and added to the exploited list on 14 September. [6][9]",
+      "In October CVE-2026-76519 (9.8), a file write in Advanced Malware Protection, was exploited; it required File Reputation to be enabled in a mail policy and Content Scanner Tools older than 25.3.0.5525. [6][8]",
+      "One analysis counts the December flaw as the fourth root bug in about a year, starting with CVE-2025-20393 in the Spam Quarantine feature, and notes three of the four sit in code that parses outside mail. [5]",
+      "Cisco has not linked the flaws to one another or to a single campaign. [3][6]",
+      "An appliance patched for September or October still needs the December engine update, because they are different components. [4][8]"
+     ]
+    },
+    {
+     "h": "Attack chain and ATT&CK mapping",
+     "p": [
+      "The reported chain is: a crafted message reaches the gateway, the Anti-Spam engine evaluates header content, and commands run as root (T1190). [4][7]",
+      "What attackers do afterwards has not been described. [6][7]",
+      "Argos mapping of the risk Cisco describes: removal of local evidence (T1070) and theft of keys and credentials held on the appliance (T1552). These are possibilities, not observed behaviour."
+     ]
+    },
+    {
+     "h": "Actor",
+     "p": [
+      "No threat actor or group has been named. [6][7]",
+      "Whether ransomware is involved is recorded as unknown. [5]"
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "Check the engine version with antispamstatus ironport or antispamstatus multiscan. [4][6]",
+      "Run grep \"System Security\" system_logs on every cluster member. [2][4]",
+      "A suspected-compromise message means treat the box as compromised; a scan that did not complete means contact Cisco TAC; a clean result means no indicator was found. [4][7]",
+      "Because root access allows evidence to be hidden, also look in firewall and network logs for unexpected uploads from the appliance or downloads from malicious addresses. [4][5]",
+      "No network indicators or file hashes have been published. [4]",
+      "Argos suggestion: keep mail received before the update in your retention system, so headers can be searched if indicators appear later."
+     ]
+    },
+    {
+     "h": "Mitigation, and what the fix does not cover",
+     "p": [
+      "Update to Anti-Spam engine 3.13.3-118 or later; no software upgrade or restart is needed, and there is no workaround. [4][7]",
+      "Where updates are manual, run antispamupdate ironport force or antispamupdate multiscan force. [4][6]",
+      "The update does not clean an appliance that has already been taken over. [5]",
+      "For a compromised virtual appliance, preserve forensic data before upgrading or rebooting, build a new machine, rebuild the configuration and renew all credentials and keys; for physical appliances contact TAC. [4]",
+      "Restore every member of an affected cluster, because the SSH keys used between members may be exposed. [1][4]",
+      "Cisco also advises limiting internet access to the appliance, separating mail and management interfaces and sending logs to an external server. [4]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos view: a mail gateway sees message content, attachments and often directory data, so a confirmed compromise at a bank, insurer or utility should be assessed as a possible exposure of personal and confidential data, with notification clocks started by counsel. Banks that rely on a managed mail provider should ask for the engine version and the result of the compromise check."
+     ]
+    },
+    {
+     "h": "What is not known and what would change the assessment",
+     "p": [
+      "Start date of exploitation, attacker identity, victim numbers and post-compromise activity are all unpublished. [5][6]",
+      "Evidence of broad exploitation, published indicators or a named actor would change the scope of hunting."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Confidence: high on the flaw, fix and exploitation, which come from the vendor and are repeated by several publishers. Severity stays Critical despite the 6.5 score.",
+      "Outlook for 7 to 30 days: expect further detail or indicators, and expect appliances with automatic updates turned off to remain the exposed set. This is judgement."
      ]
     }
    ],
@@ -4116,11 +5350,85 @@
      "date": "9 Dec 2026",
      "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW",
      "type": "Advisory"
+    },
+    {
+     "n": 5,
+     "title": "A crafted email can run root commands on Cisco's Secure Email Gateway",
+     "pub": "HOL",
+     "date": "9 Dec 2026",
+     "url": "https://hol.org/blog/cve-2026-131530-cisco-secure-email-gateway-root",
+     "type": "Analysis"
+    },
+    {
+     "n": 6,
+     "title": "Cisco Secure Email Gateway CVE-2026-131530 exploited for root",
+     "pub": "SOCRadar",
+     "date": "10 Dec 2026",
+     "url": "https://socradar.io/blog/cisco-secure-email-gateway-cve-2026-131530-exploited/",
+     "type": "Research"
+    },
+    {
+     "n": 7,
+     "title": "Hackers exploit Cisco Secure Email Gateway flaw that can grant full root access",
+     "pub": "The Hacker News",
+     "date": "10 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html",
+     "type": "News"
+    },
+    {
+     "n": 8,
+     "title": "Cisco urges customers to patch email gateway flaw and check for compromise",
+     "pub": "Security Affairs",
+     "date": "15 Oct 2026",
+     "url": "https://securityaffairs.com/200985/security/cisco-urges-customers-to-patch-email-gateway-flaw-and-check-for-compromise.html",
+     "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "Multiple vulnerabilities in Cisco Secure Email products (MS-ISAC 2026-096)",
+     "pub": "Center for Internet Security",
+     "date": "15 Sep 2026",
+     "url": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-cisco-secure-email-products-could-allow-for-remote-code-execution_2026-096",
+     "type": "Government advisory"
     }
    ],
    "related": {
     "q": "Cisco"
-   }
+   },
+   "table": {
+    "title": "Exploited Secure Email Gateway flaws",
+    "head": [
+     "CVE",
+     "Route",
+     "CVSS",
+     "Fix",
+     "Source"
+    ],
+    "rows": [
+     [
+      "CVE-2026-76461",
+      "Crafted email, SQL injection",
+      "9.8",
+      "AsyncOS update",
+      "[9]"
+     ],
+     [
+      "CVE-2026-76519",
+      "Crafted attachment, File Reputation on",
+      "9.8",
+      "Content Scanner Tools 25.3.0.5525",
+      "[8]"
+     ],
+     [
+      "CVE-2026-131530",
+      "Crafted SMTP headers",
+      "6.5 (rated Critical)",
+      "Anti-Spam engine 3.13.3-118",
+      "[4]"
+     ]
+    ]
+   },
+   "assets": "Cisco Secure Email Gateway appliances (physical and virtual), cluster SSH keys, and mail content passing through them."
   },
   {
    "frameworks": [],
@@ -4499,6 +5807,15 @@
      ]
     },
     {
+     "h": "Diplomatic background",
+     "p": [
+      "The row unfolds while European powers seek a role in US-led negotiations on the war. [3]",
+      "Moscow has said it will talk directly to Europe only when it sees genuine intent, and rejects any NATO-like quasi-membership for Kyiv. [3]",
+      "Zelenskyy told the Telegraph that Moscow wants to destroy financial markets. [1]",
+      "Ukraine's presidential office said more than 1,000 prisoners could be exchanged by the end of that week, after a swap of 270 captives in late October. [1][2]"
+     ]
+    },
+    {
      "h": "The fabricated transcript",
      "p": [
       "The text, posted on 1 December under the name well-wisher81, came with no proof of authenticity; the account was suspended and is under investigation. [3]",
@@ -4506,7 +5823,10 @@
       "Burnham's spokesperson called it fake and noted that the government publishes records of its leaders' calls, and France summoned Russia's charge d'affaires. [3]",
       "Foreign Minister Sergei Lavrov said the Kremlin had every reason to consider it authentic, and spokesman Dmitry Peskov said Moscow was trying to identify the first publisher. [3]",
       "Other coverage reports that Peskov used the transcript to allege British and French plans for nuclear war, and that the BBC found the two leaders did not speak on the date given. [4]",
-      "None of the opened sources establishes who wrote the text. [3][4]"
+      "None of the opened sources establishes who wrote the text. [3][4]",
+      "The alleged call was dated 16 October, and its content included supposed plans to blockade Kaliningrad. [4]",
+      "Pro-Russian Telegram channels, state agencies and television spread it before Lavrov, Peskov and Foreign Ministry spokeswoman Maria Zakharova promoted it, and media outlets noted grammatical errors and unnatural Japanese in the text. [4]",
+      "Russia's Defence Ministry separately claimed Kyiv had agreed to a plan to isolate Kaliningrad using drones, offering no evidence, which a Ukrainian presidential adviser called absurd. [4]"
      ]
     },
     {
@@ -4515,7 +5835,10 @@
       "Blaise Metreweli said Russia has escalated across Europe through sabotage, assassination attempts, espionage and cyber attacks, sometimes using citizens as proxies. [5]",
       "She said Russia is dramatically increasing its misinformation budget while AI scales personalised manipulation, and cited the transcript story as an example. [5]",
       "She also warned that AI is speeding the discovery of software flaws, expects broad and complex cyber disruption and urged organisations to follow National Cyber Security Centre guidance. [5]",
-      "She noted that Russia had not managed to sway elections in Moldova, Armenia or Serbia despite covert interference. [5]"
+      "She noted that Russia had not managed to sway elections in Moldova, Armenia or Serbia despite covert interference. [5]",
+      "Metreweli described a war with an entrenched front on which Russia has taken only 0.3% of Ukrainian territory this year while facing fuel shortages and a widening deficit. [5]",
+      "She said Britain has no plan to inflict a strategic defeat on Russia and wants the war to end. [5]",
+      "On AI she named attacks on critical national infrastructure and on the cryptography underpinning the economy among the risks being tracked. [5]"
      ]
     },
     {

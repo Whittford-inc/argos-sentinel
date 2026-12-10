@@ -52,6 +52,17 @@ for w in L("world_news.json") or []:
     add("World news", w.get("h"), "%s · %s · %s" % (w.get("c", ""), w.get("j", ""), w.get("s", "")), w.get("u", ""), w.get("d", ""))
 d = L("astro_news.json")
 for i in (d or {}).get("items", []): add("Space and astronomy news", i.get("t"), i.get("s", ""), i.get("u", ""), i.get("d", ""))
+# regional places (states/provinces/counties) and local headlines
+import glob as _g
+_ap = L("admin_places.json")
+for _c, _st in ((_ap or {}).get("countries") or {}).items():
+    for _k, _p in _st.items():
+        add("Local places", _p["name"] + " (" + _c + ")", "state or province, " + str(len(_p.get("admin2", []))) + " counties or districts", "regional.html#q=" + _p["name"].replace(" ", "%20"), "")
+for _f in _g.glob("regional_news/*.json"):
+    _d = L(_f)
+    for _k, _p in ((_d or {}).get("places") or {}).items():
+        for _i in _p.get("items", [])[:60]:
+            add("Local news", _i.get("tr") or _i.get("t"), _p["name"] + " · " + (_i.get("s") or "") + (" · " + _i["t"] if _i.get("tr") else ""), _i.get("u", ""), _i.get("d", ""))
 # arXiv cs.CR research papers
 d = L("arxiv_cs_cr.json")
 for q in (d or {}).get("papers", []):

@@ -67,3 +67,14 @@ Enter any threat or topic, get a full context rundown. Feasible with a backend. 
 - Quality tiers: instant machine-drafted dossier (Llama, labelled), and "request a full-depth dossier" which queues the topic for a Claude-written story (the existing hourly stories task), saved to stories.json with the usual verification.
 - Cache dossiers by query with a timestamp; refresh when sources change.
 - Sections: summary, timeline, actors and aliases, TTPs and ATT&CK, vulnerabilities (KEV, EPSS), IOCs exactly as sourced, affected sectors and countries, local news, open questions, source ledger.
+
+## 2026-12-10: draft top-35 saved to country_top35.json (mean of three World Bank ranks). Awaiting the user's approval. Caveats: countries missing from the military top 60 got rank 61 (Egypt, Nigeria, Ethiopia have no figure in that pull, so they are not necessarily low spenders); the SIPRI site itself was not opened, the World Bank military series was used.
+
+## 2026-12-10: country list APPROVED as drafted (country_top35.json). build_admin_places.py written (GeoNames, CC BY: add credit on About page); not yet run. Next: run it on the PC, then update_regional_news.py.
+
+## 2026-12-10: update_regional_news.py written and wired into update_all.py (optional step, 40 places per run; the Desktop launcher 'Run Argos regional news.bat' runs build_admin_places then 150 places). Not yet run. regional_news/*.json is currently tracked by git: move to the data repo once it exists. Translation (Llama) and regional.html still to build.
+
+## 2026-12-10 build status
+Done: admin_places.json (985 admin1, 27184 admin2), update_regional_news.py (first 150-place pull started), update_regional_translate.py (local Llama, wired into update_all.py), regional.html (pickers + place search, in World menu). Not done: add place names to search index, second data repo and migration, Llama tags for regional items, GeoNames credit on about.html, dossiers. Not pushed.
+
+## 2026-12-10 later: added dossier.py + /api/dossier (server.py, needs restart_server.bat) + dossier.html (Dossier in nav); search index now holds place names and local headlines; About credits GeoNames and World Bank. BLOCKED: second repo could not be created from the sandbox (GitHub API 403, sessions bound to configured repo). Needs the user to create Whittford-inc/argos-sentinel-data (public, empty), then migration per the latency plan.

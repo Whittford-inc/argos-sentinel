@@ -75,7 +75,10 @@ def _ioc(q):
             if a==s:out["hits"]+= [{"feed":n,"detail":"listed"} for n in fs]
     out["lists"]=len({h["feed"] for h in out["hits"]})
     return out
-API={"/api/ioc":_ioc,"/api/news":_news,"/api/stories":_story,"/api/country-risk":_risk,"/api/coverage":lambda q:_j("coverage.json",{}),"/api/intel":lambda q:_j("intel_feeds.json",{"feeds":{},"note":"no feed run recorded"}),"/api/sources":lambda q:_j("sources_catalog.json",{})}
+def _dossier(q):
+    import dossier
+    return dossier.build((q.get("q") or [""])[0])
+API={"/api/dossier":_dossier,"/api/ioc":_ioc,"/api/news":_news,"/api/stories":_story,"/api/country-risk":_risk,"/api/coverage":lambda q:_j("coverage.json",{}),"/api/intel":lambda q:_j("intel_feeds.json",{"feeds":{},"note":"no feed run recorded"}),"/api/sources":lambda q:_j("sources_catalog.json",{})}
 TOOLS=[("search_news","Search Argos news rows by category, country, text and minimum score.","/api/news",{"category":"string","country":"string","text":"string","min_score":"integer","limit":"integer"}),
  ("get_story","List threat stories, or return one by id with its sources and timeline.","/api/stories",{"id":"string"}),
  ("country_risk","Country risk index (cyber, physical, combined, daily change, 7-day forecast).","/api/country-risk",{"country":"string","limit":"integer"}),

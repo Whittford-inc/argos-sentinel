@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Argos Sentinel · Local news</title><meta name="claude:search" content="Local news by state, province, county and district for the top 35 countries, with machine translation."><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme:dark)"><link rel="stylesheet" href="apple.css"><script>const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>location.reload())</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230A0A0F%22/%3E%3Cpath%20d%3D%22M3%2016C7%2010%2011%208%2016%208s9%202%2013%208c-4%206-8%208-13%208S7%2022%203%2016Z%22%20fill%3D%22none%22%20stroke%3D%22%23F5F7FA%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%225%22%20fill%3D%22%230A84FF%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222%22%20fill%3D%22%230A0A0F%22/%3E%3C/svg%3E"><style>
+h2.sec{font:700 22px var(--font);letter-spacing:-.02em;margin:28px 0 8px}
+section[hidden],#empty[hidden]{display:none}
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.kv b{font:700 30px/1.1 var(--font);letter-spacing:-.03em}
+.up2{color:var(--red)}.dn2{color:var(--green)}.fl{color:var(--label2)}
+.spark{width:100%;height:34px;display:block;margin-top:6px}
+.pr{height:6px;border-radius:3px;background:var(--fill);margin:8px 0 2px;position:relative}.pr i{position:absolute;top:-2px;width:10px;height:10px;border-radius:50%;background:var(--tint);margin-left:-5px}
+.gauge{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--green),var(--yellow),var(--orange),var(--red));position:relative;margin:14px 0 8px}.gauge i{position:absolute;top:-5px;width:6px;height:24px;border-radius:3px;background:var(--label);margin-left:-3px}
+.lv{font:700 34px var(--font);letter-spacing:-.03em}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 12px;border-radius:99px;background:var(--fill);color:var(--label);font:500 14px var(--font);cursor:pointer;border:0}.chip[aria-pressed=true]{background:var(--tint);color:#fff}
+#ct td,#ct th,#st td,#st th{white-space:nowrap}#ct td.n,#st td.n{white-space:normal;min-width:180px}
+#ct svg{width:110px;height:26px;display:block}
+.ev a{color:var(--label);text-decoration:none;font-weight:500}.ev a:hover{text-decoration:underline}
+</style>
+</head><body>
+<header><a class="brand" href="index.html" aria-label="Argos Sentinel home"><b><span>Arg<svg class="eyeo" viewBox="0 5 32 22" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="16" r="5.8" fill="var(--tint)"/><circle cx="16" cy="16" r="2.3" fill="var(--bg)"/></svg>s</span><em>Sentinel</em></b></a><div class="anav" id="anav"><a class="t" href="index.html">Home</a><a class="t" href="globe.html">Map</a><a class="t" href="news.html">News</a><a class="t" href="alerts.html">Alerts</a><a class="t" href="status.html">Status</a></div></header><script src="argos_nav.js"></script>
+<main><h1 style="margin:8px 0">Local news</h1><p class="m" id="sub">Loading…</p>
+<div class="f"><select id="rc" aria-label="Country"></select><select id="rs" aria-label="State or province"></select><select id="rd" aria-label="County or district"></select><input id="rq" type="search" placeholder="Search any state, province, county or district" aria-label="Search places" autocomplete="off" size="34"></div>
+<div id="rp" class="m"></div><div id="rl"></div>
+<p class="m">Headlines come from GDELT and are matched to a place by its name appearing in the headline, so a name shared by several places (for example Georgia or Washington) can bring in news from another place. Counties show only headlines that name them. Items in other languages are machine translated by a local model; the original headline is always shown and the translation can be wrong. Place names: GeoNames (CC BY 4.0).</p>
+<footer class="foot"><svg class="lg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="5.5" fill="var(--tint)"/></svg><span><b>Argos Sentinel</b> · named for Argos Panoptes, the watchman with a hundred eyes. Built from open-source signals.</span></footer>
+<script>
+const $=i=>document.getElementById(i),h=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const J=u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>null);
+let AP=null,N={},CN={};
+const CNAME={CN:"China",US:"United States",IN:"India",RU:"Russia",JP:"Japan",DE:"Germany",BR:"Brazil",GB:"United Kingdom",ID:"Indonesia",FR:"France",TR:"Turkey",IT:"Italy",MX:"Mexico",KR:"South Korea",ES:"Spain",PK:"Pakistan",SA:"Saudi Arabia",CA:"Canada",VN:"Vietnam",PL:"Poland",IR:"Iran",NG:"Nigeria",PH:"Philippines",BD:"Bangladesh",TH:"Thailand",CO:"Colombia",UA:"Ukraine",DZ:"Algeria",AU:"Australia",EG:"Egypt",NL:"Netherlands",ZA:"South Africa",AR:"Argentina",SG:"Singapore",IQ:"Iraq"};
+const opt=(v,t,sel)=>`<option value="${h(v)}"${sel?" selected":""}>${h(t)}</option>`;
+async function news(c){if(!N[c])N[c]=await J("regional_news/"+c+".json")||{places:{}};return N[c]}
+function fill(){const c=$("rc").value,A=AP[c]||{};$("rs").innerHTML=opt("","All states or provinces")+Object.keys(A).sort((a,b)=>A[a].name.localeCompare(A[b].name)).map(k=>opt(k,A[k].name)).join("");fillD()}
+function fillD(){const c=$("rc").value,s=$("rs").value;const L=s&&AP[c][s]?AP[c][s].admin2.slice().sort():[];$("rd").innerHTML=opt("","All counties or districts")+L.map(x=>opt(x,x)).join("");$("rd").disabled=!s;draw()}
+async function draw(){const c=$("rc").value,s=$("rs").value,d=$("rd").value;const F=await news(c),P=F.places||{};let rows=[];
+ (s?[s]:Object.keys(P)).forEach(k=>{const p=P[k];if(p)p.items.forEach(i=>{if(!d||(i.c||[]).includes(d))rows.push(Object.assign({pl:p.name},i))})});
+ rows.sort((a,b)=>String(b.d).localeCompare(String(a.d)));
+ const fd=x=>x?x.slice(0,4)+"-"+x.slice(4,6)+"-"+x.slice(6,8):"";
+ $("rp").textContent=rows.length+" headline"+(rows.length===1?"":"s")+" (last 30 days)"+(F.asof?" · updated "+F.asof:"")+(Object.keys(P).length?"":" · nothing collected for this country yet");
+ $("rl").innerHTML=rows.slice(0,150).map(i=>`<div class="card"><a href="${h(i.u)}" target="_blank" rel="noopener noreferrer"><b>${h(i.tr||i.t)}</b></a>${i.tr?`<div class="m">Original (${h(i.l)}): ${h(i.t)} · machine translated</div>`:""}<div class="m">${h(i.s)} · ${fd(i.d)} · ${h(i.pl)}${i.c&&i.c.length?" · mentions "+h(i.c.join(", ")):""} · may include another place with this name</div></div>`).join("")||'<div class="card m">No headlines found for this selection.</div>'}
+function find(q){q=q.trim().toLowerCase();if(q.length<3)return;for(const c in AP)for(const s in AP[c]){const p=AP[c][s];if(p.name.toLowerCase()===q||p.name.toLowerCase().startsWith(q)){$("rc").value=c;fill();$("rs").value=s;fillD();return}
+ const m=p.admin2.find(x=>x.toLowerCase().startsWith(q));if(m){$("rc").value=c;fill();$("rs").value=s;fillD();$("rd").value=m;draw();return}}}
+J("admin_places.json").then(d=>{if(!d){$("sub").textContent="No place list yet. Run build_admin_places.py.";return}AP=d.countries;
+ const cs=Object.keys(AP).sort((a,b)=>CNAME[a].localeCompare(CNAME[b]));$("rc").innerHTML=cs.map(c=>opt(c,CNAME[c],c==="US")).join("");
+ $("sub").textContent=cs.length+" countries, "+Object.values(AP).reduce((t,c)=>t+Object.keys(c).length,0).toLocaleString()+" states or provinces. Pick a place or search for one.";
+ $("rc").onchange=fill;$("rs").onchange=fillD;$("rd").onchange=draw;let t;$("rq").oninput=e=>{clearTimeout(t);t=setTimeout(()=>find(e.target.value),300)};fill();
+ const m=/[#&]q=([^&]*)/.exec(location.hash);if(m){$("rq").value=decodeURIComponent(m[1]);find($("rq").value)}});
+</script>
+</body></html>
