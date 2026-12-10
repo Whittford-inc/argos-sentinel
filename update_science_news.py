@@ -15,8 +15,6 @@ FEEDS = [
     ("Quanta Magazine", "https://api.quantamagazine.org/feed/"),
     ("ScienceDaily", "https://www.sciencedaily.com/rss/top/science.xml"),
     ("Phys.org", "https://phys.org/rss-feed/"),
-    ("ESA", "https://www.esa.int/rssfeed/TopNews"),
-    ("EurekAlert", "https://www.eurekalert.org/rss.xml"),
 ]
 try:
     if time.time() - os.path.getmtime(OUT) < 55 * 60:
@@ -55,9 +53,10 @@ for name, u in FEEDS:
         with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=25) as r:
             root = ET.fromstring(r.read())
         n = 0
-        for it in list(root.iter("item")) + list(root.iter("{http://www.w3.org/2005/Atom}entry")):
-            t = re.sub(r"\s+", " ", (it.findtext("title") or it.findtext("{http://www.w3.org/2005/Atom}title") or "")).strip()
-            l = (it.findtext("link") or "").strip()
+        R = "{http://purl.org/rss/1.0/}"      # RSS 1.0 (RDF) feeds such as Nature and Science use this namespace
+        for it in list(root.iter("item")) + list(root.iter(R + "item")) + list(root.iter("{http://www.w3.org/2005/Atom}entry")):
+            t = re.sub(r"\s+", " ", (it.findtext("title") or it.findtext(R + "title") or it.findtext("{http://www.w3.org/2005/Atom}title") or "")).strip()
+            l = (it.findtext("link") or it.findtext(R + "link") or "").strip()
             if not l:
                 a = it.find("{http://www.w3.org/2005/Atom}link"); l = (a.get("href") if a is not None else "") or ""
             d = when(it)

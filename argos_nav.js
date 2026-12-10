@@ -6,6 +6,7 @@
   if (window.__argosNav) return;
   window.__argosNav = 1;
   /* Explore-in-Data-Lab button (selection or Alt+click) */
+  try { if (!window.__argosSnd2 && !/pulse\.html$/i.test(location.pathname)) { var _q = document.createElement("script"); _q.src = "argos_sounds.js"; _q.defer = true; (document.head || document.documentElement).appendChild(_q); } } catch (e) {}
   try { var _s = document.createElement("script"); _s.src = "datalab_link.js"; _s.defer = true; (document.head || document.documentElement).appendChild(_s); } catch (e) {}
 
   /* [href, label, one-line description, extra search words] */
@@ -32,7 +33,7 @@
       ["relations.html", "Country relations", "How countries treat each other over time", "sentiment tone gdelt diplomacy"],
       ["country-risk.html", "Country risk", "Cyber and physical risk index", "score forecast"],
       ["country-news.html", "News by country", "Headlines for each country", "region"],
-      ["science.html", "Science news", "Headlines from NASA, Nature, Science, Quanta, ESA and more", "research space physics biology"],
+      ["science.html", "Science news", "Headlines from NASA, Nature, Science, Quanta and more", "research space physics biology"],
       ["regional.html", "Local news", "States, provinces, counties and districts in 35 countries", "regional state county local province district"],
       ["cities.html", "Cities", "Where a country's news comes from", "map location"],
       ["markets.html", "Markets", "Volatility, yield curve and cross-asset panels", "stocks economy stress trade exports partners"]

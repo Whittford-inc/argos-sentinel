@@ -596,4 +596,36 @@ draw(null);load();setInterval(function(){draw(cache)},600000);setInterval(load,3
  addEventListener("resize",function(){if(run)size()});
 })();
 </script>
+<a id="sstar" href="science.html" aria-label="Science news" title="Science news"><b class="tail"></b><i></i></a>
+<style>
+#sstar{position:fixed;z-index:1;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;display:block;cursor:pointer;pointer-events:auto;outline:none}
+#sstar i{position:absolute;left:13px;top:13px;width:2px;height:2px;background:#fff;opacity:.8;animation:sstw 3.7s ease-in-out infinite}
+#sstar .tail{position:absolute;left:14px;top:14px;width:90px;height:1.5px;margin-top:-.5px;transform-origin:0 50%;background:linear-gradient(90deg,rgba(255,255,255,.9),rgba(255,255,255,0));opacity:0;pointer-events:none}
+#sstar:hover i,#sstar:focus-visible i{box-shadow:0 0 6px 2px rgba(255,255,255,.55);opacity:1}
+@keyframes sstw{0%,100%{opacity:.62}50%{opacity:.95}}
+@media(prefers-reduced-motion:reduce){#sstar i{animation:none}}
+</style>
+<script>
+(function(){
+ var st=document.getElementById("sstar");if(!st)return;
+ var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,bx=0,by=0,busy=false;
+ function place(){if(busy)return;var g=window._gx,pr=document.querySelector(".right"),W=innerWidth,H=innerHeight,x,y;
+  if(g&&g[1]&&W>700){var R=g[1],gl=g[0]+R,pl=pr?pr.getBoundingClientRect().left:W-280;x=pl-gl>60?(gl+pl)/2:g[0]+R*1.12;y=(g[2]!=null?g[2]:H/2)-R*.8}
+  else{x=W-34;y=Math.round(H*.30)}
+  bx=Math.max(24,Math.min(W-24,x));by=Math.max(30,Math.min(H-60,y));st.style.transform="translate("+bx.toFixed(1)+"px,"+by.toFixed(1)+"px)"}
+ place();setInterval(place,700);addEventListener("resize",place);
+ /* every 3 minutes the star falls like a shooting star, then fades back in at its place */
+ function fall(){if(reduce||document.hidden||busy||!st.animate)return;busy=true;
+  var dx=-Math.min(300,innerWidth*.22),dy=Math.min(180,innerHeight*.17),ang=Math.atan2(dy,dx)*180/Math.PI+180,tail=st.querySelector(".tail"),dot=st.querySelector("i");
+  tail.style.transform="rotate("+ang+"deg)";
+  var X="translate("+bx+"px,"+by+"px)",Y="translate("+(bx+dx)+"px,"+(by+dy)+"px)";
+  if(window.argosSndShoot)try{window.argosSndShoot()}catch(e){}
+  tail.animate([{opacity:0},{opacity:1,offset:.12},{opacity:.9,offset:.7},{opacity:0}],{duration:1300,fill:"forwards"});
+  dot.animate([{opacity:.95},{opacity:1,offset:.7},{opacity:0}],{duration:1300,fill:"forwards"});
+  var a=st.animate([{transform:X,easing:"cubic-bezier(.5,0,.9,.6)"},{transform:Y}],{duration:1300,fill:"forwards"});
+  a.onfinish=function(){a.cancel();st.getAnimations().forEach(function(x){x.cancel()});tail.getAnimations().forEach(function(x){x.cancel()});dot.getAnimations().forEach(function(x){x.cancel()});
+   busy=false;place();st.style.opacity=0;var f=st.animate([{opacity:0},{opacity:1}],{duration:2200,delay:900,fill:"forwards"});f.onfinish=function(){f.cancel();st.style.opacity=""}}}
+ setInterval(fall,180000);window.argosStarFall=fall;
+})();
+</script>
 <script src="pulse_sound.js"></script></body></html>

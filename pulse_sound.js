@@ -138,6 +138,8 @@ function satPing(){if(!ok())return;var t=ctx.currentTime;tone("sine",1760,1740,t
 function watchSat(){
  var was=false;(function f(){var s=window._sat,v=!!(s&&s.vis&&s.al>0.5&&!document.hidden);if(v&&!was)satPing();was=v;requestAnimationFrame(f)})();
 }
+
+function shoot(){if(!ok())return;var t=ctx.currentTime;tone("sine",5200,900,t,0.9,0.05,true);tone("sine",7800,1400,t+0.02,0.7,0.02,false);nz(t,0.9,7000,1500,"bandpass",0.03,2)}
 function btn(){
  var b=document.createElement("button");b.type="button";b.id="argos-snd";
  b.style.cssText="position:fixed;left:12px;bottom:12px;z-index:2147482000;font:500 12px/1 system-ui,-apple-system,Segoe UI,sans-serif;padding:8px 12px;min-height:32px;border-radius:99px;border:1px solid rgba(128,128,128,.4);background:rgba(20,20,24,.72);color:#f5f5f7;cursor:pointer;backdrop-filter:blur(6px)";
@@ -152,6 +154,6 @@ function ui(){
 }
 function arm(){var h=function(){chime();if(played||ctx&&ctx.state==="running"){["pointerdown","keydown","touchstart"].forEach(function(e){removeEventListener(e,h,true)})}};
  ["pointerdown","keydown","touchstart"].forEach(function(e){addEventListener(e,h,true)})}
-function start(){btn();ui();extras();hookUfo();watchSat();window.argosSndAlien=alien;chime();if(!played)arm()}
+function start(){btn();ui();extras();hookUfo();watchSat();window.argosSndAlien=alien;window.argosSndShoot=shoot;chime();if(!played)arm()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
