@@ -202,3 +202,19 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   function start(){load();setInterval(load,600000);new MutationObserver(function(){if(busy)return;busy=true;setTimeout(function(){busy=false;render()},300)}).observe(document.body,{childList:true,subtree:true})}
   if(document.body)start();else document.addEventListener("DOMContentLoaded",start);
 })();
+
+/* Deep link: globe.html?layers=sat switches the satellite layer on (used by the orbiting satellite on Pulse). */
+(function(){
+var m=/[?&]layers=([^&#]*)/.exec(location.search);if(!m||!/(^|,)sat(,|$)/.test(decodeURIComponent(m[1])))return;
+var tries=0,done=false;
+function sats(){return [].filter.call(document.querySelectorAll("#globe button"),function(b){return /^Satellites \(full/i.test(b.textContent.trim())})[0]}
+function tick(){
+  if(done||++tries>80)return;
+  var b=sats();
+  if(!b){var sp=[].filter.call(document.querySelectorAll("#globe button"),function(x){return /^[▾▸]\s*Space/i.test(x.textContent.trim())})[0];if(sp&&/^▸/.test(sp.textContent.trim()))sp.click();setTimeout(tick,250);return}
+  var sp2=[].filter.call(document.querySelectorAll("#globe button"),function(x){return /^[▾▸]\s*Space\s+(\d+)\/\d+/i.test(x.textContent.trim())})[0];
+  var on=sp2&&/Space\s+[1-9]\d*\//i.test(sp2.textContent.trim());
+  if(!on)b.click();done=true;
+}
+setTimeout(tick,600);
+})();

@@ -379,6 +379,6 @@ document.head.appendChild(s)})();
 
 /* an-brand: bigger logo, and the menu truly centred (logo and an equal spacer share the free space) */
 (function(){var s=document.createElement("style");s.id="an-brand";s.textContent=
-"header .brand b{font-size:clamp(18px,2vw,25px)!important}header .brand .eyeo{width:1.1em}header[data-brand] h1{font-size:clamp(18px,2vw,25px)!important}"+
+"header .brand b{font-size:clamp(18px,2vw,25px)!important}header .brand .eyeo,header[data-brand] h1 svg{width:1.1em;margin:0 .17em 0 .03em!important}header[data-brand] h1{font-size:clamp(18px,2vw,25px)!important}"+
 "@media (min-width:900px){header>.brand,header[data-brand]>h1{flex:1 1 0;min-width:0}header>.anav{flex:0 0 auto;margin-left:0!important;margin-right:0!important;order:1}header::after{content:'';flex:1 1 0;order:2;min-width:0}}";
 document.head.appendChild(s)})();

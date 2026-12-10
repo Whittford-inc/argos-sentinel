@@ -12,6 +12,8 @@
   ".fx-in.fx-on{opacity:1;animation:fxOn .85s cubic-bezier(.2,.7,.2,1) var(--fxd,0ms) both}"+
   "@keyframes fxOn{0%{opacity:0;clip-path:inset(0 0 100% 0);filter:brightness(2.6) saturate(1.4)}38%{opacity:1;clip-path:inset(0 0 0 0);filter:brightness(1.9)}52%{opacity:.5}66%{opacity:1;filter:brightness(1.35)}100%{opacity:1;clip-path:none;filter:none}}"+
   "#fx-scan{position:fixed;left:0;right:0;top:0;height:2px;z-index:2147483000;pointer-events:none;background:linear-gradient(90deg,transparent,#64d2ff 20%,#fff 50%,#64d2ff 80%,transparent);box-shadow:0 0 22px 6px rgba(10,132,255,.55),0 0 60px 18px rgba(10,132,255,.25);opacity:0;animation:fxScan 1.25s cubic-bezier(.45,.05,.35,1) var(--fxh,1.7s) both}"+
+  "#fx-veil{position:fixed;inset:0;z-index:2147482990;pointer-events:none;-webkit-backdrop-filter:blur(16px) saturate(.8);backdrop-filter:blur(16px) saturate(.8);background:rgba(8,12,20,.18);clip-path:inset(0 0 0 0);animation:fxVeil 1.25s cubic-bezier(.45,.05,.35,1) var(--fxh,1.7s) both}"+
+  "@keyframes fxVeil{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(100% 0 0 0)}}"+
   "@keyframes fxScan{0%{opacity:1;transform:translateY(0)}92%{opacity:1}100%{opacity:0;transform:translateY(100vh)}}"+
   ".anav .an-t,.anav .an-qs{animation:fxNav .6s cubic-bezier(.2,.8,.2,1) calc(var(--fxh,1.7s) + var(--ni,0)*55ms) both}@keyframes fxNav{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}"+
   ".fx-bar{transform-origin:0 50%;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1);transition-delay:var(--fxd,0ms)}.fx-bar.fx-on{transform:scaleX(1)}"+
@@ -125,8 +127,10 @@
     var b=e.target.closest&&e.target.closest("button");if(!b)return;var r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,x=document.createElement("span");
     x.className="fx-rip";x.style.cssText="width:"+s+"px;height:"+s+"px;left:"+(e.clientX-r.left-s/2)+"px;top:"+(e.clientY-r.top-s/2)+"px";b.appendChild(x);setTimeout(function(){x.remove()},650)});
   ready(function(){
+    if(!/\/pulse\.html$/i.test(location.pathname)&&!document.getElementById("fx-veil")){var vl=document.createElement("div");vl.id="fx-veil";document.body.appendChild(vl);setTimeout(function(){vl.remove()},start+1500)}
     if(!document.getElementById("fx-scan")){var sc=document.createElement("div");sc.id="fx-scan";document.body.appendChild(sc);setTimeout(function(){sc.remove()},start+1500)}
     [].forEach.call(document.querySelectorAll(".anav .an-t,.anav .an-qs"),function(a,i){a.style.setProperty("--ni",i)});
     prep();var h=document.querySelector("main h1");if(h)h.classList.add("fx-glitch");
   });
 })();
+(function(){var q=document.createElement("script");q.src="argos_dodge.js";document.head.appendChild(q)})();

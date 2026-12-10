@@ -86,6 +86,23 @@ for fn_,key in (("intel_feeds.json","feeds"),("threat_feeds.json","feeds")):
     bad=[f.get("name",k) for k,f in (d.get(key) or {}).items() if not f.get("ok") and not f.get("needs_key")]
     if bad:A.append({"id":"feedfail-%s-%s"%(fn_[:5],dt.date.today().isoformat()),"kind":"feed","level":"medium" if len(bad)<4 else "high","title":"%d threat feed%s not updating"%(len(bad),"" if len(bad)==1 else "s"),
                      "detail":"Last fetch failed for: "+"; ".join(bad[:8])+". Earlier copies are kept and marked on the Feed scorecard.","countries":[],"t":"feed"})
+def sowhat(a):
+    k=a["kind"];c=a.get("countries") or [];lv=a["level"]
+    if k=="pair":
+        na,nb=(c+["?","?"])[:2]
+        return "News coverage of %s toward %s has turned more hostile than last month. That tells you the narrative has shifted, not that anything changed on the ground. Check the News and Map pages for %s before treating it as escalation; it matters mainly if you have people, shipping or suppliers in either country."%(na,nb,nb)
+    if k=="surge":
+        return "Conflict reporting in %s is well above its recent norm. If you have staff, travel or suppliers there, check government travel advisories today; otherwise watch whether the level holds for another day before reading anything into it."%(c[0] if c else "this country")
+    if k=="region":
+        return "Many events are clustering in one small area within hours, which usually means a single incident or offensive rather than background noise. Open the conflict map to see what is there; relevant to anyone with sites or routes nearby."
+    if k=="hazard":
+        return "A %s-level natural hazard. If you have offices, data centres or suppliers in the affected area, confirm staff safety and check for power, network and shipping disruption; the source page has the latest."%("serious" if lv=="high" else "moderate")
+    if k=="cyber":
+        return "These flaws are being exploited in real attacks now, not just theoretical. Check whether you run the named products, and patch or mitigate before the CISA due date%s."%(" (ransomware crews are using at least one, so move first on that)" if lv=="high" else "")
+    if k=="feed":
+        return "Argos is showing older data for these sources, so a quiet panel may mean 'not checked' rather than 'safe'. No action on your side; the feed scorecard shows when each last worked."
+    return "Review the detail and decide whether it touches anything you depend on."
+for _a in A:_a["sowhat"]=sowhat(_a)
 order={"high":0,"medium":1,"low":2};A.sort(key=lambda a:(order[a["level"]],a["title"]))
 tmp=P("alerts.json.tmp");json.dump(out,open(tmp,"w",encoding="utf-8"),ensure_ascii=False,separators=(",",":"));os.replace(tmp,P("alerts.json"))
 print("alerts:",len(A),"| notes:",len(out["notes"]))

@@ -11,7 +11,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}#cv{cursor:gr
 .top{position:absolute;left:24px;top:20px;display:flex;align-items:baseline;gap:14px;pointer-events:auto}
 .top h1{margin:0;font:600 19px/1 -apple-system,system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase}
 .top h1 .view{margin-left:.9em;padding-left:.9em;border-left:1px solid rgba(255,255,255,.22);color:var(--mut);font-weight:500;font-size:12px;letter-spacing:.32em}
-.top h1 .leye{width:1.25em;height:.9em;vertical-align:-.12em;margin:0 .38em 0 -.05em;overflow:visible;filter:drop-shadow(0 0 6px rgba(10,132,255,.5))}
+.top h1 .leye{width:1.25em;height:.9em;vertical-align:-.12em;margin:0 .3em 0 0;overflow:visible;filter:drop-shadow(0 0 6px rgba(10,132,255,.5))}
 .top a{color:var(--mut);text-decoration:none;font-size:12px}.top a:hover{color:var(--ink)}
 .clock{position:absolute;right:24px;top:18px;text-align:right;font-variant-numeric:tabular-nums}.clock b{display:block;font:300 34px/1 -apple-system,system-ui,sans-serif;letter-spacing:-.02em}.clock span{color:var(--mut);font-size:12px}
 .left{position:absolute;left:24px;top:64px;width:250px;display:flex;flex-direction:column;gap:10px}
@@ -63,7 +63,18 @@ body.pre .left,body.pre .right,body.pre #left2,body.pre #right2,body.pre #lay,bo
 .blinking,.right .card .k .d{animation:blink 1.5s infinite;animation-timing-function:ease-in-out}
 @media (max-height:900px){.legend{display:none}#left2{top:440px}}
 </style></head><body class="pre">
-<canvas id="gl"></canvas><canvas id="cv"></canvas><div id="tip"></div><div class="glass" id="pt" role="dialog" aria-live="polite"></div>
+<canvas id="gl"></canvas><canvas id="cv"></canvas><canvas id="satcv" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6"></canvas><div id="moon" role="button" tabindex="0" aria-label="Astronomy headlines"></div><style>#moon{pointer-events:auto!important;cursor:pointer}#moon:hover{filter:drop-shadow(0 0 16px rgba(200,215,255,.5))}
+#mnews{position:fixed;z-index:9;width:min(330px,calc(100vw - 24px));max-height:min(60vh,460px);overflow:auto;padding:12px 14px 10px;border-radius:14px;background:rgba(14,18,28,.86);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 50px rgba(0,0,0,.55);color:var(--ink,#f2f4f8);font-size:12.5px;line-height:1.4;opacity:0;transform:translateY(8px) scale(.98);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+#mnews.on{opacity:1;transform:none;pointer-events:auto}
+#mnews h3{margin:0 0 2px;font:600 11px/1.2 -apple-system,Segoe UI,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#bfe0ff}
+#mnews .ph{color:var(--mut,#98a2b3);font-size:11.5px;margin-bottom:8px}
+#mnews a{display:block;padding:7px 0;border-top:1px solid rgba(255,255,255,.09);color:inherit;text-decoration:none}
+#mnews a:hover b{color:#8fd0ff}
+#mnews a b{display:block;font-weight:600}
+#mnews a span{color:var(--mut,#98a2b3);font-size:11px}
+#mnews .cr{margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.09);color:var(--mut,#98a2b3);font-size:10.5px}</style>
+<div id="mnews" role="dialog" aria-label="Astronomy headlines"></div>
+<div id="tip"></div><div class="glass" id="pt" role="dialog" aria-live="polite"></div>
 <div class="ui" id="ui">
  <div class="top"><h1 aria-label="Argos Sentinel Pulse"><span aria-hidden="true">Arg<svg class="leye" viewBox="0 5 32 22" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><circle cx="16" cy="16" r="5.8" fill="#0A84FF"/><circle class="lp" cx="16" cy="16" r="2.3" fill="#05070b"/></svg>s Sentinel</span><span class="view" aria-hidden="true">Pulse</span></h1></div>
  <div class="pnav" id="pnav"><a href="globe.html">Map</a><a href="news.html">News</a><a href="vulns.html">Vulnerabilities</a><a href="ransomware.html">Ransomware</a><a href="conflicts.html">Conflicts</a><a href="datalab.html">Data Lab</a><a href="stories.html">Stories</a><a href="alerts.html">Alerts</a><a href="markets.html">Markets</a><a href="status.html">Status</a></div>
@@ -269,18 +280,41 @@ function drawArc(ar,time){var tc=ar.h?(ar.tone<=-5?"255,69,58":ar.tone<=-3?"255,
 function drawEye(x,y,s,open,col,sh){cx.save();cx.translate(x,y);var w=12*s,h=5.5*s*open;cx.globalAlpha=sh;cx.beginPath();cx.moveTo(-w,0);cx.quadraticCurveTo(0,-h*2,w,0);cx.quadraticCurveTo(0,h*2,-w,0);cx.closePath();cx.fillStyle="rgba(6,10,18,.88)";cx.fill();cx.strokeStyle=col;cx.lineWidth=1.2*s;cx.stroke();if(open>.3){cx.shadowColor=col;cx.shadowBlur=8*s;cx.fillStyle=col;cx.beginPath();cx.arc(0,0,Math.min(h*1.15,3.6*s),0,6.283);cx.fill();cx.shadowBlur=0;cx.fillStyle="#000";cx.beginPath();cx.arc(0,0,Math.min(h*.5,1.6*s),0,6.283);cx.fill()}cx.restore()}
 function drawEyes(time){if(!eyes.length)return;var RR=R*1.34,la=Math.sin(cur.lat*D2R),tilt=(la<0?-1:1)*Math.max(.16,Math.abs(la)),ez=Math.min(1.7,.7+.3*(R/R0)),N=eyes.length,rot=time*.00012;if(window._et0==null)window._et0=time;var te=time-window._et0;
  eyes.forEach(function(ey,i){var p=Math.max(0,Math.min(1,(te-(window.__argosBlinkMs||0)-i*85)/2800)),ee=1-Math.pow(1-p,3),inv=1-ee;ey.ee=ee;var th=i/N*6.2832+rot-inv*11,rr=RR*(1+inv*2.2),x=Math.cos(th)*rr,s=Math.sin(th);ey.sx=CX+x;ey.sy=CY+s*rr*tilt;ey.z=s;var inDisk=Math.hypot(ey.sx-CX,ey.sy-CY)<R*.985;ey.vis=!(s<0&&inDisk)});
- eyes.slice().sort(function(a,b){return a.z-b.z}).forEach(function(ey){if(!ey.vis)return;var sc=.8+.28*(ey.z+1)/2*1.0,ph=(time*.00028*(.7+(ey.i%5)*.11)+ey.i*1.7)%1,open=ey.f.ok?(ph>.955?Math.max(.08,Math.abs(ph-.9775)/.0225):1):.14;var sh=(ey.z<0?.55:1)*Math.min(1,ey.ee*1.6);if(ey.ee<=0)return;var pop=ey.ee<1?1+Math.sin(ey.ee*3.14159)*.6:1;if(ey.ee>=1&&ey.ee<1.0001){}drawEye(ey.sx,ey.sy,sc*ez*pop*(.35+.65*ey.ee)*(hover===ey?1.5:1),ey.ee<1?Math.max(open,ey.ee):open,ey.col,sh)})}
+ eyes.slice().sort(function(a,b){return a.z-b.z}).forEach(function(ey){if(!ey.vis)return;var sc=.8+.28*(ey.z+1)/2*1.0,ph=(time*.00028*(.7+(ey.i%5)*.11)+ey.i*1.7)%1,open=ey.f.ok?(ph>.955?Math.max(.08,Math.abs(ph-.9775)/.0225):1):.74+.1*Math.sin(time*.004+ey.i);var sh=(ey.z<0?.55:1)*Math.min(1,ey.ee*1.6);if(ey.ee<=0)return;var pop=ey.ee<1?1+Math.sin(ey.ee*3.14159)*.6:1;if(ey.ee>=1&&ey.ee<1.0001){}drawEye(ey.sx,ey.sy,sc*ez*pop*(.35+.65*ey.ee)*(hover===ey?1.5:1),ey.ee<1?Math.max(open,ey.ee):open,ey.col,sh)})}
 document.addEventListener('click',function(e){if(e.target.closest('a,button'))return;var g=e.target.closest&&e.target.closest('[data-href]');if(g&&g.dataset.href)location.href=g.dataset.href});
+
+window._sat={x:0,y:0,vis:false,al:0};
+function satPos(th,RS){var inc=.9,rot=-.45,c=Math.cos(th),s=Math.sin(th),ex=RS*c,ey=RS*s*Math.cos(inc),cr=Math.cos(rot),sr=Math.sin(rot);return{x:CX+ex*cr-ey*sr,y:CY+ex*sr+ey*cr,z:s*Math.sin(inc)}}
+function drawSat(time){
+ var sc2=$("satcv");if(sc2.width!==Math.round(W*DPR)||sc2.height!==Math.round(H*DPR)){sc2.width=Math.round(W*DPR);sc2.height=Math.round(H*DPR)}var cx=sc2.getContext("2d");cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);
+ var al=(window._it0==null||QS.get('still')||reduce)?1:Math.max(0,Math.min(1,(time-window._it0-(window.__argosBlinkMs||0)-Math.max(0,eyes.length-1)*85-2800-8200)/900));
+ window._sat.al=al;if(al<=0){window._sat.vis=false;return}
+ var RS=R*1.22,th=time*.00021,P=satPos(th,RS),Q=satPos(th+.01,RS),ang=Math.atan2(Q.y-P.y,Q.x-P.x);
+ var occl=function(q){return q.z<0&&Math.hypot(q.x-CX,q.y-CY)<R*.985};
+ cx.save();cx.globalAlpha=al;
+ for(var k=1;k<=46;k++){var q=satPos(th-k*.03,RS);if(occl(q))continue;cx.fillStyle="rgba(180,215,255,"+(.5*(1-k/46)).toFixed(3)+")";cx.beginPath();cx.arc(q.x,q.y,1.6*(1-k/60),0,6.2832);cx.fill()}
+ var vis=!occl(P);window._sat.x=P.x;window._sat.y=P.y;window._sat.vis=vis;
+ if(vis){
+  var sc=(.95+.25*P.z)*Math.min(1.7,.7+.3*(R/R0))*1.35,hov=window._sat.hover?1.25:1;
+  var g=cx.createRadialGradient(P.x,P.y,0,P.x,P.y,26*sc*hov);g.addColorStop(0,"rgba(120,200,255,"+(.28+.12*Math.sin(time*.004)).toFixed(3)+")");g.addColorStop(1,"rgba(120,200,255,0)");cx.fillStyle=g;cx.beginPath();cx.arc(P.x,P.y,26*sc*hov,0,6.2832);cx.fill();
+  cx.translate(P.x,P.y);cx.rotate(ang+1.5708);cx.scale(sc*hov,sc*hov);
+  var pan=function(sx){cx.save();cx.scale(sx,1);cx.fillStyle="#1f5fbf";cx.strokeStyle="#9fd0ff";cx.lineWidth=.6;cx.fillRect(5,-3.4,13,6.8);cx.strokeRect(5,-3.4,13,6.8);cx.beginPath();for(var i=1;i<4;i++){cx.moveTo(5+i*3.25,-3.4);cx.lineTo(5+i*3.25,3.4)}cx.moveTo(5,0);cx.lineTo(18,0);cx.stroke();cx.fillStyle="#cfd8e6";cx.fillRect(3,-.6,2,1.2);cx.restore()};
+  pan(1);pan(-1);
+  cx.fillStyle="#d9b24c";cx.strokeStyle="#fff2c2";cx.lineWidth=.7;cx.fillRect(-3.6,-4.4,7.2,8.8);cx.strokeRect(-3.6,-4.4,7.2,8.8);
+  cx.strokeStyle="#e8eefc";cx.lineWidth=.8;cx.beginPath();cx.moveTo(0,-4.4);cx.lineTo(0,-8);cx.stroke();cx.beginPath();cx.arc(0,-9,2.2,Math.PI,0);cx.stroke();cx.fillStyle="#ff453a";cx.beginPath();cx.arc(0,-9,.8,0,6.2832);cx.fill();
+  }
+ cx.restore();
+}
 function frame(time){
  var k=reduce?1:.055;cur.z+=(tgt.z-cur.z)*k;cur.lat+=(tgt.lat-cur.lat)*k;var dl=((tgt.lon-cur.lon+540)%360)-180;cur.lon+=dl*k;
  var dtm=Math.min(60,time-(window._lt||time));window._lt=time;if(!QS.get('still')&&!drag&&!(paused&&window._sp)){tgt.lon+=dtm*(overview?.0045:.0012)}
  if(paused&&window._li&&!window._sp&&time-window._li>25000){paused=false;overview=true;tgt.z=1;tgt.lat=18;window._li=0;lastSwitch=time}
- R=R0*cur.z;var sp=sunPos(),sv=rel(sp[0],sp[1]);
+ R=R0*cur.z;window._gx=[CX,R];var sp=sunPos(),sv=rel(sp[0],sp[1]);
  gl.uniform2f(U.uC,CX*DPR,(H-CY)*DPR);gl.uniform1f(U.uR,R*DPR);gl.uniform2f(U.uView,cur.lon*D2R,cur.lat*D2R);gl.uniform3f(U.uSunV,sv[0],sv[1],sv[2]);gl.uniform1f(U.uT,time*.001);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
  if(window._it0==null)window._it0=time;var ti=time-window._it0,TE=(window.__argosBlinkMs||0)+Math.max(0,eyes.length-1)*85+2800,intro=!(QS.get('still')||reduce),rp=function(a,d){if(!intro)return 1;var v=Math.max(0,Math.min(1,(ti-TE-a)/d));return v*v*(3-2*v)};
  var ig=rp(300,1900),lit=ig<.55?ig*(.78+.22*Math.sin(ti*.07)):ig;gl.uniform1f(U.uDark,intro?1-Math.min(1,lit):0);
  RV={arc:rp(2300,900),qk:rp(3350,800),lab:rp(4300,600),sw:rp(5050,900),gps:rp(6100,900),rw:rp(7150,1000)};
- if(!window._seq){window._seq=[['.left',2150],['.right',3200],['#right2',4150],['#left2',4900],['#lay',5950],['.legend',7000],['.focus',8000]].map(function(s){var e=document.querySelector(s[0]);if(e&&intro)e.classList.add('fxh');return{e:e,t:s[1]}});document.body.classList.remove('pre')}
+ if(!window._seq){window._seq=[['.left',2150],['.right',3200],['#right2',4150],['#left2',4900],['#lay',5950],['.legend',7000],['.focus',8000],['#moon',9000]].map(function(s){var e=document.querySelector(s[0]);if(e&&intro)e.classList.add('fxh');return{e:e,t:s[1]}});document.body.classList.remove('pre')}
  if(intro)window._seq.forEach(function(s){if(s.e&&!s.done&&ti>TE+s[1===0?0:'t']){s.done=1;s.e.classList.remove('fxh')}});
  
  cx.clearRect(0,0,W,H);
@@ -291,7 +325,7 @@ function frame(time){
  lab.forEach(function(c){if(!cen[c.iso])return;var p=PXG(cen[c.iso][0],cen[c.iso][1],0);if(p[2]<.3)return;cx.fillStyle=c.iso===focusIso?"#fff":"rgba(235,240,255,.75)";cx.fillText(c.name.replace("United States of America","United States"),p[0],p[1]+4)});cx.shadowBlur=0;
  drawLayers(time);cx.globalAlpha=1;
  if(intro&&ti>TE+250&&ti<TE+2100){var sp2=(ti-TE-250)/1850,e2=1-Math.pow(1-sp2,3);cx.save();cx.strokeStyle="rgba(100,190,255,"+(.85*(1-sp2)).toFixed(3)+")";cx.lineWidth=2+6*(1-sp2);cx.shadowColor="rgba(10,132,255,.9)";cx.shadowBlur=24;cx.beginPath();cx.arc(CX,CY,R*(.15+2.1*e2),0,6.2832);cx.stroke();cx.restore()}
- drawEyes(time);
+ drawEyes(time);drawSat(time);
  if(!paused&&focusList.length&&time-lastSwitch>(overview?6500:10500)){if(overview){nextFocus(1,1);if(!focusIso)focusTo(focusList[0],1)}else{fi++;if(fi%4===0){overview=true;tgt.z=1;tgt.lat=18}else nextFocus(1)}lastSwitch=time}
  requestAnimationFrame(frame)}
 function clock(){var d=new Date();$("clk").textContent=d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});$("clkd").textContent=d.toLocaleDateString([],{weekday:"long",month:"long",day:"numeric"})+" · "+d.toISOString().slice(11,16)+" UTC"}
@@ -346,4 +380,61 @@ var cur=location.pathname.split("/").pop();document.querySelectorAll("#pnav a").
 </script>
 <script>(function(){var p=document.querySelector(".leye .lp"),tx=0,ty=0,cx=0,cy=0,last=0,idle=0;if(!p)return;
 addEventListener("pointermove",function(e){var s=p.ownerSVGElement.getBoundingClientRect(),dx=e.clientX-(s.left+s.width/2),dy=e.clientY-(s.top+s.height/2),m=Math.hypot(dx,dy)||1,k=Math.min(1,m/160);tx=dx/m*k;ty=dy/m*k;last=performance.now()},{passive:true});
-(function f(n){if(n-last>1800&&n>idle){tx=Math.random()*2-1;ty=(Math.random()*2-1)*.8;idle=n+900+Math.random()*1700}cx+=(tx-cx)*.14;cy+=(ty-cy)*.14;p.style.transform="translate("+(cx*3.4).toFixed(2)+"px,"+(cy*1.7).toFixed(2)+"px)";requestAnimationFrame(f)})(0)})();</script></body></html>
+(function f(n){if(n-last>1800&&n>idle){tx=Math.random()*2-1;ty=(Math.random()*2-1)*.8;idle=n+900+Math.random()*1700}cx+=(tx-cx)*.14;cy+=(ty-cy)*.14;p.style.transform="translate("+(cx*3.4).toFixed(2)+"px,"+(cy*1.7).toFixed(2)+"px)";requestAnimationFrame(f)})(0)})();</script><script>
+(function(){
+  /* The orbiting satellite is clickable: it opens the Map with the full satellite layer switched on. */
+  var tip=document.getElementById("tip");
+  function hit(x,y){var s=window._sat;return !!(s&&s.vis&&s.al>.6&&Math.hypot(x-s.x,y-s.y)<24)}
+  window.addEventListener("pointermove",function(e){var on=hit(e.clientX,e.clientY);window._sat.hover=on;document.documentElement.style.cursor=on?"pointer":"";
+    if(on&&tip){tip.style.display="block";tip.style.left=Math.min(innerWidth-290,e.clientX+14)+"px";tip.style.top=(e.clientY+14)+"px";tip.style.zIndex=9;tip.innerHTML="<b>Satellite</b><br>Click to open the Map with every active satellite"}},true);
+  window.addEventListener("pointerup",function(e){if(hit(e.clientX,e.clientY)){e.stopPropagation();e.preventDefault();location.href="globe.html?layers=sat"}},true);
+  window.addEventListener("click",function(e){if(hit(e.clientX,e.clientY)){e.stopPropagation();e.preventDefault();location.href="globe.html?layers=sat"}},true);
+})();
+</script>
+<style>#moon{position:fixed;right:max(18px,3.2vw);bottom:max(64px,12vh);width:clamp(30px,4.2vw,60px);height:clamp(30px,4.2vw,60px);z-index:0;pointer-events:none;opacity:.9;transition:opacity 2.2s ease;filter:drop-shadow(0 0 12px rgba(200,215,255,.28))}#moon svg{width:100%;height:100%;display:block;overflow:visible}</style>
+<script>
+(function(){
+  /* Real current lunar phase: days since a known new moon (2000-01-06 18:14 UTC) over the mean synodic month. */
+  var SYN=29.530588853;
+  function phase(d){var age=(((d.getTime()-Date.UTC(2000,0,6,18,14))/864e5)%SYN+SYN)%SYN;return age/SYN}
+  function name(f){var n=["New moon","Waxing crescent","First quarter","Waxing gibbous","Full moon","Waning gibbous","Last quarter","Waning crescent"];return n[Math.floor(f*8+.5)%8]}
+  function draw(u){
+    var f=phase(new Date()),src="calculated";
+    if(u&&typeof u.illum==="number"&&u.phase){var l=Math.max(0,Math.min(1,u.illum/100)),a0=Math.acos(1-2*l)/(2*Math.PI);f=/^waning|last/i.test(u.phase)?1-a0:a0;src="U.S. Naval Observatory"}
+    var R=50,waxing=f<=.5,a=waxing?f:1-f,c=Math.cos(2*Math.PI*a),rx=Math.abs(c)*R,lit=(1-Math.cos(2*Math.PI*f))/2;
+    var d="M0,"+(-R)+" A"+R+","+R+" 0 0 1 0,"+R+" A"+rx.toFixed(2)+","+R+" 0 0 "+(c>=0?0:1)+" 0,"+(-R)+"Z";
+    var crat='<g fill="#0b1020" opacity=".16"><circle cx="-14" cy="-16" r="9"/><circle cx="16" cy="-4" r="6"/><circle cx="-6" cy="20" r="11"/><circle cx="24" cy="24" r="4"/><circle cx="-28" cy="6" r="5"/></g>';
+    document.getElementById("moon").innerHTML='<svg viewBox="-54 -54 108 108"><defs><clipPath id="mc"><circle r="'+R+'"/></clipPath><radialGradient id="mg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#f4f6fb"/><stop offset="1" stop-color="#c3cbdc"/></radialGradient></defs>'
+      +'<circle r="'+R+'" fill="#141a2b"/><circle r="'+R+'" fill="none" stroke="rgba(160,180,230,.18)" stroke-width="1.5"/>'
+      +'<g clip-path="url(#mc)"><g transform="'+(waxing?"":"scale(-1,1)")+'"><path d="'+d+'" fill="url(#mg)"/></g>'+crat+'</g></svg>';
+    document.getElementById("moon").title=(u&&u.phase&&src!=="calculated"?u.phase:name(f))+" \u00b7 "+Math.round((u&&src!=="calculated"?u.illum/100:lit)*100)+"% lit \u00b7 "+src;
+  }
+  var cache=null;function load(){fetch("moon.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){cache=(j&&j.asof&&Date.now()-Date.parse(j.asof)<72*36e5)?j:null;draw(cache)}).catch(function(){draw(null)})}
+  
+  /* Park the moon in the open sky between the globe and the right-hand panels, low on the page; if that gap is too narrow it tucks into the corner. */
+  function place(){var m=document.getElementById("moon"),pr=document.querySelector(".right"),w=m.offsetWidth||40;
+    var g=window._gx,gl=g?g[0]+g[1]:innerWidth*.62,pl=pr?pr.getBoundingClientRect().left:innerWidth-280,gap=pl-gl;
+    var ft=document.querySelector(".foot");
+    if(gap>w*1.6){m.style.right="auto";m.style.left=Math.round(gl+(gap-w)/2)+"px";m.style.bottom=Math.max(70,Math.round(innerHeight*.2))+"px";m.style.zIndex="0";if(ft)ft.style.right=""}
+    else{m.style.left="auto";m.style.right="20px";m.style.bottom="14px";m.style.zIndex="3";if(ft)ft.style.right=(w+38)+"px"}}
+  place();setInterval(place,700);addEventListener("resize",place);
+
+  /* Click the moon for astronomy headlines (NASA Science, EarthSky; headline and link only). */
+  var mn=document.getElementById("mnews"),moon=document.getElementById("moon"),news=null;
+  function ago(s){var m=Math.max(0,(Date.now()-Date.parse(s))/6e4);return m<90?Math.round(m)+" min ago":m<2880?Math.round(m/60)+" h ago":Math.round(m/1440)+" days ago"}
+  function esc2(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function paint(){var t=moon.title||"Moon",rows=(news&&news.items||[]).slice(0,8).map(function(x){return '<a href="'+esc2(x.u)+'" target="_blank" rel="noopener noreferrer"><b>'+esc2(x.t)+'</b><span>'+esc2(x.s)+" \u00b7 "+ago(x.d)+"</span></a>"}).join("");
+    mn.innerHTML="<h3>Astronomy news</h3><div class=\"ph\">"+esc2(t.replace(/ \u00b7 U\.S\. Naval Observatory$/,""))+"</div>"+(rows||'<div class="ph">No headlines yet. They refresh with the hourly update.</div>')+'<div class="cr">Headlines link to NASA Science and EarthSky. Moon phase: U.S. Naval Observatory.</div>'}
+  function pos(){var r=moon.getBoundingClientRect(),w=Math.min(330,innerWidth-24),x=Math.min(innerWidth-w-12,Math.max(12,r.left+r.width/2-w/2));mn.style.left=x+"px";mn.style.bottom=Math.max(12,innerHeight-r.top+12)+"px"}
+  function openN(){paint();pos();mn.classList.add("on")}
+  function closeN(){mn.classList.remove("on")}
+  moon.addEventListener("click",function(e){e.stopPropagation();mn.classList.contains("on")?closeN():openN()});
+  moon.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();moon.click()}});
+  document.addEventListener("click",function(e){if(mn.classList.contains("on")&&!mn.contains(e.target)&&e.target!==moon)closeN()},true);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeN()});
+  function loadNews(){fetch("astro_news.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){news=j;if(mn.classList.contains("on"))paint()}).catch(function(){})}
+  loadNews();setInterval(loadNews,1800000);
+draw(null);load();setInterval(function(){draw(cache)},600000);setInterval(load,3600000);
+})();
+</script>
+<script src="argos_dodge.js"></script></body></html>

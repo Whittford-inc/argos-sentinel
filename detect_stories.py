@@ -9,12 +9,13 @@ def load(f, d=None):
     try: return json.load(open(P(f), encoding="utf-8"))
     except Exception: return d
 stories = (load("stories.json", {}) or {}).get("stories", [])
+COVERS = {c for s in stories for c in s.get("covers", [])}
 corpus = " ".join((s.get("title", "") + " " + " ".join(s.get("takeaways", [])) + " " + json.dumps(s.get("sections", ""))) for s in stories).lower()
 def covered(*terms):
     return any(t and len(t) > 3 and t.lower() in corpus for t in terms)
 C = []
 def add(i, kind, sev, title, summary, facts, link, terms=()):
-    C.append({"id": i, "kind": kind, "severity": sev, "title": title, "summary": summary, "facts": facts[:5], "link": link, "covered": covered(*terms)})
+    C.append({"id": i, "kind": kind, "severity": sev, "title": title, "summary": summary, "facts": facts[:5], "link": link, "covered": (i in COVERS) or covered(*terms)})
 # 1) KEV clusters: vendor with 2+ additions in 3 days, or any addition with known ransomware use
 kev = (load("kev.json", {}) or {}).get("vulnerabilities", [])
 cut = (TODAY - dt.timedelta(days=3)).isoformat(); rec = [x for x in kev if x.get("dateAdded", "") >= cut]
