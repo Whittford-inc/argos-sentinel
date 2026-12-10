@@ -2,6 +2,1922 @@
  "updated": "2026-12-10",
  "stories": [
   {
+   "id": "ibc-bank-social-engineering-cloud-extortion",
+   "title": "International Bancshares: caller posing as staff leads to theft of bank customer data and an extortion demand",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Financial services",
+   "updated": "2026-12-10",
+   "started": "2026-11-25",
+   "takeaways": [
+    "International Bancshares, parent of Texas-based International Bank of Commerce, told the SEC that an actor impersonating company personnel gained access to bank records in an offsite cloud account. [1][2]",
+    "Data taken includes names, addresses, account numbers, Social Security numbers and government ID numbers; the number of people affected is not disclosed. [1][2][4]",
+    "The company learned of the theft when the actor contacted it on 26 November demanding money to keep the data private. [1][2]",
+    "It says no customer funds were accessed and core operating systems and operations were not affected. [1][3]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1656",
+     "label": "Impersonation",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1530",
+     "label": "Data from Cloud Storage",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1657",
+     "label": "Financial Theft (extortion)",
+     "note": "Argos mapping."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-11-25",
+     "t": "Unauthorised access begins",
+     "x": "On or about this date; data taken over this and the next day. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-11-26",
+     "t": "Extortion contact",
+     "x": "The actor claims to hold customer data and demands money. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Incident judged material",
+     "x": "Determination under US securities rules. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Form 8-K Item 1.05 filed",
+     "x": "Filing date as reported. [3][6]",
+     "s": [
+      3,
+      6
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Press coverage",
+     "x": "No lawsuit found on the public record that day by one tracker. [2][6]",
+     "s": [
+      2,
+      6
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "International Bancshares Corporation, the holding company for International Bank of Commerce, reported a cybersecurity incident to the Securities and Exchange Commission under the item reserved for material incidents. [1][3][4]",
+      "An actor used social engineering, impersonating company personnel in contact with an employee, to reach bank and customer information. [1][2]",
+      "The records were in an offsite cloud account, and data was taken on or about 25 and 26 November. [1][2]",
+      "The bank found out when the actor made contact on 26 November, claimed to hold the data and demanded payment to keep it private. [1][2]",
+      "Argos view: this is the pattern of data-only extortion. No encryption is reported, backups would not have helped, and the control that failed was identity verification between people."
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "The filing attributes the access to the actor's social engineering; it does not name the communication channel, the cloud provider or what the employee was induced to do. [1][4]",
+      "One account of the filing says the cloud account had no active external use (single source). [3]",
+      "No software vulnerability is mentioned. [1][4]",
+      "Argos view: a dormant or backup cloud store holding Social Security numbers is a common blind spot, because it may sit outside the monitoring applied to production banking systems."
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "Exposed data includes customer names, account numbers, addresses, Social Security numbers and government identification numbers, and the review is continuing. [1][2][3]",
+      "No count of affected customers has been published. [2][4]",
+      "The group is described as operating 165 facilities and 245 ATMs in about 75 communities in Texas and Oklahoma (single source); that is the size of the franchise, not the number affected. [4]",
+      "The company says no customer funds were accessed or put at risk, core operating systems were not involved and operations were unaffected. [1][4]"
+     ]
+    },
+    {
+     "h": "Attack chain",
+     "p": [
+      "1. The actor contacts an employee while posing as company staff (T1656, Argos mapping). [1]",
+      "2. That contact yields access to records in an offsite cloud account. [1][2]",
+      "3. Data is copied out over about two days (T1530, Argos mapping). [1]",
+      "4. The actor contacts the company with a payment demand (T1657, Argos mapping). [1][2]",
+      "No malware, persistence or lateral movement is described. [1][4]"
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "No group had claimed responsibility, and the company has not named a suspect. [2][4]",
+      "The filing does not say whether any payment was made. [4][6]",
+      "Argos view: impersonation followed by cloud data theft and a private demand resembles methods used by several extortion crews this year. Argos does not attribute it to any of them."
+     ]
+    },
+    {
+     "h": "Indicators and detection",
+     "p": [
+      "No IP addresses, domains, hashes or other technical indicators have been published. [4]",
+      "A commercial rule vendor suggests, as a hypothesis the filing does not confirm, correlating a new multi-factor or device registration with a burst of 25 or more SharePoint or OneDrive downloads by the same user within four hours; it warns of false positives from new starters and phone replacements (single source). [4]",
+      "Argos hunting suggestions: review help-desk and password or MFA reset tickets that preceded large downloads, sign-ins to rarely used storage accounts from new locations, and any inbound call or message in which someone claimed to be IT or a colleague and asked for access."
+     ]
+    },
+    {
+     "h": "Mitigation and what it does not cover",
+     "p": [
+      "The company activated its incident response plan, hired outside security experts and counsel, notified federal law enforcement and believes the actor no longer has access by the same route. [1][3]",
+      "Removing access does not recover the copied data. [1]",
+      "Suggested controls from published analysis include out-of-band verification of access or reset requests, phishing-resistant MFA, conditional access, least privilege, data loss prevention and keeping fewer Social Security numbers in cloud systems. [4]",
+      "Argos view: MFA alone does not stop an employee being talked into approving or granting access. Require a call-back to a known number and a second approver for any access grant to stores holding customer identity data."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "The company judged the incident material on 2 December but does not expect a material effect on its financial condition or results, while noting legal, financial and reputational risks. [1]",
+      "It says it will notify regulators and affected individuals as required. [1][3]",
+      "As of 9 December one tracker found no lawsuit, settlement or claim process on the public record, without checking state courts (single source). [6]",
+      "Argos view: US banks should expect questions on the interagency 36-hour notification rule, the Gramm-Leach-Bliley safeguards guidance and state breach laws. The sources do not say what has been filed with banking regulators.",
+      "Argos view: account numbers combined with identity numbers raise the risk of account takeover and new-account fraud; heighten verification for affected customers rather than relying on knowledge questions."
+     ]
+    },
+    {
+     "h": "Conflicting accounts",
+     "p": [
+      "Dates differ by label: the report is dated 2 December, the day of the materiality decision, while it was signed or filed on 8 December. [3][4][5]",
+      "No substantive disagreement on the facts of the intrusion was found; the outlets all draw on the same filing. [2][3][4]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "The number affected, the cloud service, the impersonation channel, the actor, the size of the demand and whether data has been published are all undisclosed. [1][2][4]",
+      "Argos view: a state attorney general notification with a victim count, a leak site listing or an amended filing would change the assessment."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos assessment: High and Developing. Confidence is high on what the company filed and low on scale.",
+      "High because identity and account numbers of bank customers were taken and used for extortion, though there is no sign of fund loss or operational disruption.",
+      "Outlook for 7 to 30 days (Argos): expect customer and state notifications, possible litigation, and a leak site posting if the demand is refused. Other regional banks should expect similar impersonation attempts."
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Require call-back verification and a second approver for access or reset requests touching customer data stores",
+     "owner": "Identity lead",
+     "when": "within 1 week",
+     "invest": "low",
+     "risk": "Impersonation of staff",
+     "metric": "Procedure live and tested with a drill",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Find offsite or dormant cloud accounts holding customer identity numbers; remove data or bring them under monitoring",
+     "owner": "Cloud security lead",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Unmonitored data store",
+     "metric": "Every store has an owner, logging and a retention date",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Alert on bulk downloads following new MFA or device registration, tuned to local baseline",
+     "owner": "Detection engineer",
+     "when": "within 2 weeks",
+     "invest": "low",
+     "risk": "Silent exfiltration",
+     "metric": "Test case raises an alert",
+     "src": [
+      4
+     ]
+    }
+   ],
+   "assets": "Cloud storage holding customer records, employee identity and help-desk processes, customer account and identity data.",
+   "gaps": [
+    "Victim count, actor and cloud platform are undisclosed. [2][4]",
+    "No technical indicators are published. [4]"
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Form 8-K, International Bancshares Corporation (Item 1.05)",
+     "pub": "SEC EDGAR",
+     "date": "Dec 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/315709/000110465926135614/iboc-20261202x8k.htm",
+     "type": "Regulatory filing"
+    },
+    {
+     "n": 2,
+     "title": "International Bank of Commerce says hackers stole customer data before extortion threat",
+     "pub": "The Record",
+     "date": "9 Dec 2026",
+     "url": "https://therecord.media/texas-bank-cyberattack-ransomware",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "IBC Bank parent discloses social-engineering cloud breach and extortion demand",
+     "pub": "MLQ",
+     "date": "Dec 2026",
+     "url": "https://mlq.ai/news/ibc-bank-parent-international-bancshares-discloses-social-engineering-cloud-breach-and-extortion-demand/",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "TL-2026-7814: IBC customer data theft and extortion",
+     "pub": "Threadlinqs",
+     "date": "9 Dec 2026",
+     "url": "https://intel.threadlinqs.com/threat/TL-2026-7814",
+     "type": "Analysis"
+    },
+    {
+     "n": 5,
+     "title": "International Bancshares breach: what the 8-K disclosed",
+     "pub": "Market Intel Labs",
+     "date": "Dec 2026",
+     "url": "https://marketintellabs.com/research/international-bancshares-breach-8k-customer-data",
+     "type": "Analysis"
+    },
+    {
+     "n": 6,
+     "title": "International Bancshares data breach: status",
+     "pub": "Settlement Insight",
+     "date": "9 Dec 2026",
+     "url": "https://settlementinsight.com/international-bancshares-data-breach-lawsuit",
+     "type": "Tracker"
+    }
+   ],
+   "related": {
+    "q": "International Bank of Commerce"
+   }
+  },
+  {
+   "id": "munich-re-ergo-meag-cyberattacks-2026-12",
+   "title": "Munich Re takes every internet-facing system offline after attacks on group companies",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Financial services",
+   "updated": "2026-12-10",
+   "started": "2026-12-04",
+   "takeaways": [
+    "Munich Re says it detected cyber attacks on several group entities and, as a precaution, took all internet-facing systems offline worldwide, affecting Munich Re, ERGO and MEAG. [1][3]",
+    "A staged restart began on 7 December; some online services at ERGO and its health insurer DKV were still unavailable on 9 December. [1][6]",
+    "The attack method, the entry point, the perpetrator and any data theft are all undisclosed, and no group had claimed it as of 9 December. [3][4][5]",
+    "Bavarian cybercrime prosecutors and state criminal police are investigating. [4][5][6]"
+   ],
+   "frameworks": [
+    {
+     "name": "NIST CSF 2.0",
+     "id": "RS.MI",
+     "label": "Incident Mitigation",
+     "note": "Argos mapping of the group-wide disconnection. No ATT&CK technique can be mapped because no method has been disclosed."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-12-04",
+     "t": "ERGO website shows a maintenance notice",
+     "x": "DKV's site was down the next day. Single source. [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Group statement and controlled restart",
+     "x": "Munich Re discloses attacks detected the previous week. [1][3]",
+     "s": [
+      1,
+      3
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Spokespeople describe continuing operations",
+     "x": "Online sales restricted; other channels working. [2][3]",
+     "s": [
+      2,
+      3
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Some ERGO and DKV services still down",
+     "x": "No restoration timetable given. [6]",
+     "s": [
+      6
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "Munich Re, the world's largest reinsurer and a large seller of cyber insurance, said on 7 December that it had detected and managed cyber attacks on several group entities the previous week. [1][4]",
+      "As a precaution it took all of its internet-facing systems offline worldwide, which affected Munich Re, its primary insurer ERGO and its asset manager MEAG. [1][2][3]",
+      "On the same day it began a controlled restart, bringing services back in order of business importance, and warned that full recovery may take considerable time. [1][3]",
+      "Argos view: a deliberate group-wide disconnection is a severe containment step. It suggests the company could not at first rule out spread between entities, though it has not said so."
+     ]
+    },
+    {
+     "h": "Background and cause",
+     "p": [
+      "The company has not described the attack type, how attackers got in or which entities were actually targeted. [3][5][6]",
+      "It has not described the incident as ransomware, and no ransom demand has been reported. [5][6]",
+      "One outlet notes that Munich Re has not established that every disconnected system was compromised, so the list of offline services should not be read as the list of breached ones. [6]",
+      "No vulnerability has been linked to the incident in any source read; Argos does not connect it to the December wave of edge and web server flaws without evidence. [3][6]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "ERGO's online sales were restricted while its other sales channels kept working, and a spokesperson said operations were generally continuing across all markets. [2][5]",
+      "An ERGO spokesperson said online services were offline but telephone and email were working. [3][5]",
+      "On 8 December the ERGO and DKV sites still showed maintenance pages and MEAG's site did not load (single source). [5]",
+      "The group has about 44,000 employees in more than 50 countries and reported insurance revenue of 60.4 billion euros last year (single source). [5]",
+      "No number of affected customers or clients has been given. [3][6]"
+     ]
+    },
+    {
+     "h": "Attack chain",
+     "p": [
+      "No attack chain can be reconstructed: no initial access, tooling, lateral movement or exfiltration has been published. [3][5][6]",
+      "The only confirmed sequence is detection of attacks on several entities, group-wide disconnection of internet-facing systems, and a phased restart. [1][3]"
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "Munich Re has not identified a perpetrator. [3]",
+      "No ransomware or extortion group had claimed the attack as of 9 December. [3][5][6]",
+      "One report says there is no indication the attacks were motivated by the company's cyber insurance business, while noting that insurers are often seen as attractive targets for the client information they hold. [4]"
+     ]
+    },
+    {
+     "h": "Data exposure",
+     "p": [
+      "The company has confirmed no data theft. [3][6]",
+      "It told the German press agency it was still investigating whether data was stolen, and Bloomberg reporting says it is evaluating whether client data was accessed. [2][3][4]",
+      "Argos view: until a forensic finding is published, cedents, brokers and policyholders should treat data exposure as unknown, which is different from ruled out."
+     ]
+    },
+    {
+     "h": "Indicators and detection",
+     "p": [
+      "No indicators of compromise have been published. [1][3]",
+      "Argos suggestion for connected firms: review logs for the week of 30 November onwards for unusual traffic or sign-ins involving Munich Re, ERGO or MEAG accounts and integrations, and watch for phishing that uses the outage as a pretext. This is precautionary and not based on any reported spread."
+     ]
+    },
+    {
+     "h": "Mitigation and what it does not cover",
+     "p": [
+      "The company's measures are disconnection, a prioritised restart, investigation and contact with the authorities. [1]",
+      "Restoring services does not answer whether data left the network. [2][4]",
+      "Argos view: counterparties should ask for written confirmation of which interfaces are back, whether credentials or certificates used for system-to-system exchange have been rotated, and when a data finding is expected."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "The Central Office for Cybercrime Bavaria and the Bavarian State Criminal Police are investigating. [5][6]",
+      "Asked whether it had notified Germany's financial regulator, a spokesperson said it was too early to say more (single source). [4]",
+      "Munich Re shares rose 0.4% on 8 December, a third straight day of gains (single source). [2]",
+      "Argos view: as an EU insurance group, Munich Re is likely within the incident reporting duties of the Digital Operational Resilience Act and, if personal data is involved, the GDPR. The company has not said what it has filed.",
+      "Argos view: financial firms should treat this as a live test of third-party concentration risk. Check which processes depend on a Munich Re, ERGO or MEAG portal or feed, particularly renewals around 1 January, claims advices, bordereaux and asset management reporting, and agree manual fallbacks."
+     ]
+    },
+    {
+     "h": "Related context",
+     "p": [
+      "Insurance Journal places the incident within a wider run of disruptive attacks that week, including on Standard Chartered's online banking and Woolworths' online shopping. [2]",
+      "Argos view: nothing published links those events to each other or to Munich Re."
+     ]
+    },
+    {
+     "h": "Conflicting accounts",
+     "p": [
+      "The company's English statement says it detected and managed the attacks, which does not say they are fully eradicated, while the same statement warns that recovery may take considerable time. [1]",
+      "Dates of onset differ in precision: the company says only last week, while website maintenance notices were seen from 4 December. [1][5]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "Method, actor, targeted entities, data impact, financial loss and a full restoration date are all unpublished. [3][5][6]",
+      "Argos view: a leak site claim, a regulator filing or a company update naming ransomware or data theft would change the assessment."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos assessment: High and Developing. Confidence is high that an attack and group-wide disconnection happened, and low on cause and impact.",
+      "High because of the systemic role of a large reinsurer in insurance markets, even though business is reported to be continuing.",
+      "Outlook for 7 to 30 days (Argos): expect staged service restoration and a cautious update on data. If an extortion group is behind it, a public claim could follow within weeks. Renewal season raises both the operational pressure and the phishing risk."
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "List dependencies on Munich Re, ERGO and MEAG portals, feeds and integrations and set manual fallbacks",
+     "owner": "Third-party risk lead",
+     "when": "within 48 h",
+     "invest": "hours",
+     "risk": "Missed renewal or claims processing",
+     "metric": "Each dependency has an owner and fallback",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Warn finance and underwriting staff about phishing and payment-change requests that cite the outage",
+     "owner": "Security awareness lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Payment fraud",
+     "metric": "Advisory sent; call-back checks in place",
+     "src": [
+      3
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Request written status on interface restoration, credential rotation and data findings",
+     "owner": "Vendor manager",
+     "when": "within 1 week",
+     "invest": "low",
+     "risk": "Reconnecting before it is safe",
+     "metric": "Response on file before re-enabling links",
+     "src": [
+      1,
+      2
+     ]
+    }
+   ],
+   "assets": "Reinsurance, primary insurance and asset management relationships and system-to-system connections with Munich Re, ERGO (including DKV) and MEAG.",
+   "gaps": [
+    "No method, actor or indicators have been disclosed. [3]",
+    "Data theft is neither confirmed nor ruled out. [2][3]"
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Statement, 7 December 2026",
+     "pub": "Munich Re",
+     "date": "7 Dec 2026",
+     "url": "https://www.munichre.com/en/company/media-relations/statements/2026/statement-2026-12-07.html",
+     "type": "Company"
+    },
+    {
+     "n": 2,
+     "title": "Munich Re took systems offline last week after cyberattacks",
+     "pub": "Insurance Journal (Bloomberg)",
+     "date": "8 Dec 2026",
+     "url": "https://www.insurancejournal.com/news/international/2026/12/08/894855.htm",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Cyberattacks hit several Munich Re Group companies",
+     "pub": "SecurityWeek",
+     "date": "9 Dec 2026",
+     "url": "https://www.securityweek.com/cyberattacks-hit-several-munich-re-group-companies/",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "Munich Re takes systems offline after cyberattacks",
+     "pub": "The Record",
+     "date": "Dec 2026",
+     "url": "https://therecord.media/munich-re-cyber-insurance-offline",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "Munich Re cyberattack takes group systems offline worldwide",
+     "pub": "BreachNews",
+     "date": "8 Dec 2026",
+     "url": "https://breachnews.com/cyber-attacks/munich-re-cyberattack-systems-offline/",
+     "type": "News"
+    },
+    {
+     "n": 6,
+     "title": "Munich Re cyberattacks force global shutdown at ERGO and MEAG",
+     "pub": "Beinsure",
+     "date": "9 Dec 2026",
+     "url": "https://beinsure.com/news/munich-re-cyberattacks-force-global-shutdown-at-ergo-and-meag/",
+     "type": "News"
+    }
+   ],
+   "related": {
+    "q": "Munich Re"
+   }
+  },
+  {
+   "id": "caspian-raven-energy-defence-mail-espionage",
+   "title": "Caspian Raven: mailbox espionage against energy and defence targets from Kazakhstan to Türkiye",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "State-linked espionage",
+   "updated": "2026-12-10",
+   "started": "2026-04",
+   "takeaways": [
+    "Check Point Research says an actor it calls Caspian Raven touched 36 targets or systems between April and early November 2026 in energy, defence, government and aviation. [1][2]",
+    "Confirmed data theft is limited to two cases in Kazakhstan; compromise without proven theft was seen in Uzbekistan and Armenia. [2][3]",
+    "Access relies on password spraying, internet-facing VPN and Outlook Web Access servers and a macro document, then ordinary tools such as Plink and Cloudflare Tunnel. [1][2]",
+    "Check Point assesses the actor as likely state-aligned and finds overlap with TAG-110, but says this does not by itself establish APT28 or GRU involvement. [1][2]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1566.001",
+     "label": "Spearphishing Attachment",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1137.001",
+     "label": "Office Template Macros",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1110.003",
+     "label": "Password Spraying",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1572",
+     "label": "Protocol Tunneling",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1550.002",
+     "label": "Pass the Hash",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1114.002",
+     "label": "Remote Email Collection",
+     "note": "Argos mapping."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2025-05",
+     "t": "Related tradecraft published",
+     "x": "Recorded Future describes TAG-110's startup-folder Word templates against Tajikistan; background, not this campaign. Single source. [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2026-04",
+     "t": "Earliest activity tracked",
+     "x": "Check Point traces the campaign to April. [1][4]",
+     "s": [
+      1,
+      4
+     ]
+    },
+    {
+     "d": "2026-08-26",
+     "t": "Kyiv IP camera probed",
+     "x": "A server linked to the campaign probes a camera; no compromise confirmed. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-10-14",
+     "t": "Activity on a workstation in Uzbekistan",
+     "x": "Tunnel tooling observed. Single source. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-11",
+     "t": "Last activity seen",
+     "x": "Nothing after early November, which Check Point says does not show the actor has stopped. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Check Point publishes",
+     "x": "Research report and summary released. [1][2][3]",
+     "s": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "On 9 December Check Point Research described an espionage campaign it names Caspian Raven, aimed at government, energy, defence and aviation organisations in Kazakhstan, Uzbekistan, Armenia, Azerbaijan, Georgia and Türkiye. [1][2][3]",
+      "Kazakhstan and Uzbekistan are the core of the targeting, and gas and mining companies stand out. [1][4]",
+      "Check Point notes that the two countries together produced about 45% of the world's mined uranium in 2024. [2]",
+      "It assesses the main goal as collecting email from Microsoft Exchange mailboxes, which could expose energy contracts, export plans and defence communications. [1][2]",
+      "Argos view: the readers most exposed are firms with operations, joint ventures, suppliers or lenders tied to Caspian energy and mining, because a stolen partner mailbox gives away their correspondence and a trusted address to phish from."
+     ]
+    },
+    {
+     "h": "Background and preconditions",
+     "p": [
+      "The campaign does not depend on a named software vulnerability; Check Point lists no CVE as used. [1]",
+      "It targets internet-facing Fortinet FortiGate firewalls, SSL VPN gateways and Outlook Web Access servers, and mentions a June 2026 wave of FortiGate credential compromises known as FortiBleed as context. [1]",
+      "The phishing route needs a user to enable a macro; the affected computers ran a July 2021 Office 16.0 build that predates Microsoft's 2022 default block on macros in internet documents. [1][4]",
+      "The lure poses as the training institute of Uzbekistan's Ministry of Justice. [1]",
+      "Argos view: the preconditions are weak passwords, exposed sign-in portals, old Office builds and on-premises Exchange. All four are fixable without any new product."
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "Between April and early November 2026 Check Point counted 36 targets or systems; this is a count of targeting, not of confirmed breaches. [2][3][4]",
+      "Data exfiltration was confirmed in two cases in Kazakhstan, and the type of data was not established in public reporting. [2][3]",
+      "In Uzbekistan three machines on one network were compromised, and in Armenia one computer; theft was not established in either. [2][3]",
+      "Reconnaissance or probing also reached a power market operator's VPN in Pakistan, account discovery at a defence organisation's Microsoft 365 in Bangladesh and a government VPN in Bhutan, with no confirmed access. [1][2]",
+      "Check Point also lists India, Saudi Arabia, Poland and the United States as unconfirmed and possibly opportunistic (single source). [1]"
+     ]
+    },
+    {
+     "h": "Attack chain",
+     "p": [
+      "1. Entry by password spraying against Outlook Web Access and Microsoft 365 with the open-source Omnispray tool, activity against VPN and firewall appliances, or a spear-phishing Word document. [1][3]",
+      "2. The enabled macro saves a copy of the document into Word's startup folder so it runs at every launch. [1][4]",
+      "3. The macro generates 96 news-style hostnames, tries them in turn and sends computer name, user name, screen resolution, language, OS version and processor count. [1]",
+      "4. A server reply beginning with the marker @--@ is treated as VBA code to run, letting the operator choose the next stage. [1]",
+      "5. Word launches a command shell that writes Plink to C:\\ProgramData and opens a reverse SSH tunnel over port 443. [1][4]",
+      "6. The operator probes neighbouring hosts over SMB and installs cloudflared as a Windows service for durable access. [1][3][4]",
+      "7. A custom Python script signs in to Exchange Web Services with stolen NT hashes and saves mail from Inbox, Sent, Drafts, Trash and Junk as .eml files. [1][4]",
+      "8. Compromised accounts are likely reused to phish contacts who already trust the sender. [1][2][4]"
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "Check Point calls the actor likely state-aligned. [1][2]",
+      "Hosting evidence points to a Russian-speaking operator, and activity fits weekday working hours at UTC+3. [1][2][4]",
+      "The macro persistence and server-reply logic resemble Word templates that Recorded Future attributed to TAG-110. [1][2]",
+      "Recorded Future's 2025 research on TAG-110 described macro-enabled Word templates placed in the Word startup folder against Tajik government, education and research bodies, with further code able to arrive in server responses, as relayed by The Hacker News. [5]",
+      "TAG-110 overlaps with UAC-0063, which CERT-UA links to APT28 with medium confidence; Check Point says the similarities do not independently establish APT28 or GRU involvement. [2][4]",
+      "Connections routed through up to three rented servers, and some came from Starlink addresses geolocated to Bulgaria, which does not fix the operator's location. [1][2][4]",
+      "Argos view: treat the Russia link as plausible with low to moderate confidence. It rests on overlaps and working-pattern evidence from one vendor's investigation."
+     ]
+    },
+    {
+     "h": "Indicators and detection",
+     "p": [
+      "Check Point publishes the IP addresses, domain and file hashes listed in this story's indicator set; the Plink and cloudflared files it lists are legitimate software, so they are left out of the block list. [1]",
+      "Behaviours it highlights are winword.exe spawning cmd.exe to start Plink, and cloudflared installed as a service on a workstation. [1]",
+      "Further details it reports include remote forward ports 10001 (Uzbekistan) and 10000 (Armenia), the SSH user name kfasd and a temporary file C:\\ProgramData\\temp\\vklkycnz.txt (single source). [1]",
+      "Argos hunting suggestions, to validate locally: new files in Word startup folders; Office processes writing executables; SSH to port 443 from non-browser processes; bursts of failed sign-ins across many accounts on OWA; and bulk Exchange Web Services downloads using NTLM from unfamiliar hosts."
+     ]
+    },
+    {
+     "h": "Mitigation and what it does not cover",
+     "p": [
+      "Check Point recommends stronger authentication on internet-facing services, monitoring for unusual mailbox activity and investigating unauthorised remote access tools and unexpected outbound connections. [2]",
+      "Argos view: require multi-factor authentication on VPN and mail, disable legacy authentication paths to Exchange where possible, block internet macros, update Office and allow tunnelling tools only by exception.",
+      "Argos view: resetting passwords alone is not enough where NT hashes were taken or a cloudflared service or Word template remains. Remove the persistence first, then rotate."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos view: lenders, insurers, commodity traders, engineering contractors and utilities with Central Asian counterparties should expect that deal correspondence with an affected partner may have been read, and should verify any change to payment or contract terms by a second channel.",
+      "Argos view: operators of critical infrastructure should note that the observed objective is email collection, not disruption of industrial control systems. Nothing in the sources describes operational technology access.",
+      "Argos view: a theft of partner correspondence containing personal data may start notification duties for the data owner even when your own network was not touched."
+     ]
+    },
+    {
+     "h": "Conflicting accounts",
+     "p": [
+      "Check Point says it has tracked the actor since April 2026, while also dating its identification of the cluster to October, when it investigated suspicious use of remote access tools. [1][4]",
+      "The Hacker News account is internally inconsistent about which text marker the macro uses; this story follows Check Point's description. [1][3]",
+      "Headlines calling it Russia-linked are firmer than the researchers' own hedged wording. [2][3]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "Victim names, the content taken in Kazakhstan, the start of each intrusion and whether the actor is still active are unpublished. [2][3]",
+      "All technical findings come from one vendor; the outlets cited repeat them and are not independent confirmation. [1][3][4]",
+      "Argos view: a government advisory naming victims or confirming attribution, or new infrastructure after publication, would change the assessment."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos assessment: High and Developing. Confidence is moderate on the described tooling, low to moderate on attribution, and low on the full victim set.",
+      "High because the targets are energy and defence organisations and theft is confirmed, tempered by the narrow geography.",
+      "Outlook for 7 to 30 days (Argos): expect the operator to drop the published servers and domain, and to keep the same habits of spraying, tunnelling and mailbox download. Hunt for behaviour rather than relying on the indicators."
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Search DNS, proxy, firewall and endpoint logs from April 2026 for the published indicators",
+     "owner": "SOC lead",
+     "when": "within 48 h",
+     "invest": "hours",
+     "risk": "Undetected access",
+     "metric": "Search completed with results recorded",
+     "src": [
+      1
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Enforce multi-factor authentication on VPN, OWA and Microsoft 365 and review spray patterns",
+     "owner": "Identity lead",
+     "when": "within 2 weeks",
+     "invest": "medium",
+     "risk": "Password spraying",
+     "metric": "No internet sign-in path without MFA",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Alert on cloudflared service installs and Word launching command shells",
+     "owner": "Detection engineer",
+     "when": "within 1 week",
+     "invest": "low",
+     "risk": "Tunnel persistence",
+     "metric": "Test events raise alerts",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "iocs": [
+    {
+     "type": "ip",
+     "value": "5[.]180.20.229",
+     "confidence": "Vendor-published",
+     "source": "Check Point Research"
+    },
+    {
+     "type": "ip",
+     "value": "45[.]11.181.125",
+     "confidence": "Vendor-published",
+     "source": "Check Point Research"
+    },
+    {
+     "type": "ip",
+     "value": "185[.]32.124.201",
+     "confidence": "Vendor-published",
+     "source": "Check Point Research"
+    },
+    {
+     "type": "ip",
+     "value": "185[.]120.78.88",
+     "confidence": "Vendor-published",
+     "source": "Check Point Research"
+    },
+    {
+     "type": "ip",
+     "value": "143[.]20.97.146",
+     "confidence": "Vendor-published",
+     "source": "Check Point Research"
+    },
+    {
+     "type": "ip",
+     "value": "46[.]30.188.124",
+     "confidence": "Vendor-published",
+     "source": "Check Point Research"
+    },
+    {
+     "type": "domain",
+     "value": "regiontoday[.]com",
+     "confidence": "Vendor-published (command and control)",
+     "source": "Check Point Research"
+    },
+    {
+     "type": "md5",
+     "value": "5dfa47b84bb4738e7ec7b38c9bf853bb",
+     "confidence": "Vendor-published (malicious document)",
+     "source": "Check Point Research"
+    },
+    {
+     "type": "md5",
+     "value": "4cd50ab93b32ec271abf5d7248a31d8f",
+     "confidence": "Vendor-published (download.py)",
+     "source": "Check Point Research"
+    }
+   ],
+   "assets": "On-premises Exchange and OWA, Microsoft 365 accounts, FortiGate and SSL VPN gateways, Windows workstations with older Office builds.",
+   "gaps": [
+    "Single research source for the technical findings. [1]",
+    "Victims are not named and stolen content is unknown. [2]"
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Caspian Raven targets energy and defense across the Caucasus",
+     "pub": "Check Point Research",
+     "date": "9 Dec 2026",
+     "url": "https://research.checkpoint.com/2026/caspian-raven-targets-energy-and-defense-across-the-caucasus/",
+     "type": "Original research"
+    },
+    {
+     "n": 2,
+     "title": "Caspian Raven: cyber espionage targets Central Asia's energy and defense sectors",
+     "pub": "Check Point blog",
+     "date": "9 Dec 2026",
+     "url": "https://blog.checkpoint.com/security/caspian-raven-cyber-espionage-targets-central-asias-energy-and-defense-sectors",
+     "type": "Vendor"
+    },
+    {
+     "n": 3,
+     "title": "Russia-linked Caspian Raven hackers target 36 entities",
+     "pub": "The Hacker News",
+     "date": "9 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "Caspian Raven hackers target 36 energy and defense organizations",
+     "pub": "Cyber Press",
+     "date": "10 Dec 2026",
+     "url": "https://cyberpress.org/caspian-ravens-espionage-campaign/",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "Russia-linked hackers target Tajikistan government with weaponized Word documents",
+     "pub": "The Hacker News",
+     "date": "27 May 2025",
+     "url": "https://thehackernews.com/2025/05/russia-linked-hackers-target-tajikistan.html",
+     "type": "News (background)"
+    }
+   ],
+   "related": {
+    "q": "Caspian Raven"
+   }
+  },
+  {
+   "id": "fbi-fbijobs-shinyhunters-breach-2026",
+   "title": "FBI jobs portal breach: at least 100,000 people exposed through an unpatched contractor-run system, Congress told",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Data breach",
+   "updated": "2026-12-10",
+   "started": "2026-09-22",
+   "takeaways": [
+    "A 9 December letter from Representative Jamie Raskin says the FBI reported to Congress that at least 100,000 people's personal information was compromised and that the total will likely be much higher. [1][2]",
+    "The data includes personnel records of agents and officers and security clearance investigation material on White House staff, federal judges and congressional staff, according to the letter. [1][2]",
+    "The FBI has said a contractor failed to apply a security patch on a platform managed by a third party. [4][6]",
+    "The letter also raises a second, separate intrusion into the National Crime Information Center, about which the FBI has disclosed little. [1][2]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1491.002",
+     "label": "External Defacement",
+     "note": "Argos mapping of the reported site takeover banner."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1213",
+     "label": "Data from Information Repositories",
+     "note": "Argos mapping."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-09-22",
+     "t": "ShinyHunters claims the breach",
+     "x": "The group says it holds FBI employee and applicant data and defaces the jobs site; the FBI says it is investigating. [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2026-10-03",
+     "t": "Second alleged leader reported arrested in Jordan",
+     "x": "Follows a 15 September arrest of an alleged leader in the Netherlands. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
+     "d": "2026-10-09",
+     "t": "FBI announces an arrest and names a patching failure",
+     "x": "The director announces the arrest of a suspected co-conspirator; the contractor had been removed that week. [6]",
+     "s": [
+      6
+     ]
+    },
+    {
+     "d": "2026-11-21",
+     "t": "NCIC intrusion becomes public",
+     "x": "Press reports say the FBI is investigating a breach of the national criminal justice database. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Raskin writes to Director Patel",
+     "x": "Cites the 100,000 figure and demands testimony before the end of 2026. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "The figure becomes public",
+     "x": "News agencies report the letter. [2][3]",
+     "s": [
+      2,
+      3
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "In September the extortion group ShinyHunters broke into FBIJobs.gov, the bureau's recruitment portal. [1][4]",
+      "On 9 December Representative Jamie Raskin, the senior Democrat on the House Judiciary Committee, wrote to FBI Director Kash Patel that the FBI had told Congress at least 100,000 people were affected and that the number would likely be significantly higher. [1][2]",
+      "The letter says the stolen material covers FBI agents and other federal, state and local officers, and security clearance investigation files on White House personnel, federal judges and congressional staff. [1][2]",
+      "Clearance investigations are designed to find weaknesses that a foreign service could exploit, which Raskin gives as the reason the consequences are potentially catastrophic. [1][2]",
+      "Argos view: for private-sector readers the lesson is less about the FBI than about a contractor-run HR system that missed a critical patch while holding the most sensitive data the organisation has."
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "The letter says the attackers exploited a critical flaw in Oracle software for which Oracle had issued a warning and patch in June, and that CISA had ordered federal agencies to patch it within three days. [1]",
+      "One report identifies the flaw as Oracle PeopleSoft CVE-2026-35273, rated 9.8 (single source for the CVE being the one used on the FBI). [3]",
+      "According to the letter, the FBI and its contractor took the systems offline and about a month later restored them on a different software version that neither fixed the flaw nor included the patch, leaving the gap open for more than two months. [1]",
+      "FBI cyber chief Brett Leatherman said the incident resulted from a security failure of a platform managed by a third-party organisation after a contractor failed to implement a security patch issued to secure it. [4][6]",
+      "Reuters, citing two people familiar with the matter, identified the organisation as Accenture; the FBI has not publicly named it and Accenture did not answer questions about the alleged patching failure. [4]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "ShinyHunters claimed two to three terabytes of data on nearly all current and former FBI employees and applicants; that is the group's claim and is not a confirmed count. [1][5]",
+      "The FBI's reported floor is 100,000 people. [1][2]",
+      "A late-September notice to employees said names, addresses, contact details, Social Security numbers, dates of birth and emergency contacts were obtained. [6]",
+      "Media accounts of the published material also mention family contacts and employment and medical records (single source for medical records). [3]",
+      "The letter says many employees learned of the breach from the news, and that tens of thousands of affected people had still not been notified when the FBI briefed Congress weeks later. [1]",
+      "The FBI has said FBIJobs.gov was an unclassified system. [6]"
+     ]
+    },
+    {
+     "h": "Attack chain and ATT&CK mapping",
+     "p": [
+      "Initial access (T1190): exploitation of the unpatched Oracle application behind the jobs portal. [1][4]",
+      "Visible impact (T1491.002): the site displayed a banner saying it had been seized by ShinyHunters. [5]",
+      "Collection (T1213): theft of HR and applicant records; the group also named criminal justice and medical-related services, which is unconfirmed. [5]",
+      "Pressure: the group said the aim was to force the FBI to retract a May 2026 public warning about its tactics, not money. [3][4][5]"
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "ShinyHunters claimed responsibility, and the FBI director's October statement tied the group to the incident, calling the arrested person another suspected co-conspirator. [5][6]",
+      "An alleged leader was arrested in the Netherlands on 15 September and a second, Saif al-Din Khader, known as Rey, was reportedly arrested in Jordan and is cooperating. [4]",
+      "After first threatening to publish the data, the group told reporters it had withdrawn the threat. [6]",
+      "Argos view: a criminal group's promise not to publish gives no assurance; assume copies exist.",
+      "The separate NCIC intrusion has been tied to China in New York Times reporting that another outlet relays; China denies it and the director declined to comment on attribution (single source). [3]"
+     ]
+    },
+    {
+     "h": "The second breach: NCIC",
+     "p": [
+      "Press reports on 21 November said the FBI was investigating an intrusion into the National Crime Information Center, which holds more than 18 million records. [1]",
+      "The FBI has not disclosed how attackers got in or how far the breach goes. [1][2]",
+      "Raskin alleges the director told staff not to put anything about it in writing and limited what affected agencies were told; this is an allegation by a political opponent and has not been independently established. [1][2]",
+      "The letter warns that altered records could lead officers to arrest the wrong person or release fugitives, and that stolen ones could expose victims and informants; these are potential harms, not reported events. [1]"
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "None of the sources read for this story lists indicators of compromise. [1][4][5]",
+      "For PeopleSoft owners, Google had previously warned that ShinyHunters was targeting vulnerable instances to steal data. [4]",
+      "Argos hunting suggestion: for any internet-facing PeopleSoft tier, confirm the June fix is present on the running software, not only on the version that was patched before a rebuild or restore, and review web logs from June onwards for unexpected files, processes and bulk exports."
+     ]
+    },
+    {
+     "h": "Mitigation and what is not fixed",
+     "p": [
+      "The FBI says it removed the contractor and took steps to limit further risk. [4]",
+      "The patch closes the entry point but cannot recall data already taken, including Social Security numbers and clearance files that do not expire. [1][6]",
+      "Argos view: affected people and their employers should expect targeted phishing, impersonation calls and fraud attempts that quote real personal details for years. Brief help desks to treat caller knowledge of personal data as proving nothing.",
+      "Argos view: after any restore or version change, rerun vulnerability checks before returning a system to the internet. The timeline in the letter suggests this is where the control failed."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "One insurance trade outlet highlights accumulation risk from shared platforms and the need to audit third-party access at policy renewal. [3]",
+      "The same PeopleSoft flaw was used in a spring campaign against more than 100 organisations, including the National Association of Insurance Commissioners (single source). [3]",
+      "Argos view: financial firms should check whether staff who dealt with federal investigators, held clearances or previously worked in law enforcement are now higher-value social engineering targets.",
+      "Argos view: contracts with managed-platform suppliers should state patch deadlines for actively exploited flaws and require evidence of the running version after any restore."
+     ]
+    },
+    {
+     "h": "Conflicting accounts",
+     "p": [
+      "ShinyHunters first said it used a new PeopleSoft zero-day; the FBI says a contractor failed to apply an available patch, and the letter points to a June fix. [1][4][5]",
+      "Estimates of scope run from a September description of thousands of employees, to the FBI's floor of 100,000 people, to the group's claim of nearly everyone who worked or applied there. [1][5][6]",
+      "Early on, the FBI said it had not determined whether the breach point was a third party or its own systems. [5]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "The final number affected, whether other FBI systems were entered, whether the data has been sold or shared, and who accessed NCIC are all open. [1][2]",
+      "The FBI had not immediately responded to the Associated Press about the letter. [2]",
+      "Argos view: the assessment would change if data appears for sale, if a court filing sets out the intrusion path, or if the bureau publishes a revised count."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos assessment: High and Developing. Confidence is high that the breach occurred and that a missed patch is the FBI's stated cause, moderate on the scale figures, which come through a congressional letter, and low on claims about further access.",
+      "High rather than Critical because there is no new exploitable flaw for readers to patch beyond the June PeopleSoft fix; the damage is to the people in the files.",
+      "Outlook for 7 to 30 days (Argos): expect pressure for testimony before year end, more notification detail, and possibly a higher count. With Democrats due to control the House next month, further disclosure about both breaches is likely."
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Verify the Oracle PeopleSoft CVE-2026-35273 fix on every running instance, including rebuilt or restored ones",
+     "owner": "ERP platform lead",
+     "when": "within 48 h",
+     "invest": "hours",
+     "risk": "Remote compromise of HR data",
+     "metric": "Version evidence recorded per instance",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Require suppliers who run HR or recruitment platforms to prove patch status and report restores",
+     "owner": "Third-party risk lead",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Contractor patch failure",
+     "metric": "Attestations received from all such suppliers",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Warn staff with past federal service or clearance history about impersonation using real personal data",
+     "owner": "Security awareness lead",
+     "when": "within 2 weeks",
+     "invest": "low",
+     "risk": "Targeted social engineering",
+     "metric": "Briefing delivered and reporting route confirmed",
+     "src": [
+      1,
+      6
+     ]
+    }
+   ],
+   "assets": "HR, recruitment and ERP platforms run by third parties (Oracle PeopleSoft in particular), and staff whose personal or vetting data may be held by government agencies.",
+   "gaps": [
+    "No indicators were published in the sources read.",
+    "The final count of affected people is unknown. [1]",
+    "How NCIC was accessed is undisclosed. [1]"
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Letter from Ranking Member Raskin to FBI Director Patel on cyber breaches",
+     "pub": "House Judiciary Committee Democrats",
+     "date": "9 Dec 2026",
+     "url": "https://democrats-judiciary.house.gov/sites/evo-subsites/democrats-judiciary.house.gov/files/evo-media-document/2026-12-09-raskin-to-patel-fbi-re-cyber-breaches.pdf",
+     "type": "Primary"
+    },
+    {
+     "n": 2,
+     "title": "Hack of FBI jobs portal compromised personal information on more than 100,000 people, lawmaker says",
+     "pub": "Associated Press via ClickOnDetroit",
+     "date": "10 Dec 2026",
+     "url": "https://www.clickondetroit.com/news/politics/2026/12/10/hack-of-fbi-jobs-portal-compromised-personal-information-on-more-than-100000-people-lawmaker-says/",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "ShinyHunters' FBI breach hits 100,000",
+     "pub": "Insurance Business",
+     "date": "10 Dec 2026",
+     "url": "https://www.insurancebusinessmag.com/us/news/cyber/shinyhunters-fbi-breach-hits-100000-as-scope-widens-to-judges-white-house-staff-600679.aspx",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "FBI blames contractor's missed patch for ShinyHunters breach",
+     "pub": "SecurityWeek",
+     "date": "Oct 2026",
+     "url": "https://www.securityweek.com/fbi-blames-contractors-missed-patch-for-shinyhunters-breach/",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "ShinyHunters claims FBI breach",
+     "pub": "The Hacker News",
+     "date": "23 Sep 2026",
+     "url": "https://thehackernews.com/2026/09/shinyhunters-claims-fbi-breach-says-it.html",
+     "type": "News"
+    },
+    {
+     "n": 6,
+     "title": "Suspect arrested in FBI hack that exposed employee information",
+     "pub": "ABC News",
+     "date": "9 Oct 2026",
+     "url": "https://abcnews.com/Politics/suspect-arrested-fbi-hack-exposed-employee-information/story?id=137134928",
+     "type": "News"
+    }
+   ],
+   "related": {
+    "q": "ShinyHunters"
+   }
+  },
+  {
+   "id": "citrix-netscaler-ctx697390-december",
+   "title": "Citrix NetScaler: 14 flaws patched, including pre-login memory bugs on VPN gateways; no exploitation reported yet",
+   "status": "Developing",
+   "severity": "Critical",
+   "topic": "Edge and remote access",
+   "updated": "2026-12-10",
+   "started": "2026-12-10",
+   "takeaways": [
+    "Citrix fixed 12 vulnerabilities in NetScaler ADC, Gateway and SVM on 10 December, four of them rated critical (CVSS 4.0 9.3 to 9.4). [2][3][4]",
+    "CVE-2026-141111 to CVE-2026-141113 can be reached over the network without login and may lead to denial of service or remote code execution, depending on configuration. [2][3]",
+    "A separate bulletin fixes two critical flaws in NetScaler Console, making 14 in total. [1][4]",
+    "No exploitation was reported at publication, and fixed builds are 14.1-73.64 and 13.1-64.43 (Console 14.1-74.36). [1][2][3]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1068",
+     "label": "Exploitation for Privilege Escalation",
+     "note": "Argos mapping for the Console and management-plane flaws."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1499.004",
+     "label": "Endpoint Denial of Service: Application or System Exploitation",
+     "note": "Argos mapping."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-12-10",
+     "t": "Citrix publishes its bulletins",
+     "x": "CTX697390 (ADC, Gateway, SVM), CTX697402 (Console) and two client bulletins. [1][4]",
+     "s": [
+      1,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Canada and the Netherlands issue advisories",
+     "x": "AV26-1257 and NCSC-2026-0560; the Dutch agency reports no known abuse. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "Citrix (Cloud Software Group) published security bulletins on 10 December covering NetScaler ADC, NetScaler Gateway, the SDX management VM (SVM), NetScaler Console and its secure access clients. [1][4]",
+      "The main bulletin, CTX697390, carries 12 CVEs from CVE-2026-141110 to CVE-2026-141121; four are critical and the rest high, with scores from 7.7 to 9.4. [2][3]",
+      "The Dutch NCSC lists the possible effects as authentication bypass, privilege escalation, access to sensitive information, denial of service and possibly remote code execution. [2]",
+      "Argos view: NetScaler ADC and Gateway commonly provide VPN, authentication and application delivery at the network edge, so a pre-login flaw there is a possible route into the internal network.",
+      "Argos view: this deserves an emergency change even without reported exploitation, because the affected component is the internet-facing front door and earlier NetScaler bugs were weaponised quickly."
+     ]
+    },
+    {
+     "h": "The vulnerabilities",
+     "p": [
+      "CVE-2026-141111 (9.3) is a set of memory overflows in Gateway and AAA virtual servers, which covers SSL VPN and remote access setups; no login is needed. [3][4][5]",
+      "CVE-2026-141112 (9.3) is a memory overflow reached through Load Balancing and Content Switching virtual servers, and also ADNS services and LSN setups with SIP or RTSP handling. [4][5]",
+      "CVE-2026-141113 (9.3) is an out-of-bounds write in feature data paths such as CGNAT, NAT64, GRE or VXLAN tunnels, high availability and DHCP client use, so it needs those features. [3][4][5]",
+      "CVE-2026-141110 (9.4) is an authentication bypass in the SVM; the attacker needs no credentials but must be able to reach the SVM management interface from an adjacent network. [2][3][5][6]",
+      "CVE-2026-141120 (8.8) is an out-of-bounds read in IPv6, ICMP and layer 3 processing that needs no special configuration, so every deployment on an affected build is exposed to information disclosure or denial of service. [2][3][4]",
+      "CVE-2026-141115 (8.7) affects SSL, TLS and DTLS processing and can crash an appliance, and CVE-2026-141121 (8.7) lets a low-privileged user with management access escalate privileges. [4][5]",
+      "The remaining high-rated issues, CVE-2026-141114 and CVE-2026-141116 to CVE-2026-141119, touch dynamic routing, GSLB, HTTP handling, WebAssembly or policy expressions and App Firewall, each needing the related feature. [5]",
+      "In NetScaler Console, CVE-2026-141122 (9.4) is a memory overflow with potential code execution from an adjacent network without login, and CVE-2026-141123 (9.4) is injection that lets a low-privileged user reach root. [1][4]",
+      "Citrix also issued bulletins for its Secure Access and endpoint analysis clients on Linux (CVE-2026-146641) and Secure Access on Windows (CVE-2026-146640). [1]"
+     ]
+    },
+    {
+     "h": "Affected versions and preconditions",
+     "p": [
+      "Customer-managed NetScaler ADC and Gateway builds before 14.1-73.64 and 13.1-64.43 are affected, as are FIPS and NDcPP editions before their fixed builds. [1][2][3]",
+      "The SVM is affected before the same two build numbers. [3][6]",
+      "NetScaler 13.0 and earlier are end of life, will not be fixed and have to be migrated (single source). [3]",
+      "Citrix-managed cloud services are updated by Citrix; the bulletin is for customer-managed appliances. [3][4]",
+      "Configuration decides which of the memory flaws apply: for example, `add vpn vserver` or `add authentication vserver` lines indicate exposure to CVE-2026-141111, `add lb vserver` or `add cs vserver` to CVE-2026-141112, and `add gslb site` to CVE-2026-141116 (single source for the strings). [5]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "No count of exposed or vulnerable NetScaler appliances for these CVEs was found in this run. [3][4]",
+      "watchTowr is reported as saying that several of the flaws appear exploitable under default or common configurations (single source). [3]",
+      "Argos view: nearly any production ADC or Gateway serves at least one of the listed virtual server types, so assume exposure until the configuration check says otherwise."
+     ]
+    },
+    {
+     "h": "Likely attack chain and ATT&CK mapping",
+     "p": [
+      "No intrusion using these flaws has been reported, so the chain below is Argos's projection from the published conditions. [2][3]",
+      "Initial access (T1190): crafted traffic to a Gateway, AAA or load balancing virtual server triggers a memory overflow. [3][5]",
+      "Impact (T1499.004): the most reliable early outcome of memory bugs of this kind is likely to be crashes and failover; Citrix itself names denial of service, with code execution as a potential result. [3]",
+      "Lateral and privilege steps (T1068): an attacker already inside a management network could use the SVM bypass or the Console flaws to take over the systems that administer the appliances. [3][4][5]"
+     ]
+    },
+    {
+     "h": "Actor, history and attribution",
+     "p": [
+      "No actor is associated with these CVEs. [2][3]",
+      "The history matters: CVE-2026-3055 in NetScaler was exploited within about a week of disclosure in March, and CVE-2026-88771 and CVE-2026-88772 were used as zero-days before fixes arrived in September (single source for this comparison). [3]",
+      "Earlier NetScaler bugs including CVE-2019-19781, CVE-2023-3519 and CVE-2023-4966 were also weaponised quickly. [5]"
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "No indicators of compromise, request signatures or public proof of concept were available at publication. [3][4]",
+      "Before upgrading, save the configuration, take a system backup and preserve logs and core dumps such as `/var/core` and `ns.log` for later forensic review. [5]",
+      "Argos hunting suggestion: watch for unexplained packet engine crashes, core files, HA failovers and new administrator accounts from 10 December onwards, and compare with a baseline. These are generic memory-exploitation signals, not published indicators."
+     ]
+    },
+    {
+     "h": "Mitigation and what the fix does not cover",
+     "p": [
+      "Upgrade ADC, Gateway and SVM to 14.1-73.64 or 13.1-64.43 or later on the same branch, FIPS 14.1 to 14.1-73.64 FIPS, and 13.1 FIPS or NDcPP to 13.1-37.296. [1][3][5]",
+      "Upgrade NetScaler Console to 14.1-74.36 or later. [1][4]",
+      "Patch internet-facing Gateway and AAA virtual servers first. [3]",
+      "On SDX hardware, upgrading the ADC instances does not patch the SVM, which needs its own upgrade. [3]",
+      "No workaround is listed that fully mitigates the flaws; restricting management addresses to trusted networks reduces exposure for the management-plane issues but does not replace patching. [3][4][5]",
+      "After patching, rotate credentials for management accounts, especially if management interfaces were reachable from untrusted networks (single source). [5]",
+      "In high availability pairs, upgrade the secondary, fail over, then upgrade the former primary. [5]",
+      "Update the affected Secure Access and endpoint analysis clients as well: Linux clients to 26.12.2 (EPA) and 26.12.1 (Secure Access), and the Windows client to 26.12.1.5. [1]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos view: for banks, insurers, utilities and hospitals, NetScaler often fronts remote staff access and customer applications, so both the flaw and the emergency upgrade carry availability risk. Plan failover and a rollback path, and tell business owners about the window.",
+      "Argos view: a crash-only exploit against a customer-facing virtual server can still be a reportable operational resilience event where outage thresholds apply.",
+      "Argos view: none of these CVEs was reported as being in the CISA exploited catalog at publication, so there is no federal deadline to borrow; set an internal one of 72 hours for internet-facing appliances."
+     ]
+    },
+    {
+     "h": "Conflicting or incomplete accounts",
+     "p": [
+      "Counts differ by scope: 12 CVEs refers to the ADC, Gateway and SVM bulletin, while 14 includes the two Console flaws. [2][3][4]",
+      "The Canadian advisory page names CVE numbers only for the Console and client bulletins, not for CTX697390; the numbers for that bulletin come from the Dutch NCSC and trade reporting. [1][2][3]",
+      "Citrix's own bulletin pages were not opened in this run, so vendor statements are taken from the agencies and outlets that cite them."
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "Who found the flaws, whether any were exploited before the fix, and how reliable code execution would be are not stated in the sources read. [2][3]",
+      "Argos view: the assessment would rise if exploitation is reported or a proof of concept appears, and would fall for a given organisation that confirms none of the preconditions beyond CVE-2026-141120."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos assessment: Critical and Developing. Confidence is high on the patch and affected builds, and low on exploitation likelihood in the first days.",
+      "Critical reflects pre-login reachability on an edge device, potential code execution and the product's exploitation history. It is not a statement that attacks are under way.",
+      "Outlook for 7 to 30 days (Argos): expect researcher analysis within a week and scanning soon after. A listing for at least one of the memory flaws would not be surprising. EPSS and KEV status should be rechecked daily until appliances are patched."
+     ]
+    }
+   ],
+   "table": {
+    "title": "Critical NetScaler flaws, 10 December",
+    "head": [
+     "CVE",
+     "CVSS 4.0",
+     "Where",
+     "Needs",
+     "Source"
+    ],
+    "rows": [
+     [
+      "CVE-2026-141110",
+      "9.4",
+      "SVM",
+      "Access to SVM management interface",
+      "[2][3]"
+     ],
+     [
+      "CVE-2026-141122",
+      "9.4",
+      "Console and Agent",
+      "Adjacent network, no login",
+      "[4]"
+     ],
+     [
+      "CVE-2026-141123",
+      "9.4",
+      "Console and Agent",
+      "Low-privileged user",
+      "[4]"
+     ],
+     [
+      "CVE-2026-141111",
+      "9.3",
+      "Gateway and AAA virtual servers",
+      "No login",
+      "[3][5]"
+     ],
+     [
+      "CVE-2026-141112",
+      "9.3",
+      "LB, CS, ADNS, LSN",
+      "Those services configured",
+      "[5]"
+     ],
+     [
+      "CVE-2026-141113",
+      "9.3",
+      "Feature data paths",
+      "Those features configured",
+      "[3][5]"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Inventory ADC, Gateway, SVM and Console builds and check running configuration for the exposed virtual server types",
+     "owner": "Network lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Unknown exposure",
+     "metric": "Every appliance listed with build and exposed features",
+     "src": [
+      1,
+      5
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Preserve configuration, logs and cores, then upgrade internet-facing Gateway and AAA appliances first",
+     "owner": "Network lead",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Pre-login memory corruption",
+     "metric": "All internet-facing appliances on a fixed build",
+     "src": [
+      3,
+      5
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Restrict management, SVM and Console addresses to admin networks; upgrade SVM and Console",
+     "owner": "Infrastructure lead",
+     "when": "within 72 h",
+     "invest": "low",
+     "risk": "Authentication bypass and root escalation",
+     "metric": "No management address reachable from user or internet networks",
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Plan migration off NetScaler 13.0 and earlier",
+     "owner": "IT director",
+     "when": "within 30 days",
+     "invest": "high",
+     "risk": "Permanently unpatched edge devices",
+     "metric": "No end-of-life appliance in service",
+     "src": [
+      3
+     ]
+    }
+   ],
+   "assets": "NetScaler ADC and Gateway appliances (VPN, AAA, load balancing), SDX management VM, NetScaler Console and Citrix secure access clients.",
+   "gaps": [
+    "No indicators, proof of concept or exposure count was published. [3]",
+    "Citrix bulletin pages were not opened directly."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Citrix security advisory (AV26-1257)",
+     "pub": "Canadian Centre for Cyber Security",
+     "date": "10 Dec 2026",
+     "url": "https://cyber.gc.ca/en/alerts-advisories/citrix-security-advisory-av26-1257",
+     "type": "Government"
+    },
+    {
+     "n": 2,
+     "title": "NCSC-2026-0560: vulnerabilities fixed in Citrix NetScaler (copy of Dutch NCSC advisory)",
+     "pub": "Defcon Level / NCSC-NL",
+     "date": "10 Dec 2026",
+     "url": "https://www.defconlevel.com/alert/2026-12-10-ncsc-2026-0560-1-00-h-h-vulnerabilities-fixed-in-citrix-netscaler",
+     "type": "Government (mirror)"
+    },
+    {
+     "n": 3,
+     "title": "Citrix patches 12 NetScaler flaws",
+     "pub": "Cyber Kendra",
+     "date": "10 Dec 2026",
+     "url": "https://www.cyberkendra.com/2026/12/citrix-netscaler-cve-2026-141110-patched.html",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "Citrix December 2026 update fixes 14 flaws",
+     "pub": "SecurityOnline",
+     "date": "10 Dec 2026",
+     "url": "https://securityonline.info/citrix-netscaler-security-update-cve-2026-141122/",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "Citrix NetScaler CTX697390: 12 CVEs",
+     "pub": "The CyberSec Guru",
+     "date": "10 Dec 2026",
+     "url": "https://thecybersecguru.com/advisory/citrix-netscaler-ctx697390-critical-vulnerabilities/",
+     "type": "Analysis"
+    },
+    {
+     "n": 6,
+     "title": "CVE-2026-141110: Citrix NetScaler SVM",
+     "pub": "Rapid7 vulnerability database",
+     "date": "10 Dec 2026",
+     "url": "https://www.rapid7.com/db/vulnerabilities/cve-2026-141110/",
+     "type": "Database"
+    }
+   ],
+   "related": {
+    "q": "NetScaler"
+   }
+  },
+  {
+   "id": "iis-forms-auth-bypass-105519",
+   "title": "IIS CVE-2026-105519: emergency Windows patch for a second exploited web server flaw, two days after NemesIIS",
+   "status": "Developing",
+   "severity": "Critical",
+   "topic": "Web servers",
+   "updated": "2026-12-10",
+   "started": "2026-12-10",
+   "takeaways": [
+    "Microsoft released out-of-band Windows updates on 10 December for CVE-2026-105519 in Internet Information Services (IIS), which it rates Critical and says is being exploited. [3][4][5]",
+    "The flaw can let an unauthenticated attacker bypass certain application access restrictions; depending on the application, the impact can reach information exposure, denial of service or code execution. [1][3][4]",
+    "Reporting says exploitation needs an application that uses ASP.NET Forms authentication together with configuration-based access restrictions. [5][6][10]",
+    "This update does not fix NemesIIS (CVE-2026-142748). Servers need both the 10 December Windows update and the 8 December .NET Framework update. [1][3]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1505.003",
+     "label": "Server Software Component: Web Shell",
+     "note": "Argos mapping of a post-compromise outcome Microsoft's Defender alert names suggest watching for; not reported for this CVE."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1552",
+     "label": "Unsecured Credentials",
+     "note": "Argos mapping for ASP.NET machine key exposure."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-12-08",
+     "t": "December patches, including the NemesIIS fix",
+     "x": "The .NET Framework update for CVE-2026-142748 ships; it does not cover the later IIS flaw. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Microsoft releases out-of-band updates",
+     "x": "Cumulative Windows and Windows Server updates for CVE-2026-105519, rated Critical and reported as actively exploited. [1][3][4]",
+     "s": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Canada's Cyber Centre issues AV26-1260",
+     "x": "Lists affected builds and says Microsoft reports exploitation in the wild. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "CISA listing reported",
+     "x": "Trackers report a KEV listing with a 13 December federal due date; one outlet's late check found no listing yet. [5][7][8]",
+     "s": [
+      5,
+      7,
+      8
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "On 10 December Microsoft shipped emergency updates outside its monthly schedule for CVE-2026-105519, a vulnerability in Internet Information Services, the web server built into Windows and Windows Server. [1][3][4]",
+      "Microsoft rates the flaw Critical and says it is aware of active exploitation. [3][4]",
+      "Canada's Cyber Centre issued its own advisory the same day and repeated that Microsoft reports the flaw as exploited in the wild. [2]",
+      "The timing is unusually bad for web server teams: it arrives two days after Microsoft's 8 December fix for NemesIIS (CVE-2026-142748), a separate .NET Framework flaw that is already under mass exploitation. [1][3][10]",
+      "Argos view: any team that patched IIS hosts this week and closed the ticket needs to reopen it, because the earlier maintenance window did not include this fix."
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "The published CVE description calls the weakness improper resolution of path equivalence (CWE-41) in IIS, meaning the server can treat differently written paths in a way the access check does not expect. [5][8]",
+      "Microsoft's update notes say only that the flaw could allow an unauthenticated attacker to bypass certain application access restrictions. [1]",
+      "Microsoft's guidance, as reported, adds that the effect depends on how an application is configured and can include exposure of sensitive information, access to protected functions, denial of service or remote code execution. [3][4]",
+      "Reporting on the advisory says two preconditions apply: the application uses ASP.NET Forms authentication, and it relies on configuration-based access restrictions to protect a resource. [5][6][10]",
+      "The CVSS 3.1 score is 8.1 with the vector AV:N/AC:H/PR:N/UI:N and high impact to confidentiality, integrity and availability, so no account or user click is needed but exploitation is rated as high complexity. [5][8]",
+      "Microsoft has not published a technical root cause beyond that description, and no researcher write-up was found in this run. [1][9]"
+     ]
+    },
+    {
+     "h": "Affected products and fixed builds",
+     "p": [
+      "Canada's Cyber Centre lists Windows 10 versions 1607, 1809, 21H2 and 22H2; Windows 11 24H2, 25H2, 26H1 and 26H2; and Windows Server 2016, 2019, 2022 and 2025, including Server Core, as affected below the fixed builds in the table. [2]",
+      "Windows client editions are on the list, so developer workstations or appliances-in-a-box that run IIS on Windows 10 or 11 are in scope, not only servers. [2][3]",
+      "For Windows 10 22H2, the update requires an Extended Security Updates Year 2 licence; for 21H2 it applies to Enterprise and IoT Enterprise LTSC 2021. [3]",
+      "Server 2012 and 2012 R2 do not appear in the Cyber Centre's list. Argos view: absence from the list of an out-of-support product is not evidence that it is safe. [2]",
+      "Hotpatch variants exist for Windows Server 2025 and Windows 11 and are described as applying without a reboot, while the standard packages protect the system only after a restart (single source for the hotpatch detail). [5]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "No victim count, sector, geography or exposed-host estimate has been published for CVE-2026-105519. [5][6]",
+      "The number of exposed applications is likely much smaller than for NemesIIS, because exploitation depends on a specific authentication and access-rule setup. [5][10]",
+      "For context on how closely attackers are watching IIS this week, Huntress's count of NemesIIS-compromised servers was reported as 3,157 across about 2,863 organisations at 17:00 UTC on 10 December (single source, and about the other flaw). [10]",
+      "Argos view: Forms authentication with path-based rules is a long-standing pattern in older line-of-business, portal and extranet applications, which in banks, insurers and utilities are often the ones with the slowest change process."
+     ]
+    },
+    {
+     "h": "Attack chain and ATT&CK mapping",
+     "p": [
+      "Step 1, initial access: an unauthenticated attacker sends crafted network requests to an internet-reachable IIS application that meets the preconditions (T1190, Argos mapping). [5][6]",
+      "Step 2: the request gets past a configuration-based restriction and reaches a protected resource or function. [1][4][5]",
+      "Step 3, impact: depending on the application, the attacker reads sensitive data, uses protected functions, disrupts service or, in the worst case, runs code on the server. [3][4][5]",
+      "Step 4, persistence: Microsoft asks owners to check whether ASP.NET machine keys or other secrets were exposed, because stolen keys can keep an attacker in after the patch (T1552, Argos mapping). [3][4][5]",
+      "Argos view: Microsoft has not described a real intrusion that used this CVE, so steps 3 and 4 are possible outcomes and follow-up duties, not an observed kill chain."
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "Microsoft has not named the attackers. [6]",
+      "Nobody found in this run attributes exploitation to any group, and no indicator links it to the crews exploiting NemesIIS. [5][6][10]"
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "No IP addresses, domains, file hashes or request patterns have been published for this flaw. [5]",
+      "Microsoft points to Defender Antivirus and Defender for Endpoint detections for exploitation and post-compromise activity. [4][5]",
+      "The alert names reported include Possible IIS compromise, Possible IIS web shell, Suspicious IIS worker process behavior and IIS worker process loaded suspicious .NET assembly (single source for the names). [5]",
+      "An alert does not prove this CVE was used, and the absence of alerts does not prove a server is clean. [3][5]",
+      "Argos hunting suggestion, to be validated locally: review IIS logs for the days before patching for successful responses to protected paths from requests with no authentication cookie, odd path spellings (trailing dots or spaces, short 8.3 names, mixed encodings), and new or changed .aspx files or assemblies under web roots. These are generic path-equivalence checks, not published signatures."
+     ]
+    },
+    {
+     "h": "Mitigation, remediation and what the fix does not cover",
+     "p": [
+      "Install the cumulative update for each Windows version, restart where the package requires it, and confirm the build number rather than trusting the deployment tool. [1][3][5]",
+      "Microsoft's suggested order is internet-facing IIS servers first, then systems with sensitive data or administrative functions, then business-critical systems, then the rest. [3]",
+      "Also install the latest applicable .NET Framework security update, because the Windows package does not address CVE-2026-142748. [1][3]",
+      "Applications already published behind Azure Front Door can add a custom web application firewall rule as a temporary measure; Microsoft says configuration changes and perimeter controls are not substitutes for the update. [3][4][5]",
+      "The patch does not remove access gained earlier. Where compromise is possible, investigate, rotate any exposed machine keys and remove attacker changes; rotating keys alone does not evict an intruder. [3][5][9]",
+      "Plan key rotation, since it affects sign-in sessions and protected application data. [5]",
+      "One known issue is reported for the Windows 11 package KB5143579: some files synced by Autodesk Desktop Connector may become partly unreadable in applications such as Revit (single source). [9]",
+      "The updates are cumulative, so a host that skipped the 8 December Windows update receives those fixes at the same time; test accordingly. [1][5]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Reporting says CISA listed the flaw in its Known Exploited Vulnerabilities catalog with a 13 December due date for federal civilian agencies and flagged it for forensic triage. [7][8]",
+      "Argos view: a three-day federal clock falling on a weekend is a reasonable benchmark for financial-services and critical-infrastructure teams, and an emergency change is justified for internet-facing hosts that use Forms authentication.",
+      "Argos view: where a protected endpoint fronts customer records, payment functions or operator consoles, an access bypass is a potential data-protection or incident-reporting event. Preserve IIS and WAF logs before rebuilding so that a regulator's question about access during the exposure window can be answered.",
+      "Argos view: ask suppliers who host portals on IIS on your behalf for the build number and restart time, not just a statement that they patch."
+     ]
+    },
+    {
+     "h": "Conflicting accounts",
+     "p": [
+      "Severity labels differ: Microsoft rates the flaw Critical, while the CVSS score of 8.1 falls in the High band. [3][5][8]",
+      "Impact wording differs: Microsoft's update notes describe an access-restriction bypass, while the CVE record and Canada's advisory call it code execution. [1][2][8]",
+      "On the KEV listing, trackers say CISA added it on 10 December, while a Spanish outlet's late-night check on the same day found no listing or NVD record. Argos's own KEV copy (taken at 20:19 UTC) did not yet contain it. [5][7]",
+      "One outlet describes the CVE as a Windows-side identifier for the same flaw as the earlier .NET fix; Microsoft's update notes treat CVE-2026-105519 and CVE-2026-142748 as separate issues needing separate updates, and Argos follows Microsoft. [1][4]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "When exploitation started, who is doing it, how many servers were affected and what attackers did afterwards are all unpublished. [5][6][10]",
+      "Whether the flaw has been chained with NemesIIS or with the HTTP.sys flaw CVE-2026-145705 has not been stated. [10]",
+      "Microsoft's customer guidance page and Security Update Guide entry could not be loaded directly in this run, so Microsoft statements beyond the update notes come from outlets that quote them.",
+      "Argos view: the assessment would change if a public proof of concept appears, if Microsoft or a responder shows code execution in default setups, or if the preconditions prove broader than Forms authentication."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos assessment: Critical and Developing. Confidence is high that a patch exists and that Microsoft reports exploitation, moderate on the preconditions, and low on real-world impact.",
+      "Critical is justified by confirmed exploitation, no authentication, internet exposure and the chance of overlap with the NemesIIS campaign, even though attack complexity is rated high.",
+      "Outlook for 7 to 30 days (Argos): expect researchers to diff the update and publish the trigger within days, which would widen exploitation from targeted to opportunistic. Expect confusion in patch reporting between the two IIS-related fixes; verify both on every host."
+     ]
+    }
+   ],
+   "table": {
+    "title": "Fixed builds for CVE-2026-105519",
+    "head": [
+     "Product",
+     "Update",
+     "Fixed build",
+     "Source"
+    ],
+    "rows": [
+     [
+      "Windows Server 2025",
+      "KB5143580",
+      "26100.34034",
+      "[2][5]"
+     ],
+     [
+      "Windows Server 2022",
+      "KB5143584",
+      "20348.6019",
+      "[1][2]"
+     ],
+     [
+      "Windows Server 2019 / Windows 10 1809",
+      "KB5143582",
+      "17763.9625",
+      "[2][5]"
+     ],
+     [
+      "Windows Server 2016 / Windows 10 1607",
+      "KB5143581",
+      "14393.9784",
+      "[2][5]"
+     ],
+     [
+      "Windows 11 24H2, 25H2, 26H2",
+      "KB5143579",
+      "26100.10251, 26200.10251, 26300.10251",
+      "[2][5]"
+     ],
+     [
+      "Windows 11 26H1",
+      "KB5143578",
+      "28000.3782",
+      "[2][5]"
+     ],
+     [
+      "Windows 10 21H2 / 22H2",
+      "KB5143583",
+      "19044.7943, 19045.7943",
+      "[2][3]"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "List internet-facing IIS hosts and mark those whose applications use ASP.NET Forms authentication with configuration-based access rules",
+     "owner": "Application security lead",
+     "when": "within 24 h",
+     "invest": "hours",
+     "risk": "Unknown exposure",
+     "metric": "Every IIS site has an authentication type recorded",
+     "src": [
+      5,
+      6
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Install the 10 December Windows update and the 8 December .NET Framework update, restart, and verify builds",
+     "owner": "Windows platform lead",
+     "when": "before 13 Dec",
+     "invest": "medium",
+     "risk": "Access bypass or code execution",
+     "metric": "All hosts at or above the fixed build",
+     "src": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Where patching must wait and the app is behind Azure Front Door, add the custom WAF rule",
+     "owner": "Cloud network lead",
+     "when": "same day",
+     "invest": "low",
+     "risk": "Exposure during the patch gap",
+     "metric": "Rule active and tested",
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Preserve IIS logs, review Defender alerts and check for web shells; rotate ASP.NET machine keys where exposure is possible",
+     "owner": "SOC lead",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Persistence that survives patching",
+     "metric": "Result recorded per host",
+     "src": [
+      3,
+      5
+     ]
+    }
+   ],
+   "assets": "Internet-facing IIS servers and Windows hosts running IIS, especially portals and line-of-business applications that use ASP.NET Forms authentication, plus their ASP.NET machine keys.",
+   "gaps": [
+    "No indicators or request signatures are published. [5]",
+    "Attacker, start date and victim count are unknown. [6]",
+    "Microsoft's guidance page did not load; its statements beyond the update notes are taken from outlets quoting it."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "December 10, 2026 KB5143584 (OS Build 20348.6019) Out-of-band",
+     "pub": "Microsoft Support",
+     "date": "10 Dec 2026",
+     "url": "https://support.microsoft.com/en-au/servicing/os/windows-server/2026/12/kb5143584-windows-server-2022-security-update",
+     "type": "Vendor"
+    },
+    {
+     "n": 2,
+     "title": "Microsoft security advisory (AV26-1260)",
+     "pub": "Canadian Centre for Cyber Security",
+     "date": "10 Dec 2026",
+     "url": "https://cyber.gc.ca/en/alerts-advisories/microsoft-security-advisory-av26-1260",
+     "type": "Government"
+    },
+    {
+     "n": 3,
+     "title": "Windows 10 KB5143583 patches exploited IIS flaw",
+     "pub": "WindowsForum",
+     "date": "10 Dec 2026",
+     "url": "https://windowsforum.com/news/windows-10-kb5143583-patches-exploited-iis-flaw-esu-and-ltsc-devices-also-need-net-update.456328/",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "Microsoft outs guidance on Windows 11 KB5143579 for exploited IIS CVE-2026-105519",
+     "pub": "Neowin",
+     "date": "10 Dec 2026",
+     "url": "https://www.neowin.net/news/microsoft-outs-guidance-on-windows-11-kb5143579-for-exploited-iis-cve-2026-105519/",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "CVE-2026-105519: out-of-band patch for an exploited IIS flaw (Spanish)",
+     "pub": "OpenSecurity.es",
+     "date": "10 Dec 2026",
+     "url": "https://www.opensecurity.es/cve-2026-105519-iis-parche-fuera-de-ciclo-explotado/",
+     "type": "News"
+    },
+    {
+     "n": 6,
+     "title": "Microsoft patches exploited IIS path-equivalence flaw CVE-2026-105519",
+     "pub": "ZeroHour",
+     "date": "10 Dec 2026",
+     "url": "https://zerohour.day/story/9310ea19c8d7a7cc0ca507b60c392cdfdfd79ae0",
+     "type": "Aggregator"
+    },
+    {
+     "n": 7,
+     "title": "CVE-2026-105519 record with KEV details",
+     "pub": "CVE-Security",
+     "date": "10 Dec 2026",
+     "url": "https://cve-security.com/cve/cve-2026-105519",
+     "type": "Database"
+    },
+    {
+     "n": 8,
+     "title": "CVE-2026-105519",
+     "pub": "Strix",
+     "date": "10 Dec 2026",
+     "url": "https://www.strix.ai/cve/CVE-2026-105519",
+     "type": "Database"
+    },
+    {
+     "n": 9,
+     "title": "Microsoft issues emergency IIS fix for CVE-2026-105519",
+     "pub": "CTC News",
+     "date": "10 Dec 2026",
+     "url": "https://ctcnews.ca/2026/12/10/microsoft-emergency-iis-fix-cve-2026-105519/",
+     "type": "News"
+    },
+    {
+     "n": 10,
+     "title": "Microsoft issues emergency patch for second exploited IIS flaw",
+     "pub": "Unbiased Headlines",
+     "date": "10 Dec 2026",
+     "url": "https://unbiasedheadlines.com/article/microsoft-issues-emergency-patch-for-second-exploited-iis-flaw-cve-2026-105519",
+     "type": "Aggregator"
+    }
+   ],
+   "related": {
+    "q": "IIS"
+   }
+  },
+  {
    "id": "australia-post-breach-2026-12",
    "title": "Australia Post: data on about 5 million customers and 335,000 staff accessed through test environments",
    "status": "Developing",
@@ -4971,28 +6887,129 @@
      "s": [
       2
      ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Argos update",
+     "x": "Story expanded: root cause, scope, attack chain, detection detail, fix limits, impact and conflicts; five sources added. [4][5][8]",
+     "s": [
+      4,
+      5,
+      8
+     ]
     }
    ],
    "sections": [
     {
-     "h": "What happened",
+     "h": "What happened and why it matters",
      "p": [
-      "The APM flaw is an eval injection in the Traffic Management Microkernel, so exposure is on the traffic-facing virtual server rather than the management interface. [1][2]",
-      "Affected builds are 21.1.0, 17.5.0 to 17.5.1 and 17.1.0 to 17.1.3. Versions past end of technical support were not evaluated, so they should not be assumed safe. [2][3]",
-      "The AI Guardrails flaw is a server-side request forgery fixed in 10.160.5.1. It applies only when a non-default setting that allows private workflow URLs is switched on. [1][2]"
+      "On 9 December F5 published advisories for two vulnerabilities it says have been exploited: CVE-2026-145717 in BIG-IP Access Policy Manager (APM) and CVE-2026-144435 in F5 AI Guardrails and AI Red Team. [2][4][6][8]",
+      "The APM flaw lets an unauthenticated remote attacker make the Traffic Management Microkernel (TMM) run attacker-supplied code. [2][5][6][8]",
+      "CISA added both to its exploited catalog the same day. [2][6][7]",
+      "The two were part of a wider release: SecurityWeek counts fixes for 15 vulnerabilities, including two other BIG-IP issues and 11 NGINX flaws (single source). [7]",
+      "Argos view: APM sits where remote users sign in to virtual desktops, so code execution in the traffic engine puts both the gateway and the sessions passing through it in play."
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "The APM flaw is an eval injection, meaning input ends up evaluated as code. [2][8]",
+      "It is a data plane problem with no control plane exposure, so the risk is on the traffic-facing virtual server and restricting the management interface does not remove it. [2][5]",
+      "Because TMM processes traffic passing through the system, CERT.at warns that data in transit may also be at risk (single source). [5]",
+      "It applies only when APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured. [2][5][7][8]",
+      "Magnus Stubman of Mandiant is credited with reporting it. [2][7][8]",
+      "The request that triggers it has not been published. [3][6]",
+      "The AI Guardrails flaw is a server-side request forgery in the web interface; it needs high-level administrative access and the non-default setting CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL set to True, after which the attacker can send HTTP requests to services on the local network. [1][2][6][8]",
+      "Both AI products are built on technology from F5's acquisition of CalypsoAI (single source). [7]"
+     ]
+    },
+    {
+     "h": "Affected versions",
+     "p": [
+      "Affected APM releases are 21.1.0, 17.5.0 to 17.5.1 and 17.1.0 to 17.1.3. [2][5][6][8]",
+      "Versions past end of technical support were not evaluated, so absence from the list does not mean they are safe. [2][5]",
+      "F5 lists other BIG-IP modules, BIG-IQ, F5OS, NGINX and Distributed Cloud as not affected by this flaw. [2][5]",
+      "AI Guardrails and AI Red Team releases from 10.102.0 up to 10.160.5 are affected and 10.160.5.1 is the fix. [4][6][8]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "F5 has not said how many customers were targeted, when exploitation began or which sectors or countries were hit. [2][6]",
+      "No exposure count for APM systems with a VDI profile was found in the sources read. [2][5]",
+      "Argos view: the VDI precondition narrows exposure compared with all BIG-IP estates, but the organisations that use APM for virtual desktops include many large, regulated ones."
+     ]
+    },
+    {
+     "h": "Attack chain and ATT&CK mapping",
+     "p": [
+      "Initial access: an unauthenticated request to the virtual server carrying the APM access profile reaches the eval injection (T1190, Argos mapping). [2][5]",
+      "Execution: attacker code runs in TMM. [5][6]",
+      "Possible persistence: F5's checks point at changes to startup scripts under /etc/bigstart/scripts/, which Argos reads as a sign of the kind of foothold F5 is looking for (T1037, Argos mapping). [2][5]",
+      "Possible follow-on: the guidance includes looking for outbound SSH sessions from the BIG-IP and DNS lookups for destinations named in suspicious scripts (single source). [2]",
+      "For the AI products, the attacker appears to need an administrator position first, possibly through stolen credentials; F5 has not said how it was obtained (single source). [2]"
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "No actor has been named, and F5 has shared no details about the activity. [2][6]",
+      "Mandiant, whose researcher reported the flaw, has not described the attacks. [7]",
+      "SOCRadar notes that F5 has not linked this activity to the 2025 breach of its own environment (single source). [2]"
      ]
     },
     {
      "h": "Checking for compromise",
      "p": [
-      "F5 points to unexpected changes under /etc/bigstart/scripts/ (notably wocplugin and wocplugin.startup.pre), iControl SOAP entries from 127.0.0.1 with an empty user field followed by a wocplugin start, and TMM crashes with SIGSEGV at fault address 0x4. Some of these can occur in normal operation. [2][3]",
-      "F5 has released no IP addresses, domains or file hashes. [2][3]"
+      "F5 points to unexpected changes under /etc/bigstart/scripts/, notably wocplugin and wocplugin.startup.pre; compare SHA-256 hashes with a trusted copy of the same build. [2][5]",
+      "In LTM logs, look for iControl SOAP entries from 127.0.0.1 with an empty user field close in time to the wocplugin service being started through iControlPortal.cgi. [2][5]",
+      "Also look for Tcl errors marked TCL error: PLUGIN containing invalid command name or while executing \"error 1\", and TMM SIGSEGV crashes at fault address 0x4. [2][5]",
+      "Some of these entries occur in normal operation, and a capable attacker may remove traces, so a clean result does not prove the device is untouched. [2][5][8]",
+      "No IP addresses, domains or file hashes have been released. [2][3]"
      ]
     },
     {
-     "h": "Argos assessment",
+     "h": "Mitigation and what the fix does not cover",
      "p": [
-      "Confidence: high that the flaw is exploited and which builds are affected. Argos rates this Critical because it needs no login and sits on an internet-facing gateway; status is Developing because the attacker, start date and scale are unknown. Argos could not load the F5 advisory itself and relies on the three reports below."
+      "Install the engineering hotfix that matches the running build, using F5 article K000164487 to choose it. [2][5]",
+      "CERT.at notes that engineering hotfixes do not receive the full quality testing of regular releases, so plan testing and rollback. [5]",
+      "If the hotfix has to wait, F5 Support can supply an iRule mitigation on request. [2][5][8]",
+      "Collect logs and run the F5 System Scanner before changing the device. [2][3]",
+      "A hotfix does not remove changes an attacker already made. Where compromise is suspected, follow F5 article K11438344 and treat credentials and keys on the device as exposed. [2][5]",
+      "For the AI products, upgrade to 10.160.5.1, turn the private URL setting off where it is not needed and audit administrator accounts; F5 says the only mitigation short of the fix is removing access for users who are not completely trusted. [2][8]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Federal civilian agencies must remediate the APM flaw by 12 December and the AI flaw by 23 December. [2][6]",
+      "Canada's Cyber Centre repeated F5's report of exploitation and urged updates. [4]",
+      "Argos view: for banks and critical-infrastructure operators that publish virtual desktops through APM, this is an emergency change. A compromised gateway may expose staff or contractor sessions, which can bring incident reporting duties into scope even before data theft is shown.",
+      "Argos view: the AI product flaw is lower priority but a reminder that AI guardrail consoles are administrative systems with network reach and need the same account controls as any other."
+     ]
+    },
+    {
+     "h": "Conflicting accounts",
+     "p": [
+      "Scores differ by CVSS version: the APM flaw is 9.8 on version 3.1 and 9.3 on version 4.0; the AI flaw is 6.5 and 8.5. [5][6][7]",
+      "The starting point of the affected AI range is given as 10.102.0 by one outlet and 10.102.0.7 by another. [6][8]",
+      "A GitHub repository labelled as a working exploit appeared on 10 December although its own README says no public proof of concept exists; no working exploit has been verified (single source). [2]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "Start date of exploitation, victim count, attacker, the triggering request and what was done after access are all unpublished. [2][6][7]",
+      "The F5 advisories themselves were not opened by Argos; F5 statements come from the agencies and outlets cited.",
+      "Argos view: a public exploit, a Mandiant report or reported victims would change the picture."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos assessment: Critical and Developing. Confidence is high that the APM flaw is exploited and on the affected builds, and low on scale and actor.",
+      "Critical because it needs no login, runs code on an internet-facing gateway and was exploited before most owners could patch.",
+      "Outlook for 7 to 30 days (Argos): expect public analysis of the injection and wider scanning, which would turn a narrow attack into an opportunistic one. Devices patched late should be assessed for compromise, not just updated."
      ]
     }
    ],
@@ -5075,9 +7092,9 @@
     }
    ],
    "gaps": [
-    "Attacker, start date and number of victims are unknown. [2][3]",
+    "Attacker, start date and number of victims are unknown. [2][6]",
     "The triggering request is undisclosed. [3]",
-    "The F5 advisories could not be read directly (the page did not load), so F5 statements come from the three reports."
+    "The F5 advisories were not opened directly, so F5 statements come from agencies and outlets."
    ],
    "sources": [
     {
@@ -5103,6 +7120,46 @@
      "date": "9 Dec 2026",
      "url": "https://www.rescana.com/post/f5-big-ip-apm-cve-2026-145717-flaw-exploited-for-remote-code-execution-install-hotfix-now",
      "type": "Research"
+    },
+    {
+     "n": 4,
+     "title": "F5 security advisory (AV26-1249)",
+     "pub": "Canadian Centre for Cyber Security",
+     "date": "9 Dec 2026",
+     "url": "https://cyber.gc.ca/en/alerts-advisories/f5-security-advisory-av26-1249",
+     "type": "Government"
+    },
+    {
+     "n": 5,
+     "title": "Critical vulnerability in F5 BIG-IP APM actively exploited, hotfixes available (German)",
+     "pub": "CERT.at",
+     "date": "10 Dec 2026",
+     "url": "https://www.cert.at/de/warnungen/2026/12/kritische-sicherheitslucke-in-f5-big-ip-apm-aktiv-ausgenutzt-hotfixes-verfugbar",
+     "type": "Government"
+    },
+    {
+     "n": 6,
+     "title": "F5 warns of two actively exploited flaws",
+     "pub": "The Hacker News",
+     "date": "10 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html",
+     "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "F5 patches exploited BIG-IP APM, AI security vulnerabilities",
+     "pub": "SecurityWeek",
+     "date": "10 Dec 2026",
+     "url": "https://www.securityweek.com/f5-patches-exploited-big-ip-apm-ai-security-vulnerabilities/",
+     "type": "News"
+    },
+    {
+     "n": 8,
+     "title": "Fortinet, F5 and Palo Alto Networks confirm attacks on their products",
+     "pub": "Help Net Security",
+     "date": "10 Dec 2026",
+     "url": "https://www.helpnetsecurity.com/2026/12/10/fortinet-f5-palo-alto-attacks-confirmed/",
+     "type": "News"
     }
    ],
    "related": {
