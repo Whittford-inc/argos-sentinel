@@ -68,8 +68,10 @@ body.pre .left,body.pre .right,body.pre #left2,body.pre #right2,body.pre #lay,bo
  .top{left:14px;top:12px;gap:8px}.top h1{font-size:15px;letter-spacing:.2em}.top h1 .view{display:none}
  .clock{right:14px;top:38px}.clock b{font-size:20px}.clock span{font-size:11px}
  .left{left:12px!important;right:12px;width:auto!important;top:84px!important;flex-direction:row;overflow-x:auto;gap:8px;scrollbar-width:none}
- .left>*{flex:0 0 150px;min-width:0}
- .tile .n{font-size:24px}.tile .l{font-size:11px}
+ .left{scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior-x:contain;pointer-events:auto!important;padding-bottom:2px}
+ .left>*{flex:0 0 112px!important;min-width:0;height:auto!important;min-height:0!important;padding:8px 10px!important;scroll-snap-align:start;gap:6px!important;border-radius:14px!important}
+ .tile .n{font-size:20px!important;line-height:1}.tile .l{font-size:10px!important;line-height:1.2}
+ .left>*{max-height:76px!important;overflow:hidden!important}.left .spark,.left canvas,.left svg{display:none!important}
  .right,#right2,#left2,.line,.help,.legend,.lay,.pnav,#moon,.scrim{display:none!important}
  .focus{width:calc(100vw - 24px)!important;max-width:380px;bottom:72px!important}
  .foot{left:12px!important;right:12px!important;max-width:none!important;text-align:center;font-size:10px;bottom:10px!important}
