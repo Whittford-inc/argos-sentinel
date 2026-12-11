@@ -32,13 +32,22 @@ for r in lab.values():
         if e: ent[e] += 1
 # matched headlines: any row in the repo's sample CSVs (and local cyber tags) whose MD5 id has a label
 ex = {}
-def add(i, t, u, d, cc, dom):
-    if i in lab and i not in ex: ex[i] = (t, u, d, cc, dom)
+def add(i, t, u, d, cc, dom, pl="", lg=""):
+    if i in lab and i not in ex: ex[i] = (t, u, d, cc, dom, pl, lg)
 for fp in glob.glob(os.path.join(D, "claude_pack", "sample_*.csv")):
     try:
         with open(fp, encoding="utf-8", newline="") as f:
-            for r in csv.DictReader(f): add(sha(r["url"]), r.get("title", ""), r["url"], (r.get("published_utc") or "")[:10], r.get("country_code") or "", r.get("source_domain") or "")
+            for r in csv.DictReader(f): add(sha(r["url"]), r.get("title", ""), r["url"], (r.get("published_utc") or "")[:10], r.get("country_code") or "", r.get("source_domain") or "", r.get("primary_place") or "", r.get("language") or "")
     except Exception: pass
+csv.field_size_limit(10**8)
+for fp in sorted(glob.glob(os.path.join(B, "labels_urls*.csv.gz"))):
+    with gzip.open(fp, "rt", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f): add(sha(r["url"]), r.get("title", ""), r["url"], (r.get("published_utc") or "")[:10], r.get("country_code") or "", r.get("source_domain") or "", r.get("primary_place") or "", r.get("language") or "")
+cz = os.path.join(B, "cyber.csv.gz")
+if os.path.exists(cz):
+    csv.field_size_limit(10**8)
+    with gzip.open(cz, "rt", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f): add(sha(r["url"]), r.get("title", ""), r["url"], (r.get("published_utc") or "")[:10], r.get("country_code") or "", r.get("source_domain") or "", r.get("primary_place") or "", r.get("language") or "")
 tf = os.path.join(B, "tags", "cyber.jsonl")
 cyber_match = 0
 if os.path.exists(tf):
@@ -56,19 +65,21 @@ for sp in sorted(glob.glob(os.path.join(D, "labels", "progress", "STATUS_*.md"))
             k, v = line[2:].split(":", 1); status[k.strip().lower().replace(" ", "_")] = v.strip()
 sd = os.path.join(H, "labels_data"); os.makedirs(sd, exist_ok=True)
 byc_rows = C.defaultdict(list)
-for i, (t, u, d, cc, dom) in ex.items():
+for i, (t, u, d, cc, dom, pl, lg) in ex.items():
     r = lab[i]
     try: tn = int(r["tone"])
     except Exception: tn = 0
-    byc_rows[cc or "XX"].append({"t": t[:220], "u": u, "d": d, "s": dom, "tp": r["topic"], "st": r["subtype"], "rl": r["relation"], "tn": tn, "cf": r["conf"], "p": r["topic_prob"][:5]})
-shards = {}
+    byc_rows[cc or "XX"].append({"t": t[:220], "u": u, "d": d, "s": dom, "tp": r["topic"], "st": r["subtype"], "rl": r["relation"], "tn": tn, "cf": r["conf"], "p": r["topic_prob"][:5], "pl": pl[:60], "lg": lg})
+shards = {}; totals = {}
+CAP = int(os.environ.get("LABELS_CAP", "150"))
 for cc, rows in byc_rows.items():
     rows.sort(key=lambda x: x["d"], reverse=True)
+    totals[cc] = len(rows); rows = rows[:CAP]
     json.dump(rows, open(os.path.join(sd, "c_%s.json" % cc), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     shards[cc] = len(rows)
 out = {"built": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()), "files": [os.path.basename(p) for p in parts], "labelled": len(lab), "status": status,
        "note": "Machine labels from article headlines and metadata (topic, subtype, relation, tone -5..+5). Expect mistakes. Counts cover every labelled row; headlines are shown only for rows that also appear in the repo's public sample files.",
        "topics": dict(top.most_common()), "subtypes": dict(sub), "relations": dict(rel.most_common()), "tone": {str(k): v for k, v in sorted(tone.items())},
-       "confidence": dict(conf), "entities": ent.most_common(100), "shown": len(ex), "shards": dict(sorted(shards.items(), key=lambda x: -x[1])), "matched_cyber_tags": cyber_match}
+       "confidence": dict(conf), "entities": ent.most_common(100), "shown": sum(shards.values()), "matched_total": len(ex), "per_country_cap": CAP, "totals": totals, "shards": dict(sorted(shards.items(), key=lambda x: -x[1])), "matched_cyber_tags": cyber_match}
 tmp = os.path.join(H, "labels_merge.json.tmp"); json.dump(out, open(tmp, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); os.replace(tmp, os.path.join(H, "labels_merge.json"))
-print("labels: %d rows from %d file(s); %d headlines in %d country files; %d match local cyber tags" % (len(lab), len(parts), len(ex), len(shards), cyber_match))
+print("labels: %d rows from %d file(s); %d have a headline; %d shown (newest %d per country) in %d country files" % (len(lab), len(parts), len(ex), sum(shards.values()), CAP, len(shards)))

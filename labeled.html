@@ -49,7 +49,7 @@ function fl(){var t=$("ft").value,r=$("fr").value,o=$("fo").value,q=$("fq").valu
 function draw(){var f=fl().sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:0});
  $("cnt").textContent=f.length.toLocaleString()+" headline"+(f.length===1?"":"s")+" match"+(f.length===1?"es":"")+" ("+rows.length.toLocaleString()+" loaded).";
  var h="";f.slice(0,shown).forEach(function(x){
-  h+='<div class="card ev" style="margin-top:10px"><a href="'+E(safe(x.u))+'" target="_blank" rel="noopener noreferrer">'+E(x.t||"(no title)")+'</a><div class="m" style="margin-top:2px">'+E(x.s||"")+(x.d?" · "+E(x.d):"")+'</div><div style="margin-top:4px">'
+  h+='<div class="card ev" style="margin-top:10px"><a href="'+E(safe(x.u))+'" target="_blank" rel="noopener noreferrer">'+E(x.t||"(no title)")+'</a><div class="m" style="margin-top:2px">'+E(x.s||"")+(x.d?" · "+E(x.d):"")+(x.pl?" · "+E(x.pl):"")+(x.lg&&x.lg!=="eng"?" · language: "+E(x.lg):"")+'</div><div style="margin-top:4px">'
    +chip(nm(x.tp))+(x.st?chip(nm(x.st)):"")+(x.rl?chip("relation: "+nm(x.rl)):"")+chip("tone "+(x.tn>0?"+":"")+x.tn,tonec(x.tn))+chip("model confidence: "+x.cf+(x.p?" ("+Math.round(parseFloat(x.p)*100)+"%)":""))+'</div></div>'});
  $("list").innerHTML=h||'<p class="m">No headlines match these filters.</p>';$("more").hidden=f.length<=shown}
 function load(cc){if(loaded[cc])return Promise.resolve();loaded[cc]=1;
@@ -61,12 +61,12 @@ fetch("labels_merge.json").then(function(r){return r.json()}).then(function(m){M
  var m2=/(\d+)\s+of\s+(\d+)/.exec(st.rows_done||"");if(m2){var p=100*(+m2[1])/(+m2[2]);$("pri").style.left=Math.min(99,p)+"%";
   $("prt").textContent=(+m2[1]).toLocaleString()+" of "+(+m2[2]).toLocaleString()+" articles labeled ("+p.toFixed(1)+"%). Estimated finish: "+(st.eta||"unknown")+". Checked against held-out examples, the model scored "+(st["held-out_accuracy"]||"n/a")+" (the run does not say which label). State: "+(st.state||"unknown").toLowerCase()+"."}
  else $("prt").textContent=m.labelled.toLocaleString()+" articles labeled so far.";
- $("tot").textContent="("+m.labelled.toLocaleString()+" rows; headlines below are the "+m.shown.toLocaleString()+" of them that also appear in the project's public sample files)";
+ $("tot").textContent="("+m.labelled.toLocaleString()+" rows, each with its headline and link. This page shows the newest "+m.per_country_cap+" per country, "+m.shown.toLocaleString()+" in all.)";
  var b=$("bars");bars(b,"Topic",m.topics);bars(b,"Relation",m.relations);bars(b,"Tone",Object.keys(m.tone).reduce(function(o,k){o[(k>0?"+":"")+k]=m.tone[k];return o},{}));
  Object.keys(m.topics).forEach(function(t){$("ft").insertAdjacentHTML("beforeend",'<option value="'+E(t)+'">'+E(nm(t))+" ("+m.topics[t].toLocaleString()+" labeled)</option>")});
  Object.keys(m.relations).forEach(function(t){$("fr").insertAdjacentHTML("beforeend",'<option value="'+E(t)+'">'+E(nm(t))+"</option>")});
  var c=$("fc");c.innerHTML='<option value="__top">Top 15 countries by headlines</option><option value="__all">All countries (loads about 4 MB)</option>';
- Object.keys(m.shards).sort(function(a,b){return cn(a)<cn(b)?-1:1}).forEach(function(k){c.insertAdjacentHTML("beforeend",'<option value="'+E(k)+'">'+E(cn(k))+" ("+m.shards[k]+")</option>")});
+ Object.keys(m.shards).sort(function(a,b){return cn(a)<cn(b)?-1:1}).forEach(function(k){c.insertAdjacentHTML("beforeend",'<option value="'+E(k)+'">'+E(cn(k))+" ("+m.shards[k]+(m.totals&&m.totals[k]>m.shards[k]?" of "+m.totals[k].toLocaleString():"")+")</option>")});
  $("note").textContent=m.note+" Labels were made by an automatic model and are not verified. Headlines and links belong to their publishers.";
  pick()}).catch(function(){$("prt").textContent="The label summary could not be loaded."});
 ["fc"].forEach(function(i){$(i).onchange=pick});["ft","fr","fo","fq"].forEach(function(i){$(i).onchange=function(){shown=60;draw()}});

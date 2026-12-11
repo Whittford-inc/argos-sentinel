@@ -495,3 +495,5 @@ window.addEventListener("resize",function(){if(innerWidth>980){var r=document.ge
     if (document.body) add(); else document.addEventListener("DOMContentLoaded", add);
   } catch (e) {}
 })();
+/* Machine-label tags next to headlines that have a label (see build_labels_feed.py). Loads on every page; does nothing when no headline matches. */
+(function(){try{if(window.__argosLabelsLoaded)return;window.__argosLabelsLoaded=1;var x=document.createElement("script");x.src="labels_chips.js?v=1";x.async=true;document.head.appendChild(x)}catch(e){}})();
