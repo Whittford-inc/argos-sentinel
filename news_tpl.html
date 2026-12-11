@@ -26,10 +26,12 @@ const fmt=t=>new Date(t+":00Z").toLocaleString([],{month:"short",day:"numeric",h
 function setSnap(i){const n=H.snaps.length-1;i=+i;const sn=H.snaps[i],pv=H.snaps[i-1];
  const ids=new Set(sn.ids),pid=new Set(pv?pv.ids:[]);const nw=sn.ids.filter(x=>!pid.has(x)),gone=pv?pv.ids.filter(x=>!ids.has(x)):[];
  const cur=new Map(CUR.map(r=>[r[7],r]));
- D.rows=(only&&pv?nw:sn.ids).map(x=>H.rows[x]||cur.get(x)).filter(Boolean).sort((a,b)=>b[0]<a[0]?-1:1);
+ const sd=sn.t.slice(0,10),pd=pv?pv.t.slice(0,10):"",lab=CUR.filter(r=>r[1]==="Labeled"&&r[0]<=sd&&(!(only&&pv)||r[0]>pd));
+ D.rows=(only&&pv?nw:sn.ids).map(x=>H.rows[x]||cur.get(x)).filter(Boolean).concat(lab).sort((a,b)=>b[0]<a[0]?-1:1);
  $("rt").textContent=i===n?"Latest ("+fmt(sn.t)+")":sn.bf?"End of "+new Date(sn.t.slice(0,10)+"T12:00:00Z").toLocaleDateString([],{month:"short",day:"numeric",timeZone:"UTC"}):fmt(sn.t);
  $("rd").textContent=pv?`${sn.bf?"Reconstructed from record dates (day end). ":""}${sn.ids.length} records. Since the previous snapshot (${pv.bf?"end of "+new Date(pv.t.slice(0,10)+"T12:00:00Z").toLocaleDateString([],{month:"short",day:"numeric",timeZone:"UTC"}):fmt(pv.t)}): ${nw.length} new, ${gone.length} gone.`:`${sn.ids.length} records. This is the oldest snapshot kept.`;
- shown=40;draw()}
+  if(lab.length)$("rd").textContent+=` Plus ${lab.length.toLocaleString()} machine-labeled records dated on or before this snapshot.`;
+shown=40;draw()}
 function initRewind(){fetch("history.json").then(r=>r.ok?r.json():null).then(h=>{if(!h||!h.snaps||!h.snaps.length)return;H=h;CUR=D.rows.slice();$("rw").hidden=false;const n=H.snaps.length-1;$("rs").max=n;$("rs").value=n;
  if(n<1){$("rd").textContent="History starts now. Each refresh adds a snapshot, so rewind fills in over the next 72 hours.";$("rs").disabled=true}
  $("rs").oninput=e=>setSnap(e.target.value);$("rl").onclick=()=>{$("rs").value=n;only=false;$("ro").setAttribute("aria-pressed",false);setSnap(n)};$("ro").onclick=()=>{only=!only;$("ro").setAttribute("aria-pressed",only);setSnap($("rs").value)}
