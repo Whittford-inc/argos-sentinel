@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T03:53:38+00:00",
+ "at": "2026-12-11T06:09:55+00:00",
  "checks": [
   {
    "id": "json",
@@ -17,7 +17,7 @@
    "id": "news_ids",
    "label": "News row ids are unique",
    "status": "ok",
-   "detail": "4537 rows"
+   "detail": "4545 rows"
   },
   {
    "id": "news_shape",
@@ -29,7 +29,7 @@
    "id": "news_age",
    "label": "News hub rebuilt recently",
    "status": "ok",
-   "detail": "built 2026-12-10"
+   "detail": "built 2026-12-11"
   },
   {
    "id": "markets",
@@ -64,14 +64,14 @@
   {
    "id": "steps",
    "label": "Last update: every step succeeded",
-   "status": "ok",
-   "detail": "all steps ok"
+   "status": "warn",
+   "detail": "failed: datasets, mapscores"
   },
   {
    "id": "llm",
    "label": "Local Llama tagging has run",
    "status": "ok",
-   "detail": "547 headlines tagged by llama3.1:8b"
+   "detail": "563 headlines tagged by llama3.1:8b"
   },
   {
    "id": "llm_review",
@@ -83,18 +83,18 @@
    "id": "events",
    "label": "All-country relations data is fresh and sane",
    "status": "ok",
-   "detail": "1981 pairs, newest day 2026-12-09 (1 days old)"
+   "detail": "1981 pairs, newest day 2026-12-09 (2 days old)"
   },
   {
    "id": "cities",
    "label": "City-tagged news exists",
    "status": "ok",
-   "detail": "3242 stories placed in cities across 43 countries (as of 2026-12-10)"
+   "detail": "3269 stories placed in cities across 44 countries (as of 2026-12-11)"
   }
  ],
  "summary": {
-  "ok": 13,
-  "warn": 2,
+  "ok": 12,
+  "warn": 3,
   "fail": 0
  }
 }

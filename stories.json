@@ -2,6 +2,1177 @@
  "updated": "2026-12-11",
  "stories": [
   {
+   "id": "vbulletin2shell-137330",
+   "title": "vBulletin2Shell: one unauthenticated request runs commands on unpatched self-hosted forums, and the exploit is public",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Web applications",
+   "started": "2026-11-13",
+   "updated": "2026-12-11",
+   "takeaways": [
+    "CVE-2026-137330 lets a visitor with no account run operating-system commands on a self-hosted vBulletin server with a single request; VulnCheck scores it 9.8 under CVSS 3.1. [1][2]",
+    "vBulletin shipped Patch Level 1 on 19 November, but its notice described information-exposure fixes and did not mention code execution. [2]",
+    "A full analysis and working proof of concept have been public since 1 December; no exploitation in the wild had been reported in the sources read. [1][3][5]",
+    "Argos view: any board that skipped the 19 November patch because it read as an information fix should be patched now and checked for compromise."
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1059.004",
+     "label": "Unix Shell",
+     "note": "Argos mapping for command execution on Linux hosts."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1552.001",
+     "label": "Credentials In Files",
+     "note": "Argos mapping for reading the forum configuration file."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-11-13",
+     "t": "Private report",
+     "x": "Researcher Duarte Santos reports the flaw to vBulletin. [1][3]",
+     "s": [
+      1,
+      3
+     ]
+    },
+    {
+     "d": "2026-11-19",
+     "t": "Patch Level 1 released",
+     "x": "Fixes for branches 6.2.2, 6.2.3 and 6.2.4. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-11-26",
+     "t": "CVE reserved",
+     "x": "CVE IDs were requested from VulnCheck on 24 November. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Public analysis and proof of concept",
+     "x": "The researcher publishes details. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-12-02",
+     "t": "CVE record published",
+     "x": "VulnCheck advisory dated 2 December. [3][4]",
+     "s": [
+      3,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-07",
+     "t": "No attacks reported",
+     "x": "A later technical write-up found no reporting of exploitation as of this date. [5]",
+     "s": [
+      5
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "vBulletin is commercial forum software, and a flaw in its handling of BBCode attachment settings allows unauthenticated remote code execution on self-hosted installations. [1][2]",
+      "The researcher, Duarte Santos, named it vBulletin2Shell and published a full analysis on 1 December. [1][2]",
+      "Commands run as the web server user, who can read the forum configuration file and reach the database. [2]",
+      "Argos view: forum databases typically hold email addresses, password hashes and private messages, so a compromise is a data-protection event as well as a server intrusion."
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "The weakness is PHP object injection (CWE-502): request data reaches PHP's unserialize() function with no restriction on which classes it may create. [1][3]",
+      "The vulnerable call is in includes/vb5/template/bbcode.php, reached when the BBCode parser reads the settings value of an attachment tag. [3]",
+      "Classes bundled with the product, including Guzzle library classes, can then be chained to run shell commands. [3][5]",
+      "The vendor's fix makes unserialize() refuse objects; the bundled libraries themselves were not changed. [1][5]",
+      "The same release fixed two further flaws, CVE-2026-137328, which allows anyone to read private messages, and CVE-2026-137329, which exposes other users' saved searches and matching messages. [2][3]",
+      "Neither depends on the code execution flaw, and nobody has shown them chained. [2]"
+     ]
+    },
+    {
+     "h": "Affected versions",
+     "p": [
+      "Self-hosted versions before 6.2.2 Patch Level 1, 6.2.3 before Patch Level 1 and 6.2.4 before Patch Level 1 are affected. [3][4]",
+      "Patches exist only for 6.2.2, 6.2.3 and 6.2.4; installations on 6.2.1 or earlier must upgrade to 6.2.4 Patch Level 1. [3]",
+      "vBulletin Cloud is patched by the vendor and needs no customer action. [1][2]",
+      "The version tag on a forum's home page shows the base version but not the patch level, so confirm the level in the administration panel or by checking the patched files. [1][3][5]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "None of the sources opened gives a reliable count of exposed or unpatched forums. [1][2][3]",
+      "Argos view: self-hosted forums are often run by small teams or inherited from earlier projects, which makes slow patching likely. Financial and infrastructure firms should check customer communities, support boards and legacy marketing sites."
+     ]
+    },
+    {
+     "h": "Attack chain and ATT&CK mapping",
+     "p": [
+      "The attacker sends an unauthenticated POST request to the editor rendering route, /ajax/render/contententry_editor, or the equivalent routestring parameter (T1190, Argos mapping). [1][3]",
+      "The parser processes a forged attachment tag and deserialises attacker-supplied data. [3][5]",
+      "The gadget chain runs a shell command as the web server account, and the output comes back inside a PHP error message in the response. [3][5]",
+      "The published method writes nothing to disk, so evidence sits in request logs and responses. [5]",
+      "Argos view: expected follow-on steps are reading configuration secrets, dumping the user table or planting a web shell; none has been reported."
+     ]
+    },
+    {
+     "h": "Actor and exploitation status",
+     "p": [
+      "No threat actor is associated with the flaw and no confirmed attacks have been reported. [2][5]",
+      "CISA's decision-support entry records proof of concept as the exploitation state and rates the flaw automatable; it was not in CISA's Known Exploited Vulnerabilities catalog. [3][5]",
+      "One write-up says VulnCheck's own exploited list includes it, which sits awkwardly with the absence of reported attacks; the basis is not given (single source). [5]"
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "Search web access logs for POSTs to contententry_editor; ordinary logs omit bodies, so a match shows only that the route was used, and the route has legitimate uses. [3]",
+      "Prioritise requests to that route without a session cookie, and also match the routestring form in query strings and bodies. [5]",
+      "Where bodies are captured, look for an ATTACH=CONFIG tag with a serialised settings value, and for class names such as FileCookieJar, PumpStream or HandlerStack. [3][5]",
+      "Search the PHP error log for the text Undefined constant, which is the published output channel. [3][5]",
+      "A hit is a lead, not proof, and failed attempts may leave no trace; check config.php, the file tree and administrator accounts, and rotate the database password if a request succeeded. [3]",
+      "No public indicators of compromise exist. [3]"
+     ]
+    },
+    {
+     "h": "Mitigation and what it does not cover",
+     "p": [
+      "Apply Patch Level 1 for your branch or move to 6.2.4 Patch Level 1. [1][2]",
+      "If patching must wait, block POSTs to the route at a reverse proxy or web application firewall, including the routestring form. [1][3]",
+      "The block is a stopgap: it covers only the published path, does not remove the unsafe deserialisation, and another rendering route may reach the same parser. [3]",
+      "The vendor offers no official workaround, and the researcher's firewall suggestion is described as untested. [2]",
+      "Because the fix refuses all objects, legitimate features that depended on object deserialisation may stop working, so test after patching. [5]",
+      "Santos reports four more issues held back until they are fixed. [1][2]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos view: a regulated firm running an affected customer forum should treat exposure since 1 December as a potential incident until logs are reviewed, since access to member data can start notification clocks. Third-party community platforms should be asked for their patch level in writing."
+     ]
+    },
+    {
+     "h": "Conflicting accounts",
+     "p": [
+      "The vendor's 19 November notice described search and private-messaging fixes and left out code execution, while the researcher and VulnCheck describe critical code execution fixed by the same release. [1][2][4]",
+      "Scores differ by version of the scoring system, 9.8 under CVSS 3.1 and 9.3 under CVSS 4.0. [2][3]",
+      "The researcher's own web demonstration is simulated, according to The Hacker News. [2]"
+     ]
+    },
+    {
+     "h": "What is not yet known",
+     "p": [
+      "Whether anyone exploited the flaw between the patch and now, how many boards remain unpatched, and what the four undisclosed issues are. [1][2]",
+      "The assessment would rise to Critical with a confirmed attack or a CISA listing."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity High, status Developing. High and not Critical because the product's footprint in regulated sectors appears small and no attack is confirmed; the flaw itself is critical on any board that runs it. Confidence: high on the flaw and fix, low on exposure.",
+      "Argos view: with a complete public exploit, opportunistic scanning within the next 7 to 30 days is likely. Expect a further vendor patch if the four held-back issues are fixed.",
+      "Not verified by Argos: the exploit was not run or tested, and the vendor's own forum notice was not opened."
+     ]
+    },
+    {
+     "h": "Questions to ask now",
+     "p": [
+      "Argos view: do we or a supplier host any vBulletin board, including forgotten ones?",
+      "Argos view: can we show the patch level, not just the version number?",
+      "Argos view: do we keep logs back to 1 December for the editor route?"
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Find every self-hosted vBulletin instance and apply Patch Level 1 or upgrade to 6.2.4 PL1",
+     "owner": "Web platform owner",
+     "when": "within 24 h",
+     "invest": "hours",
+     "risk": "Unauthenticated code execution",
+     "metric": "Patch level confirmed in AdminCP for each board",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Where patching must wait, block the contententry_editor route in path, query string and body",
+     "owner": "Network lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Published exploit path",
+     "metric": "Test request refused",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Hunt logs since 1 December, review config.php, files and admin accounts, and rotate the database password if any attempt succeeded",
+     "owner": "SOC lead",
+     "when": "within 3 days",
+     "invest": "medium",
+     "risk": "Undetected compromise",
+     "metric": "Review recorded per board",
+     "src": [
+      3,
+      5
+     ]
+    }
+   ],
+   "iocs": [],
+   "detections": [
+    {
+     "lang": "spl",
+     "title": "POSTs to the vBulletin editor render route (needs validation; adjust index and fields)",
+     "code": "index=<web> method=POST (uri_path=\"*ajax/render/contententry_editor*\" OR uri_query=\"*routestring=ajax/render/contententry_editor*\")\n| stats count values(useragent) by clientip, status",
+     "src": [
+      3,
+      5
+     ]
+    }
+   ],
+   "assets": "Self-hosted vBulletin forums, their databases and configuration secrets.",
+   "gaps": [
+    "No count of exposed boards.",
+    "No indicators of compromise published. [3]",
+    "The vendor's forum notice was not opened directly."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "vBulletin2Shell analysis",
+     "pub": "Duarte Santos (researcher)",
+     "date": "1 Dec 2026",
+     "url": "https://duartecsantos.github.io/posts/vbulletin2shell/",
+     "type": "Original research (primary)"
+    },
+    {
+     "n": 2,
+     "title": "Critical vBulletin Flaw Gets Public Exploit for Unauthenticated Remote Code Execution",
+     "pub": "The Hacker News",
+     "date": "3 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "vBulletin2Shell: vBulletin BBCode RCE (CVE-2026-137330)",
+     "pub": "Ostorlab",
+     "date": "2 Dec 2026",
+     "url": "https://blog.ostorlab.co/vbulletin2shell-vbulletin-bbcode-rce-cve-2026-137330.html",
+     "type": "Security vendor blog"
+    },
+    {
+     "n": 4,
+     "title": "vBulletin unauthenticated RCE via PHP object injection (advisory)",
+     "pub": "VulnCheck",
+     "date": "2 Dec 2026",
+     "url": "https://www.vulncheck.com/advisories/vbulletin-before-6.2.2-patch-level-1-6.2.3-patch-level-1-and-6.2.4-patch-level-1-unauthenticated-rce-via-php-object-injection-vbulletin2shell",
+     "type": "CVE numbering authority (primary)"
+    },
+    {
+     "n": 5,
+     "title": "One Guest, One POST: vBulletin2Shell",
+     "pub": "DEV Community (dohyeontech)",
+     "date": "Dec 2026",
+     "url": "https://dev.to/dohyeontech/one-guest-one-post-vbulletin2shell-unserialized-its-way-from-bbcode-to-shellexec-4lgc",
+     "type": "Independent write-up"
+    }
+   ],
+   "related": {
+    "q": "vBulletin"
+   },
+   "families": []
+  },
+  {
+   "id": "ai-cryptanalysis-pqc-warning-2026-12",
+   "title": "AI cryptanalysis warning: Washington, browsers and New York's regulator speed up the move off today's public-key cryptography",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Financial services",
+   "started": "2026-11-30",
+   "updated": "2026-12-11",
+   "takeaways": [
+    "On 2 December the NSA told owners of US national security systems to accelerate post-quantum migration immediately, citing private disclosures by frontier AI companies; US agencies also said there is no immediate and widespread threat. [1][2]",
+    "OpenAI and Anthropic say they found weaknesses in the mathematics of some cryptography the internet relies on, but have not named the algorithms, the cost of an attack or their method. [3][4]",
+    "The near-term, dated change for most organisations is certificates: Chrome will stop trusting ECDSA P-256 certificate authority keys on 15 March 2027, and Microsoft Edge has set the same date. [6][11]",
+    "New York's financial regulator tied the issue to existing Part 500 duties on risk assessment, asset inventory and third parties, without adding a new deadline. [8]",
+    "Argos view: treat this as two separate jobs with different clocks: replace affected certificate chains before March, and build a cryptographic inventory that makes any later algorithm swap possible."
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1040",
+     "label": "Network Sniffing",
+     "note": "Argos mapping for the collect-now, decrypt-later risk that NSA describes."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-11-30",
+     "t": "Expert group reviews Anthropic's lattice results",
+     "x": "The Cryptography Incident Review Group says the quantum attack published on 16 November does not threaten ML-KEM or ML-DSA now. [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2026-12-02",
+     "t": "NSA advisory and joint US statement",
+     "x": "NSA urges immediate acceleration for national security systems; ONCD, NSA and CISA say no immediate and widespread threat. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Eight companies back faster migration",
+     "x": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle urge adoption of NIST standards. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Chrome, NYDFS and Let's Encrypt act",
+     "x": "Chrome announces the P-256 CA distrust, NYDFS issues an industry letter and Let's Encrypt publishes recommendations. [6][8][9]",
+     "s": [
+      6,
+      8,
+      9
+     ]
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Edge sets the same cut-off; France keeps its target",
+     "x": "Microsoft Edge adopts 15 March 2027; ANSSI says there is no immediate operational threat. [11]",
+     "s": [
+      11
+     ]
+    },
+    {
+     "d": "2026-12-05",
+     "t": "OpenAI and Anthropic confirm they were the finders",
+     "x": "A joint statement says the findings do not affect NIST's post-quantum standards. [3][4]",
+     "s": [
+      3,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Reuters: NSA weighing research restrictions",
+     "x": "Reported proposals include security clearances; labs reportedly paused work. [10]",
+     "s": [
+      10
+     ]
+    },
+    {
+     "d": "2027-03-15",
+     "t": "Scheduled browser distrust",
+     "x": "Chrome and Edge stop trusting certificate chains with a P-256 CA key. [6][11]",
+     "s": [
+      6,
+      11
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "On 2 December the NSA advised owners, operators and vendors of US National Security Systems to speed up their move to post-quantum cryptography, citing recent discoveries reported by frontier AI companies that affect some cryptographic systems in use. [1]",
+      "The same day the Office of the National Cyber Director, NSA and CISA said the advances do not present an immediate and widespread threat to that cryptography, while committing to speed up the government's own upgrade. [2]",
+      "On 5 December OpenAI and Anthropic said their researchers had separately found the weaknesses while testing unreleased models, that the flaws sit in the underlying mathematics, and that NIST's post-quantum standards are unaffected. [3][4]",
+      "Public-key cryptography underpins web connections, digital signatures and firmware validation, and NSA flags firmware signatures and hardware roots of trust as particularly hard to change over a device's life. [1]",
+      "Argos view: the unusual feature is that a change in the threat assessment has been announced without the evidence. Defenders are asked to move on the word of governments and the finders."
+     ]
+    },
+    {
+     "h": "Background: what is known about the weaknesses",
+     "p": [
+      "Neither company has said which algorithms are affected, whether exploitation needs a quantum computer or what an attack would cost, and both are withholding methods and discovery dates. [3][4]",
+      "Mozilla has said it understands there has been a substantial advance in classical cryptanalysis against at least one widely used public-key system, but that the detail has not been shared with it (single source for Mozilla's statement). [4]",
+      "A separate, published piece of work often confused with the warning is Anthropic's 16 November lattice result, a claimed quantum attack on some module-lattice problems. [5]",
+      "The Cryptography Incident Review Group concluded that attack is galactic in scale against ML-KEM and ML-DSA, so it does not threaten them now, although its asymptotic speed-up could matter if the schemes are scaled up in certain ways. [5]",
+      "The Hacker News reports that this lattice research is unrelated to the undisclosed weaknesses. [4]",
+      "The group's advice is to continue migrating, choose the highest security level an application supports, use hybrids built on different mathematical foundations and design systems so schemes can be replaced quickly. [5]",
+      "NIST finalised its first post-quantum standards, ML-KEM, ML-DSA and SLH-DSA, in August 2024. [2]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "The browser change is triggered by a P-256 key in any certificate authority in the chain, not by the website's own key. [7]",
+      "An issuance analysis cited by The Hacker News counted 64 issuing authorities with P-256 keys, which signed 27.5 percent of new TLS certificates in November 2026; the largest included Google Trust Services, ZeroSSL, SSL.com and Sectigo (single source). [7]",
+      "A small survey cited in the same report found 8 of 39 sites chaining through such an authority, including Coinbase and Visa; a sample that size says nothing about the whole web (single source). [7]",
+      "Google says it has contacted all certificate authorities with affected keys. [6]",
+      "The sources read do not say how private or enterprise certificate authorities are treated. [6][7]"
+     ]
+    },
+    {
+     "h": "How the risk would play out",
+     "p": [
+      "NSA says adversaries are already collecting encrypted data in order to decrypt it once quantum capability matures. [1]",
+      "Argos view: that collection risk (T1040) applies today to traffic with a long secrecy life, such as identity data, health records, contracts and interbank instructions.",
+      "Argos view: a break of a signature algorithm would be a different problem, allowing impersonation or forged software updates instead of reading old traffic. No source says which of these the undisclosed findings enable.",
+      "No source reports any use of the new findings by an attacker. [3][4]"
+     ]
+    },
+    {
+     "h": "Actors and accounts of who found what",
+     "p": [
+      "There is no threat actor in this story; the finders are AI developers, who say they reported the issues to the US government and coordinated disclosure with it. [3]",
+      "Reuters reported on 6 December, citing two unnamed people, that NSA is weighing restrictions including security clearances for sensitive AI cryptography work, limits on commercial users and early access to findings, and that Google, OpenAI and Anthropic had paused some research at its request (single-origin report). [10]",
+      "Reuters could not establish whether the proposals would become formal rules. [10]",
+      "Security researcher Christopher Soghoian told Reuters that restricting US researchers would not stop others, since nobody can hold a monopoly over mathematics. [10]",
+      "Two members of the House Homeland Security Committee asked for a classified briefing from Anthropic and OpenAI. [2]"
+     ]
+    },
+    {
+     "h": "What to check and monitor",
+     "p": [
+      "There are no indicators of compromise or detection signatures; this is an exposure-management problem. [1][3]",
+      "Check whether any certificate in your served chains has a P-256 certificate authority key, and work with your certificate authority or host to replace it before 15 March 2027. [6]",
+      "Google recommends moving server keys away from ECDSA P-256 and enabling the hybrid key agreement X25519MLKEM768. [6]",
+      "Let's Encrypt asks ECDSA clients to request 384-bit certificates and RSA clients to default to 3072-bit, and aims for Merkle Tree Certificates around early February 2027 without a firm date. [9]",
+      "NSA's steps are to inventory cryptographic dependencies including signatures and firmware validation, assess risk, then triage and implement, with cryptographic agility and acquisition requirements built in. [1]",
+      "Argos view: certificate-transparency monitoring and TLS scanning will find web chains quickly; internal PKI, code signing, hardware security modules, payment terminals and vendor appliances will take much longer and need owners."
+     ]
+    },
+    {
+     "h": "What the fix does not cover",
+     "p": [
+      "Replacing a certificate chain answers the browser deadline but does not protect recorded traffic; that needs post-quantum key agreement on the connection. [6]",
+      "Full post-quantum authentication on the web depends on newer certificate formats that Chrome plans to support early next year. [6]",
+      "Argos view: hybrid key agreement on public websites does nothing for private links, file transfers, VPNs or stored data unless those are changed too.",
+      "Argos view: moving from P-256 to P-384 or larger RSA satisfies the browser rule but is still classical cryptography, so it is a stop-gap in a post-quantum plan."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "On 3 December the New York Department of Financial Services warned regulated entities that advances in quantum computing and AI may weaken widely used encryption and signatures protecting nonpublic information such as passwords. [8]",
+      "It says firms should use the asset inventories required by Section 500.13 to speed up the cryptographic inventory, strongly recommends considering the effect on Section 500.9 risk assessments, and asks them to consider what third-party service providers are doing. [8]",
+      "The NSA advisory is written for national security systems and does not bind banks. [1][12]",
+      "In Europe and the UK, a trade-site compilation reports that ECB supervisors will assess post-quantum preparedness in their 2027 to 2029 priorities, that the Bank of England's Financial Policy Committee called an orderly transition the immediate financial stability priority, and that the UK NCSC kept its 2028, 2031 and 2035 milestones (single secondary source for this paragraph). [12]",
+      "The same compilation reports an EBA finding that 8 percent of banks have an operational post-quantum roadmap and 73 percent have no documented view of vendors' roadmaps (single secondary source; original not opened). [12]",
+      "Argos view: examiners are likely to ask for evidence of an inventory and a named owner well before they ask for completed migration."
+     ]
+    },
+    {
+     "h": "Conflicting and differing accounts",
+     "p": [
+      "The tone differs by author: NSA calls for immediate acceleration for the systems it covers, while the joint statement, the companies and France's ANSSI say there is no immediate threat. [1][2][3][11]",
+      "France kept its end-2030 target for sensitive systems, while a compilation reports Germany's BSI saying timelines will need to be substantially shortened (single source for BSI). [11][12]",
+      "Google's Chrome post is dated 3 December, while The Hacker News article of 5 December describes the announcement as made the day before. [6][7]",
+      "Cloudflare's chief executive indicated he had been briefed and that the matter is serious, without giving detail, which is harder to square with a low-urgency reading than the official wording. [2]"
+     ]
+    },
+    {
+     "h": "What is not yet known",
+     "p": [
+      "Which algorithm or curve is affected, how large the speed-up is and whether it is practical today are not public. [3][4]",
+      "NIST said it would publish a more aggressive deprecation timeline and had not done so as of 9 December. [11]",
+      "The assessment would change sharply if an algorithm were named, if a practical attack were demonstrated, or if governments set binding deadlines for the private sector."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity High, status Developing. High because it touches cryptography that financial services depend on and carries a dated browser deadline; not Critical because no practical attack is public and the US agencies say the threat is not immediate. Confidence: high on the announcements and dates, low on the underlying technical severity.",
+      "Argos view: over the next 7 to 30 days expect more certificate authority and vendor notices, possibly NIST's revised timeline, and supervisory questions. Do not read P-256 distrust as proof that P-256 has been broken; no source states that. Plan so that a later disclosure naming an algorithm can be answered by looking it up in an inventory instead of starting one.",
+      "Not verified by Argos: the technical claims themselves, which nobody outside the finders and briefed parties can check."
+     ]
+    },
+    {
+     "h": "Questions to ask now",
+     "p": [
+      "Argos view: which of our public and partner-facing certificate chains contain a P-256 authority key, including those served by SaaS providers and content networks?",
+      "Argos view: do any mobile apps, devices or integrations pin a certificate or authority that would have to change?",
+      "Argos view: which data we send today must still be secret in ten years, and is that traffic using hybrid post-quantum key agreement?"
+     ]
+    }
+   ],
+   "table": {
+    "title": "Dates and deadlines",
+    "head": [
+     "Date",
+     "Who",
+     "What"
+    ],
+    "rows": [
+     [
+      "2027 (early Feb, aim)",
+      "Let's Encrypt",
+      "Merkle Tree Certificates, no firm date [9]"
+     ],
+     [
+      "2027-03-15",
+      "Chrome, Edge",
+      "Distrust of P-256 CA keys [6][11]"
+     ],
+     [
+      "2027, first half",
+      "OpenAI, Anthropic",
+      "Own systems' migration planned [4][11]"
+     ],
+     [
+      "2030 end",
+      "ANSSI",
+      "Target for sensitive systems [11]"
+     ],
+     [
+      "2035",
+      "NIST roadmap",
+      "Quantum-vulnerable algorithms removed [2]"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Scan public and partner-facing TLS chains for P-256 certificate authority keys, including third-party hosted names",
+     "owner": "PKI lead",
+     "when": "within 14 days",
+     "invest": "low",
+     "risk": "Browser warnings and outage after 15 March 2027",
+     "metric": "Every chain listed with replacement date",
+     "src": [
+      6,
+      7
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Brief the risk committee and record the issue in the Part 500 or equivalent risk assessment",
+     "owner": "CISO",
+     "when": "within 30 days",
+     "invest": "low",
+     "risk": "Supervisory finding",
+     "metric": "Dated entry with owner",
+     "src": [
+      8
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Build a cryptographic inventory from the existing asset inventory: algorithms, signatures, firmware validation",
+     "owner": "Security architecture",
+     "when": "start within 30 days",
+     "invest": "high",
+     "risk": "Cannot respond to a named algorithm break",
+     "metric": "Coverage percentage of critical systems",
+     "src": [
+      1,
+      8
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Enable X25519MLKEM768 hybrid key agreement on internet-facing services and test client compatibility",
+     "owner": "Network lead",
+     "when": "next change window",
+     "invest": "medium",
+     "risk": "Collect-now, decrypt-later",
+     "metric": "Share of public TLS sessions negotiating hybrid",
+     "src": [
+      6
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Ask critical suppliers for their post-quantum roadmap and certificate chain status",
+     "owner": "Third-party risk",
+     "when": "within 60 days",
+     "invest": "medium",
+     "risk": "Supplier dependency",
+     "metric": "Responses from all critical suppliers",
+     "src": [
+      8,
+      12
+     ]
+    }
+   ],
+   "iocs": [],
+   "detections": [],
+   "assets": "TLS certificate chains, internal PKI, code and firmware signing, hardware security modules and long-lived sensitive data in transit.",
+   "gaps": [
+    "Affected algorithms undisclosed. [3][4]",
+    "Treatment of private certificate authorities not stated. [6][7]",
+    "European regulator statements come from one secondary compilation. [12]",
+    "Reuters report on NSA restrictions read through a trade outlet. [10]"
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "NSA advises immediate transition to post-quantum cryptography",
+     "pub": "National Security Agency",
+     "date": "2 Dec 2026",
+     "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+     "type": "Government (primary)"
+    },
+    {
+     "n": 2,
+     "title": "NSA Urges Immediate Post-Quantum Migration After Undisclosed AI Cryptography Discoveries",
+     "pub": "The Hacker News",
+     "date": "3 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Joint statement on cryptography",
+     "pub": "Anthropic (with OpenAI)",
+     "date": "5 Dec 2026",
+     "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+     "type": "Company statement (primary)"
+    },
+    {
+     "n": 4,
+     "title": "OpenAI and Anthropic Confirm Internet Cryptography Weaknesses Found During AI Model Testing",
+     "pub": "The Hacker News",
+     "date": "5 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "Statement 1 on the lattice cryptography results",
+     "pub": "Cryptography Incident Review Group",
+     "date": "30 Nov 2026",
+     "url": "https://cirg.org/statements/1/",
+     "type": "Expert review (primary)"
+    },
+    {
+     "n": 6,
+     "title": "Keeping HTTPS connections safe in Chrome",
+     "pub": "Google",
+     "date": "3 Dec 2026",
+     "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+     "type": "Vendor announcement (primary)"
+    },
+    {
+     "n": 7,
+     "title": "Google Chrome to Distrust P-256 CA Keys in March 2027",
+     "pub": "The Hacker News",
+     "date": "5 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html",
+     "type": "News"
+    },
+    {
+     "n": 8,
+     "title": "Cybersecurity Advisory: Transitioning to Post-Quantum Cryptography",
+     "pub": "New York Department of Financial Services",
+     "date": "3 Dec 2026",
+     "url": "https://www.dfs.ny.gov/industry-guidance/industry-letters/il20261203-transitioning-to-post-quantum-cryptography",
+     "type": "Regulator (primary)"
+    },
+    {
+     "n": 9,
+     "title": "Cryptographic algorithm recommendations",
+     "pub": "Let's Encrypt",
+     "date": "3 Dec 2026",
+     "url": "https://letsencrypt.org/2026/12/03/crypto-algorithms",
+     "type": "Certificate authority (primary)"
+    },
+    {
+     "n": 10,
+     "title": "NSA Weighs Limits on AI Cryptography Research",
+     "pub": "eSecurity Planet (citing Reuters)",
+     "date": "7 Dec 2026",
+     "url": "https://www.esecurityplanet.com/artificial-intelligence/news-nsa-ai-cryptography-research-restrictions/",
+     "type": "News"
+    },
+    {
+     "n": 11,
+     "title": "AI, Not Quantum Computers, Reset the Post-Quantum Clock",
+     "pub": "OODA Loop",
+     "date": "Dec 2026",
+     "url": "https://oodaloop.com/analysis/disruptive-technology/ai-not-quantum-computers-set-the-post-quantum-clock/",
+     "type": "Analysis"
+    },
+    {
+     "n": 12,
+     "title": "The AI encryption warning and banks",
+     "pub": "BankingNewsAI",
+     "date": "Dec 2026",
+     "url": "https://www.bankingnewsai.com/post-quantum-banking",
+     "type": "Trade compilation"
+    }
+   ],
+   "related": {
+    "q": "post-quantum"
+   },
+   "families": []
+  },
+  {
+   "id": "codesys-plc2shell-127148",
+   "title": "CODESYS PLC2Shell: a 9.8 pre-login flaw in the runtime inside many industrial controllers, with the Linux fix still not listed",
+   "status": "Developing",
+   "severity": "Critical",
+   "topic": "Network and OT devices",
+   "started": "2026-11-30",
+   "updated": "2026-12-11",
+   "takeaways": [
+    "CVE-2026-127148 lets an unauthenticated attacker who can reach a CODESYS Control runtime's online services run code on it with one crafted packet; CERT@VDE scores it 9.8. [1][3]",
+    "Windows-based products have a fix (3.5.22.50), but the Linux, embedded and virtual line needs 4.24.0.0, planned for December and not listed on the vendor's release page when checked. [1][7]",
+    "Researchers found more than 1,000 CODESYS devices directly reachable from the internet; reachability alone does not prove each one is vulnerable. [2][6]",
+    "No exploitation in the wild has been reported, but two public proof-of-concept repositories have been reported and not validated. [4][6]",
+    "Argos view: do not wait for the patch; cut every path to the online-service ports except from named engineering hosts."
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T0883",
+     "label": "Internet Accessible Device",
+     "note": "Argos mapping for exposed runtimes."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T0866",
+     "label": "Exploitation of Remote Services",
+     "note": "Argos mapping for CVE-2026-127148."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T0889",
+     "label": "Modify Program",
+     "note": "Argos mapping of possible follow-on; not observed."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T0857",
+     "label": "System Firmware",
+     "note": "Argos mapping for lab persistence reported by the researchers; not observed in attacks."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-07-07",
+     "t": "Findings reported to CODESYS",
+     "x": "Limes Security sent a report with proof-of-concept exploits through CERT@VDE. [2][4]",
+     "s": [
+      2,
+      4
+     ]
+    },
+    {
+     "d": "2026-10-29",
+     "t": "First CVE IDs assigned",
+     "x": "The parties agreed that no proof-of-concept code would be published with the research. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-11-24",
+     "t": "Visualization advisory",
+     "x": "VDE-2026-154 published, fixed in CODESYS Visualization 4.11.0.0. [2][4]",
+     "s": [
+      2,
+      4
+     ]
+    },
+    {
+     "d": "2026-11-30",
+     "t": "CODESYS Control advisories",
+     "x": "VDE-2026-169 and VDE-2026-170 published; 3.5.22.50 available for the first product group. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Canada relays the advisories; first public PoC reported",
+     "x": "The Canadian Cyber Centre issued AV26-1216; Ostorlab dates a first proof-of-concept repository to the same day. [4][5]",
+     "s": [
+      4,
+      5
+     ]
+    },
+    {
+     "d": "2026-12-02",
+     "t": "PLC2Shell research published",
+     "x": "Limes Security describes about 40 findings and withholds exploit detail. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Exposure scan",
+     "x": "1,094 internet-reachable controllers reported in 43 countries. [4][6]",
+     "s": [
+      4,
+      6
+     ]
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Second public PoC reported",
+     "x": "Neither Ostorlab nor the Cloud Security Alliance validated the repositories. [4][6]",
+     "s": [
+      4,
+      6
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Newer Windows runtime listed",
+     "x": "The vendor release page shows Control Win SL 3.5.22.60; the Linux SL line still shows 4.23.0.0 (checked 11 December). [7]",
+     "s": [
+      7
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "On 30 November CERT@VDE, the German industrial vulnerability coordinator, published advisory VDE-2026-169 for five flaws in CODESYS Control, the runtime software that executes control logic on programmable logic controllers (PLCs) and software controllers. [1]",
+      "The most serious, CVE-2026-127148, allows a remote attacker with no account to execute arbitrary code by sending a specially crafted packet, and needs no action by any user. [1][3]",
+      "On 2 December Felix Eberstaller of Limes Security published the research behind it under the name PLC2Shell, covering about 40 findings in CODESYS Control, Visualization and engineering components. [3]",
+      "CODESYS is not one vendor's PLC: device makers build the runtime into their own controllers, so many operators depend on those makers to ship a firmware update. [3]",
+      "Argos view: this is the kind of flaw that decides whether network segmentation in a plant is real. Anyone who can open a connection to the programming interface is a candidate attacker, with or without credentials."
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "The flaw is an out-of-bounds write (CWE-787) in the CmpChannelMgr and CmpChannelMgrEmbedded components, caused by improper length checking of online service packets. [1]",
+      "These components sit below the runtime's authentication layer, so the memory corruption happens before any login check; the Cloud Security Alliance note says turning on runtime user management is unlikely to block it. [6]",
+      "Online services are the interface that programming tools use to load and manage logic on the device. [3]",
+      "Limes reports a lab exploit that works with address space layout randomisation enabled, using a different approach on Windows, Linux and VxWorks because reliability depends on the target's memory layout. [2]",
+      "The researchers report code execution on those three runtime types and on a physical Schneider Electric Modicon M241 controller. [3][4]",
+      "On lab devices they also achieved persistence that survives a restart and lasts until the firmware is reflashed (researcher report, not independently reproduced). [2]",
+      "The same advisory lists four lesser flaws that need an account: incorrect authorization in redundancy handling (CVE-2026-127149, 7.1), an integer underflow in settings handling (CVE-2026-127147, 6.5), a path traversal (CVE-2026-127150, 5.5) and a debug authorization gap (CVE-2026-127146, 4.3). [1]",
+      "The redundancy flaw is notable for plant safety planning because a low-privileged user can change redundancy configuration or stop a PLC from controlling the process. [1]"
+     ]
+    },
+    {
+     "h": "Affected products and versions",
+     "p": [
+      "The first group, versions 3.0.0.0 up to but not including 3.5.22.50, covers Control RTE (SL) including the Beckhoff CX variant, Control Win (SL), HMI (SL), Gateway, Edge Gateway for Windows, Runtime Toolkit, Safety SIL2, PLCHandler, OPC DA Server SL, the visualisation toolkits and the simulation runtime in Development System V3. [1]",
+      "The second group, versions 3.5.0.0 up to but not including 4.24.0.0, covers Control for Linux SL and Linux ARM SL, Raspberry Pi SL, BeagleBone SL, IOT2000 SL, emPC-A/iMX6 SL, PFC100 and PFC200 SL, PLCnext SL, WAGO Touch Panels 600 SL, Virtual Control SL, TargetVisu for Linux SL and Edge Gateway for Linux. [1]",
+      "Fixed releases are 3.5.22.50 for the first group and 4.24.0.0, planned for December 2026, for the second. [1]",
+      "The vendor's release page, checked on 11 December, still showed 4.23.0.0 dated 22 October for the Linux, Raspberry Pi, PFC200, PLCnext and Virtual Control products, so Argos treats the second group as unpatched at that time (single source, and pages can lag). [7]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "CODESYS states its technology runs in more than ten million controllers from over 500 device manufacturers; that is an installed-base figure, not a count of vulnerable devices. [6]",
+      "A Limes scan dated 3 December found 1,094 controllers reachable from the internet across 43 countries, with WAGO the largest group, followed by Schneider Electric, INVT, OWEN and Turck. [4]",
+      "Of the 417 devices in that scan that reported a runtime version, none ran a fixed release. [4][6]",
+      "The research page now gives 1,287 reachable devices, a higher figure than the one others quoted; it does not say in the text Argos read whether the method or date changed. [2]",
+      "No source gives a count of exposed devices inside corporate or plant networks, which is where most controllers should be. [1][2]"
+     ]
+    },
+    {
+     "h": "Attack chain and ATT&CK mapping",
+     "p": [
+      "Step 1, reach the service: the attacker finds a runtime on the internet (T0883) or already has a foothold on a network that can reach it; Limes says the online service listens on TCP 11740 and 1217. [4]",
+      "Step 2, exploit: a crafted online-service packet triggers the out-of-bounds write before authentication (T0866, Argos mapping). [1]",
+      "Step 3, execute: the attacker runs code in the context of the controller runtime. [1][3]",
+      "Step 4, possible follow-on: control logic or setpoints could be changed (T0889) and code could persist across restarts (T0857); only the persistence has been shown, and only in a lab. [2]",
+      "Failed attempts may leave no clear trace, although unexplained restarts can be a lead. [4]",
+      "Argos view: the likelier route into a well-run plant is through an engineering workstation, a vendor remote-access path or a flat network, not a directly exposed PLC."
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "No threat actor is linked to this flaw, and CERT@VDE and CISA have reported no exploitation. [6]",
+      "CISA's decision-support entry for the CVE recorded exploitation as none on 30 November while rating the flaw automatable with total technical impact. [4][6]",
+      "Credit for the critical flaw goes to Eberstaller and, independently, Luca Borzacchiello of Nozomi Networks. [1][3]",
+      "Argos view: recent activity against internet-exposed PLCs, including the TURNTAG campaign covered separately by Argos, shows that actors do scan for controllers, but nothing connects those actors to this CVE."
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "No indicators of compromise have been published. [4]",
+      "Review connections to TCP 11740 and 1217 and flag any source that is not an engineering workstation. [4][6]",
+      "Compare the running application with the last approved project, looking for unexpected downloads or changed setpoints, and check firmware and application integrity against the manufacturer's baseline. [4]",
+      "Investigate unexplained controller restarts and process anomalies as leads, not proof. [4][6]",
+      "Limes recommends OT network monitoring for connections to online services from unexpected systems and integrity checks, because patching alone does not show what a controller is already running. [2]",
+      "The Cloud Security Alliance lists UDP ports 1740 to 1743 as a precaution; neither advisory states which transports reach the vulnerable component. [6]"
+     ]
+    },
+    {
+     "h": "Mitigation and what it does not cover",
+     "p": [
+      "Update the first product group to 3.5.22.50 or later and CODESYS Visualization to 4.11.0.0. [1][2]",
+      "For the Linux group, install 4.24.0.0 when released; embedded controllers need the device manufacturer's firmware. [2][4]",
+      "Until then, restrict online services with firewalls and segmentation to trusted systems, keep devices off untrusted networks and use a VPN with strong authentication for remote access. [1]",
+      "These are compensating controls, not a fix. [4]",
+      "A compromised engineering workstation that is allowed through the firewall would still reach the service, so Limes also advises keeping those workstations updated and connecting them only to trusted runtimes. [2]",
+      "One author of a public repository claims a separate overflow still crashes 3.5.22.50; CODESYS has not confirmed it (single source, unverified). [4][6]",
+      "Unsupported devices may never be patched, which leaves segmentation as the lasting control. [2]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Regulated plants may need to retest before installing a runtime update, which lengthens the exposure window. [3]",
+      "Whether the flaw could defeat a certified safety function has not been demonstrated, even though Safety SIL2 is on the affected list. [3][6]",
+      "Argos view: for critical-infrastructure operators this belongs in the asset-risk register now, with a named owner per site, because the fix timeline is set by third parties. Financial firms are mostly exposed indirectly, through building management, data-centre power and cooling controls, or through suppliers; ask facilities teams and colocation providers whether any controller uses a CODESYS runtime."
+     ]
+    },
+    {
+     "h": "Conflicting accounts",
+     "p": [
+      "Exposure counts differ: 1,094 devices in the 3 December scan quoted by Ostorlab and the Cloud Security Alliance, and 1,287 on the research page read on 11 December. [2][4][6]",
+      "Ostorlab dates the first public proof of concept to 1 December, a day before the 2 December research publication; it has not validated either repository, and other accounts say the researchers released no exploit code. [2][3][4]",
+      "The research page states that exploit detail is withheld, so any public code should be treated as unconfirmed and possibly build-specific. [2][4]"
+     ]
+    },
+    {
+     "h": "What is not yet known",
+     "p": [
+      "The release date of 4.24.0.0 and of device makers' firmware is not stated beyond the December plan. [1]",
+      "It is not known whether the public repositories work reliably, or whether anyone has used them. [4][6]",
+      "About 30 further findings remain under coordinated disclosure, so more advisories are likely. [3]",
+      "The assessment would change on a CISA Known Exploited Vulnerabilities listing, a validated public exploit, or a report of tampering at a real site."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity Critical, status Developing. Confidence: high that the flaw is real and serious (vendor-coordinated advisory and independent finders), moderate on exposure numbers, low on whether public exploit code works.",
+      "Argos view: over the next 7 to 30 days expect the Linux release, a run of device-maker advisories and more scanning of ports 11740 and 1217. Exploitation against internet-exposed controllers is plausible but not predictable from current evidence. The rating would drop to High once the Linux fix and the main OEM firmware are out and no exploitation has appeared.",
+      "Not verified by Argos: the exploit demonstrations, the scan results and the public repositories."
+     ]
+    },
+    {
+     "h": "Questions to ask now",
+     "p": [
+      "Argos view: which of our controllers, HMIs, gateways and soft PLCs embed a CODESYS runtime, and which version does each report?",
+      "Argos view: from which network segments can anyone reach TCP 11740 or 1217 today, including through vendor remote access?",
+      "Argos view: do we hold a known-good copy of each controller's application and firmware to compare against?"
+     ]
+    }
+   ],
+   "table": {
+    "title": "CODESYS Control flaws in VDE-2026-169",
+    "head": [
+     "CVE",
+     "CVSS 3.1",
+     "Weakness",
+     "Account needed"
+    ],
+    "rows": [
+     [
+      "CVE-2026-127148",
+      "9.8",
+      "Out-of-bounds write",
+      "None"
+     ],
+     [
+      "CVE-2026-127149",
+      "7.1",
+      "Incorrect authorization (redundancy)",
+      "Low privilege"
+     ],
+     [
+      "CVE-2026-127147",
+      "6.5",
+      "Integer underflow (settings)",
+      "Low privilege"
+     ],
+     [
+      "CVE-2026-127150",
+      "5.5",
+      "Path traversal",
+      "High privilege"
+     ],
+     [
+      "CVE-2026-127146",
+      "4.3",
+      "Incorrect authorization (debug)",
+      "Low privilege"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Block TCP 11740 and 1217 to controllers from everything except named engineering hosts; remove any internet exposure",
+     "owner": "OT network lead",
+     "when": "within 24 h",
+     "invest": "hours",
+     "risk": "Unauthenticated remote code execution",
+     "metric": "No path from internet or office networks in a reachability test",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Inventory every runtime, HMI and gateway that embeds CODESYS and record version and device maker",
+     "owner": "OT asset owner",
+     "when": "within 3 days",
+     "invest": "medium",
+     "risk": "Unknown exposure",
+     "metric": "Each device mapped to product group 1 or 2",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Update group 1 products to 3.5.22.50 or later and Visualization to 4.11.0.0 after plant testing",
+     "owner": "Control engineering",
+     "when": "next maintenance window",
+     "invest": "medium",
+     "risk": "Known flaws left open",
+     "metric": "Version verified on device",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Open a ticket with each device maker for firmware dates for the Linux and embedded line",
+     "owner": "Vendor manager",
+     "when": "within 7 days",
+     "invest": "low",
+     "risk": "Fix timeline unmanaged",
+     "metric": "Dated commitment or recorded risk acceptance",
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Compare running applications and firmware with approved baselines on any controller that was reachable from untrusted networks",
+     "owner": "Control engineering",
+     "when": "within 7 days",
+     "invest": "medium",
+     "risk": "Undetected tampering",
+     "metric": "Comparison recorded per device",
+     "src": [
+      2,
+      4
+     ]
+    }
+   ],
+   "iocs": [],
+   "detections": [
+    {
+     "lang": "snort",
+     "title": "CODESYS online-service connection from a non-engineering host (needs validation)",
+     "code": "alert tcp !$ENGINEERING_HOSTS any -> $OT_PLC_NET [1217,11740] (msg:\"CODESYS online service from non-engineering source\"; flags:S; sid:1000001; rev:1;)",
+     "src": [
+      4,
+      6
+     ]
+    }
+   ],
+   "assets": "PLCs, soft PLCs, HMIs and gateways that embed a CODESYS runtime, and the engineering workstations that program them.",
+   "gaps": [
+    "No indicators of compromise published. [4]",
+    "Release date of 4.24.0.0 and OEM firmware unknown. [1]",
+    "Public proof-of-concept repositories not validated. [4][6]",
+    "The vendor PDF advisory and device-maker advisories were not opened; vendor positions come from CERT@VDE."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "VDE-2026-169: CODESYS Control, multiple vulnerabilities",
+     "pub": "CERT@VDE",
+     "date": "30 Nov 2026",
+     "url": "https://certvde.com/en/advisories/VDE-2026-169/",
+     "type": "Coordinator advisory (primary)"
+    },
+    {
+     "n": 2,
+     "title": "PLC2Shell vulnerability research",
+     "pub": "Limes Security",
+     "date": "2 Dec 2026",
+     "url": "https://plc2shell.com/en/plc2shell-vulnerability/",
+     "type": "Original research (primary)"
+    },
+    {
+     "n": 3,
+     "title": "Critical CODESYS Flaw Lets Hackers Take Over Industrial Controllers Without a Password",
+     "pub": "The Hacker News",
+     "date": "3 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "CODESYS Control Runtime Pre-Auth RCE (CVE-2026-127148)",
+     "pub": "Ostorlab",
+     "date": "Dec 2026",
+     "url": "https://blog.ostorlab.co/codesys-control-runtime-pre-auth-rce-cve-2026-127148.html",
+     "type": "Security vendor blog"
+    },
+    {
+     "n": 5,
+     "title": "Codesys security advisory (AV26-1216)",
+     "pub": "Canadian Centre for Cyber Security",
+     "date": "1 Dec 2026",
+     "url": "https://cyber.gc.ca/en/alerts-advisories/control-systems-codesys-security-advisory-av26-1216",
+     "type": "National agency advisory"
+    },
+    {
+     "n": 6,
+     "title": "PLC2Shell: Pre-Auth RCE in Multi-Vendor CODESYS PLC Runtimes",
+     "pub": "Cloud Security Alliance",
+     "date": "5 Dec 2026",
+     "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-codesys-plc2shell-cve-2026-127148-20261205/",
+     "type": "Research note"
+    },
+    {
+     "n": 7,
+     "title": "CODESYS Releases and Updates",
+     "pub": "CODESYS",
+     "date": "checked 11 Dec 2026",
+     "url": "https://www.codesys.com/the-system/codesys-release-notes",
+     "type": "Vendor release page (primary)"
+    }
+   ],
+   "related": {
+    "q": "CODESYS"
+   },
+   "families": []
+  },
+  {
    "id": "australia-cyber-wave-regulators-2026-12",
    "title": "Australia's December breach wave: regulators convene the financial sector, a bank is knocked offline, and ministers point to AI-equipped criminals",
    "status": "Developing",
@@ -25223,19 +26394,33 @@
   },
   {
    "id": "fin-cyber-regulation-2026",
-   "title": "Financial-sector cyber regulation: NYDFS keeps enforcing Part 500 while the SEC steps back from SolarWinds",
+   "title": "Financial-sector cyber rules: New York fines two mortgage lenders $6.75 million and turns to post-quantum risk while federal and EU regimes keep moving",
    "status": "Ongoing",
    "severity": "Medium",
    "topic": "Regulation",
-   "updated": "2026-12-09",
+   "updated": "2026-12-11",
    "started": "2025-11-01",
    "takeaways": [
-    "NYDFS has kept enforcing Part 500 with fines and guidance through 2026. [1][2]",
-    "The SEC dismissed its SolarWinds case on 20 Nov 2025, but core disclosure rules remain. [3][4]",
-    "Amended Regulation S-P took effect for larger firms in Dec 2025 and for smaller firms on 3 June 2026. [5][6]",
-    "Third-party software risk keeps showing up in bank breach settlements. [7]"
+    "On 19 November NYDFS announced $6.75 million in Part 500 settlements with Rocket Mortgage and Mr. Cooper over multi-factor authentication, late reporting, data disposal and risk assessment failures. [15][16]",
+    "On 3 December NYDFS told regulated firms to use their asset inventories for a cryptographic inventory and to weigh quantum and AI risk in risk assessments, without adding a new requirement or deadline. [17]",
+    "The SEC dismissed its SolarWinds case on 20 November 2025, but Form 8-K Item 1.05 and annual cyber disclosures were reported in force and unamended as of August 2026. [3][19]",
+    "CISA's final incident-reporting rule under CIRCIA went to White House review on 1 October and its text is not yet public. [21]",
+    "Amended Regulation S-P took effect for larger firms in December 2025 and for smaller firms on 3 June 2026. [5][6]"
    ],
-   "frameworks": [],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1566.004",
+     "label": "Spearphishing Voice",
+     "note": "Argos mapping for the help-desk calls in the Mr. Cooper findings."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1621",
+     "label": "Multi-Factor Authentication Request Generation",
+     "note": "Argos mapping for unprompted push approvals in the Rocket Mortgage findings."
+    }
+   ],
    "timeline": [
     {
      "d": "2025-11-01",
@@ -25280,9 +26465,10 @@
     {
      "d": "2026-08-05",
      "t": "NYDFS fines Order Express $250,000",
-     "x": "Inadequate risk assessment and late reporting. [10]",
+     "x": "DFS cites inadequate system-update policies and inadequate risk assessments. [10][18]",
      "s": [
-      10
+      10,
+      18
      ]
     },
     {
@@ -25292,37 +26478,161 @@
      "s": [
       11
      ]
+    },
+    {
+     "d": "2026-10-01",
+     "t": "CIRCIA final rule sent for White House review",
+     "x": "Text not public; reporting is not mandatory until the rule takes effect. [21]",
+     "s": [
+      21
+     ]
+    },
+    {
+     "d": "2026-11-19",
+     "t": "NYDFS settles with Rocket Mortgage and Mr. Cooper",
+     "x": "$2 million and $4.75 million under Part 500. [15][16]",
+     "s": [
+      15,
+      16
+     ]
+    },
+    {
+     "d": "2026-12-03",
+     "t": "NYDFS post-quantum industry letter",
+     "x": "Points to Sections 500.9 and 500.13 and third-party risk. [17]",
+     "s": [
+      17
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Argos story expanded",
+     "x": "Added the 19 November settlements, the 3 December letter, SEC, DORA and CIRCIA status; corrected the description of the Order Express findings to match the DFS release. [15][17][18]",
+     "s": [
+      15,
+      17,
+      18
+     ]
     }
    ],
    "sections": [
     {
-     "h": "Two directions at once",
+     "h": "What happened and why it matters",
      "p": [
-      "Goodwin describes a busy year of Part 500 enforcement by NYDFS. [1] On the federal side, the SEC ended its SolarWinds action after a judge had dismissed most claims in July 2024. [3][4]",
-      "Law firms read the SEC move as caution about cyber cases without a clear investor misstatement, while foundational disclosure rules stay in place. [4][12]"
+      "New York's Department of Financial Services (NYDFS) enforces a cybersecurity regulation, 23 NYCRR Part 500, enacted in March 2017 and strengthened in November 2023. [15]",
+      "On 19 November it announced two consent orders totalling $6.75 million, $2 million for Rocket Mortgage and $4.75 million for Nationstar Mortgage, which traded as Mr. Cooper and has since been acquired by Rocket. [15]",
+      "Goodwin had already described a busy year of Part 500 enforcement, while on the federal side the SEC ended its SolarWinds action after a judge had dismissed most claims in July 2024. [1][3][4]",
+      "Argos view: the direction of travel is two-speed. State supervisors are testing whether controls actually work, while the SEC has become more cautious about litigating them."
      ]
     },
     {
-     "h": "Practical signals",
+     "h": "The November settlements: what went wrong",
      "p": [
-      "Notification clocks are enforced (Delta Dental, Order Express). [9][10] Banks must also notify their regulator within 36 hours of a notification incident. [13] Vendor software flaws keep driving liability: Flagstar ($31.5M, Accellion), Union Bank & Trust ($2.4M, MOVEit). [7][14]"
+      "DFS found Rocket Mortgage reported incidents late seven times, in some cases by more than a year; the rule requires notice no later than 72 hours after determining an incident occurred. [15]",
+      "In six of those instances the company notified DFS only after the department found the incidents during an examination. [15]",
+      "The incidents were business email compromises: in three, employees approved push authentication prompts they had not started, and in three others a software integration gap that the company knew about let attackers bypass multi-factor authentication (single secondary account of the order). [16]",
+      "DFS also found missing multi-factor controls and no policy for periodically disposing of consumer information no longer needed. [15]",
+      "At Mr. Cooper, callers impersonating employees obtained temporary passwords from the IT help desk and used them to get past multi-factor authentication and steal large amounts of customer information. [15]",
+      "According to Data Protection Report, the intrusion began on 30 October 2023, took data on substantially all current and former customers before ransomware was deployed, and led to notices to hundreds of thousands of New York residents (single secondary source). [16]",
+      "Mr. Cooper had not completed a comprehensive cybersecurity risk assessment for almost four years. [15]",
+      "Both orders require an audit of current multi-factor controls with results to DFS within 90 days, according to the same account (single source). [16]"
      ]
     },
     {
-     "h": "Argos assessment",
+     "h": "Earlier 2026 actions and guidance",
      "p": [
-      "Confidence: moderate. Details come from law-firm summaries; read primary orders before relying on any one. This is general regulatory context, not legal advice."
+      "In May NYDFS issued guidance on measures to consider in a heightened cyber threat environment, which its December letter points back to. [2][17]",
+      "The Delta Dental settlement of $2.25 million concerned late notification of a breach. [9]",
+      "On 5 August DFS fined money transmitter Order Express $250,000 for inadequate policies for system updates and inadequate risk assessments; the firm has remediated and is exempt from many Part 500 requirements because of its limited revenue. [10][18]",
+      "The department published guidance on 10 September setting examiner expectations for risk assessments without creating new requirements. [11]",
+      "The last phase of the 2023 amendments, covering multi-factor authentication, asset inventory and third-party requirements, took effect on 1 November 2025. [8]"
+     ]
+    },
+    {
+     "h": "The newest ask: post-quantum readiness",
+     "p": [
+      "The 3 December letter warns that advances in quantum computing and AI may weaken widely used encryption and digital signatures protecting nonpublic information. [17]",
+      "It tells firms to inventory where cryptography is used, drawing on the asset inventories required by Section 500.13, to consider the effect on Section 500.9 risk assessments and to consider what third-party service providers are doing. [17]",
+      "Argos view: because the letter hangs on existing sections, a firm with a weak asset inventory is exposed on this topic today, not on some future compliance date. Argos covers the underlying cryptography warning in a separate story."
+     ]
+    },
+    {
+     "h": "Federal position: SEC, bank agencies and Regulation S-P",
+     "p": [
+      "Public companies must file a Form 8-K within four business days of deciding a cyber incident is material, and make annual disclosures on risk management and governance. [19]",
+      "Five banking and securities trade groups petitioned in May 2025 to rescind the incident item; the SEC had not proposed to do so as of August 2026. [19]",
+      "The same guide records about $7 million in SEC charges against four companies in October 2024 over misleading disclosures tied to the SolarWinds compromise. [19]",
+      "Law firms read the 2025 dismissal as caution about cyber cases without a clear investor misstatement, while the core disclosure rules remain. [4][12]",
+      "Amended Regulation S-P requires a written incident response programme, 30-day customer notice and 72-hour reporting by service providers, on the two compliance dates above. [5][6]",
+      "Banks must also notify their primary federal regulator within 36 hours of a notification incident. [13]"
+     ]
+    },
+    {
+     "h": "Critical infrastructure reporting: CIRCIA",
+     "p": [
+      "CISA sent its final rule to the White House budget office on 1 October, after missing a statutory deadline of October 2025 and later targets. [21]",
+      "The statute sets reporting within 72 hours for covered incidents and 24 hours for ransom payments, and duties start only when the final rule takes effect. [21]",
+      "How far the final text changes the 2024 proposal's scope is not yet known. [21]",
+      "Argos view: financial services is one of the listed critical infrastructure sectors, so larger firms should plan for another clock that runs alongside DFS, bank-agency and SEC deadlines."
+     ]
+    },
+    {
+     "h": "European Union: DORA oversight",
+     "p": [
+      "The European supervisory authorities designated 19 critical ICT third-party providers on 18 November 2025, including AWS, Microsoft, Google Cloud, Oracle, SAP and Equinix entities. [20]",
+      "Lead overseers can carry out on-site audits and may impose periodic penalties of up to 1 percent of a provider's average daily worldwide turnover for sustained non-compliance. [20]",
+      "A trade account says financial entities must send an initial notification within four hours of classifying an incident as major, with an intermediate report at 72 hours and a final report within one month (single source; check the technical standards). [20]"
+     ]
+    },
+    {
+     "h": "Private litigation",
+     "p": [
+      "Vendor software flaws continue to drive liability, as in the Flagstar settlement of $31.5 million over Accellion and the Union Bank and Trust settlement of $2.4 million over MOVEit. [7][14]"
+     ]
+    },
+    {
+     "h": "What these cases tell defenders",
+     "p": [
+      "Argos view: test multi-factor authentication on every access path, including integrations, privileged accounts and remote-support tools, not only the main sign-in page.",
+      "Argos view: require out-of-band identity proof for help-desk password and factor resets, and alert on resets followed by remote-access sessions.",
+      "Argos view: write down the time at which each incident is determined to have occurred and who decided whether to notify, since the Rocket findings turned on that clock.",
+      "Argos view: delete data past its retention period and keep evidence that deletion happened."
+     ]
+    },
+    {
+     "h": "Conflicting accounts",
+     "p": [
+      "An earlier version of this story said the Order Express penalty involved late reporting; the DFS release read on 11 December names update policies and risk assessments, so Argos has corrected the text. [18]",
+      "The DFS release does not name specific subsections for the November findings, while Data Protection Report attributes them to Sections 500.9 and 500.13 among others. [15][16]"
+     ]
+    },
+    {
+     "h": "What is not yet known",
+     "p": [
+      "The publication date and final scope of the CIRCIA rule, and whether the SEC will act on the rescission petition, are open. [19][21]",
+      "The November consent orders themselves were not opened by Argos, so details beyond the DFS release rest on one law-firm account. [15][16]"
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity Medium, status Ongoing: this is compliance and legal exposure, not an active attack. Confidence: high on the DFS announcements, moderate on points taken from law-firm and trade summaries. This is general regulatory context, not legal advice.",
+      "Argos view: in the next 7 to 30 days watch for CIRCIA publication, further post-quantum letters from other supervisors and examiner follow-up on multi-factor coverage and asset inventories."
      ]
     }
    ],
    "charts": [
     {
-     "title": "Penalties and settlements in Argos Legal tab",
+     "title": "Penalties and settlements tracked",
      "unit": "$M",
      "items": [
       [
-       "Flagstar",
+       "Flagstar (private)",
        31.5
+      ],
+      [
+       "Mr. Cooper (NYDFS)",
+       4.75
       ],
       [
        "Fidelity",
@@ -25337,6 +26647,10 @@
        2.25
       ],
       [
+       "Rocket Mortgage (NYDFS)",
+       2.0
+      ],
+      [
        "SouthState",
        1.5
       ],
@@ -25345,31 +26659,46 @@
        0.25
       ]
      ],
-     "note": "Amounts as listed in the Argos Legal tab."
+     "note": "Regulatory penalties and private settlements are different things; compare within a type. Fidelity and SouthState amounts as listed in the Argos Legal tab."
     }
    ],
    "table": {
-    "title": "Key dates",
+    "title": "Reporting clocks",
     "head": [
-     "Date",
-     "Item"
+     "Regime",
+     "Clock",
+     "Status"
     ],
     "rows": [
      [
-      "2025-11-01",
-      "Last Part 500 amendments effective"
+      "NYDFS Part 500",
+      "72 hours",
+      "In force [15]"
      ],
      [
-      "2025-12-03",
-      "Reg S-P (larger firms)"
+      "US bank agencies",
+      "36 hours",
+      "In force [13]"
      ],
      [
-      "2026-06-03",
-      "Reg S-P (smaller firms)"
+      "SEC Form 8-K Item 1.05",
+      "4 business days after materiality",
+      "In force [19]"
      ],
      [
-      "2022-05-01",
-      "36-hour bank incident notification rule in force"
+      "Reg S-P customer notice",
+      "30 days",
+      "In force [5][6]"
+     ],
+     [
+      "DORA initial notice",
+      "4 hours from classification",
+      "In force (single source) [20]"
+     ],
+     [
+      "CIRCIA",
+      "72 hours; 24 hours for ransom paid",
+      "Not yet in effect [21]"
      ]
     ]
    },
@@ -25485,11 +26814,113 @@
      "date": "13 Mar 2026",
      "url": "https://news.bloomberglaw.com/ip-law/flagstars-31-5-million-data-breach-deal-wins-initial-court-nod",
      "type": "News"
+    },
+    {
+     "n": 15,
+     "title": "DFS secures $6.75 million in cybersecurity settlements with Rocket Mortgage and Mr. Cooper",
+     "pub": "New York Department of Financial Services",
+     "date": "19 Nov 2026",
+     "url": "https://www.dfs.ny.gov/PR20261119",
+     "type": "Regulator (primary)"
+    },
+    {
+     "n": 16,
+     "title": "Policies are not enough: recent NYDFS $4.75M and $2M fines",
+     "pub": "Data Protection Report",
+     "date": "Dec 2026",
+     "url": "https://www.dataprotectionreport.com/2026/12/policies-are-not-enough-recent-nydfs-4-75-m-and-2m-fines/",
+     "type": "Law firm"
+    },
+    {
+     "n": 17,
+     "title": "Cybersecurity Advisory: Transitioning to Post-Quantum Cryptography",
+     "pub": "New York Department of Financial Services",
+     "date": "3 Dec 2026",
+     "url": "https://www.dfs.ny.gov/industry-guidance/industry-letters/il20261203-transitioning-to-post-quantum-cryptography",
+     "type": "Regulator (primary)"
+    },
+    {
+     "n": 18,
+     "title": "DFS secures cybersecurity settlement with Order Express",
+     "pub": "New York Department of Financial Services",
+     "date": "5 Aug 2026",
+     "url": "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20260805",
+     "type": "Regulator (primary)"
+    },
+    {
+     "n": 19,
+     "title": "SEC Cybersecurity Disclosure Rules: a compliance guide",
+     "pub": "Compyl",
+     "date": "Aug 2026",
+     "url": "https://compyl.com/guides/sec-cybersecurity-disclosure-rules-guide/",
+     "type": "Compliance guide"
+    },
+    {
+     "n": 20,
+     "title": "DORA's 19-provider oversight regime tightens in May 2026",
+     "pub": "The Industry Spread",
+     "date": "May 2026",
+     "url": "https://theindustryspread.com/dora-19-ctpp-oversight-regime-may-2026/",
+     "type": "Trade press"
+    },
+    {
+     "n": 21,
+     "title": "The CIRCIA final rule is at the White House, with deadlines set and scope still open",
+     "pub": "Paubox",
+     "date": "Oct 2026",
+     "url": "https://www.paubox.com/blog/circia-final-rule-white-house-deadlines-set-scope-open",
+     "type": "Trade blog"
     }
    ],
    "related": {
     "q": "NYDFS"
-   }
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Verify multi-factor coverage on every remote, privileged and integration access path",
+     "owner": "IAM lead",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Account takeover and a repeat of the cited findings",
+     "metric": "Zero unexplained exceptions",
+     "src": [
+      15,
+      16
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Test the 72-hour determination and notification workflow with a tabletop",
+     "owner": "CISO and legal",
+     "when": "within 30 days",
+     "invest": "low",
+     "risk": "Late reporting",
+     "metric": "Decision and notice times recorded",
+     "src": [
+      15
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Confirm a current risk assessment and asset inventory that records cryptography",
+     "owner": "Security governance",
+     "when": "within 60 days",
+     "invest": "medium",
+     "risk": "Examination finding",
+     "metric": "Assessment dated within 12 months",
+     "src": [
+      15,
+      17
+     ]
+    }
+   ],
+   "assets": "Identity and help-desk processes, incident reporting workflow, asset inventory and nonpublic information retention.",
+   "gaps": [
+    "Consent order PDFs not opened. [15]",
+    "CIRCIA final text not public. [21]",
+    "DORA timelines taken from one trade account. [20]"
+   ]
   },
   {
    "id": "teamcity-agent-auth-bypass",
