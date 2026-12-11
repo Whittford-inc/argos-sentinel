@@ -34,6 +34,7 @@
       ["country-risk.html", "Country risk", "Cyber and physical risk index", "score forecast"],
       ["country-news.html", "News by country", "Headlines for each country", "region"],
       ["cyber-tags.html", "Cyber news tags", "Recent news headlines sorted into cyber topics by a small local model (machine labels)", "llm tagging incidents ransomware breach gdelt"],
+      ["labeled.html", "Machine-labeled news", "Headlines with automatic topic, relation and tone labels (drafts that can be wrong)", "labels tags tone relation topic model classification gdelt"],
       ["science.html", "Science news", "Headlines from NASA, Nature, Science, Quanta and more", "research space physics biology"],
       ["regional.html", "Local news", "States, provinces, counties and districts in 35 countries", "regional state county local province district"],
       ["cities.html", "Cities", "Where a country's news comes from", "map location"],

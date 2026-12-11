@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Argos Sentinel · Machine-labeled news</title><meta name="claude:search" content="Headlines with machine-made labels (topic, relation, tone) from the Argos Sentinel news dataset. Labels are automatic and can be wrong."><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme:dark)"><link rel="stylesheet" href="apple.css"><script>const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>location.reload())</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230A0A0F%22/%3E%3Cpath%20d%3D%22M3%2016C7%2010%2011%208%2016%208s9%202%2013%208c-4%206-8%208-13%208S7%2022%203%2016Z%22%20fill%3D%22none%22%20stroke%3D%22%23F5F7FA%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%225%22%20fill%3D%22%230A84FF%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222%22%20fill%3D%22%230A0A0F%22/%3E%3C/svg%3E"><style>
+h2.sec{font:700 22px var(--font);letter-spacing:-.02em;margin:28px 0 8px}
+section[hidden],#empty[hidden]{display:none}
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.kv b{font:700 30px/1.1 var(--font);letter-spacing:-.03em}
+.up2{color:var(--red)}.dn2{color:var(--green)}.fl{color:var(--label2)}
+.spark{width:100%;height:34px;display:block;margin-top:6px}
+.pr{height:6px;border-radius:3px;background:var(--fill);margin:8px 0 2px;position:relative}.pr i{position:absolute;top:-2px;width:10px;height:10px;border-radius:50%;background:var(--tint);margin-left:-5px}
+.gauge{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--green),var(--yellow),var(--orange),var(--red));position:relative;margin:14px 0 8px}.gauge i{position:absolute;top:-5px;width:6px;height:24px;border-radius:3px;background:var(--label);margin-left:-3px}
+.lv{font:700 34px var(--font);letter-spacing:-.03em}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 12px;border-radius:99px;background:var(--fill);color:var(--label);font:500 14px var(--font);cursor:pointer;border:0}.chip[aria-pressed=true]{background:var(--tint);color:#fff}
+#ct td,#ct th,#st td,#st th{white-space:nowrap}#ct td.n,#st td.n{white-space:normal;min-width:180px}
+#ct svg{width:110px;height:26px;display:block}
+.ev a{color:var(--label);text-decoration:none;font-weight:500}.ev a:hover{text-decoration:underline}
+.col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}@media(max-width:900px){.col{grid-template-columns:1fr}}.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:6px 0 10px;background:var(--fill)}.bar i{display:block;height:100%}.tn{font:600 12px var(--font);padding:1px 8px;border-radius:99px;background:var(--fill)}.sw{border:0;background:var(--fill);border-radius:99px;min-height:34px;padding:6px 14px;font:600 16px var(--font);cursor:pointer;color:var(--label)}.ev2{margin:10px 0;padding-top:10px;border-top:1px solid var(--fill)}.ev2 a{color:var(--label);text-decoration:none;font-weight:500}.ev2 a:hover{text-decoration:underline}
+</style>
+</head><body>
+<header><a class="brand" href="index.html" aria-label="Argos Sentinel home"><b><span>Arg<svg class="eyeo" viewBox="0 5 32 22" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="16" r="5.8" fill="var(--tint)"/><circle cx="16" cy="16" r="2.3" fill="var(--bg)"/></svg>s</span><em>Sentinel</em></b></a><div class="anav" id="anav"><a class="t" href="index.html">Home</a><a class="t" href="globe.html">Map</a><a class="t" href="news.html">News</a><a class="t" href="alerts.html">Alerts</a><a class="t" href="status.html">Status</a></div></header><script src="argos_nav.js"></script>
+<main><h1 style="margin:8px 0">Machine-labeled news</h1>
+<p class="m">Headlines from the Argos news dataset with labels added automatically by a model: topic, relation (what kind of event), tone and how sure the model was. <b>The labels are drafts and can be wrong.</b> Check the linked article before you rely on any of them.</p>
+<div class="card" id="prog" aria-live="polite"><b>Labeling progress</b><div class="pr" style="height:10px"><i id="pri" style="left:0"></i></div><p class="m" id="prt" style="margin:6px 0 0">Loading…</p></div>
+<div class="card"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">
+<label>Country<br><select id="fc" style="width:100%;min-height:40px"></select></label>
+<label>Topic<br><select id="ft" style="width:100%;min-height:40px"><option value="">All topics</option></select></label>
+<label>Relation<br><select id="fr" style="width:100%;min-height:40px"><option value="">Any</option></select></label>
+<label>Tone<br><select id="fo" style="width:100%;min-height:40px"><option value="">Any</option><option value="neg">Negative (-5 to -1)</option><option value="zero">Neutral (0)</option><option value="pos">Positive (+1 to +5)</option></select></label>
+<label>Model confidence<br><select id="fq" style="width:100%;min-height:40px"><option value="">Any</option><option value="high">High only</option><option value="medium">Medium and high</option></select></label>
+<label>Search headlines<br><input id="fs" type="search" style="width:100%;min-height:40px" placeholder="word or name" maxlength="80"></label>
+</div><p class="m" id="cnt" style="margin:10px 0 0"></p></div>
+<div class="card"><b>All labeled rows so far</b> <span class="m" id="tot"></span><div class="col" id="bars"></div></div>
+<div id="list"></div><p><button class="chip" id="more" hidden>Show more</button></p>
+<p class="m" id="note"></p>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},E=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var M=null,rows=[],loaded={},shown=60,DN=null;try{DN=new Intl.DisplayNames(["en"],{type:"region"})}catch(e){}
+var cn=function(c){if(c==="XX"||!c)return"Unknown";try{return DN?(DN.of(c)||c):c}catch(e){return c}};
+var nm=function(s){return String(s||"").replace(/_/g," ")};
+var safe=function(u){return /^https?:\/\//i.test(u)?u:"#"};
+function bars(box,title,obj,total){var k=Object.keys(obj).sort(function(a,b){return obj[b]-obj[a]}).slice(0,8),mx=obj[k[0]]||1;
+ var h='<div><b>'+title+'</b>';k.forEach(function(x){h+='<div class="m" style="margin-top:6px">'+E(nm(x))+' <span style="float:right">'+obj[x].toLocaleString()+'</span></div><div class="bar" style="height:6px"><i style="display:block;height:6px;border-radius:3px;background:var(--tint);width:'+Math.max(2,100*obj[x]/mx)+'%"></i></div>'});
+ box.insertAdjacentHTML("beforeend",h+"</div>")}
+function tonec(t){return t<=-3?"var(--red)":t<0?"var(--orange)":t===0?"var(--label2)":"var(--green)"}
+function chip(t,c){return '<span class="m" style="display:inline-block;padding:2px 8px;border-radius:99px;background:var(--fill);margin:2px 4px 0 0;'+(c?'color:'+c+';':'')+'font-size:12px">'+E(t)+'</span>'}
+function fl(){var t=$("ft").value,r=$("fr").value,o=$("fo").value,q=$("fq").value,s=$("fs").value.trim().toLowerCase();
+ return rows.filter(function(x){if(t&&x.tp!==t)return false;if(r&&x.rl!==r)return false;
+  if(o==="neg"&&!(x.tn<0))return false;if(o==="zero"&&x.tn!==0)return false;if(o==="pos"&&!(x.tn>0))return false;
+  if(q==="high"&&x.cf!=="high")return false;if(q==="medium"&&x.cf==="low")return false;
+  if(s&&x.t.toLowerCase().indexOf(s)<0&&(x.s||"").toLowerCase().indexOf(s)<0)return false;return true})}
+function draw(){var f=fl().sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:0});
+ $("cnt").textContent=f.length.toLocaleString()+" headline"+(f.length===1?"":"s")+" match"+(f.length===1?"es":"")+" ("+rows.length.toLocaleString()+" loaded).";
+ var h="";f.slice(0,shown).forEach(function(x){
+  h+='<div class="card ev" style="margin-top:10px"><a href="'+E(safe(x.u))+'" target="_blank" rel="noopener noreferrer">'+E(x.t||"(no title)")+'</a><div class="m" style="margin-top:2px">'+E(x.s||"")+(x.d?" · "+E(x.d):"")+'</div><div style="margin-top:4px">'
+   +chip(nm(x.tp))+(x.st?chip(nm(x.st)):"")+(x.rl?chip("relation: "+nm(x.rl)):"")+chip("tone "+(x.tn>0?"+":"")+x.tn,tonec(x.tn))+chip("model confidence: "+x.cf+(x.p?" ("+Math.round(parseFloat(x.p)*100)+"%)":""))+'</div></div>'});
+ $("list").innerHTML=h||'<p class="m">No headlines match these filters.</p>';$("more").hidden=f.length<=shown}
+function load(cc){if(loaded[cc])return Promise.resolve();loaded[cc]=1;
+ return fetch("labels_data/c_"+encodeURIComponent(cc)+".json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){a.forEach(function(x){x.c=cc;rows.push(x)})}).catch(function(){})}
+function pick(){var v=$("fc").value,ks=Object.keys(M.shards);rows=[];loaded={};shown=60;$("cnt").textContent="Loading…";
+ var want=v==="__top"?ks.slice(0,15):v==="__all"?ks:[v];
+ Promise.all(want.map(load)).then(draw)}
+fetch("labels_merge.json").then(function(r){return r.json()}).then(function(m){M=m;var st=m.status||{};
+ var m2=/(\d+)\s+of\s+(\d+)/.exec(st.rows_done||"");if(m2){var p=100*(+m2[1])/(+m2[2]);$("pri").style.left=Math.min(99,p)+"%";
+  $("prt").textContent=(+m2[1]).toLocaleString()+" of "+(+m2[2]).toLocaleString()+" articles labeled ("+p.toFixed(1)+"%). Estimated finish: "+(st.eta||"unknown")+". Checked against held-out examples, the model scored "+(st["held-out_accuracy"]||"n/a")+" (the run does not say which label). State: "+(st.state||"unknown").toLowerCase()+"."}
+ else $("prt").textContent=m.labelled.toLocaleString()+" articles labeled so far.";
+ $("tot").textContent="("+m.labelled.toLocaleString()+" rows; headlines below are the "+m.shown.toLocaleString()+" of them that also appear in the project's public sample files)";
+ var b=$("bars");bars(b,"Topic",m.topics);bars(b,"Relation",m.relations);bars(b,"Tone",Object.keys(m.tone).reduce(function(o,k){o[(k>0?"+":"")+k]=m.tone[k];return o},{}));
+ Object.keys(m.topics).forEach(function(t){$("ft").insertAdjacentHTML("beforeend",'<option value="'+E(t)+'">'+E(nm(t))+" ("+m.topics[t].toLocaleString()+" labeled)</option>")});
+ Object.keys(m.relations).forEach(function(t){$("fr").insertAdjacentHTML("beforeend",'<option value="'+E(t)+'">'+E(nm(t))+"</option>")});
+ var c=$("fc");c.innerHTML='<option value="__top">Top 15 countries by headlines</option><option value="__all">All countries (loads about 4 MB)</option>';
+ Object.keys(m.shards).sort(function(a,b){return cn(a)<cn(b)?-1:1}).forEach(function(k){c.insertAdjacentHTML("beforeend",'<option value="'+E(k)+'">'+E(cn(k))+" ("+m.shards[k]+")</option>")});
+ $("note").textContent=m.note+" Labels were made by an automatic model and are not verified. Headlines and links belong to their publishers.";
+ pick()}).catch(function(){$("prt").textContent="The label summary could not be loaded."});
+["fc"].forEach(function(i){$(i).onchange=pick});["ft","fr","fo","fq"].forEach(function(i){$(i).onchange=function(){shown=60;draw()}});
+$("fs").oninput=function(){shown=60;draw()};$("more").onclick=function(){shown+=60;draw()}})();
+</script></main>
+<footer class="foot"><svg class="lg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="5.5" fill="var(--tint)"/></svg><span><b>Argos Sentinel</b> · named for Argos Panoptes, the watchman with a hundred eyes. Built from open-source signals.</span></footer>
+<script>
+document.querySelectorAll("table").forEach(t=>{t.style.width="100%"});
+</script>
+</body></html>

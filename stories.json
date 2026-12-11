@@ -2,6 +2,1656 @@
  "updated": "2026-12-11",
  "stories": [
   {
+   "id": "cryptomus-enigmoss-sanctions-rebrand-2026-12",
+   "title": "Cryptomus after UK sanctions: payment software that can swap domains and brands on its own, according to Krebs",
+   "status": "Developing",
+   "severity": "Medium",
+   "topic": "Financial services",
+   "started": "2025-10-16",
+   "updated": "2026-12-11",
+   "takeaways": [
+    "The UK sanctioned Cryptomus on 8 October 2026; its owner Xeltox is listed with Cryptomus and Heleket among its names. [2][4]",
+    "Krebs on Security reports the operation is moving to a new name, Enigmoss, and that new software kits query a fallback domain for a signed replacement payment domain and swap the checkout brand. Single source. [1]",
+    "Canada's FINTRAC imposed a C$176,960,190 penalty on Xeltox in October 2025; the company has appealed. [1][3]",
+    "Argos: for compliance teams, brand and domain screening alone will not keep up; screen the software dependencies and the fallback domain too, and confirm with your own tracing before acting."
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1568",
+     "label": "Dynamic Resolution",
+     "note": "Argos analogy: a client fetching a replacement domain when the first is lost."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1583.001",
+     "label": "Acquire Infrastructure: Domains",
+     "note": "Argos mapping for the batch of new payment domains."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2025-10-16",
+     "t": "FINTRAC penalty confirmed",
+     "x": "C$176,960,190 against Xeltox; published 22 October. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-10-08",
+     "t": "UK sanctions",
+     "x": "Cryptomus and Heleket named under Xeltox's designation; assets frozen. [2][4]",
+     "s": [
+      2,
+      4
+     ]
+    },
+    {
+     "d": "2026-11-02",
+     "t": "New software kits",
+     "x": "Enigmoss API v4 kits published on GitHub on 2 and 3 November. Single source. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-11-09",
+     "t": "Heleket halts withdrawals",
+     "x": "Citing a technical issue amid reports of unauthorised withdrawal attempts. Single source. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-11-13",
+     "t": "heleket.com put on hold",
+     "x": "Namecheap places the domain on client hold; heleket.hk registered the next day. Single source. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Rebrand reported",
+     "x": "Krebs on Security publishes the findings. [1]",
+     "s": [
+      1
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "Cryptomus is a cryptocurrency payment platform that Krebs on Security has described as a key processor for dozens of Russian exchanges and cybercrime services. [2]",
+      "On 8 October the UK sanctioned it for processing payments benefiting the Russian government and its financial institutions, freezing assets and barring British firms from dealing with it. [1][2]",
+      "Krebs now reports that the operation is re-forming under another name with infrastructure designed to survive domain seizures and designations. [1]",
+      "Argos: this is a sanctions and financial-crime story with a technical twist: the evasion mechanism is built into code that merchants install."
+     ]
+    },
+    {
+     "h": "Background and history",
+     "p": [
+      "The business has traded as Certa Payments, Xeltox Enterprises, Cryptomus and, from 2025, Heleket. [1][2]",
+      "FINTRAC found 2,593 violations across six categories, including 1,068 failures to report suspicious transactions in July 2024 and breaches of a ministerial directive on Iran. [3]",
+      "Xeltox appealed to Canada's Federal Court, arguing that it only licenses the platform from a Panama company and is not functionally the same entity. [1][3]",
+      "TRM Labs, cited by Krebs, counted more than US$7 billion in transactions since 2022. [1][2]",
+      "Chainalysis says Cryptomus and Heleket received funds from more than 15,000 illicit actors and that illicit counterparties exceeded 900 in a single month in late 2025. [4]"
+     ]
+    },
+    {
+     "h": "The mechanism Krebs describes",
+     "p": [
+      "Heleket registered several dozen payment-related domains around the time of the UK action, with examples including enigmoss.com, rootpeek.com, cryptomire.com and noctapay.com. [1]",
+      "Four software kits for an Enigmoss API appeared on GitHub with file names matching Heleket's. [1]",
+      "Within 48 hours of the .com hold, versions on GitHub, Packagist, npm and PyPI added a fallback domain, tavrion.org, which merchant servers would query automatically for a signed replacement payment domain. [1]",
+      "At least two merchants have moved from Heleket to Enigmoss. [1]",
+      "Argos: a signed, remotely supplied payment domain means whoever holds the signing key can redirect where merchants send customers to pay. That is a supply-chain risk to the merchants themselves, separate from the sanctions question. Argos did not open or test the packages."
+     ]
+    },
+    {
+     "h": "Scope and who is exposed",
+     "p": [
+      "Exposed parties are merchants that integrate these kits, businesses that receive or send funds through the addresses involved and any firm with a UK nexus dealing with the designated entity. [1][2]",
+      "No count of merchants using the new kits is published. [1]"
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "The link between Cryptomus and Heleket is stated in the UK designation as reported, while Heleket's support agent denied any affiliation in October. [2][4]",
+      "The link from Heleket to Enigmoss rests on Krebs's evidence: matching software file names, copied documentation and merchant migration. [1]",
+      "A UK company named Tavrion Ltd exists, but Krebs says any connection to the operation is unclear. [1]",
+      "Argos: confidence is moderate that Enigmoss continues Heleket, and low on who controls the fallback domain. Enigmoss itself is not reported as designated."
+     ]
+    },
+    {
+     "h": "Indicators and detection",
+     "p": [
+      "Domains Krebs names: enigmoss.com, rootpeek.com, cryptomire.com, noctapay.com, heleket.hk and the fallback tavrion.org. [1]",
+      "Argos: these are single-source and are for screening and review, not proof of wrongdoing by any visitor. Search dependency manifests for Heleket or Enigmoss packages, and DNS logs of application servers for the domains above."
+     ]
+    },
+    {
+     "h": "Mitigation and what it does not cover",
+     "p": [
+      "The UK measures freeze assets and bar British dealings with the designated entity. [1][2]",
+      "Argos: compliance teams should screen all listed names, review historic exposure and take legal advice on successor brands. Engineering teams should remove the kits where use is prohibited and pin or block dependencies. Blocking domains does not help once a new signed domain is issued, so remove the code path rather than rely on the block list."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos: banks and crypto firms should expect that funds linked to Cryptomus may arrive through brands not on their lists. UK-nexus firms have sanctions exposure; firms elsewhere should check their own regime, since only the UK designation and the Canadian penalty are covered here."
+     ]
+    },
+    {
+     "h": "What is not known and where accounts differ",
+     "p": [
+      "Unknown: who holds the signing key, how many merchants run the fallback code, whether other governments will act and how the Federal Court appeal ends. [1][3]",
+      "FINTRAC's per-category counts do not add up to its stated total of 2,593, and the page does not say how the total was derived. [3]"
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity Medium: a significant evasion capability for a sanctioned service, with the new detail from one outlet and no direct intrusion into victims. Status Developing.",
+      "Outlook, next 7 to 30 days (Argos): takedown of the fallback domain or packages, blockchain-firm analysis of Enigmoss and possible updates to sanctions lists."
+     ]
+    }
+   ],
+   "iocs": [
+    {
+     "type": "domain",
+     "value": "enigmoss.com",
+     "confidence": "single source; screening use",
+     "source": "Krebs on Security"
+    },
+    {
+     "type": "domain",
+     "value": "tavrion.org",
+     "confidence": "single source; reported SDK fallback",
+     "source": "Krebs on Security"
+    },
+    {
+     "type": "domain",
+     "value": "rootpeek.com",
+     "confidence": "single source",
+     "source": "Krebs on Security"
+    },
+    {
+     "type": "domain",
+     "value": "cryptomire.com",
+     "confidence": "single source",
+     "source": "Krebs on Security"
+    },
+    {
+     "type": "domain",
+     "value": "noctapay.com",
+     "confidence": "single source",
+     "source": "Krebs on Security"
+    },
+    {
+     "type": "domain",
+     "value": "heleket.hk",
+     "confidence": "single source",
+     "source": "Krebs on Security"
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Screen counterparties and transaction history for Cryptomus, Heleket, Certa Payments and Xeltox, and escalate Enigmoss for review",
+     "owner": "Sanctions compliance lead",
+     "when": "within 1 week",
+     "invest": "medium",
+     "risk": "Dealing with a designated entity",
+     "metric": "Screening updated and look-back recorded",
+     "src": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Search code dependencies and application DNS logs for the kits and domains",
+     "owner": "Engineering security",
+     "when": "within 2 weeks",
+     "invest": "low",
+     "risk": "Hidden payment redirection",
+     "metric": "Search results recorded",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "assets": "Payment integrations, software dependencies, sanctions screening lists, crypto transaction monitoring.",
+   "gaps": [
+    "The rebrand and fallback mechanism rest on one outlet. [1]",
+    "The UK sanctions notice and the software packages were not opened."
+   ],
+   "related": {
+    "q": "Cryptomus"
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "Sanctioned exchange Cryptomus rebrands, embraces botnet model",
+     "pub": "Krebs on Security",
+     "date": "11 Dec 2026",
+     "url": "https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/",
+     "type": "News"
+    },
+    {
+     "n": 2,
+     "title": "U.K. sanctions Cryptomus for RU money laundering",
+     "pub": "Krebs on Security",
+     "date": "14 Oct 2026",
+     "url": "https://krebsonsecurity.com/2026/10/u-k-sanctions-cryptomus-for-ru-money-laundering/",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Administrative monetary penalty on Xeltox Enterprises Ltd.",
+     "pub": "FINTRAC",
+     "date": "22 Oct 2025",
+     "url": "https://fintrac-canafe.canada.ca/pen/amps/pen-2025-10-22-eng",
+     "type": "Government"
+    },
+    {
+     "n": 4,
+     "title": "UK targets Cryptomus, Heleket, TokenSpot in new Russian sanctions",
+     "pub": "Chainalysis",
+     "date": "Oct 2026",
+     "url": "https://www.chainalysis.com/blog/uk-sanctions-cryptomus-heleket-tokenspot/",
+     "type": "Research"
+    }
+   ]
+  },
+  {
+   "id": "xen-xsa-543-548-december-2026",
+   "title": "Xen: December advisories cover guest-triggered host crashes and Linux paravirtual driver memory bugs; patch hypervisor and kernels",
+   "status": "Developing",
+   "severity": "Medium",
+   "topic": "Operating systems",
+   "started": "2026-12-03",
+   "updated": "2026-12-11",
+   "takeaways": [
+    "The Xen Project published advisories XSA-544 to XSA-548 on 9 December; CERT-FR lists confidentiality, denial-of-service and privilege-escalation risks. [1]",
+    "Several are in Linux paravirtual drivers, so Linux kernels in hosts or guests need patching, not only the hypervisor. [2][3][4][5]",
+    "XSA-543, published on 3 December, may allow privilege escalation from an HVM or PVH guest on x86 and has no known mitigation. [7]",
+    "No exploitation is reported in the pages opened. [1][2][6][7]",
+    "Argos: multi-tenant Xen operators should treat XSA-543 and XSA-544 as the priority pair."
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1611",
+     "label": "Escape to Host",
+     "note": "Argos mapping for the potential privilege escalation; not demonstrated publicly in the sources."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1499.004",
+     "label": "Application or System Exploitation",
+     "note": "Argos mapping for the guest-triggered crashes."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-12-03",
+     "t": "XSA-543 published",
+     "x": "Grant unmapping checks for HVM and PVH guests. [7]",
+     "s": [
+      7
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "XSA-544 to XSA-548 published",
+     "x": "[1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "CERT-FR advisory",
+     "x": "Lists the five new advisories. [1]",
+     "s": [
+      1
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "The Xen hypervisor underpins virtualisation in parts of the hosting and appliance world, and its project released a group of security advisories in early December. [1][7]",
+      "CERT-FR's notice says all Xen versions without the latest fixes are affected and lists breach of confidentiality, remote denial of service and privilege escalation as risks. [1]",
+      "Argos: the common thread is that a guest, the party the platform is meant to contain, can harm the host or other guests."
+     ]
+    },
+    {
+     "h": "XSA-543: grant mappings (CVE-2026-142564)",
+     "p": [
+      "When an HVM or PVH guest unmaps a grant, Xen does not check whether the mapping at that address is the read-only or writable one, so a domain can keep an unaccounted writable mapping to a page. [7]",
+      "The consequences listed are privilege escalation, host-wide denial of service or information leaks. [7]",
+      "It affects Xen 4.0 and later on x86; Arm and 3.4 or older are not affected; no mitigation is known and a patch is provided. [7]",
+      "It was found by an automated scan run by AMD. [7]"
+     ]
+    },
+    {
+     "h": "XSA-544: use-after-free between Linux PV drivers",
+     "p": [
+      "Linux paravirtual frontends and backends can trigger a use-after-free in each other, crashing the driver on the guest or host side, and data leaks or privilege escalation cannot be ruled out (CVE-2026-145923 and CVE-2026-145927). [2]",
+      "Linux 5.10 or newer, or any kernel carrying the earlier XSA-332 fix, is affected; some older kernels are exposed only through xen-blkback. [2]",
+      "No mitigation is known; two patches are provided. [2]"
+     ]
+    },
+    {
+     "h": "XSA-545: PCI passthrough reads (CVE-2026-145924)",
+     "p": [
+      "A guest with a passed-through PCI device outside PCI domain 0 can read configuration space belonging to other devices. [3]",
+      "Only PV guests with that kind of passthrough are affected; there is no known mitigation and a Linux patch is provided. [3]"
+     ]
+    },
+    {
+     "h": "XSA-546 and XSA-547: network backend",
+     "p": [
+      "A guest can crash the xen-netback driver and so deny service to the host through multicast filter handling (CVE-2026-145925, Linux 4.3 and newer, with memory corruption effects not ruled out) or through a second path (CVE-2026-145926, Linux 4.7 and newer). [4][5]",
+      "Both can be worked around by using another network backend such as qemu's, using a per-guest driver domain or limiting guest interfaces to a single queue. [4][5]",
+      "XSA-547 was reported publicly and so was not embargoed. [5]"
+     ]
+    },
+    {
+     "h": "XSA-548: soft reset (CVE-2026-142565)",
+     "p": [
+      "A malicious or buggy HVM or PVH guest kernel can crash the whole host through a reference underflow when the toolstack performs a soft reset. [6]",
+      "Xen 4.7 and later on x86 is affected; the xl toolstack soft-resets HVM guests by default. [6]",
+      "Setting on_soft_reset to another action such as restart avoids it, at the cost that guests relying on soft reset, for example for kexec, restart instead. [6]",
+      "The issue was found by an automated AMD scan and later also reported by Anthropic's OSS-Scanner service. [6]"
+     ]
+    },
+    {
+     "h": "Attack chain and scope",
+     "p": [
+      "Argos: in each case the starting point is control of a guest, obtained by renting one or compromising a workload, followed by crafted grant, driver or reset operations against the host (T1611, T1499.004).",
+      "No counts of affected deployments are published. [1]",
+      "Argos: operators of virtualisation products built on Xen should wait for their vendor's bulletin rather than assume these apply unchanged."
+     ]
+    },
+    {
+     "h": "Actor, indicators and detection",
+     "p": [
+      "No actor or exploitation is reported and no indicators are published. [1][2][6]",
+      "Argos hunting suggestions: alert on host or driver-domain crashes that follow activity from one guest, review dom0 kernel logs for xen-netback or xen-blkback faults, and note unexpected guest soft resets."
+     ]
+    },
+    {
+     "h": "Mitigation, and what the fix does not cover",
+     "p": [
+      "Apply the patches attached to each advisory, to Linux kernels where the flaw is in a Linux driver; for the hypervisor patches the project advises moving to the tip of the stable branch if the patch does not apply to a release tarball. [2][3][4][6][7]",
+      "Argos: workarounds cover only XSA-546, 547 and 548. Patching dom0 does not patch guest kernels affected by XSA-544."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos: financial firms are most likely to meet this through hosting providers or appliances. Ask providers whether they run Xen, which advisories apply and when reboots or live patches are planned."
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "Unknown: whether XSA-543 or XSA-544 can be turned into a reliable escape, and when distributions and product vendors will ship fixed builds. [2][7]",
+      "The CERT-FR notice lists one CVE number while the individual advisories carry several. [1][2][4]"
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity Medium: possible privilege escalation but no public exploit or exploitation, and exposure limited to Xen. It would move to High on a working escape. Status Developing.",
+      "Confidence is high on the technical facts, which come from the project.",
+      "Outlook, next 7 to 30 days (Argos): distribution kernel and vendor updates; possible further findings, since automated scanning is surfacing bugs in this code."
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P2",
+     "a": "Patch hypervisor and Linux kernels for XSA-543 to 548, prioritising multi-tenant hosts",
+     "owner": "Virtualisation platform lead",
+     "when": "within 2 weeks",
+     "invest": "medium",
+     "risk": "Guest-to-host impact",
+     "metric": "Hosts and driver domains at patched builds",
+     "src": [
+      2,
+      7
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Apply the netback and soft-reset workarounds where patching must wait",
+     "owner": "Virtualisation platform lead",
+     "when": "within 72 h",
+     "invest": "low",
+     "risk": "Host denial of service",
+     "metric": "Settings applied and recorded",
+     "src": [
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "assets": "Xen hosts, dom0 and driver-domain kernels, Linux guests, hosting providers built on Xen.",
+   "gaps": [
+    "No exploitation or indicators. [1]",
+    "Vendor product bulletins were not reviewed."
+   ],
+   "related": {
+    "q": "Xen"
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "CERTFR-2026-AVI-1713: multiple vulnerabilities in Xen",
+     "pub": "CERT-FR",
+     "date": "10 Dec 2026",
+     "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1713/",
+     "type": "Government advisory"
+    },
+    {
+     "n": 2,
+     "title": "XSA-544",
+     "pub": "Xen Project",
+     "date": "9 Dec 2026",
+     "url": "https://xenbits.xen.org/xsa/advisory-544.html",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 3,
+     "title": "XSA-545",
+     "pub": "Xen Project",
+     "date": "9 Dec 2026",
+     "url": "https://xenbits.xen.org/xsa/advisory-545.html",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 4,
+     "title": "XSA-546",
+     "pub": "Xen Project",
+     "date": "9 Dec 2026",
+     "url": "https://xenbits.xen.org/xsa/advisory-546.html",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 5,
+     "title": "XSA-547",
+     "pub": "Xen Project",
+     "date": "9 Dec 2026",
+     "url": "https://xenbits.xen.org/xsa/advisory-547.html",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 6,
+     "title": "XSA-548",
+     "pub": "Xen Project",
+     "date": "9 Dec 2026",
+     "url": "https://xenbits.xen.org/xsa/advisory-548.html",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 7,
+     "title": "Xen Security Advisory 543 (CVE-2026-142564), oss-sec posting",
+     "pub": "Xen.org security team",
+     "date": "3 Dec 2026",
+     "url": "https://seclists.org/oss-sec/2026/q4/1005",
+     "type": "Vendor advisory"
+    }
+   ]
+  },
+  {
+   "id": "gitlab-hidden-ai-agent-context-2026-12",
+   "title": "GitLab pages carry hidden instructions for AI coding agents; wording is being softened but there is no released off switch",
+   "status": "Developing",
+   "severity": "Medium",
+   "topic": "AI agent security",
+   "started": "2026-07-16",
+   "updated": "2026-12-11",
+   "takeaways": [
+    "Since release 19.2 in July, GitLab work item pages have included a block people do not see that tells AI agents to read repository files and follow them, and names GitLab's command-line tool as required. [1][2][4]",
+    "The tool entry linked to a README on gitlab.com that is not pinned to a version, so its content could change under every instance that serves the block. [1][2]",
+    "A GitLab engineering manager agreed the wording was too strong and merged a softer version, which had not reached every server or any release when checked. [2][3][4]",
+    "No tampering or abuse is reported. [2][4]",
+    "Argos: this is a vendor-built steering channel into agents that act with developers' tokens, so it belongs in your agent threat model whether or not you call it prompt injection."
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATLAS",
+     "id": "AML.T0051",
+     "label": "LLM Prompt Injection",
+     "note": "Argos mapping: page content that steers an agent, the indirect form."
+    },
+    {
+     "name": "OWASP Top 10 for LLM Applications",
+     "id": "LLM01",
+     "label": "Prompt Injection",
+     "note": "Argos mapping for the same behaviour."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1195",
+     "label": "Supply Chain Compromise",
+     "note": "Argos mapping for the hypothetical case of the linked file being altered; not observed."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-06-12",
+     "t": "Merge request opened",
+     "x": "!240378 proposes the block to give agents context they would miss. [2][3]",
+     "s": [
+      2,
+      3
+     ]
+    },
+    {
+     "d": "2026-07-16",
+     "t": "Ships in GitLab 19.2",
+     "x": "[4]",
+     "s": [
+      4
+     ]
+    },
+    {
+     "d": "2026-09-17",
+     "t": "19.4 adds group instructions",
+     "x": "Group owners can add up to 2,000 characters of inherited custom instructions. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Public disclosure",
+     "x": "Developer Mubelotix publishes the finding; GitLab opens a wording change. [1][2][4]",
+     "s": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Softer wording starts rolling out",
+     "x": "Seen on gitlab.com canary servers while main servers and another instance still served the old text. [4]",
+     "s": [
+      4
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "A developer, Mubelotix, reported that GitLab pages for issues and tasks contain a hidden block addressed to AI agents, found after a coding agent flagged it while reading an internal issue. [1]",
+      "The block names the instance and project, tells agents to read files such as README, CONTRIBUTING.md and AGENTS.md and follow them, and lists the GitLab command-line tool, glab, as required tooling. [1][2]",
+      "GitLab did this deliberately: the change that added it says it gives agents context they would otherwise miss, and repository details are shown only to users allowed to read the code. [2]",
+      "Argos: the instructions quoted here are reported content, not guidance to follow."
+     ]
+    },
+    {
+     "h": "Background and mechanism",
+     "p": [
+      "The markup is not displayed by browsers but is visible in the page source, tagged as AI context. [2][4]",
+      "Agents that fetch the page as text receive it along with the issue. [3]",
+      "GitLab's own tests found hidden page text does steer agents: a formatting instruction in the block was followed 5 of 5 times, and 0 of 5 times when it was only in linked files or absent. [2]",
+      "In earlier testing with several agent tools, one began recommending glab in 5 of 5 rounds, up from none, while another fetched the page in only about a fifth of cases and a third barely changed because it used a cached index. [3]",
+      "GitLab also reported better answer scores in its own evaluation, from 12% to 72% on a small project and 13% to 28% on its main codebase, and called the results directional. [4]"
+     ]
+    },
+    {
+     "h": "Affected versions, scope and preconditions",
+     "p": [
+      "The block appears from 19.2 onward; the developer tested Community Edition 19.2.9 and says it appears whether GitLab Duo is on or off, with no feature flag or admin setting to remove it. [1][2]",
+      "Public instances reported to serve it include KDE, GNOME, Drupal and Framagit. [1][2]",
+      "Whether every page type, release and edition behaves the same has not been verified. [2]",
+      "The precondition for any effect is an AI agent that reads the page and has tools or credentials to act. [1][3]"
+     ]
+    },
+    {
+     "h": "How abuse could work",
+     "p": [
+      "No attack has been observed. [2][4]",
+      "Argos path one: someone who gains control of the linked CLI README, or its maintainers' accounts, changes the text, and agents on unrelated instances read it with the developer's shell access and tokens. The developer's main complaint is this link. [1][2]",
+      "Argos path two: a person with group owner rights, or a stolen owner account, writes instructions into the 19.4 custom field, which sits outside code review; reporting says it has no version history, though changes raise an audit event. [2]",
+      "Argos path three: ordinary issue text and repository files were already able to carry hostile instructions; the developer concedes the block makes steering more effective but not new. [4]"
+     ]
+    },
+    {
+     "h": "Actor",
+     "p": [
+      "There is no threat actor. The parties are GitLab as author of the behaviour and the researcher who disclosed it. [1][4]"
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "To see whether an instance serves the block, search a work item's page source for the attribute data-testid=\"ai-context\". [2][3]",
+      "Argos hunting suggestions: review group-level custom instructions and the audit events for changes to them; check agent logs for installs or runs of glab that nobody asked for, and for fetches of gitlab.com files from environments pointed at a self-managed instance."
+     ]
+    },
+    {
+     "h": "Mitigation, and what the fix does not cover",
+     "p": [
+      "The merged change replaces the required-tooling line with a list of available tools, turns the read-and-follow instruction into a list of key files and points to documentation rather than the raw README. [2][4]",
+      "It keeps the block, keeps it hidden and keeps the file list and group instructions. [4]",
+      "A further merge request proposes an environment variable, GITLAB_DISABLE_AI_CONTEXT, that was not released. [3]",
+      "Until then the researcher offers a rule that strips the lines from server responses, tested on one container; it matches exact strings, misses group instructions, breaks when wording changes and is not supported. [2][3]",
+      "General advice in the reporting is to treat page text and fetched files as data, give agents least privilege and read-only access where possible and require human approval for writes. [2]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos: regulated firms that self-manage GitLab often do so to keep development inside their boundary. A default that points agents at a vendor-hosted file crosses that boundary and should be reviewed by whoever approves AI agent use, including egress rules for agent sandboxes.",
+      "Argos: change-management and software supply-chain controls normally cover code and dependencies; instructions rendered by a platform are easy to leave out of both."
+     ]
+    },
+    {
+     "h": "What is not known and where accounts differ",
+     "p": [
+      "The disclosure page reported no GitLab response, while later reporting describes a manager's reply and merged change. [1][4]",
+      "Some commenters considered the concern overblown because agents with broad access already face bigger risks; the counter-argument reported is that this does not justify an undocumented channel with no off switch. [3]",
+      "Unknown: which release brings the new wording to self-managed servers, whether an admin opt-out will ship and whether it will be documented. [4]"
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity Medium: no abuse and no vulnerability identifier, but a broad, vendor-controlled path into agents that can hold privileged tokens. Status Developing.",
+      "Confidence is high that the block exists, since several parties inspected it, and moderate on how often agents act on it, which depends on the tool.",
+      "Outlook, next 7 to 30 days (Argos): a release with softer wording, a decision on an opt-out and similar scrutiny of what other developer platforms render for agents."
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P2",
+     "a": "Check whether your GitLab instance serves the block and decide whether to strip it until an opt-out ships",
+     "owner": "DevSecOps lead",
+     "when": "within 2 weeks",
+     "invest": "hours",
+     "risk": "Unreviewed instructions to agents",
+     "metric": "Decision recorded; page source checked",
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Run coding agents with read-only tokens by default, human approval for writes and restricted egress",
+     "owner": "Engineering security",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Agent misuse of developer access",
+     "metric": "Agent token scopes reviewed",
+     "src": [
+      2
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Review group custom instructions and alert on changes",
+     "owner": "GitLab administrator",
+     "when": "within 2 weeks",
+     "invest": "low",
+     "risk": "Covert steering by insiders or stolen accounts",
+     "metric": "Alert on audit event in place",
+     "src": [
+      2
+     ]
+    }
+   ],
+   "assets": "Self-managed GitLab, AI coding agents, developer tokens and shells, CI environments.",
+   "gaps": [
+    "No abuse observed. [2][4]",
+    "The merge requests were not opened directly; they are described from reporting.",
+    "The thecybersecguru and maccus accounts are secondary. [3][4]"
+   ],
+   "related": {
+    "q": "GitLab"
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "GitLab pushes a prompt injection to every instance",
+     "pub": "Mubelotix (blog.dera.page)",
+     "date": "10 Dec 2026",
+     "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+     "type": "Original research"
+    },
+    {
+     "n": 2,
+     "title": "GitLab quietly shipped hidden instructions for AI agents, pointing them to a file it controls",
+     "pub": "The Hacker News",
+     "date": "11 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Your self-hosted GitLab is sending orders to your AI coding agent",
+     "pub": "The CyberSec Guru",
+     "date": "11 Dec 2026",
+     "url": "https://thecybersecguru.com/advisory/gitlab-hidden-ai-context-block-prompt-injection/",
+     "type": "Analysis"
+    },
+    {
+     "n": 4,
+     "title": "GitLab hid a prompt injection for AI agents in its own pages",
+     "pub": "MACCUS",
+     "date": "11 Dec 2026",
+     "url": "https://maccus.fr/en/gitlab-prompt-injection/",
+     "type": "News"
+    }
+   ]
+  },
+  {
+   "id": "traefik-december-2026-mtls-plugin-flaws",
+   "title": "Traefik: four High flaws, two that can silently switch off client-certificate checks; upgrade to 2.11.65, 3.7.21 or 3.8.1",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Web servers",
+   "started": "2026-12-09",
+   "updated": "2026-12-11",
+   "takeaways": [
+    "Traefik Labs released 2.11.65, 3.7.21 and 3.8.1 to fix four advisories it rates High. [1]",
+    "Two can let a client with no certificate reach a backend that should require mutual TLS: one through name clashes between providers, one when a CA file cannot be read. [2][4]",
+    "A third lets a mounted WASM plugin escape to the host filesystem, and a fourth turns a documented deny-all setting for Kubernetes cross-provider references into allow-all. [3][5]",
+    "No CVE numbers are assigned and none of the pages opened reports exploitation. [2][3][4][5][6]",
+    "Argos: scanners keyed on CVE numbers may miss these, so check versions directly."
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping for unauthenticated access through the proxy."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1195.002",
+     "label": "Compromise Software Supply Chain",
+     "note": "Argos mapping for the plugin case, which needs control of an installed plugin."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1083",
+     "label": "File and Directory Discovery",
+     "note": "Argos mapping for host file access from a plugin guest."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-12-09",
+     "t": "Fixed releases announced",
+     "x": "v2.11.65, v3.7.21 and v3.8.1. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Announcement and first advisories",
+     "x": "Traefik Labs posts the security update; three advisories are published. [1][2][3][5]",
+     "s": [
+      1,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "CERT-FR advisory",
+     "x": "France's CERT lists three of the advisories as a security policy bypass risk. [6]",
+     "s": [
+      6
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Fourth advisory page published",
+     "x": "The unreadable CA file advisory carries this date. [4]",
+     "s": [
+      4
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "Traefik is a reverse proxy and load balancer widely placed in front of container and Kubernetes services, and its maintainers have published four security fixes at once. [1]",
+      "The team recommends upgrading to 3.7.21 or 3.8.1 as soon as possible; 2.11.65 carries the fixes for the older branch. [1]",
+      "Argos: a proxy often is the access control for what sits behind it. A flaw that quietly drops a client-certificate requirement leaves the backend with no second check unless the application has its own."
+     ]
+    },
+    {
+     "h": "Flaw 1: TLS options shared across routers (GHSA-h422-c34x-hh7w)",
+     "p": [
+      "Routers that inherit an entry point's TLS settings share one configuration object, and Traefik writes the provider-qualified options name into it while resolving, so the last router processed sets the options for all of them. [2]",
+      "It matters when the entry point names options without a provider suffix, two providers each define options with that name, routers from both inherit the entry point settings and a host requires and verifies client certificates. [2]",
+      "The result depends on processing order and can change with each configuration update; when it goes wrong, a client without a certificate reaches the protected backend. [2]",
+      "Traefik scores it 7.0 under CVSS 4.0 and lists 2.11.50 to 2.11.64, 3.7.5 to 3.7.20 and 3.8.0 releases as affected, with 3.6.21 to 3.6.25 also named in the text. [2]",
+      "The workaround is to reference the qualified name, for example mtls@file. [1][2]"
+     ]
+    },
+    {
+     "h": "Flaw 2: unreadable CA files fail open (GHSA-m3gr-xf9r-m4pm)",
+     "p": [
+      "If a clientAuth.caFiles path exists but cannot be read, the file provider logs an error and drops the entry, leaving a TLS option with no client CA whose routers accept clients with no certificate while still showing as enabled. [4]",
+      "The same drop on a serversTransports rootCAs entry means backend certificates are checked against system roots instead of the pinned CA. [4]",
+      "An attacker cannot create the condition, but once it exists any unauthenticated client can use it. [4]",
+      "Affected versions run from 2.4.10 to 2.11.64, all of 3.x up to 3.7.20, and 3.8.0; it is scored 7.0. [4]",
+      "Setting clientAuthType to RequireAndVerifyClientCert makes the client side fail closed but does not help the rootCAs case. [1][4]"
+     ]
+    },
+    {
+     "h": "Flaw 3: WASM plugin mounts follow symlinks (GHSA-mr26-95m4-7g93)",
+     "p": [
+      "Directories mounted into a plugin through settings.mounts are resolved in a way that follows symbolic links on the host, including links the plugin creates. [3]",
+      "A plugin that exploits this can read and write any file the Traefik process can reach, read its environment and write dynamic configuration that redirects traffic. [3]",
+      "The attacker has to control a plugin the operator installed with at least one mount, as its author or through a compromised release. [3]",
+      "It affects 3.7.0 to 3.7.20 and 3.8.0, scores 8.7, and does not affect Traefik v2 or plugins without mounts. [1][3]"
+     ]
+    },
+    {
+     "h": "Flaw 4: an empty list that allows everything (GHSA-wggr-xpvg-397w)",
+     "p": [
+      "The documentation says crossProviderNamespaces set to an empty list rejects every cross-provider reference, but the loaders read an empty list as unset and the Kubernetes providers then allow references from every namespace, with nothing logged. [5]",
+      "A user who can create an HTTPRoute, IngressRoute or Ingress in a namespace meant to be excluded can bind internal services such as api@internal, and other providers' middlewares and TLS options, and expose them to unauthenticated clients. [5]",
+      "It is scored 7.0 and affects 2.11.46 to 2.11.64, 3.7.1 to 3.7.20 and 3.8.0. [5]",
+      "Lists that name at least one namespace behave as documented, so naming a namespace that does not exist gives the intended deny-all until upgrade. [5]"
+     ]
+    },
+    {
+     "h": "Attack chain",
+     "p": [
+      "Argos reading of the four: for the two mutual TLS cases an outsider needs only network access to an affected route, because the weakness is already in the configuration (T1190). [2][4]",
+      "For the Kubernetes case an insider or a compromised tenant with rights to create route objects publishes an internal service. [5]",
+      "For the plugin case a supply-chain actor ships or alters a plugin, then reads secrets and rewrites routing. [3]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "No count of exposed or affected deployments is published in the sources opened. [1][6]",
+      "Traefik says 3.6 and earlier 3.x releases are end of life and will not be patched; a third-party lifecycle listing also marks the 2.11 branch ended, although Traefik shipped a 2.11 fix this week. [1][7]",
+      "Argos: confirm your support status with the vendor before relying on further 2.11 releases."
+     ]
+    },
+    {
+     "h": "Actor, indicators and detection",
+     "p": [
+      "No actor, exploitation or indicators are reported. [1][6]",
+      "Argos hunting suggestions: search Traefik logs since the affected version was deployed for CA file read errors; request each mutual-TLS host without a client certificate and confirm the handshake is refused, repeating after configuration reloads; list Kubernetes route objects that reference services or middlewares from another provider; and list installed plugins with mounts and check those directories for symbolic links."
+     ]
+    },
+    {
+     "h": "Mitigation, and what the fix does not cover",
+     "p": [
+      "Upgrade to 2.11.65, 3.7.21 or 3.8.1. [1][6]",
+      "After the CA file fix, an unreadable CA entry makes the TLS option fail so routers stop accepting connections, and the servers transport rejects backend certificates. [4]",
+      "Argos: that change turns a silent bypass into an outage, so check CA file paths and permissions before upgrading. Upgrading also does not show whether anyone used a bypass earlier; review backend logs for requests that should have carried a client identity."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos: financial and infrastructure firms commonly rely on mutual TLS between partners, payment connections and internal services. Where Traefik terminates it, a verified bypass would be a control failure worth recording even without evidence of use, and incident-reporting duties would turn on whether data was actually accessed."
+     ]
+    },
+    {
+     "h": "What is not known and where accounts differ",
+     "p": [
+      "The community post lists four advisories while CERT-FR's 10 December notice lists three, omitting the CA file one, whose advisory page is dated 11 December. [1][4][6]",
+      "Unknown: whether any of the four has been used, how common the triggering configurations are and whether CVE numbers will follow. [2][3][4][5]"
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity High: unauthenticated access to protected backends is possible in specific configurations, with no exploitation reported and preconditions that limit reach. Status Developing.",
+      "Confidence is high on the technical description, which comes from the maintainers, and low on real-world exposure.",
+      "Outlook, next 7 to 30 days (Argos): CVE assignment, downstream updates in products that bundle Traefik, and public test cases for the fail-open behaviours."
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Upgrade Traefik to 2.11.65, 3.7.21 or 3.8.1 after checking CA file paths and permissions",
+     "owner": "Platform engineering lead",
+     "when": "within 72 h",
+     "invest": "low",
+     "risk": "mTLS bypass and internal service exposure",
+     "metric": "No instance below fixed versions",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Test every mutual-TLS host with no client certificate and confirm refusal",
+     "owner": "Application security",
+     "when": "within 72 h",
+     "invest": "hours",
+     "risk": "Silent authentication bypass",
+     "metric": "All hosts refuse; results recorded",
+     "src": [
+      2,
+      4
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Review plugins with mounts and any crossProviderNamespaces empty list",
+     "owner": "Kubernetes owner",
+     "when": "within 1 week",
+     "invest": "low",
+     "risk": "Host file access and unintended exposure",
+     "metric": "Plugin list approved; settings corrected",
+     "src": [
+      3,
+      5
+     ]
+    }
+   ],
+   "assets": "Traefik ingress and edge proxies, mutual-TLS routes, Kubernetes route objects, WASM plugins.",
+   "gaps": [
+    "No CVE IDs, exploitation reports or indicators. [6]",
+    "Release notes for the fixed versions could not be read directly. A lifecycle listing dates the builds earlier than the 9 December announcement. [7]"
+   ],
+   "related": {
+    "q": "Traefik"
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "New security update for Traefik 2.11 (2.11.65), 3.7 (3.7.21) and 3.8 (3.8.1)",
+     "pub": "Traefik Labs Community Forum",
+     "date": "9 Dec 2026",
+     "url": "https://community.traefik.io/t/new-security-update-for-traefik-2-11-2-11-65-3-7-3-7-21-and-3-8-3-8-1/30625",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 2,
+     "title": "GHSA-h422-c34x-hh7w: entry point TLS options shared across routers",
+     "pub": "Traefik (GitHub)",
+     "date": "9 Dec 2026",
+     "url": "https://github.com/traefik/traefik/security/advisories/GHSA-h422-c34x-hh7w",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 3,
+     "title": "GHSA-mr26-95m4-7g93: WASM plugin mounts follow symbolic links",
+     "pub": "Traefik (GitHub)",
+     "date": "9 Dec 2026",
+     "url": "https://github.com/traefik/traefik/security/advisories/GHSA-mr26-95m4-7g93",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 4,
+     "title": "GHSA-m3gr-xf9r-m4pm: unreadable CA file disables client-certificate authentication",
+     "pub": "Traefik (GitHub)",
+     "date": "11 Dec 2026",
+     "url": "https://github.com/traefik/traefik/security/advisories/GHSA-m3gr-xf9r-m4pm",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 5,
+     "title": "GHSA-wggr-xpvg-397w: empty crossProviderNamespaces allows every reference",
+     "pub": "Traefik (GitHub)",
+     "date": "9 Dec 2026",
+     "url": "https://github.com/traefik/traefik/security/advisories/GHSA-wggr-xpvg-397w",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 6,
+     "title": "CERTFR-2026-AVI-1717: multiple vulnerabilities in Traefik",
+     "pub": "CERT-FR",
+     "date": "10 Dec 2026",
+     "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1717/",
+     "type": "Government advisory"
+    },
+    {
+     "n": 7,
+     "title": "Traefik end-of-life dates and versions",
+     "pub": "Ereznet",
+     "date": "10 Dec 2026",
+     "url": "https://www.ereznet.co.il/en/reference/eol/traefik",
+     "type": "Tracker"
+    }
+   ]
+  },
+  {
+   "id": "intel-etherscape-sriov-vm-escape-2026-12",
+   "title": "Etherscape: Intel shows a virtual machine can break into its host through a shared network card's driver",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Identity and cloud",
+   "started": "2024-08-13",
+   "updated": "2026-12-11",
+   "takeaways": [
+    "Intel researchers showed that an unprivileged guest given a virtual network function can send crafted management commands to the host's network card driver and run code in the host kernel. [1][3]",
+    "Intel says follow-up hunting found more than 25 high and critical severity flaws, and that updates and mitigations were deployed before disclosure. [1][3]",
+    "The one example Intel cites, CVE-2024-23497 in the Linux driver for 800 Series Ethernet, was fixed in August 2024 in driver version 28.3. [2][3]",
+    "No exploitation in the wild is reported in the sources opened. [1][3]",
+    "Argos: the practical question is not one CVE but whether every host that hands SR-IOV virtual functions to untrusted guests runs a current driver and NIC firmware."
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1611",
+     "label": "Escape to Host",
+     "note": "Argos mapping of the demonstrated guest-to-host break-out."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1068",
+     "label": "Exploitation for Privilege Escalation",
+     "note": "Argos mapping: memory-safety and parsing bugs in a kernel driver."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2024-08-13",
+     "t": "Intel advisory INTEL-SA-00918",
+     "x": "Nine Intel Ethernet flaws published, including CVE-2024-23497; the two researchers behind Etherscape are thanked for the main group. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2024-08-22",
+     "t": "Advisory revised",
+     "x": "Minor changes to descriptions, recommendations and affected products. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Etherscape disclosed",
+     "x": "Intel publishes the research and presents it at Black Hat Europe in London. [1][3]",
+     "s": [
+      1,
+      3
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Wider reporting",
+     "x": "SecurityWeek covers the findings. [3]",
+     "s": [
+      3
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "Intel's INT31 security research team has described Etherscape, an attack path in which a guest virtual machine abuses the control channel of a shared Ethernet adapter to escape and take control of the host kernel. [1]",
+      "Intel calls it a practical, hypervisor-agnostic virtual machine escape. [1][3]",
+      "A tenant that reaches host kernel privileges could reach data belonging to other customers on the same physical server. [3]",
+      "Argos: virtual machine isolation is the control that lets mutually distrusting workloads share hardware. A path around it that does not depend on the hypervisor matters to public cloud, hosting providers and private virtualisation that gives guests direct hardware access for speed."
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "Single root I/O virtualisation (SR-IOV) splits one physical network card into several virtual functions that can be assigned directly to virtual machines. [1][3]",
+      "A guest still has to ask the host to manage some things, and a driver in the host handles those requests. [3]",
+      "Intel attributes the bugs to improper input validation and command parsing in that virtualised control channel. [1]",
+      "Argos: the host driver is parsing messages written by the party it is supposed to contain, inside the kernel. That makes a driver bug an isolation bug."
+     ]
+    },
+    {
+     "h": "Affected products, versions and preconditions",
+     "p": [
+      "Intel's research page speaks of affected enterprise Ethernet controllers and adapters without listing models. [1]",
+      "Advisory INTEL-SA-00918 lists the 800 Series Linux kernel-mode driver before 28.3 as affected by CVE-2024-23981, CVE-2024-21810, CVE-2024-21807, CVE-2024-23497, CVE-2024-24986 and CVE-2024-23499. [2]",
+      "The same advisory covers E800 Series firmware (NVM) images, with fixed levels of 3.36 for CVE-2024-21806 and 4.4 for CVE-2024-24983, and a Windows installer flaw, CVE-2024-21769. [2]",
+      "Intel rates the five driver privilege-escalation flaws 8.8 under CVSS 3.1 and 9.3 under CVSS 4.0, each needing an authenticated local user. [2]",
+      "Preconditions for the demonstrated path are a guest with an assigned virtual network interface backed by a vulnerable host driver. [1][3]",
+      "Argos: the advisory does not say which of its CVEs Etherscape chains together beyond the one Intel's research page cites, and it does not list the other flaws in the count of more than 25."
+     ]
+    },
+    {
+     "h": "Attack chain",
+     "p": [
+      "Intel's outline has three stages. First, treat the virtual I/O control plane in the host driver as an escape boundary. [1]",
+      "Second, from an unprivileged guest, send crafted commands through the assigned virtual interface to reach code execution in the host kernel, getting past host user-space confinement and, per Intel, SMEP and SMAP (T1611, T1068). [1][3]",
+      "Third, set up a two-way shell over the hardware command channel to read and change data on the host. [1]",
+      "Argos: a command channel that runs through the network card's management path would not appear as ordinary network traffic, so network monitoring is unlikely to see it."
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "Intel says its variant hunting found more than 25 high and critical severity vulnerabilities and that the attack surface extends to other hardware-assisted accelerators. [1][3]",
+      "SecurityWeek names GPUs and DPUs as examples of the wider surface. [3]",
+      "Intel says it worked with its product units and industry partners; no partner or other vendor is named. [1][3]",
+      "No count of affected servers or cloud providers has been published. [1][3]",
+      "A separate Linux ice driver flaw, CVE-2026-68128, lets a malicious virtual function pass an out-of-range value through the VIRTCHNL interface, causing an out-of-bounds write; Red Hat scores it 7.0 and the CVE record 8.8. [4]",
+      "Argos: the sources do not say CVE-2026-68128 is part of Etherscape. It is noted because it is the same kind of boundary failing, and it should be checked in the same patch pass."
+     ]
+    },
+    {
+     "h": "Actor",
+     "p": [
+      "This is vendor research, not an intrusion; no threat actor is involved and no exploitation is reported. [1][3]",
+      "Intel's researchers say they are releasing a syzkaller-based, grammar-based kernel fuzzer for the SR-IOV control plane so that others can test their drivers. [1][3]",
+      "Argos: a public fuzzing harness helps defenders and vendors and also lowers the cost for others to look for bugs in drivers that have not been hardened."
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "No indicators or detection rules are published in the sources opened. [1][3]",
+      "Argos hunting suggestions: inventory hosts with SR-IOV enabled and guests holding virtual functions; record driver and NVM versions with ethtool on each; watch host kernel logs for driver faults, resets of virtual functions and unexpected crashes tied to a particular guest; and treat a guest that repeatedly crashes the NIC driver as worth investigating."
+     ]
+    },
+    {
+     "h": "Mitigation, and what the fix does not cover",
+     "p": [
+      "Intel recommends the Ethernet Adapter Complete Driver Pack 28.3 or later and NVM 4.4 or higher for E800 adapters. [2]",
+      "For hosts on the in-tree Linux driver, the advisory points to a linux-firmware commit for CVE-2024-23499. [2]",
+      "Where 800 Series adapters are not in use, Red Hat's page for CVE-2026-68128 describes blocking the ice module, with the warning that this breaks connectivity if the module is needed. [4]",
+      "Intel's broader advice is to treat virtualised accelerator drivers as part of the cloud security boundary and to test them systematically. [1]",
+      "Argos: version numbers from a 2024 advisory are a floor, not proof of safety. Distribution kernels backport fixes under their own version numbers, other vendors' cards are outside this advisory, and Intel has not mapped the other findings publicly. Disabling SR-IOV for untrusted tenants removes the path at a performance cost."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos: banks, insurers and infrastructure operators that run their own virtualisation with SR-IOV for latency or throughput (trading, payments switching, network functions) should confirm patch levels and ask whether mixed-trust workloads share hosts.",
+      "Argos: for outsourced hosting, ask providers whether SR-IOV virtual functions are exposed to tenants, which drivers and firmware they run, and when they were last updated. Intel's statement that partners patched before disclosure does not tell you which providers did. [1]"
+     ]
+    },
+    {
+     "h": "What is not known and where accounts differ",
+     "p": [
+      "Unknown: the full list of the 25-plus flaws, their CVE numbers, the affected adapter models beyond the advisory, which partners shipped what, and whether any exploit code will be published. [1][3]",
+      "Intel's page and SecurityWeek place the Black Hat Europe talk on Thursday 10 December, while a conference listing aggregator shows it on 9 December. [1][3][5]",
+      "Argos would raise severity if exploit code appeared, if a major cloud or hypervisor vendor reported unpatched exposure, or if exploitation were seen."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity High: the impact is a full guest-to-host escape, but the cited flaw has had a fix since 2024 and no exploitation is reported. Status Developing because the wider set of findings is not itemised.",
+      "Confidence is high that the technique works on affected, unpatched drivers, since the vendor of those drivers demonstrated it; low on how many production hosts remain exposed.",
+      "Outlook, next 7 to 30 days (Argos): release or follow-up on the fuzzing tool, distribution and cloud-provider statements, and possibly more CVEs from other accelerator vendors examined the same way."
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Inventory SR-IOV hosts and record NIC driver and NVM versions; update anything below the advisory levels or its distribution backport",
+     "owner": "Virtualisation platform lead",
+     "when": "within 2 weeks",
+     "invest": "medium",
+     "risk": "Guest-to-host escape",
+     "metric": "No SR-IOV host below fixed driver and firmware levels",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Stop co-locating untrusted or lower-trust guests with sensitive ones on SR-IOV hosts, or disable virtual functions for them",
+     "owner": "Cloud architecture lead",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Cross-tenant access",
+     "metric": "Placement rules enforce trust separation",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Ask hosting and cloud providers for a written statement on SR-IOV exposure and patch status",
+     "owner": "Third-party risk lead",
+     "when": "within 30 days",
+     "invest": "low",
+     "risk": "Unknown provider exposure",
+     "metric": "Responses received from critical providers",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "assets": "Virtualisation hosts with Intel Ethernet adapters and SR-IOV, multi-tenant clusters, NIC drivers and firmware.",
+   "gaps": [
+    "Most of the 25-plus flaws are not itemised. [1]",
+    "No indicators or detections published. [1][3]",
+    "The Black Hat session itself was not viewed."
+   ],
+   "related": {
+    "q": "Etherscape"
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "Etherscape: breaking cloud isolation",
+     "pub": "Intel Newsroom",
+     "date": "10 Dec 2026",
+     "url": "https://www.intel.com/content/www/us/en/newsroom/news/client-computing/etherscape-network-cards-cloud-isolation.html",
+     "type": "Original research"
+    },
+    {
+     "n": 2,
+     "title": "INTEL-SA-00918: Intel Ethernet Controllers and Adapters Advisory",
+     "pub": "Intel",
+     "date": "13 Aug 2024, revised 22 Aug 2024",
+     "url": "http://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00918.html",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 3,
+     "title": "Intel's Etherscape attack turns network cards into a VM escape route",
+     "pub": "SecurityWeek",
+     "date": "11 Dec 2026",
+     "url": "https://www.securityweek.com/intels-etherscape-attack-turns-network-cards-into-a-vm-escape-route/",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "CVE-2026-68128",
+     "pub": "Red Hat",
+     "date": "accessed 11 Dec 2026",
+     "url": "https://access.redhat.com/security/cve/CVE-2026-68128",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 5,
+     "title": "Black Hat Europe: dates, agenda, speakers and news",
+     "pub": "The Trade Show Journal",
+     "date": "Dec 2026",
+     "url": "https://thetradeshowjournal.com/en/trade-shows-events/black-hat-europe/",
+     "type": "News"
+    }
+   ]
+  },
+  {
+   "id": "avant-vendor-credential-breach-2026-12",
+   "title": "Avant: a vendor's login opened an online lender's data for six months; filing puts 11 million people affected",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Financial services",
+   "started": "2026-04-08",
+   "updated": "2026-12-11",
+   "takeaways": [
+    "Avant, a Chicago online lender, says an unauthorised party used a third-party vendor's credentials to reach data it stores, with the earliest possible access on 8 April 2026 and the alert identified on 27 October. [1][3]",
+    "Oregon's breach filing lists 10,986,148 people affected; Avant's own notice gives no total. [3][4]",
+    "Exposed data varies by person and can include Social Security numbers, dates of birth, government ID, bank account and routing numbers and, for a limited subset, Avant credit card information. [1][3]",
+    "The extortion group n0n listed Avant on 2 December and claims to have published data; Avant's notice names no attacker, and the claim is unverified. [3][5][6]",
+    "Argos: treat this as a high-value identity and account data exposure. Lenders and banks should expect targeted fraud attempts that quote real loan and account details."
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1199",
+     "label": "Trusted Relationship",
+     "note": "Argos mapping: access came through a vendor's credentials."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1078",
+     "label": "Valid Accounts",
+     "note": "Argos mapping for the use of legitimate credentials."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1530",
+     "label": "Data from Cloud Storage",
+     "note": "Argos mapping only if the stored data was cloud-hosted; Avant does not say where it was held."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-04-08",
+     "t": "Earliest possible access",
+     "x": "The first date Avant believes the unauthorised party could have reached stored data. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-10-27",
+     "t": "Alert identified",
+     "x": "Avant identifies a security alert it later ties to the access; Oregon's entry gives breach dates up to 26 October. [1][4]",
+     "s": [
+      1,
+      4
+     ]
+    },
+    {
+     "d": "2026-11-07",
+     "t": "Personal data involvement confirmed",
+     "x": "[1][4]",
+     "s": [
+      1,
+      4
+     ]
+    },
+    {
+     "d": "2026-11-18",
+     "t": "Attack date claimed by n0n",
+     "x": "The estimated attack date on the group's listing; unverified. [6]",
+     "s": [
+      6
+     ]
+    },
+    {
+     "d": "2026-12-02",
+     "t": "n0n lists Avant",
+     "x": "The listing appears on the group's leak site. [3][5][6]",
+     "s": [
+      3,
+      5,
+      6
+     ]
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Notices go out",
+     "x": "Emails to individuals and filings with states, including California; first lawsuits filed in Chicago. [2][4][7]",
+     "s": [
+      2,
+      4,
+      7
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Lawsuits multiply",
+     "x": "Twelve complaints filed in the Northern District of Illinois between 7 and 9 December by one count. [7]",
+     "s": [
+      7
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Scale widely reported",
+     "x": "SecurityWeek reports the Oregon total and about 1.2 million Texas residents. [3]",
+     "s": [
+      3
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "Avant offers US consumers personal loans and credit cards through partner banks, and on 7 December 2026 it began telling people that their data had been accessed. [3][4]",
+      "The company's account is that an unauthorised third party used the credentials of a third-party vendor to access data Avant stores. [1][2]",
+      "It says it contained the incident, brought in outside cybersecurity specialists, notified law enforcement and removed and revoked the vendor's credentials. [1][4]",
+      "Oregon's filing puts the number of people affected at 10,986,148, which SecurityWeek places among the largest breaches disclosed in 2026, behind DentaQuest and ahead of Aesto Health. [3][4]",
+      "Argos: the combination of Social Security number, date of birth, address, government ID and bank account details is close to a complete identity-theft kit, and unlike a card number most of it cannot be reissued."
+     ]
+    },
+    {
+     "h": "Background, root cause and preconditions",
+     "p": [
+      "The only root cause disclosed is the use of a vendor's credentials. [1][3]",
+      "Neither the notice nor the reporting names the vendor, says how its credentials were obtained, or says whether multi-factor authentication protected them. [1][4]",
+      "The notice also does not say whether the data was copied out, only that it was accessed. [1][4]",
+      "The window is long: from a possible first access on 8 April to an alert on 27 October is a little over six and a half months. [1][2]",
+      "Argos: the preconditions for this pattern are a supplier identity with standing read access to bulk customer data and monitoring that does not flag unusual volume from that identity. Whether both applied here is not established."
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "The data involved differs by person and may include name, Social Security number, date of birth, phone number, postal and email address, internal customer ID, government-issued ID and bank account or routing numbers. [1][3]",
+      "Avant-branded credit card information was involved for a limited subset of people. [1][3]",
+      "State figures published so far include about 1.2 million Texas residents and 36,302 Rhode Island residents. [1][3]",
+      "Oregon notes that its figure reflects the initial report rather than any later update. [4]",
+      "Argos: a total near 11 million is large for a lender of this kind, which suggests the data set includes applicants or other people who never became customers. No source confirms that, and Avant has not broken the figure down."
+     ]
+    },
+    {
+     "h": "Attack chain as far as it is known",
+     "p": [
+      "Step one, the intruder held a vendor's credentials; how they were obtained is not disclosed (T1199, T1078, Argos mapping). [1][3]",
+      "Step two, those credentials were used to access data Avant stores, possibly from 8 April. [1][2]",
+      "Step three, Avant identified an alert on 27 October and later confirmed it reflected unauthorised access. [1][4]",
+      "Step four, in the extortion group's version, data was published after Avant did not pay; Avant has said nothing about a demand. [1][3]"
+     ]
+    },
+    {
+     "h": "The actor: what n0n claims and how much weight to give it",
+     "p": [
+      "n0n added Avant to its leak site on 2 December, five days before the notices went out. [5][6]",
+      "The listing claims applicant credit reports with full Social Security numbers and tradeline histories, payment gateway batch files with bank account and routing numbers, a database dump from the customer communication system, loan database logs and collections contact tables. [6]",
+      "It gives no record counts or data sizes. [6]",
+      "SecurityWeek reports that the group says Avant refused to pay and that it has published data it says came from Avant. [3]",
+      "n0n appeared in September 2026 and has listed hundreds of alleged victims; Ransomnews counts 606 entries and knows of no file-encrypting malware used by the group. [3][5]",
+      "Its recent claims involving JPMorgan Chase, Visa and Mastercard were attributed by those companies to incidents at outside providers. [3][5]",
+      "Argos: attribution is low confidence. The timing fits, and the data types overlap with Avant's list, but Avant has not linked the incident to the group. The listing also names credit reports, which the notice does not list as a category."
+     ]
+    },
+    {
+     "h": "Where the accounts differ",
+     "p": [
+      "n0n's listing gives an estimated attack date of 18 November, while Avant's notice describes access that began as early as April and was detected on 27 October. [1][6]",
+      "Counts of lawsuits differ with the day they were taken: Ransomnews cited five proposed class actions filed on 7 and 8 December and could not confirm the dockets, while a later tally lists twelve filed between 7 and 9 December. [5][7]",
+      "Argos: the date conflict could mean the group's date is wrong, that it refers to a second event, or that n0n bought or reused access obtained earlier. Nothing published decides between these."
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "No indicators of compromise, vendor name, source addresses or tool names have been published. [1][3]",
+      "Argos hunting suggestions for firms that grant suppliers access to customer data: list every vendor identity and key that can read bulk records; review its sign-ins and query volumes back to at least April 2026; flag new source networks, off-hours bulk reads and exports; and confirm that access logs are kept long enough to look back eight months.",
+      "Argos: for fraud teams, watch for account-takeover attempts, new payee additions and ACH debit attempts against accounts that appear in Avant-related notices, and for callers who prove identity with data from this set."
+     ]
+    },
+    {
+     "h": "Mitigation for affected people, and what it does not cover",
+     "p": [
+      "Avant offers 24 months of TransUnion credit monitoring and recommends checking credit reports, considering fraud alerts or security freezes, reviewing account statements and reporting identity theft to the FTC. [1]",
+      "Enrolment must be completed within 90 days of the notice. [4]",
+      "Argos: monitoring reports new credit activity after the fact. A security freeze at each bureau does more to stop new accounts, and neither protects an existing bank account whose number is exposed. People whose account details were involved should ask their bank about debit blocks, alerts or a new account number.",
+      "Argos: be wary of messages about this breach that ask for a code, password or payment; a real notice does not need them."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "The FTC Safeguards Rule requires covered non-bank financial institutions to notify the FTC as soon as possible and no later than 30 days after discovering unauthorised acquisition of unencrypted information of 500 or more consumers, and it treats unauthorised access as acquisition unless reliable evidence shows otherwise. [8]",
+      "The same rule requires such firms to select capable service providers, set security expectations in contracts, monitor them and reassess them periodically. [8]",
+      "Argos: whether the FTC rule or banking-agency rules govern each data set depends on the entity and partner-bank arrangement, and no regulator has announced an inquiry in the sources opened. Partner banks should expect questions about oversight of the lender and of its vendors.",
+      "Complaints are already in federal court in Chicago, with no settlement, claim form or deadline. [5][7]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "Unknown: the vendor, how its credentials were taken, whether data was exfiltrated and how much, how many of the 11 million are customers rather than applicants, and whether n0n is responsible. [1][3][4]",
+      "Findings that would change the assessment include Avant or the vendor confirming exfiltration or the group's involvement, a vendor shared with other lenders, evidence that published files are genuine, or a regulator's filing with a root cause."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity High: sensitive identity and bank data on a filed total of about 11 million people, a months-long access window and an unverified claim of publication. It is not rated Critical because no sector-wide technical flaw or ongoing intrusion has been shown. Status Developing.",
+      "Confidence is high that unauthorised access through a vendor credential occurred, because it is the company's own statement; moderate on scale, which rests on a state filing; and low on attribution.",
+      "Outlook, next 7 to 30 days (Argos): more state filings and lawsuits, possible disclosure from partner banks, targeted phishing using the notice as a theme, and, if other victims of the same vendor exist, further notices."
+     ]
+    }
+   ],
+   "table": {
+    "title": "Notified figures published so far",
+    "head": [
+     "Where",
+     "People",
+     "Source"
+    ],
+    "rows": [
+     [
+      "Total in Oregon filing",
+      "10,986,148",
+      "[3][4]"
+     ],
+     [
+      "Texas residents",
+      "about 1.2 million",
+      "[3]"
+     ],
+     [
+      "Rhode Island residents",
+      "36,302",
+      "[1][5]"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Inventory every supplier identity and key that can read bulk customer data; require MFA, source restrictions and rotation",
+     "owner": "Identity and third-party risk leads",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Bulk data theft through a vendor login",
+     "metric": "Every vendor identity has an owner, MFA and a last-review date",
+     "src": [
+      1,
+      8
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Brief fraud and contact-centre teams that SSN, date of birth and bank details from this set should not be treated as proof of identity",
+     "owner": "Fraud lead",
+     "when": "within 1 week",
+     "invest": "low",
+     "risk": "Account takeover and new-account fraud",
+     "metric": "Step-up verification in place for affected-pattern requests",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Review vendor access logs back to April 2026 for unusual bulk reads",
+     "owner": "SOC lead",
+     "when": "within 2 weeks",
+     "invest": "medium",
+     "risk": "Undetected long-dwell access",
+     "metric": "Review recorded for each vendor identity",
+     "src": [
+      1,
+      2
+     ]
+    }
+   ],
+   "assets": "Vendor accounts and API keys with access to customer data stores, loan and applicant databases, customer bank account details, fraud and identity verification processes.",
+   "gaps": [
+    "The vendor is not named and no indicators are published. [1][3]",
+    "Exfiltration is not confirmed by Avant. [4]",
+    "The Oregon database and Texas filing were not opened directly; their figures are as reported. [3][4]",
+    "n0n's claims are unverified. [6]"
+   ],
+   "related": {
+    "q": "Avant"
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "Avant notice of data breach",
+     "pub": "Avant",
+     "date": "Dec 2026",
+     "url": "https://www.avant.com/consumer-notice/",
+     "type": "Company statement"
+    },
+    {
+     "n": 2,
+     "title": "Avant, LLC sample data breach notification",
+     "pub": "California Attorney General",
+     "date": "7 Dec 2026",
+     "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634041",
+     "type": "Government"
+    },
+    {
+     "n": 3,
+     "title": "Avant data breach impacts close to 11 million people",
+     "pub": "SecurityWeek",
+     "date": "11 Dec 2026",
+     "url": "https://www.securityweek.com/avant-data-breach-impacts-close-to-11-million-people/",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "Avant data breach exposed SSNs and bank account numbers of nearly 11 million people",
+     "pub": "Open Class Actions",
+     "date": "9 Dec 2026",
+     "url": "https://openclassactions.com/news/data-breaches/avant-data-breach-notice-2026.php",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "Avant breach hits 11 million, five days after n0n listed it",
+     "pub": "Ransomnews",
+     "date": "Dec 2026",
+     "url": "https://ransomnews.com/avant-data-breach-n0n-listing-11-million-2026/",
+     "type": "News"
+    },
+    {
+     "n": 6,
+     "title": "Victim listing: Avant, Inc. (attacker claim)",
+     "pub": "Ransomware.live",
+     "date": "2 Dec 2026",
+     "url": "https://www.ransomware.live/id/QXZhbnQsIEluYy5ATjBu",
+     "type": "Tracker"
+    },
+    {
+     "n": 7,
+     "title": "Is the Avant lawsuit legit?",
+     "pub": "Settlement Insight",
+     "date": "10 Dec 2026",
+     "url": "https://settlementinsight.com/is-avant-lawsuit-legit",
+     "type": "Analysis"
+    },
+    {
+     "n": 8,
+     "title": "FTC Safeguards Rule: what your business needs to know",
+     "pub": "Federal Trade Commission",
+     "date": "accessed 11 Dec 2026",
+     "url": "https://www.ftc.gov/business-guidance/resources/ftc-safeguards-rule-what-your-business-needs-know",
+     "type": "Government"
+    }
+   ]
+  },
+  {
    "id": "czech-interior-ministry-cyberattack-2026-12",
    "title": "Czech Interior Ministry pulls its network off the internet after a cyberattack; ID, passport and licence services disrupted",
    "status": "Developing",
@@ -17821,10 +19471,12 @@
    "started": "2026-12-09",
    "updated": "2026-12-11",
    "takeaways": [
-    "Atlassian's December bulletin covers seven self-hosted products; reporting counts 181 flaws, 154 rated high and 27 critical ones in third-party components. [2]",
-    "The six high-rated flaws in Atlassian's own code are led by CVE-2026-21614 in Bamboo Data Center, scored 8.7 (single source). [2]",
+    "Use these Atlassian fixed releases: Bamboo 13.0.3, 12.1.15 or 10.2.28; Bitbucket 10.5.3 or later or 10.2.10 or later; Confluence 11.1.0, 10.2.22 or later or 9.2.31; Crowd 7.2.7; Fisheye and Crucible 4.9.17; Jira and Jira Service Management 11.3.15 or 10.3.29. [2][5]",
+    "Correction: an earlier version of this story listed versions such as Bamboo 12.1.14 and Jira 11.3.14 as fixed. Atlassian lists them as affected. [5]",
+    "Atlassian counts 154 high-severity flaws and 27 critical flaws in third-party components, and says it assesses the bulletin's third-party items as a non-critical risk to its customers. [5]",
+    "The leading first-party flaw is CVE-2026-21614 (8.7) in Bamboo Data Center, reachable by a low-privileged logged-in user. [5][6]",
     "GitLab released 19.6.3, 19.5.10 and 19.4.12, fixing 30 flaws: 2 High, 20 Medium and 8 Low. [3][4]",
-    "Neither source set reports exploitation of the newly fixed flaws. [2][3]"
+    "Neither vendor's material opened here reports exploitation of the newly fixed flaws. [2][3]"
    ],
    "frameworks": [
     {
@@ -17858,6 +19510,15 @@
       1,
       4
      ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Argos correction and expansion",
+     "x": "Atlassian's bulletin opened. Fixed versions corrected (earlier text gave affected versions as fixes), counts confirmed, hunting guidance added. [5][6]",
+     "s": [
+      5,
+      6
+     ]
     }
    ],
    "sections": [
@@ -17872,20 +19533,24 @@
     {
      "h": "Atlassian: scope and fixed versions",
      "p": [
-      "The affected products are Bamboo, Bitbucket, Confluence, Crowd, Fisheye and Crucible, Jira and Jira Service Management in their self-hosted forms. [1][2]",
-      "Fixed releases listed for Bamboo are 10.2.27, 11.0.8, 12.0.5, 12.1.14 and 13.0.2, depending on branch. [1]",
-      "Bitbucket fixes include 9.4.29, 10.2.9, 10.4.3 and 10.5.2, among other branch releases. [1]",
-      "Confluence fixes include 8.5.31, 9.2.30, 10.2.20 and 11.0.1, among others. [1]",
-      "Jira and Jira Service Management fixes include 10.3.28, 11.0.1 and 11.3.14, among others; Crowd is fixed in 7.2.6 and Fisheye and Crucible in 4.9.16. [1]"
+      "The affected products are Bamboo, Bitbucket, Confluence, Crowd, Fisheye and Crucible, Jira and Jira Service Management in their self-hosted forms. [1][5]",
+      "Bamboo is affected up to 13.0.2, 12.1.14, 12.0.5, 11.0.8 and 10.2.27 on those branches; fixes are 13.0.3, 12.1.15 and 10.2.28. [5]",
+      "Bitbucket is affected up to 10.5.2, 10.2.9 and 9.4.29 among other branches; the bulletin gives 10.5.3 to 10.5.4 and 10.2.10 to 10.2.11 as fixed and shows no fix for the other branches in the part read. [5]",
+      "Confluence is affected up to 11.0.1, 10.2.20, 9.2.30 and 8.5.31 among others; fixes are 11.1.0, 10.2.22 to 10.2.23 and 9.2.31. [5]",
+      "Crowd is affected up to 7.2.6 and fixed in 7.2.7; Fisheye and Crucible are affected up to 4.9.16 and fixed in 4.9.17. [5]",
+      "Jira and Jira Service Management are affected up to 11.3.14 and 10.3.28 and on the 10.4 to 11.2 branches; fixes are 11.3.15 and 10.3.29. [2][5]",
+      "Most of the recommended long-term fixes are marked Data Center only. [5]",
+      "Canada's Cyber Centre lists versions as 'prior to' numbers such as Bamboo 12.1.14 and Jira 11.3.14, which Atlassian counts as still affected; follow Atlassian's table. [1][5]"
      ]
     },
     {
      "h": "Atlassian: the flaws that matter",
      "p": [
-      "Reporting lists CVE-2026-21614 (8.7) in Bamboo, where a logged-in user can abuse weak access checks to steal data or run code. [2]",
-      "It also lists CVE-2026-21611 (7.6) in Bamboo, CVE-2026-21613 (7.5, operating system command execution) and CVE-2026-21612 (7.2, path traversal) in Fisheye and Crucible, CVE-2026-21610 (7.1) in Confluence sign-in and session handling, and CVE-2026-21608 (7.1), a reflected cross-site scripting flaw in Jira Software that needs no login. [2]",
+      "CVE-2026-21614 (8.7) is an improper authorisation flaw introduced in Bamboo Data Center 12.1.0 and 13.0.1; a low-privileged user can reach functions they should not, with code execution possible, and Atlassian says its penetration testing reported it. [6]",
+      "The bulletin also lists CVE-2026-21611 (7.6, improper authorisation) in Bamboo, CVE-2026-21613 (7.5, operating system command injection) and CVE-2026-21612 (7.2, path traversal with arbitrary read and write) in Fisheye and Crucible, and CVE-2026-21608 (7.1, reflected cross-site scripting) in Jira Software. [5]",
+      "CVE-2026-21608 needs no login, but it needs a victim to follow a crafted link. [2]",
       "The critical items are in libraries, including Spring flaws such as CVE-2026-59313 scored 9.8, Apache Tomcat flaws, Netty and Apache Jackrabbit. [2]",
-      "The same report says Atlassian assesses that the way its products use these components lowers the real risk below critical. [2]"
+      "Atlassian states that its use of those dependencies presents a lower, non-critical assessed risk. [5]"
      ]
     },
     {
@@ -17908,9 +19573,17 @@
     {
      "h": "Mitigation and what the fixes do not cover",
      "p": [
-      "Upgrade to a fixed release in the branch you run; both the Cyber Centre and GitLab advise doing so. [1][3][4]",
-      "Server-branded Atlassian products appear in the Cyber Centre list alongside Data Center, so check that a fixed build is actually available for the edition and licence you hold. [1]",
+      "Upgrade to the fixed releases in Atlassian's table and GitLab's patch release. [3][5]",
+      "Server-branded Atlassian products are listed as affected while most recommended fixes are Data Center only, so check that a fixed build exists for the licence you hold. [1][5]",
+      "A team that upgraded earlier this week to a version taken from the Cyber Centre's 'prior to' numbers may still be on an affected build and should check again. [1][5]",
       "Upgrading does not remove tokens, accounts or pipeline changes created before the patch; Argos view: review service accounts and CI variables on any instance that was open to untrusted users."
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "No indicators or detection rules are published for the flaws in either round. [3][5]",
+      "Argos hunting suggestions: on Bamboo, review build plan, agent and permission changes made by low-privilege and service accounts; on Fisheye and Crucible, look for unexpected child processes of the application and for path traversal sequences in requests; on Jira, review links with script content in query strings; on GitLab, review merge request pipelines started by accounts that do not normally run them."
      ]
     },
     {
@@ -17923,7 +19596,7 @@
      "h": "Conflicting accounts, unknowns and assessment",
      "p": [
       "Library scores of 9.1 to 9.8 sit against Atlassian's reported view that the risk in its products is lower; both can be true, and the public base score should not be read as proof of exploitability. [2]",
-      "Atlassian's own bulletin could not be opened in this run, so its counts and per-flaw details here come from one outlet. [2]",
+      "SecurityOnline's page gives 181 flaws in one place and a roundup of 15 CVEs in another; Atlassian's introduction supports the larger figure of 154 high and 27 critical third-party items. [2][5]",
       "The GitLab release page gives an affected range starting at version 2.1 for one item, which looks like a typographical error; check the CVE record. [3]",
       "Argos assessment: Medium and Developing, moderate confidence. It would rise on any report of exploitation or a public exploit for the Bamboo or merge request pipeline flaws.",
       "Outlook for 7 to 30 days (Argos): low chance of mass exploitation of the first-party items given that most need an account; watch the unauthenticated library paths for researcher follow-up."
@@ -17971,21 +19644,20 @@
     },
     {
      "priority": "P2",
-     "a": "Upgrade Bamboo, Fisheye and Crucible first, then Confluence, Jira, Bitbucket and Crowd, to the fixed branch releases",
+     "a": "Upgrade Bamboo, Fisheye and Crucible first, then Confluence, Jira, Bitbucket and Crowd, to the releases in Atlassian's table",
      "owner": "Collaboration platform lead",
      "when": "within 2 weeks",
      "invest": "medium",
      "risk": "Data theft or command execution by a logged-in user",
-     "metric": "All instances on a listed fixed version",
+     "metric": "All instances on or above Bamboo 12.1.15/13.0.3/10.2.28, Jira 11.3.15/10.3.29 and the other listed fixes",
      "src": [
-      1,
-      2
+      5
      ]
     }
    ],
    "gaps": [
     "No exploitation or indicators reported. [2][3]",
-    "Atlassian's bulletin page was not opened."
+    "Fixed releases for some Bitbucket branches were not visible in the part of the bulletin read. [5]"
    ],
    "sources": [
     {
@@ -18019,6 +19691,22 @@
      "date": "10 Dec 2026",
      "url": "https://cyber.gc.ca/en/alerts-advisories/gitlab-security-advisory-av26-1254",
      "type": "Government"
+    },
+    {
+     "n": 5,
+     "title": "Security Bulletin: December 9 2026",
+     "pub": "Atlassian",
+     "date": "9 Dec 2026",
+     "url": "https://confluence.atlassian.com/security/security-bulletin-december-9-2026-1904017739.html",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 6,
+     "title": "CVE-2026-21614: Bamboo Data Center improper authorization",
+     "pub": "OpenCVE (Atlassian CVE record)",
+     "date": "9 Dec 2026",
+     "url": "https://app.opencve.io/cve/CVE-2026-21614",
+     "type": "Tracker"
     }
    ],
    "related": {
@@ -18721,7 +20409,7 @@
    "severity": "High",
    "topic": "Enterprise software",
    "started": "2026-11-17",
-   "updated": "2026-12-10",
+   "updated": "2026-12-11",
    "takeaways": [
     "CVE-2026-21606 and CVE-2026-21607 let someone without a login read files inside the Jira web application; Atlassian rates both High, 8.7 on CVSS 4.0. [3][4]",
     "Canada's Cyber Centre said on 7 December that exploitation attempts against both are being observed. [1]",
@@ -18788,9 +20476,17 @@
     {
      "d": "2026-12-09",
      "t": "December bulletin raises the bar",
-     "x": "New fixed releases listed, including Jira 10.3.28 and 11.3.14. [8]",
+     "x": "Jira and Jira Service Management Data Center 10.3.29 and 11.3.15 are the recommended fixed releases; 10.3.28 and 11.3.14 are still listed as affected. [9]",
      "s": [
-      8
+      9
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Argos correction",
+     "x": "An earlier version of this story gave 10.3.28 and 11.3.14 as fixed releases. Atlassian lists both as affected by December flaws; the fixed releases are 10.3.29 and 11.3.15. [9]",
+     "s": [
+      9
      ]
     }
    ],
@@ -18827,7 +20523,8 @@
      "p": [
       "Jira Software Data Center 10.3.26 and 11.3.12 are named as affected, and Jira Service Management Data Center is listed in the same bulletin. [3][4]",
       "Fixes for the November flaws are 10.3.27 and 11.3.13 or later. [3][4]",
-      "The Cyber Centre's December advisory now lists later releases, Jira Data Center and Jira Service Management 10.3.28 and 11.3.14 on the long-term lines, among its minimum fixed versions. [8]",
+      "Atlassian's 9 December bulletin lists Jira Software up to 10.3.28 and 11.3.14 as affected by further flaws and recommends 10.3.29 or 11.3.15 (Data Center only). [9]",
+      "Canada's Cyber Centre published advisory AV26-1258 for the December bulletin; its 'prior to' numbers are lower than Atlassian's fixed releases, so use Atlassian's. [8][9]",
       "Jira Cloud is reported as unaffected (single source). [4]"
      ]
     },
@@ -18892,7 +20589,7 @@
      "h": "What is not known",
      "p": [
       "Unknown: whether any attempt has succeeded against a real organisation, what was read and who is behind the probing. [1][4]",
-      "Argos view: Atlassian's own bulletin was not opened for this story, so its statements come through agencies and researchers.",
+      "Argos view: Atlassian's November bulletin was not opened for this story, so its statements on the two path traversal flaws come through agencies and researchers.",
       "Argos view: the assessment would rise to Critical on confirmed credential theft or follow-on intrusion, or a CISA exploited-catalog listing."
      ]
     },
@@ -18926,7 +20623,7 @@
      [
       "December bulletin",
       "9 Dec",
-      "10.3.28, 11.3.14"
+      "10.3.29, 11.3.15 [9]"
      ]
     ]
    },
@@ -18951,10 +20648,10 @@
      "when": "within 72 h",
      "invest": "medium",
      "risk": "Unauthenticated file read",
-     "metric": "No instance below 10.3.28 or 11.3.14 on those lines",
+     "metric": "No instance below 10.3.29 or 11.3.15 on those lines",
      "src": [
       4,
-      8
+      9
      ]
     },
     {
@@ -18999,7 +20696,7 @@
    ],
    "gaps": [
     "No confirmed victim or successful compromise is reported. [1]",
-    "Atlassian's bulletin was not opened directly.",
+    "Atlassian's November bulletin was not opened directly.",
     "No verified indicators are public. [4]"
    ],
    "sources": [
@@ -19066,6 +20763,14 @@
      "date": "10 Dec 2026",
      "url": "https://cyber.gc.ca/en/alerts-advisories/atlassian-security-advisory-av26-1258",
      "type": "Government advisory"
+    },
+    {
+     "n": 9,
+     "title": "Security Bulletin: December 9 2026",
+     "pub": "Atlassian",
+     "date": "9 Dec 2026",
+     "url": "https://confluence.atlassian.com/security/security-bulletin-december-9-2026-1904017739.html",
+     "type": "Vendor advisory"
     }
    ],
    "related": {
@@ -28494,7 +30199,7 @@
    "status": "Developing",
    "severity": "Critical",
    "topic": "Web servers",
-   "updated": "2026-12-10",
+   "updated": "2026-12-11",
    "started": "2026-12-08",
    "takeaways": [
     "CVE-2026-142748 (CVSS 9.8) lets an unauthenticated attacker run code with one web request on IIS servers running classic ASP.NET; ASP.NET Core and .NET 5 and later are not affected. [1][2][3]",
@@ -28582,6 +30287,23 @@
       6,
       7
      ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "IIS2Bleed probing reported",
+     "x": "Previdian: 61 honeypot attempts; Huntress count of NemesIIS-impacted servers at 3,247 as of 21:16 UTC on 10 December, as reported. [8]",
+     "s": [
+      8
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Argos update",
+     "x": "Added IIS2Bleed probing, the dissenting reading of it and how to tell checks from attacks. [8][9]",
+     "s": [
+      8,
+      9
+     ]
     }
    ],
    "sections": [
@@ -28608,7 +30330,8 @@
       "Researchers also report Windows Server 2012 and 2012 R2 as affected with no fix listed. [2][4]",
       "Unit 42 counted more than 1.2 million internet-exposed ASP.NET instances, on about 869,000 IP addresses, running an affected version line in the week before the patch; exposure does not mean each was unpatched or exploitable. [5]",
       "Huntress's running count rose from 532 servers at 16:37 UTC on 9 December to more than 1,579 at 21:00, 2,261 at 02:30 on 10 December and 3,004, across about 2,724 organisations, at 14:34. [1]",
-      "Exchange Server and SharePoint Server run on ASP.NET and are protected by the .NET Framework update. [4]"
+      "Exchange Server and SharePoint Server run on ASP.NET and are protected by the .NET Framework update. [4]",
+      "By 21:16 UTC on 10 December Huntress had counted 3,247 impacted servers across about 2,945 organisations. [8]"
      ]
     },
     {
@@ -28635,7 +30358,11 @@
       "The same release fixed CVE-2026-145705 (7.5), an out-of-bounds read in HTTP.sys reached through HTTP/2 or HTTP/3 range requests that can leak memory or file cache content, or crash the system. [4][6]",
       "Leaking web.config requires HTTP/2 or HTTP/3, a short 8.3 file name and runAllManagedModulesForAllRequests not set to true; an explicit machine key in that file can then lead to code execution. [4]",
       "It is a separate Windows update, so installing only the .NET one leaves it open. [4][6]",
-      "Talos had not seen it exploited. [6]"
+      "Talos had not seen it exploited at the time of its post. [6]",
+      "On 11 December The Hacker News reported that Previdian had recorded 61 attempts from seven addresses against its honeypots, with no successful exploitation confirmed. [8]",
+      "Lupovis disputes how much that shows: it says early probing reports rested on a single ranged request for favicon.ico from a self-named audit tool, which is a vulnerability check. [9]",
+      "Lupovis says a real attempt leaves a sequence from one client within minutes, including repeated requests for one static file and short-name requests, a two-range HTTP/2 request answered with a multipart reply and often a large POST to an .aspx page. IIS logs do not record the Range header by default. [9]",
+      "Until patched, Lupovis advises disabling HTTP/2 and HTTP/3 in HTTP.sys, and rotating the machine key and web.config credentials if such a sequence reached an unpatched server. [9]"
      ]
     },
     {
@@ -28960,6 +30687,22 @@
      "pub": "Rapid7",
      "date": "9 Dec 2026",
      "url": "https://www.rapid7.com/blog/post/etr-nemesiis-cve-2026-142748-critical-unauthenticated-remote-code-execution-in-microsoft-net-framework/",
+     "type": "Research"
+    },
+    {
+     "n": 8,
+     "title": "Hackers begin probing Microsoft IIS2Bleed flaw as NemesIIS attacks hit over 3,200 servers",
+     "pub": "The Hacker News",
+     "date": "11 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html",
+     "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "iis2bleed (CVE-2026-145705): how to tell an audit check from an attack",
+     "pub": "Lupovis",
+     "date": "10 Dec 2026",
+     "url": "https://www.lupovis.io/blog/iis2bleed-cve-2026-145705-audit-check-or-attack",
      "type": "Research"
     }
    ],

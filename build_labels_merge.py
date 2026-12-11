@@ -30,14 +30,14 @@ for r in lab.values():
     for e in (r["entities"] or "").split(";"):
         e = e.strip()
         if e: ent[e] += 1
-# examples: match ids against local article lists
+# matched headlines: any row in the repo's sample CSVs (and local cyber tags) whose MD5 id has a label
 ex = {}
-def add(i, t, u, d):
-    if i in lab and i not in ex: ex[i] = {"t": t, "u": u, "d": d}
+def add(i, t, u, d, cc, dom):
+    if i in lab and i not in ex: ex[i] = (t, u, d, cc, dom)
 for fp in glob.glob(os.path.join(D, "claude_pack", "sample_*.csv")):
     try:
         with open(fp, encoding="utf-8", newline="") as f:
-            for r in csv.DictReader(f): add(sha(r["url"]), r.get("title", ""), r["url"], (r.get("published_utc") or "")[:10])
+            for r in csv.DictReader(f): add(sha(r["url"]), r.get("title", ""), r["url"], (r.get("published_utc") or "")[:10], r.get("country_code") or "", r.get("source_domain") or "")
     except Exception: pass
 tf = os.path.join(B, "tags", "cyber.jsonl")
 cyber_match = 0
@@ -47,13 +47,28 @@ if os.path.exists(tf):
         except Exception: continue
         k = sha(r["u"])
         if k in lab: cyber_match += 1
-        add(k, r["t"], r["u"], r["p"][:10])
-pairs = sorted(({"a": a, "b": b, "n": sum(v.values()), "rel": dict(v.most_common(3))} for (a, b), v in pair.items() if sum(v.values()) >= 5), key=lambda x: -x["n"])[:400]
-exs = [dict(id=i, topic=lab[i]["topic"], relation=lab[i]["relation"], a=lab[i]["actor_country"], b=lab[i]["target_country"], **v) for i, v in ex.items() if lab[i]["relation"]][:300]
-out = {"built": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()), "files": [os.path.basename(p) for p in parts], "labelled": len(lab),
-       "note": "Machine labels from article headlines and metadata (topic, subtype, relation, tone -5..+5). Expect mistakes. Counts only; most rows have no local headline.",
+        add(k, r["t"], r["u"], r["p"][:10], r.get("c") or "", r.get("d") or "")
+status = {}
+for sp in sorted(glob.glob(os.path.join(D, "labels", "progress", "STATUS_*.md"))):
+    for line in open(sp, encoding="utf-8"):
+        line = line.strip()
+        if line.startswith("- ") and ":" in line:
+            k, v = line[2:].split(":", 1); status[k.strip().lower().replace(" ", "_")] = v.strip()
+sd = os.path.join(H, "labels_data"); os.makedirs(sd, exist_ok=True)
+byc_rows = C.defaultdict(list)
+for i, (t, u, d, cc, dom) in ex.items():
+    r = lab[i]
+    try: tn = int(r["tone"])
+    except Exception: tn = 0
+    byc_rows[cc or "XX"].append({"t": t[:220], "u": u, "d": d, "s": dom, "tp": r["topic"], "st": r["subtype"], "rl": r["relation"], "tn": tn, "cf": r["conf"], "p": r["topic_prob"][:5]})
+shards = {}
+for cc, rows in byc_rows.items():
+    rows.sort(key=lambda x: x["d"], reverse=True)
+    json.dump(rows, open(os.path.join(sd, "c_%s.json" % cc), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    shards[cc] = len(rows)
+out = {"built": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()), "files": [os.path.basename(p) for p in parts], "labelled": len(lab), "status": status,
+       "note": "Machine labels from article headlines and metadata (topic, subtype, relation, tone -5..+5). Expect mistakes. Counts cover every labelled row; headlines are shown only for rows that also appear in the repo's public sample files.",
        "topics": dict(top.most_common()), "subtypes": dict(sub), "relations": dict(rel.most_common()), "tone": {str(k): v for k, v in sorted(tone.items())},
-       "confidence": dict(conf), "country_pairs": pairs, "country_relations": {c: dict(v.most_common(4)) for c, v in byc.items() if sum(v.values()) >= 20},
-       "entities": ent.most_common(100), "examples": exs, "matched_cyber_tags": cyber_match}
+       "confidence": dict(conf), "entities": ent.most_common(100), "shown": len(ex), "shards": dict(sorted(shards.items(), key=lambda x: -x[1])), "matched_cyber_tags": cyber_match}
 tmp = os.path.join(H, "labels_merge.json.tmp"); json.dump(out, open(tmp, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); os.replace(tmp, os.path.join(H, "labels_merge.json"))
-print("labels: %d rows from %d file(s); %d country pairs; %d examples; %d match local cyber tags" % (len(lab), len(parts), len(pairs), len(exs), cyber_match))
+print("labels: %d rows from %d file(s); %d headlines in %d country files; %d match local cyber tags" % (len(lab), len(parts), len(ex), len(shards), cyber_match))
