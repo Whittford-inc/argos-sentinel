@@ -2,6 +2,1658 @@
  "updated": "2026-12-11",
  "stories": [
   {
+   "id": "australia-cyber-wave-regulators-2026-12",
+   "title": "Australia's December breach wave: regulators convene the financial sector, a bank is knocked offline, and ministers point to AI-equipped criminals",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Financial services",
+   "started": "2026-12-02",
+   "updated": "2026-12-11",
+   "takeaways": [
+    "More than a dozen Australian organisations have disclosed incidents in a little over a week, including Australia Post, Woolworths, National Australia Bank, Bunnings, Crown Resorts and a run of health and aged care providers. [5][7]",
+    "The incidents are different in kind: data theft, a denial-of-service attack on a bank, third-party platform breaches and an extortion campaign against health providers. [2][5][8]",
+    "The government says there is no single source behind the Woolworths, Australia Post and NAB attacks and no indication of a state actor, while not ruling out coordination. [5]",
+    "APRA and ASIC brought banks, insurers and superannuation funds together with the Australian Signals Directorate on 10 December. [6][7]",
+    "The Signals Directorate is reported to have warned that the Microsoft .NET flaw CVE-2026-142748 is being actively exploited against Australian organisations; no named incident has been tied to it. [5]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1498",
+     "label": "Network Denial of Service",
+     "note": "Argos mapping of the NAB attack."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping of the reported .NET exploitation."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1566.004",
+     "label": "Phishing: Spearphishing Voice",
+     "note": "Argos mapping of the IT-support impersonation reported for the health-sector extortion group."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1657",
+     "label": "Financial Theft",
+     "note": "Argos mapping of data extortion."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-05-08",
+     "t": "ASIC warns on frontier AI",
+     "x": "ASIC wrote to licensees and market participants asking for an urgent uplift in cyber resilience. [10]",
+     "s": [
+      10
+     ]
+    },
+    {
+     "d": "2026-12-03",
+     "t": "ASD advisory on AI-enabled tools",
+     "x": "The Signals Directorate described intrusions in which AI-enabled offensive tools moved at machine speed. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Australia Post detects access",
+     "x": "Australia Post identified unauthorised access to customer and staff data. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Australia Post discloses",
+     "x": "The company said the incident was contained and operations were unaffected. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "NAB knocked offline",
+     "x": "A denial-of-service attack disrupted NAB internet and app banking from about 4.45pm AEDT; service was later restored. [2][9]",
+     "s": [
+      2,
+      9
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Disclosures cluster",
+     "x": "Bunnings, Crown Resorts, Boost Juice's owner, McPherson's and others were added to the list of affected firms, and the financial regulators held a roundtable. [5][7]",
+     "s": [
+      5,
+      7
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Prime ministerial briefing",
+     "x": "The Prime Minister, the cyber minister, the head of ASD and the national coordinator addressed the incidents. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-13",
+     "t": "Extortion deadline",
+     "x": "A group calling itself 2027 Dataleaks set a Sunday morning deadline to publish Monash IVF data. [8]",
+     "s": [
+      8
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "Australia has had an unusually dense run of disclosed cyber incidents in the first ten days of December. [5][7]",
+      "The Prime Minister said on 11 December that the country is facing a sharp global surge in attacks and is not being singled out. [1]",
+      "National Australia Bank, one of the four largest banks, lost internet and app banking for several hours on 9 December. [2][9]",
+      "Woolworths took online shopping offline after a database breach and a second incident, and Australia Post said data on customers and staff had been accessed. [3][5]",
+      "Argos view: the story rated here is the cluster, not any one breach. It is High because a bank's customer channels, a national postal operator, the largest supermarket group and several health providers were hit in the same window, and because the regulators treated it as a financial-sector matter."
+     ]
+    },
+    {
+     "h": "Who has disclosed what",
+     "p": [
+      "Australia Post says customers' names, addresses and email addresses were involved, and for some staff also dates of birth, phone numbers and employment details including salary and super fund name; it says no banking, card, tax file or identity document data was involved. [3]",
+      "Bunnings, owned by Wesfarmers, reported at least 70,000 customer and supplier records accessed, with names, email addresses and some phone numbers but no card data or passwords. [5]",
+      "Crown Resorts reported about 10,000 guests affected through a provider, and Boost Juice's owner about 15,000 loyalty customers through a third-party provider. [5]",
+      "TFE Hotels said a subset of guest reservation data was reached on 7 December through a third-party platform. [5]",
+      "McPherson's said an attack detected on 9 December stopped it fulfilling orders. [5][7]",
+      "4WD Supacentre shut its website and said payment card details may have been accessed between 30 November and 9 December. [5]",
+      "Cabrini Health, Estia Health and Albury Wodonga Health each reported or were investigating unauthorised access involving patient or business information. [5][7]",
+      "The Queensland Department of Justice incident was first described as a cyber attack and later attributed by the minister to human error following a phishing scam, not a system breach. [5]",
+      "The Woolworths and Australia Post incidents have their own Argos stories with fuller detail."
+     ]
+    },
+    {
+     "h": "The attack on NAB and the other banks",
+     "p": [
+      "NAB says the 9 December disruption was a distributed denial-of-service attack, which overwhelms online services with traffic, and that it was not a hack to steal data. [2]",
+      "The bank says it has no evidence that customer accounts or data were compromised. [2]",
+      "The ABC reported that two of the other big four banks headed off similar attacks the same day without visible disruption; it did not name them (single publisher). [9][5]",
+      "No source read gives the traffic volume, the method, the infrastructure used or who sent it. [2][9]",
+      "Argos view: a denial-of-service attack on a bank in the middle of a breach wave draws attention out of proportion to its data risk, but it does test the fallback channels, and customer-facing availability is what regulators will ask about."
+     ]
+    },
+    {
+     "h": "The health-sector extortion campaign",
+     "p": [
+      "The ABC reports that a group calling itself 2027 Dataleaks claims data on 18,395 Monash IVF client identities and 2,076 donor records and has threatened to publish them unless paid. [8]",
+      "Its leak site lists 21 organisations, at least 13 of them Australian, including health and aged care providers, two law firms and a brokerage. [8]",
+      "Named health targets include 4Cyte, Cabrini, Estia, Regis Healthcare, ForHealth, Albury Wodonga Health, LaTrobe Community Health Service, Mind Australia and Everlight Radiology; the volumes shown are the group's claims and have not been verified. [8]",
+      "Several of those organisations have acknowledged incidents without confirming the group's figures. [8]",
+      "NSB Cyber and DomainTools Investigations are reported to have found shared infrastructure linking 2027 Dataleaks to the Silent Ransom Group, also called Luna Moth or Chatty Spider (single source). [8]",
+      "A director of NSB Cyber told the ABC the actor relies on basic social engineering such as posing as IT support. [8]"
+     ]
+    },
+    {
+     "h": "Root cause: is there a common thread?",
+     "p": [
+      "The Home Affairs and Cyber Security Minister said there is no single source for the Woolworths, Australia Post and NAB attacks. [5]",
+      "The Prime Minister said coordination could not be ruled out but there was no indication a foreign state was involved. [5]",
+      "ASD's Director-General said attribution is a technical process that takes time and that remediation comes first. [1]",
+      "The government's explanation for the volume is AI: the Prime Minister called it a major factor but not the cause of every incident, and the cyber minister said criminal gangs now have AI-enabled tools rather than AI acting on its own. [1]",
+      "ASD's 3 December advisory says AI-enabled offensive tools automate several intrusion stages, run campaigns in parallel with little supervision and often abuse legitimate identities instead of deploying malware. [4]",
+      "It describes one Australian incident in which an actor went from first access to domain-wide compromise of two connected organisations within minutes, detected by endpoint monitoring within 20 minutes. [4]",
+      "The advisory does not say that any of the December incidents named above involved such tools. [4]",
+      "One academic told the ABC a Microsoft flaw may be linked to some of the attacks; that is a hypothesis, and the Queensland government said it had no evidence tying its own incident to the flaw. [5]",
+      "A cyber expert quoted by the ABC said he was not convinced the attacks were coordinated. [7]"
+     ]
+    },
+    {
+     "h": "The Microsoft .NET warning",
+     "p": [
+      "The ABC reports that ASD called CVE-2026-142748 a critical code injection flaw in Microsoft's .NET Framework that is being actively exploited against Australian organisations, without naming them. [5]",
+      "The products ASD is reported to have listed as potentially affected include Exchange Outlook on the web, SharePoint, Remote Desktop Web Access, WSUS, Citrix web portals and custom ASP.NET applications. [5]",
+      "ASD urged organisations to patch immediately. [5]",
+      "Argos view: treat the .NET patch as its own emergency whether or not any December victim turns out to be connected. Argos covers the flaw in a separate story."
+     ]
+    },
+    {
+     "h": "Attack chain and ATT&CK mapping",
+     "p": [
+      "There is no single kill chain for this cluster, so the mapping below is by incident type and is Argos's own.",
+      "Availability: flooding of NAB's online services (T1498). [2]",
+      "Third-party access: Crown, Boost Juice and TFE point to providers or platforms outside the company's own estate. [5]",
+      "Extortion of health providers: social engineering by phone or fake IT support (T1566.004), data theft, then publication threats (T1657). [8]",
+      "Internet-facing exploitation: the reported .NET flaw (T1190). [5]"
+     ]
+    },
+    {
+     "h": "Detection and hunting guidance",
+     "p": [
+      "No indicators have been published for the December incidents in the sources read. [1][5][8]",
+      "ASD advises hunting for bursts of machine-speed activity and high volumes of anomalous traffic from single sources, with endpoint or extended detection across the estate and round-the-clock monitoring. [4]",
+      "It also advises watching privileged and high-risk accounts and scanning for exposed secrets. [4]",
+      "Argos view: for health and professional services, review help-desk and remote-access logs for sessions started after an unsolicited call or message, and for large outbound transfers from file shares."
+     ]
+    },
+    {
+     "h": "Mitigation, and what it does not cover",
+     "p": [
+      "ASD's priorities are to remove management interfaces from the internet, require phishing-resistant multi-factor authentication including for service and third-party accounts, apply least privilege and prepare pre-approved isolation steps. [4]",
+      "ASD and the minister have told organisations to put security ahead of keeping services running. [1][7]",
+      "Patching does not address a denial-of-service attack, a stolen credential or a breach at a supplier. [2][4][5]",
+      "Argos view: the practical test this week is whether the organisation can take an internet-facing application offline quickly, serve customers another way, and list which suppliers hold its customer data."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "APRA says the roundtable covered post-quantum cryptography, frontier AI and their implications for the financial sector. [6][7]",
+      "APRA says it expects regulated entities to manage cryptographic risk and make progress against ASD's transition milestones. [6]",
+      "The ABC understands the meeting was scheduled the previous week, before the latest incidents, which conflicts with its framing elsewhere as an emergency response. [7][6]",
+      "ASIC's May letter asked licensees to treat cyber resilience as a core licensing obligation, table the letter at board and risk committees, patch promptly, test response and continuity plans and manage third-party risk. [10]",
+      "The Prime Minister said maximum penalties for serious data breaches are now $50 million or 30 per cent of turnover and that the next round of privacy reform is due early next year. [1]",
+      "The cyber minister said information given to government during an attack has limited-use protection under the Cyber Security Act and asked firms to report immediately. [1]",
+      "Argos view: financial-services boards outside Australia should expect the same two questions to travel: can you withstand a denial-of-service attack on customer channels, and what do your suppliers hold."
+     ]
+    },
+    {
+     "h": "What is not known, and conflicting accounts",
+     "p": [
+      "Entry routes have not been disclosed for Woolworths, Australia Post, Bunnings or most others. [3][5]",
+      "Counts of affected organisations differ between outlets because some include denial-of-service attacks, precautionary shutdowns and human error. [5][7]",
+      "ASD is reported to hold significant information about the alleged attackers that it has not released. [5]",
+      "Argos view: the assessment would change if two or more victims were shown to share an entry route, supplier or actor, or if a state link were established."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos assesses with moderate confidence that this is mostly a pile-up of separate criminal activity made more visible by high-profile victims, not one campaign. The government statements and the differing methods support that; the lack of disclosed entry routes limits it. [1][5]",
+      "Argos assesses with high confidence that the health-sector extortion deadlines will produce further disclosures or data publication in the coming week. [8]",
+      "Argos view: over the next 7 to 30 days expect more victim notices, regulator follow-up with financial firms, draft privacy and AI measures being argued in public, and phishing that reuses the exposed names, addresses and emails.",
+      "Status is Developing and will move to Stable when disclosures slow and the major victims publish entry routes."
+     ]
+    }
+   ],
+   "table": {
+    "title": "Selected disclosures, as reported",
+    "head": [
+     "Organisation",
+     "Reported effect",
+     "Scale given"
+    ],
+    "rows": [
+     [
+      "Australia Post",
+      "Customer and staff data accessed",
+      "About 5 million customers [5]"
+     ],
+     [
+      "Bunnings",
+      "Customer and supplier records accessed",
+      "At least 70,000 [5]"
+     ],
+     [
+      "Boost Juice owner",
+      "Loyalty data via third party",
+      "About 15,000 [5]"
+     ],
+     [
+      "Crown Resorts",
+      "Guest data via provider",
+      "About 10,000 [5]"
+     ],
+     [
+      "Monash IVF",
+      "Data theft and ransom threat",
+      "18,395 client identities claimed [8]"
+     ],
+     [
+      "NAB",
+      "Internet and app banking disrupted",
+      "No data taken, per bank [2]"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Patch CVE-2026-142748 on every internet-facing .NET application and check for prior compromise",
+     "owner": "Infrastructure lead",
+     "when": "within 24 h",
+     "invest": "medium",
+     "risk": "Exploitation reported against Australian organisations",
+     "metric": "No unpatched internet-facing .NET hosts; compromise review closed",
+     "src": [
+      5
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Confirm denial-of-service protection, the escalation path to the provider and a customer fallback channel",
+     "owner": "Network and resilience lead",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Loss of customer banking channels",
+     "metric": "Tested runbook with named contacts",
+     "src": [
+      2,
+      9
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Brief help desks on callers posing as IT support and require call-back verification before any remote session",
+     "owner": "SOC lead",
+     "when": "within 72 h",
+     "invest": "low",
+     "risk": "Data-theft extortion by social engineering",
+     "metric": "Verification step in the help-desk procedure",
+     "src": [
+      8
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "List third parties holding customer or loyalty data and confirm how each would notify you",
+     "owner": "Third-party risk lead",
+     "when": "within 2 weeks",
+     "invest": "medium",
+     "risk": "Supplier-side breaches",
+     "metric": "Inventory with notification terms recorded",
+     "src": [
+      5,
+      10
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Pre-approve reversible isolation actions for internet-facing systems",
+     "owner": "CISO",
+     "when": "within 2 weeks",
+     "invest": "low",
+     "risk": "Slow containment against fast intrusions",
+     "metric": "Signed list of actions the SOC may take without further approval",
+     "src": [
+      4
+     ]
+    }
+   ],
+   "assets": "Internet and mobile banking front ends, internet-facing .NET applications, loyalty and booking platforms run by suppliers, health records systems and help-desk processes.",
+   "gaps": [
+    "No indicators were published for any of the December incidents in the sources read.",
+    "The ASD .NET alert page on cyber.gov.au could not be fetched; its content is taken from ABC reporting.",
+    "Entry routes for the major breaches are undisclosed.",
+    "Extortion-site claims have not been independently verified."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Press conference - Sydney",
+     "pub": "Prime Minister of Australia",
+     "date": "11 Dec 2026",
+     "url": "https://www.pm.gov.au/media/press-conference-sydney-41",
+     "type": "Government"
+    },
+    {
+     "n": 2,
+     "title": "Service disruption update",
+     "pub": "National Australia Bank",
+     "date": "9 Dec 2026",
+     "url": "https://www.nab.com.au/news/nab-updates/service-disruption-update",
+     "type": "Company statement"
+    },
+    {
+     "n": 3,
+     "title": "Cyber security incident",
+     "pub": "Australia Post",
+     "date": "8 Dec 2026",
+     "url": "https://auspost.com.au/disruptions-and-updates/domestic-service-updates/cyber-security-incident",
+     "type": "Company statement"
+    },
+    {
+     "n": 4,
+     "title": "Recent experiences of AI-enabled offensive security tools",
+     "pub": "Australian Signals Directorate (ACSC)",
+     "date": "3 Dec 2026",
+     "url": "https://www.cyber.gov.au/advisory/recent-experiences-of-ai-enabled-offensive-security-tools",
+     "type": "Government advisory"
+    },
+    {
+     "n": 5,
+     "title": "Australia cyber attacks: Vulnerability found in Microsoft - as it happened",
+     "pub": "ABC News",
+     "date": "10 Dec 2026",
+     "url": "https://www.abc.net.au/news/2026-12-10/woolworths-cyber-attack-dec-10/107482302",
+     "type": "News"
+    },
+    {
+     "n": 6,
+     "title": "Banks, super funds and insurers called to emergency briefing on cyber attacks",
+     "pub": "ABC News",
+     "date": "10 Dec 2026",
+     "url": "https://www.abc.net.au/news/2026-12-10/banks-super-funds-insurers-emergency-briefing-cyber-attacks/107483090",
+     "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "Banks, corporations called to briefing with ASD, several companies report hacks - as it happened",
+     "pub": "ABC News",
+     "date": "10 Dec 2026",
+     "url": "https://www.abc.net.au/news/2026-12-10/live-updates-markets-blog-december-10/107481258",
+     "type": "News"
+    },
+    {
+     "n": 8,
+     "title": "Monash IVF hacker threatens to release patient details, amid Australian extortion spree",
+     "pub": "ABC News",
+     "date": "10 Dec 2026",
+     "url": "https://www.abc.net.au/news/2026-12-10/monash-ivf-hacker-threatens-data-release/107484078",
+     "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "Cyber attack behind NAB online banking outage as two other major banks fend off attacks",
+     "pub": "ABC News",
+     "date": "9 Dec 2026",
+     "url": "https://www.abc.net.au/news/2026-12-09/nab-online-banking-down-with-company-racing-to-restore-services/107481196",
+     "type": "News"
+    },
+    {
+     "n": 10,
+     "title": "26-092MR ASIC calls for urgent cyber uplift as AI accelerates cyber threats",
+     "pub": "ASIC",
+     "date": "8 May 2026",
+     "url": "https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-092mr-asic-calls-for-urgent-cyber-uplift-as-ai-accelerates-cyber-threats",
+     "type": "Regulator"
+    }
+   ],
+   "related": {
+    "q": "Australia"
+   }
+  },
+  {
+   "id": "changi-airport-passport-data-breach-2026-12",
+   "title": "Changi Airport: passport data on about 1.7 million passengers taken from a cloud support environment",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Data breach",
+   "started": "2026-12-06",
+   "updated": "2026-12-11",
+   "takeaways": [
+    "Changi Airport Group said on 10 December that booking-linked personal data, including passport information of about 1.7 million passengers, was taken from one of its cloud environments. [1][2]",
+    "The access was detected on 6 December; the group says no critical airport systems were affected, flights are normal and no card or banking details were compromised. [1][2]",
+    "No attacker has been named, no group's claim was found in the sources read, and the entry route has not been disclosed. [3]",
+    "Singapore's privacy regulator is investigating, the aviation regulator has told the sector to raise its guard and the cyber agency has offered help. [3]",
+    "Argos view: the lasting risk is identity fraud and travel-themed phishing, because passport details cannot be changed as easily as a password."
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1530",
+     "label": "Data from Cloud Storage",
+     "note": "Argos mapping; the airport group has not described the technique."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1567",
+     "label": "Exfiltration Over Web Service",
+     "note": "Argos mapping of reported exfiltration; the channel is unknown."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1566",
+     "label": "Phishing",
+     "note": "Argos mapping of the follow-on risk the group warns about."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-11-13",
+     "t": "Cyber agency warning",
+     "x": "The Cyber Security Agency said monthly reported incidents since September were triple the January to August average. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Access detected",
+     "x": "Changi Airport Group detected unauthorised access to a cloud-based computing environment. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Public disclosure",
+     "x": "The group said passport information of about 1.7 million passengers had been exfiltrated. [1][2][3]",
+     "s": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Regulators respond",
+     "x": "The aviation authority, the privacy commission and the cyber agency commented. [1][3]",
+     "s": [
+      1,
+      3
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "Changi Airport Group, which operates Singapore's main airport, is investigating unauthorised access to one of its cloud-based computing environments, detected on 6 December. [1][2]",
+      "Its initial checks found that personal data tied to flight bookings, including passport information of about 1.7 million passengers, had been taken. [1][2][3]",
+      "The group says no credit card or banking details were compromised. [1][2]",
+      "It isolated the affected systems, informed the authorities and is working with external specialists alongside its own security team. [1][2]",
+      "Argos view: this is High because it combines identity-document data at scale with an operator of critical national infrastructure, even though airport operations were not disrupted."
+     ]
+    },
+    {
+     "h": "Background and what is known about the mechanism",
+     "p": [
+      "The affected environment is described as one that hosts support systems, not critical airport systems. [1][2]",
+      "The group has not said which cloud provider or service was involved, how the intruder authenticated, how long they had access or whether a supplier was involved. [2][3]",
+      "Because no vulnerability has been named, there is no affected product or version list. [1][2]",
+      "Argos view: unauthorised access to a cloud environment most often traces to stolen credentials or keys, an exposed interface or storage, or a supplier's access. None of these has been established here."
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "The figure given is about 1.7 million passengers, based on initial checks. [1][2]",
+      "For comparison, Changi handled 69.98 million passenger movements in 2025. [3]",
+      "One account says the group cannot yet say when the affected passengers travelled (single source). [3]",
+      "The statement as reported does not list the other booking fields taken, the nationalities affected or whether airline customers outside Singapore are included. [1][2]",
+      "No financial-sector data was reported taken. [1][2]"
+     ]
+    },
+    {
+     "h": "Attack chain and ATT&CK mapping",
+     "p": [
+      "Only two steps are confirmed: unauthorised access to a cloud environment and removal of data. [1][3]",
+      "Argos maps these to collection from cloud storage (T1530) and exfiltration over a web service (T1567), with low confidence because no technique has been published.",
+      "The likely next stage, on the group's own warning, is fraud and phishing against the people whose data was taken (T1566). [2]"
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "The group has not identified the attacker or said how the intruder got in. [3]",
+      "No extortion demand or leak-site listing was reported in the sources read. [1][2][3]",
+      "The cyber agency said in November that the wider rise in incidents did not appear to be a coordinated campaign against Singapore but reflected opportunistic attacks. [4]",
+      "That statement predates this breach and says nothing about who carried it out. [4]"
+     ]
+    },
+    {
+     "h": "The wider cluster",
+     "p": [
+      "Singapore Airlines had about 46,000 booking records affected in November through a breach at its reservation technology provider, which one account identifies as Amadeus. [1][2]",
+      "Malaysia Airlines, Cathay Pacific, Japan Airlines and Asiana Airlines have also had customer data compromised. [1][3]",
+      "Japan Airlines also had a large system outage on 8 December involving an Amadeus-operated system; one account says that outage was a software glitch and unrelated to the Changi incident. [2][3]",
+      "Other Singapore disclosures around the same days include James Cook University and Atlas Kitchen, a restaurant system that said records of about 340,000 diners were accessed. [1]",
+      "No source links these incidents to the Changi intrusion. [1][3]"
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "No indicators of compromise have been published. [1][2][3]",
+      "The cyber agency's November advisory recommends phishing-resistant multi-factor authentication for privileged accounts, remote access and cloud applications, audits of user and service accounts, and centralised log monitoring. [5]",
+      "Argos view: operators with similar cloud support environments should look for new or rarely used access keys, bulk reads of booking or identity tables, unusual data egress volumes and logins from unfamiliar networks over at least the past 90 days."
+     ]
+    },
+    {
+     "h": "Mitigation, and what it does not cover",
+     "p": [
+      "The agency advises auditing internet-facing systems, patching known exploited flaws first, restricting third-party access from core networks and keeping offline or immutable backups. [4][5]",
+      "These steps reduce the chance of a repeat but do nothing for data already taken. [1][5]",
+      "The group advises passengers to watch for identity fraud and for unsolicited emails, calls or messages claiming to be from airlines, the airport or government agencies. [2]",
+      "Argos view: affected travellers cannot rely on a password reset. Banks and payment firms should not treat knowledge of a passport number and travel booking as proof of identity."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "The Personal Data Protection Commission said it is aware of the incident and investigating, and pointed to the legal duty to make reasonable security arrangements. [3]",
+      "The Civil Aviation Authority said it takes the incident very seriously and asked aviation stakeholders to step up vigilance and protect their IT and operational systems. [1][3]",
+      "The cyber agency said it has offered assistance. [1][3]",
+      "No penalty has been announced. [3]",
+      "Argos view for financial services: expect attempts to use passport details in account recovery, onboarding and remote identity checks, and in convincing messages about flight changes or refunds. Fraud teams serving Singapore and regional travellers should tune for that now.",
+      "Argos view for critical infrastructure: support environments in the cloud often sit outside the controls applied to operational systems while holding the most sensitive personal data."
+     ]
+    },
+    {
+     "h": "What is not known, and differences between accounts",
+     "p": [
+      "Unknown: the entry route, the dates of access, the actor, the full list of data fields, the travel period covered and whether individuals will be told directly. [2][3]",
+      "Accounts describe the data as taken, extracted, leaked or exposed; the airport group's own wording as reported is that it was exfiltrated or extracted. [1][2][3]",
+      "One account says a company spokesperson told the BBC the four days between detection and disclosure were used for internal assessment and notifying authorities (single source). [3]",
+      "The airport group's own newsroom page was located but its text could not be captured, so its statement is cited through news accounts.",
+      "Argos view: the assessment would rise to Critical if the data appeared for sale, if operational systems proved to be reached, or if the route turned out to be a shared aviation supplier."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos assesses with high confidence that the data was removed, since the operator says so, and with low confidence on everything about how. [1][3]",
+      "Argos view: over the next 7 to 30 days the most likely developments are a revised count or field list, notices to passengers, phishing using the breach as a hook and a possible actor claim.",
+      "Status is Developing."
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P2",
+     "a": "Do not accept passport number or booking details as identity proof in call-centre or account-recovery flows",
+     "owner": "Fraud lead",
+     "when": "within 1 week",
+     "invest": "low",
+     "risk": "Identity fraud using stolen document data",
+     "metric": "Procedures updated and agents briefed",
+     "src": [
+      2
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Warn staff who travel through Singapore to verify flight, refund and immigration messages through official channels",
+     "owner": "Security awareness lead",
+     "when": "within 1 week",
+     "invest": "low",
+     "risk": "Targeted travel-themed phishing",
+     "metric": "Advisory sent",
+     "src": [
+      2
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Audit cloud support environments that hold identity documents: keys, service accounts, public exposure and egress alerts",
+     "owner": "Cloud security lead",
+     "when": "within 2 weeks",
+     "invest": "medium",
+     "risk": "Same class of intrusion",
+     "metric": "No unowned keys; egress alerting in place",
+     "src": [
+      5
+     ]
+    }
+   ],
+   "assets": "Cloud support environments holding booking and identity-document data; customer verification and fraud processes.",
+   "gaps": [
+    "No entry route, actor or indicators published.",
+    "The Changi Airport Group statement was not read at source.",
+    "Singapore's notification rules were not checked at an official page."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Passport data of 1.7m passengers exposed in cyberattack on Singapore's Changi Airport Group",
+     "pub": "The Straits Times via Asia News Network",
+     "date": "11 Dec 2026",
+     "url": "https://asianews.network/passport-data-of-1-7m-passengers-exposed-in-cyberattack-on-singapores-changi-airport-group/",
+     "type": "News"
+    },
+    {
+     "n": 2,
+     "title": "About 1.7 million passengers' passport data stolen in Changi Airport cybersecurity incident",
+     "pub": "AsiaOne",
+     "date": "10 Dec 2026",
+     "url": "https://www.asiaone.com/singapore/changi-airport-passenger-data-stolen-cybersecurity-incident",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Changi Airport Group says breach exposed passport data of about 1.7 million passengers, investigation continues",
+     "pub": "Unbiased Headlines",
+     "date": "10 Dec 2026",
+     "url": "https://unbiasedheadlines.com/article/changi-airport-group-says-breach-exposed-passport-data-of-about-17-million",
+     "type": "News aggregation"
+    },
+    {
+     "n": 4,
+     "title": "Media statement on recent reported cyber incidents",
+     "pub": "Cyber Security Agency of Singapore",
+     "date": "13 Nov 2026",
+     "url": "https://www.csa.gov.sg/news-events/press-releases/media-statement-on-recent-reported-cyber-incidents/",
+     "type": "Government"
+    },
+    {
+     "n": 5,
+     "title": "Advisory on recent uptick in reported cyber incidents (AD-2026-017)",
+     "pub": "Cyber Security Agency of Singapore",
+     "date": "13 Nov 2026",
+     "url": "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-017/",
+     "type": "Government advisory"
+    }
+   ],
+   "related": {
+    "q": "Singapore"
+   }
+  },
+  {
+   "id": "papercut-ng-mf-december-2026-bulletin",
+   "title": "PaperCut NG/MF: eight flaws, three critical, and upgrading alone does not close the worst one",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Enterprise software",
+   "started": "2026-12-10",
+   "updated": "2026-12-11",
+   "takeaways": [
+    "PaperCut's 10 December bulletin fixes eight flaws in its self-hosted NG and MF print management products, three rated critical (CVSS 4.0 9.0 to 9.3). [1][3]",
+    "The worst, CVE-2026-94182, can give an unauthenticated network attacker a token that exposes user data and print jobs and allows PIN resets. [1][4]",
+    "Two configuration changes are required in addition to the update, even at sites with no Release Stations. [1][6]",
+    "PaperCut says it knows of no active exploitation of these eight flaws. [1][3]",
+    "A different pair of PaperCut flaws was exploited as a zero-day in late August, so unpatched servers have recent attacker attention. [7][8]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping; no attack on these flaws observed."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1059",
+     "label": "Command and Scripting Interpreter",
+     "note": "Argos mapping for the Linux and macOS command injection flaws."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1136",
+     "label": "Create Account",
+     "note": "Argos mapping; no account creation has been observed."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-07-01",
+     "t": "Print Deploy client fix ships",
+     "x": "The fix for CVE-2026-6894 shipped in Print Deploy. [4][6]",
+     "s": [
+      4,
+      6
+     ]
+    },
+    {
+     "d": "2026-08-27",
+     "t": "Earlier zero-day disclosed",
+     "x": "PaperCut warned of active exploitation of a separate chain, CVE-2026-81578 and CVE-2026-82078. [7]",
+     "s": [
+      7
+     ]
+    },
+    {
+     "d": "2026-08-31",
+     "t": "CISA lists the August pair",
+     "x": "Both August flaws were added to the exploited-vulnerabilities catalog. [7]",
+     "s": [
+      7
+     ]
+    },
+    {
+     "d": "2026-09-10",
+     "t": "Site Server fix released",
+     "x": "Versions 26.0.5, 25.0.13 and 24.1.10 fixed CVE-2026-85099. [4][5]",
+     "s": [
+      4,
+      5
+     ]
+    },
+    {
+     "d": "2026-11-23",
+     "t": "26.0.7 released",
+     "x": "The release contains the fix for the XML-RPC flaw. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "25.0.14 released",
+     "x": "The 25.x branch received its fix. [4][6]",
+     "s": [
+      4,
+      6
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Bulletin and CERT-FR advisory",
+     "x": "PaperCut published the bulletin and France's CERT issued CERTFR-2026-AVI-1721. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "PaperCut published a security bulletin on 10 December covering PaperCut NG and MF, including the Print Provider and Print Deploy components. [1]",
+      "France's CERT lists eight CVEs and warns of remote code execution, privilege escalation, security-policy bypass and loss of data confidentiality and integrity. [2]",
+      "PaperCut's cloud products, Hive and Pocket, are not affected. [1][6]",
+      "Argos view: this is High, not Critical, because no exploitation of these flaws is reported, but print servers hold directory-linked user data and this product was attacked as a zero-day only months ago."
+     ]
+    },
+    {
+     "h": "Root cause: the three critical flaws",
+     "p": [
+      "CVE-2026-94182 (9.3) is weak authentication in the Release Station XML-RPC endpoint: it can issue a token to a caller that has not shown it is a trusted Release Station. [1][4]",
+      "It applies where the Application Server is reachable and the setting auth.release-station.allowed-addresses is still the wildcard default; using Release Stations is not required for exposure. [1][4]",
+      "CVE-2026-85099 (9.2) affects multi-server deployments: an unauthenticated attacker able to reach a Site Server and the Application Server can impersonate a Site Server and obtain database synchronisation data. [1][5]",
+      "Single-server installations are not affected by CVE-2026-85099. [5][6]",
+      "CVE-2026-6894 (9.0) is a Print Deploy client accepting update packages without verifying their source, exploitable only from the local network. [1][3]"
+     ]
+    },
+    {
+     "h": "The other five flaws",
+     "p": [
+      "CVE-2026-12368, CVE-2026-12369 and CVE-2026-11955 (8.7) are operating-system command injection in the Print Provider on Linux and macOS only. [1][3]",
+      "A user able to submit print jobs may be able to run commands; CVE-2026-11955 needs a non-default custom print command template. [1][6]",
+      "CVE-2026-101119 (7.5) is code execution through an external class loader and needs both PaperCut administrator access and the ability to write to the file system. [1][6]",
+      "CVE-2026-11953 (5.4) is a local shell injection in the Linux Print Deploy server when launched from a user-controlled directory. [1]"
+     ]
+    },
+    {
+     "h": "Affected versions and fixes",
+     "p": [
+      "Upgrading to 26.0.7 or later fixes every issue in the bulletin. [1][3]",
+      "On the 25.x branch, 25.0.14 fixes everything except the three Linux and macOS Print Provider flaws. [1][6]",
+      "The 24.x branch gets only the Site Server fix in 24.1.10, and PaperCut plans no further 24.x releases for the rest. [1][6]",
+      "Print Deploy clients need version 3104 or later for CVE-2026-6894. [1][6]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "No source read gives a count of servers exposed to these December flaws. [1][3][5]",
+      "For context, Shadowserver data cited during the August attacks showed more than 1,000 NG and MF instances exposed to the internet. [7]",
+      "No victims, sectors or countries have been reported for the December set. [1][3]"
+     ]
+    },
+    {
+     "h": "Attack chain and ATT&CK mapping",
+     "p": [
+      "No attack has been observed, so this is Argos's reading of the bulletin. [1]",
+      "An attacker with network reach to the Application Server would request a Release Station token, then read user data and print jobs or reset PINs (T1190). [1][4]",
+      "On a Linux or macOS print host, anyone able to submit a job could try command injection (T1059). [1]",
+      "The bulletin does not describe the two kinds of flaw being chained. [1]"
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "No actor is associated with the December flaws. [1][3]",
+      "In August a watchTowr analyst said the behaviour seen against the earlier chain resembled initial access brokers; that was about different flaws and is not an attribution for these. [7]"
+     ]
+    },
+    {
+     "h": "Detection and hunting guidance",
+     "p": [
+      "PaperCut has published no indicators for the December flaws, so a failed attempt may leave no trace. [4]",
+      "A researcher write-up suggests reviewing server audit records for new internal users, card PIN resets, print job changes and unattributed administrator logins or configuration changes, and network logs for connections from outside the Release Station address range. [4]",
+      "If activity cannot be explained, it advises preserving logs before upgrading and rotating the credentials the server stores. [4]",
+      "For servers that were exposed during August, the earlier indicators still matter: pc-app launching command shells that run whoami and ver, payloads fetched from sendit.sh into C:\\ProgramData, SimpleHelp or AnyDesk installs, and a service named Remote Access Service running SimpleService.exe under C:\\ProgramData\\JWrapper-Remote Access. [8]",
+      "PaperCut cautioned that the absence of those August indicators does not rule out compromise. [8]"
+     ]
+    },
+    {
+     "h": "Mitigation, and what the fix does not cover",
+     "p": [
+      "Set auth.release-station.allowed-addresses to the real Release Station addresses, or 127.0.0.1 if there are none. [1][6]",
+      "Add security.release-station.legacy-authentication-enabled=N to server/security.properties; upgraded installations otherwise keep legacy authentication on. [1][4]",
+      "That second change disconnects existing Release Stations until they are upgraded and reconfigured, so plan them together. [1][6]",
+      "There is no interim mitigation for CVE-2026-85099, CVE-2026-12368 or CVE-2026-12369. [1]",
+      "Upgrading does not remove an intruder who got in through the August flaws; incident response is needed for any server that was exposed and unpatched then. [7]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Print management servers connect to user directories and handle document content, so unauthorised access can mean exposure of personal and confidential data. [1][4]",
+      "Argos view for financial services and critical infrastructure: branch and site deployments with Site Servers are the ones to inventory first, and any exposure of print jobs may trigger privacy assessment. None of the sources read states a regulatory deadline for these flaws."
+     ]
+    },
+    {
+     "h": "What is not known, and differences between accounts",
+     "p": [
+      "PaperCut has not published the XML-RPC endpoint path, token format or vulnerable code. [4]",
+      "One write-up labels CVE-2026-85099 an authentication bypass while the vendor weakness classes it quotes centre on spoofing and information disclosure; the practical advice is the same. [5]",
+      "Some fixes shipped weeks or months before the bulletin, so a server may already be partly protected depending on its build. [4][6]",
+      "Two write-ups that each checked the flaw they covered did not find it in CISA's exploited catalog. [4][5]",
+      "Argos view: a public exploit or a first report of abuse would raise the rating to Critical."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos assesses with moderate confidence that attempts against exposed, unconfigured servers are plausible within 30 days, because the August chain was exploited quickly and the bulletin names the exposed setting. [1][7]",
+      "There is no evidence of exploitation today. [1]",
+      "Argos view: over the next 7 to 30 days watch for public proof-of-concept code, a CISA listing and scanning of Release Station endpoints. Status is Developing."
+     ]
+    }
+   ],
+   "table": {
+    "title": "The eight flaws",
+    "head": [
+     "CVE",
+     "CVSS 4.0",
+     "Effect",
+     "Fixed in"
+    ],
+    "rows": [
+     [
+      "CVE-2026-94182",
+      "9.3",
+      "Unauthenticated Release Station token",
+      "26.0.7, 25.0.14 plus settings [1]"
+     ],
+     [
+      "CVE-2026-85099",
+      "9.2",
+      "Site Server impersonation",
+      "26.0.5, 25.0.13, 24.1.10 [1]"
+     ],
+     [
+      "CVE-2026-6894",
+      "9.0",
+      "Unverified client update",
+      "Client 3104 [1]"
+     ],
+     [
+      "CVE-2026-12368",
+      "8.7",
+      "Command injection, Linux/macOS",
+      "26.0.6+ [1]"
+     ],
+     [
+      "CVE-2026-12369",
+      "8.7",
+      "Command injection, Linux/macOS",
+      "26.0.6+ [1]"
+     ],
+     [
+      "CVE-2026-11955",
+      "8.7",
+      "Command injection, custom templates",
+      "26.0.6+ [1]"
+     ],
+     [
+      "CVE-2026-101119",
+      "7.5",
+      "Authenticated code execution",
+      "26.0.7, 25.0.14 [1]"
+     ],
+     [
+      "CVE-2026-11953",
+      "5.4",
+      "Local shell injection, Linux",
+      "Print Deploy 1.10.5004 [1]"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Restrict auth.release-station.allowed-addresses and block internet access to the Application Server",
+     "owner": "Infrastructure lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Unauthenticated token issue",
+     "metric": "No wildcard setting; no external reach",
+     "src": [
+      1,
+      6
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Upgrade to 26.0.7 or later and disable legacy Release Station authentication, scheduling stations together",
+     "owner": "Print services owner",
+     "when": "within 1 week",
+     "invest": "medium",
+     "risk": "All eight flaws",
+     "metric": "All servers and providers on fixed builds",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Hunt servers that were exposed in August for the earlier indicators",
+     "owner": "SOC lead",
+     "when": "within 1 week",
+     "invest": "4-8 hours",
+     "risk": "Existing compromise",
+     "metric": "Each exposed host reviewed",
+     "src": [
+      7,
+      8
+     ]
+    }
+   ],
+   "detections": [
+    {
+     "lang": "sigma",
+     "title": "Command shell started by the PaperCut application process (needs validation)",
+     "code": "title: PaperCut pc-app spawning cmd.exe\nstatus: experimental\nlogsource:\n  category: process_creation\n  product: windows\ndetection:\n  selection:\n    ParentImage|endswith: '\\\\pc-app.exe'\n    Image|endswith: '\\\\cmd.exe'\n  condition: selection\nlevel: high",
+     "src": [
+      8
+     ]
+    }
+   ],
+   "assets": "Self-hosted PaperCut NG and MF application servers, site and secondary servers, print providers, release stations and Print Deploy clients.",
+   "gaps": [
+    "No indicators exist for the December flaws.",
+    "No exposure count for the December flaws.",
+    "The August behaviour listed relates to different CVEs."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "PaperCut NG/MF Security Bulletin (10 Dec 2026)",
+     "pub": "PaperCut",
+     "date": "10 Dec 2026",
+     "url": "https://www.papercut.com/kb/Main/security-bulletin-dec-2026/",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 2,
+     "title": "CERTFR-2026-AVI-1721: Multiples vulnerabilites dans Papercut",
+     "pub": "CERT-FR",
+     "date": "10 Dec 2026",
+     "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1721/",
+     "type": "Government advisory"
+    },
+    {
+     "n": 3,
+     "title": "PaperCut Dec 2026 update fixes 8 flaws, auth bypass CVE-2026-94182",
+     "pub": "SecurityOnline",
+     "date": "10 Dec 2026",
+     "url": "https://securityonline.info/papercut-ng-mf-security-bulletin-cve-2026-94182/",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "PaperCut NG/MF XML-RPC auth bypass (CVE-2026-94182)",
+     "pub": "Ostorlab",
+     "date": "10 Dec 2026",
+     "url": "https://blog.ostorlab.co/papercut-xmlrpc-auth-bypass-cve-2026-94182.html",
+     "type": "Research"
+    },
+    {
+     "n": 5,
+     "title": "PaperCut NG/MF Site Server authentication bypass (CVE-2026-85099)",
+     "pub": "Brandefense",
+     "date": "10 Dec 2026",
+     "url": "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-85099/",
+     "type": "Research"
+    },
+    {
+     "n": 6,
+     "title": "PaperCut urges NG/MF security changes even at sites without Release Stations",
+     "pub": "RuntimeWire",
+     "date": "10 Dec 2026",
+     "url": "https://runtimewire.com/article/papercut-requires-two-settings-changes-even-at-sites-without-release-stations",
+     "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "PaperCut exploitation escalates to active intrusions",
+     "pub": "SecurityWeek",
+     "date": "1 Sep 2026",
+     "url": "https://www.securityweek.com/papercut-exploitation-escalates-to-active-intrusions/",
+     "type": "News"
+    },
+    {
+     "n": 8,
+     "title": "Attackers plant remote access tools on compromised PaperCut servers",
+     "pub": "Help Net Security",
+     "date": "31 Aug 2026",
+     "url": "https://helpnetsecurity.com/2026/08/31/papercut-attack-remote-access-tools",
+     "type": "News"
+    }
+   ],
+   "related": {
+    "q": "PaperCut"
+   }
+  },
+  {
+   "id": "agco-ptx-cyber-incident-2026-12",
+   "title": "AGCO: intrusion at its PTx precision-farming unit stops some facilities and is likely to hit quarterly results",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Industrial control systems",
+   "started": "2026-11-15",
+   "updated": "2026-12-11",
+   "takeaways": [
+    "AGCO told the SEC it detected unauthorised access on 15 November to business and manufacturing systems at PTx, its precision agriculture technology business. [1]",
+    "Some PTx facility operations were still unavailable at the time of the filing and order fulfilment was affected. [1][3]",
+    "The company says the delays are reasonably likely to have a material effect on fourth-quarter and full-year 2026 results, but not on its long-term financial condition. [1][4]",
+    "AGCO has not said whether ransomware or data theft was involved, who did it or how they got in, and no group had claimed it. [2][3]",
+    "AGCO was hit by ransomware in 2022 that also stopped production. [6]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1078",
+     "label": "Valid Accounts",
+     "note": "Argos hunting hypothesis only; the entry route is undisclosed."
+    },
+    {
+     "name": "MITRE ATT&CK for ICS",
+     "id": "T0826",
+     "label": "Loss of Availability",
+     "note": "Argos mapping of the reported facility outage; no ICS technique has been reported."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2022-05-05",
+     "t": "Earlier ransomware attack",
+     "x": "AGCO discovered a ransomware attack that affected production facilities. [6][7]",
+     "s": [
+      6,
+      7
+     ]
+    },
+    {
+     "d": "2026-11-15",
+     "t": "Access detected",
+     "x": "AGCO detected unauthorised third-party access to certain PTx systems. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Still disrupted",
+     "x": "Some facility operations remained unavailable. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-12-07",
+     "t": "8-K filed",
+     "x": "AGCO filed under Item 1.05, the section for material cybersecurity incidents. [1][5]",
+     "s": [
+      1,
+      5
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Market reaction",
+     "x": "Shares fell about 3.1% in pre-market trading. [5]",
+     "s": [
+      5
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "On 15 November AGCO detected unauthorised access by a third party to certain business and manufacturing systems of PTx. [1]",
+      "Operations at certain PTx facilities are temporarily unavailable, and the company's ability to fill certain PTx orders is affected. [1][2]",
+      "AGCO says it activated incident response and business continuity protocols, engaged outside advisers and notified law enforcement and insurers. [1][3]",
+      "Argos view: High, because an intrusion reached manufacturing systems at an agricultural technology supplier and caused weeks of lost output that the company itself calls material."
+     ]
+    },
+    {
+     "h": "Background: the business affected",
+     "p": [
+      "AGCO makes agricultural machinery under brands including Fendt, Massey Ferguson and Valtra. [2][3]",
+      "PTx sells precision agriculture technology such as GPS guidance and automated steering, including upgrades for existing equipment, and includes PTx Trimble and Precision Planting. [2][3]",
+      "One account gives AGCO annual revenue above $10 billion, about 22,000 employees and sales in 140 countries. [2][4]",
+      "AGCO says it has found no evidence that the quality or safety of PTx products has been affected. [1][2]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "AGCO says it believes the threat is contained within PTx and has found no evidence of a broader compromise of its corporate environment. [1][2]",
+      "It has not identified the affected facilities or markets, or said how many orders are delayed. [3]",
+      "It told BleepingComputer it had not identified any affected employee, dealer or customer personal data, while its investigation continues. [2]",
+      "No dollar figure for the revenue effect has been given. [4]",
+      "AGCO expects to recover a meaningful portion of the delayed revenue once operations resume and backlogs clear, with no timetable. [2][4]"
+     ]
+    },
+    {
+     "h": "Attack chain, actor and root cause",
+     "p": [
+      "The root cause is unknown: no vulnerability, credential theft or supplier route has been disclosed. [2][3]",
+      "AGCO declined to speculate about the attacker or the method. [2]",
+      "No ransomware group had publicly claimed the attack at the time of the reports. [2][4]",
+      "Argos view: shutting facilities and a material warning are consistent with a disruptive extortion intrusion, but that is inference and is not confirmed by AGCO or by any claim. The ATT&CK entries above are hunting hypotheses, not findings."
+     ]
+    },
+    {
+     "h": "The 2022 precedent",
+     "p": [
+      "In May 2022 AGCO said a ransomware attack had affected some production facilities; by 16 May a majority of affected sites had resumed. [6]",
+      "The company said then that data had been taken and later confirmed to a trade publication that employee data was exfiltrated. [6][7]",
+      "The Black Basta group claimed that attack. [7][2]",
+      "AGCO said in 2022 it expected to offset the lost production by raising output over the rest of the year. [6]",
+      "There is no evidence linking the 2022 actor or method to the 2026 intrusion. [2]"
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "AGCO has published no indicators of compromise. [1][2]",
+      "Argos view: dealers, distributors and integrators with connections into PTx portals, update services or support tools should review access from those services since early November, reset shared credentials and confirm that software and firmware updates come from the expected signed sources. Nothing published indicates that PTx products or updates were tampered with."
+     ]
+    },
+    {
+     "h": "Mitigation, and what it does not cover",
+     "p": [
+      "AGCO's stated steps are containment, business continuity and investigation with outside help. [1]",
+      "Containment does not answer whether data was removed; the company says only that none has been identified so far. [2]",
+      "Argos view for manufacturers: separate business IT from production systems, keep offline copies of controller and production configurations, and rehearse running order fulfilment manually."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "The filing is an Item 1.05 current report, used for cybersecurity incidents a company has judged material. [1][5]",
+      "The filing lists risks including slower restoration, release of confidential or third-party data, litigation, effects on customers and suppliers and regulatory scrutiny. [1]",
+      "One market report says analysts began cutting earnings estimates and that the shares were already near a 52-week low on weak farm-sector conditions, so the price move cannot be read as the effect of the incident alone (single source). [5]",
+      "Argos view for lenders and insurers: farm-equipment dealers that depend on PTx deliveries may see delayed revenue at year end; this is a supply-chain exposure, not a direct cyber exposure."
+     ]
+    },
+    {
+     "h": "What is not known, and conflicting accounts",
+     "p": [
+      "Unknown: the entry route, dwell time before 15 November, whether systems were encrypted, whether data was taken, which sites are down and when they will return. [2][3]",
+      "Reports date the filing 6 December (the event date on the form) or 7 December (signature and filing); the form is dated 6 December and signed 7 December. [1][3]",
+      "Argos view: a leak-site claim, an amended 8-K reporting data theft or evidence of product-update tampering would raise the severity."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos assesses with high confidence that production and fulfilment were materially disrupted, on the company's own filing. [1]",
+      "Argos assesses with low to moderate confidence that this was extortion-driven.",
+      "Argos view: over the next 7 to 30 days expect restoration progress, possibly a claim, and more detail around year-end results; watch for an amended filing. Status is Developing."
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P2",
+     "a": "Dealers and integrators: review and reset any shared credentials or remote links with PTx services",
+     "owner": "IT lead",
+     "when": "within 1 week",
+     "invest": "low",
+     "risk": "Onward access from a compromised supplier",
+     "metric": "All shared credentials rotated",
+     "src": [
+      1
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Confirm order and parts dependencies on PTx and line up interim arrangements",
+     "owner": "Procurement lead",
+     "when": "within 2 weeks",
+     "invest": "low",
+     "risk": "Delayed deliveries",
+     "metric": "Dependency list with fallback",
+     "src": [
+      1
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Manufacturers: test running production and fulfilment with business IT unavailable",
+     "owner": "Operations resilience lead",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Prolonged outage from an IT-side intrusion",
+     "metric": "Exercise completed with recovery time recorded",
+     "src": [
+      1,
+      6
+     ]
+    }
+   ],
+   "assets": "PTx precision agriculture facilities, business and manufacturing systems; dealer and customer order pipeline.",
+   "gaps": [
+    "Method, actor and data impact undisclosed.",
+    "No indicators published."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "AGCO Corporation Form 8-K (Item 1.05)",
+     "pub": "U.S. Securities and Exchange Commission",
+     "date": "7 Dec 2026",
+     "url": "https://www.sec.gov/Archives/edgar/data/0000880266/000110465926135257/agco-20261206x8k.htm",
+     "type": "Regulatory filing"
+    },
+    {
+     "n": 2,
+     "title": "AGCO cyberattack disrupts manufacturing, delays customer orders",
+     "pub": "BleepingComputer",
+     "date": "8 Dec 2026",
+     "url": "https://www.bleepingcomputer.com/news/security/agco-cyberattack-disrupts-manufacturing-delays-customer-orders/",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Cyber intrusion at AGCO's precision agriculture unit delays orders",
+     "pub": "DysruptionHub",
+     "date": "7 Dec 2026",
+     "url": "https://dysruptionhub.com/agco-ptx-cyber-intrusion-delays-orders/",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "AGCO warns of fourth-quarter hit as PTx cyberattack stalls orders",
+     "pub": "Computing.net",
+     "date": "9 Dec 2026",
+     "url": "https://computing.net/agco-warns-of-fourth-quarter-hit-as-ptx-cyberattack-stalls-orders/",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "Why is AGCO stock sliding today?",
+     "pub": "Investing.com",
+     "date": "8 Dec 2026",
+     "url": "https://www.investing.com/news/stock-market-news/why-is-agco-stock-sliding-today-93CH-5073798",
+     "type": "News"
+    },
+    {
+     "n": 6,
+     "title": "AGCO provides update on recovery from ransomware cyber attack",
+     "pub": "AGCO",
+     "date": "16 May 2022",
+     "url": "https://news.agcocorp.com/2022-05-16-AGCO-Provides-Update-on-Recovery-from-Ransomware-Cyber-Attack",
+     "type": "Company statement"
+    },
+    {
+     "n": 7,
+     "title": "Black Basta claims responsibility for AGCO attack",
+     "pub": "BankInfoSecurity",
+     "date": "May 2022",
+     "url": "https://www.bankinfosecurity.com/black-basta-claims-responsibility-for-agco-attack-a-19146",
+     "type": "News"
+    }
+   ],
+   "related": {
+    "q": "AGCO"
+   }
+  },
+  {
+   "id": "mongodb-server-december-2026-40-flaws",
+   "title": "MongoDB Server: 40 flaws fixed, including unauthenticated crashes and ways around role and view restrictions; none reported exploited",
+   "status": "Developing",
+   "severity": "Medium",
+   "topic": "Enterprise software",
+   "started": "2026-12-08",
+   "updated": "2026-12-11",
+   "takeaways": [
+    "MongoDB published 40 CVEs in MongoDB Server on 8 December across the 7.0, 8.0, 8.3 and 9.0 branches. [1][3]",
+    "The highest scores, 8.7, are denial-of-service problems that need no login. [1][4]",
+    "Other flaws let some authenticated users read or change data that roles or views were meant to protect, and one can return other users' authentication material. [1]",
+    "Target 7.0.50, 8.0.40, 8.3.18 or 9.0.9. [2][3]",
+    "No source read reports exploitation or a public proof of concept for the December set. [4]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1499",
+     "label": "Endpoint Denial of Service",
+     "note": "Argos mapping of the crash and resource-exhaustion flaws."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1213",
+     "label": "Data from Information Repositories",
+     "note": "Argos mapping of the read-restriction bypasses."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-09-08",
+     "t": "Earlier authorization flaw",
+     "x": "MongoDB's record and fix for CVE-2026-82067, which can leave authorization off if the setting is mis-cased, are dated 8 September. [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "40 CVEs published",
+     "x": "MongoDB listed the December set on its alerts page. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Canadian advisory",
+     "x": "The Canadian Cyber Centre issued AV26-1245. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "French advisory",
+     "x": "CERT-FR issued CERTFR-2026-AVI-1720. [2]",
+     "s": [
+      2
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "MongoDB's alerts page lists 40 CVEs dated 8 December for MongoDB Server. [1]",
+      "CERT-FR summarises the risks as loss of data integrity and confidentiality, security-policy bypass and remote denial of service. [2]",
+      "Argos view: Medium. Nothing here is reported exploited and none of the entries claims code execution, but databases hold the data that matters and several flaws undercut access controls teams rely on."
+     ]
+    },
+    {
+     "h": "Unauthenticated denial of service",
+     "p": [
+      "CVE-2026-147583 (8.7) is a crash of mongod before authentication, affecting 8.0 before 8.0.39. [1]",
+      "CVE-2026-147582 (8.7) lets a client set internal cluster time values without authentication, which can make a sharded cluster unavailable; it affects 8.0 before 8.0.39 and 7.0 before 7.0.49. [1]",
+      "CVE-2026-147581 (8.7) is a diagnostic command with no authentication, affecting the same two branches. [1]",
+      "CVE-2026-141644 (8.7) is a remote crash while parsing X.509 certificate names, affecting 9.0 before 9.0.9 and 8.3 before 8.3.18. [1][4]"
+     ]
+    },
+    {
+     "h": "Access-control and data exposure flaws",
+     "p": [
+      "CVE-2026-141618 (8.6) means connection-source restrictions on a role may not apply when the role arrives inside a client certificate; the holder of a trusted certificate naming such a role could use it from excluded network locations. [1][3]",
+      "CVE-2026-141622 (7.7) returns other users' authentication material in diagnostic command output. [1][4]",
+      "CVE-2026-141625 (7.1) lets low-privilege collection-statistics roles read protected data and cluster time signing keys on 7.0 and 8.0. [1]",
+      "Several flaws bypass view restrictions, including CVE-2026-141635, which can expose rows a view is meant to filter out. [1]",
+      "CVE-2026-141620 (7.0) can drop a collection in any database through a crafted rename operation. [1]"
+     ]
+    },
+    {
+     "h": "Memory safety and crashes",
+     "p": [
+      "The list includes use-after-free, double-free and heap overflow entries such as CVE-2026-141645, CVE-2026-141647, CVE-2026-141633 and CVE-2026-141609. [1]",
+      "MongoDB's entries do not claim code execution for them. [1]",
+      "Others cause crashes or memory exhaustion through specific queries or malformed data. [1]"
+     ]
+    },
+    {
+     "h": "Scope, preconditions and versions",
+     "p": [
+      "Advisories give the fixed levels as 7.0.50, 8.0.40, 8.3.18 and 9.0.9. [2][3][4]",
+      "Individual CVEs affect different branches; some apply only to 9.0 and 8.3, and three of the unauthenticated ones were already fixed in 8.0.39 and 7.0.49. [1]",
+      "No count of exposed servers is given in the sources read. [1][4]",
+      "The sources read do not state whether MongoDB's hosted Atlas service has already been updated."
+     ]
+    },
+    {
+     "h": "Attack chain and actor",
+     "p": [
+      "No attack has been observed and no actor is associated with these flaws. [4]",
+      "Argos reading: an outsider with network reach could disrupt availability; the data exposure flaws mostly need an account or a certificate, so they matter after credential theft or for insiders and multi-tenant applications."
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "MongoDB has published no indicators of compromise; one write-up suggests watching for unexpected mongod crashes and connection-slot exhaustion. [4]",
+      "Argos view: also review diagnostic command use by monitoring roles, renameCollection operations with drop targets, and certificate logins from unexpected networks."
+     ]
+    },
+    {
+     "h": "Mitigation, and what the fix does not cover",
+     "p": [
+      "Upgrade to the fixed level for the branch. [2][4]",
+      "Block public access to mongod and mongos ports and allow only trusted application hosts. [4]",
+      "Review who holds cluster-monitoring and view-only roles. [4]",
+      "Separately, check the exact spelling of the authorization setting: CVE-2026-82067, fixed in September in 7.0.41, 8.0.30 and 8.3.9, left authorization disabled when a self-managed server was started with a mis-cased value such as Enabled. [5]",
+      "Upgrading does not reveal whether authentication material was already read from diagnostic output; rotate it where untrusted accounts held diagnostic privileges (Argos view). [1]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos view for financial services: applications that use views or roles to separate customers or business lines should treat those boundaries as unreliable until patched, and record that assessment for audit. Payment and trading systems on sharded clusters should weigh the unauthenticated availability flaws even where the database is internal. No regulator has issued a deadline in the sources read."
+     ]
+    },
+    {
+     "h": "What is not known, and conflicting accounts",
+     "p": [
+      "One write-up gives inconsistent severity tallies (26 or 25 High) and lists 8.0.39 for a flaw while its summary names 8.0.40; use the vendor entry for each CVE. [4][1]",
+      "The Canadian advisory links only the X.509 role tickets, while CERT-FR lists the whole set; reading the Canadian notice alone would understate the scope. [2][3]",
+      "Only the first part of MongoDB's long alerts page was read; it contained all the December entries."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos assesses with high confidence that patching on a normal accelerated cycle is appropriate for internal servers, and urgently for any reachable from untrusted networks. [1][4]",
+      "Argos view: over the next 7 to 30 days a public proof of concept for one of the pre-login crashes is plausible; that would raise the rating. Status is Developing."
+     ]
+    }
+   ],
+   "table": {
+    "title": "Highest-priority entries",
+    "head": [
+     "CVE",
+     "CVSS",
+     "Login needed",
+     "Effect"
+    ],
+    "rows": [
+     [
+      "CVE-2026-147583",
+      "8.7",
+      "No",
+      "Server crash [1]"
+     ],
+     [
+      "CVE-2026-147582",
+      "8.7",
+      "No",
+      "Sharded cluster unavailable [1]"
+     ],
+     [
+      "CVE-2026-147581",
+      "8.7",
+      "No",
+      "Resource tie-up via diagnostic command [1]"
+     ],
+     [
+      "CVE-2026-141644",
+      "8.7",
+      "No",
+      "Crash in certificate parsing [1]"
+     ],
+     [
+      "CVE-2026-141618",
+      "8.6",
+      "Certificate",
+      "Role restriction bypass [1]"
+     ],
+     [
+      "CVE-2026-141622",
+      "7.7",
+      "Yes",
+      "Authentication material returned [1]"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Confirm no mongod or mongos port is reachable from the internet or untrusted segments",
+     "owner": "Platform lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Unauthenticated denial of service",
+     "metric": "External scan shows no reachable database ports",
+     "src": [
+      4
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Upgrade to 7.0.50, 8.0.40, 8.3.18 or 9.0.9",
+     "owner": "Database lead",
+     "when": "within 2 weeks",
+     "invest": "medium",
+     "risk": "All 40 flaws",
+     "metric": "All nodes report a fixed version",
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Check parsed security.authorization on every self-managed server",
+     "owner": "Database lead",
+     "when": "within 1 week",
+     "invest": "low",
+     "risk": "Authorization silently disabled",
+     "metric": "getCmdLineOpts shows enabled where intended",
+     "src": [
+      5
+     ]
+    }
+   ],
+   "assets": "Self-managed MongoDB Server replica sets and sharded clusters.",
+   "gaps": [
+    "Atlas service status not checked.",
+    "No indicators published.",
+    "CVE record pages could not be rendered; details rely on the vendor alerts page."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "MongoDB security alerts",
+     "pub": "MongoDB",
+     "date": "8 Dec 2026",
+     "url": "https://www.mongodb.com/resources/products/alerts",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 2,
+     "title": "CERTFR-2026-AVI-1720: Multiples vulnerabilites dans MongoDB",
+     "pub": "CERT-FR",
+     "date": "10 Dec 2026",
+     "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1720/",
+     "type": "Government advisory"
+    },
+    {
+     "n": 3,
+     "title": "MongoDB security advisory (AV26-1245)",
+     "pub": "Canadian Centre for Cyber Security",
+     "date": "9 Dec 2026",
+     "url": "https://cyber.gc.ca/en/alerts-advisories/mongodb-security-advisory-av26-1245",
+     "type": "Government advisory"
+    },
+    {
+     "n": 4,
+     "title": "MongoDB 9.0.9 fixes 40 flaws, CVE-2026-147582 denial of service",
+     "pub": "SecurityOnline",
+     "date": "10 Dec 2026",
+     "url": "https://securityonline.info/mongodb-server-vulnerabilities-9-0-9/",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "MongoDB startup authorization flaw (CVE-2026-82067)",
+     "pub": "Brandefense",
+     "date": "9 Dec 2026",
+     "url": "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-82067/",
+     "type": "Research"
+    }
+   ],
+   "related": {
+    "q": "MongoDB"
+   }
+  },
+  {
    "id": "chrome-159-firefox-162-december-2026",
    "title": "Chrome 159 and Firefox 162 fix hundreds of flaws, a week after Chrome's last large release; nothing reported exploited",
    "status": "Developing",
@@ -21700,77 +23352,183 @@
    "status": "Ongoing",
    "severity": "Medium",
    "topic": "Ransomware ecosystem",
-   "updated": "2026-12-09",
+   "updated": "2026-12-11",
    "started": "2026-10-07",
    "takeaways": [
-    "Federal prosecutors have charged several people in the ransomware recovery and negotiation trade in about two months. [1][2][3]",
-    "The recurring allegation: firms claimed proprietary decryption while secretly paying attackers and billing victims more. [1][4]",
-    "A separate thread alleges negotiators sold victim negotiating positions to BlackCat. [2][5]",
-    "For victims, the vendor hired to help can be a risk; vet any firm and ask in writing whether ransoms are paid. [4]"
+    "Within about two months US prosecutors announced or unsealed cases against a MonsterCloud owner, a RansomwareHelp co-founder and a ransomware negotiator linked to Cybersteward; the third case is sealed and alleges extortion conspiracy, not recovery fraud. [1][8][11]",
+    "The recurring allegation in the two recovery cases: firms claimed their own decryption ability while secretly paying attackers and billing victims more. All are unproven allegations. [1][8]",
+    "A separate, already-adjudicated thread: a negotiator fed BlackCat his employer's clients' negotiating positions and was sentenced to 70 months. [10]",
+    "Argos view: treat the firm you hire after an attack as a high-risk third party; ask in writing whether it will pay anyone, require itemised invoices and approve every payment yourself."
    ],
    "frameworks": [
     {
      "name": "MITRE ATT&CK",
      "id": "T1486",
      "label": "Data Encrypted for Impact",
-     "note": "Context for the underlying attacks; the cases are fraud and conspiracy charges."
+     "note": "Context for the underlying attacks; the cases are fraud and extortion charges."
     }
    ],
    "timeline": [
     {
-     "d": "2026-10-07",
-     "t": "MonsterCloud owner charged",
-     "x": "Zohar Pinhasi charged with wire fraud; prosecutors say he paid ransoms of about $8M while billing customers about $19M. [2][6]",
+     "d": "2019-05",
+     "t": "ProPublica reports two recovery firms typically paid ransoms",
+     "x": "The investigation covered Proven Data and MonsterCloud; MonsterCloud's chief denied misleading clients. [12]",
      "s": [
-      2,
+      12
+     ]
+    },
+    {
+     "d": "2026-05-01",
+     "t": "Two incident-response insiders sentenced",
+     "x": "Kevin Martin and Ryan Goldberg received 48 months each for BlackCat attacks. [10]",
+     "s": [
+      10
+     ]
+    },
+    {
+     "d": "2026-06",
+     "t": "FBI undercover operation against RansomwareHelp",
+     "x": "Agents posed as both the victim and the attacker. [1][3]",
+     "s": [
+      1,
+      3
+     ]
+    },
+    {
+     "d": "2026-07-09",
+     "t": "Negotiator Angelo Martino sentenced",
+     "x": "70 months after pleading guilty in April. [10]",
+     "s": [
+      10
+     ]
+    },
+    {
+     "d": "2026-09-23",
+     "t": "MonsterCloud owner indicted",
+     "x": "Returned by a grand jury in the Eastern District of New York. [6]",
+     "s": [
       6
      ]
     },
     {
-     "d": "2026-10",
-     "t": "Cybersteward executive charged",
-     "x": "Edward Dubrovsky, a Canadian firm executive, charged in early October. [2]",
+     "d": "2026-10-07",
+     "t": "MonsterCloud owner arraigned and case announced",
+     "x": "Zohar Pinhasi faces two wire-fraud counts and one conspiracy count; he pleaded not guilty. [6][8]",
      "s": [
-      2
+      6,
+      8
+     ]
+    },
+    {
+     "d": "2026-10-08",
+     "t": "Edward Dubrovsky arrested in Pennsylvania",
+     "x": "Extortion-conspiracy charges; the case was moved to the Eastern District of Texas. [11]",
+     "s": [
+      11
+     ]
+    },
+    {
+     "d": "2026-10-22",
+     "t": "RansomwareHelp co-founder arrested in Las Vegas",
+     "x": "Juan Ricardo Palacio Escobar. [1][3]",
+     "s": [
+      1,
+      3
      ]
     },
     {
      "d": "2026-11-20",
-     "t": "RansomwareHelp CTO indicted",
-     "x": "Reporting covers a wire-fraud indictment of Juan Ricardo Palacio Escobar. [2]",
+     "t": "Palacio released pretrial",
+     "x": "Released under strict conditions; reporting on the indictment followed. [1][2]",
      "s": [
+      1,
       2
      ]
     },
     {
-     "d": "2026-11-26",
-     "t": "Co-founder indictment widely reported",
-     "x": "Three wire-fraud counts; an FBI sting involved a roughly $6,000 crypto payment. [3][4][7]",
+     "d": "2026-12-11",
+     "t": "Argos expands this story",
+     "x": "Added case-by-case detail, the earlier history, sanctions and reporting duties, a count discrepancy and hunting points; moved the 20 Nov entry from indictment date to release date, as the indictment date is not stated by DOJ. [1]",
      "s": [
-      3,
-      4,
-      7
+      1
      ]
     }
    ],
    "sections": [
     {
-     "h": "What happened",
+     "h": "What happened and why it matters",
      "p": [
-      "DOJ alleges Palacio claimed his company could decrypt data when he was secretly paying ransoms and charging victims more. [1] Prosecutors say the firm told undercover agents it never negotiated or paid. [7]",
-      "Federal agencies have been increasingly targeting the murky recovery and mediation industry. [3]"
+      "A federal grand jury in Rhode Island indicted Palacio, 52, a Colombian national, on three counts of wire fraud, each carrying up to 20 years. Prosecutors allege his Florida company claimed it could decrypt data without paying, had no such technology, secretly negotiated and paid ransoms, charged customers more and used the profit to buy Florida properties. [1][3]",
+      "Earlier, on 7 October, DOJ announced a similar case against Pinhasi, 50, a US and Israeli national who owned MonsterCloud: he allegedly had no special decryption technology and paid criminals for keys while charging clients far more. [8][9]",
+      "Argos view: the harm is not only overcharging. A victim who believes no ransom was paid may give regulators, insurers and customers an inaccurate account, and may have funded a sanctioned party without knowing it."
      ]
     },
     {
-     "h": "Why it matters",
+     "h": "How the alleged scheme worked",
      "p": [
-      "Paying ransoms does not ensure data is decrypted, systems are clean, or data stays unleaked. [1] Undisclosed payments also create sanctions and reporting questions for the victim."
+      "MonsterCloud: prosecutors say the conduct ran from June 2018 to June 2023, that the firm contacted attackers, bought keys and used decrypted sample files from them as \"recovery proofs\". Some contracts said attackers would be contacted only if other methods failed, but prosecutors say that was usually the first step. [6]",
+      "MonsterCloud amounts: one 2023 client was allegedly charged about $150,000 after about $8,200 was paid; another about $380,000 after about $236,000 (second example single-source). Overall DOJ alleges more than $19 million charged and more than $8 million paid, and BleepingComputer reports the clients numbered in the hundreds in the US and Canada. [6][8]",
+      "RansomwareHelp sting: after receiving a fake ransom note the company restated its no-payment policy, then asked the supposed attackers for their lowest price. Prosecutors say about $6,000 in bitcoin was paid and the undercover company was charged about $13,260 for decryption. [1][2]",
+      "The company's website had advertised a success rate of over 99 per cent, according to an archived copy cited in press coverage (single-source). [7]",
+      "Krebs on Security puts the total bill at $16,010, which includes a $2,750 diagnostic fee on top of the $13,260. [2]",
+      "In a 2024 case described to Krebs by Paul Ihme of Soteria, a small accounting firm hit by LockBit was quoted $438,880, the recovery firm insisted on AnyDesk remote access, and chats showed it negotiating with LockBit unknown to the client. The client later paid another firm about half. This is a third-party account, not a charge Argos has seen. [2]"
      ]
     },
     {
-     "h": "Argos assessment",
+     "h": "The other insider threat: negotiators working both sides",
      "p": [
-      "Confidence: high on charges, which are allegations. Defendants are presumed innocent until proven guilty. Trend: enforcement is moving from attackers to intermediaries."
+      "Martino, a negotiator at DigitalMint, pleaded guilty to conspiring to extort: from April 2023 he gave BlackCat operators confidential negotiating information on five clients, and with Martin and Goldberg he also deployed BlackCat against other US victims. About $10 million in assets was seized from him. [10]",
+      "BleepingComputer's March account of the court papers says a nonprofit paid $26,793,000 and a financial services firm $25,660,000, and that DigitalMint said it terminated the staff involved and cooperated. [5]",
+      "Dubrovsky, 54, a Canadian formerly managing director at negotiation firm CYPFER and associated with CyberSteward, is charged with conspiracy to threaten the confidentiality of information for extortion and conspiracy to commit Hobbs Act extortion. CYPFER says he has had no role since December 2025. Most of the case is sealed; a connection to the ShinyHunters investigation is press inference, not a public charge. [11]"
+     ]
+    },
+    {
+     "h": "This is not new",
+     "p": [
+      "In 2019 ProPublica reported that MonsterCloud and Proven Data typically paid ransoms while advertising their own recovery methods, that staff used aliases and that receipts could hide the ransom. It also traced Proven Data payments to the Iranian SamSam operators before Treasury acted against the receiving wallet. Both firms disputed or explained parts of the account. [12]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "The public figures cover only these cases: MonsterCloud's alleged $19 million billed against $8 million paid; no victim count or total has been published for RansomwareHelp. [1][8] Krebs's source says the firm targeted small businesses without technical staff (single-source). [2]",
+      "No source Argos opened measures how common undisclosed paying is across the recovery industry, so Argos does not estimate it."
+     ]
+    },
+    {
+     "h": "Warning signs and how to check a vendor",
+     "p": [
+      "Signals reported in these cases: a promise to decrypt without paying, no technical explanation for how, aliases, non-itemised bills, \"proof\" files that could only have come from the attacker, and insistence on remote access early in the engagement. [2][6][12]",
+      "Argos recommendations: ask whether the firm will contact or pay attackers and get the answer in the contract; require itemised invoices separating ransom from fees; keep your own copy of ransom notes and attacker contact details before granting remote access; ask the firm to name the public decryptor or technique it intends to use; route any payment decision through counsel and the board."
+     ]
+    },
+    {
+     "h": "Legal, sanctions and reporting impact",
+     "p": [
+      "The FBI and CISA advise against paying ransoms. [1] OFAC's 2021 advisory says it may impose civil penalties on a strict-liability basis, so a payer or facilitator can be liable without knowing the recipient was sanctioned; licence requests for ransom payments carry a presumption of denial. Early reporting to law enforcement, cooperation and a sanctions compliance programme count as mitigating factors. [13]",
+      "FinCEN's 2021 advisory says that response firms and insurers that receive a victim's money, convert it and send it on may be engaged in money transmission, which requires registration as a money services business and suspicious activity reporting. [14]",
+      "For banks, the same advisory lists red flags including irregular transactions between organisations in high-risk sectors and incident-response or insurance firms, funds received and quickly forwarded to a crypto exchange, and large or rushed purchases by customers with little crypto knowledge. It asks filers to use the key term CYBER-FIN-2021-A004 and SAR field 42. [14]",
+      "These are 2021 documents; Argos has not checked for later revisions beyond them."
+     ]
+    },
+    {
+     "h": "Where accounts differ",
+     "p": [
+      "Counts: DOJ, The Record and Help Net Security report three wire-fraud counts against Palacio; a crime-research.org item reports one. Argos follows DOJ. [1][3][4][15]",
+      "Dubrovsky's employer: Krebs describes him as an executive of Cybersteward; CyberScoop leads with his former CYPFER role, which CYPFER says ended in December 2025. [2][11]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "Whether either recovery firm's clients paid sanctioned groups, how many RansomwareHelp clients are affected, what Dubrovsky is alleged to have done, and the trial dates. The outcome of Martino's restitution hearing set for 17 September was not found. [10][11]"
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos confidence: high that the charges and sentences are as described; the pending charges are allegations and defendants are presumed innocent. Severity stays Medium: this is a third-party and compliance risk that applies when an organisation is already under attack, not a new intrusion method.",
+      "Outlook, 7 to 30 days (Argos judgement): expect motions and possibly further reporting on past clients rather than verdicts. Victims of these firms may need to revisit what they told insurers and regulators. A newly unsealed document in the Dubrovsky case or a sanctions finding linked to a recovery firm would raise the priority."
      ]
     }
    ],
@@ -21788,31 +23546,47 @@
        19
       ]
      ],
-     "note": "Per charging documents as reported by Krebs on Security."
+     "note": "Alleged amounts per the DOJ announcement of the charges."
     }
    ],
    "table": {
     "title": "Cases in this story",
     "head": [
-     "Defendant",
+     "Person",
      "Firm",
-     "Charge"
+     "Matter",
+     "Status"
     ],
     "rows": [
      [
       "Zohar Pinhasi",
       "MonsterCloud",
-      "Wire fraud, conspiracy"
-     ],
-     [
-      "Edward Dubrovsky",
-      "Cybersteward",
-      "Charged Oct 2026"
+      "Wire fraud (2) and conspiracy",
+      "Charged; pleaded not guilty [6][8]"
      ],
      [
       "Juan Ricardo Palacio Escobar",
       "RansomwareHelp",
-      "Wire fraud (3 counts)"
+      "Wire fraud (3 counts)",
+      "Charged; released pretrial [1]"
+     ],
+     [
+      "Edward Dubrovsky",
+      "CyberSteward; formerly CYPFER",
+      "Extortion conspiracy",
+      "Charged; largely sealed [11]"
+     ],
+     [
+      "Angelo Martino",
+      "DigitalMint",
+      "Extortion conspiracy with BlackCat",
+      "Sentenced to 70 months [10]"
+     ],
+     [
+      "Kevin Martin; Ryan Goldberg",
+      "DigitalMint; Sygnia",
+      "BlackCat attacks",
+      "Sentenced to 48 months each [10]"
      ]
     ]
    },
@@ -21872,11 +23646,121 @@
      "date": "Nov 2026",
      "url": "https://mezha.net/eng/?p=3754636",
      "type": "News"
+    },
+    {
+     "n": 8,
+     "title": "Known cybersecurity expert and owner of Florida ransomware remediation company charged",
+     "pub": "US Department of Justice",
+     "date": "7 Oct 2026",
+     "url": "https://www.justice.gov/opa/pr/known-cybersecurity-expert-and-owner-florida-ransomware-remediation-company-charged",
+     "type": "Primary record"
+    },
+    {
+     "n": 9,
+     "title": "Ransomware recovery firm owner charged by DOJ",
+     "pub": "The Record",
+     "date": "Oct 2026",
+     "url": "https://therecord.media/ransomware-recovery-charges-doj",
+     "type": "News"
+    },
+    {
+     "n": 10,
+     "title": "Florida ransomware negotiator who extorted and attacked multiple US victims sentenced to prison",
+     "pub": "US Department of Justice",
+     "date": "9 Jul 2026",
+     "url": "https://www.justice.gov/opa/pr/florida-ransomware-negotiator-who-extorted-and-attacked-multiple-us-victims-sentenced-prison",
+     "type": "Primary record"
+    },
+    {
+     "n": 11,
+     "title": "Edward Dubrovsky arrested on extortion charges",
+     "pub": "CyberScoop",
+     "date": "10 Oct 2026",
+     "url": "https://www.cyberscoop.com/edward-dubrovsky-cypfer-arrested-fbi-extortion-charges/",
+     "type": "News"
+    },
+    {
+     "n": 12,
+     "title": "Firms that promised high-tech ransomware solutions almost always just pay the hackers",
+     "pub": "ProPublica",
+     "date": "May 2019",
+     "url": "https://features.propublica.org/ransomware/ransomware-attack-data-recovery-firms-paying-hackers",
+     "type": "Original research"
+    },
+    {
+     "n": 13,
+     "title": "Updated advisory on potential sanctions risks for facilitating ransomware payments",
+     "pub": "US Treasury OFAC",
+     "date": "21 Sep 2021",
+     "url": "https://ofac.treasury.gov/media/912981/download?inline=",
+     "type": "Regulator"
+    },
+    {
+     "n": 14,
+     "title": "Advisory on ransomware and the use of the financial system to facilitate ransom payments (FIN-2021-A004)",
+     "pub": "FinCEN",
+     "date": "8 Nov 2021",
+     "url": "https://www.fincen.gov/system/files/advisory/2021-11-08/FinCEN%20Ransomware%20Advisory_FINAL_508_.pdf",
+     "type": "Regulator"
+    },
+    {
+     "n": 15,
+     "title": "RansomwareHelp CTO indicted for wire fraud over ransomware negotiation",
+     "pub": "crime-research.org",
+     "date": "23 Nov 2026",
+     "url": "https://www.crime-research.org/news/2026/11/ransomwarehelp-cto-indicted-wire-fraud-ransomware-negotiation/",
+     "type": "News"
     }
    ],
    "related": {
     "q": "ransomware"
-   }
+   },
+   "actions": [
+    {
+     "priority": "P2",
+     "a": "Add ransom-payment disclosure, itemised billing and prior-approval clauses to incident-response retainers and insurer panel terms",
+     "owner": "CISO with legal",
+     "when": "within 30 days",
+     "invest": "low",
+     "risk": "Undisclosed payments, overbilling",
+     "metric": "All retainers carry the clauses",
+     "src": [
+      1,
+      13
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "If MonsterCloud or RansomwareHelp handled a past incident, preserve contracts, invoices and communications and have counsel review sanctions and notification positions",
+     "owner": "General counsel",
+     "when": "within 30 days",
+     "invest": "low",
+     "risk": "Inaccurate past disclosures",
+     "metric": "Past engagements checked",
+     "src": [
+      1,
+      8,
+      13
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Financial institutions: confirm ransomware red flags from FIN-2021-A004 are in transaction monitoring and escalation",
+     "owner": "AML lead",
+     "when": "within 90 days",
+     "invest": "low",
+     "risk": "Missed suspicious activity reports",
+     "metric": "Red flags mapped to monitoring rules",
+     "src": [
+      14
+     ]
+    }
+   ],
+   "gaps": [
+    "No victim count or total has been published for RansomwareHelp. [1]",
+    "The Dubrovsky case is largely sealed. [11]",
+    "One report gives a different count number for Palacio than DOJ. [1][15]"
+   ]
   },
   {
    "id": "ukraine-air-war-dec-2026",
@@ -23613,13 +25497,13 @@
    "status": "Developing",
    "severity": "Critical",
    "topic": "Software supply chain",
-   "updated": "2026-12-10",
+   "updated": "2026-12-11",
    "started": "2026-12-02",
    "takeaways": [
-    "JetBrains disclosed CVE-2026-136858 (CVSS 9.1) on 2 Dec: an unauthenticated attacker who can reach a TeamCity On-Premises server over HTTP(S) can impersonate an authorized build agent. [1][3][7]",
-    "watchTowr reports exploitation attempts against its honeypots on 3 Dec, about a day after disclosure; the attacker needs to guess a live agent ID. [1][2][5]",
-    "The prize is the build itself: an impersonated agent receives the jobs meant for it, along with the credentials and tokens those jobs carry. [2][4]",
-    "CISA added the flaw to KEV on 10 Dec with a federal deadline of 13 Dec; fixes are in 2026.1.7, 2026.2.3 and 2026.3. [6][7]"
+    "JetBrains disclosed CVE-2026-136858 (CVSS 9.1) on 2 Dec: an unauthenticated attacker who can reach a TeamCity On-Premises server over HTTP(S) can impersonate an authorized build agent. [3][5][7]",
+    "watchTowr saw exploitation attempts against its honeypots on 3 Dec, and CISA added the flaw to KEV on 10 Dec with a federal deadline of 13 Dec. [9][11]",
+    "The prize is the build itself: an impersonated agent receives the jobs meant for it, the secrets those jobs carry, and a way to publish tampered output. [2][3][9]",
+    "Fixes are in 2026.1.7, 2026.2.3 and 2026.3; a patch plugin covers 2021.2 and later. Patching does not undo an earlier takeover, so check logs and rotate secrets where in doubt. [2][3][8]"
    ],
    "frameworks": [
     {
@@ -23633,106 +25517,202 @@
      "id": "T1195",
      "label": "Supply Chain Compromise",
      "note": "Argos mapping: the risk is tampered builds and stolen pipeline secrets, not yet observed."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1552",
+     "label": "Unsecured Credentials",
+     "note": "Argos mapping: secrets handed to an impersonated agent."
     }
    ],
    "timeline": [
     {
+     "d": "2026-07",
+     "t": "Earlier agent-protocol flaw patched",
+     "x": "CVE-2026-63077, a remote code execution flaw in TeamCity's agent polling protocol, was patched in late July. [3][4]",
+     "s": [
+      3,
+      4
+     ]
+    },
+    {
      "d": "2026-11-24",
      "t": "Flaw reported to JetBrains",
-     "x": "Researcher Jiawei Guo reported it privately (per Help Net Security). [3]",
+     "x": "Researcher Jiawei Guo reported it privately. [3][9]",
      "s": [
-      3
+      3,
+      9
      ]
     },
     {
      "d": "2026-12-02",
      "t": "JetBrains publishes the advisory and fixed builds",
-     "x": "Some outlets date the disclosure 3 Dec. TeamCity Cloud was already patched server-side. [3][4][7]",
+     "x": "JetBrains said it was not aware of active exploitation at publication; TeamCity Cloud was already fixed. [3][7]",
      "s": [
       3,
-      4,
       7
      ]
     },
     {
      "d": "2026-12-03",
      "t": "watchTowr sees exploitation attempts",
-     "x": "Observed on its Attacker Eye honeypot network, roughly a day after disclosure. [1][2][7]",
+     "x": "Observed on its Attacker Eye honeypot network, about a day after disclosure. [1][2][9]",
      "s": [
       1,
       2,
+      9
+     ]
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Ireland's NCSC issues an advisory",
+     "x": "Single-source (Rescana). [7]",
+     "s": [
       7
      ]
     },
     {
      "d": "2026-12-10",
      "t": "CISA adds the flaw to KEV",
-     "x": "Federal deadline 13 Dec (Argos reads this from the KEV feed). [6]",
+     "x": "Added under BOD 26-04 with a 13 Dec deadline; ransomware use listed as unknown. [11]",
      "s": [
-      6
+      11
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Argos expands this story",
+     "x": "Added the mechanism analysis, exact log string, patch-plugin check, response steps, source differences and outlook; corrected the earlier statement that JetBrains' position on exploitation was not established, and changed log hits from proof of compromise to a lead. [3][8]",
+     "s": [
+      3,
+      8
      ]
     }
    ],
    "sections": [
     {
-     "h": "What happened",
+     "h": "What happened and why it matters",
      "p": [
-      "CVE-2026-136858 is an authentication bypass in the agent registration process of TeamCity On-Premises. A build agent is the worker that runs the job the server assigns it, so impersonating one lets an attacker receive jobs intended for a trusted worker. [2][4]",
-      "Affected servers are those before 2026.1.7, 2026.2.3 and 2026.3. The patch release covers 29 vulnerabilities in all, six Critical and 23 High. [6]",
-      "The weakness class is insecure direct object reference (CWE-639): exploitation requires the successful guess of an active build agent ID, which is why some reports describe it as needing a guessable identifier rather than credentials. [5][6]"
+      "CVE-2026-136858 is an authentication bypass in the agent registration process of TeamCity On-Premises, JetBrains' continuous integration server. An attacker needs network reach to the server over HTTP or HTTPS and no user account. [3][4][5]",
+      "A successful attacker can displace a legitimate build agent, intercept the builds assigned to it, read the secrets passed to those builds and falsify results or artifacts. Later builds that consume a tampered file could run attacker-supplied code. [2][3][9]",
+      "Argos view: this matters beyond one server because a CI system is where signing keys, cloud deployment keys and registry passwords meet the code that ships to customers. Help Net Security notes the server sends credentials such as deployment keys, cloud tokens and registry passwords to agents with each build. [3]"
      ]
     },
     {
-     "h": "Why a build agent matters",
+     "h": "Background and root cause",
      "p": [
-      "CSO Online reports attackers can intercept development credentials and access tokens passed to build agents during workflows. Help Net Security frames the flaw as opening the door to a software supply chain attack. [3][4]",
-      "Argos assessment: what an attacker does with a hijacked agent depends on what the pipeline holds. Signing keys, cloud deploy tokens and package-registry credentials are the realistic targets. No source Argos read reports a tampered build or a downstream victim yet. Confidence: medium."
+      "A build agent is the worker that runs the jobs the server assigns to it. Agents poll the server over HTTP(S), and administrators usually authorize them before they receive work. [3]",
+      "JetBrains did not detail the root cause. [3] Ostorlab, reading the patch plugin and advisory, says the server did not check the presented authorization token against the one stored for that agent before accepting a registration at /app/agents: it logged the mismatch but did not stop the connection. Treat that as a single research firm's inference, because the server source is not public. [8]",
+      "The weakness is classed as CWE-639, authorization bypass through a user-controlled key. [7][12] In practice the attacker has to name an existing agent's ID. watchTowr says that is little barrier because IDs typically start at 1, and The Hacker News reports its analysis that a takeover can take as few as two HTTP requests. [2][5][9]",
+      "All TeamCity On-Premises versions before 2026.1.7, 2026.2.3 and 2026.3 are affected; TeamCity Cloud needs no customer action. [3][9][10] Action1 notes the same release round fixes 29 vulnerabilities in all, six of them Critical. [6]"
      ]
     },
     {
-     "h": "Is it exploited? The sources disagree on detail",
+     "h": "Scope and scale",
      "p": [
-      "watchTowr says it saw attempted in-the-wild exploitation on 3 Dec and lists the flaw as exploited. BleepingComputer and SecurityWeek relay that finding. [1][2][7]",
-      "Argos could not open JetBrains' own advisory. In the coverage Argos read, JetBrains' position on exploitation is not established, and watchTowr's wording is about attempts on honeypots, not confirmed compromise of customer servers. [1][2]",
-      "CISA's KEV listing is the stronger signal that exploitation is real; the entry marks ransomware use as unknown. [6]"
+      "No source Argos opened gives a count of exposed or compromised TeamCity servers, a victim name, or a sector or geography breakdown. [2][12]",
+      "Argos view: exposure turns on reachability. An internet-facing server is the first priority, but a server reachable only internally is still exposed to anyone who already holds a foothold on a network allowed to talk to it; Ostorlab makes the same point about compromised hosts on allowed networks. [8]"
      ]
     },
     {
-     "h": "Context: the second pre-authentication agent flaw this year",
+     "h": "Attack chain, step by step",
      "p": [
-      "CSO Online notes this is the second pre-authentication flaw in TeamCity's agent functionality exploited in the wild this year. The first, CVE-2026-63077, was a critical remote-code-execution flaw in the agent polling protocol patched in July. [4]",
-      "Help Net Security adds that TeamCity On-Premises has previously been targeted by both state-sponsored and financially motivated actors through the authentication bypass flaws CVE-2023-42793 and CVE-2024-27198. [3]"
+      "1. Find a reachable TeamCity On-Premises server below the fixed builds. (T1190, Argos mapping) [3]",
+      "2. Register at the agent endpoint under an existing agent ID with a different authorization token; no account is needed. (T1190) [8][9]",
+      "3. Take the displaced agent's place and receive the builds queued for it. [2][3]",
+      "4. Collect the secrets passed into those builds. (T1552, Argos mapping) [4][9]",
+      "5. Possible follow-on: return false results or publish altered artifacts that downstream builds consume. (T1195) No source reports that this has happened. [3][9]"
      ]
     },
     {
-     "h": "Argos assessment",
+     "h": "Exploitation status and attribution",
      "p": [
-      "Argos rates this Critical: no account is needed, the target is a CI/CD server that holds secrets, and attempts started within a day. Status is Developing because no victim, attacker or tampered artifact has been named. Confidence: high that attempts are real, medium on impact."
+      "watchTowr reports exploitation attempts on its honeypots on 3 Dec; BleepingComputer and SecurityWeek relay the finding. Attempts on a honeypot do not by themselves show that a customer server was compromised. [1][2][10]",
+      "CISA's KEV listing on 10 Dec records that the agency considers the flaw exploited; it marks ransomware use as unknown. [11]",
+      "No actor has been named. CSO Online reports that watchTowr links the activity to an actor that also used the PHP2Shell flaw against a Palo Alto PAN-OS honeypot. That is a link between observed activities, not an identification, and Argos treats it as single-vendor. [4]"
+     ]
+    },
+    {
+     "h": "Context: TeamCity has been targeted before",
+     "p": [
+      "CISA warned in September that ransomware operators were exploiting another TeamCity On-Premises flaw, CVE-2026-63077. [2] Help Net Security says that flaw was added to KEV about a week after disclosure, and that state-sponsored and financially motivated actors previously abused the authentication bypasses CVE-2023-42793 and CVE-2024-27198. [3]",
+      "Rescana counts four earlier TeamCity flaws in KEV, three marked as used in ransomware campaigns (single-source count). [7]"
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "No IP addresses, domains or file hashes have been published for this flaw. [7][8]",
+      "The one vendor-sourced lead: search teamcity-server.log, including rotated files, for the text \"of the existing agent, but different authorization token\". A non-empty token may indicate a takeover attempt; an empty token is expected behaviour. [2][8][9]",
+      "For each non-empty hit, review the time, agent host name and source IP, then compare with that agent's connection history, builds, results and artifacts. [8][9] ZeroPath also suggests checking access logs for requests to /app/agents from addresses outside your agent inventory. [12]",
+      "Ostorlab cautions that a failed attempt may leave no trace, so an empty search is not proof that nobody tried. [8]"
+     ]
+    },
+    {
+     "h": "Mitigation, remediation and what the fix does not cover",
+     "p": [
+      "Upgrade to 2026.1.7, 2026.2.3 or 2026.3. Where a restart cannot happen yet, the patch plugin for 2021.2 and later installs without one, and on 2026.2.2 or later it can install unattended if automatic security patching is enabled. [2][9]",
+      "The plugin fixes only this CVE, and it does not change the reported version number, so a version scan cannot confirm it. Check that CVE-2026-136858-patch appears under Administration > Plugins. [3][8]",
+      "As an interim control, restrict /app/agents and its subpaths at a reverse proxy to expected agent addresses, including cloud agents and NAT gateways. It does not fix the server and does not stop a request sent from an allowed address. [3][7][8]",
+      "If exploitation is suspected: preserve logs and build results first, patch, rotate credentials passed to affected builds, and treat their artifacts as untrusted until verified. [2][9]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "US federal civilian agencies must act by 13 Dec under BOD 26-04. [11] Argos view: banks, insurers and infrastructure operators are not bound by that directive, but a KEV listing with a three-day window is a reasonable benchmark for their own emergency-patching standard.",
+      "Argos view: for financial services the exposure is release integrity. If an unpatched server was reachable, the question for auditors and customers is whether anything built since 2 Dec can be trusted, which depends on keeping build logs and artifact provenance. Check your own incident-notification rules if secrets that reach production or customer data were exposed; Argos has not assessed any specific regulation here."
+     ]
+    },
+    {
+     "h": "Where sources differ",
+     "p": [
+      "Exploitation wording: JetBrains' bulletin, as relayed, reported no known exploitation at publication; watchTowr reported attempts a day later; Ostorlab's write-up and the NVD SSVC entry dated 2 Dec, as cited by Rescana, predate or do not reflect that. [2][7][8]",
+      "Reports written before 10 Dec say the flaw is not in KEV; that is now out of date. [7][11]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "Argos has found nothing that settles whether any real server was taken over, who is behind the attempts, how many servers are exposed, and whether any artifact was altered. A confirmed victim, a tampered release or a ransomware link would raise the assessment from exploited vulnerability to active supply-chain incident.",
+      "Argos could not open JetBrains' own advisory page (the request failed), so vendor statements here come through outlets and research firms that quote it. [2][7]"
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos rates this Critical: no account is needed, the target holds secrets and controls build output, exploitation is listed by CISA, and attempts began within a day. Confidence: high that the flaw is exploited, medium on impact, low on attribution.",
+      "Outlook, 7 to 30 days (Argos judgement): scanning is likely to widen, because the mismatched-token behaviour is simple and the patch can be studied. The most useful new facts would be a named victim, published source addresses, or evidence of stolen secrets being used elsewhere. Status stays Developing until then."
      ]
     }
    ],
    "table": {
-    "title": "Fixed TeamCity On-Premises builds",
+    "title": "Remediation options and their limits",
     "head": [
-     "Branch",
-     "Fixed in",
-     "Notes"
+     "Option",
+     "Applies to",
+     "Limit"
     ],
     "rows": [
      [
-      "2026.1.x",
-      "2026.1.7",
-      "Update to this build or later [6]"
+      "Upgrade to 2026.1.7, 2026.2.3 or 2026.3",
+      "All On-Premises",
+      "Does not reverse an earlier takeover [2][9]"
      ],
      [
-      "2026.2.x",
-      "2026.2.3",
-      "Update to this build or later [6]"
+      "Security patch plugin",
+      "2021.2 and later",
+      "Fixes this CVE only; version number unchanged [3][8]"
      ],
      [
-      "2026.3",
-      "2026.3",
-      "Not affected from this release [6]"
+      "Restrict /app/agents to agent addresses",
+      "Interim, any version",
+      "Does not fix the server; allowed addresses still reach it [7][8]"
+     ],
+     [
+      "TeamCity Cloud",
+      "Hosted customers",
+      "No customer action needed [9][10]"
      ]
     ]
    },
@@ -23746,7 +25726,7 @@
      "risk": "Unknown exposure",
      "metric": "Every server listed with build",
      "src": [
-      6
+      9
      ]
     },
     {
@@ -23760,7 +25740,7 @@
      "src": [
       1,
       2,
-      6
+      9
      ]
     },
     {
@@ -23778,15 +25758,16 @@
     },
     {
      "priority": "P1",
-     "a": "Search teamcity-server.log for warnings about a different authorization token; treat hits as compromise",
+     "a": "Search teamcity-server.log (and rotated files) for a mismatched, non-empty agent authorization token; treat each hit as a lead and investigate",
      "owner": "SOC lead",
      "when": "within 24 h",
      "invest": "hours",
      "risk": "Undetected impersonation",
      "metric": "Log review recorded",
      "src": [
-      1,
-      2
+      2,
+      8,
+      9
      ]
     },
     {
@@ -23801,14 +25782,26 @@
       3,
       4
      ]
+    },
+    {
+     "priority": "P2",
+     "a": "Confirm CVE-2026-136858-patch is listed under Administration > Plugins on any server patched without an upgrade, then schedule the upgrade",
+     "owner": "Platform engineering lead",
+     "when": "within 72 h",
+     "invest": "hours",
+     "risk": "False sense of patching",
+     "metric": "Plugin or fixed version verified per server",
+     "src": [
+      3,
+      8
+     ]
     }
    ],
    "iocs": [],
    "gaps": [
-    "JetBrains' advisory and the NVD record could not be opened; JetBrains statements come through news reports. [1][2]",
-    "No attacker, victim count or tampered build has been reported. [1][2][4]",
-    "The exact request and how agent IDs are guessed are undisclosed.",
-    "Reports differ by a day on the disclosure date (2 vs 3 Dec). [3][7]"
+    "JetBrains' advisory page could not be opened; its statements come through other publishers. [2][7]",
+    "No victim, exposure count, tampered build or network indicator has been published. [2][7][12]",
+    "The root-cause description is inferred from the patch by a third party. [8]"
    ],
    "sources": [
     {
@@ -23866,11 +25859,63 @@
      "date": "Dec 2026",
      "url": "https://www.rescana.com/post/jetbrains-teamcity-cve-2026-136858-agent-authentication-bypass-exploitation-attempts-update-now",
      "type": "Research"
+    },
+    {
+     "n": 8,
+     "title": "TeamCity build agent authentication bypass: CVE-2026-136858",
+     "pub": "Ostorlab",
+     "date": "Dec 2026",
+     "url": "https://blog.ostorlab.co/teamcity-build-agent-auth-bypass-cve-2026-136858.html",
+     "type": "Research"
+    },
+    {
+     "n": 9,
+     "title": "JetBrains TeamCity authentication bypass (CVE-2026-136858)",
+     "pub": "watchTowr",
+     "date": "4 Dec 2026",
+     "url": "https://watchtowr.com/intelligence/jetbrains-teamcity-authentication-bypass-cve-2026-136858/",
+     "type": "Research"
+    },
+    {
+     "n": 10,
+     "title": "CVE-2026-136858",
+     "pub": "Brandefense",
+     "date": "Dec 2026",
+     "url": "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-136858/",
+     "type": "Research"
+    },
+    {
+     "n": 11,
+     "title": "CISA lists exploited TeamCity agent-bypass CVE-2026-136858",
+     "pub": "ZeroHour",
+     "date": "10 Dec 2026",
+     "url": "https://zerohour.day/story/541f575e9fb013ff0b56dbfff911b8d75a053285",
+     "type": "News"
+    },
+    {
+     "n": 12,
+     "title": "TeamCity CVE-2026-136858 agent takeover",
+     "pub": "ZeroPath",
+     "date": "Dec 2026",
+     "url": "https://zeropath.com/blog/teamcity-cve-2026-136858-agent-takeover",
+     "type": "Research"
     }
    ],
    "related": {
     "q": "TeamCity"
-   }
+   },
+   "detections": [
+    {
+     "lang": "grep",
+     "title": "Mismatched agent authorization token (empty token is expected; review non-empty hits)",
+     "code": "zgrep -h \"of the existing agent, but different authorization token\" teamcity-server.log*",
+     "src": [
+      8,
+      9
+     ]
+    }
+   ],
+   "assets": "JetBrains TeamCity On-Premises servers below 2026.1.7, 2026.2.3 or 2026.3; their build agents; secrets and artifacts used by their builds. [3][9]"
   },
   {
    "id": "fortimanager-auth-bypass-147577",
