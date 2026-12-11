@@ -37,7 +37,6 @@ function finders(D,toks,or){var R=[],_cid="";
  var cn=D.cnews;if(cn){(cn.world||[]).forEach(function(w){add("Conflict news",w.h,[w.d,w.j].filter(Boolean).join(" · "),w.u||"conflicts.html",w.h,w.j||"",1)});(cn.latest||[]).forEach(function(a){add("Conflict news",a[2],[a[0],a[1]].join(" · "),a[3]||"conflicts.html",a[2],a[1],0)})}
  var sy=D.sym;if(sy&&sy.rows)sy.rows.forEach(function(r){var tl=norm(r[0]+" "+r[1]);if(!hit(tl,toks,or))return;R.push({g:"Listed stocks and ETFs",t:r[0]+" · "+r[1],m:[r[2],r[3],r[4]?"ETF":"Stock"].join(" · "),u:"https://finance.yahoo.com/quote/"+encodeURIComponent(r[0]),s:(norm(r[0])===toks[0]?8:0)+sc(norm(r[0]),norm(r[1]),toks),d:""})});
  [D.idx,D.stat].forEach(function(IX){if(!IX||!IX.rows)return;IX.rows.forEach(function(r){var lo=r._l;if(!lo){lo=r._l=[norm(r[1]),norm(r[2])]}var all=lo[0]+" \n"+lo[1];if(!hit(all,toks,or))return;R.push({g:r[0],t:r[1],m:[r[2],r[4]].filter(Boolean).join(" · "),u:safeUrl(r[3]),s:sc(lo[0],lo[1],toks),x:r[1]+" "+r[2],d:r[4]||""})})});
- var LB=D.lab;if(LB&&LB.rows){var lt=toks.filter(function(t){return LB.skip.indexOf(t)<0}),cnt=0;LB.rows.forEach(function(r){if(cnt>=300)return;var lo=r._l;if(!lo){lo=r._l=[norm(r[1]),norm(r[2])]}if(lt.length&&!hit(lo[0]+" \n"+lo[1],lt,or))return;cnt++;R.push({g:r[0],t:r[1],m:[r[2],r[4]].filter(Boolean).join(" · "),u:safeUrl(r[3]),s:lt.length?sc(lo[0],lo[1],lt):0,x:r[1]+" "+r[2],d:r[4]||""})})}
  return R}
 
 function satCard(sats){if(!sats.length)return"";var own={},cat={};sats.forEach(function(x){var p=String(x.m).split(" · ");cat[p[0]]=(cat[p[0]]||0)+1;var o=(p[1]||"").replace(/\s*\([A-Z0-9]+\)\s*$/,"")||"owner unknown";own[o]=(own[o]||0)+1});
@@ -370,13 +369,6 @@ function renderWatch(){var host=$("sx-wl");if(!host)return;var Wl=LS("argos.dl.w
  host.innerHTML='<div class="sx-tools" role="group" aria-label="Watchlist"><b class="sx-m">Watchlist</b>'+Wl.map(function(x,i){return'<span class="sx-wi"><button type="button" class="sx-chip" data-w="'+i+'">'+H(trunc(x.q,28))+'</button><span class="sx-badge" id="sx-wb'+i+'">checking…</span><button type="button" class="sx-chip" data-wx="'+i+'" aria-label="Stop watching '+H(x.q)+'">×</button></span>'}).join("")+'</div><p class="sx-m" style="margin:0 0 6px">“New” counts records dated after the day you last opened that search.</p>';
  [].forEach.call(host.querySelectorAll("[data-w]"),function(b){b.onclick=function(){var q=Wl[+b.getAttribute("data-w")].q;$("sx-q").value=q;viaNode=0;run(q)}});
  [].forEach.call(host.querySelectorAll("[data-wx]"),function(b){b.onclick=function(){Wl.splice(+b.getAttribute("data-wx"),1);LS("argos.dl.watch",Wl);renderWatch();checkWatch()}})}
-/* Machine-labeled news: when the query names a country, load that country's labeled articles (labels_all/<CC>_<n>.json, newest first, up to 12 chunks = 24,000 articles) and search them too. */
-var LABIDX=null;
-async function labRows(q){try{if(!LABIDX)LABIDX=await J("labels_all/index.json");if(!LABIDX||!LABIDX.cc)return null;var nq=" "+norm(q).replace(/["']/g," ").replace(/\s+/g," ")+" ",hits=[];
- Object.keys(LABIDX.cc).forEach(function(k){var n=norm(LABIDX.cc[k].n);if(n.length>2&&nq.indexOf(" "+n+" ")>-1)hits.push(k)});if(!hits.length)return null;hits=hits.slice(0,2);var rows=[],skip=[],total=0,got=0;
- for(var h=0;h<hits.length;h++){var info=LABIDX.cc[hits[h]],nm=norm(info.n);skip.push(nm);nm.split(" ").forEach(function(w){skip.push(w)});total+=info.rows;var ks=[];for(var c=0;c<Math.min(info.chunks,12);c++)ks.push(c);
-  var parts=await Promise.all(ks.map(function(c){return J("labels_all/"+hits[h]+"_"+c+".json")}));parts.forEach(function(p){if(p)p.forEach(function(x){rows.push(["Machine-labeled news ("+info.n+")",x[1],String(x[4]).replace(/_/g," ")+" · tone "+(x[5]>0?"+":"")+x[5]+" · "+x[3],"https://"+x[2],x[0]]);got++})})}
- return{rows:rows,skip:skip,total:total,got:got}}catch(e){return null}}
 async function quickNew(it){var cl=classify(it.q),toks=tokens(it.q);if(cl.kind==="domain"||cl.kind==="ip"||cl.kind==="hash"||cl.kind==="cve")toks=[cl.v.toLowerCase()];
  var need={news:"news_data.json",stories:"stories.json",alerts:"alerts.json",rss:"cyber_rss.json",legal:"legal_items.json",feeds:"threat_feeds.json",pre:"precursors.json",cnews:"conflict_news.json",cr:"country_risk.json",idx:"search_index.json",stat:"search_static.json",kev:"kev.json"};
  var keys=Object.keys(need),vals=await Promise.all(keys.map(function(k){return J(need[k])})),D={};keys.forEach(function(k,i){D[k]=vals[i]});
@@ -394,7 +386,7 @@ async function run(q){q=q.trim();if(!q)return;var my=++busy;if(viaNode===1){if(C
  var need={news:"news_data.json",stories:"stories.json",alerts:"alerts.json",rss:"cyber_rss.json",legal:"legal_items.json",feeds:"threat_feeds.json",pre:"precursors.json",cnews:"conflict_news.json"};
  var isId=cl.kind!=="text";if(!isId||cl.kind==="cve")need.kev="kev.json";if(cl.kind==="ip"||cl.kind==="domain"||cl.kind==="hash")need.ioc="ioc_index.json";
  need.al="actor_links.json";need.cr="country_risk.json";need.idx="search_index.json";need.llm="llm_news.json";need.stat="search_static.json";if(cl.kind==="text"){need.hs="hotsheets.json";if(toks.join(" ").length<=40)need.sym="symbols.json"}
- var keys=Object.keys(need),vals=await Promise.all(keys.map(function(k){return J(need[k])}));var D={};keys.forEach(function(k,i){D[k]=vals[i]});if(cl.kind==="text")D.lab=await labRows(q);
+ var keys=Object.keys(need),vals=await Promise.all(keys.map(function(k){return J(need[k])}));var D={};keys.forEach(function(k,i){D[k]=vals[i]});
  var api=null;if(cl.kind==="ip"||cl.kind==="domain"||cl.kind==="hash"){try{var r=await fetch("/api/ioc?q="+encodeURIComponent(cl.v),{cache:"no-store"});if(r.ok){var d=await r.json();if(d&&Array.isArray(d.hits))api=d}}catch(e){}}
  if(my!==busy)return;D._llm=D.llm;alIdx(D.al);
  var cards="",c=cl.kind==="text"?countryHit(q,D.cr):null;

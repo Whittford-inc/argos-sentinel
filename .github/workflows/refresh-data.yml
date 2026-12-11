@@ -55,7 +55,7 @@ jobs:
         run: |
           mkdir _site
           cp -t _site *.html *.js *.css *.json *.ico 2>/dev/null || true
-          for d in layers relations_by_country docs exchange_lists labels_data labels_all vendor country_news; do
+          for d in layers relations_by_country docs exchange_lists vendor country_news; do
             [ -d "$d" ] && cp -r "$d" _site/ || true
           done
           touch _site/.nojekyll

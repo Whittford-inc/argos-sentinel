@@ -2,6 +2,1336 @@
  "updated": "2026-12-11",
  "stories": [
   {
+   "id": "n-able-n-central-exploited-chains-2026-12",
+   "title": "N-able N-central: root takeover of MSP management servers exploited since November, and a new hotfix closes nine more flaws with exploit code public",
+   "status": "Developing",
+   "severity": "Critical",
+   "topic": "Remote management / MSP supply chain",
+   "started": "2026-11-08",
+   "updated": "2026-12-11",
+   "takeaways": [
+    "N-central servers with the Legacy API enabled were taken over without a login from 12 November; the first campaign put a cryptocurrency miner on at least 21 live servers. [7][9]",
+    "The entry point is CVE-2026-90436 in the end-of-life Apache Axis 1.x library, which CISA added to its Known Exploited Vulnerabilities catalog on 18 November. [11][12]",
+    "N-able's current release is 2026.4 Hotfix 5 (build 2026.4.1.57), which fixes nine further CVEs; on-premises customers must install it themselves. [1]",
+    "A researcher published four attack chains and proof-of-concept code against eight of those nine on 9 December; no source opened reports them being exploited. [3][4]",
+    "Patching does not remove an intruder: later operators went after keys, tokens and passwords, so exposed servers need a compromise check and credential rotation. [8]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping: SOAP request to the Legacy API."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1068",
+     "label": "Exploitation for Privilege Escalation",
+     "note": "Argos mapping: service account to root."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1543.002",
+     "label": "Systemd Service",
+     "note": "Argos mapping: miner persistence units."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1053.003",
+     "label": "Cron",
+     "note": "Argos mapping: crontab persistence."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1496",
+     "label": "Resource Hijacking",
+     "note": "Argos mapping: Monero mining."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1552",
+     "label": "Unsecured Credentials",
+     "note": "Argos mapping: harvesting secrets from environment variables."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1072",
+     "label": "Software Deployment Tools",
+     "note": "Argos mapping of the downstream risk; no source reports it observed."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-11-06",
+     "t": "Apache discloses the Axis flaw",
+     "x": "CVE-2026-90436, critical, with no fixed 1.x release planned. [11]",
+     "s": [
+      11
+     ]
+    },
+    {
+     "d": "2026-11-08",
+     "t": "Able2Shell published",
+     "x": "A researcher releases 33 alleged N-central flaws with exploit code. [6][13]",
+     "s": [
+      6,
+      13
+     ]
+    },
+    {
+     "d": "2026-11-09",
+     "t": "Hosted N-central taken offline",
+     "x": "N-able also tells on-premises customers to shut servers down. [6][13]",
+     "s": [
+      6,
+      13
+     ]
+    },
+    {
+     "d": "2026-11-10",
+     "t": "Hotfix 2",
+     "x": "Build 2026.4.1.26 fixes seven CVEs and hosted service returns. [5][6]",
+     "s": [
+      5,
+      6
+     ]
+    },
+    {
+     "d": "2026-11-12",
+     "t": "4EverAble2Shell exploited within hours",
+     "x": "First checks at 08:30 UTC, miner delivery at 09:16 UTC, 21 live servers mining by 12:50 UTC. [7]",
+     "s": [
+      7
+     ]
+    },
+    {
+     "d": "2026-11-13",
+     "t": "N-able publishes network indicators",
+     "x": "Rapid7 records the vendor reporting exploitation that day. [6][10]",
+     "s": [
+      6,
+      10
+     ]
+    },
+    {
+     "d": "2026-11-16",
+     "t": "Hotfix 3",
+     "x": "Build 2026.4.1.39 fixes 17 more CVEs and permanently blocks the legacy APIs. [5][6]",
+     "s": [
+      5,
+      6
+     ]
+    },
+    {
+     "d": "2026-11-18",
+     "t": "CISA KEV listing",
+     "x": "CVE-2026-90436 added under Apache Axis, federal due date 21 November. [12]",
+     "s": [
+      12
+     ]
+    },
+    {
+     "d": "2026-11-21",
+     "t": "Hotfix 4",
+     "x": "Build 2026.4.1.40 updates Java and restores remote control and Intune. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Rapid7 discloses CVE-2026-125958",
+     "x": "Root code execution through unsigned upgrade packages, then without a listed fix. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Attacks still arriving",
+     "x": "Last day in Huntback's three-week record of new operators against its decoys. [8]",
+     "s": [
+      8
+     ]
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Hotfix 5",
+     "x": "Build 2026.4.1.57 fixes CVE-2026-125958 and eight further CVEs. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "One Port to Root Them All",
+     "x": "RavenAI publishes four chains against builds fixed by Hotfix 5. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Argos story opened",
+     "x": "No exploitation of the Hotfix 5 CVEs is reported in the sources opened. [1][3]",
+     "s": [
+      1,
+      3
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "N-central is N-able's remote monitoring and management platform, built for managed service providers and IT teams. [6]",
+      "Between 8 November and 9 December it went through three waves of public exploit code: a 33-flaw release, a second chain that worked against the newest patch of the day, and a further set of four chains this week. [6][7][3]",
+      "The second wave was used against real servers. Huntback found 21 production servers mining Monero on 12 November, 19 of them already on Hotfix 2. [7]",
+      "The server controls the machines it manages, and Huntback advises reviewing what was pushed to managed devices after any sign of compromise. [8]",
+      "Argos view: the miner is the least serious thing that can be done with root on a management server. Treat this as a supply-chain exposure for every client or business unit behind an affected instance, including financial firms and utilities that outsource IT operations to a provider running N-central."
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "The exploited entry point is not N-able's own code. Apache Axis 1.x, a SOAP engine that is end-of-life, loads a class named inside an incoming SOAP fault, and when a text value is also supplied it creates an object of that class before checking what it is. [11]",
+      "Authentication handlers on a service do not help, because the fault is parsed before they run. [11]",
+      "Apache lists every version through 1.4 as affected, does not expect to release a fixed 1.x version, and recommends moving to another SOAP engine or building with the published commit. [11]",
+      "In N-central the vulnerable library sits behind the Legacy API, which N-able says is off by default. [10][14]",
+      "The public chain then turns the service account into root through a separate N-central weakness involving a privileged file-ownership helper and a symbolic link. [9][14]",
+      "That second step has no CVE; Previdian tracks it as VULN-2026-0009. This is reported by two outlets drawing on Previdian. [9][14]",
+      "Rapid7 words the link carefully: it says the exploitation N-able reported on 13 November strongly correlates with CVE-2026-90436, which is short of a vendor confirmation that they are the same. [10]"
+     ]
+    },
+    {
+     "h": "Affected versions and preconditions",
+     "p": [
+      "Unauthenticated takeover through 4EverAble2Shell requires an on-premises server with the Legacy API enabled and reachable; N-able said hosted environments were not vulnerable to that issue. [6][14]",
+      "Hotfix 3 (2026.4.1.39) removed the Legacy API option. [5][8]",
+      "The nine CVEs in Hotfix 5 affect every release before 2026.4.1 HF5. [1][15]",
+      "Hotfix 5 can be applied directly from 2025.4, 2026.1 through 2026.3.1 and 2026.4 builds; older versions must first move to one of those. [1]",
+      "N-able upgrades hosted servers itself. On-premises customers upgrade their own, and anyone not already on Hotfix 4 must also update Agents and Probes. [1]"
+     ]
+    },
+    {
+     "h": "The attack chain observed",
+     "p": [
+      "1. Reconnaissance and check: the first operator tested the decoy at 08:30 UTC on 12 November, under five hours after the proof of concept appeared at 03:58. [7]",
+      "2. Initial access (T1190): a POST to /dms/services/ServerUI carrying a SOAP fault that names a Java class; the public exploit uses jline.internal.TerminalLineSettings. [7][8]",
+      "3. Privilege escalation (T1068): the nable service account rewrites a root-run script and calls it to execute as root. [9][7]",
+      "4. Payload (T1496): a shell script from 157.20.241[.]16 installs the XMRig miner on about half the processor cores. [9]",
+      "5. Persistence (T1543.002, T1053.003): a systemd unit named xvd.service and cron entries. [7]",
+      "6. Follow-on operators: between 12 November and 2 December Huntback logged seven edited versions of the root script, further miners, a remote-control implant on 24 November, searches for secrets and graphics cards, and host surveys. [8]",
+      "Huntback's decoys record commands without running them, so the later activity shows what was attempted and not what succeeded on real servers. [8]",
+      "A second miner seen on 27 November installs itself as java_update.service, described as a Java runtime update scheduler, to look routine. [8]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "The 21 mining servers were in the United States, Canada, South Africa, the United Kingdom, Germany, France and Sweden. [9][14]",
+      "The count comes from Huntback matching mining worker names to servers showing N-central pages; no other source opened has verified it independently, and Huntback has not published the addresses. [5][7]",
+      "The first operator's mining pool no longer lists N-central servers, which does not show that those servers were cleaned. [8]",
+      "No source opened gives a count of internet-exposed N-central servers, the number with the Legacy API on, or any downstream client affected."
+     ]
+    },
+    {
+     "h": "The December flaws",
+     "p": [
+      "Hotfix 5 fixes CVE-2026-125958 (root through an unsigned upgrade package), CVE-2026-148703 (SQL injection), 148704 (root command injection), 148705 (expression injection), 148706 (unsafe class loading), 148707 (code injection in custom branding), 148708 (missing authorization) and 148709 and 148710 (cross-site scripting). [1]",
+      "RavenAI's four chains run from a clicked link by a technician to root; from any signed-in account, including a dashboard-only role, to root; from a view-only or roleless account to the service account; and from no account at all to the service account, provided a product administrator later opens an ordinary page. [3]",
+      "The write-up on the unauthenticated chain notes that it also relies on previously disclosed issues in an agent-facing service. [3]",
+      "CVE-2026-148708 lets a low-privileged user read and change outbound mail relay settings and read automation policies belonging to other customers. [15][3]",
+      "Separately, Rapid7 showed that CVE-2026-125958 completes a chain with two September authentication flaws, CVE-2026-86206 and CVE-2026-86207, to give unauthenticated root on builds that still carry them; it published a proof of concept against version 2026.3.1.10. [4]",
+      "CISA's assessment attached to CVE-2026-148703 records exploitation as none and the technical impact as total. [16]"
+     ]
+    },
+    {
+     "h": "Actor",
+     "p": [
+      "No source opened names a threat group. [5]",
+      "The first campaign was financially motivated mining from a single address; later activity came from many addresses with different goals, including Tor and shared proxy services. [7][8]",
+      "Argos view: this reads as several unrelated opportunists reusing public code, with moderate confidence. It does not rule out a quieter actor using the same entry point."
+     ]
+    },
+    {
+     "h": "Indicators",
+     "p": [
+      "Network: 157.20.241[.]16 (ports 8080 and 19202 to 19418), 139.99.69[.]109:10128 and 79.76.51[.]56:39100. [7][9]",
+      "Huntress says the indicators it republished came from reading the code and that it had not seen them in its partners' environments. [6]",
+      "Hosts: xvd.service, java_update.service, hidden folders /tmp/.xvd, /var/tmp/.xvd, /tmp/.ju, /tmp/.jc and /var/tmp/.w27. [7][8]",
+      "Huntback lists about twenty further source addresses and several file hashes, some of them shared or Tor exits; take the full list from its post and do not block shared addresses blindly. [8]",
+      "N-able's indicators apply to servers where the Legacy API had not been disabled, and their absence does not show a server is clean. [10]"
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "Web logs from 12 November: POSTs to /dms/services/ServerUI or /dms;/services/ServerUI from addresses that are not agents, especially bodies containing exceptionName. [8]",
+      "Check whether /var/opt/n-central/flag/flag_default.json is a symbolic link instead of a regular file, and look for serverchild-, drused or pwned names under /var/opt/n-central/tmp/. [8]",
+      "Search sudo logs for nable_wrapper.pl calling setLDFileOwner or serverControl noop, and check that 404.jsp still holds an error page. [8]",
+      "For the original November chains, Huntress adds POSTs to /dms2/services2/ServerMMS2 containing RemoteExecutionTaskSubmit with sessionID -1, and on managed Windows devices, encoded PowerShell running as SYSTEM under the N-able agent. [6]",
+      "For the December flaws, no source publishes indicators. Argos suggests, from the described exploit steps, looking for unexpected JSP files in the web root, non-numeric UI port values, new administrator accounts and changed mail relay settings. [3]"
+     ]
+    },
+    {
+     "h": "Mitigation, and what the fix does not cover",
+     "p": [
+      "Move on-premises servers to 2026.4.1.57 now, and confirm Agents and Probes are current. [1]",
+      "A patched server does not clear a compromised one. Where any check hits, Huntback advises isolating, rebuilding from a clean install, rotating every credential and integration token, and reviewing what was pushed to managed devices since 12 November. [8]",
+      "Huntress advises rotating credentials and API keys held in automation policies on servers that were exposed before patching, enforcing multi-factor sign-in, and not trusting Take Control audit records from an unpatched server. [6]",
+      "Keep the management interface off the open internet. [8]",
+      "Review who holds technician, reporting, branding and configuration-profile rights; the December chains show that limited roles did not contain an attacker on vulnerable builds. [3]",
+      "The Axis library problem is wider than N-central: Rapid7 reports the same CVE exploited against Atlassian Confluence Data Center, fixed there in 9.2.28 and 10.x releases. [10][17]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "US federal civilian agencies were given until 21 November to apply fixes or mitigations for CVE-2026-90436. [12]",
+      "Argos view: regulated firms should ask each managed service provider in writing whether it runs N-central, which build, whether the Legacy API was ever enabled, and what the compromise checks showed. A provider's compromise can be a reportable third-party incident under the firm's own rules even where the firm runs no N-able software itself.",
+      "Argos view: operational-technology teams should check whether an integrator or service provider manages plant-adjacent Windows hosts with an N-central agent."
+     ]
+    },
+    {
+     "h": "Competing accounts",
+     "p": [
+      "On 12 November N-able said it had seen no signs of compromise from the new flaws, while Huntback reported live servers mining the same day. [14]",
+      "On 13 November the vendor was reported by Rapid7 as having reported exploitation. [10]",
+      "Huntress said it had not observed exploitation in its partners' environments. [6]",
+      "The researcher argued to BleepingComputer that releasing the work leaves the vendor to decide what to fix, and criticised the pace of patching. [14]",
+      "Rapid7 says it first contacted N-able about its chain on 27 August and that the vendor asked in October for an extension to 27 November. [4]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "Whether any Hotfix 5 flaw has been used against a real server. [1][3]",
+      "How many servers were compromised beyond the 21 counted on one day, and whether stolen secrets have been used. [7][8]",
+      "Whether any attacker moved from an N-central server to managed customer devices; no source opened reports it.",
+      "N-able's own advisory pages for the individual CVEs and its live status page were not opened for this story.",
+      "The assessment would rise further on a confirmed downstream intrusion or ransomware deployment through N-central, and would fall if N-able and independent responders showed the exposed population was small and has been rebuilt."
+     ]
+    },
+    {
+     "h": "Argos assessment",
+     "p": [
+      "Severity Critical, status Developing. Confidence: high that unauthenticated root takeover was exploited on servers with the Legacy API enabled; moderate that the scale was limited to opportunistic activity; low on any downstream effect.",
+      "Critical rests on three things: a catalog-listed unauthenticated entry point, a management server with reach into other organisations, and evidence that later intruders hunted for credentials. It applies most to on-premises servers that had the Legacy API on; a hosted, current instance is in a much better position.",
+      "Outlook, 7 to 30 days: Argos expects attempts against the December flaws on unpatched servers because working code is public, although most need an account or an administrator's action. Scanning for the Axis flaw is likely to continue. Watch for a KEV addition for any N-central CVE from Hotfix 5, and for incident reports naming a managed service provider."
+     ]
+    }
+   ],
+   "table": {
+    "title": "N-central 2026.4 hotfixes since the November disclosures",
+    "head": [
+     "Release",
+     "Build",
+     "Date",
+     "What it addressed"
+    ],
+    "rows": [
+     [
+      "Hotfix 2",
+      "2026.4.1.26",
+      "10 Nov",
+      "Seven CVEs from Able2Shell [5]"
+     ],
+     [
+      "Hotfix 3",
+      "2026.4.1.39",
+      "16 Nov",
+      "17 CVEs; legacy APIs blocked [5]"
+     ],
+     [
+      "Hotfix 4",
+      "2026.4.1.40",
+      "21 Nov",
+      "Java CVE; remote control and Intune restored [2]"
+     ],
+     [
+      "Hotfix 5",
+      "2026.4.1.57",
+      "7 Dec",
+      "Nine CVEs [1]"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Upgrade every on-premises N-central server to 2026.4.1.57 and bring Agents and Probes current",
+     "owner": "Infrastructure lead",
+     "when": "within 24 h",
+     "invest": "hours",
+     "risk": "Known flaws with public exploit code",
+     "metric": "Build 2026.4.1.57 or later on every server",
+     "src": [
+      1
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Run the ServerUI log, symlink, systemd, cron and hidden-folder checks on any server that had the Legacy API enabled since 12 November",
+     "owner": "SOC lead",
+     "when": "within 24 h",
+     "invest": "hours",
+     "risk": "Undetected root compromise",
+     "metric": "Check result recorded per server",
+     "src": [
+      7,
+      8
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "On any hit, isolate, rebuild from clean media, rotate all credentials and tokens, and review pushes to managed devices",
+     "owner": "Incident lead",
+     "when": "on finding",
+     "invest": "high",
+     "risk": "Persistence and downstream access",
+     "metric": "Rebuilt server and rotation log signed off",
+     "src": [
+      8
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Remove public internet access to the management interface and confirm the legacy API is unavailable",
+     "owner": "Network lead",
+     "when": "within 48 h",
+     "invest": "low",
+     "risk": "Unauthenticated access",
+     "metric": "External reachability test fails",
+     "src": [
+      6,
+      8
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Ask each managed service provider whether it runs N-central, its build and its compromise-check results",
+     "owner": "Third-party risk lead",
+     "when": "within 5 days",
+     "invest": "low",
+     "risk": "Unknown supplier exposure",
+     "metric": "Written answer from every IT provider",
+     "src": [
+      8
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Review technician, branding, reporting and configuration-profile roles and remove unneeded accounts",
+     "owner": "Platform owner",
+     "when": "within 7 days",
+     "invest": "low",
+     "risk": "Low-privilege escalation",
+     "metric": "Role review recorded",
+     "src": [
+      3,
+      6
+     ]
+    }
+   ],
+   "iocs": [
+    {
+     "type": "ip",
+     "value": "157.20.241[.]16",
+     "confidence": "high (vendor, Huntback)",
+     "source": "Huntback; N-able indicators as reported"
+    },
+    {
+     "type": "ip",
+     "value": "139.99.69[.]109",
+     "confidence": "high (mining pool)",
+     "source": "Huntback; Rapid7"
+    },
+    {
+     "type": "ip",
+     "value": "79.76.51[.]56",
+     "confidence": "high (fallback pool)",
+     "source": "Huntback; Rapid7"
+    },
+    {
+     "type": "sha256",
+     "value": "fc4c01fd11bc301cf312830460cfdccc3af9dcfe50c910b86d6a1117bc76c747",
+     "confidence": "medium (public root script)",
+     "source": "Huntback"
+    },
+    {
+     "type": "sha256",
+     "value": "0c748b9e8bc6b5b4fe989df67655f3301d28ef81617b9cbe8e0f6a19d4f9b657",
+     "confidence": "single source (java_update miner)",
+     "source": "Huntback"
+    }
+   ],
+   "detections": [
+    {
+     "lang": "kql",
+     "title": "Requests to the N-central legacy SOAP endpoint (needs validation; adapt table and field names)",
+     "code": "CommonSecurityLog\n| where TimeGenerated >= datetime(2026-11-12)\n| where RequestMethod == \"POST\"\n| where RequestURL has \"/dms/services/ServerUI\" or RequestURL has \"/dms;/services/ServerUI\"\n| summarize hits=count(), first=min(TimeGenerated), last=max(TimeGenerated) by SourceIP, DestinationHostName",
+     "src": [
+      7,
+      8
+     ]
+    }
+   ],
+   "families": [
+    "XMRig"
+   ],
+   "assets": "On-premises and hosted N-central servers, their Agents and Probes, credentials in automation policies, and every managed endpoint behind them.",
+   "gaps": [
+    "No exploitation of the nine Hotfix 5 CVEs is reported. [1][3]",
+    "No exposure count or downstream victim is published in the sources opened.",
+    "The privilege-escalation step used in the November attacks has no CVE. [9]",
+    "N-able's per-CVE advisories were not opened."
+   ],
+   "related": {
+    "q": "N-central"
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "N-central 2026.4 HF5 release notes",
+     "pub": "N-able",
+     "date": "7 Dec 2026 (updated 9 Dec)",
+     "url": "https://status.n-able.com/2026/12/07/n-central-2026-4-hf5-release-notes/",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 2,
+     "title": "N-central 2026.4 HF4 release notes",
+     "pub": "N-able",
+     "date": "21 Nov 2026",
+     "url": "https://status.n-able.com/2026/11/21/n-central-2026-4-hf4-release-notes/",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 3,
+     "title": "One port to root them all",
+     "pub": "RavenAI",
+     "date": "9 Dec 2026",
+     "url": "https://ravenai.sh/blog/one-port-to-root-them-all",
+     "type": "Original research"
+    },
+    {
+     "n": 4,
+     "title": "CVE-2026-125958: N-able N-central privilege escalation via unsigned upgrade packages",
+     "pub": "Rapid7",
+     "date": "30 Nov 2026 (updated)",
+     "url": "https://www.rapid7.com/blog/post/ve-cve-2026-125958-n-able-n-central-privilege-escalation-via-unsigned-upgrade-packages/",
+     "type": "Original research"
+    },
+    {
+     "n": 5,
+     "title": "Able2Shell FAQ: N-able N-central zero-days and hotfixes",
+     "pub": "Tenable",
+     "date": "19 Nov 2026",
+     "url": "https://www.tenable.com/blog/able2shell-frequently-asked-questions-for-reported-n-able-n-central-zero-day-vulnerabilities",
+     "type": "Research"
+    },
+    {
+     "n": 6,
+     "title": "N-able disables cloud services following disclosure of Able2Shell exploit chains",
+     "pub": "Huntress",
+     "date": "9 Nov 2026 (updated)",
+     "url": "https://huntress.com/blog/n-able-disables-cloud-services-following-disclosure-of-able2shell-exploit-chains",
+     "type": "Research"
+    },
+    {
+     "n": 7,
+     "title": "4EverAble2Shell is already mining Monero on live N-central servers",
+     "pub": "Huntback",
+     "date": "12 Nov 2026",
+     "url": "https://huntback.io/blog/ncentral-4everable2shell-miners-on-live-servers",
+     "type": "Original research"
+    },
+    {
+     "n": 8,
+     "title": "4EverAble2Shell three weeks on",
+     "pub": "Huntback",
+     "date": "4 Dec 2026",
+     "url": "https://huntback.io/blog/ncentral-4everable2shell-three-weeks-on",
+     "type": "Original research"
+    },
+    {
+     "n": 9,
+     "title": "Hackers exploit N-central flaws to infect 21 servers, including 19 running Hotfix 2",
+     "pub": "The Hacker News",
+     "date": "13 Nov 2026",
+     "url": "https://thehackernews.com/2026/11/hackers-exploit-n-central-flaws-to.html",
+     "type": "News"
+    },
+    {
+     "n": 10,
+     "title": "Rapid7 detected exploitation of CVE-2026-90436; N-able N-central also exploited",
+     "pub": "Rapid7",
+     "date": "16 Nov 2026 (updated 19 Nov)",
+     "url": "https://www.rapid7.com/blog/post/etr-rapid7-detected-exploitation-of-cve-2026-90436-against-atlassian-confluence-data-center-n-able-n-central-also-exploited/",
+     "type": "Research"
+    },
+    {
+     "n": 11,
+     "title": "CVE-2026-90436: Apache Axis 1.x unauthenticated remote class instantiation",
+     "pub": "Apache (oss-security)",
+     "date": "6 Nov 2026",
+     "url": "https://www.openwall.com/lists/oss-security/2026/11/06/12",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 12,
+     "title": "CISA warns of 4 exploited flaws linked to Apache Axis and others",
+     "pub": "The Hacker News",
+     "date": "19 Nov 2026",
+     "url": "https://thehackernews.com/2026/11/cisa-warns-of-4-exploited-flaws-linked.html",
+     "type": "News"
+    },
+    {
+     "n": 13,
+     "title": "N-able N-central gets emergency fix two days after 33 exploits published",
+     "pub": "CSO Online",
+     "date": "10 Nov 2026",
+     "url": "https://www.csoonline.com/article/4247028/n-able-n-central-gets-emergency-fix-two-days-after-33-exploits-published.html",
+     "type": "News"
+    },
+    {
+     "n": 14,
+     "title": "New N-able 4EverAble2Shell zero-day exploited hours after PoC released",
+     "pub": "BleepingComputer",
+     "date": "12 Nov 2026",
+     "url": "https://www.bleepingcomputer.com/news/security/new-n-able-4everable2shell-zero-day-exploited-hours-after-poc-released/",
+     "type": "News"
+    },
+    {
+     "n": 15,
+     "title": "CVE-2026-148708: missing authorization in N-able N-central before 2026.4.1 HF5",
+     "pub": "ZeroHour",
+     "date": "9 Dec 2026",
+     "url": "https://zerohour.day/cves/CVE-2026-148708",
+     "type": "Aggregator"
+    },
+    {
+     "n": 16,
+     "title": "CVE-2026-148703 record",
+     "pub": "OpenCVE",
+     "date": "9 Dec 2026",
+     "url": "https://app.opencve.io/cve/CVE-2026-148703",
+     "type": "Database"
+    },
+    {
+     "n": 17,
+     "title": "Confluence Data Center RCE (CVE-2026-90436)",
+     "pub": "SecurityOnline",
+     "date": "Nov 2026",
+     "url": "https://securityonline.info/confluence-data-center-rce-cve-2026-90436/",
+     "type": "News"
+    }
+   ]
+  },
+  {
+   "id": "cirrus-link-ignition-mqtt-database-129747",
+   "title": "Ignition gateways: Cirrus Link MQTT modules expose a database with no password, allowing code execution and silent loss of alarm records",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Industrial control systems",
+   "started": "2026-09-04",
+   "updated": "2026-12-11",
+   "takeaways": [
+    "Several Cirrus Link MQTT modules for Inductive Automation Ignition start an embedded database that accepts network connections and has an administrator account with an empty password. [1][2]",
+    "Anyone who can reach the port can run code inside the Ignition Gateway process, with no Ignition account. [1][2]",
+    "A second, built-in password lets an attacker shut the database down, after which alarm persistence or store-and-forward stops without a gateway log entry. [1][2]",
+    "Fixed modules are 4.0.37 for Ignition 8.1 and 5.0.5 for Ignition 8.3; the 3.4.x branch for Ignition 7.9 gets no fix. [1][2]",
+    "Neither the vendor nor CISA reports exploitation or public exploit code as of 10 December. [1][2]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping: reachable database service."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1078.001",
+     "label": "Default Accounts",
+     "note": "Argos mapping: empty and built-in passwords."
+    },
+    {
+     "name": "MITRE ATT&CK for ICS",
+     "id": "T0815",
+     "label": "Denial of View",
+     "note": "Argos mapping: alarm records stop being kept."
+    },
+    {
+     "name": "MITRE ATT&CK for ICS",
+     "id": "T0832",
+     "label": "Manipulation of View",
+     "note": "Argos mapping: stored history can be altered."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-09-04",
+     "t": "Report received",
+     "x": "Cirrus Link receives the report. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
+     "d": "2026-10-07",
+     "t": "Fixed modules released",
+     "x": "4.0.37 and 5.0.5, two months before the advisory. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Advisories published",
+     "x": "Cirrus Link CLS-SA-2026-002 and CISA ICSA-26-344-01. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Argos story opened",
+     "x": "No exploitation reported in the sources opened. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "On 10 December CISA and Cirrus Link published advisories on two flaws in Cirrus Link's MQTT modules, which are add-ons for the Inductive Automation Ignition industrial platform. [1][2]",
+      "The affected modules are MQTT Engine, MQTT Transmission and the AWS, Azure and Google Cloud Injectors. [1][2]",
+      "CISA lists the energy sector and worldwide deployment for the advisory. [1]",
+      "Argos view: an Ignition Gateway often sits between plant equipment and business systems, so code execution on it is a foothold in the middle of an operational network. The quieter second flaw matters to operators too, because a plant can lose its alarm journal without being told."
+     ]
+    },
+    {
+     "h": "Root cause",
+     "p": [
+      "Each affected module starts an embedded H2 database server that accepts connections from other hosts, not only from the gateway itself. [2][5]",
+      "CVE-2026-129747: the database account is an administrator with an empty password, so a caller can run arbitrary SQL and, through those rights, arbitrary Java code inside the Ignition Gateway process with that process's privileges. [1][2]",
+      "CVE-2026-134908: the server's management password is built into the software and is the same on every installation; it can be used to shut the server down, and storage does not recover until the gateway restarts. [1][2]",
+      "MQTT Distributor, MQTT Recorder and the IBM Cloud Injector do not start the database in any version. [4]"
+     ]
+    },
+    {
+     "h": "Affected versions and preconditions",
+     "p": [
+      "MQTT Engine 4.0.23 to 4.0.36 and 5.0.0 to 5.0.4 expose the alarm database by default when alarm events are enabled. [2][3]",
+      "MQTT Transmission and the three Injectors in 4.x before 4.0.37 and 5.0.0 to 5.0.4 are exposed only when a disk-backed history store is configured. [2][3]",
+      "MQTT Transmission 3.4.6 to 3.4.12 on Ignition 7.9 is affected by the empty password, is end of life and will not be fixed. [1][2][3]",
+      "Default ports run from 9092 to 9098: MQTT Engine on 9098, MQTT Transmission on 9093 and the Injectors on 9094 to 9096, with 9092 used by builds before 4.0.22 and by 3.4.x. [4][5]",
+      "The attacker needs network reach to the database port and nothing else. [4]"
+     ]
+    },
+    {
+     "h": "Attack path",
+     "p": [
+      "1. Find a gateway whose database port answers from the attacker's network (T1190). [4][5]",
+      "2. Connect as the administrator with an empty password (T1078.001). [1]",
+      "3. Read or alter stored alarm and history data, or run Java code in the gateway process. [1][2]",
+      "4. Alternatively, use the built-in management password to stop the database, which removes alarm persistence or buffering until restart. [1][2]",
+      "This path is taken from the advisories' description; no source reports it being carried out. [1][2]"
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "No source publishes indicators of compromise or signatures. [3][5]",
+      "Test which hosts can reach ports 9092 to 9098 on each gateway from the corporate network, vendor remote access, remote sites and the internet. [5]",
+      "Cirrus Link asks operators to treat alarm or history storage stopping without a gateway error as a possible sign of attack, so review alarm journals and buffered history for gaps. [2][5]",
+      "Review network and host records for unexpected database connections. [4]",
+      "Argos suggests also checking the gateway's service account for unexpected child processes or new files, since code runs inside that process."
+     ]
+    },
+    {
+     "h": "Mitigation, and what it does not cover",
+     "p": [
+      "Upgrade to 4.0.37 or 5.0.5; the fixes bind the databases to the local host, replace the empty password with a per-installation secret and randomise the management password. [2]",
+      "Until then, block the database ports from every host except the gateway, or add -Dh2.bindAddress=localhost to data/ignition.conf and restart the service. [2]",
+      "The vendor validated the bind setting only on Ignition 8.1 and 8.3. [2]",
+      "Neither workaround removes the weak passwords, so local users and processes can still use them. [3][5]",
+      "Back up first, keep each .h2db.secret file with its database, and do not roll back: older modules delete upgraded databases. [2][3]",
+      "External tools that connected remotely or with the empty password will stop working after the upgrade. [2]",
+      "A corrupt database now refuses to start rather than resetting itself, which is worth adding to operating procedures. [2]"
+     ]
+    },
+    {
+     "h": "Where the accounts differ",
+     "p": [
+      "CISA's machine-readable advisory scores both flaws 9.8, while the vendor scores the shutdown flaw 7.5. [1][2]",
+      "CISA's summary line says the flaws could allow a denial of service, although its own description of CVE-2026-129747 includes arbitrary code execution. [1]",
+      "Argos reads the detailed description and the vendor advisory as the better guide: treat this as code execution, not only an availability problem."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos view: utilities and industrial operators should treat this as an asset-inventory question first. The module version, not the Ignition version alone, decides exposure, and integrators may have installed these modules without the site recording them.",
+      "Argos view: loss of alarm history can matter for incident reconstruction and for any regulatory duty to keep operational records; confirm with compliance teams which gateways feed such records.",
+      "Fixed modules have been available since 7 October, so sites that update modules routinely may already be covered. [4]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "The number of exposed gateways is not published in any source opened.",
+      "No exploitation or public exploit code is reported. [1][2]",
+      "No actor is linked to these flaws. [1]",
+      "The assessment would rise to Critical on a KEV listing, public exploit code, or evidence of internet-exposed database ports at scale; it would fall if most sites prove to be on fixed modules."
+     ]
+    },
+    {
+     "h": "Argos assessment",
+     "p": [
+      "Severity High, status Developing. Confidence: high on the flaws and fixes, which the vendor and CISA both describe; low on real-world exposure.",
+      "High rather than Critical because the attacker needs a network path to a database port that should not leave the plant network, and no exploitation is reported. Where that path exists from business or internet networks, treat it as urgent.",
+      "Outlook, 7 to 30 days: Argos expects exploit code to be easy to produce, since the weakness is an empty password on a standard database. Opportunistic probing of ports 9092 to 9098 is plausible if code appears."
+     ]
+    }
+   ],
+   "table": {
+    "title": "Default embedded-database ports",
+    "head": [
+     "Module",
+     "Port",
+     "Exposed when"
+    ],
+    "rows": [
+     [
+      "MQTT Engine",
+      "9098 [5]",
+      "Alarm events enabled (default) [2]"
+     ],
+     [
+      "MQTT Transmission 4.x/5.x",
+      "9093 (9092 before 4.0.22) [5]",
+      "Disk-backed history store [2]"
+     ],
+     [
+      "AWS, Azure, Google Injectors",
+      "9094, 9095, 9096 (9092 before 4.0.22) [5]",
+      "Disk-backed history store [2]"
+     ],
+     [
+      "MQTT Transmission 3.4.x",
+      "9092 [5]",
+      "Disk-backed history store [4]"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Block TCP 9092-9098 to Ignition gateways from every other host and verify from corporate and vendor-access networks",
+     "owner": "OT network lead",
+     "when": "within 24 h",
+     "invest": "hours",
+     "risk": "Unauthenticated code execution",
+     "metric": "Connection tests fail from all other segments",
+     "src": [
+      2,
+      5
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Inventory Cirrus Link modules and versions on every gateway and record which stores are disk-backed",
+     "owner": "OT asset owner",
+     "when": "within 3 days",
+     "invest": "low",
+     "risk": "Unknown exposure",
+     "metric": "Every gateway has a recorded module version",
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Back up and upgrade to 4.0.37 or 5.0.5, then confirm listeners are local only and storage works",
+     "owner": "Control engineering",
+     "when": "next maintenance window",
+     "invest": "medium",
+     "risk": "Weak credentials remain",
+     "metric": "Fixed version and storage test recorded",
+     "src": [
+      2,
+      3
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Review alarm journals and buffered history for unexplained gaps",
+     "owner": "Operations lead",
+     "when": "within 7 days",
+     "invest": "low",
+     "risk": "Unnoticed tampering or shutdown",
+     "metric": "Review signed off per site",
+     "src": [
+      2,
+      5
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Plan retirement or isolation of Ignition 7.9 sites running MQTT Transmission 3.4.x",
+     "owner": "OT engineering manager",
+     "when": "within 30 days",
+     "invest": "high",
+     "risk": "No vendor fix",
+     "metric": "Dated migration plan or isolation record",
+     "src": [
+      2
+     ]
+    }
+   ],
+   "detections": [
+    {
+     "lang": "snort",
+     "title": "Connection to Ignition embedded database ports from another host (needs validation)",
+     "code": "alert tcp any any -> $IGNITION_GATEWAYS 9092:9098 (msg:\"Remote connection to Ignition embedded H2 database port\"; flags:S; sid:1000101; rev:1;)",
+     "src": [
+      2,
+      5
+     ]
+    }
+   ],
+   "iocs": [],
+   "assets": "Ignition 7.9, 8.1 and 8.3 gateways running Cirrus Link MQTT Engine, Transmission or cloud Injector modules; their alarm journals and history stores.",
+   "gaps": [
+    "No indicators of compromise published. [3][5]",
+    "No exposure count in any source opened.",
+    "CISA's web page could not be opened; its machine-readable copy of the same advisory was used."
+   ],
+   "related": {
+    "q": "Ignition"
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "ICSA-26-344-01: Cirrus Link MQTT Engine module for Inductive Automation Ignition (CSAF)",
+     "pub": "CISA",
+     "date": "10 Dec 2026",
+     "url": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsa-26-344-01.json",
+     "type": "Government"
+    },
+    {
+     "n": 2,
+     "title": "CLS-SA-2026-002: MQTT modules for Ignition",
+     "pub": "Cirrus Link",
+     "date": "10 Dec 2026",
+     "url": "https://docs.cirrus-link.com/security/CLS-SA-2026-002",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 3,
+     "title": "Cirrus Link fixes exposed database in Ignition MQTT modules",
+     "pub": "Brandefense",
+     "date": "11 Dec 2026",
+     "url": "https://brandefense.io/security-news/cirrus-link-mqtt-modules-embedded-database/",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "CVE-2026-129747: Cirrus Link MQTT RCE, fix status",
+     "pub": "Brandefense",
+     "date": "10 Dec 2026",
+     "url": "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-129747/",
+     "type": "Research"
+    },
+    {
+     "n": 5,
+     "title": "Cirrus Link MQTT Engine for Ignition: an empty database password allows code execution",
+     "pub": "Trout Software",
+     "date": "Dec 2026",
+     "url": "https://www.trout.software/blog/cirrus-link-mqtt-engine-ignition-database-password-icsa-26-344-01",
+     "type": "Research"
+    }
+   ]
+  },
+  {
+   "id": "lawfulrat-macos-hidden-browser-2026-12",
+   "title": "LawfulRAT: a fake TradingView installer puts attackers inside signed-in Mac browsers on a screen the user cannot see",
+   "status": "Developing",
+   "severity": "Medium",
+   "topic": "Malware / macOS",
+   "started": "2026-11-26",
+   "updated": "2026-12-11",
+   "takeaways": [
+    "Jamf Threat Labs described a Rust remote-access trojan for macOS, posing as TradingView, that can run the victim's own browser profile on a hidden display. [1][2]",
+    "It also takes browser, keychain, password-manager, wallet, messaging and developer secrets, logs keystrokes and swaps copied cryptocurrency addresses. [1][2][3]",
+    "macOS blocks the unsigned app until the user chooses Open Anyway. [1][4]",
+    "It restarts itself through a LaunchAgent, the shell profile and global Git hooks, which matters on developer Macs. [1][3]",
+    "Distribution method, operator and victim count are unknown. [1][3]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1204.002",
+     "label": "User Execution: Malicious File",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1036.005",
+     "label": "Match Legitimate Name or Location",
+     "note": "Argos mapping: fake Apple update names."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1543.001",
+     "label": "Launch Agent",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1546.004",
+     "label": "Unix Shell Configuration Modification",
+     "note": "Argos mapping: .zshrc."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1555.001",
+     "label": "Keychain",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1539",
+     "label": "Steal Web Session Cookie",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1564.003",
+     "label": "Hidden Window",
+     "note": "Argos mapping: virtual display or off-screen windows."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1056.001",
+     "label": "Keylogging",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1115",
+     "label": "Clipboard Data",
+     "note": "Argos mapping: address swapping."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-09-09",
+     "t": "Command infrastructure prepared",
+     "x": "Hub certificate valid from this date; relay domains registered in early September. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-11-26",
+     "t": "Sample built",
+     "x": "First VirusTotal upload a day later. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Jamf publishes",
+     "x": "Analysis and indicators released. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Press coverage",
+     "x": "BleepingComputer and others report the findings. [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Argos story opened",
+     "x": "No victim or operator has been identified. [1][3]",
+     "s": [
+      1,
+      3
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "Jamf Threat Labs found a previously undocumented macOS trojan while monitoring files uploaded to VirusTotal, and named it LawfulRAT after a lawful support session label in its hidden strings. [1][3]",
+      "When Jamf found the disk image, antivirus engines were not flagging it. [3]",
+      "Its unusual feature is hands-on use of the victim's browser, with copies of the victim's profile and cookies, on a display that does not appear on the physical screen. [1][2][5]",
+      "Argos view: activity from the victim's own machine, address and session is hard for a bank, exchange or cloud service to tell apart from the real user. Multi-factor sign-in that has already been completed offers little protection against it."
+     ]
+    },
+    {
+     "h": "Delivery and execution chain",
+     "p": [
+      "1. A 3.2 MB disk image mounts as SystemInstall and holds an app with a TradingView-style icon. [1][2]",
+      "2. The app is not signed with a developer identity or notarized, so the user has to override Gatekeeper through Privacy and Security (T1204.002). [1][4]",
+      "3. It copies itself to ~/Library/Application Support/com.apple.updateservice/core, borrowing an Apple-sounding name (T1036.005). [1][2]",
+      "4. It sets persistence: a LaunchAgent, a line in ~/.zshrc and global Git hooks for checkout, commit and merge; a second agent runs a repair script every five minutes. [1][3]",
+      "5. It connects over TLS and WebSocket to relay domains behind Cloudflare, then opens a second mutually authenticated session inside that tunnel. [1][3]",
+      "6. On command it collects data, or opens a hidden virtual display or off-screen windows and drives a Chromium browser through the developer-tools protocol. [1][5][3]"
+     ]
+    },
+    {
+     "h": "What it can take and do",
+     "p": [
+      "Collection covers Chromium and Firefox passwords, cookies and history, Safari cookies, keychains, password managers, cryptocurrency wallets, Telegram, Signal, Discord, Notes and Messages data, and SSH and cloud secrets. [1][3]",
+      "It shows a fake software update password box and fake hardware-wallet screens asking for recovery phrases. [1][3]",
+      "A bundled helper records keystrokes, and the clipboard function replaces copied Bitcoin, Ethereum, Solana and Tron addresses. [1][2]",
+      "It can take screenshots and capture camera and microphone input. [1][2]",
+      "To reach protected data it asks Finder to copy files and prompts the victim to grant permissions in System Settings; Jamf reports the copy method fails silently on recent macOS. [1]"
+     ]
+    },
+    {
+     "h": "What was observed and what was only read from code",
+     "p": [
+      "The capability list comes from decrypted strings and code; Jamf did not observe an operator issuing those commands. [1]",
+      "In test runs the second stage connected and waited, and about two hours later a screen-recording prompt appeared, which Jamf takes as a sign of tasking. [1]",
+      "Parts of the self-repair are broken: Jamf found bugs in the repair script, and in one run macOS blocked the quarantined component. [1][4]",
+      "Argos view: bugs suggest an early or hurried build. That is a reason to expect a better version, not to discount this one."
+     ]
+    },
+    {
+     "h": "Scope, actor and related activity",
+     "p": [
+      "The same image was uploaded to VirusTotal four times from four countries within 56 hours, under four different names. [2]",
+      "That is not a victim count; no number of infections is published. [2][3]",
+      "No actor is attributed. [2]",
+      "Jamf notes a limited and unconfirmed overlap with a fake TradingView campaign promoted through a YouTube advert in August, and claims no link. [1][4][3]"
+     ]
+    },
+    {
+     "h": "Indicators",
+     "p": [
+      "Domains: ministryofsound2026[.]digital, serevantaitalio[.]pro and support[.]serevantaitalio[.]pro. [1]",
+      "Jamf lists two Cloudflare addresses and calls them weak indicators because they are shared; Argos does not list them as blocks. [1]",
+      "File hashes are in the indicator list below, copied from Jamf. [1]"
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "Look for the com.apple.updateservice folder and LaunchAgents with that label or a .repair suffix, a ~/.githooks folder, and ~/Library/Updates containing .kls files. [1]",
+      "Check for a global Git core.hooksPath pointing to ~/.githooks; changing it also stops a repository's own hooks, including any security checks, from running. [1][2]",
+      "Flag outbound WebSocket paths beginning /rra/, and ad-hoc signed binaries using com.apple identifiers. [1]",
+      "Flag browsers started with remote-debugging options and unexpected screen-recording or input-monitoring prompts. [2]",
+      "Malwarebytes and ThreatDown detect it as MacOS.Backdoor.LawfulRAT. [4]"
+     ]
+    },
+    {
+     "h": "Response and mitigation",
+     "p": [
+      "Prevent the override: users should install TradingView and other software from the official site or App Store and treat Open Anyway as a warning. [4]",
+      "Deny screen recording, accessibility, input monitoring and full disk access to unfamiliar apps, and never type a password or recovery phrase into an unexpected box. [4]",
+      "On an infected Mac, a security executive quoted by Computerworld advises checking what the open sessions could reach, including private code repositories, before declaring the incident contained. [3]",
+      "Argos advises isolating the host, removing all persistence points together, revoking sessions and rotating secrets from a clean device. Deleting the app alone would leave the persistence in place."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos view: trading desks, treasury staff, developers and executives who use Macs and a TradingView-like tool are the obvious exposed groups. Financial firms should check whether bring-your-own Macs reach corporate banking or code systems.",
+      "Argos view: because actions would come from a genuine session, fraud teams should not treat a familiar device as proof that the customer or employee acted. Where customer data or funds are reachable, normal incident-notification assessments apply."
+     ]
+    },
+    {
+     "h": "Competing accounts and what is not known",
+     "p": [
+      "The sources opened agree on the technical picture and all rest on Jamf's single analysis; none is independent confirmation of the malware's behaviour in the wild. [2][4][5][3]",
+      "How victims receive the file is unknown. [1][5]",
+      "Whether anyone has lost money or data is not reported. [3]",
+      "The assessment would rise on confirmed victims, an advertising or search-poisoning campaign delivering it, or use against corporate accounts."
+     ]
+    },
+    {
+     "h": "Argos assessment",
+     "p": [
+      "Severity Medium, status Developing. Confidence: high that the sample has these functions, based on Jamf's analysis; low on how widely it is deployed.",
+      "Medium because infection needs a user to override a macOS block and no victims are known. For a Mac with banking or privileged sessions the local impact would be high.",
+      "Outlook, 7 to 30 days: Argos expects the technique of using a hidden browser session to keep spreading across Mac malware, and possibly a repaired build of this one."
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Block the three published domains and hunt for the com.apple.updateservice folder, LaunchAgents and ~/.githooks on managed Macs",
+     "owner": "SOC lead",
+     "when": "within 48 h",
+     "invest": "hours",
+     "risk": "Active hidden remote control",
+     "metric": "Hunt run across all managed Macs",
+     "src": [
+      1
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Stop users overriding Gatekeeper on managed Macs through device-management policy",
+     "owner": "Endpoint lead",
+     "when": "within 2 weeks",
+     "invest": "low",
+     "risk": "Execution of unsigned malware",
+     "metric": "Policy applied and tested",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "On any hit, isolate, remove all persistence, revoke sessions and rotate secrets from a clean device",
+     "owner": "Incident lead",
+     "when": "on finding",
+     "invest": "medium",
+     "risk": "Session and secret reuse",
+     "metric": "Revocation and rotation logged",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Tell staff who use trading or wallet tools about fake installers and unexpected password boxes",
+     "owner": "Security awareness lead",
+     "when": "within 30 days",
+     "invest": "low",
+     "risk": "Social engineering",
+     "metric": "Notice sent to target groups",
+     "src": [
+      4
+     ]
+    }
+   ],
+   "iocs": [
+    {
+     "type": "domain",
+     "value": "ministryofsound2026[.]digital",
+     "confidence": "single source (Jamf)",
+     "source": "Jamf Threat Labs"
+    },
+    {
+     "type": "domain",
+     "value": "serevantaitalio[.]pro",
+     "confidence": "single source (Jamf)",
+     "source": "Jamf Threat Labs"
+    },
+    {
+     "type": "domain",
+     "value": "support[.]serevantaitalio[.]pro",
+     "confidence": "single source (Jamf)",
+     "source": "Jamf Threat Labs"
+    },
+    {
+     "type": "sha256",
+     "value": "ba13b482dcce907cabd1650215085addc929b6aaf5de487e5839ce05267ed390",
+     "confidence": "single source, disk image",
+     "source": "Jamf Threat Labs"
+    },
+    {
+     "type": "sha256",
+     "value": "10ac82920e7ade71c8b9d654073a968386ae5117b9c9b85ea783c9c1f6214fb5",
+     "confidence": "single source, agent universal binary",
+     "source": "Jamf Threat Labs"
+    },
+    {
+     "type": "sha256",
+     "value": "071b74b0b46000f898d7073d87389c9c076c561c689b4bc8aebd742c16993e43",
+     "confidence": "single source, keylogger helper",
+     "source": "Jamf Threat Labs"
+    }
+   ],
+   "detections": [
+    {
+     "lang": "kql",
+     "title": "LawfulRAT persistence paths on Macs (needs validation; adapt to your endpoint tables)",
+     "code": "DeviceFileEvents\n| where FolderPath has_any (\"Library/Application Support/com.apple.updateservice\", \"/.githooks/\", \"/Library/Updates/.kls\")\n   or FileName startswith \"com.apple.updateservice\"\n| project Timestamp, DeviceName, FolderPath, FileName, InitiatingProcessFileName",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "families": [
+    "LawfulRAT"
+   ],
+   "assets": "Managed and personal Macs used for trading, treasury, development or administration; their browser sessions and stored secrets.",
+   "gaps": [
+    "No delivery page, victim count or actor. [1][2]",
+    "Behaviour in the wild rests on one vendor's analysis. [1]",
+    "The unconfirmed August campaign link was not checked at its original source."
+   ],
+   "related": {
+    "q": "LawfulRAT"
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "LawfulRAT: a Rust-based macOS RAT",
+     "pub": "Jamf Threat Labs",
+     "date": "7 Dec 2026",
+     "url": "https://www.jamf.com/blog/lawfulrat-macos-rat/",
+     "type": "Original research"
+    },
+    {
+     "n": 2,
+     "title": "LawfulRAT macOS RAT brings hidden desktop control to Macs",
+     "pub": "SecurityOnline",
+     "date": "8 Dec 2026",
+     "url": "https://securityonline.info/lawfulrat-macos-rat-rust-malware/",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "LawfulRAT turns your Mac into a hidden remote workstation",
+     "pub": "Computerworld",
+     "date": "9 Dec 2026",
+     "url": "https://www.computerworld.com/article/4258478/lawfulrat-turns-your-mac-into-a-hidden-remote-workstation-2.html",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "New Mac malware hides your browser from you while hackers use it",
+     "pub": "Malwarebytes",
+     "date": "10 Dec 2026",
+     "url": "https://www.malwarebytes.com/blog/threat-intel/2026/12/new-mac-malware-hides-your-browser-from-you-while-hackers-use-it",
+     "type": "Research"
+    },
+    {
+     "n": 5,
+     "title": "New macOS malware hides remote access behind virtual display",
+     "pub": "BleepingComputer",
+     "date": "8 Dec 2026",
+     "url": "https://bleepingcomputer.com/news/security/new-macos-malware-hides-remote-access-behind-virtual-display",
+     "type": "News"
+    }
+   ]
+  },
+  {
    "id": "gift-card-processors-attack-wave-2026-12",
    "title": "Gift card processors under attack: Dutch, Nordic and UK platforms offline or drained in the Christmas peak",
    "status": "Developing",
@@ -23253,16 +24583,16 @@
   },
   {
    "id": "fortra-cobalt-strike-incident-2026-12",
-   "title": "Fortra revokes every Cobalt Strike licence after what it calls an AI-driven attack; email security services were also down",
+   "title": "Fortra revokes every Cobalt Strike licence after what it calls an AI-driven attack; email and brand protection services were also down",
    "status": "Developing",
    "severity": "High",
    "topic": "Software supply chain",
    "started": "2026-11-29",
-   "updated": "2026-12-10",
+   "updated": "2026-12-11",
    "takeaways": [
     "Fortra took the Cobalt Strike download server offline on 30 November and revoked all current licence keys after what it described as an AI-driven cybersecurity event. [1][2][3]",
     "It says it has no evidence that customer information was compromised and believes the download packages were not affected; the investigation is still open. [1][2][5]",
-    "Other Fortra services were hit: email security from 29 November to 9 December, and Brand Protection from 4 December and still recovering on 9 December. Single source for these dates. [1]",
+    "Other Fortra services went down in stages: Cloud Email Protection on 29 November and again on 5-6 December, and Suspicious Email Analysis and Brand Protection from 4 December. Email security was declared restored on 9 December and Brand Protection on 10 December. [1][9][11]",
     "How the intruders got in, what AI did and why every key was revoked are not disclosed. [1][2][6]"
    ],
    "frameworks": [
@@ -23282,10 +24612,11 @@
    "timeline": [
     {
      "d": "2026-11-29",
-     "t": "Email security services disrupted",
-     "x": "Restored on 9 December. Single source. [1]",
+     "t": "Cloud Email Protection web app taken down",
+     "x": "Down 21:22 to 23:21 UTC as reported from the status page; SecurityWeek dates email security disruption from this day. [1][11]",
      "s": [
-      1
+      1,
+      11
      ]
     },
     {
@@ -23299,22 +24630,37 @@
      ]
     },
     {
+     "d": "2026-12-04",
+     "t": "Brand Protection and Suspicious Email Analysis taken offline",
+     "x": "21:32 UTC. [9][11]",
+     "s": [
+      9,
+      11
+     ]
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Cloud Email Protection down a second time",
+     "x": "Restored on 6 December. Single source. [11]",
+     "s": [
+      11
+     ]
+    },
+    {
      "d": "2026-12-07",
      "t": "Licences revoked, 4.13.1 announced",
-     "x": "New build rejects old licences. [2][6]",
+     "x": "Vendor post: all current keys revoked, new build rejects 4.13 licences. [7][2]",
      "s": [
-      2,
-      6
+      7,
+      2
      ]
     },
     {
      "d": "2026-12-08",
      "t": "Download server back",
-     "x": "Customers with new keys told to move to 4.13.1. [1][2][4]",
+     "x": "Status page marks the server back online at 21:55 UTC and tells customers to stop using the old version. [8]",
      "s": [
-      1,
-      2,
-      4
+      8
      ]
     },
     {
@@ -23323,6 +24669,24 @@
      "x": "Spokesperson statement. [5]",
      "s": [
       5
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Brand Protection restored",
+     "x": "Status page: all services restored at 16:03 UTC; recommended actions emailed to affected customers. [9]",
+     "s": [
+      9
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Argos story expanded",
+     "x": "Added the vendor blog and status pages as primary sources, the Brand Protection restoration, a corrected outage sequence for email services, and new open questions. [7][8][9]",
+     "s": [
+      7,
+      8,
+      9
      ]
     }
    ],
@@ -23344,15 +24708,18 @@
       "It has not said that any licence keys were stolen; one account describes the revocation as precautionary. Single source. [6]",
       "Replacement version 4.13.1 is functionally the same as 4.13 but rejects 4.13 licences, and existing 4.13 installations keep working until their licences expire. [2][4][6]",
       "Fortra aimed to deliver new licence files to all customers by the end of the week of 7 December. [1][2]",
-      "A spokesperson later said the event was a cyberattack with an AI-assisted component, and one report says version 4.13.1 includes additional security controls. [5]"
+      "A spokesperson later said the event was a cyberattack with an AI-assisted component, and one report says version 4.13.1 includes additional security controls. [5]",
+      "The vendor post words both assurances as beliefs held while the investigation is ongoing: that Cobalt Strike customer information and download packages were not affected. [7]"
      ]
     },
     {
      "h": "Scope beyond the red team tool",
      "p": [
-      "Email security services that had been disrupted since 29 November were fully restored on 9 December, according to SecurityWeek. Single source. [1]",
-      "Brand Protection was shut down on 4 December and was still being recovered on 9 December. Single source. [1]",
-      "Argos: organisations that route mail filtering or phishing analysis through these services should check whether any messages bypassed filtering, were delayed or went unanalysed during the disruption."
+      "SecurityWeek reports email security disruption from 29 November, with services fully restored on 9 December. [1]",
+      "An account quoting Fortra's status pages gives a more detailed sequence: the Cloud Email Protection web app was down for about two hours on 29 November and again from 5 to 6 December, and Suspicious Email Analysis went offline at 21:32 UTC on 4 December. Single source. [11]",
+      "Fortra's status page shows Brand Protection taken offline on 4 December, some credential theft services back early on 8 December, and all services restored at 16:03 UTC on 10 December. [9]",
+      "During the restoration Fortra warned that data might be sparse or missing and access intermittent, and it says a detailed update with recommended actions was emailed to affected customers. [9]",
+      "Argos: organisations that use these services for mail filtering, phishing analysis or takedown work should check for messages that bypassed filtering or went unanalysed, and for brand-abuse or credential theft reports that may be missing from the 4 to 10 December window. Customers should ask for the emailed recommended actions if they did not receive them."
      ]
     },
     {
@@ -23361,7 +24728,8 @@
       "Fortra has not explained how attackers got in, when the activity was first detected, what role AI played or whether data was taken. [2][3][6]",
       "No actor has been named. [3][5]",
       "Coverage notes recent US agency warnings about agentic attack frameworks such as ARTEX, but Fortra has not linked its incident to any of them. [3][6]",
-      "Argos: the AI wording is the victim's own description and should not be read as proof of an autonomous attack."
+      "Argos: the AI wording is the victim's own description and should not be read as proof of an autonomous attack.",
+      "The Register reports that it is not known whether AI was used to gain access, to automate parts of the attack or in some other way, nor whether source code, signing keys or other intellectual property were taken. [10]"
      ]
     },
     {
@@ -23376,14 +24744,17 @@
      "h": "Detection and hunting",
      "p": [
       "No indicators of compromise have been published for this incident. [1][3]",
-      "Argos suggestions for customers: verify the hash of any Cobalt Strike package downloaded in late November against vendor-provided values once published; review accounts and API credentials shared with Fortra portals; and watch for messages impersonating Fortra licensing staff that deliver files, since customers are expecting new licence files this week."
+      "Argos suggestions for customers: verify the hash of any Cobalt Strike package downloaded in late November against vendor-provided values once published; review accounts and API credentials shared with Fortra portals; and watch for messages impersonating Fortra licensing staff that deliver files, since customers are expecting new licence files this week.",
+      "Fortra's own links for the incident are its status page, the Cobalt Strike download site and its support portal. [7]",
+      "Argos: treat licence or installer messages that point anywhere else as suspect."
      ]
     },
     {
      "h": "Mitigation and what it does not cover",
      "p": [
       "Move to 4.13.1 on receipt of a new key and stop using the old version. [2][4]",
-      "Argos: rotate passwords for Fortra portal accounts that are reused anywhere, obtain licence files only through the official portal or a known contact, and for red teams check that engagements will not lose tooling when old licences expire. None of this answers whether anything left Fortra's environment."
+      "Argos: rotate passwords for Fortra portal accounts that are reused anywhere, obtain licence files only through the official portal or a known contact, and for red teams check that engagements will not lose tooling when old licences expire. None of this answers whether anything left Fortra's environment.",
+      "Engagements already running on 4.13 continue to work until that licence expires. [7]"
      ]
     },
     {
@@ -23397,8 +24768,8 @@
      "h": "What is unknown and Argos assessment",
      "p": [
       "Unknown: entry route, data impact, whether licence generation or distribution systems were touched, and why the other products were affected. [1][2][3]",
-      "Argos rates this High: a security supplier with several services down and all licences revoked, but no confirmed customer impact. Status is Developing. Confidence: high on the actions taken, low on cause.",
-      "Outlook for 7 to 30 days, an Argos judgement: licence reissue completes and Brand Protection returns; a fuller incident report would lower or raise the rating depending on whether packages or customer data were reached."
+      "Argos rates this High: a security supplier took several services down and revoked every licence, with no confirmed customer impact. Status stays Developing because services are back but no cause has been published. Confidence: high on the actions taken, low on cause.",
+      "Outlook for 7 to 30 days, an Argos judgement: licence reissue completes and Fortra may publish more detail. A fuller incident report would lower or raise the rating depending on whether source code, signing material, packages or customer data were reached."
      ]
     }
    ],
@@ -23418,14 +24789,15 @@
     },
     {
      "priority": "P2",
-     "a": "If you use Fortra email security or phishing analysis, review message handling between 29 November and 9 December",
+     "a": "If you use Fortra email security, phishing analysis or Brand Protection, review handling between 29 November and 10 December",
      "owner": "Email security lead",
      "when": "within 1 week",
      "invest": "hours",
      "risk": "Unfiltered or unanalysed mail",
      "metric": "Gap review recorded",
      "src": [
-      1
+      1,
+      9
      ]
     },
     {
@@ -23498,6 +24870,46 @@
      "date": "8 Dec 2026",
      "url": "https://hol.org/blog/fortra-cobalt-strike-license-revocation",
      "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "Cobalt Strike 4.13.1 and license reissuance",
+     "pub": "Fortra (Cobalt Strike blog)",
+     "date": "7 Dec 2026",
+     "url": "https://www.cobaltstrike.com/blog/cobalt-strike-4131-and-license-reissuance",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 8,
+     "title": "Important update regarding Fortra Cobalt Strike (incident page)",
+     "pub": "Fortra status page",
+     "date": "30 Nov - 8 Dec 2026",
+     "url": "https://status.fortra.com/incidents/563daeea-043f-4ecb-9a16-f1dd19c77974",
+     "type": "Vendor status page"
+    },
+    {
+     "n": 9,
+     "title": "Fortra Brand Protection incident page",
+     "pub": "Fortra status page",
+     "date": "4 - 10 Dec 2026",
+     "url": "https://status.fortra.com/incidents/2de276a0-0b0e-4156-93a2-a49b583fc1f5",
+     "type": "Vendor status page"
+    },
+    {
+     "n": 10,
+     "title": "Fortra pulls Cobalt Strike licenses after suspected AI-powered intrusion",
+     "pub": "The Register",
+     "date": "8 Dec 2026",
+     "url": "https://www.theregister.com/security/2026/12/08/fortra-pulls-cobalt-strike-licenses-after-suspected-ai-powered-intrusion/5315353",
+     "type": "News"
+    },
+    {
+     "n": 11,
+     "title": "Fortra revoked every Cobalt Strike key over an event it calls AI-driven",
+     "pub": "OrcaRouter blog",
+     "date": "Dec 2026",
+     "url": "https://www.orcarouter.ai/blog/2026-12-07-fortra-cobalt-strike-ai-driven-event",
+     "type": "Commentary quoting status pages"
     }
    ]
   },
@@ -27033,12 +28445,13 @@
    "severity": "High",
    "topic": "Data breach",
    "started": "2026-12-04",
-   "updated": "2026-12-10",
+   "updated": "2026-12-11",
    "takeaways": [
     "Australia Post identified unauthorised access on 4 December and disclosed it on 8 December. [1][2]",
     "The company says no banking, card, tax file number or identity document data was involved. [1][2]",
     "The chief executive is reported to have said the intruders entered two pre-production environments. Single source. [6]",
-    "Accounts differ on which customer and staff fields were exposed and how many staff are affected. [1][4][5][7]"
+    "Accounts differ on which customer and staff fields were exposed and how many staff are affected. [1][4][5][7]",
+    "On 11 December the company began emailing further affected staff and customers who had not had a notice, and said this is not a new incident. [1]"
    ],
    "frameworks": [
     {
@@ -27087,6 +28500,26 @@
      "s": [
       6
      ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Second round of notifications",
+     "x": "Emails to impacted people not previously contacted; letters where there is no valid email address. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Argos story expanded",
+     "x": "Added the 11 December notification update, further staff data fields, the notification-timing dispute, government and prudential response, and what is not linked to this breach. [1][8][9][10][12]",
+     "s": [
+      1,
+      8,
+      9,
+      10,
+      12
+     ]
     }
    ],
    "sections": [
@@ -27095,7 +28528,9 @@
      "p": [
       "Australia Post says it identified a cyber security incident involving unauthorised access to customer and team member data on Friday 4 December, and that it has been contained with no effect on operations, products or services. [1][2]",
       "About 5 million customers and 335,000 current and former employees are affected, roughly 5.3 million people. [2][3]",
-      "Argos view: a government-owned postal operator holds the name and address data that makes delivery scams convincing, and the disclosure landed in the Christmas parcel peak."
+      "Argos view: a government-owned postal operator holds the name and address data that makes delivery scams convincing, and the disclosure landed in the Christmas parcel peak.",
+      "The company's 11 December update says some people were missed in the first round because it did not hold current email addresses for them, and that those without a valid address will get a letter where a postal address is available. [1]",
+      "Argos: a staggered notification means some affected people will receive a genuine breach email days after scam traffic using the same theme could have started, which makes real and fake notices harder to tell apart."
      ]
     },
     {
@@ -27112,7 +28547,10 @@
      "p": [
       "The company statement lists name, address and email address for customers. [1]",
       "For staff it lists name, email, phone number, address and date of birth, and possibly salary and superannuation fund name. [1]",
-      "It says banking and card details, tax file numbers, passports and driver's licences were not involved. [1]"
+      "It says banking and card details, tax file numbers, passports and driver's licences were not involved. [1]",
+      "The ABC reports that sender and receiver data for the 5 million customers was exposed. Single source for that description. [8]",
+      "The ABC also quotes an email to an affected staff member that lists date of birth, gender, work and personal email addresses, home address, phone numbers and emergency contacts. Single source. [8]",
+      "Argos: if sender and receiver records were both reached, people who never held an Australia Post account could be among those affected. The sources do not settle this."
      ]
     },
     {
@@ -27139,7 +28577,10 @@
       "It is reported to have also informed the national cybercrime agency and the Australian Federal Police. [7]",
       "The ABC reports the federal government is examining whether reporting guidelines were met, with Attorney-General Michelle Rowland saying she learnt of the attack through media. [5]",
       "The chief executive says the company followed its notification obligations. [5][7]",
-      "The Cyber Security Minister, Tony Burke, urged people to use stronger passwords and multi-factor authentication. [7]"
+      "The Cyber Security Minister, Tony Burke, urged people to use stronger passwords and multi-factor authentication. [7]",
+      "The Attorney-General is reported to have said the government will examine what the company reported and when, noting the four days between identification on 4 December and disclosure on 8 December. [9][5]",
+      "The Notifiable Data Breaches scheme requires notice to the Information Commissioner and affected people as soon as practicable rather than within a fixed number of days. Single source. [9]",
+      "The chief executive is reported to have called the company fully compliant and to have said it avoided early disclosure to prevent later corrections. Single source. [9]"
      ]
     },
     {
@@ -27147,7 +28588,14 @@
      "p": [
       "The incident came as other Australian organisations, including Woolworths, were dealing with separate cyber attacks. [4][7]",
       "No source establishes a link between them. [4][7]",
-      "The Australian Cyber Security Centre figures cited in reporting show more than 82,000 cybercrime reports in 2025-26. [7]"
+      "The Australian Cyber Security Centre figures cited in reporting show more than 82,000 cybercrime reports in 2025-26. [7]",
+      "By 11 December, reporting counted at least 20 businesses and two government departments affected over the preceding fortnight, and investigators had not linked the incidents to one perpetrator. [10]",
+      "The Prime Minister is reported to have said there was no indication of foreign state involvement, and the prudential regulator and the Australian Signals Directorate held emergency briefings with financial firms. Single source. [10]",
+      "The Home Affairs Minister has described the attacks as part of a global rise in AI-enabled hacking. [11]",
+      "One commentator points out that Australia Post has not said how the attackers got in and has not attributed its own breach to AI. [11]",
+      "ASD's cyber centre warned on 10 December of active exploitation of a .NET Framework flaw (CVE-2026-142748) against Australian organisations. [12][13]",
+      "Argos: no source opened for this story links that flaw to the Australia Post breach, and it should not be assumed.",
+      "ASD also warned on 11 December of attackers posing as IT support on Microsoft Teams to obtain remote access, and said this was separate from the major incidents in the news. Single source. [13]"
      ]
     },
     {
@@ -27155,7 +28603,8 @@
      "p": [
       "Only the entry environments and the data accessed are described; there is no published technical chain or indicator. [6][7]",
       "The company warns of suspicious calls, emails and texts and says to verify requests through official channels. [1][4]",
-      "Argos mapping: the likely next step is targeted phishing (T1566) using real names and addresses, including fake redelivery fees and bank impersonation. This is judgement."
+      "Argos mapping: the likely next step is targeted phishing (T1566) using real names and addresses, including fake redelivery fees and bank impersonation. This is judgement.",
+      "Argos hunting suggestions, since no indicators exist: look for new lookalike domains and SMS sender names using Australia Post wording, a rise in redelivery-fee payment attempts to unfamiliar merchants, payroll bank-detail change requests that quote correct employee data, and password resets that rely on emergency contact or date of birth answers."
      ]
     },
     {
@@ -27169,14 +28618,15 @@
     {
      "h": "Business and regulatory impact",
      "p": [
-      "Argos view: expect scrutiny under Australian privacy law of why this data was reachable from pre-production systems, and of notification timing to government as owner. Financial firms with Australian customers should consider the exposed fields when relying on knowledge-based identity checks."
+      "Argos view: expect scrutiny of why this data was reachable from pre-production systems and of the four-day gap before disclosure. Prudentially regulated firms should expect questions about their own non-production data, third-party access and fraud controls while regulators are briefing the sector. Financial firms with Australian customers should consider the exposed fields when relying on knowledge-based identity checks. [9][10]"
      ]
     },
     {
      "h": "What is not known and what would change the assessment",
      "p": [
       "Entry method, the attacker, whether data was copied out or published, and the final field list are all open. [5][7]",
-      "A leak-site claim, published data or evidence of banking data would raise severity."
+      "A leak-site claim, published data or evidence of banking data would raise severity.",
+      "Also open: whether the two pre-production environments held copies of production data and for how long, how many of the 5 million records are unique individuals, and whether any record has appeared for sale. No source opened for this story reports a published dataset. [6][8]"
      ]
     },
     {
@@ -27287,6 +28737,54 @@
      "date": "9 Dec 2026",
      "url": "https://citynews.com.au/2026/serious-questions-hack-hits-australia-post-customers/",
      "type": "News"
+    },
+    {
+     "n": 8,
+     "title": "Australia Post hack exposes data of 5 million Australians",
+     "pub": "ABC News",
+     "date": "8 Dec 2026",
+     "url": "https://www.abc.net.au/news/2026-12-08/australia-post-hack-exposes-data-of-5-million-australians/107477284",
+     "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "Australia Post's 5 million-record breach tests the Privacy Act's 'as soon as practicable' rule",
+     "pub": "ComplianceHub",
+     "date": "9 Dec 2026",
+     "url": "https://compliancehub.wiki/australia-posts-5-million-record-breach-tests-privacy-acts-notifiable/",
+     "type": "Analysis"
+    },
+    {
+     "n": 10,
+     "title": "Australia faces a wave of cyber-attacks: 20 businesses and two government departments are hit",
+     "pub": "Science Times",
+     "date": "11 Dec 2026",
+     "url": "https://www.sciencetimes.com/articles/63042/20261211/australia-faces-wave-cyber-attacks-20-businesses-two-government-departments-are-hit.htm",
+     "type": "News"
+    },
+    {
+     "n": 11,
+     "title": "AI found the door. It did not leave it open",
+     "pub": "paddo.dev",
+     "date": "11 Dec 2026",
+     "url": "https://paddo.dev/blog/ai-found-the-door",
+     "type": "Commentary"
+    },
+    {
+     "n": 12,
+     "title": "ASD ACSC issues a new statement as hackers hit Australian .NET servers",
+     "pub": "iTWire",
+     "date": "10 Dec 2026",
+     "url": "https://itwire.com/business-it-news/security/asds-acsc-the-patch-now-people-has-issued-a-new-statement-as-hackers-hit-australian-net-servers",
+     "type": "News"
+    },
+    {
+     "n": 13,
+     "title": "Cyber attacks on Australian organisations, December 2026: what is confirmed",
+     "pub": "Notion Digital Forensics",
+     "date": "11 Dec 2026",
+     "url": "https://notiondigitalforensics.com.au/majorevent/australian-cyber-attacks-december-2026/",
+     "type": "Compilation"
     }
    ],
    "related": {
@@ -34113,14 +35611,16 @@
    "status": "Developing",
    "severity": "High",
    "topic": "AI agent security",
-   "updated": "2026-12-09",
+   "updated": "2026-12-11",
    "started": "2022",
    "takeaways": [
     "Published detector scores look strong, but a 2026 study found they overstate real-world performance by 8 to 16.5 AUC points once a detector is tested on data it has never seen. [1]",
     "On indirect prompt injection, the kind hidden in web pages, files and tool output, three common baseline guards caught only 7.1% to 37.3% of attacks in that study. [1]",
     "Even with models and guards in place, a Vanderbilt benchmark of 19 models found an average attack success rate of 19.6% across 41,824 attack runs. [4]",
     "What helped most in that benchmark was changing how the agent is instructed and how untrusted text is fenced off, not adding an external classifier. [4]",
-    "A separate attack style that stays dormant until a harmless trigger such as a user saying thanks beat standard defences far more often than ordinary injections. [3]"
+    "A separate attack style that stays dormant until a harmless trigger such as a user saying thanks beat standard defences far more often than ordinary injections. [3]",
+    "A peer-reviewed USENIX Security 2026 paper bypassed 12 published jailbreak and injection defences with attacks adapted to each, mostly with over 90% success. [10]",
+    "Hostile injections are already on public web pages, although Unit 42 reports no confirmed case of its headline ad-review example succeeding against a deployed agent. [12]"
    ],
    "frameworks": [
     {
@@ -34162,12 +35662,37 @@
      ]
     },
     {
+     "d": "2025-10",
+     "t": "Adaptive attacks preprint",
+     "x": "Researchers report breaking 12 recent defences; later published at USENIX Security. [11][10]",
+     "s": [
+      11,
+      10
+     ]
+    },
+    {
+     "d": "2025-12-08",
+     "t": "NCSC warning",
+     "x": "The UK cyber centre says prompt injection is unlikely ever to be fully mitigated in the way SQL injection can be. [8]",
+     "s": [
+      8
+     ]
+    },
+    {
      "d": "2026-02",
      "t": "Benchmarks challenged: LODO evaluation",
      "x": "Max Fomin of Zenity posts a paper showing standard train-test splits inflate detector accuracy. It appears at the ICLR 2026 AIWILD workshop and is revised in July 2026. [1][7]",
      "s": [
       1,
       7
+     ]
+    },
+    {
+     "d": "2026-03-03",
+     "t": "Unit 42 reports in-the-wild injections",
+     "x": "22 techniques catalogued from web telemetry. [12]",
+     "s": [
+      12
      ]
     },
     {
@@ -34187,11 +35712,27 @@
      ]
     },
     {
+     "d": "2026-08-12",
+     "t": "Adaptive attacks paper published at USENIX Security",
+     "x": "[10]",
+     "s": [
+      10
+     ]
+    },
+    {
      "d": "2026-09",
      "t": "Explosive-prompts paper posted",
      "x": "The paper reports off-the-shelf detectors miss many of these attacks and proposes retraining detectors on them. The page shows no publication date, so the month comes from its arXiv number. [3]",
      "s": [
       3
+     ]
+    },
+    {
+     "d": "2026-10",
+     "t": "Probe evaluations questioned",
+     "x": "A further preprint argues that detectors reading a model's internal activations may be learning features of the conversation rather than the injection itself. The excerpt available to Argos is limited, so treat this entry as lower confidence. [5]",
+     "s": [
+      5
      ]
     },
     {
@@ -34203,11 +35744,14 @@
      ]
     },
     {
-     "d": "2026-10",
-     "t": "Probe evaluations questioned",
-     "x": "A further preprint argues that detectors reading a model's internal activations may be learning features of the conversation rather than the injection itself. The excerpt available to Argos is limited, so treat this entry as lower confidence. [5]",
+     "d": "2026-12-11",
+     "t": "Argos story expanded",
+     "x": "Added NCSC and OWASP guidance, the adaptive-attack results, evidence of in-the-wild injections, a mitigation section, actions and gaps. The earlier statement that no cited work tested an adaptive attacker no longer applies. [8][9][10][12]",
      "s": [
-      5
+      8,
+      9,
+      10,
+      12
      ]
     }
    ],
@@ -34241,11 +35785,58 @@
      ]
     },
     {
+     "h": "Why detection cannot be the boundary",
+     "p": [
+      "The NCSC's argument is structural: parameterised queries stop SQL injection because the database can be told which part is data, whereas a language model has no real boundary between instructions and data. [8]",
+      "It says to treat models as inherently confusable deputies, to accept a residual risk, and to be wary of any product that claims it can stop prompt injection. [8]",
+      "It also warns that deny-listing known bad phrases fails because attacks can be rephrased endlessly. [8]",
+      "OWASP's 2026 entry says no reliable prevention mechanism exists today, that semantic filters can be evaded by rephrasing or encoding, and that defence should therefore be architectural. [9]"
+     ]
+    },
+    {
+     "h": "Evidence 4: attackers who adapt to the defence",
+     "p": [
+      "The USENIX paper, by authors from OpenAI, Anthropic, Google DeepMind, ETH Zurich and others, tuned gradient, reinforcement learning, random search and human-guided attacks against each defence and bypassed all 12, most with success above 90%, although most had originally reported near-zero rates. [10]",
+      "In the preprint version, a search attack given the detector's score and flag exceeded 90% success against Protect AI, PromptGuard and Model Armor and reached 71% against PIGuard. [11]",
+      "The authors also report that combining detectors did not fix this, while noting that detectors can still block unsophisticated attacks. [11]",
+      "Human red-teamers produced 123 successful injections against filtering defences even in the strictest setting. [11]",
+      "Argos: these figures come from research conditions that include feedback from the detector. An attacker who gets only a silent failure has a harder job, so rate limits and not revealing detector scores are worth keeping, without treating either as a fix."
+     ]
+    },
+    {
+     "h": "What has been seen outside the laboratory",
+     "p": [
+      "Unit 42 says indirect injection is now used in the wild, and reports a scam advertising page, first reported in December 2025, that tried to make an AI ad-review system approve it. [12]",
+      "It catalogued 22 techniques, and observed intents ranging from irrelevant output to data destruction, denial of service, system prompt leakage and unauthorised transactions. [12]",
+      "Unit 42 judges severity from attacker intent because it cannot see which payloads succeed, and it knows of no confirmed success of the ad-review attack against a deployed agent. [12]",
+      "A Cloud Security Alliance note relays Google research finding malicious injection pages up 32% in relative terms between November 2025 and February 2026, with no sophisticated coordinated campaigns observed. Single source, second hand. [13]",
+      "Argos: the observed activity is mostly opportunistic, so the gap between what researchers can do and what criminals are doing is still real, and it may not last."
+     ]
+    },
+    {
+     "h": "What to do and what it does not cover",
+     "p": [
+      "NCSC advises deterministic non-model safeguards that limit what the system can do, withholding privileged tools from a model that processes untrusted input, marking external data, and logging inputs, outputs, tool calls and failed tool calls. [8]",
+      "OWASP adds keeping credentials and state-changing capability in application code, human confirmation for privileged or irreversible actions, treating agent memory writes as privileged, pinning and verifying tool servers, stripping invisible Unicode characters and testing against adaptive attackers. [9]",
+      "None of these makes the model reliably ignore hostile text; they limit what happens when it does not. [8][9]",
+      "Argos detection suggestions: alert when an agent that has just read external content calls a tool that sends data out or changes state, when tool calls fail repeatedly in one session, and when output contains links or image references to domains not seen before."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact, and what is unknown",
+     "p": [
+      "Argos view for financial services and critical infrastructure: a vendor's detector score should not be accepted as the control that makes an agent safe to connect to payments, customer records or plant systems. Risk acceptance should name the actions an agent can take if injected, who approves them and what is logged.",
+      "Unknown: how often injections succeed against deployed enterprise agents, how current commercial detectors perform against the attacks above after retraining, and whether any detector holds up under independent adaptive testing. No source opened for this story reports an incident at a financial institution. [10][12]",
+      "Would change the assessment: a confirmed breach at scale through injection would raise urgency, and a defence that survives independent adaptive evaluation would lower it."
+     ]
+    },
+    {
      "h": "Argos assessment",
      "p": [
-      "Confidence: moderate. The direction is consistent across independent teams using different methods, which is why it is rated High severity for anyone relying on classifier claims. But most sources are preprints, test setups differ, results come from single runs, and none of the cited work tests an attacker who adapts. [1][3][4]",
-      "Trend: the research question has moved in 2026 from whether injections can be detected to whether detection translates into agent safety. Evidence so far says it does not on its own, and that layered measures (instruction design, content fencing, least-privilege tools) matter more than any single filter. This is Argos's reading of the sources, not a claim any one paper makes.",
-      "Not verified: No source here reports an incident at a financial institution, and none shows real-world exploitation at scale."
+      "Confidence: high that classifiers alone are not a security boundary, since national guidance, an industry standard and a peer-reviewed paper agree. [8][9][10]",
+      "Confidence: moderate on any particular detection percentage, because several sources are preprints, test setups differ and some results come from single runs. [1][3][4]",
+      "Argos rates this High for organisations giving agents real permissions. Layered measures (instruction design, content fencing, least-privilege tools and approvals) matter more than any single filter.",
+      "Outlook for 7 to 30 days, an Argos judgement: more vendor detector claims and more injection findings in coding and browsing agents are likely; a structural fix is not expected."
      ]
     },
     {
@@ -34379,11 +35970,104 @@
      "date": "2026",
      "url": "https://iclr.cc/virtual/2026/10016274",
      "type": "Conference listing"
+    },
+    {
+     "n": 8,
+     "title": "Prompt injection is not SQL injection (it may be worse)",
+     "pub": "UK National Cyber Security Centre",
+     "date": "8 Dec 2025",
+     "url": "https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection",
+     "type": "Government guidance"
+    },
+    {
+     "n": 9,
+     "title": "LLM01:2026 Prompt Injection",
+     "pub": "OWASP GenAI Security Project",
+     "date": "modified 27 Oct 2026",
+     "url": "https://genai.owasp.org/llm2026/llm012026-prompt-injection/",
+     "type": "Industry standard"
+    },
+    {
+     "n": 10,
+     "title": "The Attacker Moves Second: stronger adaptive attacks bypass defenses against LLM jailbreaks and prompt injections",
+     "pub": "USENIX Security 2026",
+     "date": "12 Aug 2026",
+     "url": "https://www.usenix.org/conference/usenixsecurity26/presentation/nasr",
+     "type": "Peer-reviewed conference paper"
+    },
+    {
+     "n": 11,
+     "title": "The Attacker Moves Second (arXiv 2510.09023 v1, full text)",
+     "pub": "arXiv",
+     "date": "Oct 2025",
+     "url": "https://arxiv.org/html/2510.09023v1",
+     "type": "Preprint version of source 10"
+    },
+    {
+     "n": 12,
+     "title": "Fooling AI agents: web-based indirect prompt injection observed in the wild",
+     "pub": "Palo Alto Networks Unit 42",
+     "date": "3 Mar 2026",
+     "url": "https://unit42.paloaltonetworks.com/ai-agent-prompt-injection/",
+     "type": "Original research (vendor)"
+    },
+    {
+     "n": 13,
+     "title": "Indirect prompt injection goes operational",
+     "pub": "Cloud Security Alliance",
+     "date": "2026",
+     "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-indirect-prompt-injection-in-the-wild-2026/",
+     "type": "Research note"
     }
    ],
    "related": {
     "q": ""
-   }
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Inventory agents that read untrusted content and also hold tools that send data or change systems; remove or gate those tools",
+     "owner": "AI platform owner",
+     "when": "within 2 weeks",
+     "invest": "medium",
+     "risk": "Injected agent acts with real permissions",
+     "metric": "Agents with ungated high-risk tools: zero",
+     "src": [
+      8,
+      9
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Log agent inputs, outputs and tool calls and alert on failed or unusual calls",
+     "owner": "SOC lead",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Attack refinement goes unseen",
+     "metric": "Agents with logging into the SIEM",
+     "src": [
+      8
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Require adaptive-attack test results for the whole agent before accepting a detector claim",
+     "owner": "Third-party risk lead",
+     "when": "next procurement or renewal",
+     "invest": "low",
+     "risk": "False assurance",
+     "metric": "Assessments with adaptive testing",
+     "src": [
+      9,
+      10
+     ]
+    }
+   ],
+   "assets": "LLM agents and applications that read web pages, email, files or tool output.",
+   "gaps": [
+    "Success rates against deployed enterprise agents are not published. [12]",
+    "Most per-detector numbers come from preprints. [3][4][11]"
+   ]
   },
   {
    "id": "mitel-micollab-awv",
