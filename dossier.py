@@ -62,6 +62,7 @@ def build(q):
             r = urllib.request.urlopen(urllib.request.Request(url + "/api/chat", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}), timeout=240)
             txt = json.loads(r.read().decode())["message"]["content"]
             valid = {s["n"] for s in src}
+            txt = re.sub(r"^\s*(?:here is|here's|below is|sure[,!.]?)[^\n:]*:\s*", "", txt.strip(), flags=re.I)  # drop the model's own preamble
             for sent in re.split(r"(?<=[.!?])\s+(?=[A-Z\[])", txt.strip()):
                 m = re.findall(r"\[(\d+)\]", sent)
                 if m and all(int(x) in valid for x in m): out["summary"].append(sent.strip())

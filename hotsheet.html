@@ -19,7 +19,8 @@ fetch("hotsheets.json").then(function(r){return r.json()}).then(function(D){var 
   h+='<h2 class="hsx-sec">What is going on</h2><div class="hsx-c"><ul>'+s.go.map(function(x){return'<li>'+E(x)+'</li>'}).join("")+'</ul></div>';
   h+='<h2 class="hsx-sec">Why it matters</h2><div class="hsx-c"><ul>'+s.why.map(function(x){return'<li><span class="hsx-k">'+E(KL[x.k]||x.k)+'</span>'+E(x.t)+'</li>'}).join("")+'</ul></div>';
   if(s.news.length)h+='<h2 class="hsx-sec">Headlines</h2><div class="hsx-c hsx-n">'+s.news.map(function(n){var u=safe(n.u);return'<div><span class="hsx-s">'+E(n.d)+' · '+E(n.c)+' · '+E(n.s)+'</span><br>'+(u?'<a href="'+E(u)+'" target="_blank" rel="noopener noreferrer">'+E(n.t)+'</a>':E(n.t))+'</div>'}).join("")+'</div>';
-  h+='<p class="hsx-s">Where to look next: '+s.sources.map(function(x){return /\.html$/.test(x)?'<a href="'+E(x)+'">'+E(x.replace(".html",""))+'</a>':E(x)}).join(", ")+' · <a href="globe.html">Open the map</a> · <a href="cities.html?c='+E(k)+'">City view</a></p>';
+  var LB={"country-risk.html":"Country risk table","conflicts.html":"Conflicts page","relations.html":"Relations page","alerts.html":"Alerts"},nm=E(s.n);
+  h+='<p class="hsx-s">Where to look next: <a href="country-news.html?c='+E(k)+'">'+nm+' news by country</a> · <a href="cities.html?c='+E(k)+'">'+nm+' city view</a>'+s.sources.filter(function(x){return LB[x]}).map(function(x){return' · <a href="'+E(x)+'">'+LB[x]+'</a>'}).join("")+' · <a href="globe.html">Open the map</a></p>';
   document.getElementById("hsx-o").innerHTML=h}
  sel.onchange=function(){show(sel.value)};var q=(new URLSearchParams(location.search).get("c")||"").toUpperCase();show(S[q]?q:(S.US?"US":Object.keys(S)[0]))
 }).catch(function(){document.getElementById("hsx-o").innerHTML='<p>hotsheets.json not found. Run update_all.py.</p>'})})();</script><script>(function(){var q=document.getElementById("hsx-q"),rl=document.getElementById("hsx-rl"),cnt=document.getElementById("hsx-cnt"),S=null;

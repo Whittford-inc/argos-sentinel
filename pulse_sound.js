@@ -3,7 +3,7 @@
    blocks sound), quiet hover ticks and click blips on links and buttons. Buttons bottom-left: Sound on/off (remembered) and Play. */
 (function(){
 if(window.__argosSnd)return;window.__argosSnd=1;
-var KEY="argos_sound",on=function(){try{return localStorage.getItem(KEY)!=="off"}catch(e){return true}};
+var KEY="argos_sound",on=function(){try{return localStorage.getItem(KEY)==="on"}catch(e){return false}};  /* off unless the visitor turns it on */
 var loadT=Date.now(),played=false,ctx=null,bus=null,lastTick=0;
 function ensure(){
  if(ctx)return true;var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;

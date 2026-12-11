@@ -98,6 +98,28 @@ _g=os.path.join(H,"globe_gui.css")
 if os.path.exists(_g):s=s.replace("</head>",'<style id="argos-gui">'+open(_g,encoding="utf-8").read()+"</style></head>",1)
 _j=os.path.join(H,"globe_gui.js")
 if os.path.exists(_j):s=s.replace("</head>",'<script id="argos-gui-js">'+open(_j,encoding="utf-8").read()+"</script></head>",1)
+# 7-day escalation forecast: shown only once the model has graded 30 forecasts (same rule as Pulse, hot sheets, country risk).
+# The data stays in the map so forecasts keep being logged and graded; only the display is gated by window.__argosP7.
+try:
+    _md=json.load(open(os.path.join(H,"layers","map_scores.json"),encoding="utf-8")).get("model",{}) or {}
+except Exception:_md={}
+_p7=int(_md.get("graded") or 0)>=30 and _md.get("brier") is not None
+s=re.sub(r'<script id="argos-p7">.*?</script>','',s,flags=re.S)
+# __argosAge: amber age note next to the map's SNAPSHOT stamp once the snapshot is more than 24 hours old.
+_AGE='window.__argosAge=function(z){try{var t=Date.parse(String(z).replace(" ","T").replace(/Z?$/,"Z")),h=(Date.now()-t)/36e5;if(!(h>24))return"";var d=Math.round(h/24);return" \u00b7 base layers "+(h<36?Math.round(h)+" hours":d+" days")+" old (compiled elsewhere); country news, ransomware and risk scores refresh hourly"}catch(e){return""}};'
+s=s.replace("<head>",'<head><script id="argos-p7">window.__argosP7=%s;%s</script>'%("true" if _p7 else "false",_AGE),1)
+s=s.replace('k.default.createElement("span",null,"SNAPSHOT ",k.default.createElement("span",{style:{color:I.ink}},t.asofZ)," (",t.asof,")")','k.default.createElement("span",null,"SNAPSHOT ",k.default.createElement("span",{style:{color:I.ink}},t.asofZ)," (",t.asof,")",k.default.createElement("span",{style:{color:"#ffb340",fontWeight:600}},window.__argosAge(t.asofZ)))',1)
+s=re.sub(r'(," [^"]{1,3} ",)(k\.default\.createElement\("span",\{style:\{color:"#c6a2ff"\}\},r\.pred,"%"\))',r',...(window.__argosP7?[" · ",\2]:[])',s,count=1)
+for _a,_b in [
+    ('let s=w==="pred"?p.pred:p[w.slice(6)]','let s=w==="pred"?(window.__argosP7?p.pred:null):p[w.slice(6)]'),
+    ('{style:{fontSize:20,fontWeight:700,color:"#c6a2ff"}},Z.pred,"%")','{style:{fontSize:20,fontWeight:700,color:"#c6a2ff"}},window.__argosP7?Z.pred+"%":"Hidden")'),
+    ('i.warm?"Model warming up":"Model estimate"','window.__argosP7?(i.warm?"Model warming up":"Model estimate"):"Shown once 30 forecasts are graded"'),
+    ('{style:{fontSize:30,fontWeight:700,color:"#c6a2ff"}},Z.pred,"%",','{style:{fontSize:30,fontWeight:700,color:"#c6a2ff"}},window.__argosP7?Z.pred+"%":"Hidden",'),
+    ('" model estimate, next 7 days"','window.__argosP7?" model estimate, next 7 days":" until the model has graded 30 forecasts"'),
+    ('il==="pred"?Gl.pred+"%"','il==="pred"?(window.__argosP7?Gl.pred+"%":"hidden")'),
+    ('Purple % = 7-day escalation model estimate",t.scores','",window.__argosP7?"Purple % = 7-day escalation model estimate":"The 7-day escalation forecast is hidden until the model has graded 30 forecasts",t.scores'),
+]:
+    s=s.replace(_a,_b,1)
 open(GP,"w",encoding="utf-8").write(s)
 print("merged",len(new),"items; raw",len(raw),"bytes; shim installed for",pc["d0"])
 

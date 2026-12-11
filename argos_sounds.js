@@ -5,7 +5,7 @@
 (function(){
 if(window.__argosSnd||window.__argosSnd2)return;window.__argosSnd2=1;
 var page=(location.pathname.split("/").pop()||"index.html").toLowerCase();if(page==="pulse.html")return;
-var KEY="argos_sound",on=function(){try{return localStorage.getItem(KEY)!=="off"}catch(e){return true}};
+var KEY="argos_sound",on=function(){try{return localStorage.getItem(KEY)==="on"}catch(e){return false}};  /* off unless the visitor turns it on */
 var ctx=null,bus=null,nB=null,played=false,lastTick=0;
 function ensure(){
  if(ctx)return true;var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
@@ -58,10 +58,9 @@ function btn(){
  b.style.cssText="position:fixed;left:10px;bottom:10px;z-index:2147482000;font:500 11.5px/1 system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 11px;min-height:30px;border-radius:99px;border:1px solid rgba(128,128,128,.4);background:rgba(20,20,24,.72);color:#f5f5f7;cursor:pointer;backdrop-filter:blur(6px);opacity:.75";
  var paint=function(){b.textContent="Sound: "+(on()?"on":"off");b.setAttribute("aria-pressed",on()?"true":"false");b.setAttribute("aria-label","Interface sounds "+(on()?"on, click to turn off":"off, click to turn on"))};
  b.onclick=function(){try{localStorage.setItem(KEY,on()?"off":"on")}catch(e){}paint();if(on()){played=false;chime()}};
- paint();(document.body||document.documentElement).appendChild(b)}
+ paint();var f=document.querySelector("footer");if(f){b.style.position="static";b.style.margin="10px 0 0";b.style.opacity="1";f.appendChild(b)}else{var n=document.querySelector("#anav .an-qs");if(n&&n.parentNode){b.textContent=on()?"\u266A on":"\u266A off";b.style.cssText="font:500 12px/1 system-ui,-apple-system,Segoe UI,sans-serif;padding:0 10px;min-height:32px;border-radius:99px;border:1px solid rgba(128,128,128,.35);background:transparent;color:inherit;cursor:pointer;margin-left:6px;flex:none";var p0=paint;paint=function(){p0();b.textContent=on()?"\u266A on":"\u266A off"};b.onclick=function(){try{localStorage.setItem(KEY,on()?"off":"on")}catch(e){}paint();if(on()){played=false;chime()}};n.parentNode.insertBefore(b,n.nextSibling)}else(document.body||document.documentElement).appendChild(b)}}
 var SEL="a[href],button,[role=button],summary,select,.chip,.card a";
 function ui(){
- document.addEventListener("mouseover",function(e){var t=e.target&&e.target.closest&&e.target.closest(SEL);if(t&&t.id!=="argos-snd")tick()},true);
  document.addEventListener("click",function(e){var t=e.target&&e.target.closest&&e.target.closest(SEL);if(!t||t.id==="argos-snd")return;
   var a=t.closest("a[href]"),same=a&&a.getAttribute("href")&&!/^(https?:|mailto:|#)/.test(a.getAttribute("href"));if(same)whoosh();else click()},true)}
 function arm(){var h=function(){chime();if(played||ctx&&ctx.state==="running"){["pointerdown","keydown","touchstart"].forEach(function(e){removeEventListener(e,h,true)})}};

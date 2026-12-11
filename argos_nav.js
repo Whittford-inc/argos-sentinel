@@ -33,7 +33,7 @@
       ["relations.html", "Country relations", "How countries treat each other over time", "sentiment tone gdelt diplomacy"],
       ["country-risk.html", "Country risk", "Cyber and physical risk index", "score forecast"],
       ["country-news.html", "News by country", "Headlines for each country", "region"],
-      ["cyber-tags.html", "Cyber news tags", "Cyber headlines from 20M news articles, labelled by the local Llama", "llm tagging incidents ransomware breach gdelt"],
+      ["cyber-tags.html", "Cyber news tags", "Recent news headlines sorted into cyber topics by a small local model (machine labels)", "llm tagging incidents ransomware breach gdelt"],
       ["science.html", "Science news", "Headlines from NASA, Nature, Science, Quanta and more", "research space physics biology"],
       ["regional.html", "Local news", "States, provinces, counties and districts in 35 countries", "regional state county local province district"],
       ["cities.html", "Cities", "Where a country's news comes from", "map location"],
@@ -74,7 +74,7 @@
     '.anav .an-i[aria-current]{background:var(--fill2,rgba(120,120,128,.3))}' +
     '.anav .an-i[aria-current] .an-ti::after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;border-radius:50%;background:var(--tint,#0A84FF);vertical-align:middle}' +
     '.anav .an-bd{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#FF9F0A;color:#000;font:700 11px/18px var(--font,system-ui,sans-serif);text-align:center}' +
-    '.anav .an-bd.an-hi{background:#FF453A;color:#fff}' +
+    '.anav .an-bd.an-hi{background:#C62828;color:#fff}' +
     '.anav .an-qs{appearance:none;background:none;border:0;color:var(--label2,#a1a1a6);width:36px;height:36px;border-radius:50%;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;margin-left:2px}' +
     '.anav .an-qs:hover{color:var(--label,#f5f5f7);background:var(--fill,rgba(120,120,128,.2))}' +
     '.anav .an-mb{display:none}' +
@@ -87,8 +87,8 @@
     '.anav-q li a small{color:var(--label2,#a1a1a6);font-size:12.5px;white-space:nowrap}' +
     '.anav-q li a.on{background:var(--fill2,rgba(120,120,128,.3))}' +
     '.anav-q .ft{padding:8px 16px;border-top:.5px solid var(--sep,rgba(255,255,255,.14));font-size:12px;color:var(--label2,#a1a1a6)}' +
-    '@media (max-width:860px){.anav .an-t{padding:8px 9px;font-size:14px}}' +
-    '@media (max-width:760px){' +
+    '@media (max-width:1120px){.anav .an-t{padding:8px 9px;font-size:14px}}' +
+    '@media (max-width:980px){' +
       '.anav .an-mb{display:inline-flex;align-items:center;gap:6px;appearance:none;background:var(--fill,rgba(120,120,128,.2));border:0;color:var(--label,#f5f5f7);font:inherit;padding:8px 14px;border-radius:999px;min-height:36px;cursor:pointer}' +
       '.anav{position:static}.anav .an-ml{display:none;position:absolute;left:0;right:0;top:100%;max-height:calc(100vh - 64px);border-bottom:.5px solid var(--sep,rgba(255,255,255,.14));flex-direction:column;align-items:stretch;gap:2px;padding:12px 16px 40px;overflow:auto;background:var(--card,#1c1c1e);z-index:70}' +
       '.anav.an-mo .an-ml{display:flex}' +
@@ -222,7 +222,7 @@
       g.firstChild.setAttribute("aria-expanded", "false");
     }
     function closeAll(except) { groups().forEach(function (g) { if (g !== except) close(g); }); }
-    function phone() { return window.matchMedia && matchMedia("(max-width:760px)").matches; }
+    function phone() { return window.matchMedia && matchMedia("(max-width:980px)").matches; }
     function open(g) {
       if (!phone()) closeAll(g);
       g.classList.remove("an-fl");
@@ -263,7 +263,7 @@
     CUR = { root: root, mb: mb, closeAll: closeAll };
     if (!wire.done) {
       wire.done = 1;
-      document.addEventListener("click", function (e) { if (!CUR.root.contains(e.target) && !(window.matchMedia && matchMedia("(max-width:760px)").matches)) CUR.closeAll(); });
+      document.addEventListener("click", function (e) { if (!CUR.root.contains(e.target) && !(window.matchMedia && matchMedia("(max-width:980px)").matches)) CUR.closeAll(); });
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") { CUR.closeAll(); CUR.root.classList.remove("an-mo"); CUR.mb.setAttribute("aria-expanded", "false"); }
         var tg = e.target, typing = tg && (/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName) || tg.isContentEditable);
@@ -415,7 +415,7 @@ document.head.appendChild(s)})();
    Every category is a row you tap to expand; several can stay open; the current page's category opens first. */
 (function(){
 var css=
-"@media (max-width:760px){"+
+"@media (max-width:980px){"+
 "html header .anav{background:none!important;border:0!important;padding:0!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;gap:8px}"+
 "html .anav .an-mb{background:rgba(120,120,128,.24)!important;color:inherit;font:600 15px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;min-height:40px;padding:0 16px;border-radius:99px;-webkit-tap-highlight-color:transparent}"+
 "html .anav .an-qs{width:40px;height:40px;background:rgba(120,120,128,.24)}"+
@@ -444,7 +444,7 @@ var css=
 "html.an-lock{overflow:hidden!important}html.an-lock #argosRw{display:none!important}"+
 "html.an-lock header{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transform:none!important;filter:none!important}"+
 "}"+
-"@media (max-width:760px) and (prefers-color-scheme:dark){"+
+"@media (max-width:980px) and (prefers-color-scheme:dark){"+
 "html .anav .an-ml{background:rgba(0,0,0,.99)!important;color:#fff}"+
 "html .anav .an-ml>.an-t,html .anav .an-g{background:#1c1c1e}"+
 "html .anav .an-ml>.an-t,html .anav .an-g>.an-t{color:#fff!important}"+
@@ -469,5 +469,5 @@ document.addEventListener("click",function(e){var r=document.getElementById("ana
  if(e.target.closest&&e.target.closest(".an-ml a")&&r.classList.contains("an-mo")){r.classList.remove("an-mo");var mb=r.querySelector(".an-mb");if(mb)mb.setAttribute("aria-expanded","false")}
  setTimeout(state,0)},false);
 document.addEventListener("keydown",function(){setTimeout(state,0)},false);
-window.addEventListener("resize",function(){if(innerWidth>760){var r=document.getElementById("anav");if(r)r.classList.remove("an-mo");state()}});
+window.addEventListener("resize",function(){if(innerWidth>980){var r=document.getElementById("anav");if(r)r.classList.remove("an-mo");state()}});
 })();
