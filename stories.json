@@ -2,6 +2,1582 @@
  "updated": "2026-12-11",
  "stories": [
   {
+   "id": "contracon-fortigate-ransomware-2026-12",
+   "title": "Contracon: an exposed server shows how 238 FortiGate firewalls with attacker admin sessions fed a ransomware affiliate",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Ransomware",
+   "started": "2026-10-03",
+   "updated": "2026-12-11",
+   "takeaways": [
+    "SOCRadar reported on 10 December that an unprotected attacker server held admin session tokens for 238 FortiGate firewalls in 27 countries, 60 exported configurations and ransomware branded Contracon. [1][2]",
+    "The 238 figure counts devices with an authenticated management session, not encrypted victims: SOCRadar's own funnel shows 15 internal networks reached, 6 with post-access compromise and 2 at the impact stage. [1]",
+    "Persistence on 18 configurations used a FortiOS automation stitch that re-creates a super_admin account named forticloud-sync, so deleting the account or changing its password does not evict the attacker. [1][2]",
+    "How the operator first got administrator access is not shown by the files. Argos view: treat any FortiGate with internet-exposed management or weak VPN credentials as in scope for a hunt, whatever its patch level. [1][2][3][4]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1078",
+     "label": "Valid Accounts",
+     "note": "SOCRadar mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1133",
+     "label": "External Remote Services",
+     "note": "SOCRadar mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1136.001",
+     "label": "Create Account: Local Account",
+     "note": "SOCRadar mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1003.003",
+     "label": "NTDS",
+     "note": "SOCRadar mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1562.001",
+     "label": "Disable or Modify Tools",
+     "note": "SOCRadar mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1486",
+     "label": "Data Encrypted for Impact",
+     "note": "SOCRadar mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1490",
+     "label": "Inhibit System Recovery",
+     "note": "SOCRadar mapping."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-06-19",
+     "t": "Fortinet addresses the FortiBleed credential campaign",
+     "x": "Fortinet attributes that separate campaign to reused and brute-forced credentials on devices without multi-factor authentication, not a new flaw. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
+     "d": "2026-09",
+     "t": "Earliest exported firewall configurations",
+     "x": "Configuration exports on the server date from early September to 6 October (single source). [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-10-03",
+     "t": "Staging server activity observed",
+     "x": "The operator's open web server is seen on port 8888 (3-6 October), then port 8080 (6-7 October). [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-10-06",
+     "t": "FBI and Secret Service warn FortiBleed is still active",
+     "x": "The advisory lists forticloud-sync among account names seen on compromised devices. It does not mention Contracon. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-10-24",
+     "t": "A victim appears on Krybit's leak portal",
+     "x": "Main Place Mall in Malaysia is listed by Krybit; Netrunner had listed it on 2 October. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "SOCRadar publishes the analysis",
+     "x": "SOCRadar describes the server, the Contracon encryptors and indicators [1]; it had notified Fortinet before publication. [2]",
+     "s": [
+      1,
+      2
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "SOCRadar's threat research unit found a ransomware affiliate's working server that served its files over HTTP with directory listing and no authentication. [1][2]",
+      "The material included 316 files of FortiGate administrator session tokens covering 238 devices in 27 countries, 60 exported firewall configurations, corporate credentials, stolen data and encryptors for Windows and VMware ESXi. [1][2]",
+      "The encryptors carry the name Contracon, which SOCRadar assesses is most likely the affiliate's own label and not an established ransomware group. [1]",
+      "All of the case detail traces back to that one research report; the other coverage found repeats it, so treat the findings as single-source even where two links are given. [1][2]",
+      "Argos view: the value for defenders is that it shows the whole path from firewall to hypervisor in one operation, with concrete artefacts to hunt for today."
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "A FortiGate configuration holds the secrets the device needs to join a network, including VPN, local-user and directory passwords. [1][2]",
+      "The operator used a custom script, fg_decrypt_74.py, to recover VPN and LDAP secrets from the encrypted values in exported configurations using static keys that SOCRadar describes as public. [1]",
+      "That turns one stolen administrator session into usable domain and VPN credentials. [1][2]",
+      "The files do not show how the administrator sessions were obtained, and SOCRadar names prior administrator access and a possible outside access broker as open possibilities. [1][2]",
+      "Credential attacks on FortiGate were already widespread this year: Fortinet said in June that the FortiBleed activity appeared to reuse credentials from earlier incidents and brute force devices with weak passwords and no multi-factor authentication, and that it was not a new vulnerability. [4]",
+      "The FBI and Secret Service said on 6 October that FortiBleed was still active, citing a SOCRadar count of more than 86,644 compromised devices in 194 countries, and that brokers using the chain had supplied access to INC/Lynx and Payload ransomware affiliates. [3]",
+      "No source says the Contracon operator used FortiBleed credentials. [1][3]",
+      "Some reporting points to the 2025 FortiOS authentication bypass flaws CVE-2024-55591 and CVE-2025-24472 as related history, but says they are not shown to be the entry point here; Fortinet lists FortiOS 7.0.0 to 7.0.16 as affected by that advisory, fixed in 7.0.17. [2][6]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "SOCRadar grades the victims in stages: 238 devices with an authenticated management session, 60 with a full configuration exported, 18 with persistence installed, 15 internal networks reached, 6 with post-access compromise and 2 at impact. [1]",
+      "About 87 percent of targeted gateways are in Asia; 208 of the 238 devices are there, mainly in Japan, China, Vietnam, Indonesia and Malaysia, and 15 are in the United States. [1]",
+      "Named or described victims with deeper access include a textile manufacturer with operations in China, Hong Kong and Vietnam, Malaysia's Main Place Mall, an Indonesian airport operator, the Colombian outsourcing firm Excellentiam, a Malaysian agro-industrial company and a US discount retailer. [1]",
+      "Three further organisations in the United Arab Emirates, the Philippines and France show VPN access only. [1]",
+      "For the textile manufacturer, the encryption kit was scoped to 14 ESXi hosts and a ransom banner was pushed to 29; the files do not establish that every host was encrypted, and a claim of 8 TB taken is unverified. [1][2]"
+     ]
+    },
+    {
+     "h": "Attack chain and ATT&CK mapping",
+     "p": [
+      "1. Access: authenticated FortiGate administrator sessions, then configuration export (T1078, T1133). [1]",
+      "2. Persistence on the firewall: an automation stitch named Automatically Syncing, with a trigger named Forticloud-Sync running daily at 15:30, re-creates the forticloud-sync super_admin account (T1136.001, T1098). [1]",
+      "On one device a more aggressive version restores two administrator accounts within an hour of any configuration change and re-opens HTTPS, SSH, SNMP and FortiManager access from the internet. [1][2]",
+      "3. Credentials: configuration secrets are decrypted, Active Directory is enumerated, LSASS and NTDS are dumped and, in at least one network, mailboxes are read over IMAP (T1552.001, T1003.001, T1003.003, T1114.002). [1]",
+      "4. Movement: the operator pivots to vCenter and ESXi through the vSphere API, enables SSH on hypervisors and manipulates virtual disk files directly; Veeam backup, Dell Unity and Synology storage were also targeted (T1021.004, T1490). [1]",
+      "5. Defence evasion: a Go program, edr.exe, carrying 60 embedded drivers is delivered in Base64 pieces through PowerShell and is built to kill security products; six drivers match samples ESET attributes to The Gentlemen's tooling (T1562.001, T1059.001). [1]",
+      "6. Theft: a Krybit client uploads data straight from victim networks to Krybit's server (T1048.003). [1]",
+      "7. Impact: the ESXi locker encrypts datastores and adds the .t3zkep extension; the Windows locker can spread with PsExec or Group Policy, stops 152 process types and 101 services, disables Defender and the firewall and clears event logs (T1486, T1489, T1070.001). [1]",
+      "The firewall count shows reach; it should not be read as 238 ransomware incidents. [1][2]"
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "Code comparison ties both lockers to The Gentlemen, a ransomware-as-a-service operation: the ESXi build matches a published sample at all 39 function addresses compared, while the Windows build is a looser match. [1]",
+      "SOCRadar calls that evidence of code lineage and not of who supplied the tools. [1]",
+      "The link to Krybit is stronger for activity: the operator ran its upload client and Krybit later listed one of the same victims. [1]",
+      "A second brand, Netrunner, is connected only through that one shared victim, and the overlap with the 2025 actor Mora_001 is on technique only. [1]",
+      "SOCRadar's conclusion is a single affiliate drawing on several criminal ecosystems; it names no person or country. [1]",
+      "Argos notes that forticloud-sync also appears in the FBI's October list of account names on FortiBleed-affected devices. [3]",
+      "Argos view: that overlap is a good reason to hunt for the name, but a reused account name is not attribution and should not be reported as a link between the two campaigns."
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "Network: SOCRadar lists the staging server 185.103.164[.]75, the Krybit upload endpoint 65.108.233[.]211:8443 and suspected attacker address 109.104.134[.]209. [1]",
+      "FortiGate: look for the stitch and trigger names above, unknown super_admin accounts, an address object called PENTEST_SRC, webhook actions to outside hosts, actions named exfil-* or add-admin-*, and virtual IPs that expose vCenter or ESXi. [1]",
+      "Compare rules against a known-good configuration and do not rely on names, which an attacker can change. [2]",
+      "ESXi: check for /bin/.vmware-authd, edits to /etc/rc.local.d/local.sh, unexpected @reboot cron entries, API calls that start SSH, tcpdump-uw use and README-CONTRACON.txt. [1]",
+      "Windows: check for scheduled tasks UpdateSystem, UpdateUser and contracon_system, Run values GupdateS and GupdateU, PsExec at C:\\Temp\\psexec.exe, new Group Policy objects named System Update and drivers loaded from hidden temporary files. [1]",
+      "Identity: correlate VPN records with domain controller logs; successful logon (4624) and group membership change (4728) events need to be checked against authorised activity. [2]",
+      "File hashes published by SOCRadar are listed in the indicator fields of this story. [1]"
+     ]
+    },
+    {
+     "h": "Mitigation, remediation and what a fix does not cover",
+     "p": [
+      "There is no single patch for this: the persistence is configuration the attacker added, and removing the stitch alone is not enough. [1]",
+      "SOCRadar advises treating affected devices as compromised, rebuilding them, rotating all administrator, VPN and LDAP credentials and reissuing VPN certificates. [1][2]",
+      "Fortinet's June guidance is to end all sessions, reset passwords, enable multi-factor authentication, move to a current 7.4, 7.6 or 8.0 release, restrict or remove internet management and treat any directory account stored on the firewall as compromised. [4]",
+      "Singapore's Cyber Security Agency adds that a factory reset may be needed where persistence is possible, after collecting logs and configurations because the reset destroys them. [5]",
+      "Move administrator password storage to PBKDF2 and remove legacy hashes. [3][4][5]",
+      "Behind the firewall, keep ESXi SSH off, use lockdown mode, remove direct internet exposure of vCenter, enable the vulnerable driver blocklist and keep isolated or immutable backups. [1]",
+      "SOCRadar also advises patching Veeam (CVE-2024-40711, CVE-2023-27532), Dell Unity (CVE-2025-36604) and Synology DSM (CVE-2024-10441); the files do not show that those attempts succeeded. [1]",
+      "Upgrading FortiOS does not remove a planted account, stitch or stolen directory password. [1][5]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos view: for banks, insurers and critical-infrastructure operators the exposure is wider than the firewall team, because one configuration export can hand over the directory service account, VPN users and a route to the virtualisation and backup layer.",
+      "The victim list includes an airport operator, which SOCRadar classes as critical infrastructure. [1]",
+      "Argos view: where a firewall is found with the backdoor, incident and privacy teams should be engaged at once, since mailbox access and data upload were part of the observed chain and notification clocks may depend on what was reached. This is not legal advice.",
+      "Argos view: third parties matter as much as your own estate; ask outsourcers and managed service providers that connect by VPN whether they have checked for these artefacts."
+     ]
+    },
+    {
+     "h": "Conflicting accounts",
+     "p": [
+      "The numbers differ by what is counted: SOCRadar says 17 of 60 configurations were exported by the backdoor account itself, while a SOCRadar researcher is quoted attributing 34 of 59 configurations in one breakdown to planted administrator accounts. [1][2]",
+      "Headlines describe 238 compromised firewalls; the research funnel shows far fewer networks entered or damaged. [1][2]",
+      "Contracon may be an affiliate's private label or an early brand whose leak site is not yet live; SOCRadar leans to the former. [1]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "The initial access method, whether the sessions came from a broker, and whether the operator is a current Gentlemen affiliate are unknown. [1]",
+      "No Contracon leak site or victim list has been found, and no output shows that the Krybit upload against Main Place Mall actually ran. [1]",
+      "No Fortinet response to this particular report was seen. [2]",
+      "The server appears to have changed hands after 20 November, so current traffic to it may not be this operator. [1]",
+      "What would change the assessment: evidence that an unpatched or new FortiOS flaw supplied the sessions would raise severity; a Fortinet statement tying the sessions to old leaked credentials would narrow the hunt."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity High, status Developing. Confidence is moderate: the technical artefacts are detailed and checkable, but they come from one firm's reading of one server and the entry route is unknown.",
+      "It is not rated Critical because there is no new vulnerability and confirmed damage in the data is limited to a small number of networks. [1]",
+      "Over the next 7 to 30 days Argos expects more victims to find the forticloud-sync account when they check, some follow-on reporting on The Gentlemen and Krybit tooling, and continued sale or reuse of FortiGate access by other actors. This is a judgement, not a forecast of any specific attack.",
+      "This sits alongside, and is separate from, the exploited FortiManager and FortiAnalyzer flaw CVE-2026-147577 covered in another Argos story; no source links the two. [1]",
+      "Questions to ask this week: which FortiGates still accept management from the internet, when each was last compared with a clean configuration, and which directory accounts are stored on them."
+     ]
+    }
+   ],
+   "table": {
+    "title": "SOCRadar victim funnel (stages, not separate victims)",
+    "head": [
+     "Stage",
+     "Meaning",
+     "Devices or networks",
+     "Source"
+    ],
+    "rows": [
+     [
+      "L1",
+      "Authenticated FortiGate management session",
+      "238",
+      "[1]"
+     ],
+     [
+      "L2",
+      "Full configuration exported",
+      "60",
+      "[1]"
+     ],
+     [
+      "L3",
+      "Persistence installed",
+      "18",
+      "[1]"
+     ],
+     [
+      "L4",
+      "Internal network reached",
+      "15",
+      "[1]"
+     ],
+     [
+      "L5",
+      "Post-access compromise",
+      "6",
+      "[1]"
+     ],
+     [
+      "L6",
+      "Impact: encryption, ransom, or theft plus leak listing",
+      "2",
+      "[1]"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Audit every FortiGate for the forticloud-sync account, unknown super_admin accounts and unknown automation stitches against a known-good configuration",
+     "owner": "Network security lead",
+     "when": "within 24 h",
+     "invest": "hours",
+     "risk": "Persistent attacker control of the firewall",
+     "metric": "Every device checked and signed off",
+     "src": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Remove internet administration or restrict it with local-in policy, and enforce MFA on admin and VPN accounts",
+     "owner": "Network security lead",
+     "when": "within 72 h",
+     "invest": "low",
+     "risk": "Repeat access with stolen or guessed credentials",
+     "metric": "No management interface reachable from untrusted networks",
+     "src": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Where compromise is found: preserve evidence, rebuild, rotate admin, VPN and LDAP credentials and reissue VPN certificates",
+     "owner": "Incident response lead",
+     "when": "immediately on finding",
+     "invest": "high",
+     "risk": "Domain access from decrypted configuration secrets",
+     "metric": "All exposed secrets rotated and old sessions ended",
+     "src": [
+      1,
+      5
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Hunt ESXi and Windows hosts for the listed persistence artefacts and the three IP addresses",
+     "owner": "SOC lead",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Staged ransomware not yet run",
+     "metric": "Hunt results recorded per host group",
+     "src": [
+      1
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Turn off ESXi SSH, enable lockdown mode and confirm immutable or offline backups restore",
+     "owner": "Infrastructure lead",
+     "when": "within 14 days",
+     "invest": "medium",
+     "risk": "Hypervisor and backup destruction",
+     "metric": "Restore test passed",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "iocs": [
+    {
+     "type": "ip",
+     "value": "185.103.164[.]75",
+     "confidence": "staging server; may have changed hands after 20 Nov",
+     "source": "SOCRadar, 10 Dec 2026"
+    },
+    {
+     "type": "ip",
+     "value": "65.108.233[.]211",
+     "confidence": "Krybit upload endpoint, port 8443",
+     "source": "SOCRadar, 10 Dec 2026"
+    },
+    {
+     "type": "ip",
+     "value": "109.104.134[.]209",
+     "confidence": "suspected attacker infrastructure",
+     "source": "SOCRadar, 10 Dec 2026"
+    },
+    {
+     "type": "sha256",
+     "value": "470d681572ffde9b13e680d069be86bbba37120e4855e64efadc7aeb7cdf699d",
+     "confidence": "Contracon ESXi locker",
+     "source": "SOCRadar, 10 Dec 2026"
+    },
+    {
+     "type": "sha256",
+     "value": "bb626ee6b8d82368f9e4cf08903d2b61d386303aa2ccf979140ce1c79268aac8",
+     "confidence": "Contracon Windows locker",
+     "source": "SOCRadar, 10 Dec 2026"
+    },
+    {
+     "type": "sha256",
+     "value": "d99b72010c75b7cd1d90faee08c330d84364e9a846cc9f6232941cef4162c288",
+     "confidence": "Krybit client (Windows)",
+     "source": "SOCRadar, 10 Dec 2026"
+    },
+    {
+     "type": "sha256",
+     "value": "51589e0248f8362f2e5a99911ec6038e2551f6d5edc41b111a497258da6fffd0",
+     "confidence": "Krybit client (Linux x86-64)",
+     "source": "SOCRadar, 10 Dec 2026"
+    },
+    {
+     "type": "sha256",
+     "value": "caa02afea04053865a394aa270cb44fac77d4e054ae9d0dd85d01e73541e0f3a",
+     "confidence": "Krybit client (Linux ARM)",
+     "source": "SOCRadar, 10 Dec 2026"
+    },
+    {
+     "type": "sha256",
+     "value": "14507130b07bba7199f96dc3da7aedfd230ec3bc3188378293cfb4c3314320c8",
+     "confidence": "EDR killer",
+     "source": "SOCRadar, 10 Dec 2026"
+    }
+   ],
+   "detections": [
+    {
+     "lang": "sigma",
+     "title": "Contracon persistence names on Windows (needs validation)",
+     "code": "title: Contracon persistence names\nstatus: experimental\nlogsource:\n  product: windows\n  category: process_creation\ndetection:\n  task:\n    Image|endswith: '\\\\schtasks.exe'\n    CommandLine|contains:\n      - 'contracon_system'\n      - 'UpdateSystem'\n      - 'UpdateUser'\n  exfil:\n    CommandLine|contains|all:\n      - '-parallel'\n      - '-max-batch-mb'\n  condition: task or exfil\nfalsepositives:\n  - Legitimate software using generic task names\nlevel: high",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "assets": "Internet-facing FortiGate firewalls and SSL VPN, the Active Directory accounts stored on them, vCenter and ESXi hosts, and backup and storage systems reachable from inside.",
+   "gaps": [
+    "Initial access method for the administrator sessions is unknown. [1][2]",
+    "No public list of affected devices or organisations. [1]",
+    "No Fortinet response to this report was seen. [2]",
+    "Findings rest on one research firm's analysis. [1]"
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Contracon Ransomware Exposed: Affiliate Server Reveals Ties to The Gentlemen and Krybit",
+     "pub": "SOCRadar",
+     "date": "10 Dec 2026",
+     "url": "https://socradar.io/blog/contracon-ransomware-the-gentlemen-krybit/",
+     "type": "Original research"
+    },
+    {
+     "n": 2,
+     "title": "Exposed Ransomware Server Reveals 238 Compromised FortiGate Firewalls and Persistent Admin Accounts",
+     "pub": "WindowsForum (relaying BleepingComputer)",
+     "date": "10 Dec 2026",
+     "url": "https://windowsforum.com/news/exposed-ransomware-server-reveals-238-compromised-fortigate-firewalls-and-persistent-admin-accounts.456363/",
+     "type": "Secondary reporting"
+    },
+    {
+     "n": 3,
+     "title": "FortiBleed Operations Continue Targeting Exposed Systems Leading to Reports of Lockouts (JCSA-20261006-01)",
+     "pub": "FBI and US Secret Service",
+     "date": "6 Oct 2026",
+     "url": "https://www.ic3.gov/CSA/2026/261006.pdf",
+     "type": "Government advisory"
+    },
+    {
+     "n": 4,
+     "title": "Analysis of Reported Credential Compromise of FortiGate Devices",
+     "pub": "Fortinet PSIRT",
+     "date": "19 Jun 2026",
+     "url": "https://www.fortinet.com/blog/psirt-blogs/analysis-of-reported-credential-compromise-of-fortigate-devices",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 5,
+     "title": "Advisory on Credential Compromise of FortiGate Devices (FortiBleed), AD-2026-007",
+     "pub": "Cyber Security Agency of Singapore",
+     "date": "22 Jun 2026",
+     "url": "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-007/",
+     "type": "Government advisory"
+    },
+    {
+     "n": 6,
+     "title": "FG-IR-24-535: Authentication bypass in Node.js websocket module and CSF requests",
+     "pub": "FortiGuard PSIRT",
+     "date": "14 Jan 2025",
+     "url": "https://www.fortiguard.com/psirt/FG-IR-24-535",
+     "type": "Vendor advisory (read as search excerpt)"
+    }
+   ],
+   "families": [
+    "Contracon",
+    "Krybit",
+    "The Gentlemen"
+   ]
+  },
+  {
+   "id": "extendthemes-kubio-notice-feed-supply-chain-2026-12",
+   "title": "Kubio and ExtendThemes: a poisoned promotional notice created hidden WordPress administrators",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Software supply chain",
+   "started": "2026-12-05",
+   "updated": "2026-12-11",
+   "takeaways": [
+    "Attackers altered the remote notice feeds of ExtendThemes WordPress plugins, so that a promotional message shown in the dashboard ran JavaScript with the logged-in administrator's rights; no plugin code on WordPress.org was changed. [1][2]",
+    "The script created a visible and a hidden administrator, uploaded a fake plugin and wrote a must-use plugin that hides the second account. [2][4]",
+    "The vendor is reported to say the malicious notice was served from 5 December 20:25 UTC and that last cached copies expired on 7 December 14:18 UTC; expiry and updating do not remove what was already planted. [1]",
+    "Observed execution is in Kubio (over 80,000 active installations), but all eight listed plugins carry the same unescaped-output weakness and were closed on WordPress.org. [1][3][4]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1195.002",
+     "label": "Compromise Software Supply Chain",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1059.007",
+     "label": "JavaScript",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1136",
+     "label": "Create Account",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1505.003",
+     "label": "Server Software Component: Web Shell",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1564",
+     "label": "Hide Artifacts",
+     "note": "Argos mapping."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-12-05",
+     "t": "Malicious notice served",
+     "x": "The vendor's notice, as relayed by Wordfence, dates the start to 20:25 UTC. Files in the fake plugin carry a build time near 22:59 UTC. [1][4]",
+     "s": [
+      1,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-06",
+     "t": "First site compromise reported; plugins closed",
+     "x": "Researcher Théophile Bellintani saw four new admins appear at 09:13 UTC and told Wordfence; WordPress.org closed all eight plugins the same day. [2][4]",
+     "s": [
+      2,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Cached notices expire; Patchstack lists a fix",
+     "x": "Last cached copies expired at 14:18 UTC per the vendor; Patchstack names Kubio 2.9.5.1 as fixed. [1][3]",
+     "s": [
+      1,
+      3
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Patched downloads still inconsistent",
+     "x": "Several plugins remained closed on WordPress.org and no vendor statement had been seen by reporters at that point. [3][4][6]",
+     "s": [
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Wordfence adds the vendor's account",
+     "x": "Wordfence says ExtendThemes has published an incident notice, switched notifications off and that WordPress.org pushed an automatic Kubio update. [1]",
+     "s": [
+      1
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "ExtendThemes plugins fetch promotional notices from the vendor's own servers and print them in the WordPress dashboard. [1][4]",
+      "Attackers changed what those servers returned, so the advert became a script that ran in the browser of any administrator who opened the dashboard. [1][2]",
+      "Because the script acted inside the administrator's own session, its requests came from the real user's address and looked like ordinary administration. [4]",
+      "Nothing in the plugin repository changed, so checking plugin file integrity would not have shown the attack. [1][2]",
+      "Argos view: this is a supply-chain compromise through content, not code; any product that renders remote vendor messages inside an administrator console deserves the same suspicion."
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "The plugins request a vendor REST endpoint, cache the reply and print the message field into the admin page without escaping it, which is a stored cross-site scripting condition. [2][4]",
+      "Kubio, SiteLeads and the two iConvert plugins use a feed at kubiobuilder[.]com, while Colibri, Mesmerize, Materialis and One Page Express use one at extendthemes[.]com. [2]",
+      "The four older plugins fetch their feed over plain HTTP, which would also let someone tampering with the network deliver a malicious notice. [2][4]",
+      "The Kubio notice, record 88002, had no expiry or delay and hid a loader inside an off-screen broken image whose error handler pulled a script from kiingxross[.]com. [4]",
+      "How the attackers gained control of the feeds has not been explained. [3][4]"
+     ]
+    },
+    {
+     "h": "Affected plugins and versions",
+     "p": [
+      "Reported as affected up to and including: Kubio AI Page Builder 2.9.5, Colibri Page Builder 1.0.392, Mesmerize Companion 1.6.179, One Page Express Companion 1.6.55, Materialis Companion 1.3.61, SiteLeads 1.3.0, iConvert Email Marketer 1.2.1 and iConvert Promoter 1.3.0. [2][4]",
+      "Kubio 2.9.5.1 is listed as fixed, filtering remote notices before display, and 2.9.6 removes the remote notice system and warns sites that show signs of attack. [2][3][6]",
+      "No fixed versions had been named for the other seven plugins in the reporting reviewed. [4][6]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "Kubio has more than 80,000 active installations, and the four older companion plugins add roughly 145,000. [3][4]",
+      "Reporting puts the combined install base of the eight plugins at about 225,000. [5]",
+      "Install counts are exposure, not victims: no source gives a number of compromised sites. [3][5]",
+      "The only observed execution was through Kubio; a matching notice on the older feed, record 88003, carried 1 January 1970 start and end dates and did not display in Wordfence's tests, although with valid dates it would have rendered unescaped in all four. [1][4]"
+     ]
+    },
+    {
+     "h": "Attack chain and ATT&CK mapping",
+     "p": [
+      "1. The attacker places a malicious record in the vendor feed (T1195.002, Argos mapping). [1][2]",
+      "2. An administrator opens wp-admin; the cached notice renders and the hidden image loads the remote script (T1059.007). [4]",
+      "3. The loader checks in with the attacker's server, which can tell it to skip sites already infected. [4]",
+      "4. It creates an administrator with a random six to nine letter lowercase name and a free-mail address; because this runs on every page load, one site gained four accounts in about 30 seconds (T1136). [4]",
+      "5. It uploads a fake plugin called WP Object Cache Extension without activating it and calls a PHP file inside it directly, creating a second, backdated administrator with a service-like name such as handler, support or backup (T1505.003). [2][4]",
+      "6. An obfuscated must-use plugin hides that account from user queries, adjusts the user count and removes it from Wordfence's stored administrator list (T1564). [4]",
+      "7. The credentials are stored in a database option and sent to the attacker. [4]"
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "No source attributes the activity to a named group or country. [2][3]",
+      "Wordfence published a similar feed-poisoning case against another vendor, BdThemes, in August 2026, but no source in this run links the two. [7]",
+      "Argos view: the build time on the fake plugin hours after the feed change suggests tooling prepared for this campaign, which is an inference and not an attribution. [1][4]"
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "Domain: kiingxross[.]com, serving the loader script under /c-assets/. [2][4]",
+      "Web logs: a 404 request to /wp-admin/x from an administrator session is a trace of the broken-image loader, alongside unexpected calls to user-new.php, the plugin upload page and cache-rebuild.php. [4][5]",
+      "Files: a wp-content/plugins/wp-object-cache-ext directory, and files in wp-content/mu-plugins named class-wp-query-filter, wp-session-handler, class-wp-cache or wp-core-utils followed by six hexadecimal characters; their timestamps copy wp-config.php. [2][4]",
+      "Database: an option named _wp_ plus six hexadecimal characters plus _hd, and notice caches such as kubio_remote_notifications. [4]",
+      "Accounts: query the users table directly, because the hidden administrator does not appear on the normal Users screen. [4][6]",
+      "Free-mail addresses, or addresses at wordpress.org, example.com, wp-mail.org or site-admin.net, have been listed for rogue accounts. [4]"
+     ]
+    },
+    {
+     "h": "Mitigation, remediation and what the fix does not cover",
+     "p": [
+      "Patchstack's guidance, as relayed, is to treat a site as compromised if an administrator opened wp-admin with Kubio 2.9.5 or earlier active between 5 and 7 December. [3]",
+      "Updating Kubio or waiting for the notice to expire does not remove accounts or files already created. [1][6]",
+      "If signs are found, remove rogue users, the fake plugin, the must-use file and the credential option, or restore a backup from before the compromise, then reset administrator passwords, end all sessions and regenerate the keys and salts in wp-config.php. [3][4][6]",
+      "Where a plugin has no fix, block the feed requests or deactivate the plugin and delete the cached notices. [3][4]",
+      "Argos view: pick a restore point from before 5 December 20:25 UTC, the vendor's start time, rather than 6 December. [1]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos view: marketing sites, campaign microsites and partner portals are often run on WordPress outside the main change process, including at banks, insurers and utilities, so the first task is finding them.",
+      "Argos view: an attacker with administrator rights can alter pages, add scripts that capture form input and reach whatever customer data the site stores. No source reports that this happened in this campaign.",
+      "Argos view: if a compromised site collects personal data, privacy and incident teams should assess notification duties on the facts of that site. This is not legal advice."
+     ]
+    },
+    {
+     "h": "Conflicting accounts",
+     "p": [
+      "Severity scores differ: Wordfence rates the unescaped-output flaw 5.4 and Patchstack 5.8, both Medium, which understates the outcome when a feed is actually poisoned. [3][4]",
+      "Reports of 6 to 8 December and a 10 December research note say ExtendThemes had made no public statement, while Wordfence's 9 December update says it has published an incident notice. [1][3][5][6]",
+      "Accounts of repository status differ: one report says downloads were disabled for six plugins, others that all eight were closed. [2][4]",
+      "Wordfence's own page could only be read as a search excerpt in this run, so vendor statements relayed through it are single-source. [1]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "The number of compromised sites, the identity of the attacker, how the feed servers were accessed and whether harvested credentials have been used are not known. [3][4]",
+      "It is not independently confirmed that the vendor's endpoints are clean beyond the vendor's own reported statement. [1][5]",
+      "No CVE identifier had been assigned in the reporting reviewed. [4]",
+      "What would change the assessment: reports of confirmed victims at scale or follow-on theft would support raising severity; vendor-confirmed fixes for all eight plugins and a root cause would move the story toward Stable."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity High, status Developing. Confidence is high that the compromise happened and how it works, since independent write-ups agree on the mechanism, and low on scale. [1][2][4]",
+      "It is High and not Critical because the serving window was under two days and execution required an administrator to open the dashboard. [1][4]",
+      "Over the next 7 to 30 days Argos expects delayed discoveries of hidden accounts and possibly reuse of access by the operator on sites that were never cleaned. This is a judgement.",
+      "Questions to ask: which of our WordPress sites carry any of the eight plugins, did an administrator sign in between 5 and 7 December, and who has checked the database rather than the Users screen?"
+     ]
+    }
+   ],
+   "table": {
+    "title": "Affected plugins (versions up to and including)",
+    "head": [
+     "Plugin",
+     "Affected up to",
+     "Feed host",
+     "Source"
+    ],
+    "rows": [
+     [
+      "Kubio AI Page Builder",
+      "2.9.5",
+      "kubiobuilder[.]com",
+      "[2][4]"
+     ],
+     [
+      "SiteLeads",
+      "1.3.0",
+      "kubiobuilder[.]com",
+      "[2][4]"
+     ],
+     [
+      "iConvert Email Marketer",
+      "1.2.1",
+      "kubiobuilder[.]com",
+      "[2][4]"
+     ],
+     [
+      "iConvert Promoter",
+      "1.3.0",
+      "kubiobuilder[.]com",
+      "[2][4]"
+     ],
+     [
+      "Colibri Page Builder",
+      "1.0.392",
+      "extendthemes[.]com",
+      "[2][4]"
+     ],
+     [
+      "Mesmerize Companion",
+      "1.6.179",
+      "extendthemes[.]com",
+      "[2][4]"
+     ],
+     [
+      "Materialis Companion",
+      "1.3.61",
+      "extendthemes[.]com",
+      "[2][4]"
+     ],
+     [
+      "One Page Express Companion",
+      "1.6.55",
+      "extendthemes[.]com",
+      "[2][4]"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Inventory every WordPress site for the eight plugins",
+     "owner": "Web platform lead",
+     "when": "within 24 h",
+     "invest": "hours",
+     "risk": "Unknown compromised sites",
+     "metric": "All sites listed with plugin versions",
+     "src": [
+      2,
+      4
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "On sites with an admin login between 5 and 7 December, check the users table, plugins and mu-plugins directories and web logs; clean or restore and rotate credentials and salts",
+     "owner": "SOC lead",
+     "when": "within 24 h",
+     "invest": "medium",
+     "risk": "Hidden administrator persistence",
+     "metric": "Each site recorded as clean or rebuilt",
+     "src": [
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Update Kubio to 2.9.6 and block the notice feeds or deactivate plugins with no named fix",
+     "owner": "Web platform lead",
+     "when": "within 72 h",
+     "invest": "low",
+     "risk": "Repeat execution from a vendor feed",
+     "metric": "No affected version loads a remote notice",
+     "src": [
+      3,
+      4,
+      6
+     ]
+    }
+   ],
+   "iocs": [
+    {
+     "type": "domain",
+     "value": "kiingxross[.]com",
+     "confidence": "reported by multiple write-ups of Wordfence research",
+     "source": "Wordfence via The Hacker News"
+    }
+   ],
+   "detections": [
+    {
+     "lang": "spl",
+     "title": "Loader trace and rogue-plugin calls in web logs (needs validation; adjust index and fields)",
+     "code": "index=<web_access> (uri_path=\"/wp-admin/x\" status=404) OR uri_path=\"*wp-object-cache-ext/cache-rebuild.php\"",
+     "src": [
+      4,
+      5
+     ]
+    }
+   ],
+   "assets": "WordPress sites running any ExtendThemes plugin, their administrator accounts, and any personal data or forms those sites handle.",
+   "gaps": [
+    "No victim count or attribution. [3][4]",
+    "How the vendor feeds were taken over is unexplained. [3]",
+    "No named fix for seven of the eight plugins. [4][6]",
+    "Wordfence page read only as a search excerpt. [1]"
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "PSA: Supply Chain Compromise in ExtendThemes Ecosystem via Poisoned Notification Feeds",
+     "pub": "Wordfence",
+     "date": "6 Dec 2026, updated 9 Dec",
+     "url": "https://www.wordfence.com/blog/2026/12/extendthemes-supply-chain-compromise/",
+     "type": "Original research (read as search excerpt)"
+    },
+    {
+     "n": 2,
+     "title": "Hackers Poison WordPress Plugin Notification Feeds to Plant Hidden Admin Accounts",
+     "pub": "The Hacker News",
+     "date": "9 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html",
+     "type": "Reporting"
+    },
+    {
+     "n": 3,
+     "title": "Poisoned Notice Feeds: The ExtendThemes/Kubio WordPress Supply-Chain Attack",
+     "pub": "Cloud Security Alliance Labs",
+     "date": "10 Dec 2026",
+     "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-extendthemes-notice-feed-supply-chain-2026/",
+     "type": "Research note"
+    },
+    {
+     "n": 4,
+     "title": "Attackers poisoned the dashboard notices in Kubio",
+     "pub": "HOL",
+     "date": "6 Dec 2026",
+     "url": "https://hol.org/blog/extendthemes-kubio-supply-chain-compromise",
+     "type": "Analysis"
+    },
+    {
+     "n": 5,
+     "title": "ExtendThemes supply chain attack creates rogue WordPress admins",
+     "pub": "BleepingComputer",
+     "date": "8 Dec 2026",
+     "url": "https://www.bleepingcomputer.com/news/security/extendthemes-supply-chain-attack-creates-rogue-wordpress-admins/",
+     "type": "Reporting"
+    },
+    {
+     "n": 6,
+     "title": "Kubio WordPress Plugin Attack: What to Check",
+     "pub": "SpotOn Tech",
+     "date": "Dec 2026",
+     "url": "https://spotontech.com/blog/extendthemes-kubio-wordpress-supply-chain-attack/",
+     "type": "Analysis"
+    },
+    {
+     "n": 7,
+     "title": "PSA: Supply Chain Compromise in BdThemes Ecosystem via Poisoned API Response",
+     "pub": "Wordfence",
+     "date": "Aug 2026",
+     "url": "https://www.wordfence.com/blog/2026/08/psa-supply-chain-compromise-in-bdthemes-ecosystem-via-poisoned-api-response/",
+     "type": "Original research (read as search excerpt)"
+    }
+   ]
+  },
+  {
+   "id": "walletlink-banking-extension-fraud-2026-12",
+   "title": "WalletLink: a sideloaded Chrome extension rewrites bank transfers and hides the change from the customer",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Banking fraud",
+   "started": "2026-08",
+   "updated": "2026-12-11",
+   "takeaways": [
+    "Cleafy reported on 10 December a fraud kit, WalletLink, built around a malicious Chrome extension that can change the beneficiary and sometimes the amount of a bank transfer while showing the victim what they typed. [1][2]",
+    "Modules are hand-built for 14 banking applications; Cleafy places them in Italy and Germany and does not name the banks. [1][2]",
+    "It does not break strong customer authentication: it changes what is being authorised inside the page, then rewrites balances, history and receipts to delay discovery. [1]",
+    "Infection starts with an Italian invoice email carrying a script disguised as a PDF, and possibly a ClickFix fake verification page that has not yet been seen live. [1][2]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1566.001",
+     "label": "Spearphishing Attachment",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1204",
+     "label": "User Execution",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1574",
+     "label": "Hijack Execution Flow (DLL side-loading)",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1176",
+     "label": "Software Extensions",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1539",
+     "label": "Steal Web Session Cookie",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1185",
+     "label": "Browser Session Hijacking",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1565.002",
+     "label": "Transmitted Data Manipulation",
+     "note": "Listed by Cleafy."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-06",
+     "t": "Part of the delivery chain documented",
+     "x": "Cleafy says D3Lab publicly described the first chain in June (single source). [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-08",
+     "t": "Campaign activity",
+     "x": "Cleafy dates activity from late August 2026. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Technical report and wider coverage",
+     "x": "Cleafy publishes its analysis and Malwarebytes summarises it with consumer advice. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "Cleafy describes a fraud kit whose browser extension sits inside the customer's own online banking session and alters the payment before it reaches the bank. [1][2]",
+      "The customer approves what appears to be their own transfer, while the account number, and in some variants the amount, belong to the attacker. [1][2]",
+      "Funds go to accounts controlled by the actor or by money mules. [1]",
+      "Because the session, device and user are genuine, controls that look for a stranger logging in have less to work with. This is Argos's judgement.",
+      "The technical detail rests on Cleafy's research; the other coverage found summarises it, so most claims below are single-source. [1][2][3]"
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "Nothing here is a Chrome vulnerability: the weakness is that code running with the user's rights can change browser policy and get an extension installed outside the Web Store. [1]",
+      "The loader adds the extension identifier to the ExtensionInstallAllowlist policy, names a web listener on the local machine as a trusted install source, serves the package from it and simulates input to confirm the Add extension prompt. [1][2]",
+      "It then registers a Chrome native messaging host, which lets the extension reach the operating system and run commands. [1][3]",
+      "The extension uses Chrome's current Manifest V3 design and keeps its background worker alive with alarms, polling, an open debugger session and a WebSocket. [1]",
+      "Names begin with Cloud followed by a pseudo-random string, for example Cloud vn105rkj64. [1][2]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "Cleafy counts modules for 14 banking applications in Italy and Germany. [1]",
+      "No source gives numbers of infected machines, fraudulent transfers or money lost. [1][2]",
+      "The lures are in Italian and refer to invoices, which points at business as well as retail users. [1]",
+      "Argos view: the German targeting has no described German-language lure, so the delivery route there is an open question."
+     ]
+    },
+    {
+     "h": "Attack chain and ATT&CK mapping",
+     "p": [
+      "1. An invoice email, sometimes from a compromised sender, carries a JavaScript file with a .pfd.js double extension (T1566.001). [1][2]",
+      "2. Windows Script Host runs it, dropping a signed executable and a malicious DLL; side-loading the DLL starts hidden PowerShell (T1204, T1574). [1]",
+      "3. Alternatively, a ClickFix page shows a failed verification and tells the user to press Win+R and paste a command already placed on the clipboard; Cleafy rates this route potential. [1][2]",
+      "4. The loader changes browser policy, installs the extension and registers the native host (T1176). [1]",
+      "5. The extension reports system and extension details, then exfiltrates cookies and OAuth tokens every few minutes (T1539). [1]",
+      "6. On a targeted bank page, instructions sent as data from the control server are executed by a small interpreter inside the content script, so new actions need no new code. [1]",
+      "7. The transfer is altered, later screens are masked and receipt downloads are blocked with a plausible error (T1185, T1565.002). [1][2]"
+     ]
+    },
+    {
+     "h": "What the injections can do",
+     "p": [
+      "Cleafy groups them into six families: silent transfer swapping; swapping combined with credential theft and social engineering for the second factor; operator-driven overlays showing fake wait, one-time-code, push and lock screens; a configurable harvester for form data, keystrokes and browser storage; fully automatic transfers that trigger the banking application's own handlers; and receipt suppression. [1]",
+      "One variant replaces the bank's support telephone numbers with attacker numbers, turning the customer's own attempt to check into a voice-phishing opportunity. [1][2]",
+      "Some silent modules can raise the amount within set ceilings, and one had fixed recipient accounts and a server-side off switch. [1]",
+      "A live WebSocket channel lets an operator list tabs, run commands and watch the session for operator-driven modules. [1][3]"
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "Cleafy names no group; it refers to a threat actor or set of affiliates. [1]",
+      "Building each bank module requires studying the target application with a real account, which Cleafy says the operator does. [1]",
+      "A separate Brazilian-targeting toolkit that Elastic calls KREMLIN also installs malicious extensions to steal banking sessions, but it works by forging the browser's integrity checks and no source links it to WalletLink. [4]",
+      "Argos view: two unrelated toolkits in four months installing their own browser extensions makes extension control a banking-fraud control, not only an IT hygiene item."
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "Control domains listed: sport9green2026[.]com, cnd-lin-2026[.]com, I5m[.]org and cdn2[.]info; the third domain is rendered with a capital I in some copies and a lowercase L in another, so check both spellings. [1][2][3]",
+      "Extension package SHA-256: 1a2d3bfcf63ebe6cd09484272fed35cf8f3eac2ddccd69a840cb016ebba1df02. [1][2]",
+      "Campaign tag ste_jstest2 appears in control requests tied to the first chain. [1]",
+      "On endpoints, look for unexpected extensions whose name starts with Cloud, unexplained ExtensionInstallAllowlist or ExtensionInstallSources entries, new native messaging host registrations, Windows Script Host launching from a mail attachment and hidden PowerShell. [1]",
+      "Users can inspect chrome://serviceworker-internals for workers they do not recognise. [1]",
+      "Banks cannot see the endpoint, so watch for web pages whose content or behaviour differs from what was served, new payees with unusual amounts and sessions where the support number or receipt function misbehaves. The last two are Argos suggestions."
+     ]
+    },
+    {
+     "h": "Mitigation and remediation",
+     "p": [
+      "Cleafy and Malwarebytes advise that removing the extension is not enough where possible: rebuild the machine and reset passwords from a clean device. [1][2]",
+      "Managed Chrome estates can block extensions by default with the ExtensionSettings policy and allow only approved identifiers; Google says that policy overrides the install sources policy. [5]",
+      "Google's page does not address native messaging, and a loader that can write policy keys may be able to alter local policy, so also alert on policy changes made outside central management (Argos view). [5][1]",
+      "Block script file types from mail and show full file extensions in Windows. [1]",
+      "For banks: show payee and amount on a separate channel such as a mobile push, require strong customer authentication to add payees or change contact details and restrict sessions from devices known to be infected. [1]",
+      "A separate-channel confirmation helps only if the customer actually compares the details. [2]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Italian and German banks are the stated targets, and business customers who process invoices are plausible victims given the lure. [1]",
+      "Argos view: disputes will be harder than usual because the customer did authorise a payment from their own device; fraud, legal and complaints teams should agree how a manipulated authorisation is handled under their payment-services obligations before cases arrive. This is not legal advice.",
+      "Argos view: firms outside Italy and Germany should treat this as a technique to test against, since the interpreter design makes new bank modules a configuration job."
+     ]
+    },
+    {
+     "h": "Conflicting accounts and what is not known",
+     "p": [
+      "Cleafy's report says the email route appears to be the main one and calls ClickFix potential, whereas summaries present two delivery methods side by side. [1][2]",
+      "Cleafy's text gives two kinds of cleanup: removing the extension and resetting credentials, while saying a rebuild is safest; Malwarebytes relays the wipe. [1][2]",
+      "Unknown: the targeted banks, losses, victim count, the registry locations and native host name, loader hashes and who operates it. [1]",
+      "What would change the assessment: confirmed losses, a bank or police warning, or modules for banks outside the two countries."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity High, status Developing. Confidence is moderate: the mechanism is described in detail by one specialist firm, with no victim or loss figures to size it.",
+      "Over the next 7 to 30 days Argos expects possible domain rotation after publication, so the listed domains will age quickly and behaviour-based checks matter more. This is a judgement.",
+      "Questions to ask: do our customer-facing fraud rules see a changed beneficiary inside an authenticated session, can staff browsers install unapproved extensions, and does the payment approval screen show the full destination account?"
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Block the four domains and search proxy, DNS and endpoint data for them and the extension hash",
+     "owner": "SOC lead",
+     "when": "within 24 h",
+     "invest": "hours",
+     "risk": "Active infections",
+     "metric": "Search completed with results recorded",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Enforce default-deny extension policy on managed browsers and alert on local changes to extension and native messaging settings",
+     "owner": "Endpoint lead",
+     "when": "within 14 days",
+     "invest": "medium",
+     "risk": "Sideloaded extensions",
+     "metric": "Only allowlisted extensions present",
+     "src": [
+      1,
+      5
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Show payee and amount on an independent channel for approval and require step-up for new payees and contact changes",
+     "owner": "Digital banking product owner",
+     "when": "next release",
+     "invest": "high",
+     "risk": "In-page transfer manipulation",
+     "metric": "Approval message carries full beneficiary and amount",
+     "src": [
+      1
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Brief fraud and call-centre teams that on-page support numbers can be replaced and receipts blocked",
+     "owner": "Fraud operations lead",
+     "when": "within 7 days",
+     "invest": "low",
+     "risk": "Vishing and delayed reporting",
+     "metric": "Call script updated",
+     "src": [
+      1,
+      2
+     ]
+    }
+   ],
+   "iocs": [
+    {
+     "type": "domain",
+     "value": "sport9green2026[.]com",
+     "confidence": "vendor-published",
+     "source": "Cleafy, 10 Dec 2026"
+    },
+    {
+     "type": "domain",
+     "value": "cnd-lin-2026[.]com",
+     "confidence": "vendor-published",
+     "source": "Cleafy, 10 Dec 2026"
+    },
+    {
+     "type": "domain",
+     "value": "I5m[.]org",
+     "confidence": "vendor-published",
+     "source": "Cleafy, 10 Dec 2026"
+    },
+    {
+     "type": "domain",
+     "value": "cdn2[.]info",
+     "confidence": "vendor-published",
+     "source": "Cleafy, 10 Dec 2026"
+    },
+    {
+     "type": "sha256",
+     "value": "1a2d3bfcf63ebe6cd09484272fed35cf8f3eac2ddccd69a840cb016ebba1df02",
+     "confidence": "vendor-published",
+     "source": "Cleafy, 10 Dec 2026"
+    }
+   ],
+   "detections": [
+    {
+     "lang": "kql",
+     "title": "Script-host launch of a .pfd.js attachment (needs validation; Defender table names)",
+     "code": "DeviceProcessEvents\n| where FileName in~ (\"wscript.exe\",\"cscript.exe\")\n| where ProcessCommandLine contains \".pfd.js\"",
+     "src": [
+      1,
+      2
+     ]
+    }
+   ],
+   "assets": "Online and corporate banking web channels, customer and staff Windows endpoints with Chrome, payment approval journeys.",
+   "gaps": [
+    "Targeted banks, victim numbers and losses are not published. [1]",
+    "Registry paths and native host name are not disclosed. [1]",
+    "No independent technical confirmation of Cleafy's analysis was found. [2][3]"
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "WalletLink: a malicious browser extension adapted for fraud operations",
+     "pub": "Cleafy Labs",
+     "date": "10 Dec 2026",
+     "url": "https://www.cleafy.com/cleafy-labs/walletlink-a-malicious-browser-extension-adapted-for-fraud-operations",
+     "type": "Original research"
+    },
+    {
+     "n": 2,
+     "title": "Malicious Chrome extension secretly redirects your bank transfer",
+     "pub": "Malwarebytes Labs",
+     "date": "10 Dec 2026",
+     "url": "https://www.malwarebytes.com/blog/threat-intel/2026/12/malicious-chrome-extension-secretly-redirects-your-bank-transfer-to-attackers",
+     "type": "Vendor reporting"
+    },
+    {
+     "n": 3,
+     "title": "WalletLink Chrome Extension Hijacks Online Banking Transfers",
+     "pub": "Mallory",
+     "date": "10 Dec 2026",
+     "url": "https://mallory.ai/stories/01a26159-3b2a-76cf-afa1-016051f9993e",
+     "type": "Aggregator"
+    },
+    {
+     "n": 4,
+     "title": "The extension you never installed: KREMLIN forges Chrome's own integrity checks to steal banking sessions",
+     "pub": "Elastic Security Labs",
+     "date": "14 Sep 2026",
+     "url": "https://www.elastic.co/security-labs/threat-command/malicious-browser-extension-kremlin-banking-malware",
+     "type": "Original research (context)"
+    },
+    {
+     "n": 5,
+     "title": "Set Chrome app and extension policies (Windows)",
+     "pub": "Google Chrome Enterprise Help",
+     "date": "accessed 11 Dec 2026",
+     "url": "https://support.google.com/chrome/a/answer/7532015",
+     "type": "Vendor documentation"
+    }
+   ],
+   "families": [
+    "WalletLink"
+   ]
+  },
+  {
+   "id": "brazil-einstein-extortion-ransomware-2026-12",
+   "title": "Brazil: Einstein hospital confirms a second data theft as ransomware claims against the country run four times above baseline",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Ransomware and extortion",
+   "started": "2026-08-04",
+   "updated": "2026-12-11",
+   "covers": [
+    "dl:rw:country:BR"
+   ],
+   "takeaways": [
+    "Einstein Hospital Israelita in São Paulo confirmed on 9 December that data was accessed and removed in an incident it learned of on 2 December, its second disclosed intrusion in about two months. [1][2][4]",
+    "An extortion group calling itself WhiteArmor demands US$12 million and claims 164 GB; the hospital has not confirmed the volume, the patient numbers or the authenticity of the samples. [1][3]",
+    "Argos counts 15 ransomware leak-site claims against Brazilian organisations in the last seven days against about 3.8 expected, driven mostly by two groups, M3rx and The Gentlemen. These are criminals' claims, not confirmed incidents. [9][10]",
+    "A Brazilian consultancy count and Check Point's data both show a rising trend through 2026, so the week is a spike on top of a higher base. [6][7]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1657",
+     "label": "Financial Theft (extortion)",
+     "note": "Argos mapping. No intrusion technique has been confirmed for these cases."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-08-04",
+     "t": "First Einstein intrusion noticed",
+     "x": "The hospital later reported it to the Federal Police and the data protection authority, the ANPD. [3][5]",
+     "s": [
+      3,
+      5
+     ]
+    },
+    {
+     "d": "2026-10-07",
+     "t": "Federal Police operation",
+     "x": "Operation Insidioso served search and temporary detention measures in Joinville; the hospital confirmed the first incident on 8 October. [3][5]",
+     "s": [
+      3,
+      5
+     ]
+    },
+    {
+     "d": "2026-11-23",
+     "t": "Brazil's 2026 count passes last year",
+     "x": "eximia.co counted 224 organisations hit by ransomware, against 154 in all of 2025. [6]",
+     "s": [
+      6
+     ]
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Extortion message to Einstein",
+     "x": "The hospital learned of the new incident when a group said it had breached its systems. [1][3][4]",
+     "s": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-04",
+     "t": "A batch of Brazilian leak-site listings",
+     "x": "M3rx and The Gentlemen listed several Brazilian organisations on the same day. [10]",
+     "s": [
+      10
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Einstein confirms data was taken",
+     "x": "It reported the case to the Federal Police and ANPD and began emailing affected people. [1][2][4]",
+     "s": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "More listings",
+     "x": "The tracker shows new Brazilian entries from Qilin, The Gentlemen and WhiteArmor. [10]",
+     "s": [
+      10
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "One of Brazil's best-known private hospital groups says criminals accessed and removed part of its data, including health information. [1][2][4]",
+      "The hospital says care, treatment safety and operations were not affected. [1][4]",
+      "In the same week, leak-site claims against Brazilian organisations ran well above their recent level. [9][10]",
+      "The two are shown together because both bear on Brazil's extortion risk this week; they are not shown to be one campaign. [10]",
+      "Argos view: the Einstein case is data theft with extortion, and the available reporting does not show that systems were encrypted."
+     ]
+    },
+    {
+     "h": "Background: two incidents at one hospital",
+     "p": [
+      "The first incident was noticed on 4 August and confirmed publicly on 8 October, with names, taxpayer numbers (CPF), birth dates, prescriptions and test results potentially exposed. [3][5]",
+      "Police carried out Operation Insidioso on 7 October, including a temporary detention of a suspect in Joinville, Santa Catarina. [5]",
+      "The December incident is described separately: WhiteArmor is reported to deny any connection with the earlier one, the hospital is said to treat them as separate cases, and another outlet says the hospital has not confirmed whether they are related. [1][3][5]",
+      "No source explains how either intrusion happened. [1][3]"
+     ]
+    },
+    {
+     "h": "What data is affected",
+     "p": [
+      "The hospital lists registration data, personal documents and health information in care records, exam requests and prescriptions. [1][2][4]",
+      "It also lists data from recruitment processes and course enrolment, and in some cases self-declared religion, ethnicity and gender. [1][2][4]",
+      "It says it has found no evidence that electronic medical records or exam results were accessed in this incident. [1][4]",
+      "WhiteArmor claims far more: 225,035 patient records, 48.9 million lines of research data, 86,540 salary records and 62,214 employee profiles, plus contracts and financial documents. [3][5]",
+      "Those figures are the attacker's and are unverified. A technology outlet that reviewed samples found personal information but did not validate the whole set. [3]",
+      "The group also says an AI system carried out the intrusion; no technical proof has been published (single source). [5]",
+      "No public information shows whether any ransom was paid. [2][3]"
+     ]
+    },
+    {
+     "h": "Scope and scale of the Brazilian claims",
+     "p": [
+      "Argos Data Lab shows 15 claims in the last seven days against about 3.8 expected from the previous 28 days. [9]",
+      "In the Argos feed those 15 break down as six by The Gentlemen, six by M3rx, two by Qilin and one by Vexy, spread across technology, professional services, manufacturing, healthcare, energy, transport, food, retail and other sectors. [9]",
+      "The public tracker names organisations including WK Tecnologia, Sagres Informática, 5S Transportes, Usina Porto Rico, Médicos de Olhos and Grupo Etilux; none of those listings is treated here as a confirmed breach. [10]",
+      "For context, eximia.co counted 31 Brazilian ransomware victims in September against five a year earlier, with industry and accounting or law firms leading the year at 36 each (single source). [6]",
+      "Check Point ranked Brazil ninth worldwide in the third quarter with 2.2 percent of leak-site victims. [7]",
+      "Check Point's November data, as relayed, puts Brazilian organisations at 4,009 attack attempts per week on average, up 20 percent in a year; that measures all attacks, not ransomware. [8]"
+     ]
+    },
+    {
+     "h": "Attack chain and ATT&CK mapping",
+     "p": [
+      "For Einstein, only the end of the chain is known: access, removal of data and an extortion demand (T1657, Argos mapping). [1][3]",
+      "For the leak-site listings, the tracker records the claim and an estimated attack date, not a method. [10]",
+      "Argos view: do not assign an entry route to these Brazilian victims from other cases involving the same brands."
+     ]
+    },
+    {
+     "h": "Actors",
+     "p": [
+      "WhiteArmor presents itself as an extortion group; no source reviewed gives its origin or links it to a known operation. [3][5]",
+      "The Gentlemen and Qilin are the two largest groups in Check Point's third-quarter ranking, at 12 and 13 percent of claims. [7]",
+      "M3rx accounts for a same-day cluster of Brazilian listings on 4 December. [10]",
+      "Argos view: a same-day batch often reflects how a group publishes more than when victims were breached, which can inflate a one-week count."
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "No indicators have been published for the Einstein incident or the listed Brazilian victims. [1][3][10]",
+      "The hospital warns that criminals may use the stolen details to pose as Einstein and ask for payments, passwords or authentication codes. [2]",
+      "Argos suggestion: organisations holding Brazilian patient or staff data should watch for CPF-personalised phishing and for payment requests that quote real appointment or enrolment details.",
+      "Argos suggestion: check whether your suppliers or customers appear in the tracker listings, then confirm with them directly before acting."
+     ]
+    },
+    {
+     "h": "Mitigation and what it does not cover",
+     "p": [
+      "Affected individuals should verify any billing or appointment request through official channels and never share codes or passwords. [2]",
+      "The hospital says it added containment measures and is reviewing access controls and information security. [4]",
+      "Argos view: containment does not recall data already copied, so the fraud risk to patients and staff persists whatever happens with the demand.",
+      "Argos view for organisations in Brazil: phishing-resistant MFA on remote access, tested offline backups and monitoring for bulk data movement cover the main routes extortion groups use, without assuming which was used here."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "The hospital reported to the ANPD and the Federal Police. [1][2][4]",
+      "The material includes categories that Brazil's data protection law, the LGPD, treats as sensitive. [2]",
+      "For financial services, Brazil's central bank recorded 99 incidents at financial institutions through September against 76 in all of 2025, as cited by eximia.co's coverage. [6]",
+      "Cyber insurance premiums rose 63.1 percent in the first half and claims paid rose 348.2 percent, according to figures cited there from the insurers' confederation (single source). [6]",
+      "Argos view: insurers and banks with Brazilian health-sector clients should expect identity-fraud attempts using medical context, and should review third-party exposure."
+     ]
+    },
+    {
+     "h": "Conflicting accounts",
+     "p": [
+      "One report's summary says only recruitment and course data was accessed, while the hospital's fuller statement includes health data. [4]",
+      "The first incident is dated to August when detected and to October when disclosed, and some outlets describe it as the October attack. [3][4][5]",
+      "Argos's count of 15 differs from the tracker page, which showed about 17 Brazilian entries for 3 to 10 December when read; snapshots differ. [9][10]",
+      "At least one listing tagged Brazil, bambacomputers.com, is described on the tracker as an Ohio business, so country tags can be wrong. [10]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "The intrusion method, the true number of people affected, the authenticity of the attacker's data, whether the two Einstein incidents are linked and whether money changed hands are all unknown. [1][3]",
+      "Whether the listed Brazilian organisations suffered encryption, data theft or nothing is unknown. [10]",
+      "What would change the assessment: publication of the data, a hospital figure for affected people, an ANPD action, or a second week of claims at this level."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity High, status Developing. Confidence is high that Einstein lost data, since the hospital says so, and low on its scale; confidence in the claims spike as a measure of real incidents is low. [1][9]",
+      "Argos Data Lab projects about six Brazilian claims in the next seven days, with an 80 percent range of 2 to 17; it is a statistical forecast of claims, not of attacks. [9]",
+      "Over 7 to 30 days Argos expects possible leak publication or pressure tactics from WhiteArmor, further individual notifications by the hospital and a claim rate that falls back from this week's peak but stays above the earlier baseline. This is a judgement."
+     ]
+    }
+   ],
+   "table": {
+    "title": "Einstein: what the hospital confirms and what the attacker claims",
+    "head": [
+     "Topic",
+     "Hospital",
+     "WhiteArmor claim (unverified)",
+     "Source"
+    ],
+    "rows": [
+     [
+      "Data",
+      "Registration, documents, health data in care records and prescriptions, recruitment and course data",
+      "164 GB, about 329,000 files",
+      "[1][3]"
+     ],
+     [
+      "Patients",
+      "No number given",
+      "225,035 patient records",
+      "[1][3]"
+     ],
+     [
+      "Electronic medical records",
+      "No evidence of access",
+      "Not addressed in sources reviewed",
+      "[1][4]"
+     ],
+     [
+      "Money",
+      "No payment information",
+      "US$12 million demand",
+      "[1][2][3]"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P2",
+     "a": "Check Brazilian suppliers, customers and subsidiaries against current leak-site listings and confirm directly with any named",
+     "owner": "Third-party risk lead",
+     "when": "within 7 days",
+     "invest": "hours",
+     "risk": "Unnoticed supplier compromise",
+     "metric": "All Brazilian critical suppliers checked",
+     "src": [
+      10
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Warn staff and patients with Einstein relationships about payment and code requests that quote real details",
+     "owner": "Fraud operations lead",
+     "when": "within 7 days",
+     "invest": "low",
+     "risk": "Follow-on fraud",
+     "metric": "Notice sent and reports tracked",
+     "src": [
+      2
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "For Brazilian entities, test offline restore and alert on bulk outbound transfers",
+     "owner": "Infrastructure lead",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Encryption and data theft",
+     "metric": "Restore test passed and egress alert live",
+     "src": [
+      6
+     ]
+    }
+   ],
+   "assets": "Operations, suppliers and customers in Brazil, especially health, professional services, manufacturing and financial institutions.",
+   "gaps": [
+    "No intrusion method or indicators published. [1][3]",
+    "Attacker volumes unverified. [3]",
+    "Leak-site claims are not confirmed incidents. [10]"
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Einstein é alvo de segundo ataque hacker em dois meses; dados pessoais de pacientes foram acessados",
+     "pub": "Times Brasil",
+     "date": "10 Dec 2026",
+     "url": "https://timesbrasil.com.br/brasil/einstein-e-alvo-de-segundo-ataque-hacker-em-dois-meses-dados-pessoais-de-pacientes-foram-acessados/",
+     "type": "Reporting of hospital statement"
+    },
+    {
+     "n": 2,
+     "title": "Hospital Israelita Albert Einstein sofre segundo ataque hacker em 60 dias",
+     "pub": "Convergência Digital",
+     "date": "10 Dec 2026",
+     "url": "https://convergenciadigital.com.br/mercado/hospital-israelita-albert-einstein-sofre-segundo-ataque-hacker-em-60-dias/",
+     "type": "Reporting"
+    },
+    {
+     "n": 3,
+     "title": "Hackers exigem US$ 12 milhões do Hospital Albert Einstein; veja o que se sabe",
+     "pub": "TMC",
+     "date": "Dec 2026",
+     "url": "https://tmc.com.br/brasil/ataque-hacker-hospital-albert-einstein-milhoes/",
+     "type": "Reporting"
+    },
+    {
+     "n": 4,
+     "title": "Hackers acessam dados do Hospital Albert Einstein em ataque cibernético",
+     "pub": "SBT News",
+     "date": "9 Dec 2026",
+     "url": "https://sbtnews.sbt.com.br/noticia/policia/hackers-acessam-dados-do-hospital-albert-einstein-em-ataque-cibernetico",
+     "type": "Reporting of hospital statement"
+    },
+    {
+     "n": 5,
+     "title": "Hacker invade Albert Einstein e expõe dados de pacientes em SP",
+     "pub": "TechCripto",
+     "date": "10 Dec 2026",
+     "url": "https://techcripto.com/noticias/hack-albert-einstein-dados/12/2026/",
+     "type": "Reporting"
+    },
+    {
+     "n": 6,
+     "title": "Ataques cibernéticos dispararam 45% no Brasil em 2026",
+     "pub": "Times Brasil (eximia.co survey)",
+     "date": "5 Dec 2026",
+     "url": "https://timesbrasil.com.br/brasil/ataques-ciberneticos-dispararam-45-no-brasil-em-2026-ceo-alerta-a-pergunta-nao-e-se-mas-quando/",
+     "type": "Reporting"
+    },
+    {
+     "n": 7,
+     "title": "Ransomware bate recorde de vítimas em cenário mais fragmentado; Brasil figura no top 10",
+     "pub": "Security Leaders (Check Point Research)",
+     "date": "3 Dec 2026",
+     "url": "https://securityleaders.com.br/ransomware-bate-recorde-de-vitimas-em-cenario-mais-fragmentado-brasil-figura-no-top-10/",
+     "type": "Reporting of vendor research"
+    },
+    {
+     "n": 8,
+     "title": "Brasil registra média de 4 mil ataques cibernéticos semanais por organização em 2026",
+     "pub": "SITEPD (Check Point Research)",
+     "date": "10 Dec 2026",
+     "url": "https://sitepd.org.br/2026/12/10/brasil-registra-media-de-4-mil-ataques-ciberneticos-semanais-por-organizacao-em-2026/",
+     "type": "Reporting of vendor research"
+    },
+    {
+     "n": 9,
+     "title": "Argos Data Lab",
+     "pub": "Argos Sentinel",
+     "date": "11 Dec 2026",
+     "url": "datalab.html",
+     "type": "Argos data"
+    },
+    {
+     "n": 10,
+     "title": "Ransomware.live: victims in Brazil",
+     "pub": "Ransomware.live",
+     "date": "accessed 11 Dec 2026",
+     "url": "https://www.ransomware.live/map/BR",
+     "type": "Tracker of criminal claims"
+    }
+   ]
+  },
+  {
    "id": "zimbra-onlyoffice-document-rce-2026-12",
    "title": "Zimbra document editing: public proof-of-concept for code execution on mail servers, and the latest release does not fully close it",
    "status": "Developing",
@@ -14014,12 +15590,13 @@
    "status": "Developing",
    "severity": "High",
    "topic": "Email infrastructure",
-   "updated": "2026-12-10",
+   "updated": "2026-12-11",
    "started": "2026-05-15",
    "takeaways": [
-    "CVE-2026-145693, an XSS flaw in Outlook on the web (CVSS 9.3), was disclosed 6–7 Dec 2026 and added to KEV on 7 Dec. [1][2]",
-    "Microsoft said the mitigation is identical to the one used for CVE-2026-42897 in May. [2]",
-    "No permanent patch existed after the 8 Dec security updates; mitigation is still required. [3][9]",
+    "CVE-2026-145693, a cross-site scripting flaw in Outlook on the web (CVSS 9.3) that is being exploited, was disclosed on 6 December and added to CISA's exploited list on 7 December. [2][10][11]",
+    "No security update existed after 8 December; protection is the temporary mitigation first issued for CVE-2026-42897 in May, delivered by the Emergency Mitigation service or a script. [3][9][10][11]",
+    "Servers where that mitigation was blocked or removed after July are not covered automatically, so check each server and do not assume. [11][12][14]",
+    "Exchange 2016 and 2019 get no fix and Microsoft says to treat them as permanently vulnerable; Exchange Online is not affected. [10][11]",
     "CISA has flagged 20 Exchange flaws as exploited in five years, 14 of them also used by ransomware gangs. [4]"
    ],
    "frameworks": [
@@ -14064,6 +15641,15 @@
      ]
     },
     {
+     "d": "2026-12-07",
+     "t": "Mitigation tooling updated; CERT-EU advises",
+     "x": "Microsoft says the automatic definition had propagated and the script was updated; CERT-EU issues advisory 2026-023. [10][11]",
+     "s": [
+      10,
+      11
+     ]
+    },
+    {
      "d": "2026-12-08",
      "t": "Patch Tuesday ships without a fix",
      "x": "Microsoft's Exchange team says the permanent fix is not yet available. [9]",
@@ -14079,26 +15665,130 @@
       2,
       9
      ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Argos deepens this story",
+     "x": "Added affected versions, verification steps, hunting guidance from the May campaign, conflicting instructions between sources and an outlook, from five newly opened sources. [10][11][12][13][14]",
+     "s": [
+      10,
+      11,
+      12,
+      13,
+      14
+     ]
     }
    ],
    "sections": [
     {
-     "h": "What happened",
+     "h": "What happened and why it matters",
      "p": [
-      "Microsoft disclosed another cross-site scripting flaw in Exchange OWA and confirmed active exploitation. [1] Because it is XSS, the code runs in the victim browser, but that is enough to read or send mail as the user. [7]",
-      "Microsoft says it is simply re-enabling the mitigation used for the May flaw. Servers that kept that mitigation are already covered. [2][8]"
+      "Microsoft disclosed on 6 December that attackers are exploiting a cross-site scripting flaw in Outlook on the web, the browser mail client of on-premises Exchange. [10][11][14]",
+      "A crafted email can run JavaScript in the recipient's browser when it is opened in Outlook on the web and certain interaction conditions are met. [10][11]",
+      "Script running in that session can read or send mail as the user. [7][14]",
+      "Argos view: that is enough for invoice fraud, internal phishing from a trusted mailbox and theft of reset links, without any code running on the server.",
+      "It is the second exploited flaw of this kind in Outlook on the web in about seven months. [2][14]"
      ]
     },
     {
-     "h": "Operational cost",
+     "h": "Background and root cause",
      "p": [
-      "The mitigation has side effects: OWA Print Calendar breaks, inline images may not display, and published calendars can return HTTP 500. [8]"
+      "The weakness is classed as cross-site scripting (CWE-79), and Microsoft labels the impact spoofing. [11][13]",
+      "The May flaw, CVE-2026-42897, scored 8.1; the December one scores 9.3. [5][11]",
+      "Microsoft has not published a root-cause analysis, the vulnerable element or the interaction conditions, and has not said whether the two flaws share a cause. [11][13]"
      ]
     },
     {
-     "h": "Argos assessment",
+     "h": "Affected versions",
      "p": [
-      "Confidence: high on facts; the disclosure date differs by a day across sources. Organizations running on-premises Exchange should confirm the mitigation is enabled now and plan for the permanent update when released."
+      "Exchange Server Subscription Edition is affected at every update level. [10][11]",
+      "Exchange 2016 and 2019 are out of support, receive no fix and are to be considered permanently vulnerable. [10][11][14]",
+      "Exchange Online is not affected. [10][11]",
+      "The automatic mitigation reaches only servers on the June 2026 security update or newer; older builds cannot check for new mitigations. [10][11][12]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "No victims, sectors, regions or number of attacks have been published. [13]",
+      "CISA's catalogue history shows 20 Exchange flaws exploited over five years, 14 of them used by ransomware gangs; that is context about the product, not about this flaw. [4]",
+      "CISA set a 10 December deadline for US federal civilian agencies, which has now passed. [2][9]"
+     ]
+    },
+    {
+     "h": "Attack chain and ATT&CK mapping",
+     "p": [
+      "1. The attacker sends a crafted message to a mailbox on the target server (T1566, Argos mapping). [10][14]",
+      "2. The user opens it in Outlook on the web and the unstated conditions are met. [10][11]",
+      "3. Script runs in the browser under the user's session (T1059.007, Argos mapping). [10][11]",
+      "4. The attacker can act as the user, including reading and sending mail (T1539 and T1114, Argos mapping). [7][14]",
+      "What the December attackers do after step four has not been reported. [13]"
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "Neither Microsoft nor the advisories reviewed name an actor for CVE-2026-145693. [10][11][13]",
+      "Argos view: do not carry over attribution from the May campaign, since no source links the two."
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "No indicators have been published for the December flaw. [11][13]",
+      "Researchers suggest hunting with what is known from the May campaign, while warning it is not evidence of this CVE: search mailbox audit logs for UpdateFolderPermissions, check whether the Default user has been given Owner rights on the mailbox root or Inbox, and review add-ins that hold ReadWriteMailbox permission. [13]",
+      "The same guidance points to the browser storage key PageDataPayload.OwaUserDefaultSettings and the owa_offline_db database; where infection is confirmed, delete both and sign the user out. [13]",
+      "Argos suggestion: also review mail sent by high-value users since early December for messages they do not recognise."
+     ]
+    },
+    {
+     "h": "Mitigation: apply and verify",
+     "p": [
+      "Option one is the Exchange Emergency Mitigation service, on by default, which applies an IIS rewrite rule that adds a Content-Security-Policy header to Outlook on the web pages. [10][12]",
+      "It checks hourly and needs to reach officeclient.microsoft.com on port 443; proxied servers need the proxy set for both Exchange and WinHTTP (single source). [12]",
+      "Option two, for disconnected servers, is the Exchange On-premises Mitigation Tool. [10][11]",
+      "Verify on every server with Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked: M2.1.0 should be applied and not blocked, or use the Health Checker script. [11][13]",
+      "A mitigation blocked after the July update stays blocked; clear the block and restart the mitigation service, or run the tool. [11][12][13]"
+     ]
+    },
+    {
+     "h": "What the mitigation does not cover",
+     "p": [
+      "It does not fix the code: it is a browser-side restriction until a security update ships. [10][13]",
+      "It does not protect Internet Explorer or Edge in Internet Explorer mode, so CERT-EU advises blocking Outlook on the web from those clients. [10][11]",
+      "Known side effects: calendar printing stops working, inline images may not display, published calendars may return error 500 and the OWACalendar.Proxy health set may show unhealthy. [8][10][14]",
+      "Argos view: warn the help desk, or users will ask for the mitigation to be removed."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos view: banks, insurers, utilities and public bodies that keep mail on premises for control or residency reasons are the exposed group, and a taken-over mailbox in finance or treasury is a direct fraud route.",
+      "Argos view: if mailbox access is confirmed, treat it as a possible personal-data incident and start the notification assessment. This is not legal advice.",
+      "Argos view: any organisation still on Exchange 2016 or 2019 is carrying a known exploited flaw with no remedy from the vendor and should record that risk with an owner and a migration date."
+     ]
+    },
+    {
+     "h": "Conflicting accounts",
+     "p": [
+      "Sources date the disclosure to 6 or 7 December; the Microsoft post and CERT-EU give 6 December. [1][2][10][11]",
+      "Instructions for the script differ: Microsoft's post as read here shows -CVE \"CVE-2026-145693\", while CERT-EU and another analysis say to pass the May identifier CVE-2026-42897; whichever is used, confirm M2.1.0 afterwards. [10][11][12]",
+      "An early version of Microsoft's post named a different identifier, CVE-2027-20855, in its verification sentence, which a later version corrected (single source). [12]",
+      "One report ties the May mitigation to a July zero-day; other sources date the earlier flaw to May. [5][6][14]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "When the permanent update will ship, what the interaction conditions are, who is attacking, whom they hit and whether public exploit code will appear are unknown; none was reported as of the sources read. [10][11][13]"
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity stays High and status Developing. Confidence is high on the flaw, exploitation and mitigation, which come from Microsoft and CERT-EU, and low on scale and intent. [10][11]",
+      "It is not rated Critical here because a mitigation exists that most current servers receive automatically; for Exchange 2016 or 2019 with Outlook on the web exposed, Argos would treat it as Critical.",
+      "Over the next 7 to 30 days Argos expects an out-of-band or January security update for Subscription Edition and possible public technical detail after it ships, which would raise risk for unpatched servers. This is a judgement, not a Microsoft commitment."
      ]
     }
    ],
@@ -14211,11 +15901,109 @@
      "date": "Dec 2026",
      "url": "https://techaiwire.com/articles/microsoft-december-2026-patch-tuesday-exchange-cve-2026-145693-no-patch/",
      "type": "News"
+    },
+    {
+     "n": 10,
+     "title": "Addressing the Exchange Server December 2026 vulnerability CVE-2026-145693",
+     "pub": "Microsoft Exchange Team",
+     "date": "6 Dec 2026, updated 8 Dec",
+     "url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 11,
+     "title": "Security Advisory 2026-023: Critical Zero-Day Vulnerability in Microsoft Exchange Server",
+     "pub": "CERT-EU",
+     "date": "7 Dec 2026",
+     "url": "https://cert.europa.eu/publications/security-advisories/2026-023/",
+     "type": "Government advisory"
+    },
+    {
+     "n": 12,
+     "title": "Exchange CVE-2026-145693 OWA Zero-Day: Versions and Mitigation",
+     "pub": "ComputingForGeeks",
+     "date": "Dec 2026",
+     "url": "https://computingforgeeks.com/exchange-server-cve-2026-145693-owa-zero-day/",
+     "type": "Analysis"
+    },
+    {
+     "n": 13,
+     "title": "Exchange OWA XSS Zero-Day Exploited in the Wild (CVE-2026-145693)",
+     "pub": "Ostorlab",
+     "date": "Dec 2026",
+     "url": "https://blog.ostorlab.co/exchange-owa-xss-zero-day-cve-2026-145693.html",
+     "type": "Analysis"
+    },
+    {
+     "n": 14,
+     "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
+     "pub": "Krebs on Security",
+     "date": "8 Dec 2026",
+     "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+     "type": "Reporting"
     }
    ],
    "related": {
     "q": "Exchange"
-   }
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Check M2.1.0 is applied and not blocked on every Exchange SE server; run the mitigation tool where it is not",
+     "owner": "Messaging lead",
+     "when": "within 24 h",
+     "invest": "hours",
+     "risk": "Mailbox takeover through a crafted email",
+     "metric": "All servers show M2.1.0 applied",
+     "src": [
+      10,
+      11
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Block Outlook on the web from Internet Explorer and IE mode",
+     "owner": "Messaging lead",
+     "when": "within 72 h",
+     "invest": "low",
+     "risk": "Clients the mitigation cannot protect",
+     "metric": "No IE user agents in OWA logs",
+     "src": [
+      11
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Hunt mailbox permissions and add-ins for the May-campaign signs",
+     "owner": "SOC lead",
+     "when": "within 7 days",
+     "invest": "medium",
+     "risk": "Persistence in mailboxes",
+     "metric": "Audit search completed",
+     "src": [
+      13
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Record Exchange 2016 and 2019 servers as accepted risk with a migration date, or remove their OWA exposure",
+     "owner": "Infrastructure lead",
+     "when": "within 14 days",
+     "invest": "high",
+     "risk": "No vendor fix",
+     "metric": "Each server has owner and date",
+     "src": [
+      10,
+      11
+     ]
+    }
+   ],
+   "assets": "On-premises Exchange servers with Outlook on the web, and mailboxes of finance, executive and administrator users.",
+   "gaps": [
+    "No indicators published for CVE-2026-145693. [11][13]",
+    "No permanent update or date. [10]",
+    "Actor and victims unknown. [13]"
+   ]
   },
   {
    "id": "ransomware-recovery-fraud",

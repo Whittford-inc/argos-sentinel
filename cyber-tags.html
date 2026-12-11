@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Argos Sentinel · Cyber news tags</title><meta name="claude:search" content="Cyber news from the 90-day geotagged dataset, labelled by the local Llama: incidents, vulnerabilities, threat actors, policy, industry"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme:dark)"><link rel="stylesheet" href="apple.css"><script>const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>location.reload())</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230A0A0F%22/%3E%3Cpath%20d%3D%22M3%2016C7%2010%2011%208%2016%208s9%202%2013%208c-4%206-8%208-13%208S7%2022%203%2016Z%22%20fill%3D%22none%22%20stroke%3D%22%23F5F7FA%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%225%22%20fill%3D%22%230A84FF%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222%22%20fill%3D%22%230A0A0F%22/%3E%3C/svg%3E"><style>
+h2.sec{font:700 22px var(--font);letter-spacing:-.02em;margin:28px 0 8px}
+section[hidden],#empty[hidden]{display:none}
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.kv b{font:700 30px/1.1 var(--font);letter-spacing:-.03em}
+.up2{color:var(--red)}.dn2{color:var(--green)}.fl{color:var(--label2)}
+.spark{width:100%;height:34px;display:block;margin-top:6px}
+.pr{height:6px;border-radius:3px;background:var(--fill);margin:8px 0 2px;position:relative}.pr i{position:absolute;top:-2px;width:10px;height:10px;border-radius:50%;background:var(--tint);margin-left:-5px}
+.gauge{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--green),var(--yellow),var(--orange),var(--red));position:relative;margin:14px 0 8px}.gauge i{position:absolute;top:-5px;width:6px;height:24px;border-radius:3px;background:var(--label);margin-left:-3px}
+.lv{font:700 34px var(--font);letter-spacing:-.03em}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 12px;border-radius:99px;background:var(--fill);color:var(--label);font:500 14px var(--font);cursor:pointer;border:0}.chip[aria-pressed=true]{background:var(--tint);color:#fff}
+#ct td,#ct th,#st td,#st th{white-space:nowrap}#ct td.n,#st td.n{white-space:normal;min-width:180px}
+#ct svg{width:110px;height:26px;display:block}
+.ev a{color:var(--label);text-decoration:none;font-weight:500}.ev a:hover{text-decoration:underline}
+</style>
+</head><body>
+<header><a class="brand" href="index.html" aria-label="Argos Sentinel home"><b><span>Arg<svg class="eyeo" viewBox="0 5 32 22" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="16" r="5.8" fill="var(--tint)"/><circle cx="16" cy="16" r="2.3" fill="var(--bg)"/></svg>s</span><em>Sentinel</em></b></a><div class="anav" id="anav"><a class="t" href="index.html">Home</a><a class="t" href="globe.html">Map</a><a class="t" href="news.html">News</a><a class="t" href="alerts.html">Alerts</a><a class="t" href="status.html">Status</a></div></header><script src="argos_nav.js"></script>
+<main><h1 style="margin:8px 0">Cyber news tags</h1><p class="m" id="sub">Loading…</p>
+<div id="kp" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0"></div>
+<h2 class="sec">Newest tagged headlines</h2>
+<div id="sc" style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0"></div>
+<div id="sl"></div>
+<h2 class="sec">Countries with the most cyber headlines</h2><div id="ct"></div>
+<h2 class="sec">Tagged cyber headlines per day</h2><div id="dy"></div>
+<p class="m" id="nt"></p>
+<script>
+const $=i=>document.getElementById(i),h=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const NM={incident:"Incidents",vuln:"Vulnerabilities",actor:"Threat actors",policy:"Policy",industry:"Industry",not_cyber:"Not cyber"};
+let D=null,lab="incident";
+const ago=s=>{const m=Math.max(0,(Date.now()-Date.parse(s+"Z"))/6e4);return m<90?Math.round(m)+" min ago":m<2880?Math.round(m/60)+" h ago":Math.round(m/1440)+" days ago"};
+function draw(){const L=D.labels,tot=D.tagged_articles;
+ $("sub").textContent=D.tagged_titles.toLocaleString()+" unique headlines tagged ("+tot.toLocaleString()+" articles) · newest "+D.newest_tagged.replace("T"," ")+" UTC · oldest "+D.oldest_tagged.replace("T"," ")+" UTC · tagging is still running, newest first";
+ $("kp").innerHTML=Object.keys(NM).map(k=>`<div class="card"><div class="m">${NM[k]}</div><b style="font:700 28px var(--font)">${(L[k]||0).toLocaleString()}</b><div class="m">${tot?Math.round(100*(L[k]||0)/tot):0}% of tagged</div></div>`).join("");
+ const keys=Object.keys(D.latest);
+ $("sc").innerHTML=keys.map(k=>`<button class="chip" data-k="${k}" aria-pressed="${k===lab}">${NM[k]}</button>`).join("");
+ $("sc").querySelectorAll("button").forEach(b=>b.onclick=()=>{lab=b.dataset.k;draw()});
+ $("sl").innerHTML=(D.latest[lab]||[]).map(i=>`<div class="card"><a href="${h(i.u)}" target="_blank" rel="noopener noreferrer"><b>${h(i.t)}</b></a><div class="m">${h(i.d)} · ${h(i.c||"?")} · ${ago(i.p)}${i.n>1?" · "+i.n+" articles share this headline":""}</div></div>`).join("")||'<p class="m">None tagged yet.</p>';
+ $("ct").innerHTML='<table class="t"><thead><tr><th>Country</th><th>Cyber headlines</th><th>Incidents</th><th>Tagged</th></tr></thead><tbody>'+D.countries.slice(0,20).map(c=>`<tr><td>${h(c.c||"?")}</td><td>${c.cyber}</td><td>${c.incident}</td><td>${c.n}</td></tr>`).join("")+'</tbody></table>';
+ const ds=Object.entries(D.by_day),mx=Math.max(1,...ds.map(([d,v])=>Object.values(v).reduce((a,b)=>a+b,0)-(v.not_cyber||0)));
+ $("dy").innerHTML='<svg viewBox="0 0 '+Math.max(300,ds.length*14)+' 90" style="width:100%;height:90px" role="img" aria-label="Tagged cyber headlines per day">'+ds.map(([d,v],k)=>{const n=Object.values(v).reduce((a,b)=>a+b,0)-(v.not_cyber||0),ht=Math.round(70*n/mx);return `<rect x="${k*14}" y="${80-ht}" width="11" height="${ht}" rx="2" fill="var(--tint)"><title>${d}: ${n}</title></rect>`}).join("")+'</svg>';
+ $("nt").textContent=D.note}
+fetch("llm_news_tags.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(!d){$("sub").textContent="No tags published yet.";return}D=d;draw()}).catch(()=>{$("sub").textContent="Could not load the tags."});
+</script>
+</body></html>
