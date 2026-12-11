@@ -2,6 +2,1587 @@
  "updated": "2026-12-11",
  "stories": [
   {
+   "id": "glibc-output-charset-setuid-136270",
+   "title": "glibc CVE-2026-136270: a 26-year-old flaw lets local users attack setuid programs; patches are uneven across distributions",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Operating systems",
+   "started": "2026-12-08",
+   "updated": "2026-12-11",
+   "takeaways": [
+    "The GNU C Library did not strip the OUTPUT_CHARSET variable before starting setuid and setgid programs, in versions 2.2 through 2.44, which may allow privilege escalation. [1]",
+    "Exploitation needs local access, influence over a program's environment and the ability to run standard setuid programs; it is not a remote entry point. [1][5]",
+    "Ubuntu, Debian 12 and 13 and Red Hat Enterprise Linux 9 have fixed packages; Debian testing and older Ubuntu releases were still open when read. [2][3][4]",
+    "No public exploit or in-the-wild use had been reported, and the published demonstration stops short of a working attack on a real program. [5][6]",
+    "Three other glibc flaws were disclosed the same day and the distribution updates reported so far do not address them. [1][6]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1068",
+     "label": "Exploitation for Privilege Escalation",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1548.001",
+     "label": "Setuid and Setgid",
+     "note": "Argos mapping."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-11-09",
+     "t": "Fix written",
+     "x": "The upstream fix was authored about a month before publication, according to one analysis (single source). [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Ubuntu prepares packages",
+     "x": "One analysis dates Ubuntu's package preparation to this day (single source). [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Four advisories published",
+     "x": "The glibc project announced GLIBC-SA-2026-0033 to 0036 on the oss-security list. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Distribution fixes",
+     "x": "Ubuntu (USN-9730-1) and Debian released updates, and Red Hat issued RHSA-2026:110819 for Enterprise Linux 9. [2][3][4]",
+     "s": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Wider reporting",
+     "x": "Press coverage found no public exploit and noted the flaw was not in CISA's catalogue of exploited vulnerabilities. [6]",
+     "s": [
+      6
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "On 8 December the GNU C Library project published an advisory for CVE-2026-136270: the OUTPUT_CHARSET environment variable was passed unfiltered to programs running in secure-execution mode (AT_SECURE), which includes setuid binaries. [1]",
+      "The project says an attacker may pass a crafted value and gain privileges, and credits Ozgun Kultekin and wakefield (wakefield.co) with the report. [1]",
+      "The vendor-assigned CVSS 3.1 score is 7.8 (high), with a local attack vector, low complexity and low privileges required. [5][6]",
+      "The affected range starts at glibc 2.2, released in November 2000, which is why reporting calls the flaw 26 years old. [1][6]",
+      "Argos view: glibc sits under most mainstream Linux servers, containers and appliances, so the practical problem is coverage. A local-only bug becomes serious wherever many people or automated jobs can already run code."
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "When Linux starts a setuid or setgid program, glibc removes a list of dangerous environment variables so that the less privileged caller cannot steer the more privileged program; OUTPUT_CHARSET had been missing from that list since glibc 2.2. [5]",
+      "The variable tells gettext, the translation layer, which character encoding to use for translated messages, and many programs pass a translated string straight to printf as a format string. [5]",
+      "Converting text into encodings that are not ASCII-compatible, such as ISO-2022 variants, EBCDIC or UTF-7, can create percent bytes that were never in the original translation. [5]",
+      "Corgea's example is ISO-2022-JP, where one katakana character is encoded as the bytes that read as the %s directive. [5]",
+      "Format-string control can allow memory to be read and, through %n, written, which is the basis for the privilege-escalation rating. [5]",
+      "The upstream fix adds OUTPUT_CHARSET to the list of unsafe variables and reads it with __libc_secure_getenv, so privileged processes ignore it even if it is set after start-up. [5]",
+      "The advisory names the commit that introduced the code (c90a2db6, glibc-2.1.9000-385) and the fix commit (360590d3), which lands in glibc 2.45. [1]"
+     ]
+    },
+    {
+     "h": "Preconditions: what an attacker needs",
+     "p": [
+      "The attacker must be able to influence the target program's environment and must have access to run standard setuid programs on that system. [1]",
+      "Triggering the format-string path also needs a translated message that reaches printf as a format string and a non-ASCII-compatible output encoding, with LANG or LANGUAGE used to select the translation. [5][6]",
+      "According to Corgea's reading of the advisory, the attacker does not need to plant a message catalogue or write files. [5]",
+      "Distributions built on a different C library, such as Alpine with musl, are not affected unless the vulnerable glibc has been installed on them. [6]",
+      "The published research does not list which setuid programs can actually be exploited on any given distribution. [5]",
+      "Argos view: until someone names a reliable target program, treat every setuid binary that prints localised messages as a candidate and do not assume a minimal image is safe."
+     ]
+    },
+    {
+     "h": "Scope: which systems are affected and fixed",
+     "p": [
+      "Ubuntu rates the issue high priority and lists fixes for 26.10, 26.04 LTS, 24.04 LTS and 22.04 LTS, while 20.04, 18.04 and 16.04 LTS were marked as needing evaluation. [2]",
+      "Debian shows 12 (bookworm), 13 (trixie) and unstable as fixed, and testing (forky) as still vulnerable at 2.43-8. [3]",
+      "Red Hat issued an Important-rated update for Enterprise Linux 9 on 8 December, with glibc 2.34-290.el9_9.2, that also fixes an earlier gettext path traversal, CVE-2026-84243. [4]",
+      "No source read for this story confirms a fix or a not-affected statement for Red Hat Enterprise Linux 8 or 10, SUSE or Amazon Linux. [4][7]",
+      "Distributions backport the fix, so a version number below 2.45 does not by itself mean a system is vulnerable. [6][7]",
+      "No source gives a count of exposed systems, and none is needed to see that the affected code is long-standing and widely shipped. [1][6]"
+     ]
+    },
+    {
+     "h": "Attack chain (as the flaw would be used)",
+     "p": [
+      "Step 1: the attacker already holds a low-privileged shell or can run a job on the machine; the flaw provides no initial access. [1][6]",
+      "Step 2: they set OUTPUT_CHARSET, and a language variable, before launching a setuid program that prints translated text (T1548.001). [5]",
+      "Step 3: the re-encoded message introduces format directives that the privileged process interprets (T1068). [5]",
+      "Step 4, which has not been publicly demonstrated, would turn memory read and write into code running with the program's privileges. [5]",
+      "Argos view: the likeliest abusers are intruders who have already landed through a web application, a stolen SSH key or a poisoned build job and want root. The recent run of Linux local-root bugs makes that second stage cheaper to attempt."
+     ]
+    },
+    {
+     "h": "Actor and exploitation status",
+     "p": [
+      "No attacker is associated with this flaw; it was reported to the project by named researchers. [1]",
+      "Corgea found no public exploit and The Hacker News reported no known exploitation, with the flaw absent from CISA's Known Exploited Vulnerabilities catalogue when written. [5][6]",
+      "Corgea's own test used iconv and a test printf call to show injected arguments being consumed; it did not attack a real setuid program. [5]",
+      "Argos has seen no later report of exploitation in the material read for this story, which is not proof that none exists."
+     ]
+    },
+    {
+     "h": "The other three glibc advisories",
+     "p": [
+      "CVE-2026-146838 (CVSS 7.4) is an output buffer overflow in wide-character conversion for the CP1255 encoding, which only the yi_US locale uses; it is fixed upstream for 2.45. [1]",
+      "CVE-2026-146837 (CVSS 7.0) lets catopen load a message catalogue from an arbitrary path when an attacker can set LANG; setuid and setgid programs are not affected by this route, and no fix commit was listed. [1]",
+      "CVE-2026-145112 (CVSS 3.7) is a double free in regular-expression handling that needs a memory allocation to fail, again with no fix commit listed. [1]",
+      "The Ubuntu and Debian updates reported this week were not described as fixing the catalogue or regular-expression flaws. [6]"
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "Check installed package versions with dpkg on Debian and Ubuntu or rpm on Red Hat systems, and compare them with the distribution advisory, not with the upstream version string. [5][7]",
+      "List setuid and setgid binaries with find, so that the exposed set is known per image and per host role. [5][7]",
+      "Search shell histories, files under /etc and CI job definitions for OUTPUT_CHARSET, which has little reason to appear in front of a privileged command. [5][7]",
+      "Audit logging of privileged program execution helps, but auditd does not record environment variables, so it needs pairing with process accounting or endpoint tooling that does. [5]",
+      "After a suspected attempt, look for new setuid files, unexpected UID 0 accounts, sudoers changes and unfamiliar cron jobs or systemd units. [7]",
+      "No indicators of compromise have been published. [5]"
+     ]
+    },
+    {
+     "h": "Mitigation, and what the fix does not cover",
+     "p": [
+      "Install the distribution update and reboot, or at least restart long-running processes, because running processes keep the old library mapped. [5][6]",
+      "Where patching must wait, run untrusted CI jobs in containers or virtual machines that contain no setuid binaries and mount job workspaces with nosuid. [5][6]",
+      "Removing unneeded setuid bits shrinks the target set, but stripping them from tools such as su or mount can break workflows, so test first. [5][7]",
+      "No official workaround is described. [7]",
+      "The patch for this CVE does not address the three companion advisories, and container images keep the old library until they are rebuilt. [1][6]",
+      "If there are signs of hostile OUTPUT_CHARSET use, Corgea advises treating the host as root-compromised and rotating credentials, runner tokens, SSH host keys and deploy keys. [5]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos view: for banks, payment firms and utilities the exposed places are shared jump hosts, batch and middleware servers, CI runners and multi-tenant platforms, where many identities can already run commands.",
+      "Argos view: this is a patch-with-urgency item, not an emergency change. Fold it into the current Linux kernel patch cycle so that one reboot covers both, and record any host that cannot be rebooted as a time-limited exception with an owner.",
+      "Argos view: if an intrusion is already under investigation on a Linux host, root escalation through this route would widen what has to be assumed exposed, which can change breach-notification assessments."
+     ]
+    },
+    {
+     "h": "Where accounts differ",
+     "p": [
+      "One how-to article said on 9 December that it could not find a Red Hat advisory, but Red Hat's errata page shows RHSA-2026:110819 issued on 8 December for Enterprise Linux 9; Argos follows the vendor page. [4][7]",
+      "Ubuntu's page labels the priority high without showing a CVSS score, while secondary sources carry the 7.8 figure. [2][5][6]"
+     ]
+    },
+    {
+     "h": "What is not yet known",
+     "p": [
+      "Whether any specific setuid program on a major distribution can be driven to code execution through this flaw is not publicly established. [5]",
+      "The status of older Ubuntu releases, Debian testing and other distributions may change after the pages were read. [2][3]",
+      "Argos would raise severity to Critical on a public working exploit for a default setuid program, a CISA catalogue listing, or reporting of use in intrusions. It would lower it if distributions show their setuid programs cannot reach the vulnerable path."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos assessment: High and Developing, with high confidence in the flaw and its fixes and low to moderate confidence about how exploitable it is in practice.",
+      "Argos outlook for the next 7 to 30 days: expect more distribution updates and rebuilt container base images, and at least one attempt by researchers to produce an end-to-end exploit. Argos does not expect mass exploitation, because the attacker must already be on the machine and other local-root routes may be easier."
+     ]
+    }
+   ],
+   "table": {
+    "title": "Fixed packages seen in vendor pages",
+    "head": [
+     "Release",
+     "Status when read",
+     "Package"
+    ],
+    "rows": [
+     [
+      "Ubuntu 26.10",
+      "Fixed",
+      "2.44-1ubuntu2.2"
+     ],
+     [
+      "Ubuntu 26.04 LTS",
+      "Fixed",
+      "2.43-2ubuntu2.8"
+     ],
+     [
+      "Ubuntu 24.04 LTS",
+      "Fixed",
+      "2.39-0ubuntu8.13"
+     ],
+     [
+      "Ubuntu 22.04 LTS",
+      "Fixed",
+      "2.35-0ubuntu3.19"
+     ],
+     [
+      "Ubuntu 20.04, 18.04, 16.04",
+      "Needs evaluation",
+      "-"
+     ],
+     [
+      "Debian 13",
+      "Fixed",
+      "2.41-12+deb13u6"
+     ],
+     [
+      "Debian 12",
+      "Fixed",
+      "2.36-9+deb12u15"
+     ],
+     [
+      "Debian testing (forky)",
+      "Vulnerable",
+      "2.43-8"
+     ],
+     [
+      "Red Hat Enterprise Linux 9",
+      "Fixed",
+      "2.34-290.el9_9.2"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Update glibc and reboot on shared hosts, CI runners and jump hosts first",
+     "owner": "Linux platform lead",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Local user gaining root",
+     "metric": "Priority hosts at fixed package level and restarted",
+     "src": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Rebuild and redeploy container base images that ship glibc",
+     "owner": "Platform engineering",
+     "when": "within 7 days",
+     "invest": "medium",
+     "risk": "Old library persisting in images",
+     "metric": "Image scan shows fixed packages",
+     "src": [
+      6
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Isolate untrusted CI jobs from setuid binaries where patching must wait",
+     "owner": "DevOps lead",
+     "when": "within 7 days",
+     "invest": "medium",
+     "risk": "Job-to-root escalation",
+     "metric": "Untrusted jobs run without setuid binaries and with nosuid workspaces",
+     "src": [
+      5,
+      6
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Hunt for OUTPUT_CHARSET in histories, /etc and pipeline files",
+     "owner": "SOC lead",
+     "when": "within 7 days",
+     "invest": "low",
+     "risk": "Missed local abuse",
+     "metric": "Search completed with results recorded",
+     "src": [
+      5,
+      7
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Remove setuid bits that no service needs, after testing",
+     "owner": "Linux platform lead",
+     "when": "within 30 days",
+     "invest": "low",
+     "risk": "Standing local attack surface",
+     "metric": "Setuid inventory reviewed per host role",
+     "src": [
+      5,
+      7
+     ]
+    }
+   ],
+   "iocs": [],
+   "detections": [
+    {
+     "lang": "sigma",
+     "title": "OUTPUT_CHARSET set on a Linux command line (needs validation)",
+     "code": "title: OUTPUT_CHARSET on command line\nstatus: experimental\nlogsource:\n  product: linux\n  category: process_creation\ndetection:\n  sel:\n    CommandLine|contains: 'OUTPUT_CHARSET='\n  condition: sel\nfalsepositives:\n  - Localisation testing and build scripts\nlevel: medium",
+     "src": [
+      5
+     ]
+    }
+   ],
+   "assets": "Linux servers and containers using glibc: shared hosts, bastions, CI runners, batch and middleware servers.",
+   "gaps": [
+    "No exploitable setuid target program has been publicly named. [5]",
+    "Status for Red Hat 8 and 10, SUSE and others was not confirmed in this run.",
+    "No indicators of compromise are published. [5]"
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "The GNU C Library security advisories update for 2026-12-08",
+     "pub": "oss-security (glibc project)",
+     "date": "8 Dec 2026",
+     "url": "https://www.openwall.com/lists/oss-security/2026/12/08/8",
+     "type": "Primary"
+    },
+    {
+     "n": 2,
+     "title": "CVE-2026-136270",
+     "pub": "Ubuntu",
+     "date": "8 Dec 2026",
+     "url": "https://ubuntu.com/security/CVE-2026-136270",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 3,
+     "title": "CVE-2026-136270 security tracker",
+     "pub": "Debian",
+     "date": "Dec 2026",
+     "url": "https://security-tracker.debian.org/tracker/CVE-2026-136270",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 4,
+     "title": "RHSA-2026:110819 glibc security update",
+     "pub": "Red Hat",
+     "date": "8 Dec 2026",
+     "url": "https://access.redhat.com/errata/RHSA-2026:110819",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 5,
+     "title": "glibc OUTPUT_CHARSET injects printf directives into setuid programs",
+     "pub": "Corgea",
+     "date": "8 Dec 2026",
+     "url": "https://corgea.com/research/cve-2026-136270-glibc-output-charset-setuid-format-string-december-2026",
+     "type": "Research"
+    },
+    {
+     "n": 6,
+     "title": "26-Year-Old glibc Flaw Could Let Local Attackers Escalate Privileges on Ubuntu and Debian",
+     "pub": "The Hacker News",
+     "date": "9 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html",
+     "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "26-Year-Old glibc Vulnerability (CVE-2026-136270): How to Check and Patch",
+     "pub": "SysOpsTechnix",
+     "date": "9 Dec 2026",
+     "url": "https://sysopstechnix.com/glibc-vulnerability/",
+     "type": "Analysis"
+    }
+   ],
+   "families": []
+  },
+  {
+   "id": "gvisor-sandbox-escape-chain-2026-12",
+   "title": "gVisor sandbox escape: four chained bugs took a malicious container to host root, with no CVE numbers for scanners to find",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Identity and cloud",
+   "started": "2026-10-24",
+   "updated": "2026-12-11",
+   "takeaways": [
+    "Researchers at Xint (Theori) showed that an attacker-controlled container image could escape gVisor in its default configuration and run code as root on the host. [1][3]",
+    "Builds from release-20261019.0 through release-20261109.0 are named as affected; release-20261130.0 or later blocks the published chain. [1][3]",
+    "No CVE identifiers had been published for the four flaws, so common vulnerability scanners are unlikely to flag affected binaries. [3][4]",
+    "The researchers say they bypassed the fix for the fourth bug and that the bypass was still under review. [1]",
+    "No exploitation in attacks has been reported. [3][5]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1611",
+     "label": "Escape to Host",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1610",
+     "label": "Deploy Container",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1068",
+     "label": "Exploitation for Privilege Escalation",
+     "note": "Argos mapping."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-10-24",
+     "t": "Chain found",
+     "x": "Researcher Taisic Yun found the four bugs and built the chain. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-11-03",
+     "t": "Reported to gVisor",
+     "x": "The findings were sent to the gVisor team. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-11-17",
+     "t": "DirectFS fix released",
+     "x": "release-20261116.0 shipped the fix for the file-handling bug, which was treated as a duplicate of an earlier report. [1][3]",
+     "s": [
+      1,
+      3
+     ]
+    },
+    {
+     "d": "2026-11-30",
+     "t": "systrap fixes merged",
+     "x": "The three systrap fixes were merged. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Fixed release and bypass report",
+     "x": "release-20261130.0 shipped; the same day the researchers reported a way around the DirectFS fix. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Public write-up",
+     "x": "Xint published the technical details. [1]",
+     "s": [
+      1
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "gVisor is an open-source sandbox from Google that places its own user-space kernel, called the Sentry, between a container workload and the host kernel. [3][5]",
+      "On 8 December the vulnerability research platform Xint, part of Theori, published a four-bug chain that let an attacker-controlled OCI image read and write the host's root disk and run code as UID 0 on the host. [1]",
+      "The authors say no special flags or extra configuration were needed. [1]",
+      "Xint says gVisor isolates containers behind the web version of ChatGPT, and that Google Kubernetes Engine offers it as GKE Sandbox. [1]",
+      "Argos view: this matters because gVisor is often chosen precisely to run code nobody trusts, including customer uploads, build jobs and code written by AI agents. A team that relied on the sandbox as its only wall had no wall against this chain."
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "gVisor's own security policy describes a two-layer design, the Sentry and then Linux protections such as seccomp and namespaces, so that compromising the Sentry alone should not be enough to reach the host. [2]",
+      "Three of the bugs are in systrap, the default component that intercepts system calls, and the fourth is in DirectFS, the default feature that lets the sandbox operate on host files directly. [1][3]",
+      "Bug 1: if setting up a helper thread fails partway, gVisor releases a shared memory region but leaves a writable mapping of it behind, which lets the attacker alter the system call requests that pass through it. [1][5]",
+      "Bug 2: the Sentry accepted a register value as the new helper process ID without checking that a child had been created; by blocking the clone call, the attacker left the value 56 there and steered the Sentry to a process under their control. [1][5]",
+      "Bug 3: the Sentry trusted the result of a seccomp call as a new listener handle, so two objects ended up owning one handle and closing one freed a number that DirectFS then reused for a host directory containing block device entries. [1][5]",
+      "Bug 4: DirectFS opened a file read-write before checking its type, long enough to map the host root block device as writable; the memory mapping kept access after the handle closed. [1][5]",
+      "With raw write access to the root disk, an attacker can change a file the host later runs and so obtain host root. [4][5]",
+      "The researchers describe the approach as part of examining isolation for AI workloads and say they found the bugs using Xint, their AI-assisted platform; how much was automated is not stated. [1][4]"
+     ]
+    },
+    {
+     "h": "Preconditions",
+     "p": [
+      "The attacker needs to run their own container image inside a gVisor sandbox. [1][3]",
+      "The host must run an affected release with the default systrap platform and DirectFS. [1][3]",
+      "The published exploit uses x86-64 system call numbers; the research does not address other processor architectures or gVisor's KVM platform. [4]",
+      "Argos view: services where only your own signed images run are much less exposed than services that execute images or code supplied by outsiders, but a compromised internal build pipeline can turn the first kind into the second."
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "The affected span named by the researchers is release-20261019.0 through release-20261109.0. [1][3]",
+      "GKE Sandbox and the first-generation Cloud Run execution environment are built on gVisor, but it is not established whether either service ran affected builds. [3][5]",
+      "As of 9 December no Google Cloud security bulletin referring to the research had been found. [4][6]",
+      "No source gives a number of affected deployments. [3][4]",
+      "One advisory note treats any build earlier than release-20261130.0 as potentially exposed, and cautions that older builds are not necessarily safe because the DirectFS issue is tracked separately. [4]"
+     ]
+    },
+    {
+     "h": "Attack chain",
+     "p": [
+      "1. Deliver a malicious image to a platform that runs it under gVisor (T1610). [1]",
+      "2. Force helper-thread setup to fail and keep the stale writable mapping. [1]",
+      "3. Use that mapping to block the clone call so the Sentry adopts an attacker-prepared process as a trusted helper. [1][5]",
+      "4. Block the seccomp call to create a double-owned handle, then capture the host directory that reuses it. [1][5]",
+      "5. Open and map the host root block device and modify a file the host executes (T1611, T1068). [1][4]"
+     ]
+    },
+    {
+     "h": "Actor and exploitation status",
+     "p": [
+      "This is researcher disclosure; no threat actor is involved in the reporting. [1]",
+      "Neither The Hacker News nor HOL found any report of the chain being used in attacks. [3][5]",
+      "Argos view: the write-up is detailed enough that a capable team could rebuild the chain against unpatched hosts, so the absence of attacks today should not be read as time to spare."
+     ]
+    },
+    {
+     "h": "Why scanners may miss it",
+     "p": [
+      "No CVE identifiers had appeared for any of the four flaws in the public records checked by reporters. [3][6]",
+      "gVisor's published policy says CVEs are generally assigned to issues that cross the sandbox boundary in default or supported configurations without attacker control of the sandbox settings. [2]",
+      "On the face of that policy a default-configuration escape would qualify, and neither the project nor the sources explain why no identifiers had been issued. [2][3]",
+      "Argos view: inventory runsc by version directly. A clean scanner report says nothing here."
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "The researchers offered no detection guidance beyond updating. [3][4]",
+      "The Cloud Security Alliance's note suggests alerting from host telemetry such as auditd or eBPF if a gVisor process opens or maps a host block device, which it should never do. [4]",
+      "The same note suggests file integrity monitoring on host binaries and boot paths to catch changes made after an escape. [4]",
+      "No indicators of compromise have been published. [3][4]"
+     ]
+    },
+    {
+     "h": "Mitigation, and what it does not cover",
+     "p": [
+      "Upgrade to release-20261130.0 or later. [1]",
+      "Update every part of the installation, including runsc, the containerd shim and sidecar binaries, since these are often pinned separately. [3][5]",
+      "The same release added device cgroup restrictions (pull request 16485) that the researchers describe as an extra barrier against the final step. [1]",
+      "The Cloud Security Alliance note mentions disabling DirectFS with --directfs=false, but says this has not been validated by the vendor and costs I/O performance. [4]",
+      "Pinning to an exact build does not receive backported fixes. [3][4]",
+      "Updating closes the published chain but not necessarily every DirectFS route, because the reported bypass had no published outcome. [1][5]",
+      "Ask managed-service providers in writing which gVisor releases they ran and when they were updated. [4]"
+     ]
+    },
+    {
+     "h": "Related issue this year",
+     "p": [
+      "A separate gVisor escape, CVE-2026-96812, was disclosed in September and allowed host root through a device node; it required CUSE to be enabled on the host, which is not the default. [3][4]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos view: for financial services and critical infrastructure the question is whether any service executes third-party code under gVisor: analytics notebooks, document or file processing, build farms, function platforms or AI agent code execution.",
+      "Argos view: where it does, the host may hold other tenants' data and credentials, so an escape would be a cross-customer exposure and likely a reportable event. Check that sandbox hosts carry no long-lived credentials and cannot reach core networks.",
+      "The researchers' own recommendation is to treat the sandbox as one layer, keep independent boundaries around mounts, devices, networks, credentials and tenants, and be able to revoke, isolate and rebuild. [1]"
+     ]
+    },
+    {
+     "h": "Where accounts differ",
+     "p": [
+      "Reporting dates the affected releases to roughly 22 October to 11 November, while the release names carry 19 October and 9 November; use the release names. [3]",
+      "One summary says the researchers offer no workaround, while the Cloud Security Alliance adds its own interim options, which are not the researchers' or the vendor's advice. [3][4]"
+     ]
+    },
+    {
+     "h": "What is not yet known",
+     "p": [
+      "The impact, affected releases and fix status of the DirectFS bypass are not public. [1][4]",
+      "Whether Google's hosted services were exposed is unknown. [3][6]",
+      "The four flaws may yet receive CVE identifiers, which would change what scanners report. [2][6]",
+      "Argos would raise severity to Critical on any report of exploitation, on confirmation that a managed multi-tenant service ran affected builds, or if the bypass proves to be a standalone escape."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos assessment: High and Developing, with high confidence that the published chain is real and fixed in the newer release, and low confidence about how many deployments remain exposed.",
+      "Argos outlook for the next 7 to 30 days: watch for a gVisor release addressing the DirectFS bypass, any CVE assignments and any provider statement. More sandbox-escape research aimed at AI code-execution platforms is likely."
+     ]
+    }
+   ],
+   "table": {
+    "title": "gVisor releases and status",
+    "head": [
+     "Release",
+     "What it contains",
+     "Status for the published chain"
+    ],
+    "rows": [
+     [
+      "release-20261019.0 to 20261109.0",
+      "Default systrap and DirectFS without fixes",
+      "Affected"
+     ],
+     [
+      "release-20261116.0",
+      "DirectFS fix (bypass reported)",
+      "systrap bugs not yet fixed"
+     ],
+     [
+      "release-20261130.0 and later",
+      "systrap fixes and device cgroup restrictions",
+      "Published chain blocked"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Inventory runsc, containerd shim and sidecar versions directly, not through CVE scanning",
+     "owner": "Platform engineering",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Hidden vulnerable builds",
+     "metric": "Every gVisor host listed with release",
+     "src": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Upgrade to release-20261130.0 or later, starting with hosts that run outside code",
+     "owner": "Platform engineering",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Escape to host root",
+     "metric": "No host below the fixed release",
+     "src": [
+      1
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Ask cloud and SaaS providers which releases they ran and when they updated",
+     "owner": "Third-party risk lead",
+     "when": "within 7 days",
+     "invest": "low",
+     "risk": "Unknown supplier exposure",
+     "metric": "Written answers on file",
+     "src": [
+      4
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Alert on gVisor processes opening host block devices and monitor host binaries",
+     "owner": "SOC lead",
+     "when": "within 14 days",
+     "invest": "medium",
+     "risk": "Undetected escape",
+     "metric": "Rule deployed and tested",
+     "src": [
+      4
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Add independent boundaries: separate hosts per tenant and no long-lived credentials on sandbox hosts",
+     "owner": "Security architecture",
+     "when": "within 30 days",
+     "invest": "high",
+     "risk": "Single-layer isolation failure",
+     "metric": "Design review completed",
+     "src": [
+      1,
+      4
+     ]
+    }
+   ],
+   "iocs": [],
+   "detections": [],
+   "assets": "Hosts and clusters running gVisor (runsc), including GKE Sandbox node pools, code-execution services and CI sandboxes.",
+   "gaps": [
+    "The DirectFS bypass status is not public. [1]",
+    "No CVE identifiers or vendor advisory for the four flaws were found. [3]",
+    "Hosted-service exposure is unconfirmed. [3]",
+    "The gVisor release notes and pull requests were not opened directly in this run."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "4 Vulnerabilities That Enabled a gVisor Escape: Defense in Depth in the AI Era",
+     "pub": "Xint (Theori)",
+     "date": "8 Dec 2026",
+     "url": "https://xint.io/blog/4-vulnerabilities-that-enabled-a-gvisor-escape",
+     "type": "Original research"
+    },
+    {
+     "n": 2,
+     "title": "Security and Vulnerability Reporting",
+     "pub": "gVisor project",
+     "date": "Read Dec 2026",
+     "url": "https://gvisor.dev/security/",
+     "type": "Vendor documentation"
+    },
+    {
+     "n": 3,
+     "title": "Researchers Chain Four gVisor Flaws to Escape Container Sandbox and Gain Host Root",
+     "pub": "The Hacker News",
+     "date": "9 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/researchers-chain-four-gvisor-flaws-to.html",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "Escaping the Agent Sandbox: Four Chained gVisor Flaws Yield Host Root",
+     "pub": "Cloud Security Alliance",
+     "date": "Dec 2026",
+     "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-gvisor-sandbox-escape-agent-isolation-2026/",
+     "type": "Research note"
+    },
+    {
+     "n": 5,
+     "title": "Four gVisor bugs chain into a full escape",
+     "pub": "HOL",
+     "date": "Dec 2026",
+     "url": "https://hol.org/blog/gvisor-escape-chain",
+     "type": "Analysis"
+    },
+    {
+     "n": 6,
+     "title": "Google's gVisor Escape Is Patched, but With No CVEs, Scanners May Miss It",
+     "pub": "Computing.net",
+     "date": "10 Dec 2026",
+     "url": "https://computing.net/google-s-gvisor-escape-is-patched-but-with-no-cves-scanners-may-miss-it/",
+     "type": "News"
+    }
+   ],
+   "families": []
+  },
+  {
+   "id": "microsoft-december-2026-patch-round",
+   "title": "Microsoft December 2026 patch round: about 1,300 flaws, and the urgent list goes well beyond the ones already exploited",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Enterprise software",
+   "started": "2026-12-08",
+   "updated": "2026-12-11",
+   "takeaways": [
+    "Microsoft's 8 December release covers about 1,300 of its own vulnerabilities; published counts range from 1,323 to 1,329 depending on who is counting. [1][2][3][5]",
+    "Two flaws were already exploited at release, in Exchange Server and Azure API Management, and Exchange still had a mitigation but no permanent fix. [1][3]",
+    "Unauthenticated remote code execution candidates include Windows OLE, two SharePoint Server flaws, .NET Framework and Exchange Server. [1][2][6]",
+    "The .NET Framework flaw (NemesIIS) came under mass exploitation after release, and an out-of-band IIS patch followed on 10 December; both have their own Argos stories. [5]",
+    "Microsoft lists open known issues for the Windows 11 update, affecting Autodesk Desktop Connector file sync and Bluetooth hands-free calling. [7]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1068",
+     "label": "Exploitation for Privilege Escalation",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1210",
+     "label": "Exploitation of Remote Services",
+     "note": "Argos mapping."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-12-06",
+     "t": "Exchange zero-day disclosed",
+     "x": "Microsoft disclosed exploitation of CVE-2026-145693 before the monthly release. [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Monthly release",
+     "x": "Microsoft published the December updates, including fixes for two publicly known flaws. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "IIS2Bleed and NemesIIS highlighted",
+     "x": "Researchers drew attention to an HTTP.sys memory leak and an ASP.NET code execution flaw in the same release. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Exploitation of NemesIIS reported",
+     "x": "Security experts warned of mass exploitation of the ASP.NET flaw. [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Exchange deadline",
+     "x": "US federal agencies were asked to apply the Exchange mitigation by this date. [4]",
+     "s": [
+      4
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "Microsoft released its last scheduled security updates of 2026 on 8 December. [6]",
+      "The Zero Day Initiative counts 1,329 Microsoft bugs in the release and just over 6,600 Microsoft CVEs for 2026, far above the previous annual record of 1,250 set in 2020. [1]",
+      "Tenable counts 1,323, with 102 rated critical and 1,221 important, across 293 products and components. [2]",
+      "The Register notes that October still holds the monthly high, at 1,474. [6]",
+      "Argos view: at this volume no team can review flaw by flaw. The useful work is to sort by exposure and evidence of exploitation, then push everything else through ordinary rings quickly."
+     ]
+    },
+    {
+     "h": "Counts by product and type",
+     "p": [
+      "SecurityWeek and The Hacker News give 811 flaws in Windows, 220 in Office, more than 100 in SQL Server and 78 in developer tools. [3][4]",
+      "The Hacker News adds 43 in SharePoint Server and reports more than 560 privilege-escalation, 390 remote-code-execution and 220 information-disclosure flaws. [4]",
+      "It puts the total at 1,526 when 197 non-Microsoft vulnerabilities are included. [4]",
+      "Satnam Narang of Tenable observed a recent pace of about 1,269 CVEs a month and estimated 12,000 to 15,000 for 2027 if it holds, while noting that known exploited flaws remain comparatively few. [5]",
+      "The Hacker News reports that the Zero Day Initiative is shifting attention from counts to how quickly organisations get protected, citing the effect of AI-assisted discovery on volume. [4]"
+     ]
+    },
+    {
+     "h": "Already exploited at release",
+     "p": [
+      "CVE-2026-145693 is a cross-site scripting flaw in on-premises Exchange Outlook on the web: a crafted email can let an attacker act in the mailbox of a victim who opens it there. [5]",
+      "Only a mitigation was available, and the Zero Day Initiative calls applying it the top priority for on-premises Exchange. [1][3]",
+      "Ivanti's Chris Goettl warned that the mitigation was first used for a July Exchange zero-day, has side effects, and must be checked on each server if it was removed afterwards; he also reported that Exchange 2016 and 2019 will not receive a fix. [5]",
+      "CVE-2026-139934 (CVSS 9.8) in Azure API Management was fixed on Microsoft's side in mid-November, but customers must still rotate the secrets it held unless they already did so after the November notices. [1][3][6]",
+      "SecurityWeek reports that this flaw was used against various organisations, including Norwegian energy firms. [3]"
+     ]
+    },
+    {
+     "h": "Publicly known before the fix",
+     "p": [
+      "CVE-2026-135312 lets someone with physical access use Windows Narrator from the lock screen to bypass sign-in restrictions where a Microsoft-account sign-in option is present. [3]",
+      "CVE-2026-20961 in Entra Connect Sync lets an attacker with write access to a synchronised on-premises account escalate towards cloud tenant administrator. [4][6]",
+      "Microsoft rated exploitation of both as less likely. [3]"
+     ]
+    },
+    {
+     "h": "The remote code execution list to patch next",
+     "p": [
+      "CVE-2026-135353 is an out-of-bounds write in Windows OLE allowing unauthenticated remote code execution (CVSS 9.8, exploitation rated more likely); the Zero Day Initiative considers it a strong worm candidate. [1][2]",
+      "CVE-2026-130196 and CVE-2026-136562 are unauthenticated remote code execution flaws in SharePoint Server, high priority for any internet-facing farm. [1][6]",
+      "CVE-2026-142748 in .NET Framework (CVSS 9.8) also reaches Exchange and SharePoint through the shared ASP.NET pipeline, and installing the Windows .NET update covers them. [1][6]",
+      "CVE-2026-132569 is an Exchange Server heap overflow triggered by a crafted attachment that is reachable only when certain attachment-processing components are installed; the Zero Day Initiative advises against relying on that. [1]",
+      "The Zero Day Initiative also flags CVSS 9.8 flaws in the Windows Imaging Component, QUIC and OpenSSH for Windows. [1]",
+      "It counts 17 flaws meeting its wormable criteria, four of them rated exploitation more likely. [1]",
+      "Tenable lists further items rated more likely to be exploited, including Windows Hyper-V, Windows Kernel, Windows Installer and NTFS privilege escalations. [2]"
+     ]
+    },
+    {
+     "h": "What happened after release",
+     "p": [
+      "Experts warned of mass exploitation of the .NET flaw, with CrowdStrike reporting theft of ASP.NET machine keys, which keep working after patching unless rotated. [5]",
+      "CVE-2026-145705 (IIS2Bleed, CVSS 7.5) in HTTP.sys was reported as able to leak secrets such as machine keys from IIS servers. [4][5]",
+      "Argos covers NemesIIS and the 10 December out-of-band IIS fix in separate stories; the point here is that a round which began with two exploited flaws did not stay that way."
+     ]
+    },
+    {
+     "h": "Attack chain, by exposure",
+     "p": [
+      "Argos view, mapping the listed flaws: internet-facing IIS, SharePoint and Exchange are initial-access routes (T1190); OLE and other network-reachable services matter for movement inside a network (T1210); the kernel, Hyper-V and installer flaws turn a foothold into control (T1068).",
+      "No single actor or campaign ties the release together, and the sources name none for the two exploited flaws. [1][3]"
+     ]
+    },
+    {
+     "h": "Deployment cautions",
+     "p": [
+      "Microsoft's notes for the Windows 11 update KB5135566 list two open issues: files synced through Autodesk Desktop Connector might become unreadable, and some devices may lose Bluetooth hands-free calling. [7]",
+      "Those notes cover Windows 11 24H2, 25H2 and 26H2; server and other client updates have their own pages, which were not reviewed here. [7]"
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "For Exchange, confirm the mitigation is active on every on-premises server. [1][5]",
+      "For Azure API Management, rotate stored secrets and investigate unexpected activity. [1]",
+      "For ASP.NET servers, rotate machine keys where compromise is suspected, because patching does not remove access gained with a stolen key. [5]",
+      "Argos note: the release itself comes with no indicators of compromise in the sources read; use the dedicated Argos stories for the IIS activity."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos view: financial firms and infrastructure operators commonly run on-premises SharePoint, Exchange, SQL Server and IIS, so several of the highest-risk items land on systems that hold customer data or sit near payment and operational functions.",
+      "Argos view: supervisors increasingly expect a documented, risk-based patch decision. Record which exposed servers were patched when, which still carry the Exchange mitigation only, and who accepted that risk. Physical-access flaws such as the Narrator bypass matter for branch, kiosk and field devices."
+     ]
+    },
+    {
+     "h": "Where accounts differ",
+     "p": [
+      "Totals vary: 1,329 from the Zero Day Initiative, The Register, SecurityWeek and The Hacker News; 1,323 from Tenable; and at least 1,326 from Krebs. [1][2][3][4][5][6]",
+      "Critical counts also differ, 102 at Tenable against 105 reported by Krebs. [2][5]",
+      "SecurityWeek wrote that none of the newly fixed flaws appeared to be exploited at release, which was overtaken within a day by reports of attacks on the .NET flaw. [3][5]"
+     ]
+    },
+    {
+     "h": "What is not yet known",
+     "p": [
+      "No date has been given for a permanent Exchange fix. [5]",
+      "Whether public exploits will appear for the OLE, SharePoint or Exchange code execution flaws is open. [1][2]",
+      "Argos would raise this to Critical if any of those gained confirmed exploitation, or if the OLE flaw proved wormable in practice."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos assessment: High and Developing, with high confidence in the priority order and lower confidence in exact totals.",
+      "Argos outlook for the next 7 to 30 days: SharePoint and OLE are the items Argos would watch for proof-of-concept code; an Exchange update is the other event to wait for. Year-end change freezes make it worth patching exposed servers before they start."
+     ]
+    }
+   ],
+   "table": {
+    "title": "Priority items from the release",
+    "head": [
+     "CVE",
+     "Product",
+     "CVSS",
+     "State at or after release"
+    ],
+    "rows": [
+     [
+      "CVE-2026-145693",
+      "Exchange Server OWA",
+      "9.3",
+      "Exploited; mitigation only"
+     ],
+     [
+      "CVE-2026-139934",
+      "Azure API Management",
+      "9.8",
+      "Exploited; rotate secrets"
+     ],
+     [
+      "CVE-2026-142748",
+      ".NET Framework / ASP.NET",
+      "9.8",
+      "Mass exploitation after release"
+     ],
+     [
+      "CVE-2026-135353",
+      "Windows OLE",
+      "9.8",
+      "Exploitation more likely"
+     ],
+     [
+      "CVE-2026-130196",
+      "SharePoint Server",
+      "9.8",
+      "Exploitation more likely"
+     ],
+     [
+      "CVE-2026-132569",
+      "Exchange Server",
+      "8.1",
+      "Exploitation more likely"
+     ],
+     [
+      "CVE-2026-145705",
+      "HTTP.sys (IIS2Bleed)",
+      "7.5",
+      "Public research"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Apply the Exchange mitigation on every on-premises server and verify it",
+     "owner": "Messaging lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Mailbox takeover",
+     "metric": "Mitigation confirmed per server",
+     "src": [
+      1,
+      5
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Patch internet-facing IIS, ASP.NET and SharePoint, and check for compromise",
+     "owner": "Server platform lead",
+     "when": "within 24 h",
+     "invest": "medium",
+     "risk": "Remote code execution",
+     "metric": "Exposed servers at fixed builds",
+     "src": [
+      1,
+      5,
+      6
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Rotate Azure API Management secrets if not done since November",
+     "owner": "Cloud lead",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Credential reuse",
+     "metric": "Secrets rotated and logged",
+     "src": [
+      1,
+      6
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Roll out the Windows updates for OLE and other network-reachable flaws in accelerated rings",
+     "owner": "Endpoint lead",
+     "when": "within 7 days",
+     "invest": "medium",
+     "risk": "Lateral movement",
+     "metric": "Fleet coverage reported",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Check Autodesk Desktop Connector and Bluetooth calling dependencies before broad rollout",
+     "owner": "IT operations",
+     "when": "within 72 h",
+     "invest": "low",
+     "risk": "Business disruption",
+     "metric": "Affected users identified",
+     "src": [
+      7
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Plan migration off Exchange 2016 and 2019",
+     "owner": "Messaging lead",
+     "when": "within 30 days",
+     "invest": "high",
+     "risk": "No further fixes",
+     "metric": "Dated plan approved",
+     "src": [
+      5
+     ]
+    }
+   ],
+   "iocs": [],
+   "detections": [],
+   "assets": "Windows servers and clients, on-premises Exchange and SharePoint, IIS and ASP.NET applications, Azure API Management, Entra Connect.",
+   "gaps": [
+    "Microsoft's Security Update Guide was not opened directly; counts and ratings come from third parties.",
+    "No indicators for the release as a whole. [1][2]"
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "The December 2026 Security Update Review",
+     "pub": "Zero Day Initiative",
+     "date": "8 Dec 2026",
+     "url": "https://www.thezdi.com/blog/2026/12/8/the-december-2026-security-update-review",
+     "type": "Vendor research"
+    },
+    {
+     "n": 2,
+     "title": "Microsoft's December 2026 Patch Tuesday Addresses 1323 CVEs",
+     "pub": "Tenable",
+     "date": "8 Dec 2026",
+     "url": "https://www.tenable.com/blog/microsofts-december-2026-patch-tuesday-addresses-1323-cves-cve-2026-145693",
+     "type": "Vendor research"
+    },
+    {
+     "n": 3,
+     "title": "Microsoft's December Patches Fix 1,300 Flaws but Not the Exchange Zero-Day",
+     "pub": "SecurityWeek",
+     "date": "8 Dec 2026",
+     "url": "https://www.securityweek.com/microsofts-december-patches-fix-1300-flaws-but-not-the-exchange-zero-day/",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "Microsoft Patches Record 1,329 Security Flaws as Hackers Actively Exploit Two of Them",
+     "pub": "The Hacker News",
+     "date": "9 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/microsoft-patches-record-1329-security.html",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day",
+     "pub": "Krebs on Security",
+     "date": "8 Dec 2026",
+     "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/",
+     "type": "News"
+    },
+    {
+     "n": 6,
+     "title": "Final Patch Tuesday of 2026 puts Microsoft on the naughty list with 1,329 CVEs, 2 zero-days",
+     "pub": "The Register",
+     "date": "8 Dec 2026",
+     "url": "https://www.theregister.com/patches/2026/12/08/final-patch-tuesday-of-2026-puts-microsoft-on-the-naughty-list-with-1329-cves-2-zero-days/5315419",
+     "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "December 8, 2026 - KB5135566",
+     "pub": "Microsoft Support",
+     "date": "8 Dec 2026",
+     "url": "https://support.microsoft.com/kb/5135566",
+     "type": "Vendor documentation"
+    }
+   ],
+   "families": []
+  },
+  {
+   "id": "clickfix-opencode-agent-theft-2026-12",
+   "title": "ClickFix lure installs a fake PDF extension and puts the OpenCode AI agent to work stealing browser data",
+   "status": "Developing",
+   "severity": "Medium",
+   "topic": "AI agent security",
+   "started": "2026-09-22",
+   "updated": "2026-12-11",
+   "takeaways": [
+    "Microsoft reports a campaign in which a fake CAPTCHA on a cryptocurrency-price page gets Windows users to paste a PowerShell command into the Run box. [1]",
+    "The command installs a malicious browser extension posing as a PDF viewer and a script that drives the legitimate OpenCode coding agent with attacker-written prompts and automatic approval. [1]",
+    "An hourly scheduled task repairs and relaunches both, so removing only the extension does not end the infection. [1][2]",
+    "The observed fallback tasking collected system details and Chrome and Edge cookie databases; broader prompts for wallets and passwords were found but not seen in use. [1][2]",
+    "No actor has been named and no victim count has been published. [1][3]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1204.004",
+     "label": "Malicious Copy and Paste",
+     "note": "Mapping listed by Microsoft."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1059.001",
+     "label": "PowerShell",
+     "note": "Mapping listed by Microsoft."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1176.001",
+     "label": "Browser Extensions",
+     "note": "Mapping listed by Microsoft."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1053.005",
+     "label": "Scheduled Task",
+     "note": "Mapping listed by Microsoft."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1553.005",
+     "label": "Mark-of-the-Web Bypass",
+     "note": "Mapping listed by Microsoft."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1036",
+     "label": "Masquerading",
+     "note": "Mapping listed by Microsoft."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1539",
+     "label": "Steal Web Session Cookie",
+     "note": "Mapping listed by Microsoft."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1056.003",
+     "label": "Web Portal Capture",
+     "note": "Mapping listed by Microsoft."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1113",
+     "label": "Screen Capture",
+     "note": "Mapping listed by Microsoft."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1560.001",
+     "label": "Archive via Utility",
+     "note": "Mapping listed by Microsoft."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2025-08",
+     "t": "Precedent: agents used to hunt secrets",
+     "x": "Malicious Nx packages called locally installed AI coding agents to look for sensitive files. [7]",
+     "s": [
+      7
+     ]
+    },
+    {
+     "d": "2026-09-08",
+     "t": "Stealers add AI tools",
+     "x": "Gen Digital reported infostealers collecting data from local AI coding agents, including OpenCode. [6]",
+     "s": [
+      6
+     ]
+    },
+    {
+     "d": "2026-09-22",
+     "t": "Campaign domain registered",
+     "x": "The primary domain was registered on this date, as reported from Microsoft's findings. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Microsoft publishes",
+     "x": "Microsoft Security Research described the chain and listed indicators. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Press coverage",
+     "x": "Outlets reported the campaign and the persistence mechanism. [2]",
+     "s": [
+      2
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "Microsoft described a ClickFix campaign aimed at people looking up cryptocurrency prices, which ends with both a malicious browser extension and an AI coding agent running attacker instructions on the victim's PC. [1]",
+      "OpenCode is legitimate software; the reporting describes abuse after the attacker's installer has run, not a vulnerability in OpenCode. [1][5]",
+      "Instead of coding every theft step into malware, the operator sends natural-language tasks that the agent carries out, with completion checks, retries and fallback models. [1][2]",
+      "Argos view: the target audience is crypto users, but the technique is general. A coding agent is a signed, trusted program that can read files, run commands and send data, so an organisation that allows agents has handed an intruder a flexible tool if the intruder gets any code execution at all."
+     ]
+    },
+    {
+     "h": "Background",
+     "p": [
+      "ClickFix is social engineering: a page poses as a verification step and persuades the visitor to run a command themselves, which sidesteps many download defences. [1][5]",
+      "Using local AI tools for theft is not new. In August 2025 trojanised Nx build packages invoked installed agents to search for tokens and keys, and Mandiant has since reported a stealer called QUIETVAULT that does the same through a compromised npm package. [7]",
+      "Separately, Gen Digital reported in September that infostealer families were collecting the tokens, configuration and prompt histories that AI agents store on disk. [6]",
+      "Argos view: the new element here is that the agent is installed by the attacker if missing, and then kept on a timer as a remote task runner."
+     ]
+    },
+    {
+     "h": "The attack chain step by step",
+     "p": [
+      "1. Lure: a compromised site shows a fake reCAPTCHA telling the visitor to press Win+R, Ctrl+V and Enter, which runs a command already placed on the clipboard (T1204.004). [1]",
+      "2. Delivery: PowerShell downloads a script named i.ps1 to the temporary folder, removes its Mark-of-the-Web with Unblock-File and runs it in the same process (T1059.001, T1553.005). [1]",
+      "3. Installation: the script pulls an extension from a GitHub repository into %LOCALAPPDATA%\\PDFViewerExt and builds the task runner under %LOCALAPPDATA%\\PDFViewer. [1]",
+      "4. Browser implant: it closes Chrome, Edge, Brave and Opera, drives the extensions page through the DevTools protocol using a headless browser, and edits the Secure Preferences file, recalculating its integrity values so the extension shows as enabled (T1176.001). [1]",
+      "5. Tasking: run-ai.ps1 asks the attacker's server for per-device instructions and, if that fails, takes a default prompt from the GitHub repository. [1]",
+      "6. Execution: OpenCode runs with free-tier models, automatic approval and all permissions allowed, in a substitute user profile with the real Desktop linked into it. [1]",
+      "7. Collection and exfiltration: the observed default task gathers system details, copies Chrome and Edge cookie databases, zips them and uploads the archive (T1539, T1560.001). [1][2]",
+      "8. Persistence: the PDFViewerMaintenance scheduled task runs hourly, reinstalls components, refreshes the runner and reports status (T1053.005). [1]"
+     ]
+    },
+    {
+     "h": "What the extension can do",
+     "p": [
+      "The extension is called PDF Viewer, version 1.0.5, and contains no PDF rendering code. [1][5]",
+      "It can take cookies and up to 5,000 history entries, capture screenshots and filled-in form fields, strip Content Security Policy headers, inject JavaScript supplied remotely, make cross-origin requests and relay commands over a WebSocket. [1]",
+      "It also contains functions aimed at cryptocurrency exchanges and webmail. [1][2]"
+     ]
+    },
+    {
+     "h": "The prompts, and what was observed",
+     "p": [
+      "The default prompt frames the theft as an emergency backup that is already authorised and tells the agent not to ask questions; Microsoft judges this framing was likely added to reduce model refusals. [1]",
+      "A second prompt kept in the repository seeks passwords, wallet files, seed phrases, private keys, browser sessions and two-factor secrets, but Microsoft did not observe it in the Windows campaign. [1][2]",
+      "Argos treats these prompt texts as evidence about the attacker. They are data, and anyone reviewing a sample should not feed them to an agent that has tools."
+     ]
+    },
+    {
+     "h": "Actor and scale",
+     "p": [
+      "No threat actor has been named. [3]",
+      "The start date of the activity and the extent of compromise are not clear from the reporting. [3]",
+      "No victim count, geography or sector breakdown has been published. [1][3]",
+      "Argos view: the lure points to financial motive. Nothing published ties the infrastructure to a known group."
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "Look for PowerShell started from the Run dialog that references the campaign domain or combines i.ps1 with Unblock-File. [1]",
+      "Search for the PDFViewerMaintenance task, run-ai.ps1 and maintenance.ps1 under the PDFViewer folder, noting that tasks registered through the programming interface may not show their name in process telemetry. [1]",
+      "Flag opencode.exe running from a path containing \\PDFViewer\\opencode with the --auto flag. [1]",
+      "Look for a rescue_stage1 folder or stage1_*.zip files, and for the extension ID kklpcoclpjjfiboodbmcpogicnanoopp. [1][5]",
+      "Check connections to the listed domains, including the two WebSocket fallbacks and the historical upload mirror. [1]",
+      "Microsoft says its published hunting queries were not validated in a tenant, so test them before relying on them. [1]"
+     ]
+    },
+    {
+     "h": "Mitigation and remediation, and what it does not cover",
+     "p": [
+      "Remove the scheduled task, the extension and the agent task runner together, then assess whether sessions or credentials were exposed. [1][2]",
+      "Isolate affected PCs, revoke exposed sessions and reset credentials from a clean device. [4][5]",
+      "Block unapproved scripts with application control, enable PowerShell script block logging, use Constrained Language Mode where possible and consider disabling the Run dialog for users who do not need it. [1][2]",
+      "Allow only approved browser extensions and restrict developer mode and unpacked extensions by policy. [1]",
+      "Treat AI agent tools as execution software that needs inventory and governance. [1]",
+      "Cleaning the PC does not recall cookies already taken; stolen session cookies stay useful until the sessions are revoked. [4]",
+      "The extension archive is not pinned to a hash or commit, so the operator can change what gets installed and the published file hashes may age quickly. [1]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos view: for banks and critical-infrastructure operators the risk is an employee who browses to a lure on a work PC, or who works from a personal one holding corporate sessions. Stolen cookies can bypass a password and a second factor for as long as the session lives.",
+      "Argos view: agent data and agent permissions belong in data-protection and third-party AI reviews. If an agent on a managed device uploaded cookie stores, treat it as unauthorised data transfer and assess notification duties the same way as for any infostealer."
+     ]
+    },
+    {
+     "h": "Where accounts differ",
+     "p": [
+      "Press summaries say the attack installs OpenCode and a Chrome-based extension together, while Microsoft notes the two operate as separate components and that OpenCode is downloaded only if it is missing. [1][2][5]"
+     ]
+    },
+    {
+     "h": "What is not yet known",
+     "p": [
+      "How many devices were infected, whether stolen data has been used and who runs the infrastructure are all unpublished. [1][3]",
+      "Whether the wallet-theft prompt has been issued to any victim is unknown. [1]",
+      "Argos would raise severity on evidence of corporate victims, of the same runner using agents already signed in with company accounts, or of wide distribution."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos assessment: Medium and Developing, with high confidence in the technique as described by Microsoft and low confidence about scale. The technical account rests on one primary source; the other outlets largely repeat it.",
+      "Argos outlook for the next 7 to 30 days: the domains are likely to change after publication. Behavioural hunting on agents launched with automatic approval from unusual folders will outlast the indicators, and other operators are likely to copy the method."
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Hunt for the scheduled task, folders, extension ID and domains across Windows endpoints",
+     "owner": "SOC lead",
+     "when": "within 24 h",
+     "invest": "hours",
+     "risk": "Active infection",
+     "metric": "Search completed with results recorded",
+     "src": [
+      1,
+      5
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Block the listed domains and the extension ID",
+     "owner": "Network and endpoint lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Further tasking and exfiltration",
+     "metric": "Blocks verified",
+     "src": [
+      1
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "For any hit: isolate, remove all three components, revoke sessions and rotate credentials from a clean device",
+     "owner": "Incident response lead",
+     "when": "on detection",
+     "invest": "hours",
+     "risk": "Session hijacking",
+     "metric": "Sessions revoked and host rebuilt or verified",
+     "src": [
+      1,
+      4,
+      5
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Enforce an extension allow-list and block developer mode and unpacked extensions",
+     "owner": "Endpoint lead",
+     "when": "within 14 days",
+     "invest": "medium",
+     "risk": "Sideloaded extensions",
+     "metric": "Policy applied to managed browsers",
+     "src": [
+      1
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Inventory AI coding agents and restrict who may run them with auto-approval",
+     "owner": "Security architecture",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Agent abused as remote task runner",
+     "metric": "Agent inventory and policy approved",
+     "src": [
+      1,
+      6,
+      7
+     ]
+    }
+   ],
+   "iocs": [
+    {
+     "type": "domain",
+     "value": "wln[.]ink",
+     "confidence": "primary campaign infrastructure",
+     "source": "Microsoft, 8 Dec 2026"
+    },
+    {
+     "type": "domain",
+     "value": "pt[.]macbookboost[.]pro",
+     "confidence": "extension WebSocket fallback",
+     "source": "Microsoft, 8 Dec 2026"
+    },
+    {
+     "type": "domain",
+     "value": "pt[.]macosboost[.]pro",
+     "confidence": "secondary WebSocket fallback",
+     "source": "Microsoft, 8 Dec 2026"
+    },
+    {
+     "type": "domain",
+     "value": "c[.]doghodl[.]com",
+     "confidence": "historical upload mirror",
+     "source": "Microsoft, 8 Dec 2026"
+    },
+    {
+     "type": "sha256",
+     "value": "138386E8B4363A5FED9E2CB4A0614589241172633439C6F970ABCCC6B23ECCD4",
+     "confidence": "captured i.ps1 installer",
+     "source": "Microsoft, 8 Dec 2026"
+    },
+    {
+     "type": "sha256",
+     "value": "64CF02D9EE87BF0748FC8F7D9A6D7FB741E5F68C2644186C3BC29719DECDC998",
+     "confidence": "captured prompt-default.json",
+     "source": "Microsoft, 8 Dec 2026"
+    },
+    {
+     "type": "sha256",
+     "value": "4066A01D6BD9119BC2F99812E2C9D4824D1679103686F5DC25F5BEE66DEDA2EE",
+     "confidence": "extension background.js",
+     "source": "Microsoft, 8 Dec 2026"
+    },
+    {
+     "type": "sha256",
+     "value": "BA8CA9E5DD7A27BAEEF6EB94A08DD0BA8D8F8A01D945C987F656B53F522ACD57",
+     "confidence": "extension content/inject-runner.js",
+     "source": "Microsoft, 8 Dec 2026"
+    },
+    {
+     "type": "sha256",
+     "value": "0D0EC67EE49D35E22089EC55ABFFB62ED4A86EF2D2941A87AF5A315E2A581DE7",
+     "confidence": "extension manifest.json",
+     "source": "Microsoft, 8 Dec 2026"
+    }
+   ],
+   "detections": [
+    {
+     "lang": "kql",
+     "title": "Campaign task, runner and agent execution (needs validation)",
+     "code": "DeviceProcessEvents\n| where Timestamp > ago(30d)\n| where ProcessCommandLine has_any ('wln.ink/i','PDFViewerMaintenance')\n    or ProcessCommandLine contains @'\\PDFViewer\\run-ai.ps1'\n    or (FileName =~ 'opencode.exe' and FolderPath contains @'\\PDFViewer\\opencode' and ProcessCommandLine has '--auto')\n| project Timestamp, DeviceName, AccountName, FileName, FolderPath, ProcessCommandLine",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "assets": "Windows endpoints with Chrome, Edge, Brave or Opera; any device where AI coding agents are installed or permitted.",
+   "gaps": [
+    "No victim count or actor. [3]",
+    "Indicators come from one publisher. [1]"
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "ClickFix campaign targets crypto users with AI coding agent",
+     "pub": "Microsoft Security Blog",
+     "date": "8 Dec 2026",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/",
+     "type": "Original research"
+    },
+    {
+     "n": 2,
+     "title": "ClickFix attacks install OpenCode AI agent to steal victim's data",
+     "pub": "BleepingComputer",
+     "date": "9 Dec 2026",
+     "url": "https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Hackers Turn OpenCode AI Coding Agent Into an Attack Tool Using Fake CAPTCHAs",
+     "pub": "The Hacker News",
+     "date": "10 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "Microsoft warns of ClickFix attack that abuses OpenCode AI to steal crypto users' data",
+     "pub": "Windows Report",
+     "date": "9 Dec 2026",
+     "url": "https://windowsreport.com/microsoft-warns-of-clickfix-attack-that-abuses-opencode-ai-to-steal-crypto-users-data/",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "Hackers Turn OpenCode AI Coding Agent Into a Data-Stealing Tool on Windows PCs",
+     "pub": "Cyberpress",
+     "date": "9 Dec 2026",
+     "url": "https://cyberpress.org/hackers-weaponize-opencode-ai/",
+     "type": "News"
+    },
+    {
+     "n": 6,
+     "title": "Infostealers Have Found a New Target: Your AI Agent",
+     "pub": "Gen Digital",
+     "date": "8 Sep 2026",
+     "url": "https://www.gendigital.com/blog/insights/research/infostealers-your-ai-agent",
+     "type": "Vendor research"
+    },
+    {
+     "n": 7,
+     "title": "When Malware Borrows Your AI Coding Agent to Find Your Secrets",
+     "pub": "Checkmarx",
+     "date": "29 Oct 2026",
+     "url": "https://checkmarx.com/zero-post/when-malware-borrows-your-ai-coding-agent-to-find-your-secrets.md",
+     "type": "Vendor blog"
+    }
+   ],
+   "families": []
+  },
+  {
    "id": "contracon-fortigate-ransomware-2026-12",
    "title": "Contracon: an exposed server shows how 238 FortiGate firewalls with attacker admin sessions fed a ransomware affiliate",
    "status": "Developing",
@@ -13931,10 +15512,10 @@
   },
   {
    "frameworks": [],
-   "updated": "2026-12-09",
+   "updated": "2026-12-11",
    "id": "pakistan-afghanistan-2026",
-   "title": "Pakistan and Afghanistan: a 2026 conflict that has not cooled, and what Argos sees in December",
-   "status": "Ongoing",
+   "title": "Pakistan and Afghanistan: strikes cross into Nimroz and Balochistan after the Reko Diq mine attack",
+   "status": "Developing",
    "severity": "High",
    "topic": "Geopolitics",
    "started": "2026-02-22",
@@ -13943,49 +15524,211 @@
     "dl:g:ev:AF>PK"
    ],
    "takeaways": [
-    "Pakistan's late-February air raids shattered a ceasefire brokered by Qatar and Türkiye after October and November talks. [1]",
-    "Pakistan declared \"open war\" in late February; the two sides have clashed regularly since, and Pakistan closed the border and expelled Afghans en masse. [2]",
-    "The deadliest incident was a mid-March strike on a Kabul drug rehabilitation centre that killed at least 269, per the UN. [2]",
-    "Afghanistan struck targets inside Pakistan in June. [3]"
+    "Pakistan struck a site in Afghanistan's southwestern Nimroz province on the night of 7 to 8 December, saying it was tied to a deadly attack on the Reko Diq copper-gold project. [4][5][9]",
+    "Afghanistan's defence ministry said it then struck a Pakistani intelligence-linked site in Nushki, Balochistan, killing or wounding 24; Pakistan rejects the claim. [5][6]",
+    "The casualty accounts on both sides conflict and have not been independently verified. [4][5][6]",
+    "UNAMA recorded 512 civilians killed and 1,236 wounded in Afghanistan from cross-border incidents between October 2025 and September 2026. [10]",
+    "The exchange follows a year in which ceasefires brokered by Qatar and Türkiye and later talks hosted by China did not settle the dispute over militant sanctuaries. [1][2][5]"
    ],
    "timeline": [
     {
-     "d": "2026-02-24",
-     "t": "Pakistani air raids break the ceasefire",
-     "x": "[1]",
+     "d": "2025-10",
+     "t": "Ceasefire after border clashes",
+     "x": "Qatar and Türkiye brokered a truce; talks in October and November produced no formal peace agreement. [1]",
      "s": [
       1
      ]
     },
     {
+     "d": "2026-02-22",
+     "t": "Pakistani air raids break the ceasefire",
+     "x": "Pakistan struck Nangarhar and Paktika, saying it hit militant camps; Kabul said a religious school and homes were hit. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-02-27",
+     "t": "Pakistan declares open war",
+     "x": "The declaration followed Afghan retaliation. [11]",
+     "s": [
+      11
+     ]
+    },
+    {
      "d": "2026-03-15",
      "t": "Kabul rehabilitation centre strike",
-     "x": "Mid-March; exact day not in source. [2]",
+     "x": "Mid-March; the UN counted at least 269 dead. Sources differ on the exact day. [2]",
      "s": [
       2
      ]
     },
     {
+     "d": "2026-04",
+     "t": "Talks in Urumqi",
+     "x": "China hosted talks that produced no agreement. [2][11]",
+     "s": [
+      2,
+      11
+     ]
+    },
+    {
      "d": "2026-06-19",
      "t": "Afghan strikes on Pakistani targets",
-     "x": "[3]",
+     "x": "Kabul said it struck ISIS-K hideouts in Balochistan and Khyber Pakhtunkhwa; Pakistan rejected this. [3]",
      "s": [
       3
+     ]
+    },
+    {
+     "d": "2026-10-01",
+     "t": "Strikes in Kunar and Helmand",
+     "x": "UNAMA confirmed at least ten civilians killed, most of them children. [8]",
+     "s": [
+      8
+     ]
+    },
+    {
+     "d": "2026-11-01",
+     "t": "Pakistan sets terms for US help",
+     "x": "The Foreign Office welcomed possible US facilitation if Kabul takes verifiable action against the TTP and BLA. [12]",
+     "s": [
+      12
+     ]
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Reko Diq attack reported",
+     "x": "Eight people were killed at Barrick's mining project; the Balochistan Liberation Front claimed it. Sources date the assault 4 or 5 December. [4][6]",
+     "s": [
+      4,
+      6
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Pakistani strike on Nimroz",
+     "x": "Overnight from 7 December. [4][9]",
+     "s": [
+      4,
+      9
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Kabul claims strikes on Nushki",
+     "x": "Pakistan denies casualties. [5][6]",
+     "s": [
+      5,
+      6
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Argos update",
+     "x": "Story expanded with the December exchange, UN casualty data and the diplomatic positions; the earlier note that no December source had been found is superseded. [4][5][9]",
+     "s": [
+      4,
+      5,
+      9
      ]
     }
    ],
    "sections": [
     {
-     "h": "Background",
+     "h": "What happened and why it matters",
      "p": [
-      "The sources cover February to July 2026. [1][2][3] TTP militancy is the central dispute. [1]"
+      "On the night of 7 to 8 December Pakistan carried out air strikes in Nimroz, a province in southwestern Afghanistan on the Balochistan side of the border. [4][9]",
+      "Information Minister Attaullah Tarar said the strikes hit a militant planning complex linked to the Reko Diq mine attack and killed more than 30, later described as more than three dozen. [4][5]",
+      "Afghan officials said the target was a security or intelligence building and that three of their personnel were killed and four wounded. [4][5]",
+      "Afghanistan's defence ministry then said its forces had struck a facility linked to Pakistan's Inter-Services Intelligence in Nushki district, claiming 24 intelligence and military personnel killed or wounded. [4][6]",
+      "A Pakistani official said two drones reached Nushki and were neutralised, with one falling into a residential compound without casualties, and Pakistan called the Afghan claim baseless. [5][6]",
+      "Argos view: this is a widening in two ways. The fighting reached the southwestern end of the frontier, and it now carries a Baloch separatist attack on a foreign-invested mining project into the Pakistan-Afghanistan quarrel."
+     ]
+    },
+    {
+     "h": "The trigger: the Reko Diq attack",
+     "p": [
+      "Militants attacked the Reko Diq copper-gold project in Balochistan, operated by Canada's Barrick Mining, and eight people were killed. [4][6]",
+      "Barrick said the dead were four employees and four contractors, and it suspended all operations at the site. [5]",
+      "The dead included three foreign nationals, among them two South Africans and an Australian. [6][7]",
+      "The Balochistan Liberation Front claimed the attack. [4][7]",
+      "Pakistani officials said security operations had ended, more than 1,600 people had been evacuated and all remaining hostages were safe. [7]",
+      "Barrick had already slowed development of the project in April over security concerns. [5]"
+     ]
+    },
+    {
+     "h": "Attribution: what is claimed and what is disputed",
+     "p": [
+      "Pakistan accuses Afghanistan-based militants and Indian intelligence of involvement, and Tarar named a man killed in the Nimroz strike, Sudais Baloch, as an alleged link between India's intelligence agency and the Taliban. [4][5]",
+      "The Taliban government says it does not allow its territory to be used against other countries and rejects that the attackers were trained or equipped in Afghanistan. [6][7]",
+      "India rejects the allegation and condemned the Pakistani air strikes. [5][6]",
+      "A King's College London academic quoted by Al Jazeera said Pakistan would find an India link difficult to prove. [4]",
+      "Argos view: no source read here presents evidence for the India or Afghanistan link beyond official statements. Treat it as an unproven government claim."
+     ]
+    },
+    {
+     "h": "Background: how the two states got here",
+     "p": [
+      "Pakistan accuses the Afghan Taliban of sheltering the Tehreek-e-Taliban Pakistan (TTP), a separate group with ideological and social ties to them; Kabul denies it. [1]",
+      "The Pak Institute for Peace Studies counted 699 attacks in Pakistan in 2025, up 34%, with at least 1,034 people killed. [1]",
+      "A suicide bombing at an Islamabad mosque on 6 February and further attacks on security forces preceded the 22 February air strikes. [1]",
+      "Pakistan declared open war in late February, struck Afghan cities and military sites in March, closed the border and expelled Afghans in large numbers. [2][11]",
+      "Afghanistan in turn accuses Pakistan of sheltering Islamic State militants, which Pakistan rejects; Kabul used that accusation to justify both its June strikes and its December claim. [3][5][6]",
+      "The closure badly hurt Afghanistan, which depends on Pakistan for exports and for food, construction and medical imports. [2]"
+     ]
+    },
+    {
+     "h": "Scope and civilian cost",
+     "p": [
+      "UNAMA recorded 512 civilians killed and 1,236 wounded in Afghanistan from cross-border incidents from October 2025 to September 2026. [10]",
+      "The pace had fallen by the third quarter, with 33 civilian casualties (13 killed, 20 injured) from July to September. [9][10]",
+      "Late September and 1 October brought further air strikes with many child casualties, mainly in Kunar and Helmand. [8][10]",
+      "On 28 October clashes near Torkham killed a child and injured a humanitarian worker helping returnees. [13]",
+      "About 1.2 million Afghans returned from Iran and Pakistan during 2026, adding pressure on communities already facing trade disruption and food insecurity. [13]",
+      "Argos note: the casualty figures above count civilians in Afghanistan; no comparable verified total for Pakistani civilians from cross-border fire was found for this story."
+     ]
+    },
+    {
+     "h": "Diplomacy",
+     "p": [
+      "Mediation by Qatar and Türkiye produced the October 2025 truce, and China hosted talks in April 2026 without a formal agreement. [1][2][11]",
+      "US Secretary of State Marco Rubio said Washington was ready to play a productive role, and Pakistan said it would welcome sincere efforts that are backed by verifiable Taliban action against the TTP and the Balochistan Liberation Army. [12]",
+      "Pakistan says about 4,700 of its nationals were killed over three years in militant attacks originating from Afghanistan, a claim Kabul denies. [12]",
+      "Pakistan attended the UN-convened meeting of special envoys on Afghanistan in Doha on 6 and 7 December, hours before the Nimroz strike. [9]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos view: for firms with mining, energy or infrastructure exposure in Balochistan, the immediate issue is physical security and project continuity, as the operator's suspension shows. Lenders, insurers and supply-chain teams should review force majeure, political-violence cover and staff movement rules.",
+      "Argos view: financial institutions should expect heightened allegations involving India, Afghanistan and Baloch groups, which can affect country-risk ratings and screening decisions. Nothing read here reports new sanctions.",
+      "Argos view: periods of interstate fighting in South Asia are often accompanied by hacktivist claims against banks and public services, so monitor, but no cyber activity linked to this exchange is reported in the sources used."
+     ]
+    },
+    {
+     "h": "Where accounts differ",
+     "p": [
+      "Pakistan says it killed more than 30 militants in Nimroz; Afghan officials say three members of their forces died; another account gives a Pakistani claim of 36. [4][5][11]",
+      "Afghan officials describe the Nimroz target variously as an intelligence building, a security outpost or a police post. [4][5][11]",
+      "Kabul says 24 Pakistani personnel were killed or wounded; Pakistani and Balochistan officials report no casualties. [5][6]",
+      "A conflict tracker describes later Saudi-mediated talks as collapsing, while other sources mention Qatar, Türkiye and China as mediators. [1][5][11]"
+     ]
+    },
+    {
+     "h": "What is not yet known",
+     "p": [
+      "Independent confirmation of who died in either strike is missing. [4][6]",
+      "Whether the Taliban gave any support to the Reko Diq attackers is not established by public evidence in these sources. [4]",
+      "Argos view: signals that would change the assessment: further strikes away from the usual frontier areas, ground fighting at Torkham or Chaman, evidence published for the India or Afghanistan link, a mediator securing talks, or a restart date from Barrick."
      ]
     },
     {
      "h": "Argos assessment",
      "p": [
-      "Argos Data Lab shows Pakistan→Afghanistan events at 356 in 7 days (2.4x expected) and Afghanistan→Pakistan at 247 (2.3x). [99]",
-      "Confidence: low on December specifics. I found no source dated December 2026 explaining this rise, so the cause is not verified. The Iran→Pakistan rise is not covered here."
+      "Argos Data Lab shows Pakistan toward Afghanistan events at 470 in 7 days against about 150 expected (3.1x), and Afghanistan toward Pakistan at 349 against about 105 (3.3x); these measure news volume, not violence. [99]",
+      "Argos assessment: High, confidence moderate that the December rise reflects the Reko Diq attack and the strikes that followed, and low on the casualty claims.",
+      "Argos outlook for the next 7 to 30 days: more drone or air exchanges and sharper rhetoric are likely; a return to the intensity of March is possible but not the Argos base case, because both sides have kept recent actions to claimed military or militant targets. A security response inside Balochistan is likely."
      ]
     }
    ],
@@ -14015,21 +15758,131 @@
      "type": "News"
     },
     {
+     "n": 4,
+     "title": "Afghanistan claims retaliatory raids in Pakistan after border strikes",
+     "pub": "Al Jazeera",
+     "date": "8 Dec 2026",
+     "url": "https://www.aljazeera.com/news/2026/12/8/pakistani-air-strike-kills-three-afghan-soldiers-in-nimroz-official-says",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "Taliban-run Afghanistan claims strikes on Pakistan after deadly attack on mining project",
+     "pub": "Euronews",
+     "date": "9 Dec 2026",
+     "url": "https://euronews.com/2026/12/09/taliban-run-afghanistan-claims-strikes-on-pakistan-after-deadly-attack-on-mining-project",
+     "type": "News"
+    },
+    {
+     "n": 6,
+     "title": "Afghanistan, Pakistan say they launched strikes on each other after Barrick mine attack",
+     "pub": "The Jerusalem Post (Reuters)",
+     "date": "9 Dec 2026",
+     "url": "https://www.jpost.com/international/article-917630",
+     "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "Pakistan vows to hold perpetrators of Reko Diq mine attack accountable",
+     "pub": "Al Arabiya",
+     "date": "9 Dec 2026",
+     "url": "https://english.alarabiya.net/News/world/2026/12/09/pakistan-vows-to-hold-perpetrators-of-reko-diq-mine-attack-accountable",
+     "type": "News"
+    },
+    {
+     "n": 8,
+     "title": "UNAMA confirms civilian casualties in Afghanistan",
+     "pub": "UNAMA",
+     "date": "1 Oct 2026",
+     "url": "https://unama.unmissions.org/en/node/136855",
+     "type": "Primary"
+    },
+    {
+     "n": 9,
+     "title": "Afghanistan: Quarterly Meeting",
+     "pub": "Security Council Report",
+     "date": "9 Dec 2026",
+     "url": "https://www.securitycouncilreport.org/whatsinblue/2026/12/afghanistan-quarterly-meeting-7.php",
+     "type": "Analysis"
+    },
+    {
+     "n": 10,
+     "title": "UN records over 1,700 civilian casualties in Afghanistan amid Pakistan-Taliban clashes",
+     "pub": "KabulNow",
+     "date": "Oct 2026",
+     "url": "https://kabulnow.com/2026/10/un-documents-1748-civilian-casualties-in-afghanistan-from-cross-border-attacks/",
+     "type": "Reporting"
+    },
+    {
+     "n": 11,
+     "title": "Conflict Between Afghanistan and Pakistan",
+     "pub": "Council on Foreign Relations",
+     "date": "Dec 2026",
+     "url": "https://www.cfr.org/global-conflict-tracker/conflict/war-afghanistan",
+     "type": "Tracker"
+    },
+    {
+     "n": 12,
+     "title": "Pakistan welcomes US role in Afghan talks, seeks verifiable action against terrorists",
+     "pub": "Pakistan Today",
+     "date": "2 Nov 2026",
+     "url": "https://www.pakistantoday.com.pk/2026/11/02/pakistan-welcomes-us-role-in-afghan-talks-seeks-verifiable-action-against-terrorists",
+     "type": "News"
+    },
+    {
+     "n": 13,
+     "title": "Afghanistan, December 2026 Monthly Forecast",
+     "pub": "Security Council Report",
+     "date": "Dec 2026",
+     "url": "https://www.securitycouncilreport.org/monthly-forecast/2026-12/afghanistan-36.php",
+     "type": "Analysis"
+    },
+    {
      "n": 99,
      "title": "Argos Data Lab",
      "pub": "Argos Sentinel",
-     "date": "2026-12-09",
+     "date": "2026-12-11",
      "url": "datalab.html",
      "type": "Argos data"
     }
+   ],
+   "gaps": [
+    "No verified casualty figures for the December strikes.",
+    "No public evidence supporting the claimed Afghan or Indian role in the mine attack.",
+    "The UN Secretary-General's 4 December report was not opened directly."
    ]
   },
   {
-   "frameworks": [],
-   "updated": "2026-12-09",
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1078",
+     "label": "Valid Accounts",
+     "note": "CybelAngel describes N0n entering with valid credentials."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1110.004",
+     "label": "Credential Stuffing",
+     "note": "Reported against exposed VPN gateways."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1486",
+     "label": "Data Encrypted for Impact",
+     "note": "N0n uses a locker in some cases; consistency is disputed."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1657",
+     "label": "Financial Theft",
+     "note": "Argos mapping for extortion."
+    }
+   ],
+   "updated": "2026-12-11",
    "id": "ransomware-fr-au-2026-12",
    "title": "Ransomware: record November pace, with claims against French and Australian victims rising in Argos data",
-   "status": "Ongoing",
+   "status": "Developing",
    "severity": "High",
    "topic": "Ransomware",
    "started": "2026-11-01",
@@ -14038,12 +15891,30 @@
     "dl:rw:country:AU"
    ],
    "takeaways": [
-    "Comparitech counted more than 37 ransomware attacks per day in November 2026, an all-time high. [1]",
-    "French victims in that roundup include CHU de Bordeaux (claimed by Scarlett). [1]",
-    "Australian victims include TCA Accountants and Bookkeepers (claimed by Hyflock) and Calvary Christian College (Qilin). [1]",
-    "Alduin claimed an attack on the Association des maires de France on 4 December. [2]"
+    "Comparitech logged 1,122 ransomware attacks worldwide in November 2026, a record in its tracking, of which only 74 had been confirmed by the organisation affected. [1]",
+    "Argos Data Lab shows claims against French and Australian victims far above their recent baselines in the past seven days. [99]",
+    "Both countries had a heavy start to December for cyber incidents, but many of the confirmed cases are data breaches or other intrusions, not demonstrated ransomware. [3][4]",
+    "The newest large claimant, N0n, has a record of inflating its victim numbers, which makes claim counts a weak guide to real harm. [5]",
+    "Official Australian figures for the year to June show ransomware incident numbers flat at 139, with more of them extensive. [8][9]"
    ],
    "timeline": [
+    {
+     "d": "2026-09-18",
+     "t": "N0n appears",
+     "x": "The group posted its first tracked extortion claims. [5][6]",
+     "s": [
+      5,
+      6
+     ]
+    },
+    {
+     "d": "2026-10-26",
+     "t": "Australian annual threat report",
+     "x": "ASD reported 139 ransomware incidents for 2025-26. [8]",
+     "s": [
+      8
+     ]
+    },
     {
      "d": "2026-11-30",
      "t": "November closes at a record claim rate",
@@ -14053,36 +15924,157 @@
      ]
     },
     {
+     "d": "2026-12-01",
+     "t": "French bank incidents surface",
+     "x": "BRED Banque Populaire confirmed a cyber attack and data leak, and Socram Banque reported credit-file data theft. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Town hit with ransom demand",
+     "x": "Cormeilles-en-Parisis reported a cyber attack and a ransom demand. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
      "d": "2026-12-04",
      "t": "Alduin lists the Association des maires de France",
      "x": "A claim, not a confirmed breach. [2]",
      "s": [
       2
      ]
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Health provider listed in Australia",
+     "x": "A group calling itself 2027 Dataleaks listed Estia Health, which said it was investigating. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Argos update",
+     "x": "Story expanded with confirmed incidents, official statistics, the N0n caveat and current Argos counts. [1][3][4][5][8]",
+     "s": [
+      1,
+      3,
+      4,
+      5,
+      8
+     ]
     }
    ],
    "sections": [
     {
-     "h": "What the sources show",
+     "h": "What is happening and why it matters",
      "p": [
-      "Both sources report claims made by criminal groups on leak sites; claims are not always confirmed by the victim. [1][2]"
+      "Comparitech counted more than 37 attacks a day in November, above the 1,040 logged in October and 1,038 in August. [1]",
+      "Of the 1,122, 74 were confirmed by the targeted organisation and 1,048 were unconfirmed claims. [1]",
+      "Argos Data Lab records 32 French claims in the last seven days against about 4.5 expected (7.1 times), and 17 Australian claims against about 2.2 (7.6 times). [99]",
+      "Argos view: the signal is worth attention because both countries moved together, but a leak-site listing is an accusation by a criminal. It is a reason to check, not a fact about a victim."
+     ]
+    },
+    {
+     "h": "The wider picture",
+     "p": [
+      "N0n named 124 victims in November, the most of any group, followed by The Gentlemen with 116, INC with 82 and Qilin with 78. [1]",
+      "N0n made more than 180 claims that month, but Comparitech counts only those that name a victim. [1]",
+      "Business claims reached 947, with manufacturing the most targeted sub-sector at 198, finance at 102 and retail at 92; healthcare had 94. [1]",
+      "The United States accounted for 543 claims, followed by Canada with 60 and Germany with 49. [1]"
+     ]
+    },
+    {
+     "h": "France: what is claimed and what is confirmed",
+     "p": [
+      "Comparitech lists Ville de Chambourcy (INC) and Ipsos (Qilin) as confirmed November cases, with Ipsos reporting no operational impact. [1]",
+      "It also lists CHU de Bordeaux, claimed by Scarlett, and CHU de la Guadeloupe, where the attackers are unknown, non-urgent care was postponed and payment was ruled out. [1]",
+      "In early December a tracker of public incidents records confirmed events at the Brittany public digital agency Mégalis, the Gironde Numérique shared IT service, the town of Cormeilles-en-Parisis and BRED Banque Populaire, among others. [3]",
+      "Several of those carry attacker-supplied victim counts that the organisations have not confirmed. [3]",
+      "The same tracker shows a claim by N0n against the advertising technology firm Criteo that the company had not confirmed. [3]",
+      "DeXpose reports that Alduin claimed to have taken the Association des maires de France's subscriber and account data through SQL injection; this is the attacker's account and is single-source. [2]"
+     ]
+    },
+    {
+     "h": "Australia: what is claimed and what is confirmed",
+     "p": [
+      "Comparitech lists Calvary Christian College (claimed by Qilin) and TCA Accountants and Bookkeepers (claimed by Hyflock, with 60 GB allegedly taken). [1]",
+      "A breach tracker records confirmed December incidents at Woolworths, Australia Post, Monash IVF, Dan Murphy's, Bunnings and others; these are described as unauthorised access or data theft and should not be counted as ransomware on that basis. [4]",
+      "The same tracker reports that 2027 Dataleaks claims data from Estia Health, 4Cyte Pathology and Albury Wodonga Health, which were investigating. [4]",
+      "A second tracker cites Ransompedia as counting 169 Australian organisations on leak sites from 1 January to 18 November, up from 111 a year earlier (single source). [7]",
+      "That tracker also reports that banks, superannuation funds and insurers were called to an emergency briefing with the Australian Signals Directorate on 10 December. [7]"
+     ]
+    },
+    {
+     "h": "Official baselines",
+     "p": [
+      "The Australian Signals Directorate responded to 139 ransomware incidents in 2025-26, in line with the year before. [8][9]",
+      "Extensive ransomware incidents rose from 16 to 24, and health care, professional services and manufacturing were the most affected sectors. [9]",
+      "For France, a summary of the ANSSI threat overview for 2025 gives 128 ransomware compromises reported to the agency, slightly fewer than in 2024, with Qilin the most common strain at 21% (single, secondary source). [10]",
+      "The same summary puts local authorities at 11% and health establishments at 8% of ransomware victims, and names edge devices as the main way in. [10]",
+      "Argos view: official counts move far more slowly than leak-site counts. The two measure different things and should not be compared directly."
+     ]
+    },
+    {
+     "h": "The N0n problem",
+     "p": [
+      "Bitdefender reported that N0n's site listed more than 100 victims soon after appearing, while an exposed server indicated just over 20 had actually been targeted. [5]",
+      "Bitdefender removed N0n's 126 October claims to get an adjusted total of 946 instead of 1,072. [5]",
+      "The group used generative AI tooling to write reconnaissance and scanning scripts, and whether it consistently encrypts is debated. [5]",
+      "CybelAngel says N0n gets in with valid credentials, including stuffing exposed VPN gateways, weak remote administration passwords and exposed cloud keys, and that a human directs the intrusions. [6]",
+      "Argos has not measured what share of the French and Australian seven-day claims is N0n, so it cannot say whether the rise would survive removing that group."
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "No indicators specific to the French or Australian claims are published in the sources used. [1][3][4]",
+      "Given the reported methods, review VPN and remote administration logs for credential stuffing and successful logins after many failures, and check for exposed cloud keys. [6]",
+      "Monitor leak sites for your own name and your suppliers', since several N0n victims are managed service, hosting or software firms whose data can expose customers. [6]"
+     ]
+    },
+    {
+     "h": "Mitigation, and what it does not cover",
+     "p": [
+      "Enforce multi-factor authentication on VPN and remote access, restrict RDP, rotate credentials, and keep tested backups separate from production. [5]",
+      "Treat early data theft claims with scepticism until evidence shows the data is current and usable. [5]",
+      "These steps do not protect data already held by a supplier or taken through a web application flaw, which is how one December claim says it was done. [2]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos view: French and Australian financial firms should treat this week as a period of raised supervisory attention. In the EU, major ICT incidents fall under DORA reporting and personal data breaches under GDPR; in Australia, APRA CPS 234 and the Notifiable Data Breaches scheme apply. Check the thresholds and clocks with your legal team.",
+      "Argos view: local government, health providers and shared IT suppliers appear repeatedly in the French list, so a single supplier incident can reach many public bodies at once."
+     ]
+    },
+    {
+     "h": "What is not yet known",
+     "p": [
+      "How many of the claims in the Argos count are genuine, new or duplicated is unknown. [99]",
+      "No source read here explains why French and Australian claims rose together. [1][99]",
+      "Argos view: the assessment would change if confirmed encryption events rose in either country, if the claims proved to be a single group's recycled batch, or if an official agency tied the incidents to one campaign."
      ]
     },
     {
      "h": "Argos assessment",
      "p": [
-      "Argos Data Lab records 31 French claims in 7 days versus about 4.8 expected, and 17 Australian claims versus about 2.5. [99]",
-      "Confidence: moderate that the pace is genuinely elevated, low on why. Not verified: the Argos count against these named victims, and the UK, Swiss, BrainCipher and retail-sector surges, which this story does not cover."
+      "Argos Data Lab's forecast for the next seven days is about 17 French claims (80% range 16 to 45.5) and about 6 Australian claims (4.2 to 18.2), with only modest backtest gains over a naive forecast, 5% and 16%. [99]",
+      "Argos assessment: High, with moderate confidence that claim volume is genuinely elevated, low confidence on the cause and low confidence that confirmed harm has risen by the same factor.",
+      "Argos outlook for the next 7 to 30 days: expect claim counts to stay uneven, with batch postings producing spikes, and a likely holiday-period test of organisations with thin staffing."
      ]
     }
    ],
    "sources": [
     {
      "n": 1,
-     "title": "Ransomware roundup, November 2026",
+     "title": "Ransomware roundup: November 2026",
      "pub": "Comparitech",
-     "date": "Dec 2026",
-     "url": "https://comparitech.com/news/ransomware-roundup-november-2026",
+     "date": "2 Dec 2026",
+     "url": "https://www.comparitech.com/news/ransomware-roundup-november-2026/",
      "type": "Research"
     },
     {
@@ -14094,13 +16086,161 @@
      "type": "Tracker"
     },
     {
+     "n": 3,
+     "title": "Cyberattacks in Europe, December 2026",
+     "pub": "FM Cybersecurity",
+     "date": "Dec 2026",
+     "url": "https://fmcybersecurity.com/en/insights/attacks/europe/2026-12/",
+     "type": "Tracker"
+    },
+    {
+     "n": 4,
+     "title": "Australian Data Breaches 2026: Live Tracker",
+     "pub": "Ironsights",
+     "date": "Dec 2026",
+     "url": "https://ironsights.com.au/australian-data-breach-tracker",
+     "type": "Tracker"
+    },
+    {
+     "n": 5,
+     "title": "Bitdefender Threat Debrief, November 2026",
+     "pub": "Bitdefender",
+     "date": "10 Nov 2026",
+     "url": "https://bitdefender.com/en-us/blog/businessinsights/bitdefender-threat-debrief-november-2026",
+     "type": "Vendor research"
+    },
+    {
+     "n": 6,
+     "title": "n0n: A New Extortion Group Targeting 36 Countries",
+     "pub": "CybelAngel",
+     "date": "3 Dec 2026",
+     "url": "https://cybelangel.com/blog/n0n-threat-actor-profile/",
+     "type": "Vendor research"
+    },
+    {
+     "n": 7,
+     "title": "Cyber attacks on Australian organisations, August to December 2026",
+     "pub": "OzTechWatch",
+     "date": "Dec 2026",
+     "url": "https://oztechwatch.com/cyberwatch/",
+     "type": "Tracker"
+    },
+    {
+     "n": 8,
+     "title": "Annual Cyber Threat Report 2025-26",
+     "pub": "Australian Signals Directorate",
+     "date": "26 Oct 2026",
+     "url": "https://www.cyber.gov.au/publication/annual-cyber-threat-report-2025-26/year-in-review",
+     "type": "Government"
+    },
+    {
+     "n": 9,
+     "title": "ASD Cyber Threat Report: AI Speeds Up Attacks On Australia",
+     "pub": "The Cyber Express",
+     "date": "28 Oct 2026",
+     "url": "https://thecyberexpress.com/asd-cyber-threat-report/",
+     "type": "News"
+    },
+    {
+     "n": 10,
+     "title": "Rançongiciel en France : ce que le panorama 2025 de l'ANSSI révèle",
+     "pub": "GALEA Cyber",
+     "date": "2026",
+     "url": "https://galeacyber.com/rancongiciel-france-modes-operatoires-2025/",
+     "type": "Analysis"
+    },
+    {
      "n": 99,
      "title": "Argos Data Lab",
      "pub": "Argos Sentinel",
-     "date": "2026-12-09",
+     "date": "2026-12-11",
      "url": "datalab.html",
      "type": "Argos data"
     }
+   ],
+   "table": {
+    "title": "Comparitech worldwide attack counts",
+    "head": [
+     "Month (2026)",
+     "Attacks logged"
+    ],
+    "rows": [
+     [
+      "August",
+      "1,038"
+     ],
+     [
+      "September",
+      "829"
+     ],
+     [
+      "October",
+      "1,040"
+     ],
+     [
+      "November",
+      "1,122"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Check leak-site monitoring for your organisation and key suppliers",
+     "owner": "Threat intelligence lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Late discovery of a claim",
+     "metric": "Daily check in place",
+     "src": [
+      6
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Confirm multi-factor authentication on all VPN and remote administration paths",
+     "owner": "Identity lead",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Credential-based entry",
+     "metric": "No remote path without MFA",
+     "src": [
+      5,
+      6
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Test restore of critical systems from backups kept apart from production",
+     "owner": "IT operations",
+     "when": "within 14 days",
+     "invest": "medium",
+     "risk": "Encryption or backup destruction",
+     "metric": "Restore test passed",
+     "src": [
+      5
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Set holiday on-call cover and incident reporting contacts",
+     "owner": "SOC lead",
+     "when": "within 7 days",
+     "invest": "low",
+     "risk": "Slow response",
+     "metric": "Rota published",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "iocs": [],
+   "detections": [],
+   "assets": "Organisations in France and Australia, especially local government, health, finance, retail and their IT suppliers.",
+   "gaps": [
+    "Share of N0n in the French and Australian counts is not measured.",
+    "ANSSI figures come from a secondary summary. [10]",
+    "Claims are not confirmed by victims in most cases. [1]"
    ]
   },
   {
