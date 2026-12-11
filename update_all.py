@@ -109,6 +109,7 @@ step("Local Llama tagging of country news (skips if Ollama is not running)",["up
 step("City-tagged news (nearest city, name match inside the story's own country)",["build_city_news.py"],optional=True,sid="cities")
 step("Map infrastructure layers",["build_infra_layers.py"])
 step("Map country news and rewind",["update_map_news.py"])
+step("Machine-labeled articles into the country news page archive",["merge_labeled_into_country_page.py"],optional=True,sid="labelpage",timeout=60)
 step("Country news in the dossier",["build_country_news_full.py"])
 step("Machine-labeled articles into the country news archive",["merge_labeled_into_feed.py"],optional=True,sid="labelimport",timeout=60)
 step("Country hot sheets",["build_hotsheets.py"],optional=True,sid="hotsheets",timeout=90)
