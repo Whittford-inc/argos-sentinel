@@ -402,7 +402,7 @@ document.head.appendChild(s)}catch(_){}})();
 (function(){var s=document.createElement("style");s.id="an-pill";s.textContent=
 "header .anav{gap:4px;padding:5px;border-radius:99px;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);border:.5px solid rgba(60,60,67,.18)}"+
 "header .anav .an-t{font:500 12.5px -apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;padding:6px 11px;min-height:0;border-radius:99px}"+
-"@media (prefers-color-scheme:dark){header .anav{background:rgba(18,22,32,.56);border:.5px solid rgba(255,255,255,.10)}"+
+"@media (min-width:0px){header .anav{background:rgba(18,22,32,.56);border:.5px solid rgba(255,255,255,.10)}"+
 "header .anav .an-t{color:rgba(235,240,255,.58)}header .anav .an-t:hover,header .anav .an-g.an-open>.an-t{color:#f2f4f8;background:rgba(255,255,255,.10)}"+
 "header .anav .an-t[aria-current],header .anav .an-g.an-cur>.an-t{color:#f2f4f8;background:rgba(255,255,255,.14)}}";
 document.head.appendChild(s)})();
@@ -447,7 +447,7 @@ var css=
 "html.an-lock{overflow:hidden!important}html.an-lock #argosRw{display:none!important}"+
 "html.an-lock header{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transform:none!important;filter:none!important}"+
 "}"+
-"@media (max-width:980px) and (prefers-color-scheme:dark){"+
+"@media (max-width:980px) and (min-width:0px){"+
 "html .anav .an-ml{background:rgba(0,0,0,.99)!important;color:#fff}"+
 "html .anav .an-ml>.an-t,html .anav .an-g{background:#1c1c1e}"+
 "html .anav .an-ml>.an-t,html .anav .an-g>.an-t{color:#fff!important}"+

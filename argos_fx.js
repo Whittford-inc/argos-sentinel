@@ -31,7 +31,7 @@
   ".kp .n.up{animation:fxp 2.4s ease-in-out infinite}@keyframes fxp{50%{text-shadow:0 0 18px currentColor}}"+
   "@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}.blinking{animation:blink 1.5s infinite;animation-timing-function:ease-in-out}";
   if(RM){css=".card::after,.kp::after{display:none}"}
-  var glass="@media (prefers-color-scheme:dark){"+
+  var glass="@media (min-width:0px){"+
    "html{background:#05070b}body{background:radial-gradient(1200px 700px at 78% -10%,rgba(10,132,255,.10),transparent 60%),radial-gradient(900px 600px at 5% 105%,rgba(191,90,242,.07),transparent 60%),#05070b!important}"+
    "body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;background-image:radial-gradient(1px 1px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 34% 72%,#cfe3ff,transparent),radial-gradient(1.2px 1.2px at 58% 30%,#fff,transparent),radial-gradient(1px 1px at 81% 64%,#cfe3ff,transparent),radial-gradient(1px 1px at 92% 12%,#fff,transparent),radial-gradient(1px 1px at 23% 91%,#fff,transparent),radial-gradient(1.2px 1.2px at 68% 88%,#cfe3ff,transparent),radial-gradient(1px 1px at 46% 8%,#fff,transparent);background-size:520px 460px}"+
    ".card,.kp,.now,#chg,details,#sb{background:rgba(18,22,32,.56)!important;-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);border:.5px solid rgba(255,255,255,.10)!important;border-radius:18px!important;box-shadow:0 10px 30px -18px rgba(0,0,0,.8)!important}"+
@@ -45,7 +45,7 @@
   (function(){
     var c=document.createElement("style");c.id="argos-fx2";c.textContent=
      "#fx-prog{position:fixed;left:0;top:0;height:2px;width:0;z-index:2147483001;pointer-events:none;background:linear-gradient(90deg,#0A84FF,#64d2ff,#fff);box-shadow:0 0 12px rgba(10,132,255,.9);transition:width .5s ease,opacity .5s ease .25s}"+
-     "@media (prefers-color-scheme:dark){body::before{animation:fxTw 7s ease-in-out infinite alternate}}@keyframes fxTw{from{opacity:.3}to{opacity:.7}}"+
+     "@media (min-width:0px){body::before{animation:fxTw 7s ease-in-out infinite alternate}}@keyframes fxTw{from{opacity:.3}to{opacity:.7}}"+
      ".fx-arr{display:inline-block;transition:transform .25s cubic-bezier(.2,.8,.2,1)}a:hover>.fx-arr,button:hover>.fx-arr{transform:translateX(5px)}"+
      ".fx-ck{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.15em;margin-right:.35em}.fx-ck path{fill:none;stroke:#30d158;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:26;stroke-dashoffset:26;animation:fxDraw .55s ease-out .05s forwards}@keyframes fxDraw{to{stroke-dashoffset:0}}"+
      ".fx-conf{position:fixed;inset:0;z-index:2147483002;pointer-events:none}"+
