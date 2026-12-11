@@ -5,8 +5,8 @@ Headings, lists and tables are recognised from the lists below (extend HEAD2/HEA
 Writes blog.html (index, newest first) and blog-<slug>.html for each post, using the page shell of about.html."""
 import os, re, html, glob, datetime
 H = os.path.dirname(os.path.abspath(__file__)); E = html.escape
-HEAD2 = {"Executive Summary", "What to do in the next 72 hours", "Timeline", "Additional Angles", "How confident are we?", "ATT&CK Mapping and Detection Ideas", "Conclusion and Recommendations", "What would change our assessment", "Indicators and Data Notes", "Sources and Additional Resources"}
-HEAD3 = {"What we see", "Why it matters", "Four traits that repeat across both frameworks", "Behaviours defenders can hunt", "Trust relationships were the fastest path", "Fortra's products were already being exploited before patch", "Cobalt Strike abuse was already falling", "Operators leave artefacts", "Model access is part of the attack surface", "Disclosure and regulatory exposure", "Power BI Report Server", "Hunting questions", "Indicators", "Vulnerabilities referenced", "How we used the Argos data", "Additional Sources Used in the Final Revision", "Starting data", "Outside pages read in full", "Outside pages used from search results only"}
+HEAD2 = {"Executive Summary", "What to do in the next 72 hours", "Timeline", "Additional Angles", "How confident are we?", "ATT&CK Mapping and Detection Ideas", "Conclusion and Recommendations", "What would change our assessment", "Indicators and Data Notes", "Sources and Additional Resources", "References"}
+HEAD3 = {"What we see", "Why it matters", "Four traits that repeat across both frameworks", "Behaviours defenders can hunt", "Trust relationships were the fastest path", "Fortra's products were already being exploited before patch", "Cobalt Strike abuse was already falling", "Operators leave artefacts", "Model access is part of the attack surface", "Disclosure and regulatory exposure", "Power BI Report Server", "Hunting questions", "Indicators", "Vulnerabilities referenced", "How we used the Argos data", "Additional Sources Used in the Final Revision", "Starting data", "Outside pages read in full", "Outside pages used from search results only", "Fortra and Cobalt Strike", "ARTEX, VAPOR PANDA and Storm-0940", "Cairn and MONAI Label", "Intersolve and gift-card fraud", "Patches and vendor advisories"}
 # (header cells, text the table ends before, column to show in monospace or None)
 TABLES = [(["Date (2026)", "Event"], "Pattern 1:", None), (["Trait", "ARTEX evidence", "Cairn evidence"], "The Power BI case", None), (["Vendor", "Release", "What changed", "Exploitation reported"], "Sources: Apache", None), (["Claim", "Confidence", "Basis"], "ATT&CK Mapping", None), (["Observed behaviour", "Technique", "Detection idea"], "Hunting questions", None), (["Priority", "Action", "Pattern"], "What would change", None), (["Type", "Value", "Context"], "Vulnerabilities referenced", 1), (["CVE", "Product", "Note"], "How we used the Argos data", 0)]
 def inline(t): return E(t)
@@ -16,8 +16,8 @@ def table(head, cells, mono):
     rows = [cells[i:i + n] for i in range(0, len(cells), n)]
     def td(i, c): return "<td>" + ("<code>%s</code>" % inline(c) if i == mono else inline(c)) + "</td>"
     return '<div class="btb"><table><thead><tr>' + "".join("<th>%s</th>" % inline(c) for c in head) + "</tr></thead><tbody>" + "".join("<tr>" + "".join(td(i, c) for i, c in enumerate(r)) + "</tr>" for r in rows) + "</tbody></table></div>"
-def body(lines):
-    lines = [x.rstrip() for x in lines]; out = []; i = 0; first_ol = True
+def body(lines, links=None):
+    lines = [x.rstrip() for x in lines]; out = []; i = 0; first_ol = True; links = links or {}; in_refs = False
     while i < len(lines):
         ln = lines[i].rstrip()
         if not ln: i += 1; continue
@@ -26,11 +26,14 @@ def body(lines):
             j = i + len(tb[0]); cells = []
             while j < len(lines) and not lines[j].startswith(tb[1]) and lines[j].strip() not in HEAD2 | HEAD3: cells.append(lines[j].strip()); j += 1
             out.append(table(tb[0], cells, tb[2])); i = j; continue
-        if ln in HEAD2 or re.match(r"^Pattern \d: ", ln): out.append("<h2>%s</h2>" % inline(ln)); i += 1; continue
+        if ln in HEAD2 or re.match(r"^Pattern \d: ", ln):
+            in_refs = (ln == "References"); out.append("<h2>%s</h2>" % inline(ln)); i += 1; continue
         if ln in HEAD3: out.append("<h3>%s</h3>" % inline(ln)); i += 1; continue
         if re.match(r"^\d+\.\s{1,3}\S", ln):
-            items = []
-            while i < len(lines) and re.match(r"^\d+\.\s{1,3}\S", lines[i].rstrip()): items.append(re.sub(r"^\d+\.\s+", "", lines[i].rstrip())); i += 1
+            items = []; nums = []
+            while i < len(lines) and re.match(r"^\d+\.\s{1,3}\S", lines[i].rstrip()): nums.append(int(lines[i].split(".", 1)[0])); items.append(re.sub(r"^\d+\.\s+", "", lines[i].rstrip())); i += 1
+            if in_refs:
+                out.append('<ol class="refs" start="%d">' % nums[0] + "".join('<li><a href="%s" rel="noopener noreferrer" target="_blank">%s</a></li>' % (E(links[n], quote=True), inline(t.strip())) if n in links else "<li>%s</li>" % inline(t.strip()) for n, t in zip(nums, items)) + "</ol>"); continue
             def li(t):
                 if first_ol and len(items) == 5 and "." in t: a, b = t.split(". ", 1) if ". " in t else (t, ""); return "<li><b>%s.</b> %s</li>" % (inline(a), inline(b))
                 return "<li>%s</li>" % inline(t)
@@ -49,16 +52,21 @@ def page(head, foot, title, desc, main):
     head = re.sub(r'<meta name="claude:search" content=".*?">', lambda m: '<meta name="claude:search" content="%s">' % E(desc, quote=True), head, count=1, flags=re.S)
     return head.replace("</head>", CSS + "</head>", 1) + "<main>" + main + "</main>\n" + foot
 posts = []
-for p in sorted(glob.glob(os.path.join(H, "blog_src", "*.txt"))):
+for p in sorted(x for x in glob.glob(os.path.join(H, "blog_src", "*.txt")) if not x.endswith(".links.txt")):
     L = open(p, encoding="utf-8").read().split("\n"); slug = os.path.splitext(os.path.basename(p))[0]
     title = L[0].strip(); date, _, by = L[1].partition("·"); date = date.strip(); by = by.strip() or "Argos Sentinel"
     d = datetime.datetime.strptime(date, "%b %d, %Y").date(); rest = L[2:]
     intro = next((x for x in rest[rest.index("Executive Summary") + 1:] if x.strip() and not re.match(r"^\d+\.", x)), "") if "Executive Summary" in rest else ""
-    posts.append(dict(slug=slug, title=title, date=date, iso=d.isoformat(), by=by, rest=rest, intro=intro))
+    lk = {}
+    lp = os.path.join(H, "blog_src", slug + ".links.txt")
+    if os.path.exists(lp):
+        for r in open(lp, encoding="utf-8").read().splitlines():
+            if "\t" in r: a, b = r.split("\t", 1); lk[int(a)] = b.strip()
+    posts.append(dict(links=lk, slug=slug, title=title, date=date, iso=d.isoformat(), by=by, rest=rest, intro=intro))
 posts.sort(key=lambda x: x["iso"], reverse=True)
 head, foot = shell()
 for x in posts:
-    main = '<article class="post"><p class="bback"><a href="blog.html">← All posts</a></p><h1>%s</h1><p class="bby"><time datetime="%s">%s</time> · %s</p>%s<p class="bby" style="margin-top:28px">Argos Sentinel is a personal, open-source project. This post describes patterns in public reporting and is not a verified intelligence product; check the sources before acting.</p></article>' % (E(x["title"]), x["iso"], E(x["date"]), E(x["by"]), body(x["rest"]))
+    main = '<article class="post"><p class="bback"><a href="blog.html">← All posts</a></p><h1>%s</h1><p class="bby"><time datetime="%s">%s</time> · %s</p>%s<p class="bby" style="margin-top:28px">Argos Sentinel is a personal, open-source project. This post describes patterns in public reporting and is not a verified intelligence product; check the sources before acting.</p></article>' % (E(x["title"]), x["iso"], E(x["date"]), E(x["by"]), body(x["rest"], x["links"]))
     open(os.path.join(H, "blog-%s.html" % x["slug"]), "w", encoding="utf-8").write(page(head, foot, "Argos Sentinel · " + x["title"], x["title"], main))
 cards = "".join('<a class="bcard" href="blog-%s.html"><div class="m">%s · %s</div><h2 class="bt">%s</h2><p class="m">%s</p></a>' % (x["slug"], E(x["date"]), E(x["by"]), E(x["title"]), E((x["intro"][:240] + "…") if len(x["intro"]) > 240 else x["intro"])) for x in posts)
 main = '<div class="post"><h1>Blog</h1><p class="m">Longer write-ups from Argos Sentinel: patterns in the data, checked against public reporting, with the sources and the limits stated.</p>%s</div>' % (cards or '<p class="m">No posts yet.</p>')

@@ -7,7 +7,7 @@ In the first ten days of December 2026, the vendor behind the industry's most ab
 3.  Single points of failure are hit at the calendar's weakest moment. Intersolve went down on December 2, three weeks before Christmas.
 4.  Patch cycles are compressing against exploit speed. Apache shipped critical HTTP/2 fixes 28 days apart, Adobe's December release carries a CVSS 10.0 ColdFusion flaw, and Microsoft's December release includes an exploited Exchange zero-day with no permanent fix yet.
 5.  Vendor app identities are the shortest path into cloud tenants. Storm-0940 used stolen ConnectWise application identities, with ARTEX driving the volume, to attempt sign-ins to more than 2,250 Microsoft 365 tenants and reached privileged access in under three hours in some cases.
-This post starts from Argos Sentinel's graph of co-mentions and documented relationships, then checks each pattern against public reporting. Where a claim rests on Argos alone, we say so. We are describing patterns, not asserting that any two incidents share an actor.
+This post starts from Argos Sentinel's graph of co-mentions and documented relationships, then checks each pattern against public reporting. Items we could not corroborate publicly are left out. We are describing patterns, not asserting that any two incidents share an actor.
 What to do in the next 72 hours
 1.  Exchange on-premises: confirm the Emergency Mitigation Service applied Microsoft's mitigation for CVE-2026-145693, an exploited zero-day with no permanent update yet, or apply it manually with the Exchange on-premises Mitigation Tool.
 2.  Azure API Management on the Classic Developer, Basic, Standard or Premium tiers: rotate APIM and Key Vault-referenced secrets after CVE-2026-139934, which Microsoft fixed server-side on November 19.
@@ -104,7 +104,6 @@ What we see
 • Timing sits at peak volume. The outage landed three weeks before Christmas and days before the Dutch Sinterklaas gift season.
 • Seasonal targeting has precedent. Palo Alto Networks researchers named the earlier gift-card fraud campaign Jingle Thief for its focus on festive periods. Intel 471 has noted that holiday sales spikes can hide unusual activity inside normal volume.
 • Financial motive shows up in the AI-agent cases too. Cairn operators moved to cryptocurrency exchanges and trading bots, aiming for about 200,000 USDT per target, and an ARTEX campaign in late September and early October took personal data of about 67,000 people from South Korean financial firms.
-Argos also lists a December 10 story on financial-sector breaches in Seoul, Singapore and Hong Kong that put three regulators on alert. That item has a single source in Argos's data, and we found no public confirmation, so we do not build conclusions on it. It is consistent with the pattern but is not evidence for it.
 Why it matters
 The lesson is concentration, not the specific actor. When one processor sits under hundreds of brands, an intrusion at that processor is an outage for all of them, and a data exposure for all of their customers. Three questions follow:
 1.  Which of your critical services depend on a single fourth party you have never assessed? Retailers that sold Albert Heijn or bol cards were affected without being breached.
@@ -278,7 +277,7 @@ IPv4
 Source IP in the Cairn intrusions against universities (Amazon)
 IPv4:port
 45.221.118[.]46:33567
-Cobalt Strike indicator in ThreatFox, December 11 (Argos). Argos groups it with the Fortra stories because both mention Cobalt Strike. It is not linked to the Fortra incident.
+Cobalt Strike indicator in ThreatFox, December 11 (Argos). It shares the Cobalt Strike name with the Fortra stories but is not linked to the Fortra incident.
 Vulnerabilities referenced
 CVE
 Product
@@ -299,36 +298,53 @@ GHSA-qc22-rmgc-vg94 (CVE ID reported but not confirmed)
 MONAI Label
 Path traversal found by Cairn agents; maintainers published a security update on November 18. Amazon's report lists no CVE. One secondary source cites a CVE with CVSS 9.8 and a 0.8.6 fix, which we could not confirm. Check the GitHub advisory for the fixed version.
 How we used the Argos data
-Argos states that a link means sources name two things together, or a public reference documents the relationship, and that this is not proof of connection. We kept links that had a documented relationship or multiple sources, checked the story behind each against public reporting, and left out the following:
-• Name collisions. The "ARTEX" query appears to have matched the substring in "Samartex," a Ghanaian football club, and the "Octopus" links to the United Kingdom pull in a story about Octopus Energy's price announcement. Neither relates to the Nomadic Octopus group or the Octopus malware in ATT&CK.
-• Generic country pairs. China and United States, and China and Taiwan, are pairs Argos tracks by default, not findings from these items.
-• Unrelated catalog entries. The Strapi, D-Link and TeleMessage CVEs surfaced through the query but connect to none of the four patterns.
-• Single-source items. The Pentagon and Cyber Command breach report and the Asian financial-sector cluster each rest on one Argos item. We found no public confirmation, so they appear here only with that caveat, or not at all.
-• Low-confidence co-mentions. South Korea and Octopus is rated low confidence in one item. We do not use it.
-Additional Sources Used in the Final Revision
-These pages support the Additional Angles and ATT&CK sections. We used search-result excerpts and did not read them in full, except where noted elsewhere.
-• Storm-0940 and ConnectWise: Dark Reading, CSO Online, T-Minus 365
-• GoAnywhere exploitation: SecurityWeek, Microsoft Security Blog
-• Cobalt Strike abuse trend: The Record, SecurityWeek
-• Power BI Report Server fixes: Feedly on CVE-2026-21229, MSRC advisory for CVE-2026-65811
-• December Patch Tuesday volume: CrowdStrike
-• Dutch banking sector reaction to Intersolve: Banken.nl
-• Read in full: CSO Online on Storm-0940 and ConnectWise, CrowdStrike's December 2026 Patch Tuesday analysis, and BleepingComputer's report on Amazon's Cairn findings (the MONAI Label zero-day and the two source IPs).
-• From search results only: Ivanti ITSM advisory coverage (BleepingComputer, December 9) and the MS-ISAC advisory 2026-148, which list the affected Ivanti ITSM and Virtual Traffic Manager versions; Fortra's GoAnywhere MFT advisory FI-2026-021 and Canada's AV26-1228, which put the fixed version at 7.10.3.
-Sources and Additional Resources
-This post follows the structure of a Unit 42 threat-research article. It is not a Palo Alto Networks publication, and it makes no claims about their products or telemetry. Information is current as of December 11, 2026.
-Starting data
-• Argos Sentinel briefing on "ARTEX," generated December 11, 2026, 19:57 UTC, including its documented-relationship references: CISA Known Exploited Vulnerabilities catalog, MITRE ATT&CK Cobalt Group and Nomadic Octopus.
-Outside pages read in full
-• SecurityWeek: Cobalt Strike licences revoked after Fortra incident
-• Zscaler ThreatLabz: China-nexus actor weaponizes Cairn
-• Vectra AI: ARTEX in real attacks, three campaigns since September
-• IO+: Card data copied from Intersolve
-Outside pages used from search results only
-We relied on the headline and opening text of these, and did not read them in full.
-• Fortra: BleepingComputer, Help Net Security, The Record
-• ARTEX and VAPOR PANDA: BleepingComputer, Forkast on CrowdStrike's report
-• Cairn and MONAI Label: BleepingComputer on Amazon's report, Dark Reading, Notebookcheck on the CISA listing
-• Intersolve: NL Times, Cybernews, Selectra
-• Gift-card precedent: Help Net Security on the Jingle Thief campaign, Intel 471
-• Patches: Apache announcement on oss-security, Web Hosting Today on Apache 2.4.71, Impress Watch on Adobe's December bulletins, PC-Welt on Adobe
+Argos Sentinel builds a graph of entities and creates an edge between two nodes when multiple independent sources co-mention them or when a public reference, such as MITRE ATT&CK or the CISA KEV catalog, documents the relationship. We used the graph to surface candidate patterns, retained edges backed by a documented relationship or multiple sources, and validated the underlying event for each edge against public reporting. Each pattern in this post rests on that public reporting. A link in Argos shows that sources mention two things together, not that they are connected.
+References
+Sources are grouped by the topic they support. 
+
+1.  Argos Sentinel briefing on "ARTEX," generated December 11, 2026, 19:57 UTC.
+2.  CISA Known Exploited Vulnerabilities catalog
+3.  MITRE ATT&CK: Cobalt Group
+Fortra and Cobalt Strike
+4.  SecurityWeek: Cobalt Strike licences revoked after Fortra incident
+5.  BleepingComputer: Fortra revokes all Cobalt Strike licence keys 
+6.  Help Net Security: Cobalt Strike licences revoked 
+7.  The Record: Fortra revokes Cobalt Strike licences after AI-driven incident 
+8.  The Record: Malicious Cobalt Strike use down 
+9.  SecurityWeek: Cobalt Strike abuse dropped 80% in two years 
+10.  SecurityWeek: GoAnywhere MFT zero-day exploited in ransomware attacks 
+11.  Microsoft Security Blog: Active exploitation of CVE-2025-10035 in GoAnywhere MFT 
+12.  Fortra advisory FI-2026-021, GoAnywhere MFT 
+13.  Canadian Centre for Cyber Security alert AV26-1228 (via DefconLevel) 
+ARTEX, VAPOR PANDA and Storm-0940
+14.  Vectra AI: ARTEX in real attacks, three campaigns since September
+15.  CrowdStrike: VAPOR PANDA uses AI-driven ARTEX to scale a global espionage campaign 
+16.  BleepingComputer: Chinese hackers use ARTEX AI against 200 orgs 
+17.  Forkast: CrowdStrike reports VAPOR PANDA used ARTEX against 200 organizations 
+18.  CSO Online: China-linked hackers used agentic AI against 2,250 Microsoft 365 tenants
+19.  Dark Reading: Microsoft on Storm-0940 and the ConnectWise supply-chain attack 
+20.  T-Minus 365: Securing third-party applications in Microsoft 365 
+Cairn and MONAI Label
+21.  Zscaler ThreatLabz: China-nexus actor weaponizes Cairn
+22.  BleepingComputer: Hackers use autonomous AI tool Cairn to find a zero-day (Amazon's report)
+23.  Dark Reading: AI agents go from flaw discovery to root access in 11 minutes 
+24.  Notebookcheck: Cairn AI agents took over a server via a zero-day flagged by CISA 
+25.  secnews.gr: MONAI Label zero-day and Cairn 
+26.  Feedly: CVE-2026-21229, Power BI Report Server 
+27.  MSRC advisory for CVE-2026-65811 
+Intersolve and gift-card fraud
+28.  IO+: Card data copied from Intersolve
+29.  NL Times: Intersolve gift cards remain unavailable, customer funds safe 
+30.  Cybernews: Gift cards won't work at major retailers after cyber incident 
+31.  Selectra: Cartes cadeaux 2026, cyberattaque Intersolve 
+32.  Banken.nl: Hack at Intersolve puts banks on alert 
+33.  Help Net Security: Cloud-based techniques in gift-card fraud (Jingle Thief) 
+34.  Intel 471: Black Fraud Day and beyond 
+Patches and vendor advisories
+35.  CrowdStrike: December 2026 Patch Tuesday analysis
+36.  Apache announcement on oss-security 
+37.  Web Hosting Today: Apache fixes a critical HTTP/2 flaw 
+38.  Impress Watch: Adobe's December bulletins 
+39.  PC-Welt: Adobe closes critical gaps in ColdFusion, AEM and Dreamweaver 
+40.  BleepingComputer: Ivanti warns of max-severity ITSM remote code execution flaw 
+41.  MS-ISAC advisory 2026-148: Ivanti products 
