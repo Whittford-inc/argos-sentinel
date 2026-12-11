@@ -7,6 +7,15 @@ rem Hourly job: refresh every feed and page, scan for secrets, then publish to G
  python update_all.py
  echo === backup
  powershell -NoProfile -Command "$d=Join-Path (Resolve-Path '%~dp0..\..\..').Path 'backups'; New-Item -ItemType Directory -Force $d | Out-Null; $t=Get-Date -Format 'yyyy-MM-dd'; foreach($f in 'stories.json','alerts.json','kev.json','epss.json','arxiv_cs_cr.json'){ if(Test-Path $f){ Copy-Item $f (Join-Path $d ($f -replace '\.json$',('_'+$t+'.json'))) -Force } }"
+ echo === archive new records to the data repo
+ python archive_data.py
+ if exist "%~dp0..\argos-sentinel-data\.git" (
+  pushd "%~dp0..\argos-sentinel-data"
+  git add -A
+  git -c user.name="Micah Langford" -c user.email="micah@users.noreply.github.com" commit -m "Archive %date% %time%"
+  git remote get-url origin >nul 2>&1 && git push -u origin main
+  popd
+ )
  echo === secrets scan
  findstr /s /i /r /m "ghp_[A-Za-z0-9][A-Za-z0-9][A-Za-z0-9][A-Za-z0-9][A-Za-z0-9][A-Za-z0-9] github_pat_ BEGIN.RSA.PRIVATE BEGIN.EC.PRIVATE" *.json *.py *.html *.js *.md > secrets_hits.txt
  for %%A in (secrets_hits.txt) do if %%~zA GTR 0 (echo SECRET PATTERN FOUND, not pushing & type secrets_hits.txt & exit /b 2)

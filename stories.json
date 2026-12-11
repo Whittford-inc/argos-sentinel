@@ -1,6 +1,867 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "stories": [
+  {
+   "id": "zimbra-onlyoffice-document-rce-2026-12",
+   "title": "Zimbra document editing: public proof-of-concept for code execution on mail servers, and the latest release does not fully close it",
+   "status": "Developing",
+   "severity": "Critical",
+   "topic": "Email infrastructure",
+   "started": "2026-12-02",
+   "updated": "2026-12-11",
+   "takeaways": [
+    "Flaws in the OnlyOffice document editor bundled with Zimbra Collaboration Suite (ZCS) can give command execution as the zimbra system account, in some setups to a visitor with no login who has access to a public Briefcase document. [1][2]",
+    "Rapid7 scores CVE-2026-93643 and CVE-2026-93646 at 9.8 for the anonymous route and 8.8 for a logged-in user, and has published proof-of-concept code. [1]",
+    "ZCS 10.1.21 blocks the demonstrated routes but, according to Rapid7, leaves the underlying logic unchanged; 10.1.22 adds no fix for these findings. [1][2]",
+    "A routine maintenance command, zmfixperms -e, can restore the file permissions that make one of the code execution routes work. [1][2][4]",
+    "No exploitation in the wild had been reported in the sources read, the latest checked on 9 December. [2][4]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1059",
+     "label": "Command and Scripting Interpreter",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1574.006",
+     "label": "Dynamic Linker Hijacking",
+     "note": "Argos mapping for the planted library."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-04-17",
+     "t": "First Rapid7 report to Zimbra",
+     "x": "Rapid7 sent a first report of 23 vulnerabilities, including a server-side request forgery (SSRF) in the mailbox data-source test. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-08-19",
+     "t": "Document-service findings reported",
+     "x": "A second report of 32 vulnerabilities included the OnlyOffice DownloadAs and DocBuilder findings. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-09-24",
+     "t": "ZCS 10.1.21 released",
+     "x": "The release made the OnlyOffice program tree root-owned and added a proxy rule blocking the public DocBuilder route. [1][4]",
+     "s": [
+      1,
+      4
+     ]
+    },
+    {
+     "d": "2026-09-25",
+     "t": "CVE-2026-93643 record published",
+     "x": "The record for the file-write route appeared the day after the release. [2][4]",
+     "s": [
+      2,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-02",
+     "t": "ZCS 10.1.22 and public exploit code",
+     "x": "10.1.22 shipped fixes for bundled NGINX flaws only; Ostorlab and HOL report that Rapid7 published analysis and proof-of-concept code the same day. [1][2][4]",
+     "s": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Further CVE records",
+     "x": "Records for the remaining findings, including CVE-2026-93646, were published. [2][4]",
+     "s": [
+      2,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Rapid7 publishes Part 3",
+     "x": "The post details the SSRF and code execution routes with proof-of-concept code and states which remain unfixed. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Next disclosure scheduled",
+     "x": "Rapid7 says a fourth part, on escalating from the zimbra account to root, is scheduled. [1]",
+     "s": [
+      1
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "On 10 December Rapid7 published the third part of its research into Zimbra Collaboration Suite, covering server-side request forgery and remote code execution in the product's document service. [1]",
+      "Two of the four findings in that post, CVE-2026-93643 and CVE-2026-93646, end in commands running as the zimbra operating system account. [1]",
+      "Both need an editor token, which a logged-in mailbox user can obtain and which a visitor with no account can obtain from a public Briefcase document. [1][2]",
+      "Researchers at Ostorlab reported on 3 December that the newest release at that point, 10.1.22, did not completely fix the file-write route. [2]",
+      "Argos view: this is a mail server problem, not a document editor problem. Code running as the zimbra account sits on the host that handles an organisation's email, and working code is public, so servers with document editing exposed should be treated as urgent even though nobody has yet reported attacks."
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "Zimbra bundles an OnlyOffice document service for editing files in the browser, reached through a public /zdocument proxy path. [1][2]",
+      "The editor token Zimbra issues for opening a document is signed with a shared secret, and the service accepts it for operations it was never meant to authorise. [1][2]",
+      "HOL, summarising the DocBuilder flaw, says the token carries no audience, purpose or expiry and that the handler treats any valid signature as permission. [4]",
+      "CVE-2026-93646 is that DocBuilder case: a token issued for editing one document is accepted by the DocBuilder endpoint, which runs a script supplied by the caller. [1][4]",
+      "CVE-2026-93643 is a file-write case: an attacker-controlled format value in a download request becomes a file name, one save mode skips file-name cleaning, and the storage layer does not check that the final path stays inside the cache. [1]",
+      "The written file can land beside the converter program, which then loads it as a shared library because of how it searches its own directory. [1]",
+      "CVE-2026-93644 shares the unsigned request: the converter fetches addresses the attacker chooses, including private and loopback addresses, and returns the response. [1]",
+      "CVE-2026-93632 is a separate SSRF in the data-source connection test, which lets an ordinary mailbox user make the server connect to internal hosts and ports. [1]"
+     ]
+    },
+    {
+     "h": "Affected versions and preconditions",
+     "p": [
+      "Ostorlab puts the anonymous document-service chain at ZCS 10.1.16 to 10.1.22 with Document Editing enabled and the /zdocument proxy reachable. [2]",
+      "For the DocBuilder flaw, HOL gives 10.1.16 to 10.1.20, Network Edition, citing Rapid7's CVE record, and notes Rapid7 does not know which release introduced it. [4]",
+      "The anonymous route also needs a supported public Briefcase document, or the owner's address plus the item ID. [2]",
+      "The logged-in route needs only a mailbox account with one supported document in its own Briefcase; no public share is required. [2]",
+      "The planted-library route works only if the converter program directory is writable by the zimbra account. [1]",
+      "ZCS 10.1.21 made that directory root-owned by default, but running zmfixperms -e puts the old ownership back. [1][2][4]",
+      "Rapid7 tested ZCS 10.1.16 and 10.1.22 Network Edition on Ubuntu 22.04, so other editions and platforms were not part of that stated test set. [1]"
+     ]
+    },
+    {
+     "h": "Related stored script flaws",
+     "p": [
+      "Ostorlab also lists stored cross-site scripting flaws from the same research that need a signed-in recipient to open a crafted message or attachment. [2]",
+      "It says CVE-2026-93641, CVE-2026-93642, CVE-2026-93647 and CVE-2026-66912 were fixed in 10.1.21, while CVE-2026-93648 and CVE-2026-137834 through CVE-2026-137837 had no fixed release (single source for the split). [2]",
+      "Rapid7 notes that one route to the editor token runs through stored script in a victim's browser, which an outside sender can deliver by email. [1]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "None of the pages read gives a count of exposed Zimbra servers, a count of affected customers or any victim. [1][2][4]",
+      "HOL cites an EPSS score of about 2 percent, in the 83rd percentile, for exploitation of CVE-2026-93646 over 30 days. [4]",
+      "EPSS is a statistical estimate and not evidence of whether anyone is attacking; Argos would not use that low figure to delay action while exploit code is public.",
+      "Argos view: real exposure depends on how many deployments have Document Editing switched on and allow public Briefcase sharing, which only each owner can check."
+     ]
+    },
+    {
+     "h": "Attack chain and ATT&CK mapping",
+     "p": [
+      "Step 1: the attacker finds a reachable /zdocument path and a public Briefcase document, or signs in with any mailbox account (T1190, Argos mapping). [1][2]",
+      "Step 2: opening the document yields a signed editor token, a guest token in the anonymous case. [1][2]",
+      "Step 3: the token is replayed to DocBuilder with a script, or to the download operation with a path traversal value in the format field. [1][4]",
+      "Step 4: a file is written into the converter directory and loaded, giving commands as the zimbra account (T1059 and T1574.006, Argos mapping). [1]",
+      "Step 5: Ostorlab reports that Rapid7 reached root on its test installation by adding a local privilege escalation, and that this step depends on installed roles and host layout. [2]",
+      "Argos view: this is a demonstrated laboratory chain. No source describes it being used against a real organisation."
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "The findings are credited to Jonah Burgess of Rapid7. [4]",
+      "No source read attributes any attack on these flaws to an actor, because none reports an attack. [2][4]"
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "No attacker addresses, domains or file hashes have been published. [1][2][4]",
+      "Rapid7 advises reviewing retained /zdocument access records for download requests using savefromorigin, complete saves or traversal sequences in the format field, and for DocBuilder requests where that service is not meant to be exposed. [1]",
+      "HOL suggests treating any /zdocument/.../docbuilder request in /opt/zimbra/log/nginx.access.log* that did not receive a 403 response as something to investigate. [4]",
+      "Check /opt/zimbra/onlyoffice/documentserver/server/FileConverter/bin/ for an unexpected libpthread.so.0 and for wrong ownership. [2][4]",
+      "The public proof of concept deletes the planted library after it loads, so not finding the file does not clear the server. [1][2][4]",
+      "Preserve conversion caches before they expire, along with suspicious command files and token claims, and look for conversion jobs that line up with Briefcase access. [1]",
+      "Rapid7's tracker includes a log-hunting script that flags activity to investigate but does not confirm that commands ran. [1][4]"
+     ]
+    },
+    {
+     "h": "Mitigation, remediation and what the fix does not cover",
+     "p": [
+      "Disable Document Editing where it is not required, confirm /zdocument no longer responds to it, and confirm that previously issued editor tokens can no longer reach the document-service handlers. [1][2][4]",
+      "Where editing must stay, run at least 10.1.21, preferably 10.1.22, on every node that serves OnlyOffice. [4]",
+      "Keep the DocBuilder proxy block ahead of the catch-all route and keep the OnlyOffice program tree root-owned and not writable by zimbra. [2][4]",
+      "Recheck that ownership after every zmfixperms -e run. [1][2][4]",
+      "Remove public Briefcase shares that are not needed, since the anonymous chain depends on one. [2]",
+      "The 10.1.21 changes do not bind the editor token to a permitted operation, so a future way past the proxy could reopen the problem. [1][2]",
+      "The two SSRF findings, CVE-2026-93632 and CVE-2026-93644, have no public fix through 10.1.22. [1]",
+      "Argos view: until a vendor fix changes the token handling, restrict what the mail server itself can reach inside the network and in any cloud metadata service, to blunt the SSRF findings."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "No source read ties these flaws to a regulatory deadline, and HOL found CVE-2026-93646 absent from CISA's Known Exploited Vulnerabilities catalog as of the 9 December version. [4]",
+      "Argos view: for banks, insurers, utilities and public bodies that host their own Zimbra, a compromised mail host can expose customer correspondence, password reset mail and one-time codes sent by email, which would usually trigger data-protection and incident-reporting assessment.",
+      "Argos view: providers that host Zimbra for several customers should be asked for the running version, whether Document Editing is enabled, and the result of the permission check on each node, not only a statement that they patched in September.",
+      "Argos view: change records should name zmfixperms -e as a step that requires a follow-up permission check, otherwise a later maintenance window can silently undo the hardening."
+     ]
+    },
+    {
+     "h": "Conflicting accounts",
+     "p": [
+      "Zimbra's advisory table lists CVE-2026-93643 as fixed in 10.1.21, describing unauthorised file writes and code execution under specific conditions. [3]",
+      "Rapid7 says 10.1.21 blocks the demonstrated write only while ownership stays intact, and Ostorlab says there is no complete fix, including in 10.1.22. [1][2]",
+      "Zimbra's table also describes a separate OnlyOffice JavaScript injection that an authenticated user could use, with no CVE identifier listed in the text read, whereas Rapid7 rates the DocBuilder flaw as reachable anonymously through a public document. [1][3]",
+      "Affected ranges differ by finding: 10.1.16 to 10.1.20 for the DocBuilder route and up to 10.1.22 for the file-write chain. [2][4]",
+      "Publication dates differ in emphasis: Ostorlab and HOL date Rapid7's proof of concept to 2 December, while Rapid7's own timeline dates this Part 3 disclosure to 10 December. [1][2][4]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "Whether anyone has exploited these flaws is unknown; the sources report no confirmed attacks. [2][4]",
+      "Whether Zimbra plans a further release to bind the editor token, and when, was not stated on any page read.",
+      "Zimbra's advisory page was read only in its newest portion and showed scores as to be determined for most entries. [3]",
+      "Argos view: the assessment would rise further on a KEV listing or a responder report of real intrusions, and would fall if Zimbra ships a release that fixes the token and path handling."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos assessment: Critical and Developing. Confidence is high that the flaws exist and that exploit code is public, moderate on how many real deployments meet the preconditions, and low on current attacker activity.",
+      "Critical reflects a no-login route in some setups, code execution on a mail server, public proof of concept and an incomplete vendor fix. It does not reflect confirmed exploitation.",
+      "Outlook for 7 to 30 days (Argos): scanning for /zdocument is likely, the scheduled 17 December disclosure may add a path to root, and a further Zimbra update is possible but not announced."
+     ]
+    }
+   ],
+   "table": {
+    "title": "Findings in Rapid7 Part 3",
+    "head": [
+     "CVE",
+     "Effect",
+     "Rapid7 CVSS",
+     "Patch status",
+     "Source"
+    ],
+    "rows": [
+     [
+      "CVE-2026-93643",
+      "File write to code execution",
+      "9.8 anonymous, 8.8 logged in",
+      "Blocked in 10.1.21 only while ownership holds",
+      "[1][2]"
+     ],
+     [
+      "CVE-2026-93646",
+      "Editor token runs DocBuilder scripts",
+      "9.8 anonymous, 8.8 logged in",
+      "Proxy route blocked in 10.1.21; logic unchanged",
+      "[1][4]"
+     ],
+     [
+      "CVE-2026-93644",
+      "SSRF with readable response",
+      "5.3",
+      "No public fix through 10.1.22",
+      "[1]"
+     ],
+     [
+      "CVE-2026-93632",
+      "SSRF in data-source test",
+      "5.0",
+      "No public fix through 10.1.22",
+      "[1]"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Find every Zimbra node running OnlyOffice and record version, Document Editing state and whether /zdocument is reachable from the internet",
+     "owner": "Messaging platform lead",
+     "when": "within 24 h",
+     "invest": "hours",
+     "risk": "Unknown exposure",
+     "metric": "Every node has all three recorded",
+     "src": [
+      2,
+      4
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Disable Document Editing where not needed; elsewhere run 10.1.21 or later, block DocBuilder at the proxy and keep the program tree root-owned",
+     "owner": "Messaging platform lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Code execution on the mail server",
+     "metric": "zimbra account cannot write to the converter directory and DocBuilder returns 403 or is unreachable",
+     "src": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Hunt access logs and the converter directory for the patterns Rapid7 and HOL list, preserving caches first",
+     "owner": "SOC lead",
+     "when": "within 72 h",
+     "invest": "hours",
+     "risk": "Earlier compromise",
+     "metric": "Each node reviewed and signed off",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Remove unneeded public Briefcase shares and add the zmfixperms -e follow-up check to maintenance runbooks",
+     "owner": "Messaging platform lead",
+     "when": "within 1 week",
+     "invest": "low",
+     "risk": "Anonymous entry and silent regression",
+     "metric": "Share list reviewed; runbook updated",
+     "src": [
+      1,
+      2
+     ]
+    }
+   ],
+   "detections": [
+    {
+     "lang": "spl",
+     "title": "DocBuilder requests not refused by the proxy (needs validation; adjust index and field names)",
+     "code": "index=<zimbra_nginx> source=\"/opt/zimbra/log/nginx.access.log*\" \"/zdocument/\" \"docbuilder\" NOT status=403",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "lang": "sigma",
+     "title": "Library file appearing in the OnlyOffice converter directory (needs validation; requires Linux file-event logging)",
+     "code": "title: Unexpected libpthread in Zimbra OnlyOffice FileConverter\nstatus: experimental\nlogsource:\n  product: linux\n  category: file_event\ndetection:\n  sel:\n    TargetFilename: '/opt/zimbra/onlyoffice/documentserver/server/FileConverter/bin/libpthread.so.0'\n  condition: sel\nlevel: high",
+     "src": [
+      2,
+      4
+     ]
+    }
+   ],
+   "assets": "Self-hosted or provider-hosted Zimbra Collaboration Suite with OnlyOffice Document Editing.",
+   "gaps": [
+    "No network or file-hash indicators are published. [1][4]",
+    "No exploitation report exists in the sources read. [2][4]",
+    "Only four publishers' pages could be opened in this run."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Breaking the Document-Service Boundary: SSRF and Remote Code Execution in Zimbra (Part 3)",
+     "pub": "Rapid7",
+     "date": "10 Dec 2026",
+     "url": "https://www.rapid7.com/blog/post/ve-zimbra-document-service-ssrf-and-rce-part-3/",
+     "type": "Research"
+    },
+    {
+     "n": 2,
+     "title": "Zimbra Public Document RCE Persists in 10.1.22 (CVE-2026-93643)",
+     "pub": "Ostorlab",
+     "date": "3 Dec 2026",
+     "url": "https://blog.ostorlab.co/zimbra-public-document-rce-cve-2026-93643.html",
+     "type": "Research"
+    },
+    {
+     "n": 3,
+     "title": "Zimbra Security Advisories",
+     "pub": "Zimbra",
+     "date": "Accessed 11 Dec 2026",
+     "url": "https://wiki.zimbra.com/wiki/Zimbra_Security_Advisories",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 4,
+     "title": "A public Zimbra document link is enough to run commands on the mail server",
+     "pub": "HOL",
+     "date": "4 Dec 2026",
+     "url": "https://hol.org/blog/cve-2026-93646-zimbra-onlyoffice-rce",
+     "type": "Research"
+    }
+   ],
+   "related": {
+    "q": "Zimbra"
+   }
+  },
+  {
+   "id": "paragon-spyware-persistent-thailand-2026-12",
+   "title": "Paragon spyware on a Thai opposition leader's iPhone was set to survive reboots and iOS updates",
+   "status": "Developing",
+   "severity": "Medium",
+   "topic": "Mobile spyware",
+   "started": "2026-02-04",
+   "updated": "2026-12-11",
+   "takeaways": [
+    "Citizen Lab says with high confidence that Paragon spyware repeatedly compromised the iPhone of Natthaphong Ruengpanyawut, leader of Thailand's opposition People's Party, in 2026. [1][2]",
+    "The implant was configured to survive reboots and iOS updates, and February infections appear to have changed iOS system files in a way that aided later exploitation. [1][2]",
+    "Citizen Lab is not naming which Paragon customer was responsible. [1][2]",
+    "Citizen Lab assesses the February access came through an Apple service and that later Apple changes mitigate those routes (single source). [1]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1664",
+     "label": "Exploitation for Initial Access (Mobile)",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1398",
+     "label": "Boot or Logon Initialization Scripts (Mobile)",
+     "note": "Argos mapping for persistence; the exact mechanism is not published."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1636",
+     "label": "Protected User Data",
+     "note": "Argos mapping."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-02-04",
+     "t": "Exploitation during the election campaign",
+     "x": "Citizen Lab dates an exploitation to two days before the final People's Party election rally. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-02-09",
+     "t": "Exploitation after the vote",
+     "x": "The day after the election, when Natthaphong called for an investigation into the results. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-03-13",
+     "t": "Exploitation before parliament sat",
+     "x": "The day before the first sitting of Parliament. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-05-19",
+     "t": "Exploitation around a court petition",
+     "x": "Coincides with his petition to the Constitutional Court over an emergency decree. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-06-26",
+     "t": "Exploitation before local elections",
+     "x": "Two days before the 28 June local elections. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-10",
+     "t": "Apple warning",
+     "x": "Apple warned Natthaphong of a spyware threat. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-11",
+     "t": "Forensic collection begins",
+     "x": "Citizen Lab says artefacts were collected from November and access may have been unbroken since February. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Findings published",
+     "x": "Citizen Lab published its analysis, produced in an investigation with iLaw and DigitalReach. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "On 10 December the Citizen Lab at the University of Toronto reported that the iPhone of Natthaphong Ruengpanyawut had been repeatedly hacked with Paragon's mercenary spyware during 2026. [1][2]",
+      "Natthaphong leads the People's Party, Thailand's main opposition party, and campaigned to become prime minister in the February election. [1][2]",
+      "The notable technical point is persistence: the spyware was set up to keep working, including its message-stealing functions, after the phone restarted or installed an iOS update. [1]",
+      "Argos view: much mobile security advice assumes a restart or an update removes a commercial implant. This case shows that assumption cannot be relied on for people who may be targeted."
+     ]
+    },
+    {
+     "h": "How the spyware behaved",
+     "p": [
+      "Spyware on the device could hijack iOS functions to upload call history and chat messages from apps including Signal and WhatsApp. [1][2]",
+      "Citizen Lab says the February infections appear to have modified iOS system files, which then enabled three later exploitations. [1]",
+      "It does not know the purpose of those later exploitations; possibilities it raises are keeping the implant alive, cleaning up traces or loading new capabilities. [1]",
+      "Citizen Lab researcher Bill Marczak told The Record the spyware can take over functions inside iOS to keep spying. [2]",
+      "Natalia Krapiva of Access Now said ordinary steps such as updating and rebooting may not remove this strain. [2]",
+      "Argos view: stealing messages from the phone itself means end-to-end encryption in the messaging app does not protect the content, because it is read where it is already decrypted."
+     ]
+    },
+    {
+     "h": "Attack chain and ATT&CK mapping",
+     "p": [
+      "Initial access: Citizen Lab assesses that the February 2026 access came through an Apple service (T1664, Argos mapping). [1]",
+      "Persistence: changes to iOS files let the implant and its exfiltration continue across reboots and updates (T1398, Argos mapping). [1]",
+      "Collection and exfiltration: call history and chat messages were uploaded (T1636, Argos mapping). [1][2]",
+      "Further exploitation followed in March, May and June. [1][2]",
+      "Citizen Lab has not published the exploit or a CVE identifier on the page read. [1]"
+     ]
+    },
+    {
+     "h": "Indicators and detection",
+     "p": [
+      "Citizen Lab names two forensic indicator sets: PRETZELBATH, an activity pattern it associates with Paragon, and PRETZELBASKET, a series of persistent iOS modifications. [1]",
+      "It says these were first identified while analysing Paragon cases in Italy that it confirmed and attributed in 2025. [1]",
+      "A Thai phone number associated with the attacker was found on the device and linked to the February exploitation; the page read does not give a number that defenders can block. [1]",
+      "Argos view: these are names for forensic findings, not indicators a company can load into network tools. Detection for a suspected target means specialist forensic examination."
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "Citizen Lab attributes the compromise to Paragon's spyware with high confidence but does not attribute it to a particular customer. [1][2]",
+      "Natthaphong told lawmakers the infection came from a Thai phone number, argued that only government clients can obtain the product and pointed to the match with political events. [2]",
+      "That is the target's argument; it is not an attribution by Citizen Lab. [1][2]",
+      "The Record reports that a spokesperson for RedLattice, Paragon's parent company, did not respond to a request for comment. [2]"
+     ]
+    },
+    {
+     "h": "Scope and background",
+     "p": [
+      "This publication confirms one victim device; it does not give a count of others. [1]",
+      "The Record says the warning came around the time Apple warned users in dozens of countries, and that it is unclear whether those other devices carried the same strain. [2]",
+      "In January 2025 WhatsApp said it had notified about 90 users in more than two dozen countries that Paragon spyware had targeted them through the app. [2]",
+      "Citizen Lab, iLaw and DigitalReach previously found that at least 35 people in Thailand, including opposition figures, were targeted with Pegasus spyware around the 2022 protests, a different vendor's product. [2]"
+     ]
+    },
+    {
+     "h": "What to do, and what updates do not cover",
+     "p": [
+      "The Citizen Lab page as read does not set out remediation steps. [1]",
+      "It does say later Apple changes mitigate the February access routes, which is a reason to keep devices current. [1]",
+      "Updating does not by itself guarantee removal of an implant already present, according to the persistence findings and Access Now's comment. [1][2]",
+      "Argos view: for executives, board members, deal teams and staff in contact with governments, treat an Apple threat notification as an incident: stop using the device for sensitive matters, keep it powered and intact for forensics rather than wiping it, move to a new device and accounts, and bring in a specialist.",
+      "Argos view: consider Apple's Lockdown Mode for people at elevated risk. Neither source read says whether it would have stopped this strain."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Neither source reports targeting of financial or critical-infrastructure organisations in this case. [1][2]",
+      "Argos view: the direct risk for those readers is to a small number of high-value individuals, especially around elections, state contracts and cross-border disputes. Mobile device management will not by itself show this kind of compromise, so travel and executive-protection procedures matter more than fleet tooling."
+     ]
+    },
+    {
+     "h": "Conflicting accounts and what is not known",
+     "p": [
+      "The accounts differ slightly on February: Citizen Lab's dates show two exploitations that month, while The Record writes that the phone was reinfected three times in February. [1][2]",
+      "Duration is also stated differently: The Record says the spyware remained through at least November, while Citizen Lab says the operator may have had unbroken access over that period. [1][2]",
+      "The customer, the full exploit chain, what data was taken and whether other devices were hit are not known from these sources. [1][2]",
+      "Argos view: the assessment would rise if the same persistence appeared on many devices or against corporate targets, or if Apple confirmed a still-unfixed route."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos assessment: Medium and Developing. Confidence is high that this device was compromised with Paragon spyware, resting on Citizen Lab's own high-confidence finding, and low on who ordered it.",
+      "Medium reflects serious capability against a narrow set of targets, with the known February routes reported as mitigated.",
+      "Outlook for 7 to 30 days (Argos): expect political fallout in Thailand, possible further cases as other Apple notification recipients are examined, and possibly more technical detail on the persistence method."
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P2",
+     "a": "Write down how high-risk staff report an Apple or WhatsApp threat notification and who handles forensics, preserving the device",
+     "owner": "Security operations lead",
+     "when": "within 2 weeks",
+     "invest": "low",
+     "risk": "Evidence lost and access continuing",
+     "metric": "Procedure published and tested with one walkthrough",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Keep high-risk users' iPhones on the current iOS release, without treating an update as proof a device is clean",
+     "owner": "Endpoint lead",
+     "when": "within 1 week",
+     "invest": "low",
+     "risk": "Reuse of mitigated access routes",
+     "metric": "All listed users on current release",
+     "src": [
+      1,
+      2
+     ]
+    }
+   ],
+   "gaps": [
+    "No customer attribution. [1][2]",
+    "No blockable network indicators on the pages read. [1]",
+    "Only two publishers support this story."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Thai Opposition Leader Hacked With Paragon Spyware During 2026 Elections",
+     "pub": "The Citizen Lab",
+     "date": "10 Dec 2026",
+     "url": "https://citizenlab.ca/research/thai-opposition-leader-hacked-with-paragon-spyware-during-2026-elections/",
+     "type": "Research"
+    },
+    {
+     "n": 2,
+     "title": "Researchers find novel Paragon spyware allowing unique 'persistent' snooping",
+     "pub": "The Record",
+     "date": "10 Dec 2026",
+     "url": "https://therecord.media/researchers-find-novel-paragon-spyware-persistent-snooping-thailand",
+     "type": "News"
+    }
+   ],
+   "related": {
+    "q": "Paragon"
+   }
+  },
+  {
+   "id": "atlassian-gitlab-december-2026-patch-round",
+   "title": "Atlassian and GitLab December patches: 181 flaws in self-hosted Atlassian tools, 30 in GitLab, none reported exploited",
+   "status": "Developing",
+   "severity": "Medium",
+   "topic": "Enterprise software",
+   "started": "2026-12-09",
+   "updated": "2026-12-11",
+   "takeaways": [
+    "Atlassian's December bulletin covers seven self-hosted products; reporting counts 181 flaws, 154 rated high and 27 critical ones in third-party components. [2]",
+    "The six high-rated flaws in Atlassian's own code are led by CVE-2026-21614 in Bamboo Data Center, scored 8.7 (single source). [2]",
+    "GitLab released 19.6.3, 19.5.10 and 19.4.12, fixing 30 flaws: 2 High, 20 Medium and 8 Low. [3][4]",
+    "Neither source set reports exploitation of the newly fixed flaws. [2][3]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1195",
+     "label": "Supply Chain Compromise",
+     "note": "Argos mapping of the downstream risk from build and source systems."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-12-09",
+     "t": "Both vendors release fixes",
+     "x": "Canada's Cyber Centre dates the affected-version notices for Atlassian and GitLab to 9 December. [1][4]",
+     "s": [
+      1,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Canadian advisories",
+     "x": "The Cyber Centre published AV26-1258 for Atlassian and AV26-1254 for GitLab, urging updates. [1][4]",
+     "s": [
+      1,
+      4
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "Two vendors whose products hold source code, build pipelines and internal documentation published patch rounds on 9 December. [1][4]",
+      "Canada's Cyber Centre issued advisories for both the next day. [1][4]",
+      "Argos view: neither round contains a reported zero-day, but these systems sit close to credentials and software releases, so they belong in the same week's change plan. This week's other Argos stories on build servers and CI secrets make that more pressing."
+     ]
+    },
+    {
+     "h": "Atlassian: scope and fixed versions",
+     "p": [
+      "The affected products are Bamboo, Bitbucket, Confluence, Crowd, Fisheye and Crucible, Jira and Jira Service Management in their self-hosted forms. [1][2]",
+      "Fixed releases listed for Bamboo are 10.2.27, 11.0.8, 12.0.5, 12.1.14 and 13.0.2, depending on branch. [1]",
+      "Bitbucket fixes include 9.4.29, 10.2.9, 10.4.3 and 10.5.2, among other branch releases. [1]",
+      "Confluence fixes include 8.5.31, 9.2.30, 10.2.20 and 11.0.1, among others. [1]",
+      "Jira and Jira Service Management fixes include 10.3.28, 11.0.1 and 11.3.14, among others; Crowd is fixed in 7.2.6 and Fisheye and Crucible in 4.9.16. [1]"
+     ]
+    },
+    {
+     "h": "Atlassian: the flaws that matter",
+     "p": [
+      "Reporting lists CVE-2026-21614 (8.7) in Bamboo, where a logged-in user can abuse weak access checks to steal data or run code. [2]",
+      "It also lists CVE-2026-21611 (7.6) in Bamboo, CVE-2026-21613 (7.5, operating system command execution) and CVE-2026-21612 (7.2, path traversal) in Fisheye and Crucible, CVE-2026-21610 (7.1) in Confluence sign-in and session handling, and CVE-2026-21608 (7.1), a reflected cross-site scripting flaw in Jira Software that needs no login. [2]",
+      "The critical items are in libraries, including Spring flaws such as CVE-2026-59313 scored 9.8, Apache Tomcat flaws, Netty and Apache Jackrabbit. [2]",
+      "The same report says Atlassian assesses that the way its products use these components lowers the real risk below critical. [2]"
+     ]
+    },
+    {
+     "h": "GitLab: the flaws that matter",
+     "p": [
+      "The more severe of the two High items is CVE-2026-109113 (8.5), an authorisation error in merge request pipelines reachable by an authenticated low-privilege user, affecting versions from 18.1. [3]",
+      "The second is CVE-2026-137111 (7.6), an authorisation error involving composite identity that needs a high-privilege token, affecting versions from 18.4. [3]",
+      "Several lower-rated items need no login, including denial of service through large requests or notification email and a client-certificate bypass on GitLab Pages. [3]",
+      "GitLab.com is already patched and GitLab Dedicated customers need take no action. [3]",
+      "GitLab says the releases add no database migrations and that multi-node deployments should not need downtime. [3]"
+     ]
+    },
+    {
+     "h": "Attack chain, actor and indicators",
+     "p": [
+      "No actor, campaign or indicator of compromise is published for the flaws in either round. [2][3]",
+      "Argos view: the realistic abuse path for the leading items starts with an existing low-privilege account, so account hygiene on contractor and bot users is the main compensating control while patches roll out."
+     ]
+    },
+    {
+     "h": "Mitigation and what the fixes do not cover",
+     "p": [
+      "Upgrade to a fixed release in the branch you run; both the Cyber Centre and GitLab advise doing so. [1][3][4]",
+      "Server-branded Atlassian products appear in the Cyber Centre list alongside Data Center, so check that a fixed build is actually available for the edition and licence you hold. [1]",
+      "Upgrading does not remove tokens, accounts or pipeline changes created before the patch; Argos view: review service accounts and CI variables on any instance that was open to untrusted users."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos view: for regulated firms these are standard high-severity changes, not emergency ones, unless an instance is reachable from the internet or by large numbers of external collaborators. Record the vendor's lowered risk rating for third-party items if you defer them, and set a date."
+     ]
+    },
+    {
+     "h": "Conflicting accounts, unknowns and assessment",
+     "p": [
+      "Library scores of 9.1 to 9.8 sit against Atlassian's reported view that the risk in its products is lower; both can be true, and the public base score should not be read as proof of exploitability. [2]",
+      "Atlassian's own bulletin could not be opened in this run, so its counts and per-flaw details here come from one outlet. [2]",
+      "The GitLab release page gives an affected range starting at version 2.1 for one item, which looks like a typographical error; check the CVE record. [3]",
+      "Argos assessment: Medium and Developing, moderate confidence. It would rise on any report of exploitation or a public exploit for the Bamboo or merge request pipeline flaws.",
+      "Outlook for 7 to 30 days (Argos): low chance of mass exploitation of the first-party items given that most need an account; watch the unauthenticated library paths for researcher follow-up."
+     ]
+    }
+   ],
+   "table": {
+    "title": "GitLab 19.6.3 / 19.5.10 / 19.4.12 by severity",
+    "head": [
+     "Severity",
+     "Count",
+     "Source"
+    ],
+    "rows": [
+     [
+      "High",
+      "2",
+      "[3]"
+     ],
+     [
+      "Medium",
+      "20",
+      "[3]"
+     ],
+     [
+      "Low",
+      "8",
+      "[3]"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P2",
+     "a": "Upgrade self-managed GitLab to 19.6.3, 19.5.10 or 19.4.12",
+     "owner": "DevOps platform lead",
+     "when": "within 1 week",
+     "invest": "low",
+     "risk": "Pipeline authorisation abuse",
+     "metric": "All instances on a fixed release",
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Upgrade Bamboo, Fisheye and Crucible first, then Confluence, Jira, Bitbucket and Crowd, to the fixed branch releases",
+     "owner": "Collaboration platform lead",
+     "when": "within 2 weeks",
+     "invest": "medium",
+     "risk": "Data theft or command execution by a logged-in user",
+     "metric": "All instances on a listed fixed version",
+     "src": [
+      1,
+      2
+     ]
+    }
+   ],
+   "gaps": [
+    "No exploitation or indicators reported. [2][3]",
+    "Atlassian's bulletin page was not opened."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Atlassian security advisory (AV26-1258)",
+     "pub": "Canadian Centre for Cyber Security",
+     "date": "10 Dec 2026",
+     "url": "https://cyber.gc.ca/en/alerts-advisories/atlassian-security-advisory-av26-1258",
+     "type": "Government"
+    },
+    {
+     "n": 2,
+     "title": "Atlassian Dec 2026 fixes 181 flaws, RCE CVE-2026-59313",
+     "pub": "SecurityOnline",
+     "date": "10 Dec 2026",
+     "url": "https://securityonline.info/atlassian-december-2026-bulletin-cve-2026-59313/",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "GitLab Patch Release: 19.6.3, 19.5.10, 19.4.12",
+     "pub": "GitLab",
+     "date": "9 Dec 2026",
+     "url": "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-3-released/",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 4,
+     "title": "GitLab security advisory (AV26-1254)",
+     "pub": "Canadian Centre for Cyber Security",
+     "date": "10 Dec 2026",
+     "url": "https://cyber.gc.ca/en/alerts-advisories/gitlab-security-advisory-av26-1254",
+     "type": "Government"
+    }
+   ],
+   "related": {
+    "q": "GitLab"
+   }
+  },
   {
    "id": "solarwinds-whd-2026-4-critical",
    "title": "SolarWinds Web Help Desk 2026.4: three critical flaws fixed in a product attackers have used before",
