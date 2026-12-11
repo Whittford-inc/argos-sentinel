@@ -9,6 +9,7 @@ rem Hourly job: refresh every feed and page, scan for secrets, then publish to G
  powershell -NoProfile -Command "$d=Join-Path (Resolve-Path '%~dp0..\..\..').Path 'backups'; New-Item -ItemType Directory -Force $d | Out-Null; $t=Get-Date -Format 'yyyy-MM-dd'; foreach($f in 'stories.json','alerts.json','kev.json','epss.json','arxiv_cs_cr.json'){ if(Test-Path $f){ Copy-Item $f (Join-Path $d ($f -replace '\.json$',('_'+$t+'.json'))) -Force } }"
  echo === fold Llama tags into the site
  python build_llm_tags.py
+python build_labels_feed.py
 python build_radar.py
 python build_otx.py
 python build_poc.py
