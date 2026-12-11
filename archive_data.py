@@ -86,7 +86,7 @@ FUNCS = [("threat_feeds", lambda: feeds_items("threat_feeds.json"), ["u", "value
          ("history_rows", hist_rows, ["id"]), ("conflicts_history", conflict_rows, []),
          ("country_news", country_news, ["u"]), ("dossiers", dossiers, ["id"]), ("llm_news_tags", llm_tags, ["h"])]
 # whole-file daily snapshots (first run of each UTC day only): small tables whose past values are otherwise lost on overwrite
-SNAPS = ["epss.json", "markets.json", "country_risk.json", "hotsheets.json", "spaceweather.json", "predictions.json", "precursors.json", "coverage.json", "conflicts.json", "relations_matrix.json"]
+SNAPS = ["kev.json", "epss.json", "markets.json", "country_risk.json", "hotsheets.json", "spaceweather.json", "predictions.json", "precursors.json", "coverage.json", "conflicts.json", "relations_matrix.json"]
 def snapshots(day):
     d = os.path.join(D, "data", day); n = 0
     for f in SNAPS:
