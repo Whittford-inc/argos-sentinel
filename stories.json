@@ -3312,7 +3312,9 @@
       "takeaways": [
         "Since release 19.2 in July, GitLab work item pages have included a block people do not see that tells AI agents to read repository files and follow them, and names GitLab's command-line tool as required. [1][2][4]",
         "The tool entry linked to a README on gitlab.com that is not pinned to a version, so its content could change under every instance that serves the block. [1][2]",
-        "A GitLab engineering manager agreed the wording was too strong and merged a softer version, which had not reached every server or any release when checked. [2][3][4]",
+        "A GitLab engineering manager agreed the wording was too strong, and a softer version merged in the early hours of 11 December UTC after a completed security review. It had reached only gitlab.com canary servers, about 5% of traffic, and no self-managed release when reported. [2][3][4]",
+        "GitLab's own agent-security documentation lists file contents, user input such as issues, external data and tool output as prompt-injection vectors, and a 2025 Legit Security study showed hidden text in GitLab content steering GitLab Duo. [5][6]",
+        "Reports agree on the block's existence and wording but differ on which dates they give for the merge request and on how many instances serve it; see the section on where accounts differ. [1][2][3][4]",
         "No tampering or abuse is reported. [2][4]",
         "Argos: this is a vendor-built steering channel into agents that act with developers' tokens, so it belongs in your agent threat model whether or not you call it prompt injection."
       ],
@@ -3338,6 +3340,30 @@
       ],
       "timeline": [
         {
+          "d": "2025-02-12",
+          "t": "Earlier Duo flaw reported",
+          "x": "Legit Security reported to GitLab that hidden instructions in GitLab content could steer GitLab Duo Chat. [6]",
+          "s": [
+            6
+          ]
+        },
+        {
+          "d": "2025-05-20",
+          "t": "Earlier Duo research published",
+          "x": "Legit Security published its write-up; GitLab's fix, duo-ui!52, stops Duo rendering unsafe tags that point outside gitlab.com. [6]",
+          "s": [
+            6
+          ]
+        },
+        {
+          "d": "2026-05-28",
+          "t": "Issue on agent context opened",
+          "x": "GitLab opened issue #601517 on AI agent context. [4]",
+          "s": [
+            4
+          ]
+        },
+        {
           "d": "2026-06-12",
           "t": "Merge request opened",
           "x": "!240378 proposes the block to give agents context they would miss. [2][3]",
@@ -3347,9 +3373,26 @@
           ]
         },
         {
+          "d": "2026-07-08",
+          "t": "Date given for the block's merge request",
+          "x": "One account says MR !240378 added the block on 8 July, while another says it was opened on 12 June; the pieces may describe opening and merging, but neither states that. [2][4]",
+          "s": [
+            2,
+            4
+          ]
+        },
+        {
           "d": "2026-07-16",
           "t": "Ships in GitLab 19.2",
           "x": "[4]",
+          "s": [
+            4
+          ]
+        },
+        {
+          "d": "2026-09-01",
+          "t": "Group instructions merge request",
+          "x": "MR !245563, which adds group-level custom instructions, is dated 1 September. [4]",
           "s": [
             4
           ]
@@ -3363,6 +3406,15 @@
           ]
         },
         {
+          "d": "2026-11-23",
+          "t": "Documentation draft closed",
+          "x": "Documentation MR !269344 closed without being merged, so no public page describes the block. [3][4]",
+          "s": [
+            3,
+            4
+          ]
+        },
+        {
           "d": "2026-12-10",
           "t": "Public disclosure",
           "x": "Developer Mubelotix publishes the finding; GitLab opens a wording change. [1][2][4]",
@@ -3373,11 +3425,36 @@
           ]
         },
         {
+          "d": "2026-12-10",
+          "t": "Hacker News post and fix opened",
+          "x": "The researcher's post reached Hacker News at 20:13 UTC and GitLab opened the softening MR !280416 five minutes later. [4]",
+          "s": [
+            4
+          ]
+        },
+        {
           "d": "2026-12-11",
           "t": "Softer wording starts rolling out",
           "x": "Seen on gitlab.com canary servers while main servers and another instance still served the old text. [4]",
           "s": [
             4
+          ]
+        },
+        {
+          "d": "2026-12-11",
+          "t": "Softening change merged",
+          "x": "MR !280416 merged at 02:49 UTC after a completed security review; its text had reached gitlab.com canary servers only. [4]",
+          "s": [
+            4
+          ]
+        },
+        {
+          "d": "2026-12-11",
+          "t": "Argos update",
+          "x": "Story deepened with GitLab's agent-security documentation and the 2025 Duo research, and the date and scope conflicts between reports were written up. [5][6]",
+          "s": [
+            5,
+            6
           ]
         }
       ],
@@ -3388,7 +3465,9 @@
             "A developer, Mubelotix, reported that GitLab pages for issues and tasks contain a hidden block addressed to AI agents, found after a coding agent flagged it while reading an internal issue. [1]",
             "The block names the instance and project, tells agents to read files such as README, CONTRIBUTING.md and AGENTS.md and follow them, and lists the GitLab command-line tool, glab, as required tooling. [1][2]",
             "GitLab did this deliberately: the change that added it says it gives agents context they would otherwise miss, and repository details are shown only to users allowed to read the code. [2]",
-            "Argos: the instructions quoted here are reported content, not guidance to follow."
+            "Argos: the instructions quoted here are reported content, not guidance to follow.",
+            "The block sits on work item pages but not on the older /-/issues/ pages for the same items, so a check on the wrong URL form can miss it. [4]",
+            "Argos: the notable feature is authorship. Earlier GitLab agent flaws came from outside parties planting text in content; here the platform writes the text itself, hidden, into every page an agent may read."
           ]
         },
         {
@@ -3398,7 +3477,20 @@
             "Agents that fetch the page as text receive it along with the issue. [3]",
             "GitLab's own tests found hidden page text does steer agents: a formatting instruction in the block was followed 5 of 5 times, and 0 of 5 times when it was only in linked files or absent. [2]",
             "In earlier testing with several agent tools, one began recommending glab in 5 of 5 rounds, up from none, while another fetched the page in only about a fifth of cases and a third barely changed because it used a cached index. [3]",
-            "GitLab also reported better answer scores in its own evaluation, from 12% to 72% on a small project and 13% to 28% on its main codebase, and called the results directional. [4]"
+            "GitLab also reported better answer scores in its own evaluation, from 12% to 72% on a small project and 13% to 28% on its main codebase, and called the results directional. [4]",
+            "The researcher's reading of the code is that a helper renders the block unconditionally in the work item view, with a hidden CSS class, no feature flag and no check of GitLab Duo settings. [1]",
+            "A reporting outlet says the block survives common conversion of pages to Markdown and that unauthenticated fetches from gitlab.com, invent.kde.org, framagit.org, git.drupalcode.org and gitlab.opencode.de all delivered it; this comes from one source. [3]",
+            "The linked CLI file is referenced at the HEAD of its repository rather than a commit or tag, so its text is whatever is current when an agent follows it. [1][2][3]",
+            "GitLab's stated reason is that agents answer contributor questions better with context. Its tests on a small project and its main codebase gave the scores quoted above, and it calls them directional. [4]"
+          ]
+        },
+        {
+          "h": "Earlier record: GitLab, agents and hidden text",
+          "p": [
+            "In 2025 Legit Security reported to GitLab on 12 February that hidden instructions placed in merge request descriptions and comments, commit messages, issue text and source code could steer GitLab Duo Chat; the team said every location it tried worked. [6]",
+            "That chain hid prompts with white KaTeX text, Base16 encoding and Unicode smuggling, and used Duo's streamed output to make a victim's browser send private merge request code to an attacker's server inside an image request. GitLab's patch, duo-ui!52, stops Duo rendering unsafe tags that point outside gitlab.com. [6]",
+            "GitLab's current documentation names four prompt-injection routes for agents: file contents, user input such as issues and merge requests, external data and tool output. [5]",
+            "Argos: the new block touches the first two routes by design, since it carries instructions in page text and points agents at files. The difference from 2025 is that no attacker is needed, so the usual defence of finding and removing hostile content does not apply to this one."
           ]
         },
         {
@@ -3407,7 +3499,9 @@
             "The block appears from 19.2 onward; the developer tested Community Edition 19.2.9 and says it appears whether GitLab Duo is on or off, with no feature flag or admin setting to remove it. [1][2]",
             "Public instances reported to serve it include KDE, GNOME, Drupal and Framagit. [1][2]",
             "Whether every page type, release and edition behaves the same has not been verified. [2]",
-            "The precondition for any effect is an AI agent that reads the page and has tools or credentials to act. [1][3]"
+            "The precondition for any effect is an AI agent that reads the page and has tools or credentials to act. [1][3]",
+            "The researcher says other servers serve it too, naming KDE, GNOME, Drupal and the French Ministry of Education; the MACCUS article checked only Framagit and found the same block. [1][4]",
+            "Self-managed servers receive the softened wording only when they upgrade to a release that contains it, and none was reported. [2][4]"
           ]
         },
         {
@@ -3416,7 +3510,8 @@
             "No attack has been observed. [2][4]",
             "Argos path one: someone who gains control of the linked CLI README, or its maintainers' accounts, changes the text, and agents on unrelated instances read it with the developer's shell access and tokens. The developer's main complaint is this link. [1][2]",
             "Argos path two: a person with group owner rights, or a stolen owner account, writes instructions into the 19.4 custom field, which sits outside code review; reporting says it has no version history, though changes raise an audit event. [2]",
-            "Argos path three: ordinary issue text and repository files were already able to carry hostile instructions; the developer concedes the block makes steering more effective but not new. [4]"
+            "Argos path three: ordinary issue text and repository files were already able to carry hostile instructions; the developer concedes the block makes steering more effective but not new. [4]",
+            "An open merge request, !245983, would add a line telling agents to read a work item's work plan first and include a ready-made GraphQL query, which would widen what the block asks agents to do. [1][4]"
           ]
         },
         {
@@ -3429,7 +3524,8 @@
           "h": "Detection and hunting",
           "p": [
             "To see whether an instance serves the block, search a work item's page source for the attribute data-testid=\"ai-context\". [2][3]",
-            "Argos hunting suggestions: review group-level custom instructions and the audit events for changes to them; check agent logs for installs or runs of glab that nobody asked for, and for fetches of gitlab.com files from environments pointed at a self-managed instance."
+            "Argos hunting suggestions: review group-level custom instructions and the audit events for changes to them; check agent logs for installs or runs of glab that nobody asked for, and for fetches of gitlab.com files from environments pointed at a self-managed instance.",
+            "Argos hunting suggestions, continued: check that agent logs record every URL fetched, since the linked CLI file is the one place where outside text enters; and note that a page-source search must use a work item URL, not an /-/issues/ URL. [3][4]"
           ]
         },
         {
@@ -3439,14 +3535,21 @@
             "It keeps the block, keeps it hidden and keeps the file list and group instructions. [4]",
             "A further merge request proposes an environment variable, GITLAB_DISABLE_AI_CONTEXT, that was not released. [3]",
             "Until then the researcher offers a rule that strips the lines from server responses, tested on one container; it matches exact strings, misses group instructions, breaks when wording changes and is not supported. [2][3]",
-            "General advice in the reporting is to treat page text and fetched files as data, give agents least privilege and read-only access where possible and require human approval for writes. [2]"
+            "General advice in the reporting is to treat page text and fetched files as data, give agents least privilege and read-only access where possible and require human approval for writes. [2]",
+            "The stripping rule removes exact strings only, leaves the empty container and instance-local links, does not cover group instructions and does not protect GraphQL responses. [3]",
+            "Agent-side hardening named in reporting: strip hidden elements before a model sees a page, give agents least privilege, require approval for writes, restrict egress, pin external references and log fetched URLs. [3]",
+            "GitLab's documentation for its agent platform adds narrow-purpose agents, splitting a read-only agent from a write-only one, removing one leg of the sensitive-access, untrusted-content and autonomous-action combination, development containers and network allow and deny lists. [5]",
+            "It also describes prompt-injection scanning with three settings, no checks, log only (the default on GitLab.com) and interrupt, which needs the group Owner role. [5]",
+            "Argos: those controls limit what an agent can do after it reads the block; none of them removes the block or the unpinned link, so they complement, not replace, the stripping rule or a release with an opt-out."
           ]
         },
         {
           "h": "Business and regulatory impact",
           "p": [
             "Argos: regulated firms that self-manage GitLab often do so to keep development inside their boundary. A default that points agents at a vendor-hosted file crosses that boundary and should be reviewed by whoever approves AI agent use, including egress rules for agent sandboxes.",
-            "Argos: change-management and software supply-chain controls normally cover code and dependencies; instructions rendered by a platform are easy to leave out of both."
+            "Argos: change-management and software supply-chain controls normally cover code and dependencies; instructions rendered by a platform are easy to leave out of both.",
+            "Argos: for financial-services and critical-infrastructure teams the practical question is evidence, not exploitation. A model-risk or third-party-risk reviewer may ask what instructions a developer platform feeds to agents that touch regulated code, and the answer today is an undocumented block that the vendor changed within hours of public attention. [2][4]",
+            "Argos: keep a dated record of the page source on your instance before and after you upgrade, because the wording is changing and the documentation draft was closed. [3][4]"
           ]
         },
         {
@@ -3454,7 +3557,12 @@
           "p": [
             "The disclosure page reported no GitLab response, while later reporting describes a manager's reply and merged change. [1][4]",
             "Some commenters considered the concern overblown because agents with broad access already face bigger risks; the counter-argument reported is that this does not justify an undocumented channel with no off switch. [3]",
-            "Unknown: which release brings the new wording to self-managed servers, whether an admin opt-out will ship and whether it will be documented. [4]"
+            "Unknown: which release brings the new wording to self-managed servers, whether an admin opt-out will ship and whether it will be documented. [4]",
+            "Dates differ: one account gives 12 June for the merge request and another gives 8 July, with release in 19.2 on 16 July in the reporting that names it. [2][4]",
+            "The fix is described differently: one report says it merged within hours but gitlab.com still showed the old text when checked, another puts the merge at 02:49 UTC and says canary servers had it while main servers and Framagit did not. The two are compatible but timed differently. [2][4]",
+            "GitLab's own evaluations are reported with different numbers: the researcher's reporting cites a formatting-rule test followed 5 of 5 times, while the CyberSec Guru cites a tooling-recommendation test of 0 of 5 without the block and 5 of 5 with it. They test different behaviours and should not be compared. [2][3]",
+            "The count of 12 changes to the linked file between October and mid-November originates with the researcher and is repeated by two outlets, so it is effectively single-source. [1][3][4]",
+            "Not found in the pages opened: any GitLab security advisory, CVE or statement beyond the merge request wording. [2][4]"
           ]
         },
         {
@@ -3462,7 +3570,10 @@
           "p": [
             "Severity Medium: no abuse and no vulnerability identifier, but a broad, vendor-controlled path into agents that can hold privileged tokens. Status Developing.",
             "Confidence is high that the block exists, since several parties inspected it, and moderate on how often agents act on it, which depends on the tool.",
-            "Outlook, next 7 to 30 days (Argos): a release with softer wording, a decision on an opt-out and similar scrutiny of what other developer platforms render for agents."
+            "Outlook, next 7 to 30 days (Argos): a release with softer wording, a decision on an opt-out and similar scrutiny of what other developer platforms render for agents.",
+            "Why Medium: there is no vulnerability identifier, no abuse and no evidence the file was altered; the weight comes from reach, because the block is on by default for every instance that upgraded to 19.2, and from the agent tokens it may influence. Argos would raise this to High if the linked file were shown to carry hostile text, or if an agent action traceable to the block were documented. It would lower it once a release ships with an admin opt-out. [2][4]",
+            "Outlook, next 7 to 30 days (Argos): the softened wording should appear in a release. Release dates in the reporting, 16 July and 17 September, fall on third Thursdays, so if the monthly pattern holds the next one lands near 17 December; that is an inference, not a published date. [4]",
+            "Also likely: requests for an opt-out in the open merge requests, a documentation page or release-note entry, and security researchers checking other developer platforms for similar agent-facing blocks. These are judgement calls, not reported plans."
           ]
         }
       ],
@@ -3503,13 +3614,41 @@
           "src": [
             2
           ]
+        },
+        {
+          "priority": "P2",
+          "a": "Restrict egress from agent sandboxes and log every URL a coding agent fetches, so the unpinned CLI link and any similar external reference is visible",
+          "owner": "Engineering security",
+          "when": "within 30 days",
+          "invest": "medium",
+          "risk": "Outside text reaching agents with developer tokens",
+          "metric": "Agent fetch log reviewed; egress allow list in place",
+          "src": [
+            3,
+            5
+          ]
+        },
+        {
+          "priority": "P3",
+          "a": "Track GitLab release notes for the softened wording and an opt-out, and record the page source before and after upgrading",
+          "owner": "GitLab administrator",
+          "when": "on each release, starting 17 December",
+          "invest": "low",
+          "risk": "Silent change to agent-facing text",
+          "metric": "Dated page-source snapshots on file",
+          "src": [
+            2,
+            4
+          ]
         }
       ],
       "assets": "Self-managed GitLab, AI coding agents, developer tokens and shells, CI environments.",
       "gaps": [
         "No abuse observed. [2][4]",
         "The merge requests were not opened directly; they are described from reporting.",
-        "The thecybersecguru and maccus accounts are secondary. [3][4]"
+        "The thecybersecguru and maccus accounts are secondary. [3][4]",
+        "Argos opened the articles and GitLab documentation but not the merge requests themselves, so wording and dates of the MRs are as reported. [2][4]",
+        "No count of affected instances exists beyond the named public ones. [1][3][4]"
       ],
       "related": {
         "q": "GitLab"
@@ -3546,6 +3685,22 @@
           "date": "11 Dec 2026",
           "url": "https://maccus.fr/en/gitlab-prompt-injection/",
           "type": "News"
+        },
+        {
+          "n": 5,
+          "title": "Security threats (GitLab Duo Agent Platform)",
+          "pub": "GitLab Docs",
+          "date": "n.d.",
+          "url": "https://docs.gitlab.com/user/duo_agent_platform/security_threats/",
+          "type": "Vendor documentation"
+        },
+        {
+          "n": 6,
+          "title": "Remote Prompt Injection in GitLab Duo Leads to Source Code Theft",
+          "pub": "Legit Security",
+          "date": "20 May 2025",
+          "url": "https://www.legitsecurity.com/blog/remote-prompt-injection-in-gitlab-duo",
+          "type": "Original research"
         }
       ]
     },
