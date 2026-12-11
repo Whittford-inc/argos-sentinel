@@ -2,6 +2,1281 @@
  "updated": "2026-12-11",
  "stories": [
   {
+   "id": "gift-card-processors-attack-wave-2026-12",
+   "title": "Gift card processors under attack: Dutch, Nordic and UK platforms offline or drained in the Christmas peak",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Financial services",
+   "started": "2026-10-22",
+   "updated": "2026-12-11",
+   "takeaways": [
+    "Intersolve, which processes more than 80% of Dutch gift card transactions, has had its platform offline since 2 December and says unauthorised parties copied card data; retail cards were still unusable on 10 December. [7][14]",
+    "Retain24, which runs gift cards for about 130 Scandinavian chains, has also suspended functions after an unauthorised party accessed gift card information. [9][10]",
+    "Britain's Information Commissioner's Office is assessing breach reports from gift card supplier Runa and some of its customers, while shoppers report balances that have vanished; Runa has not tied those losses to its November incident. [1]",
+    "PayPoint told the market its Love2shop incident was part of a co-ordinated attack on the UK gift card sector, and Runa's chief executive describes AI-driven attacks across the industry; no source attributes the incidents to one actor. [2][3][5]",
+    "Argos: treat any firm that issues, distributes or accepts digital gift cards as exposed now. Check API keys, redemption monitoring and the dependency on a single processor before the holiday peak."
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1595",
+     "label": "Active Scanning",
+     "note": "Argos mapping for the probing Runa describes."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1078",
+     "label": "Valid Accounts",
+     "note": "Argos mapping for use of stolen API credentials; sources do not show how they were obtained."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1657",
+     "label": "Financial Theft",
+     "note": "Argos mapping for unauthorised redemption of gift card value."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-10-22",
+     "t": "GlobeTopper intrusion",
+     "x": "iQSTEL's gift card distributor detects an intrusion; customer API keys were obtained and about US$70,000 in cards redeemed. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
+     "d": "2026-11-04",
+     "t": "Runa chief executive warns",
+     "x": "A blog post describes a co-ordinated wave of AI-driven attacks on gift card and payout platforms. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-11-05",
+     "t": "Illicado theft reported",
+     "x": "About 15,000 business-ordered digital gift cards reported taken. Single source. [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2026-11-06",
+     "t": "Runa restores service",
+     "x": "After suspending payouts over what it called a critical fraud incident, Runa begins restoring orders; a partner notice said encrypted card information had been accessed. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-11-19",
+     "t": "PayPoint discloses",
+     "x": "Unauthorised access to Love2shop digital voucher systems in early November, contained and restored, not expected to be material. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-11-24",
+     "t": "Givex targeted",
+     "x": "Shift4 reports a malicious access attempt on Givex platforms and takes systems offline, as summarised by one French site. Single source. [12]",
+     "s": [
+      12
+     ]
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Retain24 disruption begins",
+     "x": "Finanstid dates the outage to 1 December; Norway Desk says the hack was at the end of that week. [9][10]",
+     "s": [
+      9,
+      10
+     ]
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Intersolve shuts its platform",
+     "x": "The Dutch processor takes its platform offline in the evening and reports to police and the data protection authority. [8][13]",
+     "s": [
+      8,
+      13
+     ]
+    },
+    {
+     "d": "2026-12-04",
+     "t": "New Givex outage",
+     "x": "Givex admin portal and WebPOS become unavailable; still down on 10 December. [11]",
+     "s": [
+      11
+     ]
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Intersolve notifies",
+     "x": "Reported: people whose personal data was confirmed leaked have been told, with a phishing warning. [8]",
+     "s": [
+      8
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Partial Dutch restore",
+     "x": "Intersolve says Red Cross grocery cards and Amsterdam carer passes work again from 11 December; retail gift cards remain down. [14]",
+     "s": [
+      14
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "UK losses reported",
+     "x": "The Record reports vanished balances on Runa-supplied cards and breach reports to the ICO. [1]",
+     "s": [
+      1
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "Within about seven weeks, a series of companies that issue, distribute or process gift cards have reported intrusions, fraud or outages, several of them in the days before Sinterklaas and Christmas. [1][3][4]",
+      "The largest visible disruption is in the Netherlands, where Intersolve's shutdown stopped the sale and redemption of cards for Albert Heijn, HEMA, bol and many others. [8][13]",
+      "Intersolve's infrastructure serves more than 800 brands and covers more than 80% of the Dutch gift card market. [7][8]",
+      "The effect reaches beyond presents: tens of thousands of municipal and charity poverty passes were unusable, and about 35,000 households were affected on Dutch Red Cross grocery cards. [6][14]",
+      "A gift card code carries value as soon as it is issued, can be resold within minutes and cannot be recovered once spent, which is how Runa's chief executive explains the targeting. [2]",
+      "Argos: this is a payments-resilience story as much as a data breach story. A handful of intermediaries sit between hundreds of brands and their customers, so one shutdown removes a payment method across a whole market."
+     ]
+    },
+    {
+     "h": "Background and mechanism",
+     "p": [
+      "Digital gift cards usually pass through several companies: the brand, a processor or card platform, one or more distributors, and a reward, cashback or employee-benefit scheme that the consumer actually deals with. [1][2]",
+      "Runa says each intermediary is a possible entry point and that higher fourth-quarter volume makes fraudulent orders easier to hide. [2]",
+      "At GlobeTopper, a business-to-business distributor, the attacker obtained API credentials and integration keys belonging to some business customers, and gift cards worth about US$70,000 were redeemed without authorisation. [4]",
+      "The filing summarised by Help Net Security does not say how the attacker got in. [4]",
+      "PayPoint reported unauthorised access to systems supporting certain Love2shop digital vouchers and services. [3]",
+      "Meeting notes obtained by Cyberattaque.org say attackers at Love2shop first compromised a pre-production environment and then moved toward production, and tried card codes stolen in other companies' breaches. Single source, not confirmed by PayPoint's published statement. [5]",
+      "Runa says attackers use AI to probe systems, automate attacks and test thousands of combinations faster than a person can review an alert, and change route when one is blocked. [2]",
+      "Argos: the common asset is the live card value held in processor and distributor systems. Whoever can read card numbers and codes, or place orders with a partner's key, can convert that access into goods quickly. None of the sources Argos opened names a software vulnerability or CVE behind these incidents."
+     ]
+    },
+    {
+     "h": "Scope: who is affected",
+     "p": [
+      "Netherlands: Intersolve confirms unauthorised parties copied card data that could potentially be misused, and says balances are safe and data was not altered. [7]",
+      "Intersolve is supervised by De Nederlandsche Bank, and also provides wallets handling about €20 million a month for Verpact and Lendahand, which were down too. [6][7]",
+      "Sweden and Norway: Retain24, owned by Awardit, runs cards for about 130 chains including Jula, Guldfynd, Clas Ohlson, Jernia and Norli. [9][10]",
+      "Retain24 says an unauthorised party accessed gift card information, that card value is not affected and that it sees no sign so far of sensitive personal or card payment data leaking. [9][10]",
+      "Britain: Runa supplies digital cards to employee benefit, cashback and reward schemes, and shoppers report losses on John Lewis, Sainsbury's and Marks & Spencer cards bought that way. [1]",
+      "Runa also said on 3 December that a supplier incident had affected cards in 11 countries, without naming the supplier. [1]",
+      "Further afield: Shift4's Givex platform has had admin portal and web point-of-sale outages since 4 December, with its Toronto processing site unavailable and settlement gaps for some merchants. [11]",
+      "No source gives a total count of affected consumers, cards or money across these incidents. [1][5]"
+     ]
+    },
+    {
+     "h": "Attack chain as far as it is public",
+     "p": [
+      "Reconnaissance: Runa reports tens of thousands of probes and thousands of attempted attacks on its own platform. [2]",
+      "Initial access: not disclosed for Intersolve, Retain24 or GlobeTopper. [4][7][10]",
+      "Credential access: customer API keys at GlobeTopper. [4]",
+      "Collection: gift card data copied at Intersolve and accessed at Retain24 and Runa. [1][7][10]",
+      "Monetisation: unauthorised redemption at GlobeTopper; reported but unattributed balance losses among Runa card holders. [1][4]",
+      "Follow-on: Intersolve warns of emails about the incident that did not come from it. [8]",
+      "Argos mapping: Active Scanning (T1595), Valid Accounts (T1078) where partner keys are reused, and Financial Theft (T1657). These describe the pattern across cases, not a confirmed single intrusion chain."
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "PayPoint describes a co-ordinated sector-wide attack, and Runa a co-ordinated wave of AI-driven attacks. [2][3]",
+      "Notes of an industry meeting reported by Cyberattaque.org quote Runa's security lead as saying automated AI agents and offensive frameworks were used. Single source. [5]",
+      "The same outlet says there is no evidence that the ARTEX agent framework, the subject of recent government warnings, was used against gift card providers. [5]",
+      "The Record says it is unclear whether the Runa, Intersolve, Retain24 and Norwegian incidents are connected. [1]",
+      "No group has been named, and no ransomware group had claimed the GlobeTopper attack when Help Net Security reported it. [4]",
+      "Argos: confidence is moderate that the sector is being deliberately targeted, because two companies say so in their own words and one of them in a market disclosure. Confidence is low that one operator is behind it, and the AI element rests on victims' own descriptions with no independent technical report."
+     ]
+    },
+    {
+     "h": "Conflicting accounts",
+     "p": [
+      "Start of the Retain24 incident: Finanstid dates the disruption to 1 December, while Norway Desk says the company was hacked at the end of that week. [9][10]",
+      "Givex: a French summary says Shift4 described a malicious access attempt on 24 November, but the status page entries for the 4 December outage speak of maintenance and security-related access controls and do not describe an attack. [11][12]",
+      "Tillo: it paused sales of several brands in late November and early December citing high error rates without a cause, while Cyberattaque.org's meeting notes say two of its group platforms were compromised and rebuilt. [5][12]",
+      "Tillo's suspension of Apple Gift Card sales from 1 December is attributed by Tillo to Apple revising its business programme, so it should not be counted as an attack. [12]",
+      "UK consumer losses: some online commenters say Marks & Spencer reinstated cards and blamed a system error, which is unverified. [1]",
+      "A figure of more than 2,000 incidents in two weeks, relayed by an unnamed sector executive, does not appear in public industry communications and does not mean 2,000 breached companies. [5]"
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "The sources Argos opened publish no IP addresses, domains, file hashes or detection rules for these incidents. [2][4][7]",
+      "Runa suggests asking whether payouts are checked only when ordered or also at redemption, what an attacker could do with a leaked API key, and whether a compromised account can remove its own IP restriction. [2]",
+      "Argos hunting ideas, to validate against your own logs: order volume per API key outside its normal hours or value bands; new source addresses on partner keys; changes to allow-lists or webhook targets; bursts of balance checks against sequential or recently issued cards; redemptions within minutes of issue from unfamiliar places; and any traffic from pre-production hosts toward production card services."
+     ]
+    },
+    {
+     "h": "Mitigation and what it does not cover",
+     "p": [
+      "GlobeTopper revoked and rotated exposed keys, reissued them with extra restrictions, separated public-facing infrastructure from core systems and added monitoring. [4]",
+      "Runa lists scoped and expiring API keys, customer-managed IP allow-lists, checks on new users, checks at both order and fulfilment, and faster cancellation, some of it still rolling out. [2]",
+      "Intersolve is building a new, isolated data environment before restoring service, so that copied card data cannot be misused. [7]",
+      "PayPoint says it will prioritise further investment in cyber security and operational resilience. [3]",
+      "Argos: rotating keys and rebuilding platforms does not recall codes already copied or spent. Ask suppliers in writing which cards issued before their incident will be reissued, and who reimburses a drained balance.",
+      "The Record found shoppers being passed between retailer, benefit scheme and supplier when they tried to recover money. [1]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "PayPoint does not expect a material financial impact from the Love2shop incident. [3]",
+      "GlobeTopper's management put revenue lost during downtime at up to about US$2.5 million, which is separate from the roughly US$70,000 of cards redeemed. [4]",
+      "Banken.nl calls Intersolve the first major cyber incident at a Dutch payment institution holding a central bank licence, and notes that the EU's Digital Operational Resilience Act has applied to payment institutions since 2025, with possible management liability for gross negligence. [6]",
+      "The Dutch data protection authority and police have been notified of the Intersolve case, and the UK ICO is assessing reports on Runa. [1][13]",
+      "Argos: banks, insurers and large employers should check whether their reward, loyalty or hardship-payment programmes run through any of these suppliers. A card processor can be a critical third party even if it was never classed as one."
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "How the attackers entered Intersolve and Retain24 has not been disclosed. [7][9]",
+      "Intersolve has not said how many people or cards are affected or exactly which data fields were taken. [7][8]",
+      "Runa has not said which cards were affected, whether the November incident caused later losses or who will reimburse them. [1]",
+      "Argos: what would change this view is a forensic report or law-enforcement notice linking the cases by tooling or infrastructure; evidence that balances were drained from cards held by a processor that says they are safe; or a named vulnerability in widely used gift card software."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos rates this High: money has been taken at least at one distributor, card data has been copied at a processor with national reach, and the disruption lands in the peak sales weeks. [4][7]",
+      "It is not rated Critical because Intersolve and Retain24 say balances are safe and no source shows large-scale theft. [7][10]",
+      "Status is Developing: Intersolve's retail cards were still down on 10 December. [14]",
+      "Argos outlook for 7 to 30 days, moderate confidence: expect staged restoration in the Netherlands from the week of 14 December at the earliest, more disclosures from distributors and schemes after statements and balances are reconciled, and phishing that uses the outages as a pretext. A further processor shutdown before Christmas would not be surprising."
+     ]
+    }
+   ],
+   "table": {
+    "title": "Reported incidents and their basis",
+    "head": [
+     "Company",
+     "Where",
+     "Reported date",
+     "What is stated",
+     "Basis"
+    ],
+    "rows": [
+     [
+      "GlobeTopper",
+      "US-listed parent",
+      "22 Oct",
+      "API keys obtained; about US$70,000 redeemed [4]",
+      "Company filing as reported"
+     ],
+     [
+      "Runa",
+      "UK",
+      "early Nov",
+      "Encrypted card information accessed [1]",
+      "Partner notice as reported"
+     ],
+     [
+      "Love2shop (PayPoint)",
+      "UK",
+      "early Nov",
+      "Unauthorised access; restored [3]",
+      "Market disclosure"
+     ],
+     [
+      "Retain24 (Awardit)",
+      "Sweden, Norway",
+      "1-6 Dec",
+      "Card information accessed; sales paused [9][10]",
+      "CEO statements to media"
+     ],
+     [
+      "Intersolve",
+      "Netherlands",
+      "2 Dec",
+      "Card data copied; platform offline [7]",
+      "Spokesperson"
+     ],
+     [
+      "Givex (Shift4)",
+      "Canada and others",
+      "4 Dec",
+      "Portal outage; cause not stated [11]",
+      "Status page"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Rotate gift card and payout API keys, restrict them by scope and source IP, and alert on changes to those restrictions",
+     "owner": "Application owner with SOC",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Stolen partner credentials",
+     "metric": "No unrestricted or unused keys remain",
+     "src": [
+      2,
+      4
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Monitor order and redemption velocity and add a check at redemption as well as at order",
+     "owner": "Fraud lead",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Rapid cash-out of codes",
+     "metric": "Anomalous redemptions held for review",
+     "src": [
+      2
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Confirm which reward, loyalty and benefit programmes depend on Intersolve, Retain24, Runa, Love2shop, Tillo or Givex, and agree reissue and reimbursement terms",
+     "owner": "Third-party risk",
+     "when": "within 1 week",
+     "invest": "low",
+     "risk": "Customer or employee loss and complaints",
+     "metric": "Written answer from each supplier",
+     "src": [
+      1,
+      7,
+      10
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Warn staff and customers about messages that use the outages as a pretext, and say you will never ask for card numbers or codes",
+     "owner": "Customer communications",
+     "when": "within 72 h",
+     "invest": "low",
+     "risk": "Phishing",
+     "metric": "Notice published",
+     "src": [
+      8,
+      10
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Separate pre-production from production card systems and public-facing hosts from core systems",
+     "owner": "Infrastructure lead",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Lateral movement to live card value",
+     "metric": "No routable path from test to live card services",
+     "src": [
+      4,
+      5
+     ]
+    }
+   ],
+   "assets": "Gift card issuance and processing platforms, partner APIs and keys, reward and employee-benefit programmes, loyalty wallets and prepaid hardship cards.",
+   "gaps": [
+    "Initial access at Intersolve, Retain24 and GlobeTopper is undisclosed",
+    "No published indicators",
+    "No confirmed link between the incidents",
+    "No total of money lost or cards affected",
+    "Several details rest on one trade outlet's account of an industry meeting"
+   ],
+   "related": {
+    "q": "gift card"
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "Consumer gift card balances are vanishing amid a wave of cyberattacks",
+     "pub": "The Record",
+     "date": "11 Dec 2026",
+     "url": "https://therecord.media/runa-britain-gift-card-cyberattacks",
+     "type": "News"
+    },
+    {
+     "n": 2,
+     "title": "AI is now on both sides of payout fraud. Here's how we're responding",
+     "pub": "Runa",
+     "date": "4 Nov 2026",
+     "url": "https://runa.io/blog/ai-payout-fraud",
+     "type": "Vendor statement"
+    },
+    {
+     "n": 3,
+     "title": "Half year results for the six months ended 30 September 2026",
+     "pub": "PayPoint plc (GlobeNewswire)",
+     "date": "19 Nov 2026",
+     "url": "https://www.globenewswire.com/news-release/2026/11/19/3406310/0/en/half-year-results-for-the-six-months-ended-30-september-2026.html",
+     "type": "Market disclosure"
+    },
+    {
+     "n": 4,
+     "title": "GlobeTopper faces up to $2.5 million in lost revenue after hackers steal $70,000 in gift cards",
+     "pub": "Help Net Security",
+     "date": "24 Nov 2026",
+     "url": "https://helpnetsecurity.com/2026/11/24/globetopper-breach-gift-cards/",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "Cartes cadeaux : révélations sur une vague mondiale de cyberattaques",
+     "pub": "Cyberattaque.org",
+     "date": "7 Dec 2026",
+     "url": "https://www.cyberattaque.org/cartes-cadeaux-revelations-exclusives-sur-une-vague-mondiale-de-cyberattaques-dopees-a-lia/",
+     "type": "News"
+    },
+    {
+     "n": 6,
+     "title": "Hack bij betaalinstelling Intersolve zet ook banken op scherp",
+     "pub": "Banken.nl",
+     "date": "8 Dec 2026",
+     "url": "https://www.banken.nl/nieuws/27677/hack-bij-betaalinstelling-intersolve-zet-ook-banken-op-scherp",
+     "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "Kaartgegevens gekopieerd bij Intersolve",
+     "pub": "IO+",
+     "date": "8 Dec 2026",
+     "url": "https://ioplus.nl/nl/posts/kaartgegevens-gekopieerd-bij-intersolve",
+     "type": "News"
+    },
+    {
+     "n": 8,
+     "title": "Gehackt cadeaukaartplatform waarschuwt klanten van wie gegevens zijn gelekt",
+     "pub": "Security.NL",
+     "date": "6 Dec 2026",
+     "url": "https://www.security.nl/posting/964643/Gehackt+cadeaukaartplatform+waarschuwt+klanten+van+wie+gegevens+zijn+gelekt",
+     "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "Gift cards frozen and hotel bookings leaked in a bad week for Christmas shopping",
+     "pub": "Norway Desk",
+     "date": "9 Dec 2026",
+     "url": "https://norwaydesk.com/gift-card-hack-thon-hotels-leak/",
+     "type": "News"
+    },
+    {
+     "n": 10,
+     "title": "IT-attack spärrar presentkort i 130 kedjor",
+     "pub": "Finanstid",
+     "date": "10 Dec 2026",
+     "url": "https://finanstid.se/presentkort-it-attack-retain24-sa-gor-du",
+     "type": "News"
+    },
+    {
+     "n": 11,
+     "title": "Shift4 status: GiveX platform incident updates",
+     "pub": "Shift4",
+     "date": "10 Dec 2026",
+     "url": "https://status.shift4.com/",
+     "type": "Vendor status page"
+    },
+    {
+     "n": 12,
+     "title": "Cartes Fnac Darty bloquées, Adidas et H&M suspendues",
+     "pub": "Sleeping Money",
+     "date": "8 Dec 2026",
+     "url": "https://www.sleepingmoney.com/fr-fr/actualites/black-friday-cartes-cadeaux-suspendues-cyberattaques/",
+     "type": "News"
+    },
+    {
+     "n": 13,
+     "title": "Intersolve gift cards remain unavailable after cyberattack, but customer funds safe",
+     "pub": "NL Times",
+     "date": "5 Dec 2026",
+     "url": "https://nltimes.nl/2026/12/05/intersolve-gift-cards-remain-unavailable-cyberattack-customer-funds-safe",
+     "type": "News"
+    },
+    {
+     "n": 14,
+     "title": "Deel service cadeaukaartenleverancier Intersolve weer beschikbaar",
+     "pub": "Voorburgs Dagblad (ANP)",
+     "date": "10 Dec 2026",
+     "url": "https://voorburgsdagblad.nl/landelijk/deel-service-cadeaukaartenleverancier-intersolve-weer-beschikbaar",
+     "type": "News"
+    }
+   ]
+  },
+  {
+   "id": "libya-russia-benghazi-strike-2026-12",
+   "title": "Libya and Russia: a Ukrainian drone strike in Benghazi harbour pulls both Libyan governments into the war",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Geopolitics",
+   "started": "2026-11-22",
+   "updated": "2026-12-11",
+   "covers": [
+    "alert:pair-LY-RU-2026-12-08"
+   ],
+   "takeaways": [
+    "On 22 November naval drones sank the Russian corvette Merkury in Benghazi port; Ukraine claimed the attack and President Zelensky said seven drones were used. [1][3]",
+    "Both rival Libyan administrations objected, and the UN mission in Libya called for an independent investigation, warning the country must not become a battleground for foreign conflicts. [1][2]",
+    "Russia's Foreign Ministry says the boats were launched from Albania and guided by Ukrainians in western Libya, offering no proof; Albania denies any role. [4][5]",
+    "Argos tone data shows Libya's news-event tone toward Russia falling from 2.0 to -4.8 over 30 days on 419 events; this describes news reporting, not government intent. [99]",
+    "Argos: the practical risk is to ports, shipping and energy assets in the central Mediterranean, where Russian retaliation or a further strike would hit a divided country with no single authority to secure them."
+   ],
+   "timeline": [
+    {
+     "d": "2026-03-04",
+     "t": "LNG tanker lost",
+     "x": "Russia blames Ukrainian naval drones from Libya's coast for the damage to the tanker Arctic Metagaz; Kyiv does not confirm. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-11-22",
+     "t": "Benghazi strike",
+     "x": "The corvette Merkury is hit and capsizes; the cargo ship Angara is damaged. [1][7]",
+     "s": [
+      1,
+      7
+     ]
+    },
+    {
+     "d": "2026-11-22",
+     "t": "UN response",
+     "x": "The UN mission asks for an immediate, independent and transparent investigation. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-11-23",
+     "t": "Ukraine claims it",
+     "x": "Zelensky says seven Ukrainian-made naval drones were used; the Kremlin warns of painful consequences. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-11-24",
+     "t": "Haftar forces vow revenge",
+     "x": "The eastern command mourns two naval servicemen who died of wounds. [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2026-11-27",
+     "t": "Italy objects",
+     "x": "The Italian prime minister's office says the operation violated Libyan sovereignty. [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2026-11-29",
+     "t": "Tripoli recalls envoy",
+     "x": "The internationally recognised government recalls its ambassador to Ukraine for consultations. [3][5]",
+     "s": [
+      3,
+      5
+     ]
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Moscow's accusation",
+     "x": "Russia says it summoned the Libyan and Albanian ambassadors and alleges a launch from Albania. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
+     "d": "2026-12-06",
+     "t": "Kyiv holds its line",
+     "x": "Zelensky says Ukraine will keep responding to Russian warships in neutral waters; a Libyan tribal council demands Ukrainians be expelled. [5]",
+     "s": [
+      5
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "The Merkury, a Russian navy corvette, was struck at the Benghazi naval base in eastern Libya on 22 November, with explosions and fire, and satellite imagery showed it largely capsized. [1]",
+      "Ukraine said the drones also hit the cargo vessel Angara, which Zelensky said carried weapons, and destroyed a Russian Ka-27 helicopter. [1][4]",
+      "Eastern Libyan authorities said the warship had docked to refuel and take supplies under a cooperation arrangement with Russia. [1]",
+      "Russian personnel and two Libyan soldiers were killed, according to a Financial Times report republished by the Irish Times. [3]",
+      "Argos: this is the clearest sign so far that the Russia-Ukraine war is being fought inside the territory of a third state on NATO's southern doorstep, and it explains the sharp turn in how Libya-Russia events are being reported."
+     ]
+    },
+    {
+     "h": "Background: a divided country with two patrons",
+     "p": [
+      "Libya has been split since 2011 between an internationally recognised Government of National Unity in Tripoli and a rival Benghazi administration backed by the parliament and Khalifa Haftar's Libyan National Army. [2]",
+      "Russia has been in eastern Libya since at least 2018 or 2019, first through the Wagner group and now the defence ministry's Africa Corps, and backs Haftar. [3][6]",
+      "Libya serves as a logistics hub for Russian operations further south in Africa. [6]",
+      "Turkey is the main military backer of the western government, and Haftar and his son visited Ankara on 24 November. [3][7]",
+      "Analysts and reporting say Ukraine has had personnel in western Libya under an understanding with the Tripoli government, training its forces. [6][7]",
+      "The Financial Times cites expert estimates of about 200 Ukrainian personnel, concentrated around Misrata; this is not confirmed by Kyiv. [3]",
+      "In September Libya denied a report that it had let Ukraine use a north-western military base to launch drones. [1]"
+     ]
+    },
+    {
+     "h": "Reactions",
+     "p": [
+      "The eastern administration condemned the strike as a violation of sovereignty and asked for an international investigation through the UN. [1]",
+      "The Tripoli government's foreign ministry said the war gives neither side a right to conduct military operations on Libyan territory or waters. [6]",
+      "UNSMIL urged restraint and asked all parties not to publish unverified information while facts were being established. [2]",
+      "Kremlin spokesman Dmitry Peskov called the attacks a very dangerous trend and said the defence ministry would handle the matter. [1]",
+      "Italy summoned Ukraine's military attaché, and the leaders of Italy and Germany jointly warned Ukraine on 30 November against widening the war. [5]",
+      "Turkey's defence minister warned that spreading the war beyond the Black Sea could create new risks. [5]",
+      "Haftar's general command demanded explanations from Kyiv and Tirana after the Russian accusation. [5]"
+     ]
+    },
+    {
+     "h": "Competing accounts and attribution",
+     "p": [
+      "Ukraine's claim of responsibility is explicit and reported by several outlets, so who ordered the strike is not in serious doubt. [1][3][4]",
+      "How it was done is disputed: Ukraine's security service says the drones were launched from a mother ship, while Russia says they were launched from the Albanian coast and guided on the final leg by Ukrainians in western Libya working with NATO contingents. [3][4]",
+      "Russia gave no evidence for its version, and Albania's prime minister said his country played no part. [4]",
+      "Whether European governments knew of the operation in advance is also disputed; Zelensky told Italy's prime minister it was not coordinated with European partners. [3]",
+      "Estimates of Russia's footprint differ: one source gives roughly 900 to 3,000 personnel and four main airbases, another speaks of six airbases, and a third cites a deployment of up to 1,800 in 2024. [3][6][7]",
+      "Reports that Moscow turned back two Mediterranean supply convoys after the strike appear in an opinion analysis relaying other media and are single-source here. [7]"
+     ]
+    },
+    {
+     "h": "Why this reaches beyond Libya",
+     "p": [
+      "Italy's state energy company Eni has major operations in western Libya. [3]",
+      "Analysts quoted by the Financial Times say Prime Minister Dbeibah's control beyond Tripoli is limited. [3]",
+      "A Libyan tribal council has demanded that all Ukrainians leave the country, showing the issue has entered domestic politics. [5]",
+      "Maritime Executive reports a Financial Times analysis that Moscow's claims may be meant to intimidate NATO members and prompt Europe to restrain Kyiv. [4]",
+      "Argos: financial-services and infrastructure readers should treat this as a political-risk and war-risk insurance matter: cargo and energy exposure through Libyan and nearby ports, sanctions screening of vessels, and the chance of cyber or influence activity linked to Russian anger at the Libyan, Albanian or Italian governments. No source reports such cyber activity yet."
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "No independent investigation has reported, and the UN has only offered to assist one. [2]",
+      "Where the drones started and who guided them remains unproven. [1][4]",
+      "Whether Russia will retaliate in the Mediterranean is not known; one Western diplomat told the Financial Times Moscow was trying to find the Ukrainian mother ship. [3]",
+      "Argos: the view would change with physical evidence on the launch point, a Russian military response, a Tripoli decision to expel or openly host Ukrainian personnel, or Haftar restricting or expanding Russian basing."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos rates this High: a warship was sunk and people were killed in a civilian-adjacent port, and a nuclear-armed state has publicly accused two third countries of enabling it. [1][3][4]",
+      "Status is Developing, with Ukraine saying it will continue such operations. [5]",
+      "Argos outlook for 7 to 30 days, moderate confidence: more diplomatic pressure on Tripoli and Kyiv, tighter security around Russian shipping off Libya, and no direct Russian military strike on western Libya. Confidence in that last point is low to moderate, because it would take only one further incident to change the calculation."
+     ]
+    }
+   ],
+   "table": {
+    "title": "Competing positions",
+    "head": [
+     "Party",
+     "Position",
+     "Source"
+    ],
+    "rows": [
+     [
+      "Ukraine",
+      "Claims the strike; will continue in neutral waters",
+      "[1][5]"
+     ],
+     [
+      "Eastern Libya",
+      "Sovereignty violated; wants UN-backed inquiry",
+      "[1]"
+     ],
+     [
+      "Tripoli government",
+      "No right to fight on Libyan territory; recalled ambassador",
+      "[6][3]"
+     ],
+     [
+      "Russia",
+      "Launched from Albania, guided from western Libya (no evidence given)",
+      "[4]"
+     ],
+     [
+      "Albania",
+      "Played no part",
+      "[4]"
+     ],
+     [
+      "UN mission",
+      "Independent investigation and restraint",
+      "[2]"
+     ]
+    ]
+   },
+   "assets": "Cargo, tanker and energy exposure through Libyan and central Mediterranean ports; staff and contractors in Libya; war-risk and political-risk insurance.",
+   "gaps": [
+    "Launch point of the drones",
+    "Casualty total",
+    "Size and role of the Ukrainian presence",
+    "Any Russian military response"
+   ],
+   "related": {
+    "q": "Libya"
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "Ukraine claims drone strikes on Russian ships off Libya: What do we know?",
+     "pub": "Al Jazeera",
+     "date": "23 Nov 2026",
+     "url": "https://www.aljazeera.com/news/2026/11/23/russian-ships-hit-by-drones-off-libya-coast-what-do-we-know",
+     "type": "News"
+    },
+    {
+     "n": 2,
+     "title": "Libya: UN mission urges probe into Benghazi port attacks",
+     "pub": "UN News",
+     "date": "23 Nov 2026",
+     "url": "https://news.un.org/en/story/2026/11/1168857",
+     "type": "UN statement"
+    },
+    {
+     "n": 3,
+     "title": "Ukraine's covert campaign against Russia in Libya raises stakes for Europe",
+     "pub": "The Irish Times (Financial Times)",
+     "date": "2 Dec 2026",
+     "url": "https://www.irishtimes.com/world/europe/2026/12/02/ukraines-covert-campaign-against-russia-in-libya-raises-stakes-for-europe/",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "Russia asserts Ukraine launched drone attack on Libyan port from Albania",
+     "pub": "The Maritime Executive",
+     "date": "3 Dec 2026",
+     "url": "https://maritime-executive.com/article/russia-asserts-ukraine-launched-drone-attack-on-libyan-port-from-albania",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "A Libyan tribal council wants every Ukrainian gone",
+     "pub": "Euromaidan Press",
+     "date": "7 Dec 2026",
+     "url": "https://euromaidanpress.com/2026/12/07/a-libyan-tribal-council-wants-every-ukrainian-gone-at-least-the-eighth-pushback-in-13-days-yet-kyiv-vows-to-keep-hitting-russian-warships-in-neutral-waters/",
+     "type": "News"
+    },
+    {
+     "n": 6,
+     "title": "Is Libya becoming a new front in the Russia-Ukraine war?",
+     "pub": "The New Arab",
+     "date": "25 Nov 2026",
+     "url": "https://www.newarab.com/analysis/libya-becoming-new-front-russia-ukraine-war",
+     "type": "Analysis"
+    },
+    {
+     "n": 7,
+     "title": "Moscow's predicament in Libya",
+     "pub": "The Saratoga Foundation",
+     "date": "3 Dec 2026",
+     "url": "https://www.saratoga-foundation.org/p/moscows-predicament-in-libya",
+     "type": "Opinion analysis"
+    },
+    {
+     "n": 99,
+     "title": "Argos Data Lab / alerts",
+     "pub": "Argos Sentinel",
+     "date": "10 Dec 2026",
+     "url": "alerts.html",
+     "type": "Argos data"
+    }
+   ]
+  },
+  {
+   "id": "uk-china-stun-weapon-row-2026-12",
+   "title": "Britain and China: a stun-weapon row at embassy sites runs alongside new defence and security talks",
+   "status": "Developing",
+   "severity": "Medium",
+   "topic": "Geopolitics",
+   "started": "2026-05-16",
+   "updated": "2026-12-11",
+   "covers": [
+    "alert:pair-GB-CN-2026-12-08"
+   ],
+   "takeaways": [
+    "Britain summoned China's ambassador on 1 December over suspected electroshock weapons held by embassy personnel at two London sites; police inquiries closed after China declined to cooperate on immunity grounds. [1][2][3]",
+    "China rejects the account, says the incidents were intrusions and harassment by protesters, and calls the British demands unreasonable. [3][4]",
+    "On 11 December the two countries held a defence dialogue in China and Britain's national security adviser met China's foreign minister. [5]",
+    "Argos tone data shows UK news-event tone toward China falling from 1.8 to -2.0 over 30 days on 599 events; this describes reporting, not policy. [99]",
+    "Argos: the row is real but contained. Firms should not read it as a break in relations, and should keep their China-linked espionage defences where they were."
+   ],
+   "timeline": [
+    {
+     "d": "2025-11-18",
+     "t": "MI5 espionage alert",
+     "x": "Parliament is warned of Chinese intelligence approaches through headhunter profiles; China denies it. [8]",
+     "s": [
+      8
+     ]
+    },
+    {
+     "d": "2026-05-16",
+     "t": "First incident",
+     "x": "Suspected stun devices seen at the Royal Mint Court site of the planned new embassy. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-07-03",
+     "t": "Second incident",
+     "x": "A further incident at the existing embassy on Portland Place. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Ambassador summoned",
+     "x": "The Foreign Secretary tells MPs the conduct was unacceptable; those involved cannot return as diplomats. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Beijing pushes back",
+     "x": "Foreign ministry spokesperson Mao Ning rejects the British demands. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Talks in China",
+     "x": "Defence dialogue held; Wang Yi meets Jonathan Powell. [5][6]",
+     "s": [
+      5,
+      6
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "The Metropolitan Police investigated two incidents involving suspected electroshock weapons, which are illegal in Britain, at Chinese diplomatic sites in London. [1]",
+      "The incidents were on 16 May at Royal Mint Court and 3 July at the Portland Place embassy. [3]",
+      "Police reviewed video and witness accounts and asked China to surrender the devices, make one person available for interview and identify another; China refused and both cases were closed, though they can be reopened. [3]",
+      "Because the devices were never examined, what they were is not forensically confirmed. [3]",
+      "The Foreign Office also told Parliament in writing that it has told Chinese missions not to possess equipment prohibited under British firearms law. [3]",
+      "Foreign Secretary Ed Miliband told the Commons the incident was completely unacceptable and that those involved who had left could not return. [1][2]",
+      "Argos: the issue matters beyond diplomacy because it concerns the safety of protesters, including exiles, and the control a foreign mission asserts around its premises just as a much larger embassy has been approved."
+     ]
+    },
+    {
+     "h": "Background: the new embassy and the security debate",
+     "p": [
+      "The government approved China's planning application for a large embassy at Royal Mint Court after a process that began in 2018. [7]",
+      "Ministers said the intelligence agencies judged the mitigations proportionate while noting that no embassy risk can be fully eliminated, and that China agreed to consolidate seven London sites into one. [7]",
+      "Residents lost a High Court challenge to the approval in July. [2]",
+      "In the same statement the government said China poses threats including cyber attacks, foreign interference, espionage and transnational repression of Hong Kongers. [7]",
+      "It cited sanctions imposed in December 2025 on two China-based companies over cyber attacks. [7]",
+      "In November 2025 MI5 warned Parliament that Chinese intelligence was approaching targets through recruiter profiles on LinkedIn, which China called a self-staged charade. [8]"
+     ]
+    },
+    {
+     "h": "Positions on each side",
+     "p": [
+      "A government spokesperson said a Foreign Office minister called in the ambassador after police closed the case and expects assurances that no illegal devices are held on any site. [2]",
+      "Shadow foreign secretary Tom Tugendhat asked why Chinese diplomats had not been expelled. [1][2]",
+      "Miliband described the government's approach to China as challenge and co-operation. [2]",
+      "Mao Ning said the matter was in essence lawbreakers intruding into and harassing Chinese premises, and urged Britain to protect its diplomatic missions. [4]"
+     ]
+    },
+    {
+     "h": "Competing accounts",
+     "p": [
+      "The British account is that diplomatic personnel brandished prohibited weapons at protesters; China calls the accusations groundless. [1][3]",
+      "China says there was unauthorised entry at the proposed embassy site and disruption at the existing one; the sources opened do not settle what preceded each incident. [3][4]",
+      "Argos: the two accounts are not mutually exclusive. Protesters may have entered where they should not and guards may still have carried equipment that is unlawful in Britain; only the second point is what the summons was about, and it remains an allegation because no device was examined."
+     ]
+    },
+    {
+     "h": "Engagement continues",
+     "p": [
+      "China's defence ministry said the two sides agreed on 11 December to strengthen strategic communication and expand cooperation. [5][6]",
+      "Wang Yi told Jonathan Powell that China was willing to maintain high-level engagement and deepen practical cooperation, according to a Chinese summary. [5]",
+      "Reuters reports that Premier Li Qiang is expected to visit Britain in January. [5]",
+      "The talks follow a November visit to Britain by Defence Minister Dong Jun, described as the first by a Chinese defence minister in 26 years. [6]",
+      "The account of the defence talks comes from China's side; the sources opened carry no British readout. [5][6]"
+     ]
+    },
+    {
+     "h": "Impact for financial-services and critical-infrastructure readers",
+     "p": [
+      "The embassy site is near the Tower of London, and the government says it has made the cable network there more resilient. [2][7]",
+      "Argos: warmer official contact does not reduce the espionage risk the government itself describes. Banks and infrastructure operators should keep checks on unsolicited recruiter approaches to staff, review exposure to sanctioned China-linked cyber contractors, and make sure travel and device rules for China remain current ahead of any business delegations around a January visit."
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "It is not known what devices were carried, since China did not hand them over. [3]",
+      "No British readout of the 11 December talks was found. [5]",
+      "Argos: the picture would change if police reopened a case, Britain expelled diplomats, China took a reciprocal step against British staff, or the January visit were cancelled."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos rates this Medium: it is a serious diplomatic and public-safety dispute, with no sanctions, expulsions or economic measures reported. [1][2]",
+      "Status is Developing while both governments hold their positions. [3][4]",
+      "Argos reading of the tone fall: the measure covers 30 days that include the 1 December summons and the exchange that followed, so it is likely driven by this row, though Argos has not checked the underlying event records one by one. [99]",
+      "Argos outlook for 7 to 30 days, moderate to high confidence: no expulsions or trade measures, continued preparation for the January visit, and renewed argument in Parliament if there are further incidents at the embassy sites."
+     ]
+    }
+   ],
+   "assets": "Staff travelling to China; recruitment-channel exposure; property and communications near Royal Mint Court.",
+   "gaps": [
+    "Nature of the devices",
+    "British account of the 11 December talks",
+    "Whether any further police action is possible"
+   ],
+   "related": {
+    "q": "China"
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "Britain summons China's ambassador over alleged use of stun weapon by embassy guards during protests",
+     "pub": "The Washington Times (Associated Press)",
+     "date": "1 Dec 2026",
+     "url": "https://www.washingtontimes.com/news/2026/dec/1/britain-summons-chinas-ambassador-alleged-use-stun-weapon-embassy/",
+     "type": "News"
+    },
+    {
+     "n": 2,
+     "title": "Chinese ambassador summoned over protesters 'threatened with stun weapons' at London embassy",
+     "pub": "AOL UK",
+     "date": "1 Dec 2026",
+     "url": "https://www.aol.co.uk/articles/chinese-ambassador-summoned-over-protesters-135744000.html",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "UK bars two Chinese diplomats from returning after alleged threats against London protesters",
+     "pub": "ChinaScope",
+     "date": "3 Dec 2026",
+     "url": "https://chinascope.org/archives/41727",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "China rejects UK summons over London embassy incident",
+     "pub": "GSM News",
+     "date": "2 Dec 2026",
+     "url": "https://gsmglobalnews.com/article/d20261202-gap0212-ukembassy1.html",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "China, Britain agree to expand military cooperation",
+     "pub": "Reuters (via Yahoo News)",
+     "date": "11 Dec 2026",
+     "url": "https://www.yahoo.com/news/articles/china-britain-agree-expand-military-071130452.html",
+     "type": "News (wire)"
+    },
+    {
+     "n": 6,
+     "title": "China, UK agree to strengthen military ties",
+     "pub": "SANA",
+     "date": "11 Dec 2026",
+     "url": "https://sana.sy/en/international/2367333/",
+     "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "Oral statement: Chinese Embassy",
+     "pub": "UK Parliament (government statement)",
+     "date": "early 2026",
+     "url": "https://commonsbusiness.parliament.uk/Document/101579/Pdf?subType=Standard",
+     "type": "Government statement"
+    },
+    {
+     "n": 8,
+     "title": "Britain's MI5 warns lawmakers over Chinese spies posing as 'headhunters'",
+     "pub": "Al Jazeera",
+     "date": "18 Nov 2025",
+     "url": "https://www.aljazeera.com/news/2025/11/18/britains-mi5-warns-lawmakers-over-chinese-spies-posing-as-headhunters",
+     "type": "News"
+    },
+    {
+     "n": 99,
+     "title": "Argos Data Lab / alerts",
+     "pub": "Argos Sentinel",
+     "date": "10 Dec 2026",
+     "url": "alerts.html",
+     "type": "Argos data"
+    }
+   ]
+  },
+  {
+   "id": "poland-ukraine-upa-rift-2026-12",
+   "title": "Poland and Ukraine: a wartime-memory rift outlasts its diplomatic peak as Polish public support slides",
+   "status": "Developing",
+   "severity": "Medium",
+   "topic": "Geopolitics",
+   "started": "2026-05-29",
+   "updated": "2026-12-11",
+   "covers": [
+    "alert:pair-PL-UA-2026-12-08"
+   ],
+   "takeaways": [
+    "A crisis began in May when President Zelensky named a military unit after the Ukrainian Insurgent Army (UPA), which led massacres of about 100,000 Polish civilians in 1943-1945; Poland's president later stripped him of the country's highest honour. [1][2]",
+    "A poll published on 10 December puts Polish support for Ukraine in the war at 55%, down 16 points since April 2025. [1]",
+    "Foreign Minister Radosław Sikorski said in late November he hoped the sharpest phase was subsiding, while warning of radicals and Russian propaganda. [3]",
+    "Argos tone data shows Poland's news-event tone toward Ukraine falling from -0.8 to -4.2 over 30 days on 691 events; this describes how news reports events, not government intent. [99]",
+    "Argos: for organisations in either country the live risk is hostile influence activity and hostility toward Ukrainian staff and customers, more than a break in security cooperation."
+   ],
+   "timeline": [
+    {
+     "d": "2026-05-29",
+     "t": "Unit naming",
+     "x": "Zelensky names a unit after the heroes of the UPA, starting the diplomatic crisis. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-06-19",
+     "t": "Honour withdrawn",
+     "x": "President Nawrocki strips Zelensky of the Order of the White Eagle; Ukrainian officials return Polish honours. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-06-23",
+     "t": "Conference snub",
+     "x": "Zelensky cancels attendance at the Ukraine Recovery Conference in Gdańsk. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-07",
+     "t": "Ukrainian plan",
+     "x": "Poland welcomes a five-point Ukrainian plan for resolving the dispute. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-10",
+     "t": "Lviv decision",
+     "x": "Lviv region declares 2027 a year honouring the UPA and Roman Shukhevych; Poland condemns it. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-11-13",
+     "t": "Warsaw graffiti",
+     "x": "Pro-UPA graffiti and stickers appear on monuments on 13 and 14 November. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-11-23",
+     "t": "Air incursions and a NATO idea",
+     "x": "Russian missiles and drones enter Polish airspace on 23 and 24 November; Warsaw raises intercepting missiles over Ukraine. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Charges",
+     "x": "Six people are charged over the graffiti. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Message to Beijing",
+     "x": "Prime Minister Tusk says he carried a message from Zelensky to Xi Jinping on nuclear threats. [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Poll",
+     "x": "Support for Ukraine in the war measured at 55%. [1]",
+     "s": [
+      1
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "Poland was one of Ukraine's closest allies after the 2022 invasion, providing large humanitarian, military and diplomatic support, but the relationship has soured this year. [1]",
+      "The trigger was a Ukrainian military unit name honouring the UPA, which in Ukraine is remembered mainly for fighting Soviet rule and in Poland for wartime massacres of civilians. [2]",
+      "Argos: the dispute matters because Poland is Ukraine's neighbour and a main route for support, so political friction there carries more weight than the same argument elsewhere."
+     ]
+    },
+    {
+     "h": "Background and earlier friction",
+     "p": [
+      "Disputes over Ukrainian agricultural exports, including a Polish grain ban and Ukrainian legal action, had already strained ties in 2023. [1]",
+      "Prime Minister Donald Tusk called the clash between the two presidents a strategic mistake that would cost both sides. [2]",
+      "Nawrocki is aligned with the right-wing opposition and was not invited to the government-run recovery conference in Gdańsk. [2]"
+     ]
+    },
+    {
+     "h": "Public opinion: the numbers",
+     "p": [
+      "The More in Common poll, run by Pollster in November and published by Rzeczpospolita, found 55% support for Ukraine, against 61% in December 2025 and 71% in March 2025. [1]",
+      "It found 12% siding with Russia or both equally, 23% supporting neither and 11% with no view. [1]",
+      "Support was 46% among Law and Justice voters, 41% among Konfederacja voters and 17% among supporters of the Confederation of the Polish Crown. [1]",
+      "Some 64% said rising antipathy toward Ukrainians serves Russia's interests. [1]",
+      "A separate CBOS survey in August found 46% viewing Polish-Ukrainian relations negatively and only 12% positively, compared with 3% negative and 64% positive in mid-2023. [1]",
+      "A study reported on 7 December said half of Ukrainians in Poland had faced hostility because of their nationality. [1]"
+     ]
+    },
+    {
+     "h": "Russian activity and attribution",
+     "p": [
+      "Police detained six people over the monument vandalism and say they acted for Russian intelligence. [3]",
+      "Ukraine's military intelligence and its Warsaw embassy had warned in November of Russian provocations meant to strain relations. [3]",
+      "Sikorski said Russia spends heavily on propaganda and that political entrepreneurs in both countries exploit historical disputes. [3]",
+      "Argos: confidence is moderate that Russian services paid for the graffiti, since it rests on a police statement not yet tested in court. It does not follow that Russia caused the underlying dispute, which began with decisions taken in Kyiv and Warsaw."
+     ]
+    },
+    {
+     "h": "What still works",
+     "p": [
+      "Sikorski praised his working relationship with Foreign Minister Andrii Sybiha through the hardest moments. [3]",
+      "Warsaw has argued that shooting down Russian missiles over Ukraine at Kyiv's request could count as self-defence, and raised the idea with NATO ambassadors, with discussions preliminary and no decision. [4]",
+      "Poland also plans a restricted air zone along its eastern border, targeted for late December or early January. [4]",
+      "Tusk said he conveyed Zelensky's message on nuclear risk to China's president during a December visit. [5]",
+      "Argos: government-to-government security cooperation appears intact even while public sentiment and presidential relations are poor."
+     ]
+    },
+    {
+     "h": "Impact for readers",
+     "p": [
+      "Argos: banks, utilities and employers with Polish operations should expect disinformation themed on history, refugees and war involvement, possible hacktivist activity around commemorative dates, and workplace tension affecting Ukrainian staff. None of the sources reports a cyber campaign tied to this dispute.",
+      "Argos: communications teams should verify claims of attacks or provocations before responding, given the police account of paid vandalism."
+     ]
+    },
+    {
+     "h": "Conflicting accounts and what is not known",
+     "p": [
+      "Sikorski's view that the crisis is easing sits uneasily with a December poll showing support still falling; the two measure different things, diplomacy and public mood. [1][3]",
+      "The poll report gives April 2025 as the baseline for the 16-point fall but lists the 71% reading under March 2025. [1]",
+      "The outcome of the six prosecutions is not known. [1]",
+      "Whether Lviv region's 2027 commemoration will go ahead in its announced form, and how Warsaw would respond, is not settled in the sources opened. [1]",
+      "Argos: the view would change with a Ukrainian reversal on the unit name or commemorations, a Polish restriction on transit or support, or court evidence on Russian direction."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos rates this Medium: the political damage is significant but no source reports a cut to military transit or support. [1][3]",
+      "Status is Developing. [1]",
+      "Argos outlook for 7 to 30 days, moderate confidence: the formal relationship holds, public friction continues, and the approach of the 2027 UPA commemorative year is the most likely source of a new flare-up."
+     ]
+    }
+   ],
+   "table": {
+    "title": "Polish support for Ukraine in the war (More in Common polling)",
+    "head": [
+     "When",
+     "Support",
+     "Source"
+    ],
+    "rows": [
+     [
+      "March 2025",
+      "71%",
+      "[1]"
+     ],
+     [
+      "December 2025",
+      "61%",
+      "[1]"
+     ],
+     [
+      "November 2026",
+      "55%",
+      "[1]"
+     ]
+    ]
+   },
+   "assets": "Operations, staff and customers in Poland and Ukraine; brand and communications exposure to disinformation.",
+   "gaps": [
+    "No primary government statements opened",
+    "Court outcome of the vandalism case",
+    "Effect on Ukrainian workers in Poland not quantified"
+   ],
+   "related": {
+    "q": "Poland"
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "Support for Ukraine in war with Russia falls to 55% in Poland",
+     "pub": "Notes from Poland",
+     "date": "10 Dec 2026",
+     "url": "https://notesfrompoland.com/2026/12/10/support-for-ukraine-in-war-with-russia-falls-to-55-in-poland/",
+     "type": "News"
+    },
+    {
+     "n": 2,
+     "title": "Zelensky set to skip Ukraine Recovery Conference in Poland amid diplomatic dispute",
+     "pub": "Notes from Poland",
+     "date": "23 Jun 2026",
+     "url": "https://notesfrompoland.com/2026/06/23/zelensky-set-to-skip-ukraine-recovery-conference-in-poland-amid-diplomatic-dispute/",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Sikorski says Poland-Ukraine crisis is easing",
+     "pub": "Kyiv Post",
+     "date": "28 Nov 2026",
+     "url": "https://www.kyivpost.com/post/91471",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "Poland plans no-fly zone near Ukraine border, asks NATO to intercept Russian missiles over Ukraine",
+     "pub": "The Kyiv Independent",
+     "date": "25 Nov 2026",
+     "url": "https://kyivindependent.com/ukraine-war-latest-poland-plans-no-fly-zone-near-ukraine-border-asks-nato-to-intercept-russian-missiles-over-ukraine/",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "Tusk delivers message from Zelenskyy to Xi Jinping",
+     "pub": "The New Voice of Ukraine",
+     "date": "9 Dec 2026",
+     "url": "https://english.nv.ua/nation/tusk-delivers-message-from-zelenskyy-to-xi-jinping-50666370.html",
+     "type": "News"
+    },
+    {
+     "n": 99,
+     "title": "Argos Data Lab / alerts",
+     "pub": "Argos Sentinel",
+     "date": "10 Dec 2026",
+     "url": "alerts.html",
+     "type": "Argos data"
+    }
+   ]
+  },
+  {
    "id": "cryptomus-enigmoss-sanctions-rebrand-2026-12",
    "title": "Cryptomus after UK sanctions: payment software that can swap domains and brands on its own, according to Krebs",
    "status": "Developing",
@@ -26025,12 +27300,13 @@
    "severity": "High",
    "topic": "Web servers",
    "started": "2026-12-09",
-   "updated": "2026-12-10",
+   "updated": "2026-12-11",
    "takeaways": [
     "CVE-2026-137827 can corrupt memory, crash a server process and possibly run code on Apache 2.4.17 to 2.4.71. [1][2]",
     "It applies only where HTTP/2 is on and the server does reverse DNS lookups of clients, for example through Require host or HostnameLookups On. [1][2]",
     "Version 2.4.72 also fixes certificate and authentication checks that are not limited to HTTP/2 lookups. [1]",
-    "No exploitation or public exploit had been reported. [2][4]"
+    "No attacks on the December flaw had been reported; one aggregator links to public proof-of-concept repositories, while two outlets reported no public exploit. [2][7][8]",
+    "The separate November HTTP/2 flaw, CVE-2026-119618, was reported by Singapore's cyber agency as actively exploited, so servers still below 2.4.71 or an equivalent backport are the more urgent case. [10][11]"
    ],
    "frameworks": [
     {
@@ -26047,6 +27323,23 @@
     }
    ],
    "timeline": [
+    {
+     "d": "2026-11-11",
+     "t": "Earlier critical HTTP/2 flaw fixed",
+     "x": "Apache 2.4.71 fixed CVE-2026-119618. [9][10]",
+     "s": [
+      9,
+      10
+     ]
+    },
+    {
+     "d": "2026-11-16",
+     "t": "Singapore reports exploitation of the November flaw",
+     "x": "The Cyber Security Agency's wording is that it is reportedly being exploited; the date of the alert is single-source here. [11]",
+     "s": [
+      11
+     ]
+    },
     {
      "d": "2026-11-24",
      "t": "Flaw reported to Apache",
@@ -26079,6 +27372,36 @@
      "s": [
       3
      ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "CVE record published and Debian fixes shipped",
+     "x": "Debian 12 and 13 packages released. [5][6]",
+     "s": [
+      5,
+      6
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Red Hat Enterprise Linux 8 advisory listed",
+     "x": "RHSA-2026:113680, single-source through an aggregator. [7]",
+     "s": [
+      7
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Story expanded by Argos",
+     "x": "Added distribution status, exposure checks, mitigation traps found in lab testing, the November flaw and conflicting accounts; Debian 13 status updated to fixed. [5][6][7][9][10][11]",
+     "s": [
+      5,
+      6,
+      7,
+      9,
+      10,
+      11
+     ]
     }
    ],
    "sections": [
@@ -26087,6 +27410,7 @@
      "p": [
       "The Apache HTTP Server project released version 2.4.72 on 9 December with fixes for 14 vulnerabilities: one rated critical, four important, four moderate and five low. [1]",
       "CERT-FR's advisory lists the risks as including remote code execution, privilege escalation, security bypass and remote denial of service. [3]",
+      "This was the second critical flaw disclosed in the server's HTTP/2 code in four weeks, after CVE-2026-119618 in November. [2]",
       "Argos view: Apache is widely embedded in appliances, hosting platforms and vendor products, so the work is finding every copy rather than patching the obvious web servers."
      ]
     },
@@ -26096,7 +27420,10 @@
       "mod_http2 handles each HTTP/2 stream on a secondary connection copied from the main one, and the copy keeps pointers to the same client address objects. [4]",
       "A reverse DNS lookup writes the host name into that shared object; the memory pool behind it is not safe for concurrent use, so parallel lookups can corrupt it. [4]",
       "The project describes the outcome as heap corruption and a crashed child process, possibly leading to remote code execution. [1][4]",
-      "The fix gives each secondary connection its own copy of the address data. [4]"
+      "The fix gives each secondary connection its own copy of the address data. [4]",
+      "The trigger is concurrency: several HTTP/2 requests from one client reaching a resource that needs the client's host name. [5]",
+      "The affected range starts at 2.4.17 and therefore spans more than a decade of releases. [2]",
+      "Red Hat's preliminary CVSS 3.1 score is 9.8, and it reports that code execution was shown only in a lab with address space layout randomisation disabled and prior knowledge of memory addresses, while the crash reproduces reliably. [5]"
      ]
     },
     {
@@ -26106,7 +27433,10 @@
       "HTTP/2 is off by default and HostnameLookups ships as Off, but a Require host access rule triggers lookups regardless of that setting. [2]",
       "HTTP/1.1-only servers, and setups where a proxy ends HTTP/2 and speaks HTTP/1.1 to Apache, are described as not exposed. [4]",
       "Standalone mod_http2 releases from GitHub are also affected, and no fixed standalone release is named. [2]",
-      "No source gives a count of exposed servers. [2][4]"
+      "Netcraft's November survey counted about 2.66 million web-facing computers running Apache, 16.77% of those measured; how many run an affected version in an exposed configuration is unknown. [2]",
+      "Other lookup triggers are hostname-based Allow from and Deny from rules; two guides also list UseCanonicalName DNS, one as a trigger and one only as a setting to review. [5][6]",
+      "In ComputingForGeeks' lab, stock Rocky Linux 10 and AlmaLinux 9 installs offered only HTTP/1.1 even with mod_http2 loaded, while a Debian 12 host with HTTP/2 and a Require host rule in an intranet location block was exposed. [5]",
+      "HTTP/2 over cleartext (h2c) on port 80 can expose a server even where its TLS sites do not offer HTTP/2, and the protocol setting is per virtual host, so each site name needs testing. [5]"
      ]
     },
     {
@@ -26116,15 +27446,30 @@
       "CVE-2026-121991 (important) can let a client certificate be accepted without verification where SSLVerifyClient is set per directory, bypassing certificate-based access control. [1]",
       "CVE-2026-106165 allows a race to bypass a per-location client certificate requirement on HTTP/2, and CVE-2026-128881 can probabilistically bypass Basic or Digest authentication where authentication caching is used. [1]",
       "CVE-2026-138782 and CVE-2026-141404 let remote clients crash server processes through HTTP/2. [1]",
-      "An earlier critical mod_http2 flaw, CVE-2026-119618, was fixed on 11 November. [2]"
+      "An earlier critical mod_http2 flaw, CVE-2026-119618, was fixed on 11 November. [2]",
+      "CVE-2026-135118 is an LDAP authorisation error that needs two specific settings together, CVE-2026-140065 lets a certificate chain longer than the configured depth through, and CVE-2026-130902 lets a local user delete files when htcacheclean runs as root. [1]",
+      "CVE-2026-136280 is a use-after-free in the event worker model and does not involve HTTP/2. [1]"
+     ]
+    },
+    {
+     "h": "The November flaw that is still in play",
+     "p": [
+      "CVE-2026-119618 is a race condition in mod_http2 affecting Apache 2.4.55 to 2.4.70, fixed in 2.4.71; unlike the December flaw it needs only HTTP/2, not host name lookups. [10][11]",
+      "Singapore's Cyber Security Agency warned that it was reportedly being actively exploited and that a proof of concept was public. [11]",
+      "Accounts differ on how far that goes: F5 Labs saw no major exploit activity on 16 November, Red Sift's write-up reports no confirmed in-the-wild attacks, and the flaw was not in CISA's Known Exploited Vulnerabilities catalogue as of 20 November. [9][10]",
+      "Red Hat scored it 9.8 and CISA 8.1; Red Hat rates RHEL 9 and 10 as Important because their module design makes exploitation harder, and says RHEL 8 is not affected. [9][10]",
+      "Standalone mod_h2 releases from GitHub have no fixed release for it; ThreatDefence reports the project was archived on 9 June at version 2.0.42, while Red Sift notes conflicting reports about a 2.0.43. [9][10]",
+      "Argos view: a server that never received the November update carries both problems, and the November one has the stronger exploitation signal."
      ]
     },
     {
      "h": "Attack chain",
      "p": [
       "For CVE-2026-137827 the path is: find an HTTP/2 server, request a resource guarded by a host-name rule, open many parallel streams, and corrupt memory (T1190). [1][4]",
-      "No working exploit for code execution has been published. [2][4]",
-      "Argos view: reliably turning a race condition into code execution is harder than crashing a process, so denial of service is the nearer risk."
+      "The first observable outcome of a failed or partial attempt is likely to be a crashed child process (T1499.004, Argos mapping). [6]",
+      "If code execution were achieved, it would run in the web server's context, which is why sources advise looking for shells and unusual processes owned by the web server account. [6]",
+      "Reporting on public code conflicts: SecurityOnline and The Hacker News found no public exploit, while OffSeq links to public proof-of-concept repositories without confirming that they work. [2][7][8]",
+      "Argos view: reliably turning a race condition into code execution is harder than crashing a process, so denial of service is the nearer risk. Argos did not open or test any exploit code."
      ]
     },
     {
@@ -26132,41 +27477,67 @@
      "p": [
       "Check the version with httpd -v or apache2 -v, the module with apachectl -M, and search the configuration for Protocols, HostnameLookups and Require host. [4]",
       "No indicators of compromise are published, and a successful attack may leave no access log entry. [4]",
-      "Watch error logs, core dumps and kernel messages for child process crashes, and access logs for bursts of HTTP/2 requests to host-restricted paths; neither proves exploitation. [4]"
+      "Watch error logs, core dumps and kernel messages for child process crashes, and access logs for bursts of HTTP/2 requests to host-restricted paths; neither proves exploitation. [4]",
+      "On Debian and Ubuntu, list loaded modules with apache2ctl -M; on Red Hat family systems use httpd -M. Search the loaded configuration, .htaccess files and control-panel include directories, and use apache2ctl -t -D DUMP_INCLUDES to see which files are loaded. [5]",
+      "Confirm what is negotiated with curl and the --http2 option for each site name, and probe cleartext listeners with --http2-prior-knowledge. [5]",
+      "Basic text searches miss some Allow from forms, such as values beginning with a dot or a digit before a host name, so read every Allow and Deny line. [5]",
+      "Look for segfault or exit signal entries in Apache error logs, journalctl and dmesg; a cluster of crashes tied to HTTP/2 traffic from one address deserves investigation. [6]",
+      "Check for shells or odd processes owned by the web server user, unexpected outbound connections from Apache and recently changed scripts in the web root. [6]",
+      "For the November flaw, one hunting guide advises reviewing logs back to 9 November, when the fix was committed publicly, and watching for AH00051 and AH00052 crash messages and new persistence under the web server account. [10]"
      ]
     },
     {
      "h": "Mitigation, and what it does not cover",
      "p": [
       "Upgrade to 2.4.72; the project's page lists no workaround. [1]",
-      "Distributions may backport fixes without changing the version number, so check the package advisory. [4]",
-      "As an interim step one researcher suggests setting Protocols http/1.1, or keeping HTTP/2 and replacing Require host with Require ip. [4]",
-      "Turning off HTTP/2 does not fix the issues outside it, and removing a host rule also removes an access control, so put an equivalent rule in place first. [2]",
-      "Debian 12 had a fixed package while Debian 13 was still listed as vulnerable when reported. [2]"
+      "Debian has fixed packages: 2.4.72-1~deb13u1 (DSA-6699-1) and 2.4.72-1~deb12u1 (DLA-4978-1). An earlier report that Debian 13 was still vulnerable has been overtaken. [2][5][6]",
+      "As of 10 December, Ubuntu listed the flaw as needing evaluation and Red Hat family releases had no fix in the lab's package channels; a Red Hat Enterprise Linux 8 advisory was listed on 11 December. [5][6][7]",
+      "Because distributions backport fixes, compare the package release and its changelog, not the upstream version number. [5]",
+      "A recent mod_http2 update is not proof of a fix: the latest Rocky and AlmaLinux changelogs in the lab named a different, earlier CVE. [5]",
+      "The recommended interim step is to remove the lookup and keep HTTP/2: replace Require host with Require ip, set HostnameLookups Off and resolve names later with logresolve. [5]",
+      "Disabling HTTP/2 has a trap on Debian and Ubuntu: adding Protocols http/1.1 alone left HTTP/2 on offer in the lab because the module's own configuration kept its line; a2dismod http2 followed by a full restart worked. [5]",
+      "These workarounds address the critical lookup path only. They do not fix the certificate, authentication or non-HTTP/2 flaws, and removing a host rule removes an access control unless an equivalent replaces it. [1][2]"
      ]
     },
     {
      "h": "Business and regulatory impact",
      "p": [
-      "Argos view: banks and utilities that use client certificates on Apache for partner or administrative access should treat the certificate-check flaws as access control weaknesses, not just availability bugs. Record which internet-facing and partner-facing instances are affected and ask appliance vendors when they will ship the update."
+      "Argos view: banks and utilities that use client certificates on Apache for partner or administrative access should treat the certificate-check flaws as access control weaknesses, not just availability bugs. Record which internet-facing and partner-facing instances are affected and ask appliance vendors when they will ship the update.",
+      "Argos view: intranet and partner paths protected by host name are the likely trigger in enterprises, because that style of rule persists in older configurations. Operators of payment, customer and operational portals should be able to show which instances were checked, what was changed and when the vendor package was applied. No source reports a regulatory deadline tied to this flaw, and it was not in the Known Exploited Vulnerabilities catalogue when checked. [5][6]"
      ]
     },
     {
      "h": "What is not known and what would change the assessment",
      "p": [
-      "The project had not published a CVSS score for the critical flaw when one source checked. [4]",
-      "Exploit code, observed attacks or a KEV listing would raise this to Critical."
+      "Whether any public proof of concept achieves code execution against a default hardened system is not established. [5][7]",
+      "Fix dates for Ubuntu and Red Hat Enterprise Linux 9 and 10 were not published in the sources opened. [5][6]",
+      "How many internet servers combine HTTP/2 with client host name lookups is unknown. [2]",
+      "Severity labels are inconsistent across trackers: the project rates the flaw critical and Red Hat scores it 9.8, while SecurityOnline's summary counts differ from its own body text. [1][5][8]",
+      "Argos view: a working exploit against hardened builds, observed attacks or a KEV listing would raise this to Critical."
      ]
     },
     {
      "h": "Argos assessment and outlook",
      "p": [
-      "High: the vendor rates the flaw critical, but it needs a non-default combination and no attack is known. Confidence is high on versions and conditions.",
-      "Outlook for 7 to 30 days: expect distribution and appliance updates, and likely proof-of-concept crash code. This is judgement."
+      "Argos assessment: High. The vendor rates the flaw critical, but it needs a non-default combination, code execution has been shown only under weakened memory protections, and no attack is known. Confidence is high on versions and conditions and moderate on exploitability.",
+      "Argos outlook for 7 to 30 days: remaining distribution and appliance updates should arrive, and crash-only exploit code is likely to circulate if it is not already doing so. Priority order is unpatched November exposure, then hosts with both conditions, then certificate-based access gateways, then the rest. This is judgement."
      ]
     }
    ],
    "actions": [
+    {
+     "priority": "P1",
+     "a": "Confirm every HTTP/2 server has the November fix for CVE-2026-119618, and hunt for crashes on any that did not",
+     "owner": "Server lead",
+     "when": "within 24 h",
+     "invest": "hours",
+     "risk": "Remote code execution reported as exploited",
+     "metric": "No HTTP/2 server below the November fix",
+     "src": [
+      10,
+      11
+     ]
+    },
     {
      "priority": "P1",
      "a": "Inventory Apache instances with HTTP/2 and Require host or HostnameLookups On; upgrade them first",
@@ -26207,8 +27578,10 @@
    ],
    "assets": "Apache HTTP Server 2.4.x front ends, reverse proxies, client-certificate gateways and appliances embedding Apache.",
    "gaps": [
-    "No exposure count. [2]",
-    "No indicators published. [4]"
+    "No count of servers in the exposed configuration. [2]",
+    "No indicators of compromise published. [4][6]",
+    "No vendor fix date found for Ubuntu or RHEL 9 and 10. [5][6]",
+    "The Apache project page was read only for the 2.4.72 entries; the Singapore agency alert itself was not opened, so its wording is cited through news reporting. [1][11]"
    ],
    "sources": [
     {
@@ -26242,11 +27615,137 @@
      "date": "9 Dec 2026",
      "url": "https://blog.ostorlab.co/apache-http-server-http2-rce-cve-2026-137827.html",
      "type": "Research"
+    },
+    {
+     "n": 5,
+     "title": "Apache CVE-2026-137827: Check and Patch mod_http2",
+     "pub": "ComputingForGeeks",
+     "date": "10 Dec 2026",
+     "url": "https://computingforgeeks.com/apache-cve-2026-137827/",
+     "type": "Research (lab test)"
+    },
+    {
+     "n": 6,
+     "title": "Apache HTTP/2 Vulnerability (CVE-2026-137827): How to Check and Patch",
+     "pub": "SysOpsTechnix",
+     "date": "10 Dec 2026",
+     "url": "https://sysopstechnix.com/apache-http-2-vulnerability/",
+     "type": "Analysis"
+    },
+    {
+     "n": 7,
+     "title": "Red Hat Security Advisory: httpd:2.4 security update (RHSA-2026:113680 listing)",
+     "pub": "OffSeq Threat Radar",
+     "date": "11 Dec 2026",
+     "url": "https://radar.offseq.com/threat/red-hat-security-advisory-httpd24-security-update-ff53cfb371fcc78e",
+     "type": "Advisory aggregator"
+    },
+    {
+     "n": 8,
+     "title": "Apache Dec 2026 Update Fixes 14 Flaws, Including RCE CVE-2026-137827",
+     "pub": "SecurityOnline",
+     "date": "10 Dec 2026",
+     "url": "https://securityonline.info/apache-2-4-72-security-update-cve-2026-137827/",
+     "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "Apache HTTP/2 flaw CVE-2026-119618",
+     "pub": "Red Sift",
+     "date": "Nov 2026",
+     "url": "https://redsift.com/blog/apache-http2-cve-2026-119618",
+     "type": "Research"
+    },
+    {
+     "n": 10,
+     "title": "Apache HTTP Server CVE-2026-119618: patching and hunting",
+     "pub": "ThreatDefence",
+     "date": "21 Nov 2026",
+     "url": "https://threatdefence.com/article/apache-http-server-cve-2026-119618-http2-rce-patching-hunting",
+     "type": "Analysis"
+    },
+    {
+     "n": 11,
+     "title": "CVE-2026-119618 Apache RCE exploited",
+     "pub": "SecurityOnline",
+     "date": "18 Nov 2026",
+     "url": "https://securityonline.info/cve-2026-119618-apache-rce-exploited/",
+     "type": "News"
     }
    ],
    "related": {
     "q": "Apache"
-   }
+   },
+   "table": {
+    "title": "Fix status for CVE-2026-137827 as reported 9 to 11 December 2026",
+    "head": [
+     "Platform",
+     "Fixed build",
+     "Status",
+     "Source"
+    ],
+    "rows": [
+     [
+      "Apache upstream",
+      "2.4.72",
+      "Released 9 Dec",
+      "[1]"
+     ],
+     [
+      "Debian 13",
+      "2.4.72-1~deb13u1",
+      "Fixed, DSA-6699-1",
+      "[5][6]"
+     ],
+     [
+      "Debian 12",
+      "2.4.72-1~deb12u1",
+      "Fixed, DLA-4978-1",
+      "[5][6]"
+     ],
+     [
+      "Ubuntu 24.04 and 26.04",
+      "None on 10 Dec",
+      "Needs evaluation",
+      "[5]"
+     ],
+     [
+      "RHEL 9 and 10",
+      "None on 10 Dec",
+      "Fixes being prepared",
+      "[5][6]"
+     ],
+     [
+      "RHEL 8",
+      "httpd and mod_http2 packages",
+      "RHSA-2026:113680, 11 Dec (single source)",
+      "[7]"
+     ],
+     [
+      "RHEL 7",
+      "Not applicable",
+      "Not affected (single source)",
+      "[6]"
+     ],
+     [
+      "Standalone mod_http2 (GitHub)",
+      "None named",
+      "All releases affected",
+      "[2][6]"
+     ]
+    ]
+   },
+   "detections": [
+    {
+     "lang": "kql",
+     "title": "Shells or download tools started by Apache (Argos query, needs validation)",
+     "code": "DeviceProcessEvents\n| where Timestamp > datetime(2026-11-09)\n| where InitiatingProcessFileName in~ (\"httpd\",\"apache2\")\n| where FileName in~ (\"sh\",\"bash\",\"dash\",\"curl\",\"wget\")",
+     "src": [
+      6,
+      10
+     ]
+    }
+   ]
   },
   {
    "id": "watchguard-december-2026-fireware-wsm",
@@ -38555,6 +40054,14 @@
      ]
     },
     {
+     "d": "2026-06",
+     "t": "Three days becomes the most common gap",
+     "x": "The share of new entries due within three days is 74% in June and 71% to 85% in every month since. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
      "d": "2026-06-10",
      "t": "BOD 26-04 issued",
      "x": "CISA issued the directive; CyberScoop says it was previewed the day before. [1][3]",
@@ -38564,31 +40071,67 @@
      ]
     },
     {
-     "d": "2026-06",
-     "t": "Three days becomes the most common gap",
-     "x": "The share of new entries due within three days is 74% in June and 71% to 85% in every month since. [4]",
+     "d": "2026-08-20",
+     "t": "Cloud Security Alliance review",
+     "x": "Sets out the tiers and the limits of the model. [6]",
      "s": [
-      4
+      6
      ]
     },
     {
      "d": "2026-12-07",
      "t": "180-day window ends",
-     "x": "Argos counts 180 days from 10 June. The sources give the period but not an end date. [1][3]",
+     "x": "Agencies must now meet the remediation timelines in every case; Infosecurity Magazine gives the date as about 7 December. [7][8]",
      "s": [
-      1,
-      3
+      7,
+      8
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Story expanded by Argos",
+     "x": "Added CISA's announcement, the tier structure, forensic triage, criticisms, remediation figures and a monthly table; the 180-day date is now supported by a source. [5][6][7][8][9]",
+     "s": [
+      5,
+      6,
+      7,
+      8,
+      9
      ]
     }
    ],
    "sections": [
+    {
+     "h": "What changed and why it matters",
+     "p": [
+      "CISA issued Binding Operational Directive 26-04 on 10 June 2026 to make federal civilian agencies fix high-risk vulnerabilities quickly and defer lower-risk ones. [5]",
+      "It consolidates and replaces two earlier directives, BOD 19-02 on internet-accessible systems and BOD 22-01, which created the Known Exploited Vulnerabilities catalogue obligation. [5][7][8]",
+      "Agencies are no longer required to prioritise by CVSS score. [6][7]",
+      "CISA's stated reasons include AI helping attackers find and weaponise bugs faster and a volume of disclosed flaws that outpaces blanket patching. [7]",
+      "Argos view: the practical effect is that a deadline now depends on where your copy of the product sits, not only on the flaw, so a catalogue due date is a floor to check against your own exposure rather than a complete answer."
+     ]
+    },
+    {
+     "h": "How a deadline is decided",
+     "p": [
+      "Four things are weighed for each vulnerability on each asset: whether the asset is publicly exposed, whether the flaw is in the catalogue, whether exploitation can be automated, and whether it gives partial or total control. [5][6][8]",
+      "CISA supplies catalogue, automation and impact data for most CVEs, while agencies have to determine exposure themselves. [6]",
+      "The shortest window is three days, and in the most serious cases agencies must also run a forensic check for signs that an attacker got in before the fix. [6][7]",
+      "Other combinations get 14 or 60 days, and flaws meeting none of the criteria can wait for the next scheduled system upgrade. [6]",
+      "The Cloud Security Alliance describes some three-day cases without the forensic requirement, which may explain why summaries differ on what qualifies for three days. [6]",
+      "Remediation is defined broadly: patching, mitigating, isolating or removing the software can all count, and removing public exposure can satisfy a deadline. [6][9]",
+      "Agencies also had to update procedures, tag agency-managed and publicly exposed assets, keep CISA's scanning access and attest to exposed addresses and domain names every quarter. [5]",
+      "Phasing was staged, with decisions based on CVE and catalogue data within 60 days and the full timelines within 180 days. [8]"
+     ]
+    },
     {
      "h": "What the data shows",
      "p": [
       "Every KEV entry has an added date and a due date. Argos subtracted one from the other for each entry in the catalog copy dated 10 December 2026. [4]",
       "The share of entries due within three days was 0% in December 2025, 74% in June 2026, and 71% to 85% in each month from July to November. December so far is 73% on 15 entries. [4]",
       "Volume rose at the same time. Monthly additions ranged from 17 to 31 between December 2025 and August 2026, then reached 43, 36 and 44 from September to November. 2025 averaged 20 a month. [4]",
-      "The catalog has 341 additions in 2026 so far, against 245 in all of 2025 and 186 in 2024. [4]"
+      "The catalog has 341 additions in 2026 so far, against 245 in all of 2025 and 186 in 2024. [4]",
+      "Argos view: the three-day share did not drop after the 180-day phase-in ended on 7 December, but eleven of fifteen entries is too few to read as a trend. [4][7]"
      ]
     },
     {
@@ -38596,21 +40139,61 @@
      "p": [
       "Leading explanation (inferred): BOD 26-04 replaced fixed schedules with risk-based deadlines, and the three-day tier appears in the catalog from about the directive date. [1][2][3]",
       "Rival explanations: CISA may be marking more entries as total-control or automatable flaws, or attackers may be exploiting more flaws. The data cannot separate these. [1][3][4]",
-      "The directive does not explain the higher volume of listings. Argos has no source for why listings rose. [4]"
+      "The directive does not explain the higher volume of listings. Argos has no source for why listings rose. [4]",
+      "A pre-directive analysis at one large agency, cited by a CISA official, suggested about 1% of vulnerabilities would fall in the three-day tier and about 60% could be deferred. [6]",
+      "That figure counts all vulnerabilities on agency assets, so it is not comparable with the 78% of catalogue entries that carry three days. [4][6]"
      ]
     },
     {
      "h": "Who is affected",
      "p": [
       "The directive binds federal civilian agencies. Private firms are not directly covered, but contracts, procurement rules and security programs may carry the same expectation. [2][3]",
-      "Anyone who uses KEV due dates as a patching target now has three days for most new entries, and more entries to handle each month, from more vendors. [4]"
+      "Anyone who uses KEV due dates as a patching target now has three days for most new entries, and more entries to handle each month, from more vendors. [4]",
+      "It covers on-premises, third-party hosted and cloud systems of federal civilian agencies, and excludes certain military and intelligence community systems. [8]",
+      "CISA has told agencies to update contracts so that supporting vendors meet the same obligations. [6]",
+      "Acting CISA director Nick Andersen urged private-sector operators to follow the approach. [7]"
+     ]
+    },
+    {
+     "h": "Can the deadlines be met",
+     "p": [
+      "The Cloud Security Alliance, citing Verizon's 2026 breach report as covered by others, says 26% of catalogue vulnerabilities were fully remediated in 2025, down from 38%, with a median of 43 days. [6]",
+      "Tod Beardsley of runZero, who formerly ran the catalogue programme, doubts a three-day cadence is achievable across more than 100 agencies with current tooling and staff, while Patrick Garrity of VulnCheck sees the shift as consistent with good practice. [6]",
+      "A Suzu Labs executive questioned whether agencies will carry out real risk assessments given CISA budget and workforce cuts, and recommended adding exploit prediction scores and local context. [7]",
+      "Reported limits of the model are that exposure status drifts, vulnerability chaining is not explicitly counted and compensating controls can fail without triggering a new assessment. [6]",
+      "CISA's guidance, as summarised by the alliance, concedes that exploitation data is incomplete, that some flaws have no vendor patch and that three days will be very hard in some cases. [6]",
+      "Exposure knowledge is the main dependency: the same CVE can carry very different deadlines depending on whether the asset faces the internet. [9]"
+     ]
+    },
+    {
+     "h": "What patching alone does not cover",
+     "p": [
+      "A patched system can still hold an attacker's web shell or planted credential, which is the reason for the forensic step. [6]",
+      "The alliance gives Ivanti Sentry CVE-2026-10520 as an example, citing a report that 19 exposed vulnerable instances remained after the three-day deadline and two were already backdoored. [6]",
+      "No single attack chain or set of indicators applies to this story, because it concerns a remediation policy rather than one intrusion. [5]"
+     ]
+    },
+    {
+     "h": "What this means for finance and critical infrastructure",
+     "p": [
+      "The directive does not bind private companies, so for most banks and utilities the catalogue date is a benchmark rather than a legal deadline. [6][8]",
+      "Argos view: auditors, customers and insurers are likely to ask how long internet-facing catalogue items stay open. A defensible policy states a target in days for exposed assets, a compromise check for flaws that give total control, and a named person who accepts misses. No source opened reports a financial regulator adopting the three-day figure."
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "CISA's directive page could not be retrieved for this update, so the tier details come from CISA's announcement and secondary summaries. [5][6]",
+      "No compliance figures for federal agencies since the 7 December phase-in were found. [6][7]",
+      "How CISA chooses the date on an individual catalogue entry, when exposure differs between agencies, is not explained in the sources opened. [4][6]"
      ]
     },
     {
      "h": "Argos assessment",
      "p": [
       "Confidence: high on the counts, medium on the cause. KEV is raw CISA records, so a collection gap is unlikely to explain the change. [4]",
-      "What would prove us wrong: monthly additions back near 25 for two straight months, or the three-day share below 50% for two straight months. Review on 1 February 2027."
+      "What would prove us wrong: monthly additions back near 25 for two straight months, or the three-day share below 50% for two straight months. Review on 1 February 2027.",
+      "Argos outlook for 7 to 30 days: expect three days to stay the most common gap and holiday change freezes to make it harder to meet. This is judgement, with medium confidence."
      ]
     }
    ],
@@ -38641,6 +40224,19 @@
       2,
       3
      ]
+    },
+    {
+     "priority": "P2",
+     "a": "For exposed systems with a catalogue flaw that gives total control, check for compromise before closing the patch ticket",
+     "owner": "Incident response lead",
+     "when": "within 30 days to adopt",
+     "invest": "medium",
+     "risk": "Attacker persistence survives patching",
+     "metric": "Share of such tickets with a recorded compromise check",
+     "src": [
+      6,
+      7
+     ]
     }
    ],
    "iocs": [],
@@ -38651,8 +40247,8 @@
     "Sources differ on what qualifies for three days: total system control (Tenable) or meeting all four risk criteria (CyberScoop). [1][3]",
     "Three-day entries existed before the directive (25 of 88 from March to 9 June), so the change is a jump in share, not a clean switch. [4]",
     "The cause of the higher volume of listings is unknown. [4]",
-    "The publication dates of the Tenable and SC Media pages were not shown in the copies opened. [1][2]",
-    "Zero-days on Project Zero's list are the exception to the three-day pattern: 2 of 9 added since 10 June got three days, against 161 of 199 others. See the story \"CISA lists Project Zero's zero-days within days of the patch, then gives agencies longer to fix them\"."
+    "Zero-days on Project Zero's list are the exception to the three-day pattern: 2 of 9 added since 10 June got three days, against 161 of 199 others. See the story \"CISA lists Project Zero's zero-days within days of the patch, then gives agencies longer to fix them\".",
+    "The Tenable, SC Media and CyberScoop pages showed no publication date in the copies opened. [1][2][3]"
    ],
    "sources": [
     {
@@ -38686,9 +40282,138 @@
      "date": "11 Dec 2026",
      "url": "datalab.html",
      "type": "Argos data"
+    },
+    {
+     "n": 5,
+     "title": "CISA issues BOD 26-04: Prioritizing Security Updates Based on Risk",
+     "pub": "CISA (bulletin)",
+     "date": "10 Jun 2026",
+     "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/41b445a",
+     "type": "Government announcement"
+    },
+    {
+     "n": 6,
+     "title": "CISA's BOD 26-04: A Risk-Based Reset of Patch Rules",
+     "pub": "Cloud Security Alliance",
+     "date": "20 Aug 2026",
+     "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-cisa-bod-26-04-risk-based-vulnerability-re/",
+     "type": "Research"
+    },
+    {
+     "n": 7,
+     "title": "CISA Orders Agencies to Patch by Risk, Not Severity",
+     "pub": "Infosecurity Magazine",
+     "date": "Jun 2026",
+     "url": "https://www.infosecurity-magazine.com/news/cisa-orders-agencies-to-patch-by",
+     "type": "News"
+    },
+    {
+     "n": 8,
+     "title": "CISA tells govt agencies to patch critical exploited flaws in 3 days",
+     "pub": "BleepingComputer",
+     "date": "11 Jun 2026",
+     "url": "https://bleepingcomputer.com/news/security/cisa-tells-govt-agencies-to-patch-critical-exploited-flaws-in-3-days",
+     "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "How to Meet a 3-Day Remediation SLA and Comply with CISA BOD 26-04",
+     "pub": "Qualys",
+     "date": "9 Jul 2026",
+     "url": "https://blog.qualys.com/product-tech/2026/07/09/cisa-bod-26-04-3-day-remediation-sla",
+     "type": "Vendor research"
     }
    ],
-   "families": []
+   "families": [],
+   "table": {
+    "title": "CISA catalogue additions by month and days allowed (Argos count, catalogue copy of 10 December 2026) [4]",
+    "head": [
+     "Month",
+     "Added",
+     "3 days or less",
+     "Over 3 days"
+    ],
+    "rows": [
+     [
+      "Dec 2025",
+      "20",
+      "0",
+      "20"
+     ],
+     [
+      "Jan 2026",
+      "17",
+      "2",
+      "15"
+     ],
+     [
+      "Feb 2026",
+      "28",
+      "6",
+      "22"
+     ],
+     [
+      "Mar 2026",
+      "26",
+      "5",
+      "21"
+     ],
+     [
+      "Apr 2026",
+      "31",
+      "8",
+      "23"
+     ],
+     [
+      "May 2026",
+      "21",
+      "7",
+      "14"
+     ],
+     [
+      "Jun 2026",
+      "23",
+      "17",
+      "6"
+     ],
+     [
+      "Jul 2026",
+      "26",
+      "22",
+      "4"
+     ],
+     [
+      "Aug 2026",
+      "31",
+      "22",
+      "9"
+     ],
+     [
+      "Sep 2026",
+      "43",
+      "34",
+      "9"
+     ],
+     [
+      "Oct 2026",
+      "36",
+      "29",
+      "7"
+     ],
+     [
+      "Nov 2026",
+      "44",
+      "33",
+      "11"
+     ],
+     [
+      "Dec 2026 (to 10th)",
+      "15",
+      "11",
+      "4"
+     ]
+    ]
+   }
   },
   {
    "id": "ransomware-batch-postings-2026-12",

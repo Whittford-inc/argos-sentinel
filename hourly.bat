@@ -10,6 +10,7 @@ rem Hourly job: refresh every feed and page, scan for secrets, then publish to G
  echo === fold Llama tags into the site
  python build_llm_tags.py
 python build_labels_feed.py
+python build_labels_all.py
 python build_radar.py
 python build_otx.py
 python build_poc.py

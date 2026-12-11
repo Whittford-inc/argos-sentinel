@@ -497,3 +497,5 @@ window.addEventListener("resize",function(){if(innerWidth>980){var r=document.ge
 })();
 /* Machine-label tags next to headlines that have a label (see build_labels_feed.py). Loads on every page; does nothing when no headline matches. */
 (function(){try{if(window.__argosLabelsLoaded)return;window.__argosLabelsLoaded=1;var x=document.createElement("script");x.src="labels_chips.js?v=1";x.async=true;document.head.appendChild(x)}catch(e){}})();
+/* News page: every machine-labeled article per country, loaded on demand (see build_labels_all.py, labels_all.js). Only runs on country-news.html. */
+(function(){try{if(window.__argosAllLoaded||!/country-news\.html$/i.test(location.pathname))return;window.__argosAllLoaded=1;var x=document.createElement("script");x.src="labels_all.js?v=1";x.async=true;document.head.appendChild(x)}catch(e){}})();
