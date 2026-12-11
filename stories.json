@@ -2618,7 +2618,9 @@
         "The UK sanctioned Cryptomus on 8 October 2026; its owner Xeltox is listed with Cryptomus and Heleket among its names. [2][4]",
         "Krebs on Security reports the operation is moving to a new name, Enigmoss, and that new software kits query a fallback domain for a signed replacement payment domain and swap the checkout brand. Single source. [1]",
         "Canada's FINTRAC imposed a C$176,960,190 penalty on Xeltox in October 2025; the company has appealed. [1][3]",
-        "Argos: for compliance teams, brand and domain screening alone will not keep up; screen the software dependencies and the fallback domain too, and confirm with your own tracing before acting."
+        "Argos: for compliance teams, brand and domain screening alone will not keep up; screen the software dependencies and the fallback domain too, and confirm with your own tracing before acting.",
+        "The UK's own sanctions notice (8 October 2026) lists Xeltox Enterprises Ltd, ID RUS3755, with Certa Payments, Cryptomus and Heleket as names; the stated grounds are its ownership of Cryptomus and activities continued via Heleket. [5]",
+        "TRM Labs assessed in April 2026, with high confidence, that Cryptomus and Heleket are operationally linked. The link from Heleket to Enigmoss rests on separate evidence from Krebs and is single-source. [6][1]"
       ],
       "frameworks": [
         {
@@ -2636,11 +2638,51 @@
       ],
       "timeline": [
         {
+          "d": "2025-01",
+          "t": "Heleket launches",
+          "x": "TRM sees Garantex send the first large transactions into the new service. [6]",
+          "s": [
+            6
+          ]
+        },
+        {
+          "d": "2025-02",
+          "t": "Cryptomus introduces mandatory identity checks",
+          "x": "TRM says on-chain volume fell from US$153 million in January to US$86 million in March 2025 while Heleket grew. [6]",
+          "s": [
+            6
+          ]
+        },
+        {
+          "d": "2025-07-17",
+          "t": "FINTRAC proposes the penalty",
+          "x": "Xeltox then made representations before the director confirmed it. [3]",
+          "s": [
+            3
+          ]
+        },
+        {
           "d": "2025-10-16",
           "t": "FINTRAC penalty confirmed",
           "x": "C$176,960,190 against Xeltox; published 22 October. [3]",
           "s": [
             3
+          ]
+        },
+        {
+          "d": "2026-04-20",
+          "t": "TRM Labs links Cryptomus and Heleket",
+          "x": "High-confidence assessment of operational links, with on-chain and off-chain evidence. [6]",
+          "s": [
+            6
+          ]
+        },
+        {
+          "d": "2026-08",
+          "t": "Xeltox files its appeal book",
+          "x": "About 2,000 pages in Canada's Federal Court; it argues it only licenses the platform from a Panama company. Single source. [1]",
+          "s": [
+            1
           ]
         },
         {
@@ -2650,6 +2692,14 @@
           "s": [
             2,
             4
+          ]
+        },
+        {
+          "d": "2026-10-08",
+          "t": "Sanctions notice names the owner's aliases",
+          "x": "Notice lists 38 additions; entry RUS3755 carries Certa Payments, Cryptomus and Heleket as name variations. [5]",
+          "s": [
+            5
           ]
         },
         {
@@ -2683,6 +2733,17 @@
           "s": [
             1
           ]
+        },
+        {
+          "d": "2026-12-11",
+          "t": "Argos review of the story",
+          "x": "Added the UK notice, TRM analysis and Chainalysis caveats; the Enigmoss mechanism is still single-source. [1][4][5][6]",
+          "s": [
+            1,
+            4,
+            5,
+            6
+          ]
         }
       ],
       "sections": [
@@ -2702,7 +2763,28 @@
             "FINTRAC found 2,593 violations across six categories, including 1,068 failures to report suspicious transactions in July 2024 and breaches of a ministerial directive on Iran. [3]",
             "Xeltox appealed to Canada's Federal Court, arguing that it only licenses the platform from a Panama company and is not functionally the same entity. [1][3]",
             "TRM Labs, cited by Krebs, counted more than US$7 billion in transactions since 2022. [1][2]",
-            "Chainalysis says Cryptomus and Heleket received funds from more than 15,000 illicit actors and that illicit counterparties exceeded 900 in a single month in late 2025. [4]"
+            "Chainalysis says Cryptomus and Heleket received funds from more than 15,000 illicit actors and that illicit counterparties exceeded 900 in a single month in late 2025. [4]",
+            "TRM dates Heleket's launch to January 2025 and says it claims to operate mainly in the EU; Cryptomus introduced mandatory identity checks in February 2025. [6]",
+            "TRM's on-chain evidence is that Garantex, a sanctioned Russian exchange, sent Heleket its first large transactions in January 2025 and was also a liquidity source for Cryptomus, and that Heleket's volume rose as Cryptomus volume fell after the identity checks. TRM says it cannot quantify how many Heleket users came from Cryptomus. [6]",
+            "TRM's off-chain evidence includes the same privacy-focused registrar, near-identical branding and phrasing, the same 0.4% payment processing fee, and a March 2025 forum post saying Cryptomus credentials could log in to Heleket. Both are described by TRM as pointing to common control. [6]",
+            "TRM reports that 0.6% of Heleket's incoming volume in 2025 was illicit, almost five times the average for payment providers in its data, and that sanctions-related entities made up 60% of Heleket's illicit inflows, mainly from Garantex. [6]",
+            "TRM also counted more than 75,000 transactions between Cryptomus and Iranian exchanges, including more than 50,000 with Nobitex. [6]",
+            "Chainalysis adds that funds from the US$1.4 billion Bybit theft attributed to Lazarus Group reached both services indirectly, and that together they received more illicit funds than all tracked mixers combined. [4]",
+            "Chainalysis cautions that its jump in distinct illicit counterparties may partly reflect retroactive counting once an entity is designated, and that the 900 figure is for one month while 15,000 is cumulative. [4]",
+            "A separate crypto outlet, citing TRM, says Cryptomus received more than US$204 million from Garantex before that exchange was sanctioned. Single source. [7]"
+          ]
+        },
+        {
+          "h": "The UK designation in detail",
+          "p": [
+            "On 8 October 2026 the Foreign, Commonwealth and Development Office updated the UK Sanctions List with 38 additions and 2 variations under the Russia regime. [5]",
+            "Entry RUS3755 is Xeltox Enterprises Ltd, with Certa Payments Ltd, Cryptomus and Heleket listed as name variations; it carries a Canada Revenue Agency business number, a British Columbia registration number and a Vancouver address, and lists cryptomus.com and heleket.com as websites. [5]",
+            "The stated grounds are reasonable suspicion that the company obtains a benefit from or supports the Government of Russia by carrying on business in the financial services sector, specifically through its ownership of Cryptomus and activities linked to and continued via Heleket. [5]",
+            "The measures listed are an asset freeze, and prohibitions on trust services, internet services and correspondent banking or payment processing, plus director disqualification. [5]",
+            "Enigmoss and the newer domains do not appear among the names or websites of that entry as read for this story. [5]",
+            "Other entries in the same notice include TokenSpot CJSC (RUS3758), Tsunami Payments LLC (RUS3763) and OJSC Processing KG (RUS3756, website vexpay.net); the notice does not state a link between them and Cryptomus. [5]",
+            "Accounts differ on that link: one outlet says the designations draw on an April 2026 assessment that found operational connections among Cryptomus, Heleket and TokenSpot, and Chainalysis places TokenSpot in the same package with TRM findings of US$950 million in transfers to Grinex, Garantex and the A7 network. [7][4]",
+            "Counting also differs: the notice says 38 additions, a sanctions-monitoring service breaks them into 23 entities, 3 individuals and 12 tankers, while Chainalysis and another outlet call them 38 entities. [5][8][4][7]"
           ]
         },
         {
@@ -2712,7 +2794,12 @@
             "Four software kits for an Enigmoss API appeared on GitHub with file names matching Heleket's. [1]",
             "Within 48 hours of the .com hold, versions on GitHub, Packagist, npm and PyPI added a fallback domain, tavrion.org, which merchant servers would query automatically for a signed replacement payment domain. [1]",
             "At least two merchants have moved from Heleket to Enigmoss. [1]",
-            "Argos: a signed, remotely supplied payment domain means whoever holds the signing key can redirect where merchants send customers to pay. That is a supply-chain risk to the merchants themselves, separate from the sanctions question. Argos did not open or test the packages."
+            "Argos: a signed, remotely supplied payment domain means whoever holds the signing key can redirect where merchants send customers to pay. That is a supply-chain risk to the merchants themselves, separate from the sanctions question. Argos did not open or test the packages.",
+            "Krebs says the new domains were registered through Global Domain Group LLC and also include amlkey.com, flagaml.com, tokenaml.com, zlatopay.com and zlatocard.com; most resolve to 70.34.245.42, a Florida ISP address that DomainTools maps to a server in Poland. [1]",
+            "The fallback domain tavrion.org is parked at HQClouds, a Russian-language hosting reseller where the other new payment domains also sit. [1]",
+            "Certificate transparency logs show documentation portals for rootpeek.com and cryptomire.com that Krebs says are copied verbatim from heleket.hk, in the same five languages and on Moscow time (UTC+3). [1]",
+            "Krebs does not explain how the replacement domain is signed, so the integrity claim is not independently checked. [1]",
+            "ATT&CK note (Argos): the activity is not an intrusion. The closest analogues are Dynamic Resolution (T1568) for the fallback lookup and Acquire Infrastructure: Domains (T1583.001) for the batch registration. Supply-chain techniques such as T1195.001 would apply only if a third party abused the package channel, which no source reports."
           ]
         },
         {
@@ -2728,14 +2815,20 @@
             "The link between Cryptomus and Heleket is stated in the UK designation as reported, while Heleket's support agent denied any affiliation in October. [2][4]",
             "The link from Heleket to Enigmoss rests on Krebs's evidence: matching software file names, copied documentation and merchant migration. [1]",
             "A UK company named Tavrion Ltd exists, but Krebs says any connection to the operation is unclear. [1]",
-            "Argos: confidence is moderate that Enigmoss continues Heleket, and low on who controls the fallback domain. Enigmoss itself is not reported as designated."
+            "Argos: confidence is moderate that Enigmoss continues Heleket, and low on who controls the fallback domain. Enigmoss itself is not reported as designated.",
+            "TRM calls the Cryptomus and Heleket link high confidence and says the evidence strongly suggests common control, but also allows that separation may be by design; it adds that a proven link could undermine Xeltox's claim of no knowledge or control. [6]",
+            "The UK notice itself treats Heleket as a continuation of Cryptomus activity under one legal owner. [5]",
+            "Xeltox's stated defence in Canada is that it only licenses the platform from a Panama company, Padel West S.A. Single source. [1]",
+            "Krebs says Xeltox's lawyers did not respond to requests for comment. [1]"
           ]
         },
         {
           "h": "Indicators and detection",
           "p": [
             "Domains Krebs names: enigmoss.com, rootpeek.com, cryptomire.com, noctapay.com, heleket.hk and the fallback tavrion.org. [1]",
-            "Argos: these are single-source and are for screening and review, not proof of wrongdoing by any visitor. Search dependency manifests for Heleket or Enigmoss packages, and DNS logs of application servers for the domains above."
+            "Argos: these are single-source and are for screening and review, not proof of wrongdoing by any visitor. Search dependency manifests for Heleket or Enigmoss packages, and DNS logs of application servers for the domains above.",
+            "Further domains named by Krebs: amlkey.com, flagaml.com, tokenaml.com, zlatopay.com, zlatocard.com, and the IP address 70.34.245.42 that most of them resolve to. All single-source. [1]",
+            "Argos: shared hosting means an IP block would also catch unrelated sites; use these for review, not automatic blocking."
           ]
         },
         {
@@ -2748,21 +2841,28 @@
         {
           "h": "Business and regulatory impact",
           "p": [
-            "Argos: banks and crypto firms should expect that funds linked to Cryptomus may arrive through brands not on their lists. UK-nexus firms have sanctions exposure; firms elsewhere should check their own regime, since only the UK designation and the Canadian penalty are covered here."
+            "Argos: banks and crypto firms should expect that funds linked to Cryptomus may arrive through brands not on their lists. UK-nexus firms have sanctions exposure; firms elsewhere should check their own regime, since only the UK designation and the Canadian penalty are covered here.",
+            "Argos: because the notice bars correspondent banking and payment processing with the owner, UK-nexus banks and payment firms should treat any link to the listed names as a sanctions-escalation question; FINTRAC separately found failures in suspicious-transaction and Iran-directive reporting at this business. [5][3]",
+            "Argos: the commercial risk for exchanges and payment firms is indirect exposure, because TRM and Chainalysis both describe flows from sanctioned entities and Iranian exchanges. Screening should look for counterparties that sit one or two hops from the named addresses, not only direct dealings. [4][6]"
           ]
         },
         {
           "h": "What is not known and where accounts differ",
           "p": [
             "Unknown: who holds the signing key, how many merchants run the fallback code, whether other governments will act and how the Federal Court appeal ends. [1][3]",
-            "FINTRAC's per-category counts do not add up to its stated total of 2,593, and the page does not say how the total was derived. [3]"
+            "FINTRAC's per-category counts do not add up to its stated total of 2,593, and the page does not say how the total was derived. [3]",
+            "The FINTRAC page lists counts for three violation categories (1,068, 4 and 1,518) that add to 2,590, not the stated total of 2,593, and gives no count for three others; its text also cites 7,557 unreported Iran-related transactions, a number larger than the stated total of violations. [3]",
+            "Also unknown: whether Enigmoss will be designated, who operates the fallback domain, whether the Heleket withdrawal halt was a technical fault, and the real count of merchants on the new kits. [1]",
+            "What would change the assessment: a UK or US listing of Enigmoss, a takedown of the fallback domain, or independent blockchain analysis tying Enigmoss addresses to Cryptomus ones."
           ]
         },
         {
           "h": "Argos assessment and outlook",
           "p": [
             "Severity Medium: a significant evasion capability for a sanctioned service, with the new detail from one outlet and no direct intrusion into victims. Status Developing.",
-            "Outlook, next 7 to 30 days (Argos): takedown of the fallback domain or packages, blockchain-firm analysis of Enigmoss and possible updates to sanctions lists."
+            "Outlook, next 7 to 30 days (Argos): takedown of the fallback domain or packages, blockchain-firm analysis of Enigmoss and possible updates to sanctions lists.",
+            "Confidence: high that the UK treats Heleket as a continuation of Cryptomus [5][6]; moderate that Enigmoss continues Heleket, since it rests on one outlet's code and infrastructure comparison [1]; low on who controls the fallback domain.",
+            "Argos would raise severity to High if Enigmoss were shown processing large volumes after designation or if the signed-domain mechanism were shown to redirect customer payments to third parties."
           ]
         }
       ],
@@ -2802,6 +2902,42 @@
           "value": "heleket.hk",
           "confidence": "single source",
           "source": "Krebs on Security"
+        },
+        {
+          "type": "domain",
+          "value": "amlkey.com",
+          "confidence": "single source; screening use",
+          "source": "Krebs on Security"
+        },
+        {
+          "type": "domain",
+          "value": "flagaml.com",
+          "confidence": "single source; screening use",
+          "source": "Krebs on Security"
+        },
+        {
+          "type": "domain",
+          "value": "tokenaml.com",
+          "confidence": "single source; screening use",
+          "source": "Krebs on Security"
+        },
+        {
+          "type": "domain",
+          "value": "zlatopay.com",
+          "confidence": "single source; screening use",
+          "source": "Krebs on Security"
+        },
+        {
+          "type": "domain",
+          "value": "zlatocard.com",
+          "confidence": "single source; screening use",
+          "source": "Krebs on Security"
+        },
+        {
+          "type": "ip",
+          "value": "70.34.245.42",
+          "confidence": "single source; shared hosting, review only",
+          "source": "Krebs on Security (DomainTools)"
         }
       ],
       "actions": [
@@ -2830,12 +2966,25 @@
           "src": [
             1
           ]
+        },
+        {
+          "priority": "P3",
+          "a": "Watch UK Sanctions List updates and OFSI notices for Enigmoss or further Xeltox names and refresh screening lists",
+          "owner": "Sanctions compliance lead",
+          "when": "weekly for 30 days",
+          "invest": "low",
+          "risk": "Missing a successor brand",
+          "metric": "List changes reviewed and logged",
+          "src": [
+            5
+          ]
         }
       ],
       "assets": "Payment integrations, software dependencies, sanctions screening lists, crypto transaction monitoring.",
       "gaps": [
         "The rebrand and fallback mechanism rest on one outlet. [1]",
-        "The UK sanctions notice and the software packages were not opened."
+        "The software packages were not opened or tested; the UK notice was opened.",
+        "No source confirms who holds the signing key for the fallback domain. [1]"
       ],
       "related": {
         "q": "Cryptomus"
@@ -2872,6 +3021,38 @@
           "date": "Oct 2026",
           "url": "https://www.chainalysis.com/blog/uk-sanctions-cryptomus-heleket-tokenspot/",
           "type": "Research"
+        },
+        {
+          "n": 5,
+          "title": "Sanctions Notice: Russia, 8 October 2026",
+          "pub": "UK FCDO via GOV.UK",
+          "date": "8 Oct 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6ac767c6e8ef5609e7c93369/Sanctions_Notice__Russia__8_October_2026.pdf",
+          "type": "Government"
+        },
+        {
+          "n": 6,
+          "title": "Russia-linked payment processor Cryptomus likely behind launch of parallel service Heleket",
+          "pub": "TRM Labs",
+          "date": "20 Apr 2026",
+          "url": "https://trmlabs.com/resources/blog/russia-linked-payment-processor-cryptomus-likely-behind-launch-of-parallel-service-heleket",
+          "type": "Research"
+        },
+        {
+          "n": 7,
+          "title": "UK sanctions crypto payment processors Cryptomus, Heleket, and exchange TokenSpot",
+          "pub": "Crypto Briefing",
+          "date": "8 Oct 2026",
+          "url": "https://cryptobriefing.com/uk-sanctions-cryptomus-heleket-tokenspot/",
+          "type": "News"
+        },
+        {
+          "n": 8,
+          "title": "Sanctions Monitor, issue 142",
+          "pub": "Youverify",
+          "date": "8 Oct 2026",
+          "url": "https://youverify.co/en/sanctions/2026-10-08",
+          "type": "Compliance vendor"
         }
       ]
     },
@@ -16655,11 +16836,13 @@
       "started": "2026-03-31",
       "updated": "2026-12-11",
       "takeaways": [
-        "Doyensec researchers told Black Hat Europe that the Sibionics GS3 and Sinocare iCan i3 continuous glucose monitors rely on keys hardcoded in app code and sensor firmware. [1][2]",
+        "Doyensec researchers reported that the Sibionics GS3 and Sinocare iCan i3 continuous glucose monitors rely on keys hardcoded in app code and sensor firmware. [1][2]",
         "They could decrypt glucose readings, and on the Sinocare device altered calibration data so that later readings were skewed. [1]",
         "The researchers reported to Sinocare on 31 March and Sibionics on 23 April; neither had released a patch at the time of reporting. [1][2]",
         "No exploitation against patients is reported, and the reporting calls harmful scenarios unlikely. [1]",
-        "No CVE identifiers appear in the coverage opened for this story. [1]"
+        "No CVE identifiers appear in the coverage opened for this story. [1]",
+        "The same talk was listed for Hack.lu on 20 October 2026, and its abstract says the work was a two-month assessment of four sensors; the abstract does not say which finding applies to which product. [5]",
+        "Sibionics says it aims to pair its CGM with insulin pumps for automated insulin delivery, so the dosing-risk scenario is a stated product direction, not a confirmed current link. [6]"
       ],
       "frameworks": [],
       "timeline": [
@@ -16688,12 +16871,11 @@
           ]
         },
         {
-          "d": "2026-12-10",
-          "t": "Public presentation",
-          "x": "The research was presented at Black Hat Europe. [1][2]",
+          "d": "2026-10-20",
+          "t": "Talk listed at Hack.lu",
+          "x": "'Glucose in the Air' scheduled 14:45 to 15:15, with the organiser noting it would not be recorded. [5]",
           "s": [
-            1,
-            2
+            5
           ]
         },
         {
@@ -16703,6 +16885,24 @@
           "s": [
             1
           ]
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Coverage published",
+          "x": "Dark Reading and IT Nerd report the findings; IT Nerd says they were presented at Black Hat Europe that day. [1][2]",
+          "s": [
+            1,
+            2
+          ]
+        },
+        {
+          "d": "2026-12-11",
+          "t": "Argos review of the story",
+          "x": "No vendor statement or patch announcement found in the sources opened; Sibionics's hinted mid-December update remains unconfirmed. [1][2]",
+          "s": [
+            1,
+            2
+          ]
         }
       ],
       "sections": [
@@ -16710,9 +16910,21 @@
           "h": "What happened and why it matters",
           "p": [
             "A continuous glucose monitor is a body-worn sensor that sends readings to a phone app, and people use those readings to make treatment decisions. [1]",
-            "Doyensec examined four products and found the significant weaknesses in the two from Chinese makers, the Sibionics GS3 and Sinocare iCan i3; the Abbott FreeStyle Libre 3 and Dexcom G7 fared considerably better. [1][2]",
-            "A better result is not a statement that the other two are free of flaws; the coverage opened here does not detail their findings. [1]",
-            "Argos view: the issue matters to health providers, insurers and employers with diabetic staff or members, because it concerns the integrity of a value that can drive insulin dosing, not only privacy."
+            "Doyensec examined four products and found the significant weaknesses in the two from Chinese makers, the Sibionics GS3 and Sinocare iCan i3; Dark Reading says the Abbott FreeStyle Libre 3 and Dexcom G7 did considerably better. [1][2]",
+            "A better result is not a statement that the other two are free of flaws; the coverage opened here does not detail their findings. [1][2]",
+            "Argos view: the issue matters to health providers, insurers and employers with diabetic staff or members, because it concerns the integrity of a value that can drive insulin dosing, not only privacy.",
+            "Venue accounts differ: the organiser listing places the talk at Hack.lu on 20 October 2026, while IT Nerd reports it as presented at Black Hat Europe on 10 December; the sources do not say whether the same talk was given twice. [5][2]",
+            "Dark Reading says the Libre 3 and Dexcom G7 came out looking pretty good, whereas IT Nerd reports no findings for them at all; the researchers' abstract names both as targets without results. [1][2][5]"
+          ]
+        },
+        {
+          "h": "How the research was done",
+          "p": [
+            "The authors describe a two-month comparative assessment of four commercial CGM sensors, covering wireless pairing, mobile apps, embedded interfaces and parts of the cloud. [5]",
+            "The method was a threat model across the wireless link, the body-worn sensor, the Android app and selected cloud functions, with Bluetooth Low Energy captures, Android static and dynamic analysis, pairing replay with the researchers' own Bluetooth client and targeted API analysis. [5]",
+            "Cloud testing was limited to accounts, devices and sensors the researchers controlled. [5]",
+            "The listing says nothing about a vendor disclosure process or CVE assignment. [5]",
+            "Argos: the abstract was written before the talk and describes the authors' own findings; nothing opened here is an independent replication."
           ]
         },
         {
@@ -16721,7 +16933,10 @@
             "Both affected makers encrypted the link to their apps but built the same keys into the application and sensor firmware, so the secrecy ends once someone extracts them. [1]",
             "Each new sensor inherits the same key, so replacing a sensor does not restore protection. [1]",
             "The researchers' own talk abstract, written for an earlier conference, describes completing the vendor authentication with their own Bluetooth client, without the user's phone, and recovering RC4 or AES based keys; it does not say which finding applies to which product. [3]",
-            "It also reports management and firmware update interfaces reachable without authentication on some sensors, a cloud account able to reach glucose data outside its scope, and pairing data including location reaching servers with cloud sync switched off; again without naming the product. [3]"
+            "It also reports management and firmware update interfaces reachable without authentication on some sensors, a cloud account able to reach glucose data outside its scope, and pairing data including location reaching servers with cloud sync switched off; again without naming the product. [3]",
+            "Dark Reading explains why the design is weak: a standard Bluetooth Secure Connections pairing would use a new key with each new sensor, which lasts about two weeks, but a hardcoded key means a replacement sensor inherits the same secret. [1]",
+            "The abstract also says management and firmware update interfaces on some sensors were reachable over Bluetooth without authentication, and that even with signed firmware an exposed update path raises downgrade risk. [5]",
+            "Researcher Mohamed Ouad is quoted as saying the vendors set a very low bar for security. [1]"
           ]
         },
         {
@@ -16731,14 +16946,20 @@
             "An attacker would then connect or listen, decrypt readings and, where writes are accepted, change calibration or control values. [1][3]",
             "Altered calibration skews all later readings and could raise a false low-glucose alarm. [1]",
             "The reporting says manipulated values could in theory contribute to a dangerous insulin dose where a pump acts automatically on them, and also calls that unlikely. [1]",
-            "No source opened here shows that either affected sensor is connected to an automated insulin delivery system in any given market. [1]"
+            "No source opened here shows that either affected sensor is connected to an automated insulin delivery system in any given market. [1]",
+            "The researchers say they completed application-level authentication from their own Bluetooth client without the user's phone or consent, enabled notifications, read live and historical readings and, on some devices, sent calibration or control writes. [5]",
+            "Only the calibration manipulation on the Sinocare device, and its effect on all later readings, is described in the coverage opened; it rests on Dark Reading alone. Single source. [1]",
+            "Argos mapping of the described capabilities, not observed in use: Network Sniffing (T1040) for reading traffic and Transmitted Data Manipulation (T1565.002) for calibration writes."
           ]
         },
         {
           "h": "Scope and scale",
           "p": [
             "Both makers sell in Europe. [1][2]",
-            "No count of users or affected firmware versions has been published in the material opened. [1][3]"
+            "No count of users or affected firmware versions has been published in the material opened. [1][3]",
+            "SiBionics unveiled the GS3 at ATTD 2025 and aims to pair its CGM with insulin pumps to create automated insulin delivery systems; the company announced a 2025 partnership with PharmaSens for an all-in-one insulin patch pump. [6]",
+            "The page does not say where the GS3 is sold or whether any pump link exists today. [6]",
+            "The abstract also reports that an authenticated test account could reach glucose data outside its intended scope in the cloud, and that uploads and pairing metadata including location reached backend services with in-app cloud sync disabled; it does not name the product. [5]"
           ]
         },
         {
@@ -16753,7 +16974,9 @@
           "p": [
             "No vendor fix had been released when the research was published. [1][2]",
             "People using these sensors should not change or stop treatment on the strength of this report without talking to their clinician; follow the device instructions and confirm unexpected readings with a blood glucose meter. [1]",
-            "Argos advice for providers: list which patients or programmes use the two models, watch for vendor firmware and app updates, and check whether any updated key design also applies to sensors already in stock. An app update alone may not replace a key built into sensor firmware. [1]"
+            "Argos advice for providers: list which patients or programmes use the two models, watch for vendor firmware and app updates, and check whether any updated key design also applies to sensors already in stock. An app update alone may not replace a key built into sensor firmware. [1]",
+            "Dark Reading says both vendors acknowledged the reports. [1]",
+            "A hardcoded key stored in sensor firmware cannot be fixed by an app update alone, and sensors already worn would keep the key until replaced; this is Argos's inference from the reported design. [1]"
           ]
         },
         {
@@ -16769,7 +16992,9 @@
           "p": [
             "Not known: affected firmware and app versions, per-product mapping of the wider findings, vendor responses, and whether a patch will arrive. [1][3]",
             "Neither vendor commented to Dark Reading. [1]",
-            "What would change this assessment: a regulator notice, CVE assignments, a public proof of concept, or evidence of tampering with a patient's device."
+            "What would change this assessment: a regulator notice, CVE assignments, a public proof of concept, or evidence of tampering with a patient's device.",
+            "Dark Reading says malicious hacking sits at the bottom of the list of reasons a CGM malfunctions and calls the scenarios not likely. [1]",
+            "Not known: whether the cloud authorization and location findings apply to Sibionics, Sinocare or the larger vendors, since the abstract does not map findings to products. [5]"
           ]
         },
         {
@@ -16777,7 +17002,8 @@
           "p": [
             "Severity Medium, status Developing: unpatched integrity flaws in medical sensors, offset by the need for proximity and the absence of any reported abuse. It would rise if a tool were published or an automated dosing link were confirmed. [1][3]",
             "Confidence: moderate; the findings come from one research team, repeated by two outlets, without vendor confirmation. [1][2][3]",
-            "Outlook, next 7 to 30 days: watch for the mid-December Sibionics update and any European or national regulator statement. [1]"
+            "Outlook, next 7 to 30 days: watch for the mid-December Sibionics update and any European or national regulator statement. [1]",
+            "Two outlets repeat the same single research source, so they are not independent confirmation; the organiser listing is the authors' own text. [1][2][5]"
           ]
         }
       ],
@@ -16813,7 +17039,9 @@
       "assets": "Sibionics GS3 and Sinocare iCan i3 sensors, their companion apps, and clinical programmes that rely on them.",
       "gaps": [
         "No CVEs, versions or vendor statements. [1]",
-        "No primary write-up with per-device detail was found; the talk abstract is on a third-party listing. [3]"
+        "No primary write-up with per-device detail was found; the talk abstract is on a third-party listing. [3]",
+        "Which wider finding applies to which product is not stated. [5]",
+        "Whether the GS3 or iCan i3 is connected to any automated insulin delivery system is not stated. [6]"
       ],
       "sources": [
         {
@@ -16847,6 +17075,22 @@
           "date": "Jun 2026",
           "url": "https://vulnerability.circl.lu/vuln/cve-2026-50034",
           "type": "Advisory record"
+        },
+        {
+          "n": 5,
+          "title": "Glucose in the Air: Wireless Medical IoT Without a Trust Anchor",
+          "pub": "Hack.lu 2026 programme (pretalx)",
+          "date": "Oct 2026",
+          "url": "https://pretalx.com/hack-lu-2026/talk/ZG7W3T/",
+          "type": "Researchers' talk abstract"
+        },
+        {
+          "n": 6,
+          "title": "SiBionics highlights benefits of AI in CGM tech",
+          "pub": "Drug Delivery Business",
+          "date": "16 Mar 2026",
+          "url": "https://www.drugdeliverybusiness.com/sibionics-highlights-benefits-ai-cgm/",
+          "type": "News"
         }
       ],
       "families": []
@@ -25250,12 +25494,14 @@
       "severity": "High",
       "topic": "Identity and cloud",
       "started": "2026-12-07",
-      "updated": "2026-12-10",
+      "updated": "2026-12-11",
       "takeaways": [
         "Latitude.sh, a bare-metal and virtual server host owned by Australia's Megaport, took its API and control plane offline on 7 December and suspended virtual machines. [1][2]",
         "On 9 December it said logs for about 13,000 of more than 16,000 active customer servers showed 20 physical servers accessed and five compromised, and that a back-office database with limited customer information appears to have been accessed. [1][3][4]",
         "All customers were told to change root passwords, check SSH keys, rotate secrets and monitor. [1][2]",
-        "Some customers report drained crypto wallets whose keys were stored on affected hosting; neither company has confirmed this. [3][4][5]"
+        "Some customers report drained crypto wallets whose keys were stored on affected hosting; neither company has confirmed this. [3][4][5]",
+        "At 17:40 UTC on 10 December the status page said most servers had been reviewed and the platform was being rebuilt on new infrastructure and servers; on 11 December the incident was still listed as identified, not resolved. [1]",
+        "Megaport said the 8 December share price move could explain an ASX price query, and that it did not regard the incident as price-sensitive information. [8]"
       ],
       "frameworks": [
         {
@@ -25279,12 +25525,28 @@
       ],
       "timeline": [
         {
+          "d": "2025-11",
+          "t": "Megaport acquires Latitude.sh",
+          "x": "Deal worth up to US$300 million; Latitude.sh is a major host for Solana validators. [6]",
+          "s": [
+            6
+          ]
+        },
+        {
           "d": "2026-12-07",
           "t": "API and control plane taken offline",
           "x": "15:16 UTC; virtual machines switched off later that evening. [1][2]",
           "s": [
             1,
             2
+          ]
+        },
+        {
+          "d": "2026-12-07",
+          "t": "Share price before the incident",
+          "x": "Megaport closed at A$14.08 on 7 December. [8]",
+          "s": [
+            8
           ]
         },
         {
@@ -25297,6 +25559,14 @@
           ]
         },
         {
+          "d": "2026-12-08",
+          "t": "ASX price query and trading halt",
+          "x": "Shares hit an intraday low of A$12.15; Megaport said the incident could explain trading and asked for a halt. [8]",
+          "s": [
+            8
+          ]
+        },
+        {
           "d": "2026-12-09",
           "t": "Compromise confirmed",
           "x": "20 servers accessed, 5 compromised; API and portal back with limits. [1][3]",
@@ -25306,9 +25576,25 @@
           ]
         },
         {
+          "d": "2026-12-09",
+          "t": "Platform elements isolated",
+          "x": "00:35 UTC: forensic findings posted, control plane access restricted; 05:47 UTC API and portal back online with limits. [1]",
+          "s": [
+            1
+          ]
+        },
+        {
           "d": "2026-12-10",
           "t": "Restoration continuing",
-          "x": "Status page updates describe careful, staged restoration. [1]",
+          "x": "17:40 UTC: most servers reviewed, platform being rebuilt on new infrastructure, delete function restored; automated deployment and manual server restoration unavailable. [1]",
+          "s": [
+            1
+          ]
+        },
+        {
+          "d": "2026-12-11",
+          "t": "Incident still open",
+          "x": "Status page updated 00:07 UTC: deploy automation, IPMI access, remote access, virtual machines and private networks in major outage; API and dashboard partial. [1]",
           "s": [
             1
           ]
@@ -25321,7 +25607,10 @@
             "At 15:16 UTC on 7 December Latitude.sh took its API offline, which also removed the dashboard, command line tool and Terraform provider, so customers could not deploy, reinstall or power-cycle servers. [1][2]",
             "Virtual machines were then turned off and access suspended, while running bare-metal servers stayed online. [1][2]",
             "By 9 December the company said 20 physical customer servers had been accessed and five compromised among those reviewed so far. [1][3]",
-            "Argos: this matters beyond the host's own customers, because a provider incident that reaches customer machines breaks the usual assumption that a dedicated physical server is isolated from the provider's platform."
+            "Argos: this matters beyond the host's own customers, because a provider incident that reaches customer machines breaks the usual assumption that a dedicated physical server is isolated from the provider's platform.",
+            "The status page's chronology is: API offline at 15:16 UTC on 7 December, virtual machines switched off by 20:50 UTC, customer advice at 01:16 UTC on 8 December, an external cybersecurity firm confirmed at 10:17 UTC, and key forensic findings at 00:35 UTC on 9 December. [1]",
+            "As of 00:07 UTC on 11 December the page listed deploy automation, IPMI access, remote access, virtual machines and private networks as a major outage, and the API and dashboard as a partial outage. [1]",
+            "Megaport bought Latitude.sh in November 2025 in a deal worth up to US$300 million, and the host serves Ethereum and Solana validators. [6]"
           ]
         },
         {
@@ -25332,7 +25621,10 @@
             "Virtual machines are about 0.3% of Megaport's compute revenue, bare metal kept running and Megaport's own network runs on separate systems. [1][3]",
             "Megaport says it does not expect a material effect on operations or finances. [3][4]",
             "Fly.io, which rents servers from Latitude.sh, said it was checking those machines and had not confirmed any impact. Single source. [2]",
-            "One report puts virtual machine suspension across all 24 Latitude.sh sites. Single source. [5]"
+            "One report puts virtual machine suspension across all 24 Latitude.sh sites. Single source. [5]",
+            "Cointelegraph says Latitude.sh's website claims about US$1.17 billion in SOL is staked with validators on its infrastructure. Single source. [6]",
+            "The affected virtual machines are about 0.3% of Megaport's compute revenue, measured on November 2026 revenue in Australian dollars. [8]",
+            "On 10 December at 17:40 UTC the page said most servers had been reviewed. It did not give a new count of accessed or compromised servers. [1]"
           ]
         },
         {
@@ -25340,7 +25632,10 @@
           "p": [
             "A customer posting as Shardo said wallets were drained, and only those whose keys had been kept on the server. [4]",
             "A researcher, Chaofan Shou, said machines belonging to him and acquaintances were compromised; one account quotes losses of nearly US$1 million for his team and a claim that the intruder used AI agents to search for private keys. [3][4]",
-            "These reports are unverified, Megaport's filing does not mention crypto losses, and nobody has shown that the affected machines are among the five confirmed. [3][4][5]"
+            "These reports are unverified, Megaport's filing does not mention crypto losses, and nobody has shown that the affected machines are among the five confirmed. [3][4][5]",
+            "Accounts of the first reporter differ: Unchained names the user as Shardo, while Cointelegraph names a user as DrashoWho and gives no amount. It is not clear whether these are the same person or different reports. [4][6]",
+            "Cointelegraph says the researcher Chaofan Shou claimed his team lost nearly US$1 million and that a hacker was using agents to search for private keys; it labels this unverified. [6]",
+            "Megaport's spokesperson would add nothing beyond the ASX disclosure and has not confirmed whether any funds were stolen. [6]"
           ]
         },
         {
@@ -25348,7 +25643,10 @@
           "p": [
             "The company has not said how the attacker got in, what flaw or credential was used, or how access moved from the platform to customer servers. [3][5]",
             "No group has claimed responsibility. [5]",
-            "Argos: the sequence of control plane shutdown, database access and advice to check SSH keys is consistent with an intruder who reached provisioning or management systems, but that is an inference, not a finding."
+            "Argos: the sequence of control plane shutdown, database access and advice to check SSH keys is consistent with an intruder who reached provisioning or management systems, but that is an inference, not a finding.",
+            "The status page and the company disclosure describe isolation of platform elements, restricted control plane access and rebuilding on new infrastructure, but none of the sources opened states the entry vector. [1][8]",
+            "The IPMI and remote access services listed in major outage are out-of-band management paths; no source says they were abused. [1]",
+            "ATT&CK mapping is in the framework list above and is Argos's, not the company's."
           ]
         },
         {
@@ -25357,7 +25655,9 @@
             "No indicators of compromise have been published. [1][3]",
             "The company's advice is to review SSH keys for unexpected entries and to watch accounts and servers for suspicious activity. [1][2]",
             "Some users reported unauthorised SSH access before the advisory; these reports are unverified. [5]",
-            "Argos hunting suggestions: compare authorized_keys files and local accounts against a known-good list; review successful SSH logins since at least early December from new addresses; check for new services, timers and cron jobs; look for reads of wallet key files, environment files and cloud credentials; and review outbound connections from hosts that normally have a fixed set of peers. Where the host provides out-of-band management, review its access logs too."
+            "Argos hunting suggestions: compare authorized_keys files and local accounts against a known-good list; review successful SSH logins since at least early December from new addresses; check for new services, timers and cron jobs; look for reads of wallet key files, environment files and cloud credentials; and review outbound connections from hosts that normally have a fixed set of peers. Where the host provides out-of-band management, review its access logs too.",
+            "A Gridinsoft write-up adds that service tokens and database credentials should be replaced at the system that issued them, not only on the server. [7]",
+            "Argos: where the host exposed IPMI or remote management, review its access logs and firmware version as well as the operating system."
           ]
         },
         {
@@ -25365,7 +25665,10 @@
           "p": [
             "Change root passwords, review SSH keys, rotate every secret kept on the servers and monitor. [1][2]",
             "Latitude.sh and Megaport reset authentication keys and credentials, isolated parts of the platform and notified the Australian Cyber Security Centre. [3][4]",
-            "Argos: rotating passwords does not clean a host that was already modified. Where a server held signing keys, treat the keys as exposed, move assets or authority to new keys generated elsewhere, and rebuild the host from a trusted image after saving evidence. Also rotate any API token issued by the platform."
+            "Argos: rotating passwords does not clean a host that was already modified. Where a server held signing keys, treat the keys as exposed, move assets or authority to new keys generated elsewhere, and rebuild the host from a trusted image after saving evidence. Also rotate any API token issued by the platform.",
+            "Megaport says it activated its response protocols, engaged external specialists, reset authentication keys and credentials, increased monitoring and notified the Australian Cyber Security Centre. [8]",
+            "Known affected customers have been notified and given precautionary recommendations. [8]",
+            "Argos: the rebuild on new infrastructure helps the platform but does not clean a customer server that was already accessed; customers still need to rebuild and rotate. [1]"
           ]
         },
         {
@@ -25373,21 +25676,27 @@
           "p": [
             "Megaport requested a trading halt on the ASX on 8 December and lifted it with its filing; reports differ on the size of the share fall before the halt (about 14% to 15.6%). [2][4][5]",
             "The incident sits among a run of Australian company disclosures this week. [3]",
-            "Argos: financial firms and fintechs that rent servers here, directly or through a platform provider, should open a third-party incident, ask which of their hosts were in the reviewed set, and check notification duties under their own operational resilience and privacy rules. Validator operators and custodians carry the most direct money risk."
+            "Argos: financial firms and fintechs that rent servers here, directly or through a platform provider, should open a third-party incident, ask which of their hosts were in the reviewed set, and check notification duties under their own operational resilience and privacy rules. Validator operators and custodians carry the most direct money risk.",
+            "Megaport's shares closed at A$14.08 on 7 December and reached an intraday low of A$12.15 on 8 December, about 13.7% lower by Argos's calculation, with higher volume. [8]",
+            "The ASX issued a price query on 8 December; Megaport said the incident could explain the trading and asked for a halt, and it said it did not consider the incident information a reasonable person would expect to affect the share price. [8]",
+            "Cointelegraph reports the shares up 12.6% on 9 December after trading resumed, at the time of writing. [6]",
+            "Argos: a disclosed 0.3% revenue exposure sits oddly beside market moves of this size, which suggests investors are pricing the unquantified customer and trust risk. This is a judgement, not a finding."
           ]
         },
         {
           "h": "What is unknown and what would change the assessment",
           "p": [
             "Unknown: the entry route, the actor, the database contents, the result for the unreviewed servers and whether the wallet losses are connected. [3][4][5]",
-            "Argos would raise this to Critical if the review shows many more compromised servers, if the provider's provisioning images or management hardware were found altered, or if losses are tied to the platform."
+            "Argos would raise this to Critical if the review shows many more compromised servers, if the provider's provisioning images or management hardware were found altered, or if losses are tied to the platform.",
+            "Also unknown: the fields in the back-office database and whether records were copied, and when virtual machine access will return. [7][1]"
           ]
         },
         {
           "h": "Argos assessment and outlook",
           "p": [
             "Argos rates this High: confirmed compromise of customer servers with an unknown route, but a small confirmed number. Status is Developing. Confidence: high on the confirmed figures as the company's own, low on cause and on the financial losses.",
-            "Outlook for 7 to 30 days, an Argos judgement: expect revised server counts, a staged return of virtual machines and possibly a root cause summary; watch also for customers disclosing their own incidents that trace back to these hosts."
+            "Outlook for 7 to 30 days, an Argos judgement: expect revised server counts, a staged return of virtual machines and possibly a root cause summary; watch also for customers disclosing their own incidents that trace back to these hosts.",
+            "Argos update: the status page still lists a major outage 4 days in; with no revised compromise count and no root cause, severity stays High and status Developing. [1]"
           ]
         }
       ],
@@ -25465,7 +25774,9 @@
       "assets": "Bare-metal and virtual servers, SSH keys, server-resident secrets and signing keys, provider API tokens.",
       "gaps": [
         "No root cause or indicators published. [3][5]",
-        "Wallet losses unverified. [3][4]"
+        "Wallet losses unverified. [3][4]",
+        "No revised count of accessed servers after 9 December. [1]",
+        "Database fields and whether records were copied. [7]"
       ],
       "related": {
         "q": "Latitude.sh"
@@ -25509,6 +25820,30 @@
           "pub": "CyberSIXT",
           "date": "Dec 2026",
           "url": "https://cybersixt.com/originals/latitude-sh-security-incident",
+          "type": "News"
+        },
+        {
+          "n": 6,
+          "title": "Megaport confirms 5 Latitude.sh servers breached amid crypto theft claims",
+          "pub": "Cointelegraph",
+          "date": "Dec 2026",
+          "url": "https://cointelegraph.com/news/megaport-confirms-5-latitudesh-servers-compromised-amid-crypto-theft-reports",
+          "type": "News"
+        },
+        {
+          "n": 7,
+          "title": "Latitude.sh breach: Megaport confirms five servers compromised",
+          "pub": "Gridinsoft",
+          "date": "9 Dec 2026",
+          "url": "https://blog.gridinsoft.com/latitude-sh-megaport-server-breach/",
+          "type": "News"
+        },
+        {
+          "n": 8,
+          "title": "Megaport investigates cyber incident affecting five Latitude.sh servers",
+          "pub": "W.Media",
+          "date": "Dec 2026",
+          "url": "https://w.media/megaport-investigates-cyber-incident-affecting-five-latitude-sh-servers/",
           "type": "News"
         }
       ]

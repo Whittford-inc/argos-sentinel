@@ -1,0 +1,334 @@
+ARTEX and the Week Cobalt Strike Went Dark: Five Patterns in the December 2026 Threat Landscape
+Dec 11, 2026 · Argos Sentinel
+Executive Summary
+In the first ten days of December 2026, the vendor behind the industry's most abused post-exploitation framework disclosed a breach of its own, two open-source AI-agent frameworks were shown finding and exploiting zero-days with little human effort, and the processor behind more than 80% of Dutch gift-card transactions went offline days before Sinterklaas. These look like separate stories. Read together, they show five patterns that matter to defenders:
+1.  The offensive-tooling supply chain is now a target. Fortra took its Cobalt Strike download server offline on November 30 and revoked every licence key after what it called an "AI-driven cybersecurity event."
+2.  Agentic AI frameworks have moved from demo to operations. ARTEX and Cairn let one operator direct dozens or hundreds of intrusions at once, and Cairn agents found zero-days on their own.
+3.  Single points of failure are hit at the calendar's weakest moment. Intersolve went down on December 2, three weeks before Christmas.
+4.  Patch cycles are compressing against exploit speed. Apache shipped critical HTTP/2 fixes 28 days apart, Adobe's December release carries a CVSS 10.0 ColdFusion flaw, and Microsoft's December release includes an exploited Exchange zero-day with no permanent fix yet.
+5.  Vendor app identities are the shortest path into cloud tenants. Storm-0940 used stolen ConnectWise application identities, with ARTEX driving the volume, to attempt sign-ins to more than 2,250 Microsoft 365 tenants and reached privileged access in under three hours in some cases.
+This post starts from Argos Sentinel's graph of co-mentions and documented relationships, then checks each pattern against public reporting. Where a claim rests on Argos alone, we say so. We are describing patterns, not asserting that any two incidents share an actor.
+What to do in the next 72 hours
+1.  Exchange on-premises: confirm the Emergency Mitigation Service applied Microsoft's mitigation for CVE-2026-145693, an exploited zero-day with no permanent update yet, or apply it manually with the Exchange on-premises Mitigation Tool.
+2.  Azure API Management on the Classic Developer, Basic, Standard or Premium tiers: rotate APIM and Key Vault-referenced secrets after CVE-2026-139934, which Microsoft fixed server-side on November 19.
+3.  Microsoft 365 tenants: search for the four ConnectWise application IDs named in Microsoft's October 21 analysis, keep affected ConnectWise connections disabled until ConnectWise issues restoration instructions, and review activity from October 15 back to October 1. Do not delete the enterprise applications first, because Microsoft warns that changes the agents made can persist as a backdoor.
+4.  Cobalt Strike licence holders: inventory every licence, team server and engagement, request 4.13.1 keys, and treat any beacon that does not match an authorised engagement as hostile.
+5.  Internet-facing software: move GoAnywhere MFT to 7.10.3 or later, Apache HTTP Server to 2.4.72, ColdFusion to the December 8 updates, and Ivanti ITSM to the November 2026 security patch for your release branch. Keep GoAnywhere admin consoles and Power BI report servers off the internet.
+6.  Third-party concentration: list the single processors under your revenue-critical flows and ask each one how it would run for ten days offline.
+The sections below give the evidence for each action.
+Timeline
+Date (2026)
+Event
+Dec 9
+Zscaler publishes its Cairn research; Apache HTTP Server 2.4.72 ships with 14 security fixes; Fortra restores email security services
+Dec 8
+Microsoft's December Patch Tuesday (1,314 CVEs, two exploited zero-days); Adobe fixes 116 unique CVEs; Ivanti discloses a maximum-severity ITSM remote code execution flaw; the Cobalt Strike download server returns with version 4.13.1
+Dec 7
+Fortra publishes guidance on 4.13.1 and licence reissue, confirming all previous keys are revoked
+Dec 6
+Intersolve notifies some retailers that card data was copied
+Dec 4
+Fortra's Brand Protection service goes offline
+Dec 2
+Intersolve detects an intrusion and takes its platform offline; Fortra updates its GoAnywhere MFT advisory (fixed in 7.10.3); Vectra publishes a review of three ARTEX campaigns
+Nov 30
+Fortra takes the Cobalt Strike download server offline
+Nov 29
+Disruption to Fortra's email security services begins
+Nov 20
+Amazon reports that Cairn agents found a zero-day in MONAI Label
+Nov 19
+Microsoft fixes the exploited Azure API Management flaw CVE-2026-139934 on the server side
+Nov 11
+Apache HTTP Server 2.4.71 fixes a critical HTTP/2 flaw (CVE-2026-119618)
+Oct 29
+CrowdStrike reports VAPOR PANDA used ARTEX against 200+ organisations
+Oct 21
+Microsoft publishes its analysis of Storm-0940's use of ARTEX against ConnectWise application identities
+Oct 17
+VAPOR PANDA's ARTEX campaign begins
+Oct 16
+ConnectWise publishes its first advisory
+Sep 8 to 10
+Cairn agents attack East Asian universities in the campaign Amazon later reports
+Pattern 1: The offensive-tooling supply chain is a target
+Fortra took the Cobalt Strike download server offline on November 30 and later revoked every existing licence key. Email security disruption had started a day earlier, on November 29, and Brand Protection went offline on December 4, so the impact spread across product lines over about a week. Fortra says it has no evidence that customer information or the download packages were affected. It has not said how AI was involved, how the attackers got in, or why it revoked all keys. Version 4.13.1 only accepts the new licences, while installed 4.13 builds keep working until their licence expires.
+Argos's own data shows why this matters. Cobalt Strike and Fortra are named together in 12 items from three sources, rated high confidence. Argos also links Fortra to two Cobalt Strike flaws (CVE-2022-42948 and CVE-2022-39197) and two GoAnywhere MFT flaws (CVE-2023-0669 and CVE-2025-10035), all listed by CISA as exploited in the wild. MITRE ATT&CK documents Cobalt Group using both Cobalt Strike and More_eggs, and Argos links the group to Fortra in six items.
+What we see
+• Fortra is a repeat target. Four Fortra products or flaws appear in CISA's exploited-vulnerability catalog in Argos's data. The December incident adds a fifth touchpoint, and this time the target is the vendor's own infrastructure rather than a customer-facing flaw.
+• The blast radius is mixed. One intrusion window touched a red-team tool, an email security service and a brand-protection service. Defenders, attackers and brand-abuse teams all depend on the same vendor.
+• Revocation is a defensive control that rarely gets used. SecurityWeek notes that cracked copies have long been a staple of ransomware gangs and state-backed actors. Revoking keys at the vendor can only affect licensed copies, so it forces every legitimate customer to re-key while leaving cracked builds untouched.
+Why it matters
+A vendor-side breach of a tool that most mature red teams license raises three practical questions for security leaders:
+1.  Who ran Cobalt Strike under a licence in your environment? Your red-team and purple-team schedules now depend on a reissue that Fortra aimed to finish by the end of the week of December 7.
+2.  Do your detections key on licence artefacts? Many teams cluster Cobalt Strike beacons by the licence-derived watermark in the beacon configuration. New keys for 4.13.1 may change what legitimate builds look like. This is our inference, and Fortra has not said so. Treat watermark-based allow-lists as stale until you verify them.
+3.  What did the attackers see? Fortra believes download packages were not affected. If that changes, expect a surge in modified builds. Until then, the threat from cracked Cobalt Strike is unchanged, and the new news is the vendor compromise.
+SecurityWeek and others also note that Fortra has not explained the "AI-driven" label. Treat it as unverified until Fortra's investigation concludes. It may describe the intrusion technique, the speed of the attack, or something else. That caution matters for Pattern 2.
+Pattern 2: One operator, many intrusions, and AI-found zero-days
+The briefing's namesake, ARTEX, is an open-source agentic penetration-testing framework. CrowdStrike's October 29 report, as summarised by Vectra, found that the China-linked group it tracks as VAPOR PANDA used it against more than 200 organisations in at least 14 countries over 11 days starting October 17, with confirmed post-exploitation at nine. The 200+ figure counts organisations targeted, not breached.
+A second framework, Cairn, follows the same design. Zscaler's December 9 research describes a campaign against more than 50 organisations between September and November, mainly in Taiwan and Southeast Asia, across government, cryptocurrency, aviation and religious targets. Zscaler reports that Cairn ran with Claude Code as its harness and the DeepSeek-Flash-Cyber model through DeepSeek's API.
+Four traits that repeat across both frameworks
+Trait
+ARTEX evidence
+Cairn evidence
+One human, many parallel intrusions
+A single operator issued Mandarin strategy-level instructions while agents ran several intrusions at once
+Operator sets an origin and a goal, and can inject hints during a run
+Shared-memory agent design
+Main agent, planner and worker agents, shared store of findings
+Shared blackboard of facts and intents
+Speed from access to privilege
+Storm-0940 reached privileged access in under three hours in several intrusions
+Amazon reports about 11 minutes from flaw discovery to root on a MONAI Label server
+Autonomous bug discovery
+Not reported
+Power BI Report Server zero-day (Zscaler); MONAI Label path-traversal zero-day (Amazon)
+The Power BI case shows the technique. Zscaler says Cairn found a flaw that leaked the ASP.NET machine key, then forged a __VIEWSTATE payload to get remote code execution. The operator had already obtained administrator credentials by other means. No CVE or vendor patch was published in the report.
+Behaviours defenders can hunt
+According to Vectra's review, agents did the following after gaining access:
+• Scanned networks and sprayed passwords in bursts, including one Storm-0940 spray with more than 151,000 failed sign-ins.
+• Retried in parallel and switched paths when one failed.
+• Checked domain machines for security sensors and targeted hosts without them.
+• Reached for stale material: a 2022 mail-server export with likely unrotated keys gave one agent administrator access at a Greek government entity.
+• Moved from GitHub secret searches to cloud key-store data in five minutes in one case.
+Vectra sells detection products, so treat its recommendations as a vendor view. Its descriptions of agent behaviour match other reporting.
+Why it matters
+1.  Scale no longer needs headcount. One operator can run what used to need a team per target. The count of targets is a poor proxy for the count of victims, and the gap between 200+ targeted and nine confirmed is the defender's margin today.
+2.  Agents are noisy and fail often. Amazon saw a 16-hour, 148-action effort against a Redis server fail, and 30,000 credential guesses against a university GPU server fail. Burst-and-retry patterns are a better detection signal than any single indicator, because operators can change addresses and labels.
+3.  Old secrets are the cheapest path. The effective entry points were stale keys and credentials, and unmonitored hosts. Rotation and sensor coverage on servers, VPN gateways and appliances cut off the paths agents prefer.
+4.  Diffusion is the real trend. ARTEX is used by VAPOR PANDA, by Microsoft's Storm-0940, and in an unattributed campaign against South Korean financial firms that exposed personal data of about 67,000 people. An open-source framework does not stay with one actor.
+Pattern 3: Concentrated processors under seasonal pressure
+Intersolve, a Dutch payment-technology company, took its gift-card platform offline on the evening of December 2 after detecting an intrusion. It handles more than 80% of Dutch gift-card transactions and provides infrastructure for more than 800 brands, including Albert Heijn, bol, HEMA and Coolblue. Intersolve later said card data was copied, that stored balances are intact, and that it shut the platform fast enough to prevent misuse. It notified affected retailers on December 6 and did not expect to restore sales or redemption before the weekend of December 12 and 13, while it builds a new isolated data environment.
+What we see
+• One processor, many brands. Customers experienced the outage as hundreds of separate retailers failing at once, because the failure sat one layer below them.
+• Timing sits at peak volume. The outage landed three weeks before Christmas and days before the Dutch Sinterklaas gift season.
+• Seasonal targeting has precedent. Palo Alto Networks researchers named the earlier gift-card fraud campaign Jingle Thief for its focus on festive periods. Intel 471 has noted that holiday sales spikes can hide unusual activity inside normal volume.
+• Financial motive shows up in the AI-agent cases too. Cairn operators moved to cryptocurrency exchanges and trading bots, aiming for about 200,000 USDT per target, and an ARTEX campaign in late September and early October took personal data of about 67,000 people from South Korean financial firms.
+Argos also lists a December 10 story on financial-sector breaches in Seoul, Singapore and Hong Kong that put three regulators on alert. That item has a single source in Argos's data, and we found no public confirmation, so we do not build conclusions on it. It is consistent with the pattern but is not evidence for it.
+Why it matters
+The lesson is concentration, not the specific actor. When one processor sits under hundreds of brands, an intrusion at that processor is an outage for all of them, and a data exposure for all of their customers. Three questions follow:
+1.  Which of your critical services depend on a single fourth party you have never assessed? Retailers that sold Albert Heijn or bol cards were affected without being breached.
+2.  Can you run in degraded mode for a week? Intersolve's own timeline implies an outage of about ten days. Plans that assume hours will not cover that.
+3.  Is your peak-season change freeze also a detection freeze? Attackers choose the weeks when staff are thin and volume is high. Staffing and alert tuning for November and December should be a planned decision, not a default.
+Pattern 4: Patch cycles are compressing against exploit speed
+Two December releases show the cadence defenders face. Argos clusters the Apache story as its own group, joined by CVE-2026-137827, CVE-2026-119618, Apache and Red Hat.
+Vendor
+Release
+What changed
+Exploitation reported
+Apache HTTP Server
+2.4.71 on Nov 11
+Critical HTTP/2 flaw CVE-2026-119618, with exposure that depends on whether Apache itself serves HTTP/2
+Not reported by the project
+Apache HTTP Server
+2.4.72 on Dec 9
+14 security fixes (1 critical, 4 important, 4 moderate, 5 low), 28 days after 2.4.71
+Not reported by the project
+Adobe
+Dec 8 bulletins
+116 unique CVEs across 10 bulletins; ColdFusion has 19 fixes including an XXE flaw rated CVSS 10.0 (CVE-2026-130526); Acrobat and Reader have 36
+None reported at release
+Sources: Apache announcement on oss-security, Web Hosting Today, Impress Watch, PC-Welt. Argos's own item also mentions a certificate cleanup across 17 products; Impress Watch reports that a root certificate was removed from the Node.js copy bundled with some products.
+What we see
+• The same module needed a critical fix twice in 28 days. Apache fixed a critical HTTP/2 flaw on November 11 and shipped 14 more fixes on December 9. The December critical bug affects servers that perform reverse DNS lookups on clients, per Argos's description of the release.
+• ColdFusion keeps returning with maximum-severity bugs. SecurityWeek's coverage of earlier 2026 releases notes that ColdFusion has been targeted in recent campaigns, and the December release carries another CVSS 10.0 issue. Adobe's priority rating for ColdFusion in December is 2, meaning an update within about 30 days is advised.
+• Fortra's GoAnywhere flaws sit in the same class. CVE-2023-0669 and CVE-2025-10035 are both on CISA's exploited list, and both are in internet-facing file-transfer software, like ColdFusion and Apache.
+Volume is rising alongside speed. CrowdStrike's analysis of Microsoft's December Patch Tuesday counts 1,314 CVEs, including two exploited zero-days and 105 rated Critical. We have no evidence on what drove that volume, and we do not claim AI-assisted discovery caused it. The operational point stands either way: defenders are triaging more fixes in the same window.
+Why it matters
+The asymmetry is the story. Reporting in Pattern 2 shows agents going from a newly found flaw to root in about 11 minutes and from first targeting to privileged access in under three hours. Priority-2 and 30-day patch windows were set for a slower attacker. We are not saying these December flaws are being exploited. None was reported as exploited at release. We are saying the patch-priority model assumes a gap between disclosure and exploitation that agent-driven operators may not respect.
+1.  Treat internet-facing middleware as one tier. Web servers, ColdFusion, file-transfer products and report servers should share a faster patch SLA than internal software.
+2.  Check configuration before version. For Apache, exposure depends on HTTP/2 being served by Apache itself and, for the December flaw, on reverse DNS lookups. Knowing which servers are actually exposed lets you patch those first.
+3.  Assume the patch diff is read by machines. Fixes in open-source projects are public the day they ship.
+Additional Angles
+The sections above cover what Argos surfaced. These angles come from public reporting and change how the same events read.
+Trust relationships were the fastest path
+Microsoft's October 21 analysis says Storm-0940 used ARTEX to speed up reconnaissance, password spraying and OAuth application abuse in the ConnectWise compromise. The agents attempted sign-ins to more than 2,250 Microsoft 365 tenants at up to 2,900 attempts per minute, per CSO Online, using ConnectWise application identities that customers had already authorised. The tenant had consented in the past, so the attacker never had to phish a user or defeat MFA.
+This is a different failure from a software flaw. Consent grants to vendor apps work like standing privileged accounts, and few teams review them. Two practical points follow:
+• Search tenants by application ID, not display name, as the CSO Online report advises.
+• Entra sign-in logs are kept for 7 days on the free tier and 30 days on P1 and P2 by default. Intrusions that began in September are already outside those windows unless logs were exported.
+Fortra's products were already being exploited before patch
+CVE-2025-10035 in GoAnywhere MFT, CVSS 10.0, was patched on September 18, 2025. Microsoft reported that Storm-1175, a financially motivated group known for Medusa ransomware, had exploited it as a zero-day since September 11, a week before the fix. That history matters for the December incident. Fortra's file-transfer, email and brand-protection products sit in front of customer data, so a vendor-side compromise there has a different risk profile from one at a pure red-team tool vendor.
+Cobalt Strike abuse was already falling
+Fortra said in 2025 that unauthorised copies of Cobalt Strike in the wild had dropped 80% over two years. A joint effort led by the UK's National Crime Agency flagged 690 IP addresses in 27 countries, and 593 had been taken down. SecurityWeek notes that cracked copies are usually older versions. So revoking licence keys cannot reach most criminal copies. The revocation protects the legitimate customer base and the integrity of the new build, and the tool's criminal use is unlikely to shift because of it.
+Operators leave artefacts
+Vectra's review says the operator in the South Korean financial campaign left AI session histories and ARTEX settings in open directories. Agent frameworks log intents, facts and hints in detail, and Zscaler saw full logs for Cairn. For threat intelligence teams, open directories and exposed controllers are a collection opportunity, and Amazon found one Cairn server that was publicly reachable without authentication on September 10.
+Model access is part of the attack surface
+Zscaler reports Cairn used DeepSeek-Flash-Cyber through the official DeepSeek API, a model that was not publicly available when Zscaler wrote, and ran under Claude Code as its harness. ARTEX in the VAPOR PANDA campaign used DeepSeek as its main model. We draw no conclusion about who supplied access. The point for defenders is that abuse monitoring at model providers and API gateways is now one of the places these operations can be seen, and that coverage sits outside enterprise control.
+Disclosure and regulatory exposure
+Intersolve reported the incident to the police and notified the Dutch Data Protection Authority. Dutch banks were also put on alert, according to Banken.nl. Copied card data creates a delayed fraud risk that outlasts the outage, because card numbers have to be re-issued or invalidated before sales resume.
+Power BI Report Server
+Zscaler's Power BI Report Server flaw has no CVE in its report. Microsoft fixed other Report Server issues earlier in 2026, including CVE-2026-21229, a remote code execution flaw fixed in February, and CVE-2026-65811, fixed in August. Nothing we found ties them to the Cairn zero-day, so do not assume current patching covers it. Reduce exposure by keeping report servers off the internet and rotating ASP.NET machine keys.
+How confident are we?
+Claim
+Confidence
+Basis
+Fortra's infrastructure was breached and all Cobalt Strike keys were revoked
+High
+Fortra statements reported by multiple outlets
+The Fortra incident was AI-driven
+Unverified
+Fortra's label only; no technical detail
+VAPOR PANDA targeted 200+ organisations with ARTEX, with nine confirmed intrusions
+High
+CrowdStrike, summarised by Vectra
+Cairn found and used a Power BI Report Server zero-day
+Medium
+One vendor report, no CVE
+Intersolve outage and copied card data in the Netherlands
+High
+Company statements, Dutch media
+Exploitation of the December Apache or Adobe flaws
+None reported
+Vendor notices at release
+ATT&CK Mapping and Detection Ideas
+The mapping below is indicative and is our own reading of the public reports, so verify technique IDs against your own detection catalogue before use. The detection ideas favour behaviour over indicators because the reporting shows operators changing addresses and labels.
+Observed behaviour
+Technique
+Detection idea
+Exploiting internet-facing servers (Power BI Report Server, MONAI Label, GoAnywhere)
+T1190 Exploit Public-Facing Application
+Alert on new child processes or file writes from report-server, web-server and file-transfer worker processes
+Forged __VIEWSTATE payload after a machine-key leak
+T1190, T1606 Forge Web Credentials
+Look for ViewState validation failures in IIS and ASP.NET logs ahead of any successful request; rotate machine keys
+Bursts of password spraying, up to 2,900 attempts per minute
+T1110.003 Password Spraying
+Rate-based alerts per tenant and per source; flag one source failing against many accounts
+Network and service scanning after access
+T1046 Network Service Discovery
+Internal port sweeps from servers that do not normally scan
+Checking hosts for security sensors
+T1518.001 Security Software Discovery
+Inventory hosts with no sensor and watch them first
+Stale mail-server keys, secrets in source control, cloud key-store access
+T1552 Unsecured Credentials
+Secret scanning on repositories; alert on key-store reads from new hosts or addresses
+Vendor application identities used in customer tenants
+T1199 Trusted Relationship, T1078.004 Cloud Accounts
+Alert on service-principal sign-ins from new locations and on new credentials added to existing apps
+An application adding itself to the Global Administrator role
+T1098.003 Additional Cloud Roles
+Alert on any role assignment to an application, and review the actor
+Chisel, SoftEther and Tor tunnels
+T1572 Protocol Tunneling, T1090 Proxy
+Egress monitoring for Tor and for long-lived outbound sessions from servers
+Hunting questions
+1.  Which third-party applications hold admin consent in each tenant, and when was each last reviewed?
+2.  Which internet-facing report, file-transfer and web servers run a build older than their latest security release?
+3.  Which servers and appliances lack a security sensor?
+4.  Which keys and credentials issued before 2024 are still valid?
+5.  Where does each Cobalt Strike beacon seen in your telemetry map to an authorised engagement?
+Conclusion and Recommendations
+The four patterns share one thread: time and concentration are working against defenders at once. Agentic frameworks shorten the time from flaw to access, vendor and processor concentration widens the blast radius of any single intrusion, and holiday calendars reduce the staff available to respond. None of this requires a new attack technique. It requires existing weaknesses to be found and used faster.
+Priority
+Action
+Pattern
+1
+Rotate old keys, secrets and service credentials, starting with mail-server exports, cloud key stores and anything in source-control history
+2
+2
+Confirm security-sensor coverage on every server, VPN gateway, appliance and Linux host, because agents seek hosts without sensors
+2
+3
+Move internet-facing middleware (web servers, ColdFusion, file transfer, report servers) to a shorter patch window than the vendor's own priority rating suggests
+4
+4
+Detect on behaviour: bursts of failed sign-ins, parallel retries, rapid stage transitions, new app credentials and role grants in cloud tenants
+2
+5
+Verify your Cobalt Strike inventory and licence reissue, and re-check any detection or allow-list keyed on licence-derived artefacts
+1
+6
+Map fourth-party concentration for revenue-critical flows and test a ten-day degraded-mode plan before the next peak
+3
+7
+Review peak-season staffing and alert tuning for November through January as an explicit decision
+3
+What would change our assessment
+• Fortra explaining the role of AI and the access path would confirm or break the link we draw to Pattern 2.
+• A confirmed link between VAPOR PANDA, Cairn or Storm-0940 and any December incident outside their own campaigns.
+• Evidence of in-the-wild exploitation of the December Apache or Adobe flaws, which would turn Pattern 4 from a warning into an incident.
+• Evidence that the Intersolve intrusion extended to processors outside the Netherlands.
+Indicators and Data Notes
+Indicators
+Zscaler published these indicators for its Cairn research. They are defanged. We have not independently verified them, and they do not apply to the other incidents in this post.
+Type
+Value
+Context
+IPv4
+170.205.30[.]211
+Cairn server (Zscaler)
+IPv4
+170.205.31[.]53
+SNOWLIGHT and VSHELL staging and C2 (Zscaler)
+Domain
+asdqwe.faoiai68[.]xyz
+SNOWLIGHT and VSHELL staging and C2 (Zscaler)
+SHA-256
+5cbd8c7c0e461950b4c5570f190abb92b957ed57b88a6ac7bbf2a2280f5b1a87
+SNOWLIGHT (Zscaler)
+SHA-256
+8d7ac70542daeb27de4dd74ab606ccae3365fe619fbec42924f6d7ba44f50363
+VSHELL (Zscaler)
+IPv4
+142.4.98[.]145
+Source IP in the Cairn intrusions against universities (Amazon)
+IPv4
+142.4.107[.]34
+Source IP in the Cairn intrusions against universities (Amazon)
+IPv4:port
+45.221.118[.]46:33567
+Cobalt Strike indicator in ThreatFox, December 11 (Argos). Argos groups it with the Fortra stories because both mention Cobalt Strike. It is not linked to the Fortra incident.
+Vulnerabilities referenced
+CVE
+Product
+Note
+CVE-2022-42948, CVE-2022-39197
+Fortra Cobalt Strike
+On CISA's exploited list
+CVE-2023-0669, CVE-2025-10035
+Fortra GoAnywhere MFT
+On CISA's exploited list
+CVE-2026-119618
+Apache HTTP Server, fixed in 2.4.71
+Critical HTTP/2 flaw
+CVE-2026-130526
+Adobe ColdFusion
+XXE, CVSS 10.0, fixed December 8
+GHSA-qc22-rmgc-vg94 (CVE ID reported but not confirmed)
+MONAI Label
+Path traversal found by Cairn agents; maintainers published a security update on November 18. Amazon's report lists no CVE. One secondary source cites a CVE with CVSS 9.8 and a 0.8.6 fix, which we could not confirm. Check the GitHub advisory for the fixed version.
+How we used the Argos data
+Argos states that a link means sources name two things together, or a public reference documents the relationship, and that this is not proof of connection. We kept links that had a documented relationship or multiple sources, checked the story behind each against public reporting, and left out the following:
+• Name collisions. The "ARTEX" query appears to have matched the substring in "Samartex," a Ghanaian football club, and the "Octopus" links to the United Kingdom pull in a story about Octopus Energy's price announcement. Neither relates to the Nomadic Octopus group or the Octopus malware in ATT&CK.
+• Generic country pairs. China and United States, and China and Taiwan, are pairs Argos tracks by default, not findings from these items.
+• Unrelated catalog entries. The Strapi, D-Link and TeleMessage CVEs surfaced through the query but connect to none of the four patterns.
+• Single-source items. The Pentagon and Cyber Command breach report and the Asian financial-sector cluster each rest on one Argos item. We found no public confirmation, so they appear here only with that caveat, or not at all.
+• Low-confidence co-mentions. South Korea and Octopus is rated low confidence in one item. We do not use it.
+Additional Sources Used in the Final Revision
+These pages support the Additional Angles and ATT&CK sections. We used search-result excerpts and did not read them in full, except where noted elsewhere.
+• Storm-0940 and ConnectWise: Dark Reading, CSO Online, T-Minus 365
+• GoAnywhere exploitation: SecurityWeek, Microsoft Security Blog
+• Cobalt Strike abuse trend: The Record, SecurityWeek
+• Power BI Report Server fixes: Feedly on CVE-2026-21229, MSRC advisory for CVE-2026-65811
+• December Patch Tuesday volume: CrowdStrike
+• Dutch banking sector reaction to Intersolve: Banken.nl
+• Read in full: CSO Online on Storm-0940 and ConnectWise, CrowdStrike's December 2026 Patch Tuesday analysis, and BleepingComputer's report on Amazon's Cairn findings (the MONAI Label zero-day and the two source IPs).
+• From search results only: Ivanti ITSM advisory coverage (BleepingComputer, December 9) and the MS-ISAC advisory 2026-148, which list the affected Ivanti ITSM and Virtual Traffic Manager versions; Fortra's GoAnywhere MFT advisory FI-2026-021 and Canada's AV26-1228, which put the fixed version at 7.10.3.
+Sources and Additional Resources
+This post follows the structure of a Unit 42 threat-research article. It is not a Palo Alto Networks publication, and it makes no claims about their products or telemetry. Information is current as of December 11, 2026.
+Starting data
+• Argos Sentinel briefing on "ARTEX," generated December 11, 2026, 19:57 UTC, including its documented-relationship references: CISA Known Exploited Vulnerabilities catalog, MITRE ATT&CK Cobalt Group and Nomadic Octopus.
+Outside pages read in full
+• SecurityWeek: Cobalt Strike licences revoked after Fortra incident
+• Zscaler ThreatLabz: China-nexus actor weaponizes Cairn
+• Vectra AI: ARTEX in real attacks, three campaigns since September
+• IO+: Card data copied from Intersolve
+Outside pages used from search results only
+We relied on the headline and opening text of these, and did not read them in full.
+• Fortra: BleepingComputer, Help Net Security, The Record
+• ARTEX and VAPOR PANDA: BleepingComputer, Forkast on CrowdStrike's report
+• Cairn and MONAI Label: BleepingComputer on Amazon's report, Dark Reading, Notebookcheck on the CISA listing
+• Intersolve: NL Times, Cybernews, Selectra
+• Gift-card precedent: Help Net Security on the Jingle Thief campaign, Intel 471
+• Patches: Apache announcement on oss-security, Web Hosting Today on Apache 2.4.71, Impress Watch on Adobe's December bulletins, PC-Welt on Adobe

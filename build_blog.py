@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Builds the Argos Sentinel blog from plain-text posts. Standard library only; safe to run repeatedly.
+Each post is blog_src/<slug>.txt: line 1 = title, line 2 = "Mon D, YYYY · byline", then the body, one paragraph per line.
+Headings, lists and tables are recognised from the lists below (extend HEAD2/HEAD3/TABLES for a new post).
+Writes blog.html (index, newest first) and blog-<slug>.html for each post, using the page shell of about.html."""
+import os, re, html, glob, datetime
+H = os.path.dirname(os.path.abspath(__file__)); E = html.escape
+HEAD2 = {"Executive Summary", "What to do in the next 72 hours", "Timeline", "Additional Angles", "How confident are we?", "ATT&CK Mapping and Detection Ideas", "Conclusion and Recommendations", "What would change our assessment", "Indicators and Data Notes", "Sources and Additional Resources"}
+HEAD3 = {"What we see", "Why it matters", "Four traits that repeat across both frameworks", "Behaviours defenders can hunt", "Trust relationships were the fastest path", "Fortra's products were already being exploited before patch", "Cobalt Strike abuse was already falling", "Operators leave artefacts", "Model access is part of the attack surface", "Disclosure and regulatory exposure", "Power BI Report Server", "Hunting questions", "Indicators", "Vulnerabilities referenced", "How we used the Argos data", "Additional Sources Used in the Final Revision", "Starting data", "Outside pages read in full", "Outside pages used from search results only"}
+# (header cells, text the table ends before, column to show in monospace or None)
+TABLES = [(["Date (2026)", "Event"], "Pattern 1:", None), (["Trait", "ARTEX evidence", "Cairn evidence"], "The Power BI case", None), (["Vendor", "Release", "What changed", "Exploitation reported"], "Sources: Apache", None), (["Claim", "Confidence", "Basis"], "ATT&CK Mapping", None), (["Observed behaviour", "Technique", "Detection idea"], "Hunting questions", None), (["Priority", "Action", "Pattern"], "What would change", None), (["Type", "Value", "Context"], "Vulnerabilities referenced", 1), (["CVE", "Product", "Note"], "How we used the Argos data", 0)]
+def inline(t): return E(t)
+def table(head, cells, mono):
+    n = len(head)
+    if len(cells) % n: raise SystemExit("table %s: %d cells not divisible by %d" % (head[0], len(cells), n))
+    rows = [cells[i:i + n] for i in range(0, len(cells), n)]
+    def td(i, c): return "<td>" + ("<code>%s</code>" % inline(c) if i == mono else inline(c)) + "</td>"
+    return '<div class="btb"><table><thead><tr>' + "".join("<th>%s</th>" % inline(c) for c in head) + "</tr></thead><tbody>" + "".join("<tr>" + "".join(td(i, c) for i, c in enumerate(r)) + "</tr>" for r in rows) + "</tbody></table></div>"
+def body(lines):
+    lines = [x.rstrip() for x in lines]; out = []; i = 0; first_ol = True
+    while i < len(lines):
+        ln = lines[i].rstrip()
+        if not ln: i += 1; continue
+        tb = next((t for t in TABLES if lines[i:i + len(t[0])] == t[0]), None)
+        if tb:
+            j = i + len(tb[0]); cells = []
+            while j < len(lines) and not lines[j].startswith(tb[1]) and lines[j].strip() not in HEAD2 | HEAD3: cells.append(lines[j].strip()); j += 1
+            out.append(table(tb[0], cells, tb[2])); i = j; continue
+        if ln in HEAD2 or re.match(r"^Pattern \d: ", ln): out.append("<h2>%s</h2>" % inline(ln)); i += 1; continue
+        if ln in HEAD3: out.append("<h3>%s</h3>" % inline(ln)); i += 1; continue
+        if re.match(r"^\d+\.\s{1,3}\S", ln):
+            items = []
+            while i < len(lines) and re.match(r"^\d+\.\s{1,3}\S", lines[i].rstrip()): items.append(re.sub(r"^\d+\.\s+", "", lines[i].rstrip())); i += 1
+            def li(t):
+                if first_ol and len(items) == 5 and "." in t: a, b = t.split(". ", 1) if ". " in t else (t, ""); return "<li><b>%s.</b> %s</li>" % (inline(a), inline(b))
+                return "<li>%s</li>" % inline(t)
+            out.append("<ol>" + "".join(li(t) for t in items) + "</ol>"); first_ol = False; continue
+        if ln.startswith("• "):
+            items = []
+            while i < len(lines) and lines[i].startswith("• "): items.append(lines[i][2:].rstrip()); i += 1
+            out.append("<ul>" + "".join("<li>%s</li>" % inline(t) for t in items) + "</ul>"); continue
+        out.append("<p>%s</p>" % inline(ln)); i += 1
+    return "\n".join(out)
+CSS = """<style>.post{max-width:760px;margin:0 auto}.post h1{font:700 34px/1.15 var(--font);letter-spacing:-.025em;margin:8px 0 6px}.post h2{font:700 24px/1.2 var(--font)!important;letter-spacing:-.02em!important;text-transform:none!important;color:var(--label)!important;margin:34px 0 8px}.post h3{font:600 18px/1.3 var(--font)!important;text-transform:none!important;letter-spacing:0!important;color:var(--label)!important;margin:22px 0 6px}.post p,.post li{font:400 17px/1.6 var(--font)}.post li{margin:6px 0}.bby{color:var(--label2);font-size:14px;margin:0 0 18px}.btb{overflow-x:auto;margin:14px 0}.btb table{border-collapse:collapse;width:100%;font-size:14px}.btb th,.btb td{padding:8px 10px;border-bottom:1px solid var(--sep);text-align:left;vertical-align:top}.btb th{font-weight:600;color:var(--label2)}.btb code,.post code{font:13px var(--mono);word-break:break-all}.bcard{display:block;padding:18px;border-radius:16px;background:var(--card);box-shadow:var(--shadow);margin:12px 0;color:inherit;text-decoration:none!important}.bcard .bt{font:700 21px/1.25 var(--font)!important;color:var(--label)!important;text-transform:none!important;letter-spacing:-.01em!important;margin:4px 0 6px}.bcard p{margin:4px 0}.bcard:hover{transform:translateY(-1px)}.bback{font-size:14px}</style>"""
+def shell():
+    s = open(os.path.join(H, "about.html"), encoding="utf-8").read(); i = s.index("<main"); return s[:i], s[s.index("<footer"):]
+def page(head, foot, title, desc, main):
+    head = re.sub(r"<title>.*?</title>", lambda m: "<title>%s</title>" % E(title), head, count=1, flags=re.S)
+    head = re.sub(r'<meta name="claude:search" content=".*?">', lambda m: '<meta name="claude:search" content="%s">' % E(desc, quote=True), head, count=1, flags=re.S)
+    return head.replace("</head>", CSS + "</head>", 1) + "<main>" + main + "</main>\n" + foot
+posts = []
+for p in sorted(glob.glob(os.path.join(H, "blog_src", "*.txt"))):
+    L = open(p, encoding="utf-8").read().split("\n"); slug = os.path.splitext(os.path.basename(p))[0]
+    title = L[0].strip(); date, _, by = L[1].partition("·"); date = date.strip(); by = by.strip() or "Argos Sentinel"
+    d = datetime.datetime.strptime(date, "%b %d, %Y").date(); rest = L[2:]
+    intro = next((x for x in rest[rest.index("Executive Summary") + 1:] if x.strip() and not re.match(r"^\d+\.", x)), "") if "Executive Summary" in rest else ""
+    posts.append(dict(slug=slug, title=title, date=date, iso=d.isoformat(), by=by, rest=rest, intro=intro))
+posts.sort(key=lambda x: x["iso"], reverse=True)
+head, foot = shell()
+for x in posts:
+    main = '<article class="post"><p class="bback"><a href="blog.html">← All posts</a></p><h1>%s</h1><p class="bby"><time datetime="%s">%s</time> · %s</p>%s<p class="bby" style="margin-top:28px">Argos Sentinel is a personal, open-source project. This post describes patterns in public reporting and is not a verified intelligence product; check the sources before acting.</p></article>' % (E(x["title"]), x["iso"], E(x["date"]), E(x["by"]), body(x["rest"]))
+    open(os.path.join(H, "blog-%s.html" % x["slug"]), "w", encoding="utf-8").write(page(head, foot, "Argos Sentinel · " + x["title"], x["title"], main))
+cards = "".join('<a class="bcard" href="blog-%s.html"><div class="m">%s · %s</div><h2 class="bt">%s</h2><p class="m">%s</p></a>' % (x["slug"], E(x["date"]), E(x["by"]), E(x["title"]), E((x["intro"][:240] + "…") if len(x["intro"]) > 240 else x["intro"])) for x in posts)
+main = '<div class="post"><h1>Blog</h1><p class="m">Longer write-ups from Argos Sentinel: patterns in the data, checked against public reporting, with the sources and the limits stated.</p>%s</div>' % (cards or '<p class="m">No posts yet.</p>')
+open(os.path.join(H, "blog.html"), "w", encoding="utf-8").write(page(head, foot, "Argos Sentinel · Blog", "Blog: longer write-ups and analysis from Argos Sentinel", main))
+print("blog: %d post(s) built" % len(posts))

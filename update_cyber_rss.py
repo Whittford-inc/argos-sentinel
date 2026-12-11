@@ -36,6 +36,26 @@ FEEDS = [
  ("BSI press and news (Germany)", "https://www.bsi.bund.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/RSSNewsfeed_Presse_Veranstaltungen.xml?nn=910128"),
  ("CERT-Bund vulnerability notices (BSI)", "https://wid.cert-bund.de/content/public/securityAdvisory/rss"), ("CERT-Bund citizen notices (BSI)", "https://wid.cert-bund.de/content/public/buergercert/rss"),
  ("CERT.at warnings (Austria)", "https://cert.at/cert-at.de.warnings.rss_2.0.xml")]
+# Added 2026-12-11 from the owner's source list. VERIFIED_NEW: feed addresses read from the publishers' own pages. CANDIDATES: conventional feed paths that
+# were NOT verified from here (no network in the build sandbox); each is tried on every run and shown as not ok on the Feeds page if it fails.
+# Every feed in these two lists is checked against the host's robots.txt before it is fetched; a disallow skips it.
+VERIFIED_NEW = [("Vectra AI blog", "https://www.vectra.ai/blog/rss.xml"), ("Zscaler ThreatLabz", "https://www.zscaler.com/blogs/feeds/security-research"), ("Banken.nl", "https://www.banken.nl/rss/banken_rssfeed.xml")]
+CANDIDATES = [("Cybernews", "https://cybernews.com/feed/"), ("Forkast", "https://forkast.news/feed/"), ("Web Hosting Today", "https://webhosting.today/feed/"), ("T-Minus 365", "https://tminus365.com/feed/"),
+ ("secnews.gr", "https://www.secnews.gr/en/feed/"), ("CSO Online", "https://www.csoonline.com/feed/"), ("MS-ISAC advisories", "https://www.cisecurity.org/feed/advisories"),
+ ("MSRC update guide", "https://api.msrc.microsoft.com/update-guide/rss"), ("Intel 471 blog", "https://www.intel471.com/blog/rss.xml")]
+FEEDS += VERIFIED_NEW + CANDIDATES
+ROBOTS_CHECKED = {n for n, _ in VERIFIED_NEW + CANDIDATES}; CAND = {n for n, _ in CANDIDATES}
+import urllib.robotparser, urllib.parse
+_rb = {}
+def robots_ok(u):
+    p = urllib.parse.urlparse(u); k = p.scheme + "://" + p.netloc
+    if k not in _rb:
+        rp = urllib.robotparser.RobotFileParser()
+        try:
+            with urllib.request.urlopen(urllib.request.Request(k + "/robots.txt", headers={"User-Agent": "ArgosSentinel/1.0 (personal, open-source; +https://github.com/Whittford-inc/argos-sentinel)"}), timeout=15) as r: rp.parse(r.read().decode("utf-8", "replace").splitlines())
+            _rb[k] = rp
+        except Exception: _rb[k] = None   # robots.txt unreachable or absent: treated as no restrictions, as the standard says for a missing file
+    return True if _rb[k] is None else _rb[k].can_fetch("ArgosSentinel", u)
 try:
     if time.time() - os.path.getmtime(OUT) < 55 * 60:
         print("cyber rss: fresh (< 55 min old), skipped"); raise SystemExit(0)
@@ -67,6 +87,8 @@ try: old = json.load(open(OUT, encoding="utf-8"))
 except Exception: pass
 items, health = [], {}
 for name, u in FEEDS:
+    if name in ROBOTS_CHECKED and not robots_ok(u):
+        health[name] = {"ok": False, "n": 0, "err": "robots.txt disallows"}; continue
     try:
         with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=25) as r:
             root = ET.fromstring(r.read())
@@ -77,6 +99,7 @@ for name, u in FEEDS:
             if not t or not l or not d: continue
             items.append({"t": t[:180], "u": l, "s": name, "d": d.strftime("%Y-%m-%dT%H:%MZ")}); n += 1
         health[name] = {"ok": n > 0, "n": n}
+        if name in CAND: health[name]["candidate"] = True
     except Exception as ex:
         health[name] = {"ok": False, "n": 0, "err": str(ex)[:60]}
 now = dt.datetime.now(dt.timezone.utc); stamp = now.strftime("%Y-%m-%dT%H:%MZ")

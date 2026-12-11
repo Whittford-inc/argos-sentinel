@@ -17,6 +17,7 @@
       ["news.html", "All news", "One scored feed for every category", "headlines feed"],
       ["brief.html", "Daily brief", "One-page executive summary to read or print", "executive summary print"],
       ["stories.html", "Threat stories", "In-depth, sourced write-ups", "reports analysis"],
+      ["blog.html", "Blog", "Longer posts and analysis from Argos Sentinel", "articles writing posts analysis"],
       ["legal.html", "Legal and regulatory", "Laws, enforcement and guidance", "sec nydfs finra doj compliance"],
       ["whatsnew.html", "What's new", "Changes since your last visit", "latest recent"],
       ["news.html#data", "Download data", "CSV or JSON of any view", "export csv json"]
