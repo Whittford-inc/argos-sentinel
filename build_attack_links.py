@@ -87,6 +87,9 @@ def main():
     with open(tmp, "w", encoding="utf-8") as f: f.write(text)
     os.replace(tmp, OUT)
     print("wrote", OUT, len(out["groups"]), "groups", len(out["soft"]), "software", len(out["tech"]), "techniques", len(text) // 1024, "KB")
+    try:  # extra alias names from the MISP galaxy project (CC0); skipped quietly if GitHub is unreachable
+        import build_misp_aliases; build_misp_aliases.augment(OUT, verbose=False)
+    except Exception as e: print("MISP aliases skipped:", type(e).__name__, e)
     return 0
 
 if __name__ == "__main__":

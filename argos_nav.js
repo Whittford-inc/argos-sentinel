@@ -47,6 +47,7 @@
       ["coverage.html", "Source coverage", "What was queried, skipped and how fresh", "sources ledger"],
       ["datasets.html", "Datasets", "Open threat datasets ingested as summaries", "telemetry honeypot malware phishing pcap kdd"],
       ["feeds.html", "Feed scorecard", "Every feed scored, with the requirement it answers", "feeds score collection requirements register quality"],
+      ["report.html", "Report an issue", "Tell us about a bug, wrong data or a bad link (opens a GitHub issue)", "bug feedback problem error wrong broken contact github"],
       ["about.html", "About and sources", "What it is, credits and licenses", "credits license help"]
     ] }
   ];
@@ -470,4 +471,26 @@ document.addEventListener("click",function(e){var r=document.getElementById("ana
  setTimeout(state,0)},false);
 document.addEventListener("keydown",function(){setTimeout(state,0)},false);
 window.addEventListener("resize",function(){if(innerWidth>980){var r=document.getElementById("anav");if(r)r.classList.remove("an-mo");state()}});
+})();
+
+/* "Report an issue" button on every page except the Pulse home page and the report page itself. Opens report.html with this page filled in. */
+(function () {
+  try {
+    var path = location.pathname, base = path.split("/").pop();
+    if (window.__argosRpt || base === "" || /^(pulse|index|report)\.html$/i.test(base)) return;
+    window.__argosRpt = 1;
+    function add() {
+      if (document.getElementById("argos-rpt")) return;
+      var st = document.createElement("style");
+      st.textContent = "#argos-rpt{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 12px;border-radius:99px;background:rgba(40,40,44,.78);color:#fff;border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:500 13px/1 var(--font,-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif);text-decoration:none;opacity:.8}#argos-rpt:hover,#argos-rpt:focus-visible{opacity:1;outline:2px solid #0A84FF;outline-offset:2px}@media print{#argos-rpt{display:none}}";
+      (document.head || document.documentElement).appendChild(st);
+      var a = document.createElement("a");
+      a.id = "argos-rpt"; a.href = "report.html"; a.textContent = "Report an issue";
+      a.setAttribute("aria-label", "Report an issue with this page");
+      function sync() { a.href = "report.html?p=" + encodeURIComponent(base + location.hash); }
+      sync(); a.addEventListener("mousedown", sync); a.addEventListener("focus", sync); a.addEventListener("touchstart", sync, { passive: true });
+      document.body.appendChild(a);
+    }
+    if (document.body) add(); else document.addEventListener("DOMContentLoaded", add);
+  } catch (e) {}
 })();

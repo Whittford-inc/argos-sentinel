@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Argos Sentinel · Report an issue</title><meta name="claude:search" content="Report an issue with Argos Sentinel: bugs, wrong data, broken links."><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme:dark)"><link rel="stylesheet" href="apple.css"><script>const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>location.reload())</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230A0A0F%22/%3E%3Cpath%20d%3D%22M3%2016C7%2010%2011%208%2016%208s9%202%2013%208c-4%206-8%208-13%208S7%2022%203%2016Z%22%20fill%3D%22none%22%20stroke%3D%22%23F5F7FA%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%225%22%20fill%3D%22%230A84FF%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222%22%20fill%3D%22%230A0A0F%22/%3E%3C/svg%3E"><style>
+h2.sec{font:700 22px var(--font);letter-spacing:-.02em;margin:28px 0 8px}
+section[hidden],#empty[hidden]{display:none}
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.kv b{font:700 30px/1.1 var(--font);letter-spacing:-.03em}
+.up2{color:var(--red)}.dn2{color:var(--green)}.fl{color:var(--label2)}
+.spark{width:100%;height:34px;display:block;margin-top:6px}
+.pr{height:6px;border-radius:3px;background:var(--fill);margin:8px 0 2px;position:relative}.pr i{position:absolute;top:-2px;width:10px;height:10px;border-radius:50%;background:var(--tint);margin-left:-5px}
+.gauge{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--green),var(--yellow),var(--orange),var(--red));position:relative;margin:14px 0 8px}.gauge i{position:absolute;top:-5px;width:6px;height:24px;border-radius:3px;background:var(--label);margin-left:-3px}
+.lv{font:700 34px var(--font);letter-spacing:-.03em}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 12px;border-radius:99px;background:var(--fill);color:var(--label);font:500 14px var(--font);cursor:pointer;border:0}.chip[aria-pressed=true]{background:var(--tint);color:#fff}
+#ct td,#ct th,#st td,#st th{white-space:nowrap}#ct td.n,#st td.n{white-space:normal;min-width:180px}
+#ct svg{width:110px;height:26px;display:block}
+.ev a{color:var(--label);text-decoration:none;font-weight:500}.ev a:hover{text-decoration:underline}
+.col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}@media(max-width:900px){.col{grid-template-columns:1fr}}.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:6px 0 10px;background:var(--fill)}.bar i{display:block;height:100%}.tn{font:600 12px var(--font);padding:1px 8px;border-radius:99px;background:var(--fill)}.sw{border:0;background:var(--fill);border-radius:99px;min-height:34px;padding:6px 14px;font:600 16px var(--font);cursor:pointer;color:var(--label)}.ev2{margin:10px 0;padding-top:10px;border-top:1px solid var(--fill)}.ev2 a{color:var(--label);text-decoration:none;font-weight:500}.ev2 a:hover{text-decoration:underline}
+</style>
+</head><body>
+<header><a class="brand" href="index.html" aria-label="Argos Sentinel home"><b><span>Arg<svg class="eyeo" viewBox="0 5 32 22" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="16" r="5.8" fill="var(--tint)"/><circle cx="16" cy="16" r="2.3" fill="var(--bg)"/></svg>s</span><em>Sentinel</em></b></a><div class="anav" id="anav"><a class="t" href="index.html">Home</a><a class="t" href="globe.html">Map</a><a class="t" href="news.html">News</a><a class="t" href="alerts.html">Alerts</a><a class="t" href="status.html">Status</a></div></header><script src="argos_nav.js"></script>
+<main><h1 style="margin:8px 0">Report an issue</h1>
+<p class="m">Found a bug, wrong data, a broken link or a source problem? Fill this in and it opens a ready-made issue on the project's GitHub page. You need a free GitHub account to submit it, and the issue will be public.</p>
+<div class="card"><form id="rf" autocomplete="off" style="display:grid;gap:12px">
+<label>What kind of problem is it?<br><select id="rt" style="width:100%;min-height:40px"><option value="bug">Something is broken or looks wrong</option><option value="data">Wrong, stale or missing data</option><option value="link">A broken or wrong link or citation</option><option value="source">A source, copyright or terms concern</option><option value="idea">A suggestion</option><option value="other">Something else</option></select></label>
+<label>Which page? (filled in for you)<br><input id="rp" type="text" maxlength="200" style="width:100%;min-height:40px" placeholder="for example stories.html"></label>
+<label>What happened?<br><textarea id="rw" rows="5" maxlength="3000" style="width:100%" placeholder="Describe what you saw. If it is about a specific item, say which one."></textarea></label>
+<label>What did you expect instead? (optional)<br><textarea id="re" rows="3" maxlength="1500" style="width:100%"></textarea></label>
+<label style="display:flex;gap:8px;align-items:flex-start"><input id="rb" type="checkbox" checked style="margin-top:4px"><span>Include basic browser details (browser name, screen size, page address) to help reproduce it.</span></label>
+<div><button class="go" id="rg" type="submit">Open on GitHub</button> <span class="m" id="rm"></span></div>
+</form></div>
+<div class="card"><b>Before you send</b><p class="m" style="margin:6px 0 0">Issues on GitHub are public. Do not include passwords, keys, personal details, or anything from a workplace or other confidential source. For a security problem in the site itself, describe it without exploit steps. You can also browse <a id="ri" href="https://github.com/Whittford-inc/argos-sentinel/issues" target="_blank" rel="noopener noreferrer">existing reports</a> to see whether it was already raised.</p></div>
+<script>
+(function(){var $=function(i){return document.getElementById(i)},REPO="https://github.com/Whittford-inc/argos-sentinel";
+var q=new URLSearchParams(location.search),p=q.get("p")||"";
+if(!p&&document.referrer){try{var u=new URL(document.referrer);if(u.origin===location.origin&&!/report\.html$/.test(u.pathname))p=(u.pathname.split("/").pop()||"index.html")+u.hash}catch(e){}}
+$("rp").value=p.slice(0,200);
+var L={bug:"bug",data:"data",link:"data",source:"source",idea:"enhancement",other:"question"};
+var N={bug:"Bug",data:"Data problem",link:"Link or citation",source:"Source or terms concern",idea:"Suggestion",other:"Other"};
+$("rf").onsubmit=function(e){e.preventDefault();var w=$("rw").value.trim();
+ if(w.length<10){$("rm").textContent="Please describe what happened in a sentence or two.";return}
+ var t=$("rt").value,pg=$("rp").value.trim(),ex=$("re").value.trim();
+ var title=("["+N[t]+"] "+(pg?pg+": ":"")+w.replace(/\s+/g," ")).slice(0,110);
+ var body="**Type:** "+N[t]+"\n**Page:** "+(pg||"(not given)")+"\n\n### What happened\n"+w+"\n"+(ex?"\n### Expected\n"+ex+"\n":"");
+ if($("rb").checked){body+="\n---\nBrowser: "+navigator.userAgent+"\nScreen: "+screen.width+"x"+screen.height+"\nPage address: "+(pg?location.origin+location.pathname.replace(/[^/]*$/,"")+pg:"n/a")+"\n"}
+ body+="\n_Submitted from the in-site report form._";
+ var url=REPO+"/issues/new?title="+encodeURIComponent(title)+"&body="+encodeURIComponent(body.slice(0,5500))+"&labels="+encodeURIComponent(L[t]);
+ $("rm").textContent="Opening GitHub in a new tab. Review it there and press Submit new issue.";
+ window.open(url,"_blank","noopener")}})();
+</script></main>
+<footer class="foot"><svg class="lg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="5.5" fill="var(--tint)"/></svg><span><b>Argos Sentinel</b> · named for Argos Panoptes, the watchman with a hundred eyes. Built from open-source signals.</span></footer>
+<script>
+document.querySelectorAll("table").forEach(t=>{t.style.width="100%"});
+</script>
+</body></html>

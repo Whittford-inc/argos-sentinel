@@ -1,5 +1,5 @@
 {
- "at": "2026-12-11T06:09:55+00:00",
+ "at": "2026-12-11T14:40:36+00:00",
  "checks": [
   {
    "id": "json",
@@ -17,7 +17,7 @@
    "id": "news_ids",
    "label": "News row ids are unique",
    "status": "ok",
-   "detail": "4545 rows"
+   "detail": "4540 rows"
   },
   {
    "id": "news_shape",
@@ -47,13 +47,13 @@
    "id": "symbols_src",
    "label": "All stock-list sources refreshed",
    "status": "warn",
-   "detail": "failed, showing earlier copy: moex, sse"
+   "detail": "failed, showing earlier copy: us, moex, szse, sse"
   },
   {
    "id": "pulse",
    "label": "Pulse summary small, fresh, every headline linked",
    "status": "ok",
-   "detail": "58 KB, 0 hours old, 6 headlines, 0 without a link, stale: feed: IODA internet outage signals (24 h); feed: abuse.ch URLhaus recent URLs; rss: Sophos News; rss: Trend Micro Research"
+   "detail": "59 KB, 0 hours old, 6 headlines, 0 without a link, stale: Earthquakes; feed: Federal Register: cybersecurity documents; feed: NVD newly published CVEs (3 days); feed: IODA internet outage signals (24 h)"
   },
   {
    "id": "links",
@@ -65,13 +65,13 @@
    "id": "steps",
    "label": "Last update: every step succeeded",
    "status": "warn",
-   "detail": "failed: datasets, mapscores"
+   "detail": "failed: kev, conflicts, hazards, spaceweather, moon, astronews, scinews"
   },
   {
    "id": "llm",
    "label": "Local Llama tagging has run",
    "status": "ok",
-   "detail": "563 headlines tagged by llama3.1:8b"
+   "detail": "595 headlines tagged by llama3.1:8b"
   },
   {
    "id": "llm_review",
@@ -89,7 +89,7 @@
    "id": "cities",
    "label": "City-tagged news exists",
    "status": "ok",
-   "detail": "3269 stories placed in cities across 44 countries (as of 2026-12-11)"
+   "detail": "3270 stories placed in cities across 43 countries (as of 2026-12-11)"
   }
  ],
  "summary": {
