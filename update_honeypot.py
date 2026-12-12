@@ -20,6 +20,19 @@ except Exception:
     print("honeypot: no sensors configured, skipped"); raise SystemExit(0)
 
 IPV4 = re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}\b")
+MIN_DELAY_H = 24
+# Anything matching these must never reach the public file: addresses, cloud ids, keys, mail, links.
+FORBID = [("ip address", IPV4), ("ipv6 address", re.compile(r"\b(?:[0-9a-f]{1,4}:){3,7}[0-9a-f]{1,4}\b", re.I)),
+          ("cloud id", re.compile(r"ocid1\.|tenancy|\.oraclecloud\.com", re.I)),
+          ("private key", re.compile(r"BEGIN [A-Z ]*PRIVATE KEY")),
+          ("email", re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")),
+          ("link", re.compile(r"\b(?:https?|ftp)://", re.I))]
+def strings(o):
+    if isinstance(o, str): yield o
+    elif isinstance(o, dict):
+        for k, v in o.items(): yield str(k); yield from strings(v)
+    elif isinstance(o, (list, tuple)):
+        for v in o: yield from strings(v)
 def scrub(text, s):
     t = (text or "").replace(s.get("host", "\0"), "<sensor>")
     return IPV4.sub("<addr>", t)[:160]
@@ -42,6 +55,8 @@ out, errs = [], []
 for s in sensors:
     try:
         d = pull(s)
+        if float(d.get("delay_hours", 0)) < MIN_DELAY_H:   # an undelayed sensor script never publishes
+            raise RuntimeError(f"sensor summary not delayed {MIN_DELAY_H:g}h, refused")
         d.pop("top_credentials", None)          # credential pairs stay off the public site
         d.get("novel", {}).pop("credentials", None)
         out.append(d)
@@ -67,10 +82,14 @@ for d in out:
 agg = {"built": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
        "sensors": out, "errors": errs, "totals": t,
        "note": ("Own-sensor data from Argos honeypots on disposable cloud VMs. "
-                "Counts only: no source addresses, no payloads. Agent scores are advisory.")}
+                "Counts only, published at least 24 hours late: no source addresses, credentials, payloads or sensor details. Agent scores are advisory.")}
 blob = json.dumps(agg, separators=(",", ":"))
 for s in sensors:                                # last line of defence: never publish a sensor address
     if s.get("host") and s["host"] in blob:
         raise SystemExit("honeypot: sensor address found in output, refusing to write")
+for txt in strings(agg):                         # second gate, independent of the sensor-side scrub
+    for why, rx in FORBID:
+        if rx.search(txt):
+            raise SystemExit(f"honeypot: {why} found in output, refusing to write")
 open(OUT, "w").write(blob)
 print("honeypot.json:", t)

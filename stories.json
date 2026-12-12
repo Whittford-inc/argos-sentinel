@@ -4,6 +4,1912 @@
     {
       "status": "Developing",
       "updated": "2026-12-12",
+      "id": "face-search-embeddings-exposure-2026-12",
+      "title": "Unnamed face-search service left about 130 million records open, 115 million with facial embeddings, researchers say",
+      "severity": "Medium",
+      "topic": "Data breach",
+      "started": "2026-09-19",
+      "takeaways": [
+        "Cybernews researchers found an open Elasticsearch cluster of about 130 million records, roughly 115 million with facial embeddings [1].",
+        "The database was found on 19 September, reported to the host on 24 September and seen closed on 26 October [1].",
+        "The operator is unidentified, so affected people cannot be told or ask for deletion (Argos reading of [1]).",
+        "All findings come from one research team; other coverage summarises it [1][2]."
+      ],
+      "frameworks": [],
+      "timeline": [
+        {
+          "d": "2026-09-19",
+          "t": "Database found",
+          "x": "Cybernews researchers found the publicly accessible cluster [1].",
+          "s": [
+            1
+          ]
+        },
+        {
+          "d": "2026-09-24",
+          "t": "Reported to host",
+          "x": "They reported it to the hosting provider [1].",
+          "s": [
+            1
+          ]
+        },
+        {
+          "d": "2026-10-26",
+          "t": "Closed",
+          "x": "The cluster was observed to be closed [1].",
+          "s": [
+            1
+          ]
+        },
+        {
+          "d": "2026-12-09",
+          "t": "Published",
+          "x": "Cybernews published its findings and ID Tech summarised them [1][2].",
+          "s": [
+            1,
+            2
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "h": "What happened and why it matters",
+          "p": [
+            "Cybernews reports that a database belonging to an unnamed reverse face-search engine was publicly accessible, holding about 130 million records in a single index of about 293 GB [1]. About 115 million records, around 89 percent, contained facial embeddings [1].",
+            "A facial embedding is a numerical representation of a face and is generally treated as biometric data [2]. Argos's view is that this is what makes the exposure serious: a password can be changed and a face cannot."
+          ]
+        },
+        {
+          "h": "Scope and data involved",
+          "p": [
+            "Records carried embeddings, image addresses, the platform an image came from and, for some, names and locations [1][2]. The images traced to about 110 sources, including 25.86 million records from Instagram, 8.14 million from Facebook, 5.16 million from YouTube and 2.29 million from LinkedIn, with small numbers from Strava and Bluesky [1].",
+            "About 70.6 million records carried Google Images source information [1]. More than 43 million records held some personal data, about 1.28 million included full name and country and about 1.14 million included city [1].",
+            "Sources included medical booking sites, university staff directories, lawyers' pages and about 22,000 records from an adult-services platform [1]. Record counts are not counts of people, since one person can appear many times [1]."
+          ]
+        },
+        {
+          "h": "Background and root cause",
+          "p": [
+            "The exposure was an Elasticsearch cluster reachable without restriction [1]. The service's website had no contact details, terms of service or privacy policy [1][2].",
+            "Argos notes that open search clusters are a long-running configuration failure; the research does not say why this one was open."
+          ]
+        },
+        {
+          "h": "Attack chain and actor",
+          "p": [
+            "No attack is reported: the research describes exposure, not theft [1]. Whether anyone other than the researchers copied the data is not stated [1], so Argos gives no ATT&CK mapping.",
+            "The operator is unknown. Researchers said it may be based in Brazil, given many Brazilian sources and Portuguese field names, and said this is not confirmed [1]. At least 200 records related to people in Spain and 106 to people in the United States [1]."
+          ]
+        },
+        {
+          "h": "Detection, mitigation and what it does not cover",
+          "p": [
+            "No indicators are published [1].",
+            "The cluster is reported closed, which stops that route but does not recall any copy made while it was open [1].",
+            "Argos advises organisations that publish staff photographs to weigh what a face-search index can do with them, to avoid relying on a photograph or a face match alone to verify identity, and to use liveness checks and a second factor for high-risk actions. Executives and public-facing staff should expect impersonation attempts that use their pictures."
+          ]
+        },
+        {
+          "h": "Business and regulatory impact",
+          "p": [
+            "The researchers warned that facial biometric data could be used for identity theft and impersonation [2].",
+            "Biometric data is a special category under the GDPR, and records relating to people in Spain could in Argos's view draw supervisory interest, although no regulator action is reported in the pages opened.",
+            "Banks and other firms that use selfie checks in onboarding should note that large open collections of face data add to impersonation risk; no source reports that these records have been used that way (Argos assessment)."
+          ]
+        },
+        {
+          "h": "Conflicting accounts, unknowns and outlook",
+          "p": [
+            "There is no independent account to compare: ID Tech relays the Cybernews findings [2].",
+            "Unknown: who runs the service, how long the cluster was open before 19 September, whether others copied it, how many distinct people are included and whether the operator still runs a copy [1].",
+            "Argos rates this Medium and Developing: very large sensitive exposure, single research source, closed weeks before publication and no known misuse [1]. Confidence in the findings is moderate. Over the next 7 to 30 days Argos expects possible identification of the operator or regulator interest; evidence of copying or sale would raise the severity to High. This is Argos's judgement."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "priority": "P2",
+          "owner": "Identity and fraud teams",
+          "when": "within 30 days",
+          "invest": "medium",
+          "risk": "Impersonation",
+          "metric": "High-risk flows with second factor",
+          "src": [
+            1,
+            2
+          ],
+          "a": "Do not accept a face match or photograph alone for high-risk identity decisions; require liveness and a second factor"
+        }
+      ],
+      "iocs": [],
+      "detections": [],
+      "assets": "Facial embeddings, image links, names and locations held by an unidentified face-search service",
+      "gaps": [
+        "Single research source",
+        "Operator unidentified",
+        "No evidence either way on third-party access"
+      ],
+      "related": {
+        "q": "face search"
+      },
+      "sources": [
+        {
+          "n": 1,
+          "title": "Face-search engine exposed 115 million facial biometric records",
+          "pub": "Cybernews",
+          "date": "9 Dec 2026",
+          "url": "https://cybernews.com/security/exposed-face-search-facial-biometric-records-database/",
+          "type": "Original research"
+        },
+        {
+          "n": 2,
+          "title": "Face search engine left 115 million facial embeddings exposed in open database, researchers say",
+          "pub": "ID Tech",
+          "date": "9 Dec 2026",
+          "url": "https://idtechwire.com/face-search-engine-left-115-million-facial-embeddings-exposed-in-open-database-researchers-say/",
+          "type": "News (summarising Cybernews)"
+        }
+      ],
+      "families": []
+    },
+    {
+      "status": "Developing",
+      "updated": "2026-12-12",
+      "id": "monta-fulfilment-api-breach-2026-11",
+      "title": "Dutch fulfilment firm Monta: automated attack on an API link exposed online shoppers' names and contact details",
+      "severity": "Medium",
+      "topic": "Data breach",
+      "started": "2026-11-30",
+      "takeaways": [
+        "An unauthorised party reached consumer contact details on 30 November through an automated attack on one of Monta's API links, according to reporting on Monta's statements [2].",
+        "Names, addresses, email addresses and sometimes phone numbers were exposed; Monta says passwords, payment data and purchase data were not [1][3].",
+        "Monta serves more than 3,000 online shops and has not said how many consumers are affected [3][4].",
+        "Shoppers should expect convincing delivery-themed phishing [2]."
+      ],
+      "frameworks": [
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1190",
+          "label": "Exploit Public-Facing Application",
+          "note": "Argos mapping of the automated attack on an API link."
+        }
+      ],
+      "timeline": [
+        {
+          "d": "2026-11-30",
+          "t": "Attack",
+          "x": "An outside party reached consumer contact details; Monta says it closed the vulnerability immediately [1][2].",
+          "s": [
+            1,
+            2
+          ]
+        },
+        {
+          "d": "2026-12-07",
+          "t": "Disclosure",
+          "x": "The incident became known and Monta published statements; shops began informing customers [2][4].",
+          "s": [
+            2,
+            4
+          ]
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Statement updated",
+          "x": "Monta's incident page shows a last update on 10 December [1].",
+          "s": [
+            1
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "h": "What happened and why it matters",
+          "p": [
+            "Monta, a Dutch e-commerce fulfilment company, says an unauthorised third party was able to access certain consumer contact details in an IT security incident on 30 November [1]. The people affected are shoppers who ordered from online stores that use Monta to ship purchases [4].",
+            "The Dutch Daily, reporting Monta's statements, says access was achieved by an automated attack on one of the company's API links with other systems, and that Monta closed the leak the same day [2]. Argos's view is that this is a supplier breach of a familiar kind: the shopper has no relationship with the firm that lost the data and may not recognise its name."
+          ]
+        },
+        {
+          "h": "Scope and data involved",
+          "p": [
+            "Exposed data comprises names, addresses, email addresses and in some cases phone numbers [1][3]. Monta says passwords, payment data and purchase data were not taken, and reporting adds that account numbers and copies of identity documents were not leaked [1][3]. The Dutch Daily also lists national service numbers as not exposed [2].",
+            "Monta serves more than 3,000 online retailers and is described by teiss as a DHL subsidiary with over 1,500 employees in several European countries [3][4]. Retailers named in reporting include Action, Dille & Kamille and NRC Webwinkel as affected, and Cybernews lists further Monta clients without saying they were affected [2][3]. The number of consumers is unpublished [3][4].",
+            "Monta says its retention policy means the data covers a limited period [1]. The Dutch Daily reports that contact details are anonymised after 90 days by default, which would point to orders from about September to November 2026; that window is the publication's inference [2]."
+          ]
+        },
+        {
+          "h": "Background and root cause",
+          "p": [
+            "Monta has not said what weakness the automated attack used, such as missing authentication, weak authorisation or a leaked key [3]. The company says other systems were unaffected and the attacker did not reach its internal IT environment [4].",
+            "Monta also states that it is ISO 27001 certified and complies with NIS2 requirements [3][4]. Argos notes that certification does not tell readers how this API was protected.",
+            "Separately, CISA published flaws in an EV charging platform also named Monta (monta.app) in October; that is a different product, and Argos found no source linking it to this fulfilment company."
+          ]
+        },
+        {
+          "h": "Attack chain and actor",
+          "p": [
+            "The known chain is an automated attack on an API connection from outside, retrieval of contact records, and closure of the weakness [1][2] (Argos mapping: T1190). How many requests were made and how long the access lasted are unpublished [3].",
+            "No actor is named, and Argos makes no attribution [1][3]. Monta says it has no sign so far that the data has been misused [1]."
+          ]
+        },
+        {
+          "h": "Indicators and hunting",
+          "p": [
+            "No indicators have been published [1][3].",
+            "Argos suggests that shops and logistics providers review integration APIs for bulk or sequential record reads, requests without expected client identity, and spikes outside normal order flow around 30 November. These are Argos's checks."
+          ]
+        },
+        {
+          "h": "Mitigation and consumer advice",
+          "p": [
+            "Monta says it closed the vulnerability and added security measures [1].",
+            "The Dutch Daily advises shoppers not to click links in unexpected messages, to check orders directly on the shop's site, never to share passwords, codes or payment details, and to report suspicious mail to the Dutch Fraudehelpdesk [2]. Anyone who has already clicked should contact their bank, file a police report and have the device checked if they opened an attachment [2].",
+            "A patch does not take back data already read, so parcel-themed scams remain possible for as long as the addresses stay accurate (Argos assessment)."
+          ]
+        },
+        {
+          "h": "Business and regulatory impact",
+          "p": [
+            "Monta made a notification to the Dutch data protection authority and informed the affected webshops [1][2]. Monta considers it unlikely that the incident poses a high risk to consumers [4].",
+            "For retailers, Argos's advice is that each controller should record its own assessment rather than rely only on the processor's view, and check that fulfilment contracts limit retention and require prompt notice."
+          ]
+        },
+        {
+          "h": "Competing and conflicting accounts",
+          "p": [
+            "Accounts agree on the data types. Cybernews says the access method remains unclear, while The Dutch Daily reports an automated attack on an API link from Monta's statements [2][3]. Argos treats the API detail as resting on one outlet's reading of the company's notice [2]."
+          ]
+        },
+        {
+          "h": "What is not known, and outlook",
+          "p": [
+            "Unknown: the number of consumers, the full list of affected shops, the weakness exploited and whether the data is being offered or used [2][3].",
+            "Argos rates this Medium and Developing: contact data only, from a supplier with a wide retail base, and no reported misuse [1][3]. Confidence in the data types is high. Over the next 7 to 30 days Argos expects more shops to notify customers and some delivery-themed phishing; evidence of sale or large counts would raise the severity. This is Argos's judgement."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "priority": "P2",
+          "owner": "Privacy and customer service",
+          "when": "within 72 h",
+          "invest": "low",
+          "risk": "Customer phishing",
+          "metric": "Assessment on file",
+          "src": [
+            1,
+            2
+          ],
+          "a": "Retailers using Monta: confirm whether your customers are included, record your GDPR assessment and warn customers about parcel-themed phishing"
+        },
+        {
+          "priority": "P3",
+          "owner": "Application security",
+          "when": "within 30 days",
+          "invest": "medium",
+          "risk": "Repeat scraping",
+          "metric": "APIs reviewed",
+          "src": [
+            2
+          ],
+          "a": "Review integration APIs for authentication, rate limits and bulk-read alerts"
+        }
+      ],
+      "iocs": [],
+      "detections": [],
+      "assets": "Monta API integration and consumer contact data of client webshops",
+      "gaps": [
+        "Affected count unpublished",
+        "Weakness unnamed",
+        "No indicators"
+      ],
+      "related": {
+        "q": "Monta"
+      },
+      "sources": [
+        {
+          "n": 1,
+          "title": "Beveiligingsincident",
+          "pub": "Monta",
+          "date": "updated 10 Dec 2026",
+          "url": "https://gomonta.com/nl/beveiligingsincident/",
+          "type": "Company statement (primary)"
+        },
+        {
+          "n": 2,
+          "title": "Monta data breach: what action shoppers should do now",
+          "pub": "The Dutch Daily",
+          "date": "8 Dec 2026",
+          "url": "https://thedutchdaily.nl/monta-data-breach-action-dille-kamille/",
+          "type": "News"
+        },
+        {
+          "n": 3,
+          "title": "Personal details of online shoppers exposed in Monta data breach",
+          "pub": "Cybernews",
+          "date": "10 Dec 2026",
+          "url": "https://cybernews.com/security/monta-fulfillment-company-customer-data-breach/",
+          "type": "News"
+        },
+        {
+          "n": 4,
+          "title": "DHL subsidiary Monta discloses data breach affecting online shoppers",
+          "pub": "teiss",
+          "date": "11 Dec 2026",
+          "url": "https://www.teiss.co.uk/news/dhl-subsidiary-monta-discloses-data-breach-affecting-online-shoppers-18618",
+          "type": "News"
+        }
+      ],
+      "families": []
+    },
+    {
+      "status": "Developing",
+      "updated": "2026-12-12",
+      "id": "webgo-customer-system-breach-2026-12",
+      "title": "German web host webgo: attackers reached the customer and contract system, including bank details and some domain transfer codes",
+      "severity": "Medium",
+      "topic": "Data breach",
+      "started": "2026-12-03",
+      "takeaways": [
+        "Attackers got into webgo's customer and contract management system on 3 December and could access personal data [1].",
+        "Depending on the customer, this includes contact data, bank details, usernames, service PINs, invoices and some domain transfer codes [1].",
+        "webgo says it has no evidence of access to hosting infrastructure, customer websites or hosting backups [1].",
+        "The company closed the exploited vulnerability, reset service PINs and deactivated affected transfer codes and some passwords [1]."
+      ],
+      "frameworks": [
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1190",
+          "label": "Exploit Public-Facing Application",
+          "note": "Argos mapping, moderate to low confidence: webgo refers to an exploited vulnerability without naming the application."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1213",
+          "label": "Data from Information Repositories",
+          "note": "Argos mapping of access to the customer management system."
+        }
+      ],
+      "timeline": [
+        {
+          "d": "2026-12-03",
+          "t": "Unauthorised access",
+          "x": "The access to the customer and contract management system took place [1][2].",
+          "s": [
+            1,
+            2
+          ]
+        },
+        {
+          "d": "2026-12-04",
+          "t": "Detected and announced",
+          "x": "webgo confirmed the incident and informed customers [1].",
+          "s": [
+            1
+          ]
+        },
+        {
+          "d": "2026-12-05",
+          "t": "Update",
+          "x": "webgo reported no further attack attempts as of 15:15 and said hosting systems showed no sign of access [1].",
+          "s": [
+            1
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "h": "What happened and why it matters",
+          "p": [
+            "webgo, a German hosting provider, says attackers gained unauthorised access to its customer and contract management system on 3 December and were able to access personal data [1]. It confirmed the incident on 4 December and published an update on 5 December [1].",
+            "The mix of data matters. A criminal holding a customer's invoices, bank details and service PIN can, in Argos's view, write or call convincingly as the host, and domain transfer codes are what is needed to move a domain to another registrar."
+          ]
+        },
+        {
+          "h": "Scope and data involved",
+          "p": [
+            "Depending on the customer, the data includes names, addresses, email addresses, phone numbers, sometimes dates of birth, company details and VAT identifiers, bank details, usernames, service PINs, order, invoice and dunning data, the IP addresses used for orders, domain information and some transfer codes [1]. The exact extent of the data leak was still being investigated [1].",
+            "The number of affected customers has not been published [2]. webgo says it has no evidence of access to hosting infrastructure, customer websites, content management installations or hosting backups, and that websites and email were not affected [1]."
+          ]
+        },
+        {
+          "h": "Background and root cause",
+          "p": [
+            "webgo says it closed the vulnerability that was exploited but does not name the software or the flaw [1]. The affected system, the one holding contracts and customer records, is separate in its account from the hosting platform [1].",
+            "s-edv reports a further detail about technical service provider credentials, attributed to a customer letter published elsewhere; Argos did not open that letter and does not rely on the claim [3]."
+          ]
+        },
+        {
+          "h": "Attack chain and actor",
+          "p": [
+            "The published chain is: exploitation of a vulnerability, access to the customer and contract system, ability to read customer data, detection and shut-out a day later [1] (Argos mapping: T1190, then T1213). Whether data was bulk copied has not been determined [1].",
+            "No actor is named. webgo filed a criminal complaint against unknown persons [1]."
+          ]
+        },
+        {
+          "h": "Detection and hunting",
+          "p": [
+            "No indicators have been published [1].",
+            "Argos suggests customers check the webgo portal for sessions, contact data, bank details or contracts they did not change, watch DNS records and domain status for unexpected transfer or name server changes, and review bank statements for direct debits they do not recognise. These are Argos's own checks."
+          ]
+        },
+        {
+          "h": "Mitigation and what it does not cover",
+          "p": [
+            "webgo secured the affected systems, cut off access, closed the vulnerability, reset service PINs, deactivated affected transfer codes and deactivated portal passwords for some accounts [1]. External experts are validating the protections [1].",
+            "It advises customers to change the webgo password, enable two-factor authentication, log in only by typing login.webgo.de, avoid links in emails, check invoices in the portal and change passwords stored in contract comments [1].",
+            "None of this recalls names, addresses or bank details already seen, so fraud attempts can continue after the technical fix (Argos assessment)."
+          ]
+        },
+        {
+          "h": "Business and regulatory impact",
+          "p": [
+            "webgo reported the incident to the Hamburg data protection authority and is cooperating with law enforcement and the federal cyber security office, the BSI [1]. It said replies to data subject access requests are delayed by volume [1].",
+            "Business customers whose own customers' data sits in webgo-hosted sites have, on webgo's account, no sign of exposure through this incident [1]. Those who stored credentials in contract comments should treat them as exposed (Argos advice, consistent with webgo's request to change them [1])."
+          ]
+        },
+        {
+          "h": "Related incidents and conflicting accounts",
+          "p": [
+            "IT-Daily places the case beside incidents at Kontist and CLARK and reports no evidence of a connection [4]. Argos has also covered the separate intrusion at IONOS and its registrar sister companies, and has seen no source linking webgo to it.",
+            "The accounts of webgo agree on the main facts; the one extra claim about service provider credentials rests on a letter Argos has not verified [1][2][3]."
+          ]
+        },
+        {
+          "h": "What is not known",
+          "p": [
+            "Unknown: the number affected, the vulnerability, whether data was copied out, who did it and whether any domain was moved or account misused [1][2].",
+            "A published data set, confirmed domain hijacks or evidence of access to hosting systems would raise the severity."
+          ]
+        },
+        {
+          "h": "Argos assessment and outlook",
+          "p": [
+            "Argos rates this Medium and Developing: sensitive customer data was reachable, but hosting systems are reported unaffected and the response included resetting the riskiest secrets [1]. Confidence in the access is high and in the full scope low.",
+            "Over the next 7 to 30 days Argos expects phishing that imitates webgo invoices or security notices and possibly a fuller scope statement. This is Argos's judgement."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "priority": "P1",
+          "owner": "Hosting account owner",
+          "when": "within 24 h",
+          "invest": "low",
+          "risk": "Account takeover",
+          "metric": "Changes made",
+          "src": [
+            1
+          ],
+          "a": "Change the webgo password and any password stored in contract comments; enable two-factor authentication"
+        },
+        {
+          "priority": "P2",
+          "owner": "IT and finance",
+          "when": "within 72 h",
+          "invest": "low",
+          "risk": "Domain or payment fraud",
+          "metric": "Weekly check in place",
+          "src": [
+            1
+          ],
+          "a": "Monitor domains for unexpected transfer or DNS changes and bank accounts for unknown direct debits"
+        }
+      ],
+      "iocs": [],
+      "detections": [],
+      "assets": "webgo customer and contract management system",
+      "gaps": [
+        "Number affected unpublished",
+        "Vulnerability unnamed",
+        "Exfiltration not determined",
+        "No indicators"
+      ],
+      "related": {
+        "q": "webgo"
+      },
+      "sources": [
+        {
+          "n": 1,
+          "title": "Cyberangriff auf webgo",
+          "pub": "webgo",
+          "date": "4 Dec 2026, updated 5 Dec",
+          "url": "https://webgo.de/blog/cyberangriff-auf-webgo",
+          "type": "Company statement (primary)"
+        },
+        {
+          "n": 2,
+          "title": "webgo Cyberangriff: Kundendaten",
+          "pub": "Netz-Trends",
+          "date": "Dec 2026",
+          "url": "https://www.netz-trends.de/webgo-cyberangriff-kundendaten-dezember-2026/",
+          "type": "News"
+        },
+        {
+          "n": 3,
+          "title": "webgo Cyberangriff: Kundenverwaltung, Bankdaten, Transfercodes",
+          "pub": "s-edv",
+          "date": "Dec 2026",
+          "url": "https://s-edv.com/news/webgo-cyberangriff-kundenverwaltung-bankdaten-transfercodes",
+          "type": "Blog"
+        },
+        {
+          "n": 4,
+          "title": "Angriffswelle: Kontist, Clark, webgo",
+          "pub": "IT-Daily",
+          "date": "Dec 2026",
+          "url": "https://www.it-daily.net/shortnews/angriffswelle-kontist-clark-webgo",
+          "type": "News"
+        }
+      ],
+      "families": []
+    },
+    {
+      "status": "Developing",
+      "updated": "2026-12-12",
+      "id": "kontist-fintech-account-access-2026-12",
+      "title": "German business-banking app Kontist went offline after unauthorised account access; transfers restored with limits",
+      "severity": "High",
+      "topic": "Financial services",
+      "started": "2026-12-03",
+      "takeaways": [
+        "Kontist detected unauthorised access on 3 December and took systems, including its app, offline on 4 December [2].",
+        "Affected data reportedly includes email addresses, hashed passwords and some account logins; a customer notice lists far more, including IBANs, balances and tax numbers [2].",
+        "Outgoing transfers returned in the app with a cap of 10,000 euros a day; Kontist says it has found no fraudulent transfers so far [1].",
+        "Its banking partner Solaris is reported to say the incident was confined to Kontist and its own core systems were not compromised [3][6]."
+      ],
+      "frameworks": [
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1078",
+          "label": "Valid Accounts",
+          "note": "Argos mapping of the reported access to some account logins; how they were used or obtained is unpublished."
+        }
+      ],
+      "timeline": [
+        {
+          "d": "2026-12-03",
+          "t": "Access detected; limits lowered",
+          "x": "Kontist detected unauthorised access and set temporary limits of 1,000 euros for transfers and 500 euros for cards [2][3].",
+          "s": [
+            2,
+            3
+          ]
+        },
+        {
+          "d": "2026-12-04",
+          "t": "Systems offline",
+          "x": "The app and related systems were taken offline as a precaution [2][3].",
+          "s": [
+            2,
+            3
+          ]
+        },
+        {
+          "d": "2026-12-06",
+          "t": "Company statement",
+          "x": "Kontist published a statement on the evening of 6 December and offered outgoing payments through a transfer form [4].",
+          "s": [
+            4
+          ]
+        },
+        {
+          "d": "2026-12-08",
+          "t": "Read-only app",
+          "x": "The app returned in read-only form, with a new password required through reset [5].",
+          "s": [
+            5
+          ]
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Limit raised",
+          "x": "From 09:00 CET the transfer limit was 5,000 euros a day, with card payments at 500 euros [2].",
+          "s": [
+            2
+          ]
+        },
+        {
+          "d": "2026-12-11",
+          "t": "App transfers restored",
+          "x": "Outgoing transfers were possible again in the mobile app with a daily cap of 10,000 euros [1].",
+          "s": [
+            1
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "h": "What happened and why it matters",
+          "p": [
+            "Kontist, which offers business banking to self-employed customers in Germany, detected unauthorised access by third parties on 3 December and took its systems offline the next day [2]. Customers were locked out over the weekend and into the following week [3].",
+            "Argos's view is that the case matters on two counts: the customers are businesses that need daily payments, including to tax offices, and the reported data set would allow very convincing fraud against them."
+          ]
+        },
+        {
+          "h": "Scope of disruption",
+          "p": [
+            "During the outage incoming SEPA payments and direct debits continued [3]. The app came back read-only around 8 December [5]. As of the statement updated on 11 December, customers can view balances, transactions, cards, statements and documents, receive payments, have direct debits run, and use 3D Secure, Google Pay and Apple Pay [1].",
+            "Outgoing transfers, including standing orders, work only in the mobile app and are capped at 10,000 euros per customer per day; card payments are capped at 500 euros [1]. A rejected transfer blocks outgoing transfers for 24 hours, which Kontist attributes to a security rule of Solaris [1]. Password resets are limited to two in 12 hours and new devices cannot be registered [1]. No date has been given for lifting the remaining limits [1]. The number of affected customers is unpublished [1][2]."
+          ]
+        },
+        {
+          "h": "Data involved",
+          "p": [
+            "BornCity reports that email addresses, hashed passwords and some account logins were affected [2].",
+            "It also quotes a data protection notice received by a customer, which lists, varying by case: name, date of birth, address, email, phone number, tax number, password hashes, IBANs, account details, balances, transaction histories, device binding and multi-factor data, and data in systems linked to the Kontist by Shine app [2]. This notice was not published by Kontist and Argos treats its wording as single-source [2]. Kontist's public statement says it is still assessing the impact on personal data [1]."
+          ]
+        },
+        {
+          "h": "Background and root cause",
+          "p": [
+            "No entry method or weakness has been published [1][2]. The public accounts do not say whether the attackers used reused passwords, a flaw in the application or access to an internal system.",
+            "Kontist works with Solaris as its banking partner [1]. Solaris is reported to say the incident was isolated to Kontist, that its platform and core banking were not compromised and that controls blocked unauthorised withdrawals [3][6]."
+          ]
+        },
+        {
+          "h": "Attack chain and actor",
+          "p": [
+            "What can be reconstructed is limited: unauthorised access, access to some account logins and data, then transfer attempts that the customer notice says failed [2] (Argos mapping: T1078 for account access, with low confidence). The reported notice says there was no financial damage [2]. Kontist says it has found no evidence of fraudulent transfers so far [1].",
+            "No actor has been named and Argos makes no attribution [1][2]."
+          ]
+        },
+        {
+          "h": "Detection and hunting",
+          "p": [
+            "No indicators have been published [1][2].",
+            "The practical checks reported for customers are to review registered devices, phone numbers and transactions, use only reset links they requested themselves and confirm changed supplier bank details by calling back [7]. Kontist lists support@kontist.com, support@solarisgroup.com and kontist@notify.shine.co as its sender addresses [1]."
+          ]
+        },
+        {
+          "h": "Mitigation and what it does not cover",
+          "p": [
+            "All customer passwords were reset and active sessions ended, according to BornCity [2]. Limits and the block on new devices constrain what an intruder could move [1].",
+            "Argos notes that these steps do not protect a password reused on other services, and do not stop phishing or invoice fraud built from names, tax numbers, IBANs and transaction histories if those were copied. Customers should change reused passwords and be wary of messages claiming to come from tax authorities or suppliers."
+          ]
+        },
+        {
+          "h": "Business and regulatory impact",
+          "p": [
+            "Kontist says it has informed the competent supervisory authorities and is working with external experts [1]. BornCity reports notification to Solaris's data protection officer, BaFin and the responsible data protection authority [2].",
+            "Deposits are protected up to 100,000 euros according to konto.org, which concerns bank insolvency rather than fraud losses [3].",
+            "For banks and banking-as-a-service providers, Argos reads this as a test of third-party oversight: the partner bank's systems may be untouched while the customer-facing firm that handles logins and data is not. DORA-style incident and supplier obligations are likely relevant, which is Argos's judgement."
+          ]
+        },
+        {
+          "h": "Related reporting",
+          "p": [
+            "IT-Daily reported incidents at the insurance broker app CLARK, involving a flaw at a technical service provider, and at the hosting company webgo in the same period, and says there is no evidence of a connection [8]."
+          ]
+        },
+        {
+          "h": "Competing and conflicting accounts",
+          "p": [
+            "The public statement says the effect on personal data is not yet determined, while the customer notice quoted by BornCity lists specific categories [1][2]. Transfer limits also changed quickly: 5,000 euros on 10 December and 10,000 euros in the statement of 11 December [1][2]."
+          ]
+        },
+        {
+          "h": "What is not known",
+          "p": [
+            "Unpublished: the entry method, how long access lasted, how many accounts were affected, whether data left the systems, the actor and when normal service returns [1][2].",
+            "Confirmed customer losses or evidence of bulk exfiltration would raise the severity; a forensic report narrowing access to a few accounts would lower it."
+          ]
+        },
+        {
+          "h": "Argos assessment and outlook",
+          "p": [
+            "Argos rates this High and Developing: days of outage at a financial service with account-level access reported, and no confirmed losses [1][2]. Confidence in the outage and access is high, in the full data list moderate to low.",
+            "Over the next 7 to 30 days Argos expects limits to be lifted in stages, firmer statements on data, possible supervisory interest and targeted phishing. This is Argos's judgement."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "priority": "P1",
+          "owner": "Account holder or finance lead",
+          "when": "within 24 h",
+          "invest": "low",
+          "risk": "Account takeover",
+          "metric": "Checks done",
+          "src": [
+            2,
+            7
+          ],
+          "a": "Kontist users: change any reused password, check registered devices, phone numbers and recent transactions"
+        },
+        {
+          "priority": "P1",
+          "owner": "Accounts payable",
+          "when": "immediately",
+          "invest": "low",
+          "risk": "Payment fraud",
+          "metric": "Call-back rule in force",
+          "src": [
+            7
+          ],
+          "a": "Confirm any change of bank details or urgent payment request by calling a known number"
+        },
+        {
+          "priority": "P2",
+          "owner": "Third-party risk",
+          "when": "within 30 days",
+          "invest": "medium",
+          "risk": "Gaps between provider duties",
+          "metric": "Contracts reviewed",
+          "src": [
+            1,
+            6
+          ],
+          "a": "Firms using banking-as-a-service partners: verify who holds login data and who must notify whom after an incident"
+        }
+      ],
+      "iocs": [],
+      "detections": [],
+      "assets": "Kontist by Shine app and online banking; accounts held with Solaris",
+      "gaps": [
+        "Entry method unpublished",
+        "Affected customer count unknown",
+        "Exfiltration not confirmed",
+        "No indicators"
+      ],
+      "related": {
+        "q": "Kontist"
+      },
+      "sources": [
+        {
+          "n": 1,
+          "title": "Statement zum aktuellen Kontist-Vorfall",
+          "pub": "Kontist",
+          "date": "11 Dec 2026",
+          "url": "https://kontist.com/product/statement-zum-aktuellen-kontist-vorfall/",
+          "type": "Company statement (primary)"
+        },
+        {
+          "n": 2,
+          "title": "Nach Cybervorfall: Neues vom Drama bei Kontist",
+          "pub": "BornCity",
+          "date": "10 Dec 2026",
+          "url": "https://borncity.com/blog/2026/12/10/nach-cybervorfall-neues-vom-drama-bei-kontist-10-dez-2026/",
+          "type": "Security blog (quotes a customer notice)"
+        },
+        {
+          "n": 3,
+          "title": "Kontist weiter offline, Kunden bleiben auch am Montag ausgesperrt",
+          "pub": "konto.org",
+          "date": "7 Dec 2026",
+          "url": "https://www.konto.org/news/33765-kontist-weiter-offline-kunden-bleiben-auch-am-montag-ausgesperrt/",
+          "type": "News"
+        },
+        {
+          "n": 4,
+          "title": "Kontist seit Tagen offline: die bekannten Details zum Vorfall",
+          "pub": "mobiFlip",
+          "date": "Dec 2026",
+          "url": "https://www.mobiflip.de/kontist-seit-tagen-offline-das-sind-die-bekannten-details-zum-vorfall/",
+          "type": "News"
+        },
+        {
+          "n": 5,
+          "title": "Kontist: read-only app returns",
+          "pub": "WinFuture",
+          "date": "8 Dec 2026",
+          "url": "https://winfuture.de/news,163193.html",
+          "type": "News"
+        },
+        {
+          "n": 6,
+          "title": "Kontist outage: app and online banking offline",
+          "pub": "CyberDelegate",
+          "date": "Dec 2026",
+          "url": "https://www.cyberdelegate.com/kontist-outage-app-online-banking-offline/",
+          "type": "News"
+        },
+        {
+          "n": 7,
+          "title": "Kontist Sicherheitsvorfall: Kundenkonten, Passwörter, Phishing",
+          "pub": "s-edv",
+          "date": "Dec 2026",
+          "url": "https://s-edv.com/news/kontist-sicherheitsvorfall-dezember-2026-kundenkonten-passwoerter-phishing",
+          "type": "Blog (self-described as AI-generated, review pending)"
+        },
+        {
+          "n": 8,
+          "title": "Angriffswelle: Kontist, Clark, webgo",
+          "pub": "IT-Daily",
+          "date": "Dec 2026",
+          "url": "https://www.it-daily.net/shortnews/angriffswelle-kontist-clark-webgo",
+          "type": "News"
+        }
+      ],
+      "families": []
+    },
+    {
+      "status": "Developing",
+      "updated": "2026-12-12",
+      "id": "mobiliar-swiss-cyberattack-wave-2026-12",
+      "title": "Swiss insurer Mobiliar says data of more than 10,000 customers was accessed, in a week of attacks on Swiss financial and software firms",
+      "severity": "High",
+      "topic": "Financial services",
+      "started": "2026-12-07",
+      "takeaways": [
+        "Mobiliar detected unusual access to a system interface used to identify customers, and attackers reportedly gained access to data of more than 10,000 insured people [1].",
+        "It has blocked its customer portal and app until the gap is closed; the data types and whether data was taken are still under investigation [1].",
+        "The same week saw incidents at software maker Abacus, private bank Maerki Baumann, banking software firm Avaloq and others, with no evidence linking them [5].",
+        "Swiss users of these firms should expect targeted phishing and verify contact through known channels (Argos advice)."
+      ],
+      "frameworks": [
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1190",
+          "label": "Exploit Public-Facing Application",
+          "note": "Argos mapping and low confidence: Mobiliar describes unusual access to an interface and a gap to be closed, not the technique."
+        }
+      ],
+      "timeline": [
+        {
+          "d": "2026-12-07",
+          "t": "Unusual access at Mobiliar",
+          "x": "Mobiliar says it noticed unusual access to a system interface early in the week of 7 December; the exact day is not given [1].",
+          "s": [
+            1
+          ]
+        },
+        {
+          "d": "2026-12-09",
+          "t": "Abacus incident",
+          "x": "Abacus opened a status entry at 01:51 and later said it was an AI-assisted attack [7].",
+          "s": [
+            7
+          ]
+        },
+        {
+          "d": "2026-12-10",
+          "t": "More Swiss incidents reported",
+          "x": "Reporting covered the Abacus attack, a data leak affecting Maerki Baumann through an IT provider and unauthorised access to an Avaloq software repository [5].",
+          "s": [
+            5
+          ]
+        },
+        {
+          "d": "2026-12-11",
+          "t": "Mobiliar goes public",
+          "x": "Mobiliar announced the incident and blocked its portal and app [1].",
+          "s": [
+            1
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "h": "What happened and why it matters",
+          "p": [
+            "Mobiliar said that early in the week it noticed unusual access to a system interface that is used to identify customers [1]. According to its statement, attackers reportedly gained unauthorised access to data of more than 10,000 insured people [1]. Which data, and whether it was copied out, is still being investigated [1].",
+            "Netzwoche reports that Mobiliar insures about one in three Swiss households and companies and has more than 2.4 million customers [3]. An interface built to confirm who a customer is can, in Argos's view, be attractive to fraudsters, because the details it handles are what impersonation needs; the company has not said which fields were exposed."
+          ]
+        },
+        {
+          "h": "Scope and effect",
+          "p": [
+            "The customer portal and the Meine Mobiliar app are blocked until the gap is closed [1]. Telephone, email and local agencies remain available, as do the Mobi24 assistance service and the JurLine legal line [1]. Mobiliar says it is informing affected people [1].",
+            "Inside IT and Netzwoche carry the same figure of more than 10,000 [2][3]."
+          ]
+        },
+        {
+          "h": "The wider Swiss week",
+          "p": [
+            "Abacus, a business software maker, disconnected internal servers after what it described as an AI-assisted attack; its electronic data interchange and e-business services were affected, and it informed the federal cyber security office and the data protection commissioner [6][7]. Inside IT puts its customer base at about 65,000 companies in Switzerland and Germany [6]. Its status page moved to monitoring on 10 December [7].",
+            "Private bank Maerki Baumann reported that customer and employee data had leaked through an external IT provider, and Avaloq reported unauthorised access to an internal software repository that supplies components to banks, with no signs of manipulation [5]. The Rhaetian Railway said its booking platform had been accessed, took it offline and informed about 22,000 customers [8]. Netzwoche and Inside IT also mention Bedag and the retailer Läderach, the latter with more than 36,000 customers affected [2][3].",
+            "finews presents these as a series of attacks on Swiss financial firms [4]. The reporting states there is no evidence that they are connected [5]."
+          ]
+        },
+        {
+          "h": "Background and root cause",
+          "p": [
+            "Mobiliar has not said what weakness allowed the access, which product runs the interface or how long it was open [1]. No root cause can be stated.",
+            "For context, the Swiss regulator FINMA's 2026 Risk Monitor, as reported by Reuters, said attacks on financial firms remained high though slightly below the previous year, and that identity theft and malware cases more than doubled in the twelve months to the end of August [9]. The federal cyber security office had also noted five attacks on companies and critical infrastructure in late November [9]."
+          ]
+        },
+        {
+          "h": "Attack chain and actor",
+          "p": [
+            "The known chain for Mobiliar is short: access through a customer identification interface, then access to data of insured people, then detection through unusual access patterns [1]. Initial method and any exfiltration are not established [1].",
+            "No actor has been named for Mobiliar in the sources Argos opened [1][2]. Abacus describes its attacker as using AI, and has not named a group [7]. Argos cannot test the AI description and makes no attribution."
+          ]
+        },
+        {
+          "h": "Indicators and hunting",
+          "p": [
+            "No indicators have been published for any of these incidents in the pages Argos opened [1][5][7].",
+            "Argos suggests that insurers and banks review identification and lookup interfaces for high request volumes, sequential or guessed identifiers, unusual source networks and success rates that differ from normal customer behaviour. Abacus customers should check integration accounts and data exchange logs around 9 December. These are Argos's own checks."
+          ]
+        },
+        {
+          "h": "Mitigation and what it does not cover",
+          "p": [
+            "Blocking the portal and app stops use of that route while it is repaired [1]. It does not recover information already viewed, and it does not stop callers or senders who use that information to pose as the insurer (Argos assessment).",
+            "Sensible steps for customers, offered by Argos, are to treat unexpected messages about policies, claims or payments with care, to call back on numbers from an existing policy document and not to share codes or passwords."
+          ]
+        },
+        {
+          "h": "Business and regulatory impact",
+          "p": [
+            "Swiss data protection law and FINMA reporting rules can apply to an insurer that suffers unauthorised access; the pages Argos opened do not say what Mobiliar has filed, so this is Argos's reading rather than a reported fact.",
+            "For firms that depend on Abacus or Avaloq software, the immediate task is supplier assurance: ask what was accessed, whether software delivered to customers is unaffected and what credentials should be changed (Argos advice). Avaloq's statement as reported is that it saw no signs of manipulation [5]."
+          ]
+        },
+        {
+          "h": "Competing and conflicting accounts",
+          "p": [
+            "Mobiliar words the access as reported or presumed rather than fully established, and says taking of data is still being checked, while some headlines speak of a data outflow [1][2]. Argos follows the company's narrower wording."
+          ]
+        },
+        {
+          "h": "What is not known",
+          "p": [
+            "Unknown: data categories, whether data was exfiltrated, the entry method, the duration, the actor and any relation between this and the other Swiss incidents [1][5].",
+            "Publication of the data, an extortion demand or evidence of a shared supplier or technique would raise the assessment."
+          ]
+        },
+        {
+          "h": "Argos assessment and outlook",
+          "p": [
+            "Argos rates this High and Developing: a large insurer reports access affecting more than 10,000 people and has closed its digital services [1]. Confidence in that fact is high; confidence that the Swiss incidents form one campaign is low.",
+            "Over the next 7 to 30 days Argos expects data category disclosures, restoration of the portal, more detail from Abacus and Avaloq, and impersonation attempts. This is Argos's judgement."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "priority": "P1",
+          "owner": "Fraud team",
+          "when": "within 24 h",
+          "invest": "low",
+          "risk": "Social engineering",
+          "metric": "Guidance issued",
+          "src": [
+            1
+          ],
+          "a": "Alert call centres and customers to impersonation using insurer or bank details; require call-back verification for payment or bank detail changes"
+        },
+        {
+          "priority": "P2",
+          "owner": "Third-party risk",
+          "when": "within 72 h",
+          "invest": "low",
+          "risk": "Supplier compromise",
+          "metric": "Written answers received",
+          "src": [
+            5,
+            7
+          ],
+          "a": "Ask Abacus and Avaloq, where used, for written scope, software integrity assurance and credentials to rotate"
+        },
+        {
+          "priority": "P2",
+          "owner": "Application security",
+          "when": "within 30 days",
+          "invest": "medium",
+          "risk": "Bulk record access",
+          "metric": "Interfaces covered",
+          "src": [
+            1
+          ],
+          "a": "Add rate limits and anomaly alerts to customer identification and lookup interfaces"
+        }
+      ],
+      "iocs": [],
+      "detections": [],
+      "assets": "Mobiliar customer identification interface, customer portal and app; Abacus and Avaloq software estates named in the same week's reporting",
+      "gaps": [
+        "Data categories and exfiltration unconfirmed",
+        "Entry method unpublished",
+        "No link between Swiss incidents shown",
+        "No indicators"
+      ],
+      "related": {
+        "q": "Mobiliar"
+      },
+      "sources": [
+        {
+          "n": 1,
+          "title": "Mobiliar schränkt nach Cyberangriff digitale Kundendienste ein",
+          "pub": "Mobiliar",
+          "date": "11 Dec 2026",
+          "url": "https://www.mobiliar.ch/ueber-uns/medien/medienmitteilung/mobiliar-schraenkt-nach-cyberangriff-digitale-kundendienste-ein",
+          "type": "Company statement (primary)"
+        },
+        {
+          "n": 2,
+          "title": "Datenabfluss bei der Mobiliar",
+          "pub": "Inside IT",
+          "date": "11 Dec 2026",
+          "url": "https://www.inside-it.ch/datenabfluss-bei-der-mobiliar-20261211",
+          "type": "News"
+        },
+        {
+          "n": 3,
+          "title": "Mobiliar sperrt Kundenportal und App nach Cyberangriff",
+          "pub": "Netzwoche",
+          "date": "11 Dec 2026",
+          "url": "https://www.netzwoche.ch/news/2026-12-11/mobiliar-sperrt-kundenportal-und-app-nach-cyberangriff",
+          "type": "News"
+        },
+        {
+          "n": 4,
+          "title": "Mobiliar cyberattack: customer service",
+          "pub": "finews",
+          "date": "11 Dec 2026",
+          "url": "https://www.finews.com/news/english-news/74974-mobiliar-cyberattack-customer-service",
+          "type": "News"
+        },
+        {
+          "n": 5,
+          "title": "Swiss week of attacks: Abacus, Maerki Baumann, Avaloq",
+          "pub": "BytesEurope",
+          "date": "10 Dec 2026",
+          "url": "https://www.byteseu.com/2578312/",
+          "type": "News"
+        },
+        {
+          "n": 6,
+          "title": "Cyberangriff trifft Abacus",
+          "pub": "Inside IT",
+          "date": "10 Dec 2026",
+          "url": "https://www.inside-it.ch/cyberangriff-trifft-abacus-20261210",
+          "type": "News"
+        },
+        {
+          "n": 7,
+          "title": "Abacus service status",
+          "pub": "Abacus",
+          "date": "9 Dec 2026",
+          "url": "https://status.abaservices.ch/",
+          "type": "Vendor status (primary)"
+        },
+        {
+          "n": 8,
+          "title": "Cyberattacke: Hacker greifen Ostschweizer Software-Anbieter Abacus an",
+          "pub": "SRF",
+          "date": "Dec 2026",
+          "url": "https://www.srf.ch/news/schweiz/cyberattacke-hacker-greifen-ostschweizer-software-anbieter-abacus-an",
+          "type": "News"
+        },
+        {
+          "n": 9,
+          "title": "Swiss financial regulator: cyber risk monitor",
+          "pub": "Insurance Journal (Reuters)",
+          "date": "2 Dec 2026",
+          "url": "https://www.insurancejournal.com/news/international/2026/12/02/894207.htm",
+          "type": "News (reporting a regulator publication)"
+        }
+      ],
+      "families": []
+    },
+    {
+      "status": "Developing",
+      "updated": "2026-12-12",
+      "id": "ukaea-cyber-incident-microsoft-services-2026-12",
+      "title": "UK Atomic Energy Authority shuts some Microsoft services after a cyber incident; fusion research body says sites are safe",
+      "severity": "High",
+      "topic": "Public sector",
+      "started": "2026-12-09",
+      "takeaways": [
+        "UKAEA says it had a cyber security incident and closed some Microsoft services as a precaution, and that operational sites and activity remain safe [1].",
+        "The authority is working with the National Cyber Security Centre and external experts, and on 11 December said recovery was under way with a phased return [1][2].",
+        "Press reports of blocked Microsoft 365, halted operational work and a possible Microsoft flaw are not confirmed by the authority [6][7][8].",
+        "No actor, indicators or data theft have been reported [2][6]."
+      ],
+      "frameworks": [],
+      "timeline": [
+        {
+          "d": "2026-12-09",
+          "t": "Incident begins (press account)",
+          "x": "The Financial Times, as relayed by Reuters, dates the start to Wednesday 9 December [4].",
+          "s": [
+            4
+          ]
+        },
+        {
+          "d": "2026-12-10",
+          "t": "UKAEA statement",
+          "x": "At 19:45 UTC the authority said it had closed some Microsoft services as a precaution and was assessing impact [1].",
+          "s": [
+            1
+          ]
+        },
+        {
+          "d": "2026-12-11",
+          "t": "Recovery under way",
+          "x": "An update at 17:05 UTC said recovery had begun with a phased return [2].",
+          "s": [
+            2
+          ]
+        },
+        {
+          "d": "2026-12-12",
+          "t": "Staff still without email and Teams (press account)",
+          "x": "Reuters relayed an FT report that staff still lacked email and Teams on Saturday [4][5].",
+          "s": [
+            4,
+            5
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "h": "What happened and why it matters",
+          "p": [
+            "The UK Atomic Energy Authority reported a cyber security incident and said it had closed some Microsoft services as a precaution [1]. It said its operational sites and activity remained safe, that it was working with the National Cyber Security Centre and external experts, and that it was assessing the impact [1].",
+            "UKAEA leads the United Kingdom's fusion energy research, runs the MAST-Upgrade machine, is decommissioning the JET facility, is a partner in the STEP fusion power programme and employs around 2,600 people [3]. Its work sites include Culham, West Burton and locations in Cumbria and South Yorkshire [3]. The body holds research and engineering information of strategic value, which in Argos's view is why an intrusion deserves attention even with no safety effect."
+          ]
+        },
+        {
+          "h": "Scope and effect",
+          "p": [
+            "The official statements describe closed Microsoft services and a phased recovery, without naming the services or sites affected [1][2].",
+            "The Independent, as reposted by Newswav, reported that a staff memo said Microsoft 365 had been blocked, and quoted a spokesman telling The Times that the incident was contained [7]. The same report says the authority is not involved in nuclear weapons or electricity supply [7].",
+            "The Times of Israel, citing documents leaked to The Times, reported that the suspension was expected to run into the following week and that productive or operationally critical work might halt [6]. Trending Topics, also citing The Times, reported that MAST Upgrade was offline for engineering work and that external meetings at Culham were cancelled [8]. These details are unconfirmed by the authority, and Argos cannot tell from them whether MAST Upgrade's status is connected to the incident [8]."
+          ]
+        },
+        {
+          "h": "Background and root cause",
+          "p": [
+            "No cause has been published [1][2]. Trending Topics says The Times suggested a Microsoft vulnerability might be involved, which is unconfirmed [8].",
+            "The Independent noted that the NCSC had warned on Wednesday of an actively exploited .NET Framework flaw, and reported no established link with this incident [7]. Argos treats a link as speculation until UKAEA or the NCSC says otherwise."
+          ]
+        },
+        {
+          "h": "Attack chain and actor",
+          "p": [
+            "No attack chain has been made public, so Argos gives no MITRE ATT&CK mapping [1][2].",
+            "No group has been named. According to the leaked-document reporting, there was no evidence of criminal or foreign state involvement at the time, and it was unclear whether data had been compromised [6]. Argos makes no attribution."
+          ]
+        },
+        {
+          "h": "Indicators and hunting",
+          "p": [
+            "UKAEA has published no indicators [1][2].",
+            "Argos suggests that research, energy and government suppliers that exchange mail or share Teams tenants with UKAEA watch for unusual messages, file shares or meeting invitations from those accounts from 9 December onward, and confirm sensitive requests by phone. This is precautionary advice from Argos, not a sign that UKAEA accounts have been misused."
+          ]
+        },
+        {
+          "h": "Mitigation and response",
+          "p": [
+            "The reported response is containment by closing Microsoft services, involvement of the NCSC and outside specialists, and a staged return [1][2].",
+            "Argos notes that organisations in a similar position need an out-of-band way to reach staff and partners when the mail and collaboration tenant is closed, and offline copies of incident contacts and safety procedures."
+          ]
+        },
+        {
+          "h": "Business and regulatory impact",
+          "p": [
+            "For critical infrastructure readers the point is separation: the authority says operational sites and activity are safe while office services are restricted [1]. Argos cannot verify how those environments are separated.",
+            "Suppliers in the fusion and nuclear research chain should expect delayed email and postponed work, and should check any contractual incident notification duties towards the authority (Argos advice)."
+          ]
+        },
+        {
+          "h": "Competing and conflicting accounts",
+          "p": [
+            "The official line is a precautionary closure with safe operations, and a spokesman described the incident as contained [1][7]. Leaked-document reporting paints a heavier operational effect, with work possibly halting into the next week [6]. Reuters said it could not immediately verify the FT account [5]. Both can be true, since office outage can stop work without touching safety systems."
+          ]
+        },
+        {
+          "h": "What is not known",
+          "p": [
+            "Unpublished: how access was gained, when it started, whether data left, whether ransomware or extortion is involved, which services are down and when full service will return [1][2][6].",
+            "Evidence of data theft or of a state actor would raise the severity. A finding that the closure was triggered by a blocked attempt would lower it."
+          ]
+        },
+        {
+          "h": "Argos assessment and outlook",
+          "p": [
+            "Argos rates this High and Developing: a strategically important research body has confirmed an incident serious enough to close core office services, with no confirmed data loss or safety impact [1][2]. Confidence in the confirmed facts is high and in everything about cause or scale low.",
+            "Over the next 7 to 30 days Argos expects phased restoration, possible further statements and, if data was taken, an extortion claim or notifications. This is Argos's judgement."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "priority": "P2",
+          "owner": "Supplier security contacts",
+          "when": "within 24 h",
+          "invest": "low",
+          "risk": "Phishing from a trusted domain",
+          "metric": "Staff advised",
+          "src": [
+            1,
+            6
+          ],
+          "a": "If you work with UKAEA, verify requests arriving from its mail or Teams accounts through a second channel"
+        },
+        {
+          "priority": "P3",
+          "owner": "Resilience lead",
+          "when": "within 30 days",
+          "invest": "medium",
+          "risk": "Loss of coordination",
+          "metric": "Exercise completed",
+          "src": [
+            1,
+            7
+          ],
+          "a": "Confirm you can run incident communication and safety procedures with the Microsoft 365 tenant closed"
+        }
+      ],
+      "iocs": [],
+      "detections": [],
+      "assets": "UKAEA Microsoft services; operational sites reported safe",
+      "gaps": [
+        "No cause or start date confirmed by UKAEA",
+        "No indicators",
+        "Data theft neither confirmed nor excluded"
+      ],
+      "related": {
+        "q": "UKAEA"
+      },
+      "sources": [
+        {
+          "n": 1,
+          "title": "Cyber security incident",
+          "pub": "UK Atomic Energy Authority",
+          "date": "10 Dec 2026",
+          "url": "https://www.ukaea.org/news/incident/",
+          "type": "Organisation statement (primary)"
+        },
+        {
+          "n": 2,
+          "title": "Cyber security incident: update",
+          "pub": "UK Atomic Energy Authority",
+          "date": "11 Dec 2026",
+          "url": "https://www.ukaea.org/news/incident-update/",
+          "type": "Organisation statement (primary)"
+        },
+        {
+          "n": 3,
+          "title": "About UKAEA",
+          "pub": "UK Atomic Energy Authority",
+          "date": "2026",
+          "url": "https://www.ukaea.org/about-ukaea/",
+          "type": "Organisation page (primary)"
+        },
+        {
+          "n": 4,
+          "title": "UK Atomic Energy Authority hit by cyber incident",
+          "pub": "Yahoo News (Reuters)",
+          "date": "12 Dec 2026",
+          "url": "https://www.yahoo.com/news/articles/uk-atomic-energy-authority-hit-140221510.html",
+          "type": "News"
+        },
+        {
+          "n": 5,
+          "title": "UK Atomic Energy Authority hit by cyber incident, FT reports",
+          "pub": "Al Arabiya (Reuters)",
+          "date": "12 Dec 2026",
+          "url": "https://english.alarabiya.net/News/world/2026/12/12/uk-atomic-energy-authority-hit-by-cyber-incident-ft-reports",
+          "type": "News"
+        },
+        {
+          "n": 6,
+          "title": "UK nuclear energy agency reportedly hit by cyber breach, suspends some operations",
+          "pub": "Times of Israel",
+          "date": "Dec 2026",
+          "url": "https://www.timesofisrael.com/liveblog_entry/uk-nuclear-energy-agency-reportedly-hit-by-cyber-breach-suspends-some-operations",
+          "type": "News"
+        },
+        {
+          "n": 7,
+          "title": "Britain's nuclear agency latest to suffer breach in cyber security incident",
+          "pub": "Newswav (The Independent)",
+          "date": "Dec 2026",
+          "url": "https://newswav.com/article/britain-s-nuclear-agency-latest-to-suffer-breach-in-cyber-security-incident-A2612_hNJGZt",
+          "type": "News"
+        },
+        {
+          "n": 8,
+          "title": "UKAEA cyberattack",
+          "pub": "Trending Topics",
+          "date": "Dec 2026",
+          "url": "https://www.trendingtopics.eu/ukaea-cyberattack-atomic-energy-authority/",
+          "type": "News"
+        }
+      ],
+      "families": []
+    },
+    {
+      "status": "Developing",
+      "updated": "2026-12-12",
+      "id": "standard-chartered-digital-banking-suspension-2026-12",
+      "title": "Standard Chartered switched off retail online and mobile banking across several markets after unusual activity",
+      "severity": "High",
+      "topic": "Financial services",
+      "started": "2026-12-05",
+      "takeaways": [
+        "Standard Chartered reported unusual but limited activity on its retail internet and online banking and temporarily suspended internet and mobile banking in several markets as a precaution [1].",
+        "Bloomberg's unnamed sources described attempted cyberattacks and concern about firewalls; the bank's release does not confirm an attack or a breach [1][2].",
+        "The Monetary Authority of Singapore was informed and was following up, and service was being restored in stages from 6 December [3][4].",
+        "The case shows that a bank may choose a long self-imposed outage to add controls, which resilience plans need to cover [3]."
+      ],
+      "frameworks": [],
+      "timeline": [
+        {
+          "d": "2026-12-05",
+          "t": "Services suspended; MAS informed",
+          "x": "Customers in several markets lost internet and mobile banking, and the Monetary Authority of Singapore said it was informed on 5 December [3].",
+          "s": [
+            3
+          ]
+        },
+        {
+          "d": "2026-12-06",
+          "t": "Staged restoration",
+          "x": "Mobile banking was restored in at least 12 markets, with Singapore and Hong Kong described as priorities [4].",
+          "s": [
+            4
+          ]
+        },
+        {
+          "d": "2026-12-07",
+          "t": "Bank statement",
+          "x": "Standard Chartered said it had seen unusual but limited activity and was progressively restoring services [1].",
+          "s": [
+            1
+          ]
+        },
+        {
+          "d": "2026-12-08",
+          "t": "Widely restored",
+          "x": "A spokesperson said services were widely restored, according to The Edge Malaysia citing Bloomberg, as relayed by BreachNews [5].",
+          "s": [
+            5
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "h": "What happened and why it matters",
+          "p": [
+            "Standard Chartered says it observed \"unusual but limited activity\" on its retail internet and online banking, took precautionary measures and temporarily suspended internet and mobile banking in several markets [1]. It said it was progressively restoring the services and apologised to customers [1].",
+            "An international bank taking its own digital channels offline across markets is unusual. Argos's view is that it signals the bank judged the risk of leaving the channels open to be higher than the cost of a multi-market outage; the bank has not explained that judgement."
+          ]
+        },
+        {
+          "h": "Scope and scale",
+          "p": [
+            "Reports of problems came from Pakistan, Singapore, India, Hong Kong and Kenya, and the bank posted notices in Hong Kong, India, Pakistan, Singapore, Kenya and Nigeria [2]. Business Standard also reported a notice in Botswana [3].",
+            "Mobile banking was back in at least 12 markets on 6 December, including China, India, Pakistan, Bahrain, the United Arab Emirates, Botswana, Ghana, Kenya, Nigeria and Zambia [4]. Downdetector data cited by Bloomberg suggested the disruption lasted about 45 hours [2]. Branches and telephone banking remained available [3]. The bank has not published the number of customers affected [1]."
+          ]
+        },
+        {
+          "h": "Background and cause",
+          "p": [
+            "The Monetary Authority of Singapore said the suspension followed a decision by the Standard Chartered Group to implement additional cybersecurity controls across a number of markets [3]. A source quoted by Business Standard said the maintenance took longer than expected [3].",
+            "Bloomberg, citing people it did not name, reported attempted cyberattacks on the bank and concerns about its firewalls, while saying it was not clear whether any breach had occurred [2]. No product, vulnerability or vendor has been named by the bank [1].",
+            "For context, Bloomberg reported that Citigroup and JPMorgan were also patching systems and referred to an HSBC technology memo reported by Sky News [2]. None of this shows a shared campaign, and Argos draws no link."
+          ]
+        },
+        {
+          "h": "Attack chain and actor",
+          "p": [
+            "No attack chain has been published. The only public description of the activity is that it was unusual and limited, on retail online banking [1]. Argos therefore gives no MITRE ATT&CK mapping.",
+            "No actor has been named by the bank or in the reporting Argos opened [1][2]. BreachNews found no evidence for hacking claims circulating on social media [5]."
+          ]
+        },
+        {
+          "h": "Indicators and hunting",
+          "p": [
+            "No indicators have been published, so none are listed [1][5].",
+            "Argos suggests that other banks treat this as a prompt to review their own internet banking edge: anomalous authentication volumes, unexpected changes on perimeter devices and unusual administrative sessions. These are general checks by Argos, not observations from this incident."
+          ]
+        },
+        {
+          "h": "What customers and banks should do",
+          "p": [
+            "The Daily Hacker reported no evidence that data or money had been taken and advised customers to be wary of scam messages, use the official app and never share one-time passwords [7].",
+            "Argos's advice for banks: decide in advance who may order a digital channel shutdown, how branches and call centres absorb demand, what regulators are told and when, and how restoration is staged by market."
+          ]
+        },
+        {
+          "h": "Business and regulatory impact",
+          "p": [
+            "Singapore's rules limit unscheduled downtime of a critical system to four hours in any 12 months, and the outage there exceeded 24 hours, according to Bloomberg reporting via The Straits Times as relayed by BreachNews [5]. Whether the Monetary Authority will treat a protective shutdown as a breach of that limit is not known; it said it was following up [2][5].",
+            "In Hong Kong the Mandatory Provident Fund Authority also commented on the disruption [2]. The shares fell 1.65 percent in Hong Kong and more than 3 percent in London according to Bloomberg; Argos cannot say how much of the move was caused by the outage [2]. Bloomberg also noted the bank's May plan to cut more than 15 percent of corporate function roles by 2030, without showing a connection to this event [2]."
+          ]
+        },
+        {
+          "h": "Competing and conflicting accounts",
+          "p": [
+            "The bank speaks of unusual activity and the regulator of additional cybersecurity controls, while press sources speak of attempted cyberattacks [1][2][3]. finews also framed the restriction as following cyberattacks [6]. These are not contradictions, but only the narrower official wording is confirmed."
+          ]
+        },
+        {
+          "h": "What is not known",
+          "p": [
+            "Unpublished: what the activity was, whether any account or data was accessed, which controls were added, which markets were affected in full and for how long, and whether other banks saw the same activity [1][2].",
+            "A regulator finding of unauthorised access or customer loss would raise the severity. A clear account showing blocked probing with no access would lower it."
+          ]
+        },
+        {
+          "h": "Argos assessment and outlook",
+          "p": [
+            "Argos rates this High and Developing: a systemically important bank's retail digital channels were unavailable in multiple markets, but no loss or breach is confirmed [1][7]. Confidence in the outage facts is high; confidence that an external attack caused it is moderate to low.",
+            "In the next 7 to 30 days Argos expects regulator follow-up, possibly a fuller explanation from the bank, and phishing that imitates restoration notices. This is Argos's judgement."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "priority": "P2",
+          "owner": "Operational resilience",
+          "when": "within 30 days",
+          "invest": "medium",
+          "risk": "Unplanned outage with no fallback",
+          "metric": "Exercise completed",
+          "src": [
+            3,
+            5
+          ],
+          "a": "Test a deliberate shutdown and staged restoration of internet and mobile banking, including regulator and customer notices"
+        },
+        {
+          "priority": "P2",
+          "owner": "Fraud team",
+          "when": "within 72 h",
+          "invest": "low",
+          "risk": "Account takeover",
+          "metric": "Notice sent",
+          "src": [
+            7
+          ],
+          "a": "Warn customers and staff about phishing that uses the outage, and remind them never to share one-time passwords"
+        }
+      ],
+      "iocs": [],
+      "detections": [],
+      "assets": "Standard Chartered retail internet and mobile banking in several Asian, African and Middle Eastern markets",
+      "gaps": [
+        "Nature of the unusual activity not disclosed",
+        "No confirmation of a breach or of its absence",
+        "Customer numbers and full market list unpublished"
+      ],
+      "related": {
+        "q": "Standard Chartered"
+      },
+      "sources": [
+        {
+          "n": 1,
+          "title": "Retail online and mobile banking service update",
+          "pub": "Standard Chartered",
+          "date": "7 Dec 2026",
+          "url": "https://www.sc.com/en/press-release/retail-online-mobile-banking-service-update/",
+          "type": "Company statement (primary)"
+        },
+        {
+          "n": 2,
+          "title": "Standard Chartered online banking disruption after unusual activity",
+          "pub": "Insurance Journal (Bloomberg)",
+          "date": "7 Dec 2026",
+          "url": "https://www.insurancejournal.com/news/international/2026/12/07/894799.htm",
+          "type": "News"
+        },
+        {
+          "n": 3,
+          "title": "Standard Chartered digital banking outage: cybersecurity maintenance",
+          "pub": "Business Standard",
+          "date": "6 Dec 2026",
+          "url": "https://www.business-standard.com/world-news/standard-chartered-digital-banking-outage-cybersecurity-maintenance-services-126120600338_1.html",
+          "type": "News"
+        },
+        {
+          "n": 4,
+          "title": "StanChart disruption",
+          "pub": "Fintech News Singapore",
+          "date": "Dec 2026",
+          "url": "https://fintechnews.sg/143278/digital-banking-news-singapore/stanchart-disruption/",
+          "type": "News"
+        },
+        {
+          "n": 5,
+          "title": "Standard Chartered digital banking suspension",
+          "pub": "BreachNews",
+          "date": "Dec 2026",
+          "url": "https://breachnews.com/cyber-attacks/standard-chartered-digital-banking-suspension-cybersecurity/",
+          "type": "News"
+        },
+        {
+          "n": 6,
+          "title": "Standard Chartered restricts online banking after cyberattacks",
+          "pub": "finews",
+          "date": "Dec 2026",
+          "url": "https://www.finews.com/news/english-news/74862-standard-chartered-restricts-online-banking-after-cyberattacks",
+          "type": "News"
+        },
+        {
+          "n": 7,
+          "title": "Standard Chartered online banking cyberattack",
+          "pub": "The Daily Hacker",
+          "date": "9 Dec 2026",
+          "url": "https://thedailyhacker.com/incidents/standard-chartered-online-banking-cyberattack-2026/",
+          "type": "News"
+        }
+      ],
+      "families": []
+    },
+    {
+      "status": "Developing",
+      "updated": "2026-12-12",
+      "id": "ionos-internetx-platform-intrusion-2026-12",
+      "title": "IONOS platform intrusion: cloud credentials accessed, InterNetX and SchlundTech DNS records tampered with across the United Internet group",
+      "severity": "Critical",
+      "topic": "Identity and cloud",
+      "started": "2026-11-29",
+      "takeaways": [
+        "IONOS says attackers gained unauthorised access to credentials and configuration data in parts of its platform, detected in the second half of November, and into some individual customers' own systems; it does not rule out that data was read or taken [1].",
+        "Registrar InterNetX, part of the same group, reported unauthorised access and manipulated DNS records for individual customers, and replaced all domain transfer codes [6][7].",
+        "Press reports that up to 169 Kubernetes clusters may be affected and that a German federal IT provider cannot rule out compromise are not confirmed by IONOS [10][11].",
+        "Customers should treat every secret that IONOS held or could read as exposed: rotate passwords, API tokens, VPN keys and certificates, and check servers for unfamiliar access [4][12]."
+      ],
+      "frameworks": [
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1078",
+          "label": "Valid Accounts",
+          "note": "Argos mapping of the risk created by accessed credentials; misuse of a specific account has not been published."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1552",
+          "label": "Unsecured Credentials",
+          "note": "Argos mapping of the credential and configuration data access IONOS describes."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1565.001",
+          "label": "Stored Data Manipulation",
+          "note": "Argos mapping of the altered DNS records InterNetX reported."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1590.002",
+          "label": "Gather Victim Network Information: DNS",
+          "note": "Argos mapping of the zone transfers reported by Heise, not confirmed by the company."
+        }
+      ],
+      "timeline": [
+        {
+          "d": "2026-11-29",
+          "t": "VPN Gateway disruption",
+          "x": "IONOS says it detected the access in the second half of November, without giving a day or a start date [1]. It opened an investigation into its VPN Gateway service at 09:28 on 29 November and published a self-managed workaround the same afternoon [4].",
+          "s": [
+            1,
+            4
+          ]
+        },
+        {
+          "d": "2026-11-30",
+          "t": "Kubernetes control planes unavailable",
+          "x": "Managed Kubernetes API servers became unavailable; IONOS said running workloads were not affected [5].",
+          "s": [
+            5
+          ]
+        },
+        {
+          "d": "2026-12-03",
+          "t": "Intrusion made public",
+          "x": "IONOS published a statement and a cloud security advisory, and restricted some services [2][3].",
+          "s": [
+            2,
+            3
+          ]
+        },
+        {
+          "d": "2026-12-05",
+          "t": "Customers told to rotate VPN credentials",
+          "x": "The VPN status page told customers to rotate credentials and certificates and to reconnect tunnels manually [4].",
+          "s": [
+            4
+          ]
+        },
+        {
+          "d": "2026-12-07",
+          "t": "InterNetX reports intrusion",
+          "x": "InterNetX told customers it had identified unauthorised access and that some DNS records had been changed [6][8].",
+          "s": [
+            6,
+            8
+          ]
+        },
+        {
+          "d": "2026-12-08",
+          "t": "SchlundTech notifies; scope widens",
+          "x": "SchlundTech sent a similar notice, and InterNetX said parts of its infrastructure were affected beyond the DNS changes [8][9].",
+          "s": [
+            8,
+            9
+          ]
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Wider reporting",
+          "x": "Heise-based reports described attacks on build environments and Kubernetes clusters and possible exposure of a federal IT provider [10][11].",
+          "s": [
+            10,
+            11
+          ]
+        },
+        {
+          "d": "2026-12-11",
+          "t": "Kubernetes incident closed",
+          "x": "IONOS marked the Managed Kubernetes incident resolved [5].",
+          "s": [
+            5
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "h": "What happened and why it matters",
+          "p": [
+            "IONOS, one of the larger European hosting and cloud companies, says criminals gained unauthorised access to credentials and configuration data in parts of its platform [1]. It says some individual customers' own systems were also accessed and that it is telling those customers directly [1]. It cannot rule out that data was read or exfiltrated, and it says it has found no evidence of encryption, deletion or sabotage while it continues to check whether anything was altered [1].",
+            "Within days, two registrar businesses in the same group, InterNetX and SchlundTech, reported unauthorised access of their own, with DNS entries changed for some customers [6][7][9]. InterNetX manages more than 22 million domains, according to webhosting.today [7]. Neither company had said the two sets of incidents were connected when that report was published [7].",
+            "Argos's view is that this matters because a hosting provider sits underneath its customers' systems: credentials and configuration held on the platform can open doors that customers' own monitoring does not watch, and control of DNS can redirect mail and web traffic without touching a victim's servers."
+          ]
+        },
+        {
+          "h": "Scope of disruption",
+          "p": [
+            "IONOS restricted some services as a precaution, including some Public Cloud functions and some Bare Metal and VPS products [1]. It reset passwords, is renewing credentials and keys, and is rebuilding central components from a verified state [1]. It had given no date for full restoration in the statement of 7 December [1].",
+            "The status pages show the operational effect. VPN Gateway problems began on 29 November, the scope widened on 30 November to NAT gateway and load balancer provisioning, most gateways had recovered by 8 December, and IONOS reported service restored on 9 and 10 December, with further maintenance afterwards [4]. Managed Kubernetes control planes were unavailable from 30 November, cluster creation was re-enabled around 8 and 9 December, and the incident was closed on 11 December [5]. As part of recovery, IONOS changed the cluster-admin service account between 3 and 4 December [5].",
+            "Cloud News reported that the affected cloud locations included Germany, France, the United Kingdom, Spain and the United States, attributing this to Heise [12]. That list is single-source here [12].",
+            "InterNetX temporarily blocked domain transfers, replaced all transfer authorisation codes and shut down some services, including logins [6][8]. It said it reversed the DNS changes quickly and blocked further attempts, and that customers who were not contacted had no indication of changes [6]. SchlundTech gave the same core advice: all authorisation codes replaced, two-factor authentication recommended [9]."
+          ]
+        },
+        {
+          "h": "Background and root cause",
+          "p": [
+            "No root cause has been published. IONOS says it is withholding details and has not established when the access started [1]. It has not named a vulnerability, a stolen account or a supplier as the way in [1][2].",
+            "PCMasters, citing Heise, reports that the attack concentrated on continuous integration environments and Kubernetes clusters, and that an initial analysis found the vulnerability it calls php2shell was not the entry point [10]. These are press accounts that IONOS has not confirmed [10].",
+            "Argos assessment (low confidence): if build environments were the target, the important exposure is not only customer passwords but any secret, image or deployment token those environments could reach. Customers cannot test this themselves and should ask IONOS for a written statement on build and image integrity."
+          ]
+        },
+        {
+          "h": "Attack chain",
+          "p": [
+            "Only parts of the chain are public. The first stage, initial access, is unknown [1].",
+            "The second stage is collection of credentials and configuration data from platform components, which IONOS confirms (Argos mapping: T1552) [1]. The third is onward access into some customers' own systems, which IONOS also confirms without describing the method (Argos mapping: T1078 is the likely but unproven route) [1].",
+            "On the registrar side, DNS records were manipulated for some customers (Argos mapping: T1565.001) [6]. PCMasters reports, citing Heise, that attackers used AXFR zone transfer requests to copy whole DNS zones at InterNetX, and that the data was reportedly then used for targeted phishing and for brute-force logins against customers' WordPress sites [10]. That part is single-source and unconfirmed [10]."
+          ]
+        },
+        {
+          "h": "Actor and attribution",
+          "p": [
+            "Nobody has been publicly identified. IONOS says it filed a criminal complaint, and PCMasters reports that the state criminal police and prosecutors are investigating and that the perpetrators are unidentified [1][10]. No group had claimed the attack in the sources Argos opened [10]. Argos makes no attribution."
+          ]
+        },
+        {
+          "h": "Detection and hunting",
+          "p": [
+            "Neither IONOS nor InterNetX has published indicators of compromise in the pages Argos opened, so this story lists none [1][3][6].",
+            "Cloud News recommends checking IONOS-hosted servers for unknown users, SSH keys, scheduled tasks, processes and outbound connections, reviewing Kubernetes permissions and service accounts, and watching for phishing [12]. Its advice is general good practice rather than indicators taken from this incident [12].",
+            "Argos suggests, as its own guidance: review authentication logs from mid-October onward for your IONOS-hosted systems, because the start date is unknown and one unconfirmed report puts it in October; compare current DNS zones, MX, SPF, DKIM and name server records with a known-good copy; and check certificate transparency logs for certificates you did not request on domains managed at InterNetX or SchlundTech."
+          ]
+        },
+        {
+          "h": "Mitigation and what it does not cover",
+          "p": [
+            "IONOS's own measures are password resets, renewal of credentials and keys, and rebuilding central components [1]. On VPN, customers were told to rotate credentials and certificates, reconnect tunnels manually and rotate pre-shared keys if connectivity problems persisted [4]. Cloud News adds rotating API tokens and stored secrets and enforcing multi-factor authentication [12].",
+            "At InterNetX and SchlundTech, authorisation codes have been replaced and customers are urged to enable two-factor authentication [8][9].",
+            "These steps do not reach secrets that customers stored in their own files, images or databases on the platform and have not changed, data already copied, or DNS data already enumerated (Argos assessment). They also do not tell a customer whether their own system was entered; IONOS says it informs those it identifies, which depends on its investigation being complete [1]."
+          ]
+        },
+        {
+          "h": "Business and regulatory impact",
+          "p": [
+            "IONOS says that where it acts as a processor and has found a breach, it has notified the customer, and that the customer as controller decides its own notification duties; it has also informed the BSI and data protection authorities [1]. Cloud News notes the 72-hour GDPR clock that may apply to controllers once they are told of a personal data breach [12].",
+            "ITZBund, the German federal IT service provider, uses an IONOS private enterprise cloud under a project running from 2024 to at least 2029; according to Heise as summarised by PCMasters, it could not rule out compromise, was analysing, and had restricted some services [10]. Ad-hoc News repeats the same account and also reports a group-wide password change for employees [11].",
+            "For banks and critical-infrastructure operators, Argos's reading is that this is a third-party ICT incident to log and assess under DORA or NIS2 obligations where IONOS, InterNetX or SchlundTech are suppliers, including indirect use through web agencies and managed service providers."
+          ]
+        },
+        {
+          "h": "Competing and conflicting accounts",
+          "p": [
+            "IONOS dates detection to the second half of November and says the start is not established [1]. PCMasters cites tickets and whistleblowers, via Heise, suggesting the start or first notice was in the last week of October [10]. ProLion, also citing Heise, repeats an unconfirmed account that administrator cloud credentials were downloaded in October and detected on 26 November [13]. Because these rest on the same reporting chain, they are not independent confirmation.",
+            "A figure of up to 169 Kubernetes clusters presumed compromised appears in Heise-based reports and has not been confirmed by IONOS [10][11]. On linkage, webhosting.today said neither company connected the IONOS and InterNetX incidents, while later coverage presents them as one group-wide event [7][11]."
+          ]
+        },
+        {
+          "h": "What is not known",
+          "p": [
+            "Unpublished: the entry point, the start date, the number of customers affected, whether data left the platform, whether software images or build output were altered, who is responsible, and whether the registrar intrusions share a cause with the cloud intrusion [1][7].",
+            "Argos would raise its assessment further if IONOS confirmed tampering with images or customer workloads, or if customers reported misuse of rotated-out credentials. It would lower it if a forensic report showed access was limited to a small set of components with no exfiltration."
+          ]
+        },
+        {
+          "h": "Argos assessment and outlook",
+          "p": [
+            "Argos rates this Critical and Developing. The rating rests on the vendor's own confirmation of credential and configuration access and entry to some customer systems, plus DNS manipulation at group registrars [1][6]. Confidence that the platform intrusion was serious is high; confidence in the larger press figures and in any link between the cloud and registrar incidents is low.",
+            "Over the next 7 to 30 days, Argos expects further customer notifications, possible revision of the start date, more detail from German media and authorities, and phishing that uses the incident or data taken from DNS zones as a lure. This outlook is Argos's judgement, not a source claim."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "priority": "P1",
+          "owner": "Cloud platform team",
+          "when": "within 24 h",
+          "invest": "medium",
+          "risk": "Reused stolen credentials",
+          "metric": "Share of listed secrets rotated",
+          "src": [
+            1,
+            4,
+            12
+          ],
+          "a": "Rotate every IONOS-related secret: account passwords, API tokens, SSH keys, VPN pre-shared keys and certificates, database and application passwords stored on IONOS systems"
+        },
+        {
+          "priority": "P1",
+          "owner": "DNS owner",
+          "when": "within 24 h",
+          "invest": "low",
+          "risk": "Mail or web traffic redirection",
+          "metric": "Zones verified",
+          "src": [
+            6,
+            8,
+            9
+          ],
+          "a": "Compare DNS zones and name server, MX and mail authentication records at InterNetX or SchlundTech with a known-good copy; enable two-factor authentication"
+        },
+        {
+          "priority": "P2",
+          "owner": "SOC",
+          "when": "within 72 h",
+          "invest": "medium",
+          "risk": "Persistence left behind",
+          "metric": "Hosts reviewed",
+          "src": [
+            12
+          ],
+          "a": "Hunt on IONOS-hosted servers and clusters for unknown users, SSH keys, scheduled tasks, processes, outbound connections and service account changes"
+        },
+        {
+          "priority": "P2",
+          "owner": "Third-party risk and privacy",
+          "when": "within 72 h",
+          "invest": "low",
+          "risk": "Missed notification duty",
+          "metric": "Written answer on file",
+          "src": [
+            1,
+            12
+          ],
+          "a": "Ask IONOS in writing whether your tenant was accessed, over what dates, and whether build or image integrity was affected; start the GDPR, DORA or NIS2 assessment"
+        }
+      ],
+      "iocs": [],
+      "detections": [],
+      "assets": "IONOS Cloud (Public Cloud, Managed Kubernetes, VPN Gateway), some Bare Metal and VPS products, InterNetX/AutoDNS and SchlundTech domain and DNS management",
+      "gaps": [
+        "No initial access vector or start date published",
+        "No indicators of compromise published",
+        "Number of affected customers unknown",
+        "Kubernetes cluster count and build environment targeting are press reports only",
+        "No confirmed link between cloud and registrar intrusions"
+      ],
+      "related": {
+        "q": "IONOS"
+      },
+      "sources": [
+        {
+          "n": 1,
+          "title": "Cyberattack on IONOS: protective measures for customers initiated",
+          "pub": "IONOS",
+          "date": "7 Dec 2026",
+          "url": "https://www.ionos.co.uk/newsroom/news/cyberattack-on-ionos-protective-measures-for-customers-initiated/",
+          "type": "Vendor statement (primary)"
+        },
+        {
+          "n": 2,
+          "title": "Angriff durch Cyberkriminelle bei IONOS: Schutzmaßnahmen für Kunden eingeleitet",
+          "pub": "IONOS",
+          "date": "3 Dec 2026",
+          "url": "https://www.ionos.de/newsroom/news/angriff-durch-cyberkriminelle-bei-ionos-schutzmassnahmen-fuer-kunden-eingeleitet/",
+          "type": "Vendor statement (primary)"
+        },
+        {
+          "n": 3,
+          "title": "Security advisory: unauthorized access, IONOS Cloud",
+          "pub": "IONOS Cloud status page",
+          "date": "3 Dec 2026",
+          "url": "https://status.ionos.cloud/incidents/3pxl5h24h79m",
+          "type": "Vendor advisory (primary)"
+        },
+        {
+          "n": 4,
+          "title": "VPN Gateway incident",
+          "pub": "IONOS Cloud status page",
+          "date": "29 Nov 2026",
+          "url": "https://status.ionos.cloud/incidents/5wm6hxsyvsmf",
+          "type": "Vendor status (primary)"
+        },
+        {
+          "n": 5,
+          "title": "Managed Kubernetes incident",
+          "pub": "IONOS Cloud status page",
+          "date": "30 Nov 2026",
+          "url": "https://status.ionos.cloud/incidents/8pzb4n5kmcnl",
+          "type": "Vendor status (primary)"
+        },
+        {
+          "n": 6,
+          "title": "InterNetX reports security breach, goes into lockdown mode",
+          "pub": "Domain Name Wire",
+          "date": "7 Dec 2026",
+          "url": "https://domainnamewire.com/2026/12/07/internetx-reports-security-breach-goes-into-lockdown-mode/",
+          "type": "News"
+        },
+        {
+          "n": 7,
+          "title": "Domain registrar InterNetX hit by DNS tampering",
+          "pub": "webhosting.today",
+          "date": "8 Dec 2026",
+          "url": "https://webhosting.today/2026/12/08/domain-registrar-internetx-hit-by-dns-tampering/",
+          "type": "News"
+        },
+        {
+          "n": 8,
+          "title": "InterNetX meldet Cybervorfall bei AutoDNS",
+          "pub": "BornCity",
+          "date": "7 Dec 2026",
+          "url": "https://borncity.com/blog/2026/12/07/internetx-meldet-cybervorfall-bei-autodns-7-12-2026/",
+          "type": "Security blog"
+        },
+        {
+          "n": 9,
+          "title": "SchlundTech Sicherheitsvorfall",
+          "pub": "Wortfilter",
+          "date": "8 Dec 2026",
+          "url": "https://wortfilter.de/schlundtech-sicherheitsvorfall/",
+          "type": "News"
+        },
+        {
+          "n": 10,
+          "title": "Massiver Hackerangriff auf IONOS und United Internet: Infrastruktur und Regierungs-Cloud kompromittiert",
+          "pub": "PCMasters (citing Heise)",
+          "date": "10 Dec 2026",
+          "url": "https://pcmasters.de/security/133717111-massiver-hackerangriff-auf-ionos-und-united-internet-infrastruktur-und-regierungs-cloud-kompromittiert.html",
+          "type": "News"
+        },
+        {
+          "n": 11,
+          "title": "United Internet stock: cyberattack reaches several group companies",
+          "pub": "Ad-hoc News",
+          "date": "10 Dec 2026",
+          "url": "https://www.ad-hoc-news.de/boerse/news/corporate-news/united-internet-stock-cyberattack-reaches-several-group-companies/70663480",
+          "type": "News"
+        },
+        {
+          "n": 12,
+          "title": "IONOS public cloud breach: credentials and configuration data, rotate keys",
+          "pub": "Cloud News",
+          "date": "6 Dec 2026",
+          "url": "https://cloudnews.tech/ionos-public-cloud-breach-credentials-configuration-rotate-keys/",
+          "type": "News"
+        },
+        {
+          "n": 13,
+          "title": "Weekly Lion Edition 4",
+          "pub": "ProLion",
+          "date": "8 Dec 2026",
+          "url": "https://prolion.com/blog/weekly-lion-edition-4",
+          "type": "Vendor blog"
+        }
+      ],
+      "families": []
+    },
+    {
+      "status": "Developing",
+      "updated": "2026-12-12",
       "id": "radnet-deephealth-erad-incidents-2026-12",
       "title": "RadNet discloses three intrusions touching its DeepHealth imaging software unit since October; patient data possibly exposed, cloud services disrupted",
       "severity": "High",
@@ -1065,7 +2971,16 @@
     {
       "status": "Developing",
       "updated": "2026-12-12",
-      "detections": [],
+      "detections": [
+        {
+          "lang": "kql",
+          "title": "Privileged group, account creation and directory changes (behaviours named by TrendAI; Argos query)",
+          "code": "SecurityEvent\n| where EventID in (4720, 4728, 4732, 4756, 5136)\n| summarize Changes=count(), Targets=make_set(TargetAccount, 25) by EventID, SubjectAccount, Computer, bin(TimeGenerated, 1h)\n| order by Changes desc",
+          "src": [
+            7
+          ]
+        }
+      ],
       "id": "unm-health-cyberattack-byod-2026-10",
       "title": "UNM Health: cyberattack forced New Mexico's only Level I trauma centre to divert ambulances; group's data-theft claim unconfirmed",
       "severity": "High",
@@ -1129,11 +3044,28 @@
           ]
         },
         {
+          "d": "2026-11-09",
+          "t": "Campaign widens",
+          "x": "By this date BYOD had claimed at least nine organisations, according to TrendAI [7].",
+          "s": [
+            7
+          ]
+        },
+        {
           "d": "2026-12-12",
           "t": "Argos story added",
           "x": "No confirmation of data theft found in the opened sources. [1]",
           "s": [
             1
+          ]
+        },
+        {
+          "d": "2026-12-12",
+          "t": "Argos story deepened",
+          "x": "Added TrendAI campaign research, its ATT&CK mapping and hunting guidance, a detection query and the FBI forensic detail reported by GovTech [7][8].",
+          "s": [
+            7,
+            8
           ]
         }
       ],
@@ -1160,13 +3092,22 @@
         {
           "h": "Attack chain",
           "p": [
-            "Reported: compromise of devices, then a synthetic-voice message played on hospital computers claiming theft of student and staff data including Social Security numbers and urging contact over an encrypted messaging service. [3][6] Claimed only: 36,000 machines compromised and access to databases and record system rosters. [3][6] The initial access step is unknown."
+            "Reported: compromise of devices, then a synthetic-voice message played on hospital computers claiming theft of student and staff data including Social Security numbers and urging contact over an encrypted messaging service. [3][6] Claimed only: 36,000 machines compromised and access to databases and record system rosters. [3][6] The initial access step is unknown.",
+            "TrendAI's mapping for UNM lists Group Policy control (T1484.001), persistence in a cloud identity tenant (T1078.004) and encryption (T1486), and marks the first two as claims by the group and the third as implied [7]. For the campaign more broadly it lists valid accounts (T1078), domain accounts (T1078.002), data from information repositories (T1213) and, possibly, MFA request generation (T1621) at Vanderbilt [7]. It published no indicators of compromise [7]."
           ]
         },
         {
           "h": "Actor and attribution",
           "p": [
             "BYOD claimed the attack on its Tor leak site. [3][6] It appeared about a month before late October and, per a report citing BleepingComputer, had six listed victims; T-Mobile disputed being one. [5] Attribution rests on the group's claim and the message on UNM devices, and no government or vendor attribution was found, so Argos rates it low."
+          ]
+        },
+        {
+          "h": "The wider BYOD campaign",
+          "p": [
+            "TrendAI reports that BYOD, which it describes as previously unknown, publicly claimed at least nine organisations between 5 October and 9 November, beginning with small businesses and a consumer phone service before reaching UNM, Michigan State University, Vanderbilt University and the Texas Health and Human Services Commission [7]. Several of these are leak-site claims only, and IHG and the Texas agency had not confirmed incidents [7].",
+            "The one initial access route TrendAI marks as confirmed by a victim is a probable credential compromise at Michigan State, which required password resets after suspicious activity in early October [7]. It reports that no CVE or exploited vulnerability has been tied to any BYOD attack [7]. That does not show how UNM was entered.",
+            "Argos view: the pattern points to identity and directory access rather than a software flaw, so hospitals and universities should check accounts first; confidence is low because it rests largely on the group's own claims."
           ]
         },
         {
@@ -1178,7 +3119,9 @@
         {
           "h": "Detection and hunting",
           "p": [
-            "No indicators were published in the opened sources. Argos suggestions for hospitals: alert on mass script or process execution across workstations, unexpected audio or ransom messages, and large outbound transfers from HR, payroll and record systems; keep the ability to isolate end-user networks from clinical systems."
+            "No indicators were published in the opened sources. Argos suggestions for hospitals: alert on mass script or process execution across workstations, unexpected audio or ransom messages, and large outbound transfers from HR, payroll and record systems; keep the ability to isolate end-user networks from clinical systems.",
+            "TrendAI's behaviour-based hunting advice covers privileged group changes (Windows events 4728, 4732 and 4756), new accounts (4720), directory object changes (5136), Group Policy and SYSVOL changes such as new scheduled tasks or startup scripts, administrator logons to domain controllers from workstations and mass remote execution [7].",
+            "It also advises watching for new privileged cloud roles, new application credentials, conditional access changes, bursts of MFA prompts, mass sharing changes in OneDrive, SharePoint or Box, unfamiliar remote access software, audio played across many machines, shadow copy deletion and large database exports [7]."
           ]
         },
         {
@@ -1191,7 +3134,8 @@
           "h": "Business and regulatory impact",
           "p": [
             "A confirmed theft of patient data would bring federal health privacy notification duties; no notification of that kind was found, though one tracker says a filing was made with Delaware's attorney general (single-source and not opened, so not relied on). UNM reported an earlier breach affecting 637,300 people in 2021. [3]",
-            "For critical-infrastructure readers, the lesson is that a device-level incident can interrupt emergency services even when servers are not reached (Argos view). [1]"
+            "For critical-infrastructure readers, the lesson is that a device-level incident can interrupt emergency services even when servers are not reached (Argos view). [1]",
+            "GovTech reported that the FBI was conducting forensic analysis in an ongoing criminal investigation, and that as of 28 October UNM was still waiting for results to learn whether patient data was compromised [8]. People contacted by the attackers were asked to report it to IC3 or 1-800-CALL-FBI [8]."
           ]
         },
         {
@@ -1203,7 +3147,7 @@
         {
           "h": "What is not known",
           "p": [
-            "Entry route, whether data was taken, the true number of devices affected, and whether notifications will follow. [1][5] No update after 28 October was opened in this run. A forensic finding of data theft would raise the assessment."
+            "Entry route, whether data was taken, the true number of devices affected, and whether notifications will follow [1][5]. Argos opened no official UNM update later than late October, including in this revision [1][8]. A forensic finding of data theft would raise the assessment."
           ]
         },
         {
@@ -1238,6 +3182,18 @@
           "src": [
             1,
             2
+          ]
+        },
+        {
+          "priority": "P1",
+          "a": "Hunt for unexplained privileged group, Group Policy, cloud role and application credential changes since early October",
+          "owner": "Identity and SOC teams",
+          "when": "within 72 h",
+          "invest": "medium",
+          "risk": "Persistence in directory or cloud tenant",
+          "metric": "Changes reconciled",
+          "src": [
+            7
           ]
         }
       ],
@@ -1295,6 +3251,22 @@
           "pub": "Help Net Security",
           "date": "27 Oct 2026",
           "url": "https://www.helpnetsecurity.com/2026/10/27/university-of-new-mexico-hospitals-cyberattack/",
+          "type": "News"
+        },
+        {
+          "n": 7,
+          "title": "BYOD ransomware: an identity-first extortion campaign moving into hospitals and universities",
+          "pub": "TrendAI Security",
+          "date": "Nov 2026",
+          "url": "https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/byod-ransomware-hospitals-universities",
+          "type": "Vendor research"
+        },
+        {
+          "n": 8,
+          "title": "No concessions to hackers in UNM Health Center attack",
+          "pub": "GovTech",
+          "date": "29 Oct 2026",
+          "url": "https://www.govtech.com/security/no-concessions-to-hackers-in-unm-health-center-attack",
           "type": "News"
         }
       ],
@@ -7032,6 +9004,15 @@
             2,
             4
           ]
+        },
+        {
+          "d": "2026-12-12",
+          "t": "Argos story deepened",
+          "x": "Added two further accounts of the customer notice, including the pause on system upgrades [6][7].",
+          "s": [
+            6,
+            7
+          ]
         }
       ],
       "sections": [
@@ -7045,7 +9026,8 @@
         {
           "h": "Background and root cause",
           "p": [
-            "No root cause has been published. The airline says it has applied security updates and is monitoring its systems. [1][4] It has not said which hashing method protects the passwords, whether the hashes were salted, or how the intruder got in. [4]"
+            "No root cause has been published. The airline says it has applied security updates and is monitoring its systems. [1][4] It has not said which hashing method protects the passwords, whether the hashes were salted, or how the intruder got in. [4]",
+            "Security Affairs and The Next Web independently carry the same date and data types as the earlier accounts, which strengthens confidence in what was accessed but adds nothing on how [6][7]."
           ]
         },
         {
@@ -7076,13 +9058,15 @@
           "h": "Mitigation and what it does not cover",
           "p": [
             "Customers are told to change their Wizz Air password, change it anywhere else it was reused, and be wary of unexpected emails or texts, typing the address or using the app to sign in. [1] The airline says it will not ask for passwords, payment data or bank details by email, phone or text. [4] The copy of the customer notice asks for a strong, unique password. [5]",
-            "Changing the Wizz Air password does not protect other accounts that still share the old one, and does not stop phishing that uses the email address. [1] One report says Wizz Air had warned less than two weeks earlier about scams offering free tickets, vouchers or refunds. [1]"
+            "Changing the Wizz Air password does not protect other accounts that still share the old one, and does not stop phishing that uses the email address. [1] One report says Wizz Air had warned less than two weeks earlier about scams offering free tickets, vouchers or refunds. [1]",
+            "Security Affairs, which reproduces the customer notice, adds that the airline notified the relevant authorities and paused system upgrades so that it could monitor its online systems and prevent a repeat [6]."
           ]
         },
         {
           "h": "Business and regulatory impact",
           "p": [
-            "Wizz Air says it is informing authorities; its notice and one report name Hungary's data protection authority, NAIH, described as its lead GDPR supervisor. [4][5] No regulator statement was found in the sources. Argos view: for financial-services readers the exposure is indirect, through customers who reuse passwords and through travel-themed fraud during the holiday season."
+            "Wizz Air says it is informing authorities; its notice and one report name Hungary's data protection authority, NAIH, described as its lead GDPR supervisor. [4][5] No regulator statement was found in the sources. Argos view: for financial-services readers the exposure is indirect, through customers who reuse passwords and through travel-themed fraud during the holiday season.",
+            "The Next Web, which says it has seen the customer email, also reports that the airline is informing authorities including NAIH and has not said how many accounts were reached [7]."
           ]
         },
         {
@@ -7181,6 +9165,22 @@
           "date": "12 Dec 2026",
           "url": "https://news.ycombinator.com/item?id=50863334",
           "type": "Unverified copy of company email"
+        },
+        {
+          "n": 6,
+          "title": "Ryanair wasn't alone: Wizz Air and Jet2 confirm data breaches",
+          "pub": "Security Affairs",
+          "date": "12 Dec 2026",
+          "url": "https://securityaffairs.com/205338/data-breach/ryanair-wasnt-alone-wizz-air-and-jet2-confirm-data-breaches.html",
+          "type": "News"
+        },
+        {
+          "n": 7,
+          "title": "Apexx breach exposes 575,000 Ryanair and Jet2 passengers; Wizz Air also hit",
+          "pub": "The Next Web",
+          "date": "12 Dec 2026",
+          "url": "https://thenextweb.com/news/apexx-breach-exposes-575000-ryanair-and-jet2-passengers-wizz-air-also-hit",
+          "type": "News"
         }
       ],
       "related": {
