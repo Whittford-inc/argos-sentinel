@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T11:56:09+00:00",
+ "at": "2026-12-12T12:56:03+00:00",
  "checks": [
   {
    "id": "json",
@@ -17,7 +17,7 @@
    "id": "news_ids",
    "label": "News row ids are unique",
    "status": "ok",
-   "detail": "26453 rows"
+   "detail": "26455 rows"
   },
   {
    "id": "news_shape",
@@ -64,14 +64,14 @@
   {
    "id": "steps",
    "label": "Last update: every step succeeded",
-   "status": "warn",
-   "detail": "failed: labelingest"
+   "status": "ok",
+   "detail": "all steps ok"
   },
   {
    "id": "llm",
    "label": "Local Llama tagging has run",
    "status": "ok",
-   "detail": "885 headlines tagged by llama3.1:8b"
+   "detail": "887 headlines tagged by llama3.1:8b"
   },
   {
    "id": "llm_review",
@@ -89,12 +89,12 @@
    "id": "cities",
    "label": "City-tagged news exists",
    "status": "ok",
-   "detail": "4345 stories placed in cities across 158 countries (as of 2026-12-12)"
+   "detail": "4340 stories placed in cities across 158 countries (as of 2026-12-12)"
   }
  ],
  "summary": {
-  "ok": 12,
-  "warn": 3,
+  "ok": 13,
+  "warn": 2,
   "fail": 0
  }
 }

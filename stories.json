@@ -2,6 +2,2423 @@
   "updated": "2026-12-12",
   "stories": [
     {
+      "status": "Developing",
+      "updated": "2026-12-12",
+      "detections": [],
+      "id": "unm-health-cyberattack-byod-2026-10",
+      "title": "UNM Health: cyberattack forced New Mexico's only Level I trauma centre to divert ambulances; group's data-theft claim unconfirmed",
+      "severity": "High",
+      "topic": "Healthcare",
+      "started": "2026-10-26",
+      "takeaways": [
+        "On 26 October a cyber event at the University of New Mexico Health Sciences Center led UNM Health to divert ambulances for two hours and cancel clinic appointments for the day. [1][2]",
+        "UNM says the event affected some end-user devices but did not penetrate core systems or servers, and that operations were fully functional by 28 October. [1]",
+        "A group calling itself BYOD claims it took student, staff and patient data and compromised 36,000 machines; UNM has not confirmed any theft. [3][5]",
+        "BYOD then apologised, offered hospital decryption keys and patient payments but said it would keep the data; UNM said it made no concessions and warned people not to engage. [1][5]",
+        "Argos view: a short outage still moved emergency care to other hospitals, and offers of compensation should be treated as a scam route. [1][5]"
+      ],
+      "frameworks": [
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1486",
+          "label": "Data Encrypted for Impact",
+          "note": "Argos mapping; inferred only from the group's offer of decryption keys, UNM has not said files were encrypted."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1657",
+          "label": "Financial Theft",
+          "note": "Argos mapping of the extortion claim."
+        }
+      ],
+      "timeline": [
+        {
+          "d": "2026-10-26",
+          "t": "Containment and diversion",
+          "x": "Threat identified about 11:00; ambulances diverted 12:30 to 14:30; systems began returning from 14:30. [1][2]",
+          "s": [
+            1,
+            2
+          ]
+        },
+        {
+          "d": "2026-10-26",
+          "t": "Hospitals reopen",
+          "x": "By late evening UNM said all its hospitals were open. [1]",
+          "s": [
+            1
+          ]
+        },
+        {
+          "d": "2026-10-27",
+          "t": "Group claim and apology",
+          "x": "BYOD's claim spread; it then apologised and offered keys and payments. [3][5]",
+          "s": [
+            3,
+            5
+          ]
+        },
+        {
+          "d": "2026-10-28",
+          "t": "Classes resume, warning issued",
+          "x": "Clinical operations fully functional; UNM said it made no concessions and warned of compensation scams. [1][5]",
+          "s": [
+            1,
+            5
+          ]
+        },
+        {
+          "d": "2026-12-12",
+          "t": "Argos story added",
+          "x": "No confirmation of data theft found in the opened sources. [1]",
+          "s": [
+            1
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "h": "What happened and why it matters",
+          "p": [
+            "UNM's security teams identified a threat around 11:00 on 26 October and began containment. [1][5] From 12:30 to 14:30 UNM Health stopped taking new patients and diverted ambulances; outpatient surgeries and clinic appointments were cancelled for the rest of the day. [1][2]",
+            "UNM Hospital is the state's only Level I trauma centre, so diversion put load on other providers; Presbyterian and Lovelace took additional patients. [2][3] One report says no patient harm occurred during the diversion. [4]"
+          ]
+        },
+        {
+          "h": "Scope of disruption",
+          "p": [
+            "The 618-bed UNM Hospital and the 65-bed Sandoval Regional Medical Center were affected, along with more than 30 clinics. [2][3] Health Sciences Center classes were cancelled and non-essential staff sent home; classes and research resumed on 28 October. [1][3] Staff were told to shut down computers and turn off Wi-Fi on mobile devices. [6]"
+          ]
+        },
+        {
+          "h": "Background and root cause",
+          "p": [
+            "UNM has not published an entry route, flaw or malware name and has not called the event ransomware. [5] It says end-user devices were affected and that core systems and servers were not penetrated. [1] It did not say whether electronic health record systems were touched. [3]"
+          ]
+        },
+        {
+          "h": "Attack chain",
+          "p": [
+            "Reported: compromise of devices, then a synthetic-voice message played on hospital computers claiming theft of student and staff data including Social Security numbers and urging contact over an encrypted messaging service. [3][6] Claimed only: 36,000 machines compromised and access to databases and record system rosters. [3][6] The initial access step is unknown."
+          ]
+        },
+        {
+          "h": "Actor and attribution",
+          "p": [
+            "BYOD claimed the attack on its Tor leak site. [3][6] It appeared about a month before late October and, per a report citing BleepingComputer, had six listed victims; T-Mobile disputed being one. [5] Attribution rests on the group's claim and the message on UNM devices, and no government or vendor attribution was found, so Argos rates it low."
+          ]
+        },
+        {
+          "h": "The apology and the offer",
+          "p": [
+            "On 27 October BYOD apologised, offered free decryption keys for locked devices in the hospital only, and said it would pay patients up to $2,500 with proof of harm, while keeping the data. [5] Whether any key was used in recovery is not known. [5] UNM said it made no concessions, warned people not to engage with anyone claiming responsibility and asked those contacted to report to IC3. [1]"
+          ]
+        },
+        {
+          "h": "Detection and hunting",
+          "p": [
+            "No indicators were published in the opened sources. Argos suggestions for hospitals: alert on mass script or process execution across workstations, unexpected audio or ransom messages, and large outbound transfers from HR, payroll and record systems; keep the ability to isolate end-user networks from clinical systems."
+          ]
+        },
+        {
+          "h": "Mitigation and what it does not cover",
+          "p": [
+            "UNM's containment restored operations within two days. [1] That does not settle whether data left the network, which needs forensic review. [1][3] Argos view: rehearse ambulance diversion and paper procedures, and prepare patient messaging about compensation scams before an incident."
+          ]
+        },
+        {
+          "h": "Business and regulatory impact",
+          "p": [
+            "A confirmed theft of patient data would bring federal health privacy notification duties; no notification of that kind was found, though one tracker says a filing was made with Delaware's attorney general (single-source and not opened, so not relied on). UNM reported an earlier breach affecting 637,300 people in 2021. [3]",
+            "For critical-infrastructure readers, the lesson is that a device-level incident can interrupt emergency services even when servers are not reached (Argos view). [1]"
+          ]
+        },
+        {
+          "h": "Competing and conflicting accounts",
+          "p": [
+            "UNM says the event did not penetrate core systems or servers; BYOD claims database, payroll and record data and 36,000 machines. [1][3] The claims have not been verified. [5]"
+          ]
+        },
+        {
+          "h": "What is not known",
+          "p": [
+            "Entry route, whether data was taken, the true number of devices affected, and whether notifications will follow. [1][5] No update after 28 October was opened in this run. A forensic finding of data theft would raise the assessment."
+          ]
+        },
+        {
+          "h": "Argos assessment and outlook",
+          "p": [
+            "Severity High: emergency care at a sole trauma centre was interrupted and a large data claim is open. Confidence: high on the disruption and recovery; low on the claim. Status Developing.",
+            "Outlook for 7 to 30 days: possible notification or a leak-site publication; compensation scams remain a risk. This is judgement."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "priority": "P2",
+          "a": "Warn patients and staff that offers of compensation or contact from the attackers should be ignored and reported",
+          "owner": "Communications lead",
+          "when": "now",
+          "invest": "low",
+          "risk": "Follow-on scams",
+          "metric": "Notice issued",
+          "src": [
+            1
+          ]
+        },
+        {
+          "priority": "P2",
+          "a": "Test isolating end-user networks while keeping emergency and record systems running",
+          "owner": "Hospital IT and emergency planning",
+          "when": "within 30 days",
+          "invest": "medium",
+          "risk": "Ambulance diversion",
+          "metric": "Exercise completed",
+          "src": [
+            1,
+            2
+          ]
+        }
+      ],
+      "iocs": [],
+      "assets": "Hospital workstations, clinical scheduling, HR and payroll data.",
+      "gaps": [
+        "No entry route.",
+        "No confirmation of data theft.",
+        "No updates after 28 October opened."
+      ],
+      "sources": [
+        {
+          "n": 1,
+          "title": "Ambulance traffic diverted, clinical appointments cancelled and classes cancelled due to cybersecurity issue at UNM HSC",
+          "pub": "UNM Health Sciences",
+          "date": "26 to 28 Oct 2026",
+          "url": "https://hscnews.unm.edu/news/ambulance-traffic-diverted-clinical-appointments-cancelled-and-classes-cancelled-due-to-cybersecurity-issue-at-unm-hsc",
+          "type": "Organisation statement"
+        },
+        {
+          "n": 2,
+          "title": "UNM Health Shuts Clinics and Diverts Patients During Security Incident",
+          "pub": "Security Affairs",
+          "date": "Oct 2026",
+          "url": "https://securityaffairs.com/202495/security/unm-health-shuts-clinics-and-diverts-patients-during-security-incident.html",
+          "type": "News"
+        },
+        {
+          "n": 3,
+          "title": "Cyberattack Disrupts New Mexico's Only Trauma Center",
+          "pub": "GovInfoSecurity",
+          "date": "27 Oct 2026",
+          "url": "https://www.govinfosecurity.com/cyberattack-disrupts-new-mexicos-only-trauma-center-a-33220",
+          "type": "Trade press"
+        },
+        {
+          "n": 4,
+          "title": "UNM Hospital diverted ambulances for two hours after a cyberattack",
+          "pub": "Medical Daily",
+          "date": "Oct 2026",
+          "url": "https://www.medicaldaily.com/unm-health-cyberattack-ambulance-diversion-data-claims-480515",
+          "type": "News"
+        },
+        {
+          "n": 5,
+          "title": "Hacker Group Claims UNM Hospital Cyberattack, Then Apologizes and Offers Patients $2,500",
+          "pub": "Gizmodo",
+          "date": "29 Oct 2026",
+          "url": "https://gizmodo.com/hacker-group-claims-unm-hospital-cyberattack-then-apologizes-and-offers-patients-2500-2000832169",
+          "type": "News"
+        },
+        {
+          "n": 6,
+          "title": "Cyberattack disrupts University of New Mexico hospitals, extortion group claims attack",
+          "pub": "Help Net Security",
+          "date": "27 Oct 2026",
+          "url": "https://www.helpnetsecurity.com/2026/10/27/university-of-new-mexico-hospitals-cyberattack/",
+          "type": "News"
+        }
+      ],
+      "related": {
+        "q": "UNM"
+      }
+    },
+    {
+      "status": "Developing",
+      "updated": "2026-12-12",
+      "detections": [],
+      "id": "credit-mutuel-arkea-100m-theft-2026-11",
+      "title": "Crédit Mutuel Arkéa: attackers moved about €100 million from the bank's own account through a supplier's platform",
+      "severity": "High",
+      "topic": "Financial services",
+      "started": "2026-11-01",
+      "takeaways": [
+        "Arkéa, a French co-operative banking group, disclosed on 4 November that an attack allowed fraudulent transactions; reporting and the bank's later comments put the sum at about €100 million. [1][2]",
+        "The money left the bank's own account, not customer accounts; the bank says attackers came in through an unnamed service provider's platform and rules out its online bank Fortuneo as the entry point. [2][3]",
+        "Part of the money was reported blocked or recovered, with no figure published. [3][4]",
+        "A blockchain investigator traced more than $133 million in exchange withdrawals and conversion into ether and monero; the bank has not adopted that figure. [3][5][6]",
+        "Argos view: this is a direct theft from a bank's treasury through a third party, and the control to test is what a supplier platform can instruct on your own accounts. [2][3]"
+      ],
+      "frameworks": [
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1199",
+          "label": "Trusted Relationship",
+          "note": "Argos mapping of entry through a provider's platform."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1657",
+          "label": "Financial Theft",
+          "note": "Argos mapping of the fraudulent transfers."
+        }
+      ],
+      "timeline": [
+        {
+          "d": "2026-11-01",
+          "t": "First withdrawals traced",
+          "x": "Stablecoin withdrawals from exchanges began, according to blockchain data cited by one analysis (single-source). [6]",
+          "s": [
+            6
+          ]
+        },
+        {
+          "d": "2026-11-02",
+          "t": "Public alert",
+          "x": "The investigator ZachXBT flagged a large loss at an unnamed European entity (single-source). [6]",
+          "s": [
+            6
+          ]
+        },
+        {
+          "d": "2026-11-04",
+          "t": "Disclosure",
+          "x": "Arkéa announced the attack, suspended some transactions and the Paris prosecutor opened an investigation. [1][2]",
+          "s": [
+            1,
+            2
+          ]
+        },
+        {
+          "d": "2026-11-05",
+          "t": "Sum reported",
+          "x": "Reuters reported the bank saying about €100 million had been stolen. [2]",
+          "s": [
+            2
+          ]
+        },
+        {
+          "d": "2026-11-06",
+          "t": "Partial recovery claimed",
+          "x": "The head of the Crédit Mutuel national confederation said Arkéa had already recovered part of the funds. [3][4]",
+          "s": [
+            3,
+            4
+          ]
+        },
+        {
+          "d": "2026-12-12",
+          "t": "Argos story added",
+          "x": "No final loss, provider name or suspect found in the opened sources. [5]",
+          "s": [
+            5
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "h": "What happened and why it matters",
+          "p": [
+            "Crédit Mutuel Arkéa said on 4 November that it had been the victim of an attack enabling fraudulent operations. It described the incident as contained, said client assets were not affected and that some transfers had only been delayed, and warned customers about follow-on phishing. [1]",
+            "The attackers used the bank's own account to send transfers to other institutions, and some of the money may then have been converted into cryptocurrency. [2][3] Theft of this size from a mainstream bank is rare, and it did not require touching a single customer account. [2]",
+            "The group has more than 5.8 million customers and €211.5 billion in assets, and its 4 November release said the amounts did not threaten its financial health. [1][2]"
+          ]
+        },
+        {
+          "h": "Background and root cause",
+          "p": [
+            "The bank says the attackers went through a service provider's platform to reach it directly, rejected internal human error and described a sophisticated attack from outside. [3][4] It declined to name the provider. [2] Media reports had pointed to Fortuneo; Arkéa says no entry was made through it. [2][3]",
+            "How the platform was breached, whether credentials, an interface key or a software flaw were used, and how the transfers passed the bank's own limits and approvals are not disclosed. Argos view: these are the facts that would tell other banks whether they share the exposure."
+          ]
+        },
+        {
+          "h": "Attack chain",
+          "p": [
+            "Step 1: access to the provider's platform (method unknown). [3] Step 2: transfers ordered from Arkéa's own account to other institutions. [2] Step 3: funds converted into crypto-assets, according to the bank's cautious wording and the investigator's tracing. [3][6] Step 4: per the investigator, stablecoins were moved off exchanges and swapped into ether and monero, which no issuer can freeze. [6]",
+            "One analysis dates withdrawals to 1 November, with about $108.8 million in USDC leaving three exchanges within 21 hours and about $63 million swapped for 27,553 ether overnight on 1 to 2 November. These are third-party blockchain figures, single-source here, and the bank has not confirmed them. [6]"
+          ]
+        },
+        {
+          "h": "Actor and attribution",
+          "p": [
+            "No suspect has been named. [2][4] The investigator is reported to have ruled out North Korea's Lazarus group on the basis of the laundering methods; that is one person's reading and is single-source. [6] The confederation president declined to say whether the attackers were French or foreign. [3]"
+          ]
+        },
+        {
+          "h": "Response and recovery",
+          "p": [
+            "Arkéa informed the European Central Bank, French banking supervisors and prosecutors. [2] The prosecutor's cybercrime unit opened the case and the national anti-cybercrime office is handling it. [2][3]",
+            "The 4 November account was that part of the funds had been blocked and further recovery actions were under way. [4] On 6 November Daniel Baal, president of the national confederation, said Arkéa had already recovered part, without an amount. [3][4] Exchanges also acted: OKX froze an institutional account and Crypto.com moved to stop related funds, neither giving a sum. [5] One analysis reports about $1.14 million of USDT frozen by 3 November (single-source). [6]"
+          ]
+        },
+        {
+          "h": "Detection and hunting",
+          "p": [
+            "No technical indicators have been published. Argos suggestions for banks: reconcile the bank's own settlement accounts intraday rather than next day; alert on outbound transfers originated through supplier platforms that break normal size, beneficiary or time patterns, particularly over weekends; and watch for first-time beneficiaries at crypto exchanges or their banking partners."
+          ]
+        },
+        {
+          "h": "Mitigation and what it does not cover",
+          "p": [
+            "For customers the bank's advice is not to share passwords, card numbers or SMS codes. [1] That addresses follow-on phishing, not the route used in the theft. [3]",
+            "Argos view: limit what any provider platform can instruct on the bank's own account, require independent approval above a threshold, and keep a tested way to cut the connection. Freezing works only while funds sit with an exchange or issuer; conversion to privacy coins removes that option. [6]"
+          ]
+        },
+        {
+          "h": "Business and regulatory impact",
+          "p": [
+            "Under the EU's DORA regulation, in force since January 2025, the bank stays responsible for outsourced functions, must keep a register of ICT third-party arrangements and report major incidents on a short clock; the analysis citing these points notes that Arkéa's classification and filing dates are not public. [6] No personal data exposure has been reported. [6]",
+            "Argos view: supervisors are likely to ask how one provider connection could move this much, and other banks should expect the question from their own boards."
+          ]
+        },
+        {
+          "h": "Competing and conflicting accounts",
+          "p": [
+            "The bank speaks of about €100 million; Le Télégramme's conversion of the investigator's $133 million gives about €118 million, and Arkéa said it could confirm only the order of magnitude. [2][3] The words used on recovery differ: blocked in the bank's account, recovered in the confederation president's. [3][4] The investigator's figure measures suspected exchange withdrawals, not the bank's net loss. [5]"
+          ]
+        },
+        {
+          "h": "What is not known",
+          "p": [
+            "The provider, the intrusion method, the detection time, the net loss after recovery and the perpetrators are all undisclosed. [2][5] A named provider or a technical cause would change the assessment for other institutions."
+          ]
+        },
+        {
+          "h": "Argos assessment and outlook",
+          "p": [
+            "Severity High: a very large direct loss at a supervised bank through a third party; not Critical for readers generally because no shared product or exploitable flaw has been identified. Confidence: high that the theft occurred and on the order of magnitude; low on method. Status Developing.",
+            "Outlook for 7 to 30 days: possible update on recovery or the investigation; a final loss figure may only appear with annual results. This is judgement."
+          ]
+        }
+      ],
+      "table": {
+        "title": "Figures reported (different measures; not additive)",
+        "head": [
+          "Figure",
+          "What it measures",
+          "Source"
+        ],
+        "rows": [
+          [
+            "about €100 million",
+            "bank's stolen amount",
+            "Reuters [2]"
+          ],
+          [
+            "more than $133 million",
+            "exchange withdrawals traced",
+            "ZachXBT [5]"
+          ],
+          [
+            "about $1.14 million",
+            "USDT frozen by 3 November",
+            "single-source [6]"
+          ]
+        ]
+      },
+      "actions": [
+        {
+          "priority": "P1",
+          "a": "List every supplier platform that can originate or instruct payments from your own accounts and set independent limits on each",
+          "owner": "Treasury and third-party risk leads",
+          "when": "within 2 weeks",
+          "invest": "medium",
+          "risk": "Direct theft of bank funds",
+          "metric": "Each connection has a limit and a kill switch",
+          "src": [
+            2,
+            3
+          ]
+        },
+        {
+          "priority": "P1",
+          "a": "Test intraday detection of unusual transfers from own accounts, including weekends",
+          "owner": "Payments operations",
+          "when": "within 30 days",
+          "invest": "medium",
+          "risk": "Late discovery",
+          "metric": "Test transfer flagged within 1 hour",
+          "src": [
+            2,
+            6
+          ]
+        }
+      ],
+      "iocs": [],
+      "assets": "Bank settlement and treasury accounts, supplier payment platforms.",
+      "gaps": [
+        "Provider not named.",
+        "Method not disclosed.",
+        "Final loss not published."
+      ],
+      "sources": [
+        {
+          "n": 1,
+          "title": "Crédit Mutuel Arkéa annonce avoir été victime d'une attaque",
+          "pub": "Crédit Mutuel Arkéa",
+          "date": "4 Nov 2026",
+          "url": "https://www.cm-arkea.com/arkea/banque/upload/docs/application/pdf/2026-11/04112026_-_communique_-_le_credit_mutuel_arkea_annonce_avoir_ete_victime_dune_cyberattaque__2026-11-04_15-40-19_385.pdf",
+          "type": "Company press release"
+        },
+        {
+          "n": 2,
+          "title": "French bank Credit Mutuel Arkea says €100 million missing after cyberattack",
+          "pub": "Reuters via WHTC",
+          "date": "5 Nov 2026",
+          "url": "https://whtc.com/2026/11/05/french-bank-credit-mutuel-arkea-says-e100-million-missing-after-cyberattack/",
+          "type": "News agency"
+        },
+        {
+          "n": 3,
+          "title": "Crédit Mutuel Arkéa : plus de 100 millions d'euros dérobés, une partie déjà récupérée",
+          "pub": "Refrance",
+          "date": "Nov 2026",
+          "url": "https://refrance.fr/credit-mutuel-arkea-plus-de-100-millions-deuros-derobes-une-partie-deja-recuperee/",
+          "type": "News"
+        },
+        {
+          "n": 4,
+          "title": "Baal annonce qu'Arkéa a récupéré une partie des fonds volés",
+          "pub": "LaBanque.org",
+          "date": "Nov 2026",
+          "url": "https://labanque.org/actualites/arkea-recupere-partie-fonds-voles",
+          "type": "Trade press"
+        },
+        {
+          "n": 5,
+          "title": "Crédit Mutuel Arkéa Reports About €100 Million Stolen in Cyberattack",
+          "pub": "TokenPost",
+          "date": "Nov 2026",
+          "url": "https://www.tokenpost.com/news/technology/58922",
+          "type": "News"
+        },
+        {
+          "n": 6,
+          "title": "Cyberattaque Crédit Mutuel Arkéa : prestataire et stablecoins",
+          "pub": "Ostraca",
+          "date": "Nov 2026",
+          "url": "https://ostraca.fr/blog/cyberattaque-credit-mutuel-arkea-fortuneo-2026/",
+          "type": "Analysis"
+        }
+      ],
+      "related": {
+        "q": "Arkéa"
+      }
+    },
+    {
+      "status": "Developing",
+      "updated": "2026-12-12",
+      "detections": [],
+      "id": "boots-online-doctor-breach-2026-12",
+      "title": "Boots Online Doctor: intruder accessed customer details, and some customers are told prescriptions and consultation history may be included",
+      "severity": "High",
+      "topic": "Data breaches",
+      "started": "2026-12-11",
+      "takeaways": [
+        "Boots began emailing Online Doctor customers on 11 December about unauthorised access affecting what it calls a small proportion of them; no number is given. [1][2]",
+        "Customer emails quoted by the press say medicines prescribed, consultation history and outcomes, service used and dispensing pharmacy may have been accessed. [1][2]",
+        "Another version of the company's notice says it has no evidence medical information was accessed; the two have not been reconciled. [3][4]",
+        "Boots says there is no evidence payment details or account passwords were accessed, and the main Boots site, app and stores were unaffected. [1][2]",
+        "Argos view: anyone notified should treat calls or messages about medication as suspect and change reused security answers. [2][4]"
+      ],
+      "frameworks": [
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1213",
+          "label": "Data from Information Repositories",
+          "note": "Argos mapping of access to patient account data."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1566",
+          "label": "Phishing",
+          "note": "Argos mapping of the main follow-on risk."
+        }
+      ],
+      "timeline": [
+        {
+          "d": "2026-12-11",
+          "t": "Customers emailed",
+          "x": "Boots told affected Online Doctor customers, took the site offline and brought in external specialists. [1][2]",
+          "s": [
+            1,
+            2
+          ]
+        },
+        {
+          "d": "2026-12-11",
+          "t": "Site restored",
+          "x": "The company said it had contained the incident and the website was back up. [2][3]",
+          "s": [
+            2,
+            3
+          ]
+        },
+        {
+          "d": "2026-12-11",
+          "t": "No count or regulator statement",
+          "x": "No number of affected customers and no statement from the Information Commissioner's Office had appeared. [4]",
+          "s": [
+            4
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "h": "What happened and why it matters",
+          "p": [
+            "Boots Online Doctor, the service through which Boots customers get prescriptions after online consultations, told some users that their data may have been included in a cyber incident. [1][2] It said it shut the website down as soon as it became aware and launched an investigation. [1]",
+            "It matters because the service covers sensitive conditions and the fields named in customer emails describe what a person was treated for. [1][2] That is harder to change than a password and is well suited to targeted fraud or pressure."
+          ]
+        },
+        {
+          "h": "What may have been exposed",
+          "p": [
+            "Two reports carried by Yahoo quote the email: the Online Doctor service used, medicines prescribed, consultation history and outcomes and the dispensing pharmacy chosen may have been accessed, along with home address, security question and answer and Boots Advantage Card number. [1][2]",
+            "A separate account of the notice lists date of birth, security question and answer, mobile number and home address, and says there is no evidence that medical information or payment details were taken. [3] London Streets notes both versions and says public material does not reconcile them. [4] Argos view: different customers may have received different letters, but that is a guess; until Boots says so, assume the wider set if your email listed it."
+          ]
+        },
+        {
+          "h": "Background and root cause",
+          "p": [
+            "No cause, entry route, start date or duration has been published. [4] Boots calls it an isolated incident limited to Online Doctor, which runs separately from the main website, app and stores. [2][3] The company says it found no evidence of continuing unauthorised access. [3]"
+          ]
+        },
+        {
+          "h": "Scope and scale",
+          "p": [
+            "The only scale statement is a small proportion of customers. [1][2] No count, country breakdown or date range of records has been given. [4] The service is UK-facing; readers outside the UK should not assume exposure."
+          ]
+        },
+        {
+          "h": "Attack chain and actor",
+          "p": [
+            "Only unauthorised access to customer information is established. [1] No actor has been named and no extortion claim appears in the opened sources. [3][4] Argos does not infer a method; other UK incidents reported the same week are not linked to this one by any source. [4][5]"
+          ]
+        },
+        {
+          "h": "Company response and customer advice",
+          "p": [
+            "Boots says it contained the incident with external cybersecurity experts and contacted affected people directly. [2] It asks them to change passwords and to update security questions reused elsewhere, and offers 12 months of free credit and identity monitoring. [2][3][4]",
+            "A spokesperson said the company recognises the trust customers place in it to keep information safe, and the notice includes an apology. [1][3]"
+          ]
+        },
+        {
+          "h": "Detection and hunting",
+          "p": [
+            "No indicators are published. Argos suggestions for organisations running patient or customer portals: alert on unusual volumes of account record reads, review access to security question data, and watch help desks for callers who know address and prescription details."
+          ]
+        },
+        {
+          "h": "Mitigation and what it does not cover",
+          "p": [
+            "Change the Boots password and any reused security answer, ignore links in messages about the breach and contact Boots through a known route. [2][4] Keep the email and ask what data about you was involved. [4] Credit monitoring helps with identity fraud but does nothing about disclosure of health information already accessed."
+          ]
+        },
+        {
+          "h": "Business and regulatory impact",
+          "p": [
+            "Health data is special category data under UK data protection law, so Argos view is that the regulatory exposure is higher than for a contact-details breach. Complaints go to Boots first; the Information Commissioner can investigate and act but does not award compensation. [4] Boots has not said publicly whether it reported the incident. [4]",
+            "For financial-services readers the relevance is indirect: home address, date of birth and security answers are the material used to pass identity checks. [3] Fraud teams should not treat knowledge of them as proof of identity."
+          ]
+        },
+        {
+          "h": "What is not known",
+          "p": [
+            "The number affected, when and how access occurred, the definitive list of fields, whether medical data was taken or published, and whether the regulator has been notified. [4] A confirmed large count or a leak-site listing would raise the assessment."
+          ]
+        },
+        {
+          "h": "Argos assessment and outlook",
+          "p": [
+            "Severity High: the possible exposure of treatment information, even for a small share of customers. It would drop to Medium if Boots confirms no medical data was accessed. Confidence: high that access occurred; low on fields and scale. Status Developing.",
+            "Outlook for 7 to 30 days: expect a clearer statement of data fields, possible regulator comment and phishing that uses the incident as a lure. This is judgement."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "priority": "P2",
+          "a": "Affected customers: change the password and reused security answers, and verify any contact about medication through a known number",
+          "owner": "Customers",
+          "when": "now",
+          "invest": "low",
+          "risk": "Targeted phishing",
+          "metric": "Answers changed",
+          "src": [
+            2,
+            4
+          ]
+        },
+        {
+          "priority": "P2",
+          "a": "Stop accepting date of birth, address and security answers as sufficient identity proof for high-risk account changes",
+          "owner": "Fraud operations lead",
+          "when": "within 30 days",
+          "invest": "medium",
+          "risk": "Account takeover",
+          "metric": "High-risk changes need a second factor",
+          "src": [
+            3
+          ]
+        }
+      ],
+      "iocs": [],
+      "assets": "Patient accounts, prescription and consultation records, security answers.",
+      "gaps": [
+        "No count.",
+        "No cause.",
+        "Conflicting data fields."
+      ],
+      "sources": [
+        {
+          "n": 1,
+          "title": "Health information of Boots Online Doctor users compromised in cyber incident",
+          "pub": "The National (PA) via Yahoo News UK",
+          "date": "11 Dec 2026",
+          "url": "https://uk.news.yahoo.com/health-information-boots-online-doctor-202608971.html",
+          "type": "News"
+        },
+        {
+          "n": 2,
+          "title": "Boots Online Doctor warns customers of data breach after cyber incident",
+          "pub": "The Independent via Yahoo News UK",
+          "date": "11 Dec 2026",
+          "url": "https://uk.news.yahoo.com/boots-online-doctor-warns-customers-201252611.html",
+          "type": "News"
+        },
+        {
+          "n": 3,
+          "title": "Boots Online Doctor Discloses Hack Exposing Customers' Personal Data",
+          "pub": "Wisevoter",
+          "date": "11 Dec 2026",
+          "url": "https://wisevoter.com/world/uk/2026/12/11/boots-online-doctor-customer-data-hack",
+          "type": "News"
+        },
+        {
+          "n": 4,
+          "title": "Boots warns Online Doctor patients after health records breach",
+          "pub": "London Streets",
+          "date": "11 Dec 2026",
+          "url": "https://londonstreets.uk/boots-online-doctor-data-breach-health-records/",
+          "type": "News"
+        },
+        {
+          "n": 5,
+          "title": "Wizz Air, Jet2, Premier Inn, Gumtree among latest companies hit by data breaches",
+          "pub": "Malay Mail (PA/dpa)",
+          "date": "12 Dec 2026",
+          "url": "https://www.malaymail.com/news/money/2026/12/12/wizz-air-jet2-premier-inn-gumtree-among-latest-companies-hit-by-data-breaches/246978",
+          "type": "News"
+        }
+      ],
+      "related": {
+        "q": "Boots"
+      }
+    },
+    {
+      "status": "Developing",
+      "updated": "2026-12-12",
+      "detections": [],
+      "id": "proliance-surgeons-breach-2026-11",
+      "title": "Proliance Surgeons: about 1.69 million people affected by network intrusion claimed by Payouts King",
+      "severity": "High",
+      "topic": "Healthcare",
+      "started": "2026-07",
+      "takeaways": [
+        "Proliance, a Seattle surgical group, says an unauthorised actor accessed and acquired files from its systems; an Oregon filing lists 1,689,801 people. [3][4]",
+        "Data includes names, dates of birth, medical record numbers, clinical and insurance information; whether Social Security numbers are involved depends on the person. [2][3]",
+        "The Payouts King extortion group claims the attack and 6.6 TB of data; Proliance has not named an attacker or confirmed ransomware. [5]",
+        "This is the group's second large breach after a 2023 attack that led to a $4.45 million settlement. [5][7]",
+        "Argos view: affected patients face medical-themed fraud, and the exposure of clinical detail cannot be reversed. [3]"
+      ],
+      "frameworks": [
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1005",
+          "label": "Data from Local System",
+          "note": "Argos mapping of files acquired."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1657",
+          "label": "Financial Theft",
+          "note": "Argos mapping of the extortion claim."
+        }
+      ],
+      "timeline": [
+        {
+          "d": "2026-07-30",
+          "t": "Breach date in state filings",
+          "x": "California lists 30 July; one report gives 26 July. [1][4]",
+          "s": [
+            1,
+            4
+          ]
+        },
+        {
+          "d": "2026-09-02",
+          "t": "Discovery and claim",
+          "x": "Proliance identified the unauthorised activity; Payouts King listed it the same day according to one account. [3][5]",
+          "s": [
+            3,
+            5
+          ]
+        },
+        {
+          "d": "2026-11-02",
+          "t": "File review completed",
+          "x": "The list of people to notify was finalised. [2][3]",
+          "s": [
+            2,
+            3
+          ]
+        },
+        {
+          "d": "2026-11-09",
+          "t": "Notices begin",
+          "x": "Written notices started the week of 9 November; the California sample letter is dated 11 November. [2][3]",
+          "s": [
+            2,
+            3
+          ]
+        },
+        {
+          "d": "2026-12-02",
+          "t": "Scale reported",
+          "x": "The Oregon figure of 1,689,801 was widely reported. [4]",
+          "s": [
+            4
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "h": "What happened and why it matters",
+          "p": [
+            "Proliance says it found unauthorised network activity on 2 September and that an investigation with an outside firm showed an actor had accessed and acquired certain systems and files. [2][3] The review finished on 2 November. [3]",
+            "The group provides surgical and non-surgical care in Washington state. [4] The affected files tie identities to diagnoses, treatment and insurance, which is durable material for fraud. [3]"
+          ]
+        },
+        {
+          "h": "Data involved",
+          "p": [
+            "For patients the website notice lists name, date of birth, demographics, patient account or medical record numbers, provider, diagnostic and clinical information, insurance information and, for some, Social Security numbers; for employees and contractors, names and Social Security numbers. [3]",
+            "The adult sample letters filed with California say Social Security and driver's licence numbers were not involved, while one version for parents of minors says a Social Security number was. [2] Argos view: read your own letter, because the answer differs between people. No misuse was known to the company. [2][3]"
+          ]
+        },
+        {
+          "h": "Scope and scale",
+          "p": [
+            "An Oregon filing gives 1,689,801 people. [4][5] Another account reports 1,741,350, including 6,255 Texas residents. [6] Both may be snapshots of different filings; the sources do not explain the gap."
+          ]
+        },
+        {
+          "h": "Background and root cause",
+          "p": [
+            "No entry method, exploited flaw or malware has been disclosed. [2][6] The intrusion appears to have run from late July until detection on 2 September. [4][5]",
+            "In February 2023 Proliance suffered a ransomware attack affecting more than 437,000 people; it agreed to a $4.45 million class settlement, with payments issued on 28 August 2026. [5][7] No link between the two incidents has been reported."
+          ]
+        },
+        {
+          "h": "Attack chain",
+          "p": [
+            "Known: access to the network, then access to and acquisition of files. [2][3] Claimed but unverified: theft of 6.6 TB including patient, employee and financial or audit documents. [5] Argos mapping: T1005 for collection and T1657 for extortion. Initial access is unknown."
+          ]
+        },
+        {
+          "h": "Actor and attribution",
+          "p": [
+            "Payouts King listed Proliance on its leak site. [4][5] The group appeared in 2025, uses double extortion and has been linked by analysts to former Black Basta affiliates; that link is assessment, not proof. [5] The reporter could not view the listing and did not verify the claims. [5] Attribution rests on the group's own claim, so Argos rates it low."
+          ]
+        },
+        {
+          "h": "Detection and hunting",
+          "p": [
+            "Neither the notices nor the coverage publish indicators. [2][3][4] Argos suggestions for providers: alert on large outbound transfers and archive creation on file servers, and review access to document stores holding clinical and financial files since late July."
+          ]
+        },
+        {
+          "h": "Mitigation and what it does not cover",
+          "p": [
+            "People whose Social Security numbers were exposed are offered TransUnion cyber monitoring and must enrol within 90 days of their letter; the help line is 1-855-711-8476. [3] The notice advises checking statements and credit reports and considering a fraud alert or freeze. [3]",
+            "Monitoring covers financial identity, not the disclosure of medical details, and patients without exposed Social Security numbers may get no monitoring offer. [2][3]"
+          ]
+        },
+        {
+          "h": "Business and regulatory impact",
+          "p": [
+            "The incident is a HIPAA-type breach with state filings in several places; at the time of one report it was not yet on the federal health department's breach portal. [4] Argos view: a second large breach within four years raises litigation and regulatory exposure.",
+            "Banks and insurers should expect attempts that combine medical record or insurance numbers with impersonation of the practice or an insurer. [3]"
+          ]
+        },
+        {
+          "h": "Competing and conflicting accounts",
+          "p": [
+            "Start date: 30 July in the California listing and 26 July in one report. [1][4] Count: 1,689,801 against 1,741,350. [4][6] Social Security numbers: excluded in adult letters, included for some in the website notice. [2][3] Claim timing: one account has the listing on 2 September, the day of discovery. [5]"
+          ]
+        },
+        {
+          "h": "What is not known",
+          "p": [
+            "How the attackers got in, whether files were encrypted, whether a ransom was demanded or paid, and whether the data has been published. [5][6] A verified leak would raise the assessment."
+          ]
+        },
+        {
+          "h": "Argos assessment and outlook",
+          "p": [
+            "Severity High: about 1.69 million people and clinical data. Confidence: high on the company's account of access and data types; low on attribution and volume claimed. Status Developing.",
+            "Outlook for 7 to 30 days: class action filings, a federal portal entry and possibly more detail on the count are likely. This is judgement."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "priority": "P2",
+          "a": "Affected people: enrol in monitoring if offered, check insurer statements for services not received",
+          "owner": "Affected individuals",
+          "when": "within 90 days of letter",
+          "invest": "low",
+          "risk": "Identity and medical fraud",
+          "metric": "Statements reviewed",
+          "src": [
+            2,
+            3
+          ]
+        },
+        {
+          "priority": "P2",
+          "a": "Healthcare providers: alert on bulk archive creation and large outbound transfers from file servers",
+          "owner": "SOC lead",
+          "when": "within 2 weeks",
+          "invest": "hours",
+          "risk": "Data theft extortion",
+          "metric": "Alert tested",
+          "src": [
+            3,
+            5
+          ]
+        }
+      ],
+      "iocs": [],
+      "assets": "Patient and employee files, medical record and insurance numbers.",
+      "gaps": [
+        "No intrusion method.",
+        "No indicators.",
+        "Counts differ."
+      ],
+      "sources": [
+        {
+          "n": 1,
+          "title": "Proliance Surgeons, Inc. (breach listing)",
+          "pub": "California Attorney General",
+          "date": "Nov 2026",
+          "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633493",
+          "type": "Regulator filing"
+        },
+        {
+          "n": 2,
+          "title": "Sample notification letters",
+          "pub": "Proliance Surgeons via California Attorney General",
+          "date": "11 Nov 2026",
+          "url": "https://oag.ca.gov/system/files/California%20AG%20Notice%20Letter_0_Redacted.pdf",
+          "type": "Company letter"
+        },
+        {
+          "n": 3,
+          "title": "Notice of Data Security Incident",
+          "pub": "Proliance Surgeons (copy at ClassAction.org)",
+          "date": "Nov 2026",
+          "url": "https://www.classaction.org/media/proliance-surgeons-data-breach-web-notice-2026.pdf",
+          "type": "Company notice"
+        },
+        {
+          "n": 4,
+          "title": "Proliance Surgeons Discloses Cybersecurity Incident Affecting 1.69M Patients",
+          "pub": "HIPAA Journal",
+          "date": "2 Dec 2026",
+          "url": "https://www.hipaajournal.com/proliance-surgeons-data-breach/",
+          "type": "Trade press"
+        },
+        {
+          "n": 5,
+          "title": "Proliance Surgeons Data Breach Hits 1.69 Million People After Payouts King Claim",
+          "pub": "BreachNews",
+          "date": "Dec 2026",
+          "url": "https://breachnews.com/ransomware/proliance-surgeons-data-breach-payouts-king/",
+          "type": "News"
+        },
+        {
+          "n": 6,
+          "title": "Proliance Surgeons, Inc. breach analysis",
+          "pub": "MedSecLedger",
+          "date": "Dec 2026",
+          "url": "https://medsecledger.com/article/proliance-surgeons-inc-breach-analysis",
+          "type": "Analysis"
+        },
+        {
+          "n": 7,
+          "title": "Proliance Surgeons hit with another data breach after $4.45M settlement",
+          "pub": "Becker's ASC Review",
+          "date": "Dec 2026",
+          "url": "https://www.beckersasc.com/asc-news/proliance-surgeons-hit-with-another-data-breach-after-4-45m-settlement/",
+          "type": "Trade press"
+        }
+      ],
+      "related": {
+        "q": "Proliance"
+      }
+    },
+    {
+      "status": "Developing",
+      "updated": "2026-12-12",
+      "detections": [
+        {
+          "lang": "pseudo",
+          "title": "Obsidian starting a command interpreter (needs validation)",
+          "code": "parent_process = Obsidian AND child_process in (powershell, cmd, osascript, sh)",
+          "src": [
+            2
+          ]
+        }
+      ],
+      "id": "phantompulse-rat-update-2026-12",
+      "title": "PhantomPulse: finance and crypto-targeting Windows backdoor adds hidden PowerShell and hardens its blockchain command lookup",
+      "severity": "Medium",
+      "topic": "Malware",
+      "started": "2026-12-10",
+      "takeaways": [
+        "Elastic Security Labs reported on 10 December an updated PhantomPulse implant that runs PowerShell inside its own process, so powershell.exe never starts. [1][3]",
+        "It still finds its server through blockchain transactions but now needs an embedded secret and checks the sender, closing the takeover weakness Elastic had published. [1][3]",
+        "Earlier campaigns lured finance and cryptocurrency workers into opening a shared Obsidian vault; how the new version is delivered is not established. [2][3]",
+        "Argos view: hunting on PowerShell process creation or the old blockchain prefix will miss this version. [1][3]"
+      ],
+      "frameworks": [
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1566.003",
+          "label": "Spearphishing via Service",
+          "note": "Argos mapping of the LinkedIn and Telegram approach."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1204.002",
+          "label": "User Execution: Malicious File",
+          "note": "Argos mapping of the vault lure."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1102.001",
+          "label": "Dead Drop Resolver",
+          "note": "Argos mapping of server lookup through transactions."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1059.001",
+          "label": "PowerShell",
+          "note": "Argos mapping of the in-process runspace."
+        }
+      ],
+      "timeline": [
+        {
+          "d": "2026-02-19",
+          "t": "Earlier campaign infrastructure",
+          "x": "The then-current server address was published on-chain. [2]",
+          "s": [
+            2
+          ]
+        },
+        {
+          "d": "2026-04-14",
+          "t": "First report",
+          "x": "Elastic described the Obsidian vault campaign and named the malware. [2]",
+          "s": [
+            2
+          ]
+        },
+        {
+          "d": "2026-06-18",
+          "t": "Updated resolver seen",
+          "x": "A transaction decodes to a server address under the new scheme. [1]",
+          "s": [
+            1
+          ]
+        },
+        {
+          "d": "2026-07-28",
+          "t": "Second address",
+          "x": "A later transaction decodes to another domain. [1]",
+          "s": [
+            1
+          ]
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Update published",
+          "x": "Elastic described the new version and loader. [1][3]",
+          "s": [
+            1,
+            3
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "h": "What happened and why it matters",
+          "p": [
+            "Elastic published a follow-up on PhantomPulse, a Windows remote access trojan, saying its operators had read the earlier research and patched the weakness it exposed. [1] The new build adds persistent PowerShell sessions and an encrypted loader. [1][3]",
+            "The malware has been aimed at people in finance and cryptocurrency, so a single infected workstation can sit close to funds, wallets or trading systems. [2]"
+          ]
+        },
+        {
+          "h": "Delivery seen earlier",
+          "p": [
+            "In the April campaign, attackers posing as a venture capital firm approached targets on LinkedIn, moved them to a Telegram group and asked them to open an attacker-controlled Obsidian vault. [2] Once the victim enabled community plugin sync, the Shell Commands plugin ran attacker commands; on Windows a PowerShell script fetched the PHANTOMPULL loader, and on macOS an AppleScript dropper set up persistence. [2] No software vulnerability was needed. [2]",
+            "Elastic's new report concerns the implant and loader; it does not establish how the updated sample reached anyone. [3]"
+          ]
+        },
+        {
+          "h": "What changed",
+          "p": [
+            "Three commands start, run and stop a PowerShell session through an embedded .NET helper called PSBridge, inside the host process. [1][3] It writes a temporary DLL named psb_ plus hexadecimal characters and an output file that is read back and deleted. [1][3]",
+            "The loader checks for debuggers, virtual machines and analysis tools and stops above a score threshold, then decrypts the implant and tries to place it over a section of a legitimate Windows DLL, falling back to private memory. [1][3] After repeated connection failures the implant waits longer between attempts. [1]"
+          ]
+        },
+        {
+          "h": "Command and control",
+          "p": [
+            "The implant asks public Blockscout explorers on Ethereum, Base and Optimism for transactions from a configured wallet, decrypts a server address from the transaction data and then talks to that server directly. [1][3] The blockchain supplies only the address. [3]",
+            "Previously anyone who knew the wallet could decode or redirect it. The new scheme uses an embedded secret and a sender check, so that sinkhole method and searches for the old fixed prefix no longer work. [1][3]"
+          ]
+        },
+        {
+          "h": "Actor and attribution",
+          "p": [
+            "No actor or state is named in the opened sources. [1][2] Elastic tracked the April intrusion set as a named cluster and noted signs of AI-assisted development in the implant. [2] Researchers saw management dashboards appear briefly but did not confirm they were operator panels. [3]"
+          ]
+        },
+        {
+          "h": "Indicators, detection and hunting",
+          "p": [
+            "Indicators listed below come from Elastic's two reports and are single-source. [1][2] Useful behaviours: Obsidian spawning a shell or PowerShell; new Obsidian plugin files from a synced vault; psb_ files in the temp folder correlated with the process that wrote them; and workstation requests to blockchain explorer interfaces from processes that have no reason to make them. [1][2][3]",
+            "A query to Blockscout alone is weak evidence; pair it with the wallet, file hashes or endpoint activity. [3]"
+          ]
+        },
+        {
+          "h": "Mitigation and what it does not cover",
+          "p": [
+            "Restrict Obsidian community plugins and sync from unknown vaults, treat requests to enable plugin sync as suspicious and block the published indicators. [2] Script-block and process-based PowerShell monitoring may not see in-process use, and blocking one domain does not stop the operators publishing a new one on-chain. [1][3]"
+          ]
+        },
+        {
+          "h": "Business and regulatory impact",
+          "p": [
+            "Argos view: the exposed population is staff who receive investment or partnership approaches: treasury, digital assets, venture and executive roles. Firms allowing personal note-taking tools with plugins on work devices have the clearest exposure. No regulator action is reported."
+          ]
+        },
+        {
+          "h": "What is not known",
+          "p": [
+            "Delivery of the new version, victim numbers, losses and operator identity. [1][3] A confirmed new campaign against banks would raise the severity."
+          ]
+        },
+        {
+          "h": "Argos assessment and outlook",
+          "p": [
+            "Severity Medium: capable and actively developed, but targeted and dependent on a user opening a lure. Confidence: high on the technical changes (Elastic's analysis, restated by one outlet); low on current activity. Status Developing.",
+            "Outlook for 7 to 30 days: expect new infrastructure now that this has been published. This is judgement."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "priority": "P2",
+          "a": "Block or restrict Obsidian community plugins and unknown vault sync on work devices",
+          "owner": "Endpoint lead",
+          "when": "within 2 weeks",
+          "invest": "low",
+          "risk": "Execution through a lure",
+          "metric": "Policy enforced",
+          "src": [
+            2
+          ]
+        },
+        {
+          "priority": "P2",
+          "a": "Hunt for psb_ temp files and the listed domains, IP and wallet",
+          "owner": "SOC lead",
+          "when": "within 1 week",
+          "invest": "hours",
+          "risk": "Undetected backdoor",
+          "metric": "Hunt completed",
+          "src": [
+            1,
+            2
+          ]
+        }
+      ],
+      "iocs": [
+        {
+          "type": "domain",
+          "value": "fddddee32[.]com",
+          "confidence": "single-source",
+          "source": "Elastic"
+        },
+        {
+          "type": "domain",
+          "value": "sergifdhs[.]com",
+          "confidence": "single-source",
+          "source": "Elastic"
+        },
+        {
+          "type": "domain",
+          "value": "panel.fefea22134[.]net",
+          "confidence": "single-source; earlier version",
+          "source": "Elastic"
+        },
+        {
+          "type": "ip",
+          "value": "195.3.222[.]251",
+          "confidence": "single-source; April campaign",
+          "source": "Elastic"
+        },
+        {
+          "type": "wallet",
+          "value": "0xB18ECA22C43a34021d885c63340e81f4d5a6a68e",
+          "confidence": "single-source",
+          "source": "Elastic"
+        }
+      ],
+      "assets": "Windows and macOS workstations of finance and crypto staff.",
+      "gaps": [
+        "Delivery of new version unknown.",
+        "No actor.",
+        "File hashes not copied; take them from the Elastic report."
+      ],
+      "sources": [
+        {
+          "n": 1,
+          "title": "PHANTOMPULSE revisited: a new resolver and persistent PowerShell",
+          "pub": "Elastic Security Labs",
+          "date": "10 Dec 2026",
+          "url": "https://www.elastic.co/security-labs/threat-command/phantompulse-blockchain-c2-powershell",
+          "type": "Original research"
+        },
+        {
+          "n": 2,
+          "title": "Phantom in the vault: Obsidian abused to deliver PhantomPulse RAT",
+          "pub": "Elastic Security Labs",
+          "date": "14 Apr 2026",
+          "url": "https://www.elastic.co/security-labs/phantom-in-the-vault",
+          "type": "Original research"
+        },
+        {
+          "n": 3,
+          "title": "PhantomPulse RAT Adds In-Process PowerShell and Encrypted Blockchain C2 Communications",
+          "pub": "Cyber Security News",
+          "date": "11 Dec 2026",
+          "url": "https://cybersecuritynews.com/phantompulse-rat/",
+          "type": "News"
+        }
+      ],
+      "related": {
+        "q": "PhantomPulse"
+      }
+    },
+    {
+      "id": "lighthouse-hotel-channel-manager-breach-2026-12",
+      "title": "Lighthouse breach exposes upcoming bookings at up to 1,200 hotels as WhatsApp payment scams hit guests",
+      "status": "Developing",
+      "severity": "High",
+      "topic": "Cyber",
+      "started": "2026-12-07",
+      "updated": "2026-12-12",
+      "takeaways": [
+        "Hotel software firm Lighthouse, based in Ghent, says an unauthorised party accessed its Channel Manager and Reservation Manager on 7 December; all reservations with a stay on or after that date are in scope. [1][2]",
+        "Up to 1,200 hotels use the affected software, mainly in the Benelux and Scandinavia; exposed fields are guest names, phone numbers, email addresses and stay dates. [1][2]",
+        "Lighthouse says criminals got in using malware on a hotel's computer to log in to its systems. [2][3]",
+        "Guests are receiving WhatsApp messages that quote real booking details and push them to pay. [1][2][3]",
+        "Argos view: treat any unexpected payment request about a booking as hostile, and expect fraud attempts through the holiday stay period. [5][6]"
+      ],
+      "frameworks": [
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1199",
+          "label": "Trusted Relationship",
+          "note": "Argos mapping: the path into the software supplier ran through a customer hotel's computer."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1078",
+          "label": "Valid Accounts",
+          "note": "Argos mapping of the login to Lighthouse systems."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1213",
+          "label": "Data from Information Repositories",
+          "note": "Argos mapping of the reservation data access."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1566",
+          "label": "Phishing",
+          "note": "WhatsApp messages quoting real bookings."
+        }
+      ],
+      "timeline": [
+        {
+          "d": "2026-05",
+          "t": "Earlier phishing wave",
+          "x": "Hotel guests in the Netherlands, Belgium and Luxembourg received WhatsApp payment requests with real booking details. [1]",
+          "s": [
+            1
+          ]
+        },
+        {
+          "d": "2026-06-01",
+          "t": "CIRCL alert",
+          "x": "Luxembourg's CIRCL reported the campaign and said data may have come from myLighthouse-linked services, unconfirmed; Lighthouse enforced multi-factor authentication. [1][4]",
+          "s": [
+            1,
+            4
+          ]
+        },
+        {
+          "d": "2026-12-07",
+          "t": "Unauthorised access",
+          "x": "Access to Channel Manager and Reservation Manager. [1]",
+          "s": [
+            1
+          ]
+        },
+        {
+          "d": "2026-12-08",
+          "t": "Discovery",
+          "x": "Lighthouse says it found the intrusion and blocked access within minutes. [1]",
+          "s": [
+            1
+          ]
+        },
+        {
+          "d": "2026-12-09",
+          "t": "Hotels told; functions disabled",
+          "x": "Lighthouse emailed hotels and temporarily disabled some functions, disrupting reservations and check-in for some; core functions returned around midday. [1]",
+          "s": [
+            1
+          ]
+        },
+        {
+          "d": "2026-12-11",
+          "t": "Entry method described",
+          "x": "Lighthouse's account of hotel-computer malware was published by the Dutch broadcaster NOS. [2]",
+          "s": [
+            2
+          ]
+        },
+        {
+          "d": "2026-12-11",
+          "t": "Premier Inn notice",
+          "x": "The UK chain told customers some booking information was accessed; no link to Lighthouse has been reported. [8]",
+          "s": [
+            8
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "h": "What happened and why it matters",
+          "p": [
+            "Lighthouse, a Ghent company whose software distributes hotel rooms to booking sites and manages reservations, confirmed that an unauthorised party reached its Channel Manager and Reservation Manager on 7 December. It says it discovered this on 8 December and blocked access within minutes. [1][2] It told hotels by email, and reservation and personal data of guests were exposed. [2][7]",
+            "The data is modest in type but timely. It describes people who are about to travel: who they are, how to reach them and when they arrive. That is what a payment scam needs, and reports of such messages reaching guests are already in. [1][2][3] A single supplier sits behind many independent hotels, so one intrusion reaches guests who have never heard of the company. [1][2]"
+          ]
+        },
+        {
+          "h": "Background and root cause",
+          "p": [
+            "A channel manager links a hotel to platforms such as Booking.com, so reservations from several sources flow through it. [2] Lighthouse bought the Belgian channel-management firm Stardekk in February 2024, and Channel Manager was formerly called Cubilis. [1][9]",
+            "On the entry method, Lighthouse told NOS that malware on a hotel's computer let criminals log in to its systems, giving access to part of them. [2] Security.NL carries the same account from NOS. [3] The company has not said which malware, whether a password or an active session was taken, whether multi-factor authentication was bypassed, or why one hotel's login could reach other hotels' reservations. Argos view: that last point is the important one. An ordinary customer account should see one property, so reach across many suggests either a privileged account or a flaw in tenant separation; neither has been confirmed."
+          ]
+        },
+        {
+          "h": "Scope and scale",
+          "p": [
+            "Lighthouse says about 1,200 hotels use the affected part of its software, out of roughly 80,000 customers across all products. [2] In scope are all reservations with a stay on or after 7 December, including cancelled ones, whatever channel they came through; bookings held only in a hotel's own property system and never sent to Lighthouse are not affected. [1] The company says thousands to tens of thousands of guests may be affected and has not given a count. [1][2]",
+            "The exposed fields are names, phone numbers, email addresses and stay dates. [1][2] Lighthouse says it has found no sign that payment card, bank account or password data leaked. [2][7]",
+            "A separate Dutch supplier, Tommy Booking Support, is reported to have had about 90,000 reservations at campsites and holiday parks affected; this is single-source here and no connection is reported. [1]"
+          ]
+        },
+        {
+          "h": "Attack chain",
+          "p": [
+            "Step 1: a computer at a hotel is infected with malware. [2] Step 2: the criminals use it to log in to Lighthouse systems. [2][3] Step 3: reservation and guest data are accessed. [1][2] Step 4: guests are contacted, mainly on WhatsApp, and asked to confirm the booking and pay quickly. [2][3]",
+            "F-Secure describes how this kind of lure works in a wider European campaign: a first message quotes the real name, hotel and dates and asks for confirmation within 12 hours; about 20 minutes later a second message from another number says the bank did not respond and links to a page that takes card details. The one-time code the bank then sends is genuine, and entering it approves a payment the criminals started. [6] F-Secure did not tie that campaign to Lighthouse. [6]"
+          ]
+        },
+        {
+          "h": "Actor and attribution",
+          "p": [
+            "No actor has been named. [1][2] F-Secure says it has confirmed three, and likely four, separate breaches of hotel management or booking systems since late September, affecting over 100 hotels and spas in Finland and elsewhere in Europe, and that there is no public evidence one actor is behind all of them. [6]",
+            "There is a history worth separating. After a phishing wave at the end of May, CIRCL said the booking data might have come from services tied to myLighthouse but that the source was unconfirmed. [4] Lighthouse said then that it found no unauthorised access, and now says the June matter is unrelated to this one and that the cause was not found on its side. [1][2]"
+          ]
+        },
+        {
+          "h": "The Premier Inn notice",
+          "p": [
+            "On 7 December Premier Inn warned guests about WhatsApp messages asking for booking details and payment, describing a series of phishing attacks across the hotel industry. [10] On 11 December it told customers that names, phone numbers, email addresses and booking details including hotel and stay dates may have been accessed, with no payment data. [8][11] It suspended online amendments and cancellations and said bookings arriving from 14 December would get new reference numbers. [8] None of the sources says Premier Inn uses Lighthouse, and Argos does not treat the two as linked. Premier Inn's owner Whitbread runs 842 hotels in the UK and Ireland. [8]"
+          ]
+        },
+        {
+          "h": "Indicators, detection and hunting",
+          "p": [
+            "No indicators have been published for the Lighthouse intrusion. CIRCL's June alert notes that lure URLs and sender numbers rotate often. [4] F-Secure publishes a list of lure domains for its campaign; a selection is attached to this story and should be used as scam indicators, not as evidence of the Lighthouse actor. [6] The pattern it describes is new, hyphenated .com names built from words such as guest, arrival, prearrival, stay and lobby. [6]",
+            "For hotels, Argos suggests reviewing Channel Manager and Reservation Manager logins around 7 December for unfamiliar addresses and times, scanning front-desk computers for credential-stealing malware, and checking for new users. Lighthouse's own guidance to hotels, beyond the guest warning, was not available in the opened sources. [2]"
+          ]
+        },
+        {
+          "h": "Mitigation and what it does not cover",
+          "p": [
+            "Hotels should warn guests with upcoming stays, including by WhatsApp risk. [2] CIRCL's earlier advice still applies: reset all account passwords, enforce multi-factor authentication, remove unneeded users, apply least privilege and state the official payment methods to customers. [4] Guests should not use links in unexpected messages and should contact the hotel on a number from its official site; anyone who paid should call their bank at once. [4][5][6]",
+            "Blocking Lighthouse access does not recall data already taken. [1] Multi-factor authentication was already mandatory from June, so Argos view is that it should not be assumed sufficient against malware on a logged-in computer. [1]"
+          ]
+        },
+        {
+          "h": "Business and regulatory impact",
+          "p": [
+            "Under GDPR the hotels are the data controllers and must each decide whether to notify their regulator; Lighthouse's 9 December email started what may be a 72-hour clock, ending on 12 December, and included a draft guest message. [1] Lighthouse's card processing and image uploads were still offline on 10 December as a precaution. [1]",
+            "For banks and card issuers, the fraud lands as authorised card payments with a genuine one-time code. [6] For corporate travel and security teams, staff with December bookings are likely targets and should be told how to verify a request. For any firm relying on a shared booking or software platform, the case shows that a customer's infected computer can become a route into the supplier. [2]"
+          ]
+        },
+        {
+          "h": "Competing and conflicting accounts",
+          "p": [
+            "Hotel counts differ. NOS and ITdaily give up to 1,200 hotels, mainly Benelux and Scandinavia. [1][2] Security.NL, citing Lighthouse's statement to VRT NWS, gives about 750 to 1,000 hotels in Belgium and the Netherlands. [3] The figures can both be true if the lower one covers two countries only, but no source says so."
+          ]
+        },
+        {
+          "h": "What is not known",
+          "p": [
+            "The number of guests, the malware, the account used, whether data was copied in bulk, and who did it are all open. [1][2] So is whether the May phishing wave shared a cause; the company says it did not. [2] A confirmed guest count, a statement on tenant separation or a forensic report would change the assessment."
+          ]
+        },
+        {
+          "h": "Argos assessment and outlook",
+          "p": [
+            "Severity High: many hotels in several countries, personal data with immediate fraud value and active targeting of guests. Status Developing. Confidence: high that the access happened and on the data fields, which rest on the company's own statements in two outlets; moderate on the entry method, which is the company's early account; none on attribution.",
+            "Outlook for 7 to 30 days: expect more WhatsApp payment requests through the holiday period, hotel notifications to regulators, a clearer guest count, and possibly further platform incidents. [5][6]"
+          ]
+        }
+      ],
+      "table": {
+        "title": "Reported scale of hotel booking exposures (different scopes; not additive)",
+        "head": [
+          "Report",
+          "Figure",
+          "Scope"
+        ],
+        "rows": [
+          [
+            "Lighthouse via NOS",
+            "up to 1,200 hotels [2]",
+            "users of affected software"
+          ],
+          [
+            "Lighthouse via VRT, in Security.NL",
+            "750 to 1,000 hotels [3]",
+            "Belgium and Netherlands"
+          ],
+          [
+            "F-Secure",
+            "over 100 hotels and spas [6]",
+            "separate breaches since late September"
+          ]
+        ]
+      },
+      "actions": [
+        {
+          "priority": "P1",
+          "a": "If you use Lighthouse Channel or Reservation Manager, warn guests with stays from 7 December and reset all user passwords",
+          "owner": "Hotel general manager",
+          "when": "today",
+          "invest": "low",
+          "risk": "Guest payment fraud",
+          "metric": "All upcoming guests notified",
+          "src": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "priority": "P1",
+          "a": "Decide and record whether to notify the data protection authority",
+          "owner": "Data protection lead",
+          "when": "today",
+          "invest": "low",
+          "risk": "Missed statutory deadline",
+          "metric": "Decision logged",
+          "src": [
+            1
+          ]
+        },
+        {
+          "priority": "P1",
+          "a": "Scan front-desk computers for credential-stealing malware and review platform logins",
+          "owner": "IT provider",
+          "when": "within 3 days",
+          "invest": "low",
+          "risk": "Repeat access",
+          "metric": "All front-desk machines checked",
+          "src": [
+            2
+          ]
+        },
+        {
+          "priority": "P2",
+          "a": "Tell staff who travel how to verify booking payment requests",
+          "owner": "Security awareness lead",
+          "when": "this week",
+          "invest": "low",
+          "risk": "Staff card fraud",
+          "metric": "Advisory sent",
+          "src": [
+            6
+          ]
+        }
+      ],
+      "detections": [],
+      "iocs": [
+        {
+          "type": "domain",
+          "value": "prearrival-guest-app[.]com",
+          "confidence": "single-source; not linked to Lighthouse",
+          "source": "F-Secure"
+        },
+        {
+          "type": "domain",
+          "value": "stay-reserv-lobby-guest[.]com",
+          "confidence": "single-source; not linked to Lighthouse",
+          "source": "F-Secure"
+        },
+        {
+          "type": "domain",
+          "value": "guest-prearrival-hub[.]com",
+          "confidence": "single-source; not linked to Lighthouse",
+          "source": "F-Secure"
+        },
+        {
+          "type": "domain",
+          "value": "info-prearrival-guest[.]com",
+          "confidence": "single-source; not linked to Lighthouse",
+          "source": "F-Secure"
+        },
+        {
+          "type": "domain",
+          "value": "guest-arrival-portal[.]com",
+          "confidence": "single-source; not linked to Lighthouse",
+          "source": "F-Secure"
+        },
+        {
+          "type": "domain",
+          "value": "confirm-arrival-guest[.]com",
+          "confidence": "single-source; not linked to Lighthouse",
+          "source": "F-Secure"
+        }
+      ],
+      "assets": "Hotel channel manager and reservation systems, front-desk computers, guest contact and stay data.",
+      "gaps": [
+        "No indicators for the Lighthouse intrusion.",
+        "No guest count.",
+        "No actor named.",
+        "Lighthouse's own incident page was not found."
+      ],
+      "sources": [
+        {
+          "n": 1,
+          "title": "Lighthouse hack exposes reservations of up to 1,200 hotels",
+          "pub": "ITdaily",
+          "date": "10 Dec 2026",
+          "url": "https://itdaily.com/blogs/security/lighthouse-data-breach-hotels-reservations/",
+          "type": "Trade press with company statements"
+        },
+        {
+          "n": 2,
+          "title": "Nieuw datalek hotels: 'Tot 1200 hotels zijn geraakt'",
+          "pub": "NOS",
+          "date": "11 Dec 2026",
+          "url": "https://nos.nl/artikel/2643307-nieuw-datalek-hotels-tot-1200-hotels-zijn-geraakt",
+          "type": "Public broadcaster"
+        },
+        {
+          "n": 3,
+          "title": "Nieuw datalek hotelsector raakt gegevens van tienduizenden gasten",
+          "pub": "Security.NL",
+          "date": "Dec 2026",
+          "url": "https://www.security.nl/posting/965433/Nieuw+datalek+hotelsector+raakt+gegevens+van+tienduizenden+gasten",
+          "type": "Trade press"
+        },
+        {
+          "n": 4,
+          "title": "TR-99 - Phishing Campaign Targeting Hotel Customers in Luxembourg",
+          "pub": "CIRCL",
+          "date": "1 Jun 2026",
+          "url": "https://circl.lu/pub/tr-99",
+          "type": "National CERT advisory"
+        },
+        {
+          "n": 5,
+          "title": "Attention aux faux messages WhatsApp concernant les réservations d'hôtels et de chambres d'hôtes",
+          "pub": "Deg & Partners (relaying Safeonweb)",
+          "date": "undated",
+          "url": "https://blog.degandpartners.com/fr/article/attention-aux-faux-messages-whatsapp-concernant-les-reservations-dhotels-et-de-chambres-dhotes/31440",
+          "type": "Republished government advice"
+        },
+        {
+          "n": 6,
+          "title": "Trending WhatsApp hotel scam campaign targeting holiday travelers",
+          "pub": "F-Secure",
+          "date": "8 Dec 2026",
+          "url": "https://www.f-secure.com/en/articles/trending-whatsapp-hotel-scam-campaign-targeting-holiday-travelers",
+          "type": "Vendor research"
+        },
+        {
+          "n": 7,
+          "title": "Opnieuw grote hack in hotelsector: klantgegevens van honderden hotels op straat",
+          "pub": "BNR Nieuwsradio",
+          "date": "9 Dec 2026",
+          "url": "https://www.bnr.nl/nieuws/tech-innovatie/10616758/opnieuw-grote-hack-in-hotelsector-klantgegevens-van-mogelijk-honderden-hotels-op-straat",
+          "type": "News"
+        },
+        {
+          "n": 8,
+          "title": "Customer details exposed as UK hotel chain Premier Inn is hit by online security incident",
+          "pub": "Retail Technology Innovation Hub",
+          "date": "11 Dec 2026",
+          "url": "https://www.retailtechinnovationhub.com/home/2026/12/11/customer-details-exposed-as-uk-hotel-chain-premier-inn-is-hit-by-online-security-incident",
+          "type": "Trade press quoting company email"
+        },
+        {
+          "n": 9,
+          "title": "Lighthouse (company)",
+          "pub": "Wikipedia",
+          "date": "accessed 12 Dec 2026",
+          "url": "https://en.wikipedia.org/wiki/Lighthouse_(company)",
+          "type": "Reference"
+        },
+        {
+          "n": 10,
+          "title": "PSA: Email from Premier Inn about phishing WhatsApp messages",
+          "pub": "Rick Steves Travel Forum (copy of company email)",
+          "date": "7 Dec 2026",
+          "url": "https://community.ricksteves.com/travel-forum/tourist-scams/psa-email-from-premier-inn-about-phishing-whatsapp-messages",
+          "type": "Forum copy of company email"
+        },
+        {
+          "n": 11,
+          "title": "Premier Inn, Gumtree and Jet2 among companies hit by latest cyber-attacks",
+          "pub": "PA Media via AOL",
+          "date": "12 Dec 2026",
+          "url": "https://www.aol.co.uk/articles/premier-inn-gumtree-jet2-among-112222000.html",
+          "type": "News"
+        }
+      ],
+      "related": {
+        "q": "hotel"
+      }
+    },
+    {
+      "id": "osaic-wealth-api-breach-2026-12",
+      "title": "Osaic Wealth: flaw in internet-facing APIs exposed Social Security and account numbers, with about 3.3 million people listed in state filings",
+      "status": "Developing",
+      "severity": "High",
+      "topic": "Financial services",
+      "started": "2026-11-01",
+      "updated": "2026-12-12",
+      "takeaways": [
+        "Osaic Wealth, a US broker-dealer and investment adviser, says an unauthorised party was in affected systems from 1 to 9 November 2026 and accessed client data including names, Social Security numbers and account numbers. [1]",
+        "A notification filed in Oregon lists 3,336,120 people. The letter to clients gives no total. [3][7]",
+        "A filing in Iowa, as reported, says the actor exploited a vulnerability in internet-accessible application programming interfaces (APIs). [4][5]",
+        "No opened source names an attacker or confirms misuse of the data; one proposed class action has been filed, according to one of the firms that filed it. [3][5][8]",
+        "Argos view: Social Security numbers paired with account numbers make convincing adviser-impersonation and account-takeover attempts the main near-term risk. [1]"
+      ],
+      "frameworks": [
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1190",
+          "label": "Exploit Public-Facing Application",
+          "note": "Argos mapping of the reported API flaw."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1213",
+          "label": "Data from Information Repositories",
+          "note": "Argos mapping: client records obtained through the affected systems."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1566",
+          "label": "Phishing",
+          "note": "Argos mapping of likely follow-on use; not reported."
+        }
+      ],
+      "timeline": [
+        {
+          "d": "2026-11-01",
+          "t": "Unauthorised access begins",
+          "x": "Start of the access window found by forensic investigation. [1]",
+          "s": [
+            1
+          ]
+        },
+        {
+          "d": "2026-11-09",
+          "t": "Potential incident found",
+          "x": "Osaic found evidence of unauthorised access; an Iowa filing, as reported, says an unknown party emailed claiming to hold company data. [1][5]",
+          "s": [
+            1,
+            5
+          ]
+        },
+        {
+          "d": "2026-11-11",
+          "t": "Data access confirmed",
+          "x": "Evidence of access to certain client data. [1]",
+          "s": [
+            1
+          ]
+        },
+        {
+          "d": "2026-11-15",
+          "t": "Data types established",
+          "x": "Review determined which personal information was in the records. [1]",
+          "s": [
+            1
+          ]
+        },
+        {
+          "d": "2026-11-25",
+          "t": "Client letters",
+          "x": "Date of the notification letter. [1]",
+          "s": [
+            1
+          ]
+        },
+        {
+          "d": "2026-11-30",
+          "t": "Oregon filing",
+          "x": "Lists 3,336,120 people. [7]",
+          "s": [
+            7
+          ]
+        },
+        {
+          "d": "2026-12-02",
+          "t": "Press coverage",
+          "x": "SecurityWeek reported the figure and that it had seen no group claim the attack. [3]",
+          "s": [
+            3
+          ]
+        },
+        {
+          "d": "2026-12-08",
+          "t": "Proposed class action",
+          "x": "White v. Osaic Wealth filed in federal court in Arizona, per a filing firm. [8]",
+          "s": [
+            8
+          ]
+        },
+        {
+          "d": "2027-02-23",
+          "t": "Monitoring enrolment deadline",
+          "x": "About 90 days from the letter date. [1][7]",
+          "s": [
+            1,
+            7
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "h": "What happened and why it matters",
+          "p": [
+            "Osaic Wealth, Inc., based in Scottsdale, Arizona, and part of Osaic (formerly Advisor Group), says it found evidence of a potential incident on 9 November and evidence of unauthorised access to client data on 11 November. A forensic investigation put the access window at 1 to 9 November. [1][3] By 15 November it had established that the records included names, Social Security numbers, account numbers, telephone numbers, email addresses and possibly other information clients had given the firm. [1]",
+            "It matters because the combination is hard to remedy. A card can be reissued; a Social Security number generally stays with the person. CyberGuy reports the firm has more than 10,000 financial professionals, over USD 810 billion in assets under administration and more than 4 million clients served. [5]"
+          ]
+        },
+        {
+          "h": "Background and root cause",
+          "p": [
+            "The letter to clients does not say how the intruder got in. [1][2] The fuller account comes from the filing to Iowa's attorney general, as reported by two outlets: an unknown actor exploited a vulnerability in APIs reachable from the internet and obtained data; Osaic says it fixed the flaws and added checks to the APIs. [4][5] No product name, software version, vulnerability class or CVE identifier has been published in the sources opened. [3][4]",
+            "Preconditions that would let a defender judge their own exposure, such as whether authentication was needed or whether records were walked one by one through object identifiers, are therefore unknown. It would be guesswork to name the flaw type."
+          ]
+        },
+        {
+          "h": "Scope and scale",
+          "p": [
+            "Oregon's listing shows 3,336,120 people, a figure also reported from the Texas attorney general's portal and described by one tracker as initial and subject to change. [3][5][7] State figures reported include 193,976 residents in Texas, 73,740 in Massachusetts, 68,899 in Iowa and 7,234 in Vermont; California residents were affected but the state listing gives no count. [4][6] Whether all 3.3 million are clients, or include former clients and others, is not stated.",
+            "The affected sector is retail wealth management in the United States. No opened source says that money was moved or that individual investment accounts were entered. [5]"
+          ]
+        },
+        {
+          "h": "Attack chain",
+          "p": [
+            "What is supported: initial access by exploiting an internet-facing API flaw (Argos maps this to MITRE ATT&CK T1190), then collection of client records through the affected systems (T1213), over about nine days. [1][4] The reported 9 November email claiming possession of company data suggests an extortion approach, but that is Argos's inference: no demand, payment or publication is reported. [5] Persistence, lateral movement and the route by which data left are not described."
+          ]
+        },
+        {
+          "h": "Actor",
+          "p": [
+            "Unidentified. SecurityWeek had seen no known cybercrime group claim the incident as of 2 December. [3] Argos makes no attribution."
+          ]
+        },
+        {
+          "h": "Indicators, detection and hunting",
+          "p": [
+            "No indicators of compromise, addresses or tooling have been published. [1][3][4]",
+            "Argos suggestions for firms running client-data APIs, none taken from the incident: inventory every externally reachable endpoint including old and partner ones; confirm each request is authorised for the specific client record; alert when one token, key or source reads far more client records than its normal pattern; keep API logs long enough to scope a window of at least several weeks; and route unsolicited claims of data theft straight to incident response, since the reported sequence here began with such a message. [5]"
+          ]
+        },
+        {
+          "h": "Mitigation and what it does not cover",
+          "p": [
+            "Osaic says it remediated the systems, strengthened safeguards and is offering 12 months of credit monitoring and identity-theft help through Cyberscout, with enrolment within 90 days of the letter. [1] It advises reviewing statements and credit reports for 12 to 24 months and considering a fraud alert or a security freeze. [1]",
+            "Credit monitoring reports new credit activity; it does not stop phishing, a call that quotes a real account number, or misuse after the 12 months end (Argos view). A freeze has to be placed separately with each of the three bureaus. [1]"
+          ]
+        },
+        {
+          "h": "Business and regulatory impact",
+          "p": [
+            "A proposed class action, White v. Osaic Wealth, No. 2:26-cv-11221 in the District of Arizona, alleges negligent failure to restrict, test and monitor the APIs. These are allegations, no class is certified, and the account comes from a firm that filed it. [8]",
+            "The SEC's 2024 amendments to Regulation S-P require broker-dealers and registered advisers to run an incident response programme and to notify affected individuals as soon as practicable and no later than 30 days after becoming aware of unauthorised access. Larger entities had 18 months and smaller ones 24 months from publication to comply. [10] Argos notes that 16 days separate 9 November from the letter date; it does not judge compliance. [1]",
+            "This is not the firm's first disclosed incident: InvestmentNews reports that as Advisor Group it told Massachusetts in May 2023 about a 2021 intrusion at a third-party vendor that exposed client data including Social Security numbers. [9] No link between the two is reported. For financial firms generally, the lesson is that API inventories and record-level authorisation belong in regulatory readiness, not only in development (Argos view)."
+          ]
+        },
+        {
+          "h": "Competing and conflicting accounts",
+          "p": [
+            "Payment card data: the California letter lists account numbers but does not mention cards, while PLANSPONSOR reports that Vermont's attorney general says credit and debit card account information was accessed, and CyberGuy says the Texas listing identifies financial information. [1][5][6] Early coverage counted roughly 270,000 from three state filings; the Oregon total is far higher. [6][7] The attacker's 9 November email is reported by CyberGuy from the Iowa filing and was not confirmed in a second opened source. [4][5]"
+          ]
+        },
+        {
+          "h": "What is not known",
+          "p": [
+            "The specific API weakness, whether authentication was bypassed, who was responsible, whether data has been sold or published, whether an extortion demand followed, and whether the total will be revised. [3][4][7] A leak-site listing, a published root cause or a regulator action would change this assessment."
+          ]
+        },
+        {
+          "h": "Argos assessment and outlook",
+          "p": [
+            "Severity High: millions of people and identity data that cannot easily be replaced, at a regulated financial firm. Status Developing. Confidence: high on the dates and data types in the company's letter; high that the filed total is 3,336,120; moderate on the API root cause, which rests on reporting of one state filing; low on anything about the actor.",
+            "Outlook for 7 to 30 days: expect more lawsuits, possible amended state filings, and phishing that uses the incident or client details. Argos sees no basis yet to expect or rule out a leak. [1][8]"
+          ]
+        }
+      ],
+      "table": {
+        "title": "People listed or reported by jurisdiction",
+        "head": [
+          "Jurisdiction",
+          "People"
+        ],
+        "rows": [
+          [
+            "Total (Oregon listing)",
+            "3,336,120 [7]"
+          ],
+          [
+            "Texas residents",
+            "193,976 [6]"
+          ],
+          [
+            "Massachusetts residents",
+            "73,740 [6]"
+          ],
+          [
+            "Iowa residents",
+            "68,899 [4]"
+          ],
+          [
+            "Vermont residents",
+            "7,234 [6]"
+          ]
+        ]
+      },
+      "actions": [
+        {
+          "priority": "P1",
+          "a": "Osaic clients: place a fraud alert or freeze, verify any adviser contact on a known number and review statements",
+          "owner": "Affected individuals",
+          "when": "now",
+          "invest": "low",
+          "risk": "Identity theft and impersonation",
+          "metric": "Freeze or alert confirmed; no unexplained activity",
+          "src": [
+            1
+          ]
+        },
+        {
+          "priority": "P1",
+          "a": "Require out-of-band verification for money movement and contact-detail changes requested by clients whose data may be exposed",
+          "owner": "Fraud and operations lead",
+          "when": "within 1 week",
+          "invest": "low",
+          "risk": "Account takeover",
+          "metric": "No change processed without callback",
+          "src": [
+            1
+          ]
+        },
+        {
+          "priority": "P2",
+          "a": "Test external client-data APIs for record-level authorisation and unusual read volume",
+          "owner": "Application security lead",
+          "when": "within 30 days",
+          "invest": "medium",
+          "risk": "Bulk data extraction",
+          "metric": "Every endpoint inventoried and tested",
+          "src": [
+            4,
+            8
+          ]
+        }
+      ],
+      "assets": "Client identity and account data; internet-facing APIs; adviser and client communication channels.",
+      "gaps": [
+        "No indicators published.",
+        "No vulnerability identifier or flaw type.",
+        "No actor.",
+        "Card data exposure differs between accounts."
+      ],
+      "sources": [
+        {
+          "n": 1,
+          "title": "Osaic Wealth notice of data breach (California sample letter, 25 Nov 2026)",
+          "pub": "Osaic Wealth, Inc. (filed with California Attorney General)",
+          "date": "25 Nov 2026",
+          "url": "https://oag.ca.gov/system/files/Osaic%20-%20California%20Notification.pdf",
+          "type": "Company notice"
+        },
+        {
+          "n": 2,
+          "title": "Submitted breach notification sample: Osaic Wealth, Inc",
+          "pub": "California Attorney General",
+          "date": "Nov 2026",
+          "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-633513",
+          "type": "Regulator filing"
+        },
+        {
+          "n": 3,
+          "title": "Osaic Wealth Data Breach Affects 3.3 Million Individuals",
+          "pub": "SecurityWeek",
+          "date": "2 Dec 2026",
+          "url": "https://www.securityweek.com/osaic-wealth-data-breach-affects-3-3-million-individuals/",
+          "type": "News"
+        },
+        {
+          "n": 4,
+          "title": "Osaic Wealth: API breach, reports for 3.3 million people",
+          "pub": "SecNews.gr",
+          "date": "Dec 2026",
+          "url": "https://www.secnews.gr/en/755635/osaic-wealth-api-breach/",
+          "type": "News"
+        },
+        {
+          "n": 5,
+          "title": "Major financial data breach hits 3.3 million people",
+          "pub": "CyberGuy",
+          "date": "8 Dec 2026",
+          "url": "https://www.cyberguy.com/security/major-financial-data-breach-hits-3-3-million-people/",
+          "type": "News"
+        },
+        {
+          "n": 6,
+          "title": "Osaic confirms data breach impacting more than 270,000 customers",
+          "pub": "PLANSPONSOR",
+          "date": "Dec 2026",
+          "url": "https://www.plansponsor.com/osaic-confirms-data-breach-impacting-more-than-270000-customers/?layout=print",
+          "type": "News"
+        },
+        {
+          "n": 7,
+          "title": "Osaic data breach: what the letter says and what to do now",
+          "pub": "Class Action Ledger",
+          "date": "9 Dec 2026",
+          "url": "https://classactionledger.com/investigations/osaic-data-breach/",
+          "type": "Legal tracker"
+        },
+        {
+          "n": 8,
+          "title": "Osaic Wealth data breach investigation (class action filed)",
+          "pub": "Hall Attorneys",
+          "date": "Dec 2026",
+          "url": "https://www.hallattorneys.com/investigations/osaic-wealth",
+          "type": "Law firm notice"
+        },
+        {
+          "n": 9,
+          "title": "Osaic reports another data breach aimed at clients",
+          "pub": "InvestmentNews",
+          "date": "Dec 2026",
+          "url": "https://www.investmentnews.com/independent-broker-dealers/osaic-reports-another-data-breach-aimed-at-clients/269326",
+          "type": "News"
+        },
+        {
+          "n": 10,
+          "title": "SEC adopts rule amendments to Regulation S-P",
+          "pub": "US Securities and Exchange Commission",
+          "date": "May 2024",
+          "url": "https://www.sec.gov/newsroom/press-releases/2024-58",
+          "type": "Regulator statement"
+        }
+      ],
+      "related": {
+        "q": "Osaic"
+      },
+      "detections": []
+    },
+    {
+      "id": "taiwan-bank-trojan-life-insurer-breaches-2026-12",
+      "title": "Taiwan: fake drama apps drain bank accounts while an intrusion at Taiwan Life exposes about 545,000 records; regulator moves to retire SMS one-time codes",
+      "status": "Developing",
+      "severity": "High",
+      "topic": "Financial services",
+      "started": "2026-09",
+      "updated": "2026-12-12",
+      "takeaways": [
+        "Two separate problems are running at once: Android malware on customers' own phones moving money out of bank accounts, and intrusions into insurers' and a bank's own systems. [4][5]",
+        "By 8 December 13 banks had filed major-incident reports on the phone-based thefts, covering 22 customers, 114 transactions and about NT$2.676 million. Police counted more than NT$17.42 million across 22 institutions by 21 November. The two counts have different scopes. [4][5]",
+        "Taiwan Life reported that a web backdoor on its mobile proposal system was used to query customer data; the preliminary count is 545,329 records including national ID numbers. [3][4]",
+        "The Financial Supervisory Commission expects SMS one-time passwords for online and mobile banking transfers to non-designated accounts to be phased out by the end of the first quarter of 2027. [1][10]",
+        "Argos view: an SMS code is no safeguard against malware that can read and delete messages on the phone, so banks outside Taiwan should treat this as a test of their own transfer controls. [2][6]"
+      ],
+      "frameworks": [
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1660",
+          "label": "Phishing (mobile)",
+          "note": "Argos mapping: fake app installers offered through unofficial sites, links and adverts."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1453",
+          "label": "Abuse Accessibility Features",
+          "note": "Argos mapping of the accessibility permission trick described by police."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1417.001",
+          "label": "Keylogging",
+          "note": "Argos mapping of keystroke and unlock-code capture."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1582",
+          "label": "SMS Control",
+          "note": "Argos mapping: reading and deleting text messages."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1505.003",
+          "label": "Web Shell",
+          "note": "Argos mapping of the web backdoor reported at Taiwan Life."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1110.004",
+          "label": "Credential Stuffing",
+          "note": "Argos mapping of the login attacks reported at Taiwan Life and Farglory Life."
+        }
+      ],
+      "timeline": [
+        {
+          "d": "2026-09",
+          "t": "Police start receiving theft reports",
+          "x": "The 165 anti-fraud line began taking reports of unauthorised online-banking transfers. [2]",
+          "s": [
+            2
+          ]
+        },
+        {
+          "d": "2026-11-03",
+          "t": "Bank SinoPac transfers",
+          "x": "Unauthorised transfers hit SinoPac customers through its new online banking system; the bank reported to the regulator and took the new app offline. [7][12]",
+          "s": [
+            7,
+            12
+          ]
+        },
+        {
+          "d": "2026-11-19",
+          "t": "First regulator tally of phone thefts",
+          "x": "Four banks had reported 5 customers and NT$566,512 lost. [4]",
+          "s": [
+            4
+          ]
+        },
+        {
+          "d": "2026-11-26",
+          "t": "Police describe the malware",
+          "x": "Fake short-drama Android apps identified; eight banks had by then reported 10 customers and about NT$1.82 million to the regulator. [4][6]",
+          "s": [
+            4,
+            6
+          ]
+        },
+        {
+          "d": "2026-11-29",
+          "t": "Shin Kong Life incident",
+          "x": "Abnormal access to the e-policy download system; about 540 policyholders affected. [3]",
+          "s": [
+            3
+          ]
+        },
+        {
+          "d": "2026-12-04",
+          "t": "Taiwan Life incident",
+          "x": "Unauthorised queries through the mobile insurance proposal system. [3]",
+          "s": [
+            3
+          ]
+        },
+        {
+          "d": "2026-12-07",
+          "t": "Regulator orders urgent checks",
+          "x": "Four areas to be reviewed, internet-facing systems first; SMS code phase-out and 2027 inspection priority announced. [1]",
+          "s": [
+            1
+          ]
+        },
+        {
+          "d": "2026-12-08",
+          "t": "Updated figures",
+          "x": "13 banks and 22 customers for the phone thefts; 545,329 records at Taiwan Life. [3][4]",
+          "s": [
+            3,
+            4
+          ]
+        },
+        {
+          "d": "2026-12-09",
+          "t": "Legislative questions",
+          "x": "The FSC chairman confirmed the first-quarter 2027 timetable and said insurers would follow the banks' approach. [11]",
+          "s": [
+            11
+          ]
+        },
+        {
+          "d": "2026-12-15",
+          "t": "Report due",
+          "x": "Taiwan Life's detailed incident report is due. [3]",
+          "s": [
+            3
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "h": "What happened and why it matters",
+          "p": [
+            "Taiwan's financial sector has had a run of incidents since autumn that share a regulator but not necessarily a cause. In the first strand, customers installed what looked like drama-streaming apps and later found money moved out of their bank accounts overnight. [2][6] In the second, attackers went at institutions' own systems: a bank's new online banking platform and the customer-facing systems of life insurers. [3][4][7] No opened source links the two strands.",
+            "It matters beyond Taiwan for two reasons. The phone malware acts inside the victim's own banking app and can read and delete the text message that was meant to protect the transfer. [2] And the regulator's response goes further than a warning: it sets a timetable to retire SMS codes for higher-risk transfers and makes cybersecurity a 2027 examination priority. [1]"
+          ]
+        },
+        {
+          "h": "The phone malware: how the attack works",
+          "p": [
+            "Step 1, delivery: police say Android installation files posing as short-drama apps are spread through unofficial sites and links. [2] Names cited include Huangguo, Hongguo and a Douyin-like title. [5]",
+            "Step 2, disabling checks: on first launch the app shows a fake Google Play update screen and asks the user to set up a VPN connection, which police say blocks the phone's security checks; a second trojan with no visible icon is then installed. [2][5]",
+            "Step 3, accessibility: repeated tutorial screens push the user to enable the Android accessibility permission. [2]",
+            "Step 4, takeover: hiding behind an overlay, the trojan grants itself about 12 categories of permission within tens of seconds, including SMS, files, camera, microphone and device administrator. The operators can then watch and control the phone, record keystrokes and the unlock code, read and delete messages, and block removal. [2][6]",
+            "Step 5, cash-out: transfers are made late at night or in the early morning without the victim seeing a one-time code; some victims found logins from unknown devices or addresses. [2] Money went to many accounts and was then withdrawn by money mules or spent on gaming credits. [6]",
+            "Police traced the control traffic to overseas relay servers. [6] The police material opened for this story publishes no hashes, package names, domains or IP addresses and names no actor. [2][6]"
+          ]
+        },
+        {
+          "h": "The insurer intrusions",
+          "p": [
+            "Taiwan Life's monitoring flagged unusual commands on a web server. [4] The preliminary finding, as relayed by the Insurance Bureau, is that a flaw in the function that generates proposals in the mobile proposal system let attackers plant a web backdoor on the host and use it to query the customer database. [3][4] The preliminary count is 545,329 records with names, national ID numbers, dates of birth, telephone numbers and contact addresses. [3] Customers who bought through the bank channel were not affected. [4] The company disabled the functions concerned and hired outside forensics. [3]",
+            "Shin Kong Life reported abnormal access to its e-policy download system on 29 November: about 540 policyholders' password-protected policy files were downloaded from overseas addresses, possibly after a verification mechanism was broken. [3][4] Separately, a credential-stuffing run at Taiwan Life in October tried 135 accounts with 29 successful logins and, the regulator said, no transactions or data leaked; a November run at Farglory Life tried 2,644 accounts with none succeeding. [4]"
+          ]
+        },
+        {
+          "h": "The Bank SinoPac case",
+          "p": [
+            "On 3 November, 418 SinoPac customers saw 427 unauthorised transfers totalling NT$41.76 million. [7][8] The bank says external hackers exploited security settings configured by the supplier of its new online banking system, that it reimbursed customers, and that it has found no sign of personal data leaking. [7][8] It intends to seek compensation from the vendor, which it expects may be disputed. [7]",
+            "This is a different mechanism from the phone thefts: the intrusion was on the bank side, not on customers' handsets. [5] The regulator's early description was that transfers succeeded without app login, user notification or face recognition. [12]"
+          ]
+        },
+        {
+          "h": "Scope and scale",
+          "p": [
+            "On the regulator's count the phone thefts grew from four banks on 19 November to 13 by 8 December. [4] The police figure is several times larger: more than 100 cases and NT$17.42 million to 21 November, involving banks, a securities firm and three e-payment firms. [2][5] The regulator counts what banks file as major incidents, while police count public reports, including against non-banks. [4] Storm Media says nine institutions that were hit do not appear among those named as reporting and argues the regulator should explain why; the regulator says banks decide case by case and it will act if it finds a failure to report. [4]",
+            "All the incidents described are in Taiwan, across banking, e-payment, securities and life insurance. [2][3]"
+          ]
+        },
+        {
+          "h": "The regulator's response",
+          "p": [
+            "On 7 December the Financial Supervisory Commission told institutions to review internet-facing systems that handle customer data or funds first, and to close gaps at once in four areas: external exposure, including known exploited flaws in firewalls and VPNs; administrative interfaces and non-human identities such as service accounts and API keys; authentication logic and limits on who can query which personal data and how many records; and the speed of response to alerts and published indicators. [1]",
+            "It also pointed to 14 self-assessment items from 26 November that must reach each board by year-end, required quarterly board follow-up and pre-authorised emergency action by security and information chiefs, and said cybersecurity will be a 2027 examination focus. It is assessing AI-agent tools for finding vulnerabilities with the sector's information-sharing centre, F-ISAC, and whether that network should take in key suppliers. [1]",
+            "On authentication, banks plan to use biometrics and other methods in place of SMS codes for transfers to non-designated accounts. For phones without biometrics the bankers' association is studying a code combined with shaking the handset. [10] Insurers were told on 4 December to report a phase-out plan within a month. The regulator will also study, within a month, offering customers a way to check phones for trojans. [11]"
+          ]
+        },
+        {
+          "h": "Detection and hunting",
+          "p": [
+            "With no indicators published, hunting has to rest on behaviour. For bank fraud teams, the signals police describe are transfers at night, no one-time code seen by the customer, logins from unfamiliar devices or addresses, and card or carrier-billing abuse alongside the transfers. [2] On handsets: unknown entries in the accessibility list, unknown device-administrator apps, unexpected VPN requests, forced updates and unexplained shutdowns. [2]",
+            "For institutions, the Taiwan Life account points to web servers issuing unusual commands and then querying customer databases. [4] The two detection outlines attached to this story are Argos's and need validation and tuning."
+          ]
+        },
+        {
+          "h": "Mitigation and what it does not cover",
+          "p": [
+            "Police advice to customers: install only from official stores, refuse unknown VPN requests, never enable accessibility for an unknown app, review the accessibility and device-administrator lists, and use biometrics. [2] If a phone behaves oddly, cut its network, have the bank suspend online banking from another device, call 165 and do not wipe or uninstall anything, so evidence survives. [2][6]",
+            "These steps have limits. In Argos's view biometric login does not by itself stop an operator who already controls an unlocked phone. Retiring SMS codes does nothing for the server-side intrusions at the insurers or SinoPac, which did not depend on a customer's handset. [4][5] And the phase-out is not due until the end of March 2027. [10]"
+          ]
+        },
+        {
+          "h": "Business and regulatory impact",
+          "p": [
+            "For Taiwan Life, the Personal Data Protection Act lets people who cannot easily prove loss claim NT$500 to NT$20,000 per person per incident; the FSC chairman says liability has to be established first and that the Act is outside the commission's jurisdiction. [4] The regulator has asked the insurers for customer protection plans within a month and says violations of data protection or insurance law may be penalised. [3][11]",
+            "For financial firms elsewhere, Argos sees three transferable points: boards answering for emergency patching, hard limits on bulk personal-data queries, and evidence of how suppliers have configured security settings."
+          ]
+        },
+        {
+          "h": "Competing and conflicting accounts",
+          "p": [
+            "SinoPac was first reported as blaming a programming fault and then attributed the event to hackers exploiting supplier-configured security settings. [7][8] Early counts differ between 418 and 419 customers. [8][12] Taiwan News and the Economic Daily News report that no other Taiwanese institution uses the affected system. [8][12] For phone-theft losses, TVBS prints NT$2.766 million where Storm Media prints NT$2.676 million; Argos uses the second, which two Storm pages carry. [4][5][9]"
+          ]
+        },
+        {
+          "h": "What is not known",
+          "p": [
+            "Who is behind the phone malware and each intrusion is unidentified. [3][6] Whether Taiwan Life's data has been sold or used, how many distinct people the 545,329 records represent, and exactly which flaw was exploited are open. [3] Nothing opened ties any of these incidents to AI tooling, although the regulator says AI lets attackers exploit weaknesses faster. [1] A forensic finding of a shared attacker or supplier would change this assessment."
+          ]
+        },
+        {
+          "h": "Argos assessment and outlook",
+          "p": [
+            "Severity High: a large set of national ID numbers exposed, money actively leaving accounts, and a mechanism that defeats a common second factor. Status Developing. Confidence: high on the regulator's and police figures and on the malware behaviour; moderate on the insurer root cause, which is preliminary; no evidence of a link between the incidents.",
+            "Outlook for 7 to 30 days: expect Taiwan Life's report around 15 December, higher theft tallies as more institutions file, insurer and bank plans for replacing SMS codes around early January, and fraud attempts that use the exposed insurance data. [3][11]"
+          ]
+        }
+      ],
+      "table": {
+        "title": "Regulator tally of phone-based thefts (major-incident reports)",
+        "head": [
+          "As of",
+          "Banks",
+          "Customers",
+          "Loss (NT$)"
+        ],
+        "rows": [
+          [
+            "19 Nov",
+            "4 [4]",
+            "5 [4]",
+            "566,512 [4]"
+          ],
+          [
+            "26 Nov",
+            "8 [4]",
+            "10 [4]",
+            "about 1.82 million [4]"
+          ],
+          [
+            "8 Dec",
+            "13 [4]",
+            "22 [4]",
+            "about 2.676 million [4]"
+          ]
+        ]
+      },
+      "actions": [
+        {
+          "priority": "P1",
+          "a": "Test whether malware with accessibility control on a customer's phone could complete a transfer in your mobile channel; add step-up checks and holds for new payees and night-time activity",
+          "owner": "Fraud lead",
+          "when": "within 2 weeks",
+          "invest": "medium",
+          "risk": "On-device fraud",
+          "metric": "Test transfer is held or blocked",
+          "src": [
+            2,
+            6
+          ]
+        },
+        {
+          "priority": "P1",
+          "a": "Close authentication bypasses and cap personal-data query volumes on internet-facing systems",
+          "owner": "Application security lead",
+          "when": "within 2 weeks",
+          "invest": "medium",
+          "risk": "Bulk data extraction",
+          "metric": "Every external system reviewed; query limits enforced",
+          "src": [
+            1
+          ]
+        },
+        {
+          "priority": "P2",
+          "a": "Plan replacement of SMS one-time codes for transfers to new payees",
+          "owner": "Digital banking owner",
+          "when": "this quarter",
+          "invest": "high",
+          "risk": "Code interception",
+          "metric": "Dated plan approved",
+          "src": [
+            1,
+            10
+          ]
+        },
+        {
+          "priority": "P2",
+          "a": "Ask suppliers of banking platforms to evidence their security settings",
+          "owner": "Third-party risk lead",
+          "when": "within 30 days",
+          "invest": "low",
+          "risk": "Supplier misconfiguration",
+          "metric": "Settings reviewed for each critical platform",
+          "src": [
+            7,
+            8
+          ]
+        }
+      ],
+      "detections": [
+        {
+          "lang": "pseudo",
+          "title": "High-risk mobile transfer pattern (needs validation)",
+          "code": "new_payee AND hour in 00:00-06:00 AND (new_device_or_ip OR accessibility_service_from_non_store_app)\n-> hold and confirm out of band",
+          "src": [
+            2
+          ]
+        },
+        {
+          "lang": "pseudo",
+          "title": "Web server issuing commands, then bulk database reads (needs validation)",
+          "code": "web_server_process spawns shell_or_script\nFOLLOWED BY customer_db_rows_read > 10x baseline from same host within 24h",
+          "src": [
+            4
+          ]
+        }
+      ],
+      "assets": "Mobile banking and e-payment channels, insurer proposal and e-policy systems, customer national ID data.",
+      "gaps": [
+        "No malware indicators published in opened sources.",
+        "No actor named for any incident.",
+        "Taiwan Life root cause is preliminary."
+      ],
+      "sources": [
+        {
+          "n": 1,
+          "title": "因應近期金融資安事件，金管會督促業者加速檢視防護並加快應變步調",
+          "pub": "Financial Supervisory Commission (Taiwan)",
+          "date": "7 Dec 2026",
+          "url": "https://www.fsc.gov.tw/ch/home.jsp?id=2&parentpath=0&mcustomize=news_view.jsp&dataserno=202612070004&dtable=News",
+          "type": "Regulator statement"
+        },
+        {
+          "n": 2,
+          "title": "假追劇App藏木馬 遙控手機盜轉存款！刑事局拆解手法",
+          "pub": "Executive Yuan / Criminal Investigation Bureau",
+          "date": "27 Nov 2026",
+          "url": "https://www.ey.gov.tw/Page/88F151FFCE5C741E/8785a896-2e97-457e-9003-141166ac9ac7",
+          "type": "Government police advisory"
+        },
+        {
+          "n": 3,
+          "title": "金管會：台灣人壽遭駭客植入後門程式 初估影響54萬筆個資",
+          "pub": "Central News Agency",
+          "date": "8 Dec 2026",
+          "url": "https://www.cna.com.tw/news/afe/202612080295.aspx",
+          "type": "News"
+        },
+        {
+          "n": 4,
+          "title": "545,000 Records Leaked as Cyberattacks Hit Three Taiwan Insurers",
+          "pub": "Storm Media",
+          "date": "10 Dec 2026",
+          "url": "https://world.storm.mg/articles/1189181",
+          "type": "News"
+        },
+        {
+          "n": 5,
+          "title": "圖解》網銀被盜不是密碼被破解！假追劇App數秒內奪走手機權限",
+          "pub": "Storm Media",
+          "date": "Dec 2026",
+          "url": "https://www.storm.mg/lifestyle/11189801",
+          "type": "News explainer"
+        },
+        {
+          "n": 6,
+          "title": "Bureau warns of hijacking scam",
+          "pub": "Taipei Times (via Liberty Times)",
+          "date": "27 Nov 2026",
+          "url": "https://news.ltn.com.tw/news/focus/breakingnews/5654808",
+          "type": "News"
+        },
+        {
+          "n": 7,
+          "title": "永豐銀新網銀APP釀資安危機 還原遭駭時間軸、向系統商求償",
+          "pub": "Central News Agency",
+          "date": "4 Nov 2026",
+          "url": "https://cna.com.tw/news/afe/202611040331.aspx",
+          "type": "News"
+        },
+        {
+          "n": 8,
+          "title": "Bank SinoPac: hackers exploited supplier security settings",
+          "pub": "Taiwan News",
+          "date": "Nov 2026",
+          "url": "https://www.taiwannews.com.tw/en/news/6473003",
+          "type": "News"
+        },
+        {
+          "n": 9,
+          "title": "境外源頭難追查！網銀盜轉13家銀行淪陷 警方指出元兇籲防範",
+          "pub": "TVBS News",
+          "date": "9 Dec 2026",
+          "url": "https://news.tvbs.com.tw/local/4062788",
+          "type": "News"
+        },
+        {
+          "n": 10,
+          "title": "OTP退場 金管會：手機若無生物辨識 研議增搖手機驗證",
+          "pub": "Central News Agency",
+          "date": "8 Dec 2026",
+          "url": "https://www.cna.com.tw/news/afe/202612080301.aspx",
+          "type": "News"
+        },
+        {
+          "n": 11,
+          "title": "護資安 銀保OTP明年Q1退場",
+          "pub": "Commercial Times",
+          "date": "10 Dec 2026",
+          "url": "https://www.ctee.com.tw/news/20261210700087-430301",
+          "type": "News"
+        },
+        {
+          "n": 12,
+          "title": "永豐銀行異常轉帳事件（中央社稿）",
+          "pub": "Economic Daily News",
+          "date": "5 Nov 2026",
+          "url": "https://money.udn.com/money/story/5613/9860200",
+          "type": "News"
+        }
+      ],
+      "related": {
+        "q": "Taiwan"
+      }
+    },
+    {
       "id": "japan-china-air-sea-pressure-2026-12",
       "title": "Japan and China: air patrols, Senkaku standoffs and export bans push coverage of conflict aimed at Japan sharply higher",
       "status": "Developing",
@@ -1827,7 +4244,8 @@
         "SU-PAY, the e-money unit of Japan's Trial Holdings, detected unauthorised access to its customer management system on 7 December and confirms about 10,300 customers affected. [1][2]",
         "Exposed fields include about 9,700 email addresses and one My Number Card front image; card and bank account numbers are not confirmed leaked. [1][2]",
         "This is a separate notice from November's leak through the third-party service KARTE, which reached about 590,000 member IDs. [2][3]",
-        "Argos view: expect phishing that impersonates SU-PAY or Trial, especially after two incidents in a month. [1][2]"
+        "Argos view: expect phishing that impersonates SU-PAY or Trial, especially after two incidents in a month. [1][2]",
+        "Plaid traces the November KARTE leak to a flaw on a public route followed by use of stolen credentials; nothing links that to the December intrusion. [1][5]"
       ],
       "frameworks": [
         {
@@ -1884,6 +4302,15 @@
             1,
             2
           ]
+        },
+        {
+          "d": "2026-12-12",
+          "t": "Story deepened",
+          "x": "Added Plaid's investigation and SU-PAY's second report on the earlier KARTE leak. [5][6]",
+          "s": [
+            5,
+            6
+          ]
         }
       ],
       "sections": [
@@ -1902,13 +4329,23 @@
         {
           "h": "Background: the KARTE leak",
           "p": [
-            "In November, SU-PAY reported that member IDs leaked through KARTE, a customer experience platform from Plaid that it used for in-app notifications; the first figure was about 60,000. [3] A second report raised it to about 590,000. [2] No link between the two incidents has been disclosed, and the figures should not be added together. [2][4]"
+            "In November, SU-PAY reported that member IDs leaked through KARTE, a customer experience platform from Plaid that it used for in-app notifications; the first figure was about 60,000. [3] A second report raised it to about 590,000. [2] No link between the two incidents has been disclosed, and the figures should not be added together. [2][4]",
+            "Plaid's own investigation says an unidentified party made repeated attacks on several routes on 13 November, exploited a flaw in internal processing on a publicly reachable route, and then used stolen credentials to enter the KARTE management console. [5] Plaid suspended all KARTE services, invalidated the credentials and blocked the sources, and targets a phased restart from mid-January 2027. [5]",
+            "The supplier incident was far wider than SU-PAY: Plaid lists 570 companies for linked data, 487 for behavioural analysis data, up to 409 for cache data and 754 for external-service credentials, with overlaps that prevent adding them. [5] Plaid also says data from ended contracts that should have been deleted had been kept. [5]",
+            "SU-PAY's second report, as of 15:00 on 1 December, gives about 590,000 member IDs including the first 60,000, plus about 30 phone numbers or email addresses, and says a member ID alone cannot identify a person. [6] Coverage notes that the first report had said phone numbers were not among the linked items. [7]"
+          ]
+        },
+        {
+          "h": "Scope in context",
+          "p": [
+            "The December incident is much smaller than the KARTE leak by count, about 10,300 customers against about 590,000 member IDs, but it carries richer fields: dates of birth, names, addresses for a few and one identity card image. [1][6] Argos view: the second incident is the more useful to a fraudster per person, and someone caught by both could be addressed convincingly."
           ]
         },
         {
           "h": "Attack chain and actor",
           "p": [
-            "The entry route, vulnerability, start date and actor are not disclosed. [1][2] No group claim appears in the opened sources."
+            "The entry route, vulnerability, start date and actor are not disclosed. [1][2] No group claim appears in the opened sources.",
+            "The KARTE route described by Plaid belongs to the November incident only. Nothing published says the stolen KARTE credentials, or anything else from that attack, was used against SU-PAY's own system on 7 December. [1][5]"
           ]
         },
         {
@@ -1920,7 +4357,8 @@
         {
           "h": "Detection and hunting",
           "p": [
-            "No indicators are published. Argos suggestions for operators of similar services: alert on bulk reads and exports from customer management tools, review administrative account access, and watch for login attempts that use exposed email addresses."
+            "No indicators are published. Argos suggestions for operators of similar services: alert on bulk reads and exports from customer management tools, review administrative account access, and watch for login attempts that use exposed email addresses.",
+            "For former or current KARTE users, Argos suggests rotating any secret key or token that had been stored for integrations and reviewing its use since 13 November, because Plaid lists such credentials among the exposed data. [5]"
           ]
         },
         {
@@ -1974,7 +4412,8 @@
       "gaps": [
         "No root cause.",
         "No actor.",
-        "Regulator notification not stated."
+        "Regulator notification not stated.",
+        "Link to the KARTE incident neither shown nor ruled out."
       ],
       "sources": [
         {
@@ -2007,6 +4446,30 @@
           "pub": "SmartScope",
           "date": "Dec 2026",
           "url": "https://smartscope.blog/en/blog/su-pay-data-breach-about-10-300-trial-2026/",
+          "type": "News"
+        },
+        {
+          "n": 5,
+          "title": "「KARTE」への不正アクセスに関する当社調査結果と、サービス再開の見通し等のお知らせ",
+          "pub": "Plaid",
+          "date": "20 Nov 2026",
+          "url": "https://plaid.co.jp/news/20261120/",
+          "type": "Company investigation notice"
+        },
+        {
+          "n": 6,
+          "title": "SU-PAY notice: second report on the KARTE leak",
+          "pub": "SU-PAY",
+          "date": "1 Dec 2026",
+          "url": "https://su-pay.jp/notices/yt4g3uy2sql4/",
+          "type": "Company notice"
+        },
+        {
+          "n": 7,
+          "title": "トライアルの決済アプリ「SU-PAY」、会員IDの漏洩が6万件から約59万件に拡大",
+          "pub": "Security Measures Lab (Rocket Boys)",
+          "date": "3 Dec 2026",
+          "url": "https://rocket-boys.co.jp/security-measures-lab/trial-su-pay-karte-data-breach-590000-second-report-2026/",
           "type": "News"
         }
       ],
@@ -2507,6 +4970,14 @@
             1,
             2
           ]
+        },
+        {
+          "d": "2026-12-12",
+          "t": "Story deepened",
+          "x": "Added the Image-Line advisory as a primary source. [5]",
+          "s": [
+            5
+          ]
         }
       ],
       "sections": [
@@ -2520,13 +4991,15 @@
         {
           "h": "Background and root cause",
           "p": [
-            "The bug is in a shared bitmap parser, the code that loads images, used by FL Studio and several plugins including BeepMap and Harmor. [1][2] Any plugin or component that uses the parser can trigger it from a project. [1] The vendor says AI-assisted analysis found the flaw and that such tools make flaws in older software easier to find. [2] The sources give no memory-level description."
+            "The bug is in a shared bitmap parser, the code that loads images, used by FL Studio and several plugins including BeepMap and Harmor. [1][2] Any plugin or component that uses the parser can trigger it from a project. [1] The vendor says AI-assisted analysis found the flaw and that such tools make flaws in older software easier to find. [2] The sources give no memory-level description.",
+            "The vendor advisory, opened in this update, confirms that the flaw is in the image-loading code shared by BeepMap, Harmor and other plugins, and that it was found through AI-assisted analysis. [5]"
           ]
         },
         {
           "h": "Affected versions and platforms",
           "p": [
-            "Affected: FruityLoops 2.7 through FL Studio 2026.1. Fixed: 2026.2, free for licensed users under Lifetime Free Updates and for trial users. [1][2] Coverage reports macOS as well as Windows builds are affected, and one aggregator adds mobile (single-source). [3][4] A temporary 2026.1.7 build is still inside the affected range. [3] Whether the standalone Harmor plugin, or affected plugins running in other audio software, are vulnerable has not been answered. [1][2]"
+            "Affected: FruityLoops 2.7 through FL Studio 2026.1. Fixed: 2026.2, free for licensed users under Lifetime Free Updates and for trial users. [1][2] Coverage reports macOS as well as Windows builds are affected, and one aggregator adds mobile (single-source). [3][4] A temporary 2026.1.7 build is still inside the affected range. [3] Whether the standalone Harmor plugin, or affected plugins running in other audio software, are vulnerable has not been answered. [1][2]",
+            "The advisory gives the range as FL Studio 2.7 through 2026.1, says older versions are not disabled and that installers already downloaded still work, so copies can be reinstalled and remain vulnerable. [5]"
           ]
         },
         {
@@ -2550,7 +5023,8 @@
         {
           "h": "Mitigation and what it does not cover",
           "p": [
-            "Update to 2026.2 or later from Image-Line's official download page and do not open project files from unknown or untrusted sources. [1][3] Pulling old installers does not patch existing installations, and users of pirated copies are unlikely to receive either the email or the fix. [1] A commenter cited by BleepingComputer warns that removing old installers could push people to third-party downloads carrying malware. [1] Organisations should push the update and include project files in user awareness training. [3]"
+            "Update to 2026.2 or later from Image-Line's official download page and do not open project files from unknown or untrusted sources. [1][3] Pulling old installers does not patch existing installations, and users of pirated copies are unlikely to receive either the email or the fix. [1] A commenter cited by BleepingComputer warns that removing old installers could push people to third-party downloads carrying malware. [1] Organisations should push the update and include project files in user awareness training. [3]",
+            "Image-Line also says to open project files only from trusted sources in any version, which Argos reads as advice that applies after patching too. [5]"
           ]
         },
         {
@@ -2562,7 +5036,8 @@
         {
           "h": "Conflicting accounts",
           "p": [
-            "Accounts broadly agree. One aggregator said only BleepingComputer had covered the flaw at the time, so later reports largely restate that article and the vendor advisory. [4] The vendor forum thread could not be opened in this run."
+            "Accounts broadly agree. One aggregator said only BleepingComputer had covered the flaw at the time, so later reports largely restate that article and the vendor advisory. [4]",
+            "The advisory page as retrieved in this run did not show the late-2026 sentence about a malicious project that press reports quote, so that point rests on those reports. [1][2][5] The vendor forum thread still could not be opened."
           ]
         },
         {
@@ -2610,8 +5085,7 @@
       "gaps": [
         "No CVE.",
         "Exploitation unconfirmed.",
-        "Vendor forum page not opened.",
-        "Plugin scope unclear."
+        "Plugin scope outside FL Studio unclear."
       ],
       "sources": [
         {
@@ -2645,6 +5119,14 @@
           "date": "11 Dec 2026",
           "url": "https://zerohour.day/item/e4a00a27748dd2416b045f89072786c2f54f9b69",
           "type": "Aggregator"
+        },
+        {
+          "n": 5,
+          "title": "Security Alert! Impacts All FL Studio Installers prior to 2026.2",
+          "pub": "Image-Line (vendor advisory)",
+          "date": "Dec 2026",
+          "url": "https://support.image-line.com/action/knowledgebase?ans=1020",
+          "type": "Vendor advisory"
         }
       ],
       "related": {
@@ -43698,13 +46180,14 @@
       "status": "Developing",
       "severity": "Critical",
       "topic": "Web servers",
-      "updated": "2026-12-11",
+      "updated": "2026-12-12",
       "started": "2026-12-08",
       "takeaways": [
         "CVE-2026-142748 (CVSS 9.8) lets an unauthenticated attacker run code with one web request on IIS servers running classic ASP.NET; ASP.NET Core and .NET 5 and later are not affected. [1][2][3]",
         "Huntress counted 3,004 affected servers by 14:34 UTC on 10 December, up from more than 1,579 at 21:00 UTC the day before. [1]",
         "Bitdefender saw several attempted ransomware deployments, including Mallox. [3]",
-        "Install the 8 Dec .NET Framework update and restart the server; the fix is not complete until the restart. [1][2][3]"
+        "Install the 8 Dec .NET Framework update and restart the server; the fix is not complete until the restart. [1][2][3]",
+        "Sophos now reports Weaxor ransomware on 22 servers at 21 organisations, so compromise is moving from probing to impact. [10]"
       ],
       "frameworks": [
         {
@@ -43803,6 +46286,15 @@
             8,
             9
           ]
+        },
+        {
+          "d": "2026-12-12",
+          "t": "Argos update",
+          "x": "Added Sophos ransomware counts and Acronis actor clusters. [10][11]",
+          "s": [
+            10,
+            11
+          ]
         }
       ],
       "sections": [
@@ -43841,14 +46333,17 @@
             "Bitdefender also reports a Cobalt Strike campaign and several attempts to deploy Mallox ransomware as SYSTEM. [3]",
             "Unit 42 saw internal network sweeps, downloads using PowerShell and certutil (T1105), and tools it calls TDGate and FinalNimAgent. [5]",
             "Stolen machine keys can be used to keep access after patching. [5][7]",
-            "Huntress says small keyed webshells named _vti_ plus six hexadecimal characters and .aspx survive both patching and IIS restarts (T1505.003). [1]"
+            "Huntress says small keyed webshells named _vti_ plus six hexadecimal characters and .aspx survive both patching and IIS restarts (T1505.003). [1]",
+            "Sophos reports reconnaissance from the IIS worker process on more than 181 hosts at 149 organisations from 9 December, and Weaxor ransomware on 22 servers at 21 organisations. [10]",
+            "Sophos also saw a payload fetched from 132[.]243[.]175[.]158 on port 8008 and saved as iis2.exe. [10]"
           ]
         },
         {
           "h": "Actor",
           "p": [
             "No actor has been named. [5]",
-            "Unit 42 notes that infrastructure delivering TDGate had been used against Confluence before this flaw was disclosed, which it does not treat as attribution. [5]"
+            "Unit 42 notes that infrastructure delivering TDGate had been used against Confluence before this flaw was disclosed, which it does not treat as attribution. [5]",
+            "Acronis separates the activity into several financially motivated or opportunistic clusters, with no nation-state attribution: WinWatchdog (a side-loaded DLL and a tool that disables security products), a Cobalt Strike access operation it calls Validate, a credential and machine-key collector, an information stealer, cryptominers and a denial-of-service group. Its confidence varies by cluster. [11]"
           ]
         },
         {
@@ -43875,7 +46370,9 @@
             "An error status such as HTTP 500 does not mean the attempt failed. [1][5]",
             "Rapid7 saw the commands cmd /c whoami&echo RCE:&set /a <8 digits>-1 and cmd /c echo NEMESIIS-RCE:<token>-<HOST>$&whoami. [7]",
             "Cisco lists Snort 2 rules 67593 to 67595 and Snort 3 rules 301786 to 301788, 67593 and 67594. [6]",
-            "For IIS2Bleed, look for 404 responses on names such as WEB~1.CON followed by 206 responses to the same client. [4][6]"
+            "For IIS2Bleed, look for 404 responses on names such as WEB~1.CON followed by 206 responses to the same client. [4][6]",
+            "Acronis's strongest endpoint signal is w3wp.exe starting vbc.exe or csc.exe followed within about two seconds by cmd.exe or powershell.exe, though reads that stay inside w3wp.exe, including key theft, start no process. [11]",
+            "Acronis lists WinWatchdog scheduled tasks named WinComponent, WinUpdate, WinWatchdog, ZV7HqjIjz5 and ZV7HqjIjz5Svc, and recommends rebuilding servers where its second stage ran. [11]"
           ]
         },
         {
@@ -44124,6 +46621,24 @@
           "value": "td-pool-01.f1push-eino.workers[.]dev",
           "confidence": "vendor-reported",
           "source": "Huntress"
+        },
+        {
+          "type": "ip",
+          "value": "179.43.175[.]22",
+          "confidence": "single-source",
+          "source": "Acronis"
+        },
+        {
+          "type": "ip",
+          "value": "179.43.140[.]215",
+          "confidence": "single-source",
+          "source": "Acronis"
+        },
+        {
+          "type": "ip",
+          "value": "132.243.175[.]158:8008",
+          "confidence": "vendor-reported",
+          "source": "Sophos, Acronis"
         }
       ],
       "gaps": [
@@ -44202,6 +46717,22 @@
           "pub": "Lupovis",
           "date": "10 Dec 2026",
           "url": "https://www.lupovis.io/blog/iis2bleed-cve-2026-145705-audit-check-or-attack",
+          "type": "Research"
+        },
+        {
+          "n": 10,
+          "title": "NemesIIS (CVE-2026-142748) exploitation targets ASP.NET machine keys",
+          "pub": "Sophos",
+          "date": "9 Dec 2026, updated 11 Dec",
+          "url": "https://www.sophos.com/blog/nemesiis-exploitation-targets-asp-net-machine-keys",
+          "type": "Research"
+        },
+        {
+          "n": 11,
+          "title": "NemesIIS, 48 hours in: who is exploiting CVE-2026-142748 and what do they want?",
+          "pub": "Acronis TRU",
+          "date": "10 Dec 2026",
+          "url": "https://www.acronis.com/en/tru/posts/nemesiis-48-hours-in-who-is-exploiting-cve-2026-142748-and-what-they-want/",
           "type": "Research"
         }
       ],
