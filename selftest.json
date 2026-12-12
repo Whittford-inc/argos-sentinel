@@ -1,0 +1,100 @@
+{
+ "at": "2026-12-12T17:07:34+00:00",
+ "checks": [
+  {
+   "id": "json",
+   "label": "Data files parse",
+   "status": "ok",
+   "detail": "all top-level .json files are valid"
+  },
+  {
+   "id": "news_rule",
+   "label": "Every curated news item has a 30 to 400 character summary and a country",
+   "status": "ok",
+   "detail": "54 curated items checked"
+  },
+  {
+   "id": "news_ids",
+   "label": "News row ids are unique",
+   "status": "ok",
+   "detail": "26455 rows"
+  },
+  {
+   "id": "news_shape",
+   "label": "News rows have all 11 fields",
+   "status": "ok",
+   "detail": ""
+  },
+  {
+   "id": "news_age",
+   "label": "News hub rebuilt recently",
+   "status": "ok",
+   "detail": "built 2026-12-12"
+  },
+  {
+   "id": "markets",
+   "label": "Markets series fresh",
+   "status": "ok",
+   "detail": "37 series, 0 hours old"
+  },
+  {
+   "id": "symbols",
+   "label": "Stock listings well formed",
+   "status": "ok",
+   "detail": "20997 rows, 0 malformed"
+  },
+  {
+   "id": "symbols_src",
+   "label": "All stock-list sources refreshed",
+   "status": "warn",
+   "detail": "failed, showing earlier copy: moex, szse, sse"
+  },
+  {
+   "id": "pulse",
+   "label": "Pulse summary small, fresh, every headline linked",
+   "status": "ok",
+   "detail": "102 KB, 0 hours old, 6 headlines, 0 without a link, stale: feed: SEC EDGAR 8-K Item 1.05 cyber incident disclosures; rss: Sophos News; rss: Trend Micro Research; rss: GitHub security advisories"
+  },
+  {
+   "id": "links",
+   "label": "Home page links point to existing pages",
+   "status": "ok",
+   "detail": "no dead links"
+  },
+  {
+   "id": "steps",
+   "label": "Last update: every step succeeded",
+   "status": "ok",
+   "detail": "all steps ok"
+  },
+  {
+   "id": "llm",
+   "label": "Local Llama tagging has run",
+   "status": "ok",
+   "detail": "836 headlines tagged by llama3.1:8b"
+  },
+  {
+   "id": "llm_review",
+   "label": "Llama and curated country tags agree",
+   "status": "warn",
+   "detail": "3 items to review: Megaspeed executives reportedly linked t (Singapore vs US,CN); Chinese CEO charged with conspiracy to d (United States vs CN); Alleged 8-Digits Team ransomware member  (United States vs IT)"
+  },
+  {
+   "id": "events",
+   "label": "All-country relations data is fresh and sane",
+   "status": "ok",
+   "detail": "1961 pairs, newest day 2026-12-11 (1 days old)"
+  },
+  {
+   "id": "cities",
+   "label": "City-tagged news exists",
+   "status": "ok",
+   "detail": "4328 stories placed in cities across 157 countries (as of 2026-12-12)"
+  }
+ ],
+ "summary": {
+  "ok": 13,
+  "warn": 2,
+  "fail": 0
+ }
+}

@@ -1,0 +1,6719 @@
+{
+ "fetched": "2026-12-12T17:04Z",
+ "note": "Open feeds, untrusted data. Indicators are listed as published by each source; verify before blocking. A failed feed keeps its previous copy and is marked ok:false.",
+ "feeds": {
+  "feodo": {
+   "name": "Feodo Tracker (abuse.ch)",
+   "url": "https://feodotracker.abuse.ch/downloads/ipblocklist.json",
+   "ok": true,
+   "fetched": "2026-12-12T17:04Z",
+   "count": 5,
+   "families": {
+    "QakBot": 4,
+    "Emotet": 1
+   },
+   "items": [
+    {
+     "type": "ip",
+     "value": "162.243.103.246",
+     "family": "Emotet",
+     "port": 8080,
+     "first_seen": "2022-06-04 21:24:53",
+     "status": "offline"
+    },
+    {
+     "type": "ip",
+     "value": "50.16.16.211",
+     "family": "QakBot",
+     "port": 443,
+     "first_seen": "2025-12-30 13:56:31",
+     "status": "online"
+    },
+    {
+     "type": "ip",
+     "value": "34.204.119.63",
+     "family": "QakBot",
+     "port": 443,
+     "first_seen": "2026-01-13 21:41:15",
+     "status": "offline"
+    },
+    {
+     "type": "ip",
+     "value": "178.62.3.223",
+     "family": "QakBot",
+     "port": 443,
+     "first_seen": "2026-02-17 05:41:23",
+     "status": "offline"
+    },
+    {
+     "type": "ip",
+     "value": "27.133.154.218",
+     "family": "QakBot",
+     "port": 443,
+     "first_seen": "2026-03-04 14:28:39",
+     "status": "offline"
+    }
+   ]
+  },
+  "sslbl": {
+   "name": "SSL Blacklist (abuse.ch)",
+   "url": "https://sslbl.abuse.ch/blacklist/sslblacklist.csv",
+   "ok": true,
+   "fetched": "2026-12-12T17:04Z",
+   "count": 11413,
+   "families": {
+    "AsyncRAT C&C": 1461,
+    "Vidar C&C": 976,
+    "Dridex C&C": 735,
+    "QuasarRAT C&C": 728,
+    "OffLoader C&C": 589,
+    "LummaStealer C&C": 557,
+    "ConnectWise C&C": 516,
+    "Malware C&C": 422,
+    "Rhadamanthys C&C": 354,
+    "Gozi C&C": 348,
+    "Quakbot C&C": 292,
+    "DCRat C&C": 288,
+    "BitRAT C&C": 284,
+    "TorrentLocker C&C": 271,
+    "PureLogsStealer C&C": 241
+   },
+   "items": [
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "50651a66977ae38a8f2c99440d2d80d11f691eb4",
+     "family": "PureRAT C&C",
+     "first_seen": "2026-12-02 10:33:06"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "91ad53a1fa3f5f3674d227a2382ed24520a45d77",
+     "family": "OffLoader C&C",
+     "first_seen": "2026-12-02 10:11:08"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "b69639ec4943d897868ffb54de86160c1fa377b7",
+     "family": "OffLoader C&C",
+     "first_seen": "2026-12-02 10:09:18"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "dc03397fd94a8b619a3297c24d09e36a61c9a266",
+     "family": "OffLoader C&C",
+     "first_seen": "2026-12-02 10:09:01"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "6a4421d713c58ee439166ae243844b7ab5c62009",
+     "family": "Vidar C&C",
+     "first_seen": "2026-12-02 09:53:36"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "0ca3ce2e131ac00c51fa2c6baa1ec7d39f261fca",
+     "family": "ACRStealer C&C",
+     "first_seen": "2026-12-02 09:51:55"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "369bad3530d39a8d4d29c247b283c715c74f9880",
+     "family": "Malware C&C",
+     "first_seen": "2026-12-01 18:10:48"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "7d920fe9a838b8a685fce3387e07c06e9b7a984f",
+     "family": "OffLoader C&C",
+     "first_seen": "2026-12-01 17:35:16"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "2776fd3d3761874ff8c940ba30cd7b8edf5c21ec",
+     "family": "Vidar C&C",
+     "first_seen": "2026-12-01 17:34:40"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "afb39225c7c0666a2b1664b5932fc51928be94a1",
+     "family": "PureRAT C&C",
+     "first_seen": "2026-12-01 17:34:08"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "c3bd92fdc79a5737a9731ab6a22cfaa8cfa73f44",
+     "family": "PureLogsStealer C&C",
+     "first_seen": "2026-12-01 17:32:10"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "72d41920b5287185eb91130e7eaad5e221195bee",
+     "family": "Vidar C&C",
+     "first_seen": "2026-12-01 17:31:36"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "9762eaa3eedae997f754154b0ae24fd582d7905a",
+     "family": "PureLogsStealer C&C",
+     "first_seen": "2026-12-01 17:28:01"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "3ddd99102c1aa0081caf976ce2aa4bbfdab22ae8",
+     "family": "XoriumStealer C&C",
+     "first_seen": "2026-11-30 06:41:22"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "022cb66ceb0defb1ec512772a91c0edf13dbc86e",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-29 19:22:14"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "9e864ca319012abb77cf84fb2cb184311751d1fa",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-29 19:19:09"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "080010c727ab794204a109fee8271e2c28603d07",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-29 19:18:31"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "4a8b95cc5144c38487a37d4b2ffda383f827319c",
+     "family": "FunStealer C&C",
+     "first_seen": "2026-11-29 07:49:23"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "7f90abd1eda829989c3ac509306166079bbdb275",
+     "family": "FunStealer C&C",
+     "first_seen": "2026-11-29 07:49:23"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "f221acb084cec20c94119bf8b7b972bad941e810",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-29 07:44:10"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "ed6e4229fd18fcea7efde8465e6fd531b717d992",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-29 07:43:52"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "611441266f8dfe1b47f0f7e6aa504617e1f4d981",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-28 07:28:04"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "ca762af05d70b15789214db60a0f775de37c7b29",
+     "family": "Malware C&C",
+     "first_seen": "2026-11-27 07:07:22"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "e3f4ba4c9edce49b6cd05a517115f1c555f35d81",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-26 06:43:06"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "fc106a1b721f1e8f48d8992745a69506ffbfb0f7",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-26 06:29:19"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "9ca8233118bf720ea5c2e141f0dde31c4cc9c818",
+     "family": "PureLogsStealer C&C",
+     "first_seen": "2026-11-25 18:28:00"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "3ec4de7981b35b599489e6131411bfab779a3993",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-25 17:34:17"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "5531f1af029fc7cccf27c690b6e38a11689308e6",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-25 17:08:30"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "07afce465ef29e5bd8b2bf1c86e81cfe37424878",
+     "family": "PureLogsStealer C&C",
+     "first_seen": "2026-11-25 14:10:31"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "040ebeff29b5e3f41e6013e783035be7666fcc53",
+     "family": "WeedStealer C&C",
+     "first_seen": "2026-11-25 12:54:15"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "9112f43d7b63c2165e9d4f5e0a4b0fbeb2655e23",
+     "family": "PureLogsStealer C&C",
+     "first_seen": "2026-11-25 12:53:37"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "7b9d238f14baeab95bdaf3180491bfe280ce44f3",
+     "family": "OffLoader C&C",
+     "first_seen": "2026-11-25 12:52:51"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "2e1c386f86155aa8886428c40f01681c692f286f",
+     "family": "FunStealer C&C",
+     "first_seen": "2026-11-25 12:51:36"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "900cfd996ea2d66b333f8a2408cb4071b2239ff7",
+     "family": "FunStealer C&C",
+     "first_seen": "2026-11-25 12:51:28"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "0f2c70bc8079380e50364e46bbe8458606091fe3",
+     "family": "Malware distribution",
+     "first_seen": "2026-11-25 12:51:08"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "d7d6b0e7c29950bee702ea2b0f253d6d4a232bd8",
+     "family": "PureLogsStealer C&C",
+     "first_seen": "2026-11-25 11:58:32"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "8ba9366306a3c0801ab5b7a4a52d9a19293cc867",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-25 11:57:29"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "0946c008154ff2809eca3d8c9e28e0ec0b8bacac",
+     "family": "SeroRAT C&C",
+     "first_seen": "2026-11-25 11:10:07"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "5848fc12988a902dc95fd31897fc72884d332a47",
+     "family": "WeedStealer C&C",
+     "first_seen": "2026-11-25 07:32:30"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "85aa46f55739ebba1c0ad050262fdab387ab3db3",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-25 07:01:56"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "853c7cbd33c41f2a4651942d34a733403c89910b",
+     "family": "FunStealer C&C",
+     "first_seen": "2026-11-24 12:18:24"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "cfaeecab0d464737b0c8132f0302b4a2b5bbd149",
+     "family": "FunStealer C&C",
+     "first_seen": "2026-11-24 12:18:23"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "4da3273d01b7073f7218b69acadf32b0c57f35de",
+     "family": "FunStealer C&C",
+     "first_seen": "2026-11-24 12:15:46"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "5d534c73e1fcbaad51fe510e822619d91e173e52",
+     "family": "FunStealer C&C",
+     "first_seen": "2026-11-24 12:15:45"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "85fcf32f16ea72d1c6327ab295a9bcbbfd08a644",
+     "family": "DCRat C&C",
+     "first_seen": "2026-11-24 10:29:02"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "a51757af2edfa00116ada88c46d530474b3eea07",
+     "family": "Malware C&C",
+     "first_seen": "2026-11-24 10:05:32"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "ccc7b03dc0841123fac4c5a518b74953711d8362",
+     "family": "PureLogsStealer C&C",
+     "first_seen": "2026-11-24 09:51:22"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "c350ba2b9f3aeeb536476c111de25f3ccb5bb84e",
+     "family": "PureLogsStealer C&C",
+     "first_seen": "2026-11-24 08:52:44"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "4d53fbd3a15b5220d7b092c0738564e7e6b8d00a",
+     "family": "Malware C&C",
+     "first_seen": "2026-11-24 08:50:00"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "b26fb89c001f599795543e012bb7c9314f2223ae",
+     "family": "PureLogsStealer C&C",
+     "first_seen": "2026-11-24 08:40:21"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "2e6c34df036674422a595d391f1baedb3fb39027",
+     "family": "OffLoader C&C",
+     "first_seen": "2026-11-24 07:56:25"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "bf3205fa0b555799dac3790a69a124777b6ef00d",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-24 07:26:09"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "c3cff7f03d5d7568c2d309491b88e1e8cb357fa6",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-24 07:05:19"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "48b0dec6d012b2281e6a23ea563f86e3bfe9f7ac",
+     "family": "RatonRAT C&C",
+     "first_seen": "2026-11-24 07:05:13"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "5dbf16080b42e16892a7e78809ee51ce2c488570",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-24 07:03:40"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "0facb1061f06b727fa4ae203c7995b491c5b9720",
+     "family": "PureLogsStealer C&C",
+     "first_seen": "2026-11-23 19:44:53"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "42192f0ce811787f0916f65c01d526af6bf5ae76",
+     "family": "PureLogsStealer C&C",
+     "first_seen": "2026-11-23 19:44:32"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "eba4b82e9109fe20877835378d6f4c3613a0d72e",
+     "family": "PureRAT C&C",
+     "first_seen": "2026-11-23 19:44:13"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "2ff2de39746ccae87d18ddfc5a2131a079ec1a91",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-23 19:36:22"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "035fe40eafae762af44451fc432afb6ddc816b87",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-23 19:34:41"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "ab8211e3a654f89353a344533a5ca66b1a60cf1c",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-23 09:03:23"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "0d0d5cce18a498f7bd05f3b585fb73eacb1cf86b",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-23 09:00:47"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "ada4baf8f036019aaa197a7a8caa41f48d263490",
+     "family": "Malware C&C",
+     "first_seen": "2026-11-22 18:36:35"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "1f2d77381dd6a71a09ca621790b98506cd065667",
+     "family": "Malware C&C",
+     "first_seen": "2026-11-22 18:34:36"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "fcff16dcbf0ee69046510e2701339fd1bcf80743",
+     "family": "ACRStealer C&C",
+     "first_seen": "2026-11-22 16:40:05"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "0e4d5b46dd2f307b6826ee0e1810aa4bc3dffda4",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-22 16:39:54"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "6104164ecfcc61a632111609af160f303f81f94b",
+     "family": "OffLoader C&C",
+     "first_seen": "2026-11-22 16:39:01"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "079fa441563a8de8d3ed486126a310418e3b1846",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-22 16:32:48"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "fccef6bf642cf2cf648562817b24f7eadc89bd08",
+     "family": "ACRStealer C&C",
+     "first_seen": "2026-11-22 07:17:35"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "df20056c51a28bd1401b9108edbddb7120cee489",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-22 07:17:08"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "d58ed8869a314b2d52697142cc8d9d3762318190",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-22 07:15:33"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "7b300d4e1d68c65b07fecb53031c40f91f965a0f",
+     "family": "WARDENStealer C&C",
+     "first_seen": "2026-11-21 19:20:38"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "c8daa804756c213ecc0d8f48e4231765ad1914f4",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-21 19:20:05"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "963ff7dc4fd9d851ba7c7a3da113a1091a9582b3",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-21 19:18:56"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "e8fd09728405f4135a200e7adf15303dfa8cbf35",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-21 18:55:18"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "8602c6e50940880e8f3ba1d9f53ad97b481c1617",
+     "family": "Malware distribution",
+     "first_seen": "2026-11-21 07:59:31"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "d66a7599fc875b9ca6633470adadfa8cc5b9c04f",
+     "family": "Malware C&C",
+     "first_seen": "2026-11-20 09:57:04"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "391c96cd00389c4b285f60567adb3a3531009fc9",
+     "family": "Malware C&C",
+     "first_seen": "2026-11-20 09:54:36"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "b80e467af83941a4aa1ebfd18d737059e6ade74f",
+     "family": "Malware C&C",
+     "first_seen": "2026-11-20 09:50:52"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "c333a3d828305b2a8f6d4f5646774ee30f0be065",
+     "family": "OffLoader C&C",
+     "first_seen": "2026-11-20 08:20:10"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "c3c9181f153a966d5e57ac0da2caa02ee0268451",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-20 08:19:15"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "d07fefbb493d25b4e602bd75a5f847a76ce8817a",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-20 08:18:44"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "162ae181924c0382ac8c4d1b59bd2a5ab71d68f2",
+     "family": "Malware distribution",
+     "first_seen": "2026-11-20 08:18:25"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "6e5c85d2f880211cfc2b36d1e5140890c1a26399",
+     "family": "PureLogsStealer C&C",
+     "first_seen": "2026-11-20 08:17:49"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "09d1e05f957a313204823679e8b23199ddfd85d1",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-20 08:17:46"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "311d90972082954ffd0a2da52a40209f4ded4de8",
+     "family": "RemusStealer C&C",
+     "first_seen": "2026-11-20 07:58:06"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "d41dff333ce19bcd2d80a26d9df47718e65e421a",
+     "family": "RemusStealer C&C",
+     "first_seen": "2026-11-20 07:58:05"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "3978f94a567a7ef1f78b59b404b3794a724bd7da",
+     "family": "RemusStealer C&C",
+     "first_seen": "2026-11-20 07:58:04"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "46cd17fe66d9e90a333b3d8544ad6e1ac3ced580",
+     "family": "FunStealer C&C",
+     "first_seen": "2026-11-19 19:26:13"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "1fcc1376b18842bcd8ce9078371843dc9b55ea2b",
+     "family": "FunStealer C&C",
+     "first_seen": "2026-11-19 19:26:12"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "47f4d9c4606c19ddd4c053e84b27e76965058fe8",
+     "family": "FunStealer C&C",
+     "first_seen": "2026-11-19 19:25:01"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "58af3cc8f1ab7b9b4d02c23b5ac169d498cbddbc",
+     "family": "SheetRAT C&C",
+     "first_seen": "2026-11-19 15:04:01"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "ede2b62ea65aa4d5b6751f6fdb3702f7f55f730a",
+     "family": "Malware C&C",
+     "first_seen": "2026-11-19 15:01:31"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "70e1fb9b59e223a1d2e45d12b8dbb7f4dd28d1ac",
+     "family": "RevStealer C&C",
+     "first_seen": "2026-11-19 14:57:55"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "ffd76c5a5ab1a81486a34ea5532ba2d5acef9995",
+     "family": "RevStealer C&C",
+     "first_seen": "2026-11-19 14:47:34"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "4815c51736189179ad892b69abe7f44560919e45",
+     "family": "RevStealer C&C",
+     "first_seen": "2026-11-19 14:46:41"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "592d114b8c8f239bc3e0cc38f7e458a07290fa86",
+     "family": "DCRat C&C",
+     "first_seen": "2026-11-19 14:40:59"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "4fd67b1aa3023f5b6af9caa4437d22d61100a3a3",
+     "family": "OffLoader C&C",
+     "first_seen": "2026-11-19 14:40:36"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "6c2bc0ebdd7952188d93e5a37784fd1463518ed4",
+     "family": "OffLoader C&C",
+     "first_seen": "2026-11-19 14:39:51"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "1db9370892739b6e96aca4c7474e4f2acb01ba1d",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-19 14:38:47"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "38d87ea5d7bfa642d74712be1d9be179ad76fead",
+     "family": "PureLogsStealer C&C",
+     "first_seen": "2026-11-19 14:38:41"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "bcf99cb2b7ea392a9942e31d37f86140eb712e1a",
+     "family": "Malware C&C",
+     "first_seen": "2026-11-19 14:37:51"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "6cdd0a6d904b5b82cf3bd1f07c29d7f1a0d40b22",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-19 14:35:02"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "d54dc8d59374d75ec7cd457b990eeb31dd4593a8",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-19 14:34:35"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "3c7781a932aaafc44552a9ba67d2d4cece68df70",
+     "family": "AsyncRAT C&C",
+     "first_seen": "2026-11-19 14:34:14"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "bfab9cec77144e041b46102221b3449737c24d4a",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-19 14:29:10"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "b87450ca105a8f7fe1936ac4a8690d7d8c549aab",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-19 14:26:56"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "dacd0b341a6ba567988cec40c37f01ef29c68d07",
+     "family": "WARDENStealer C&C",
+     "first_seen": "2026-11-19 08:46:59"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "781fbc5f21c8ee7fcf30f9a1418121dba1967a84",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-19 08:32:05"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "bbc92da2f65ac8416cfa1cf1796a8c77b7d6702f",
+     "family": "WeedStealer C&C",
+     "first_seen": "2026-11-19 08:30:49"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "099d0aa13d2c75b25f09bb1315ea83bef301a26c",
+     "family": "WeedStealer C&C",
+     "first_seen": "2026-11-19 08:30:05"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "ef3db89846fa204ef65b0c88ca2b3ced5705ba11",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-19 07:18:51"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "81d9dfcd66de9aa45077d1ab1ecd683e2963a277",
+     "family": "WARDENStealer C&C",
+     "first_seen": "2026-11-19 07:08:17"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "c2c7c65a60e250f94f78944558c5db7d8086dca4",
+     "family": "PureLogsStealer C&C",
+     "first_seen": "2026-11-18 07:59:11"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "5d4337304f628324e97723e352148d9d259ef3c3",
+     "family": "FennecRAT C&C",
+     "first_seen": "2026-11-18 03:51:44"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "13b6b2f68e58287e1fbe149b9ae41f5259406f38",
+     "family": "Malware C&C",
+     "first_seen": "2026-11-18 03:30:41"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "c51052b024b7b8fd7afff4c0912d6c00b3d2eb05",
+     "family": "ACRStealer C&C",
+     "first_seen": "2026-11-18 03:26:03"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "203fb6154172879c08291fefb46062b27eb73f55",
+     "family": "ConnectWise C&C",
+     "first_seen": "2026-11-18 03:25:44"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "52a71237e3ce64976990f68f176eb8a8c1daa052",
+     "family": "Malware C&C",
+     "first_seen": "2026-11-18 03:24:22"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "110dc32c90365e41ccfc8eaf47b89c8f5adc45fc",
+     "family": "WARDENStealer C&C",
+     "first_seen": "2026-11-18 03:04:38"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "d36e7ea8c3bd11f3d64e2a454ca1850566a63df7",
+     "family": "PureRAT C&C",
+     "first_seen": "2026-11-17 09:16:27"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "dd35950dcdc0d2afeb557ff622375cdafe938fc5",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-17 08:07:13"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "29a612773b379e945229a831f7d69280a2b0fd49",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-17 08:06:34"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "36210d41f78bcf7c4e3dcd32a9c6ea0392c435c2",
+     "family": "xeffStealer C&C",
+     "first_seen": "2026-11-17 08:05:33"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "4ab5b2103cc4653d78269daad5fdb8f598705843",
+     "family": "OffLoader C&C",
+     "first_seen": "2026-11-17 08:02:37"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "5ce11a4cab0a83a5675d71c4af0804e1c0843c94",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-17 08:02:10"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "beb63a581c0b40874ca784c11aaabf1de9dd6a79",
+     "family": "OffLoader C&C",
+     "first_seen": "2026-11-17 08:00:15"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "6af7a067b7cb261c98b699435c964976685bfa32",
+     "family": "PureLogsStealer C&C",
+     "first_seen": "2026-11-17 07:59:46"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "f9e5d2b65403f7a11c01ac424729c955c6b4f177",
+     "family": "ACRStealer C&C",
+     "first_seen": "2026-11-16 16:04:58"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "3dbb965b25e91a542ec6259e8aed5b1f1a0b4b32",
+     "family": "PureRAT C&C",
+     "first_seen": "2026-11-16 15:24:24"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "2f595bf93f35afe2252bb41c6f98372c9c258222",
+     "family": "PureLogsStealer C&C",
+     "first_seen": "2026-11-16 15:23:32"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "b21e09ffa024b5a70529a23685341835fe70ee8e",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-16 07:40:50"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "f2584ca3bfd03dbc915a3d433ffc42f96c78bfb6",
+     "family": "MopsStealer C&C",
+     "first_seen": "2026-11-16 07:25:19"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "3060dea64fbaa980b36f302f230cd21f3890fd6d",
+     "family": "OffLoader C&C",
+     "first_seen": "2026-11-16 07:24:55"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "d8eb421dccee89f3b8195d09f80329038161d339",
+     "family": "Malware C&C",
+     "first_seen": "2026-11-16 07:23:03"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "5b70b528b4396852cb7d36dd7d3951fb0c2fd271",
+     "family": "WARDENStealer C&C",
+     "first_seen": "2026-11-16 07:16:55"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "db5571bc18c450b7ff96110035b634440006a5fd",
+     "family": "PureLogsStealer C&C",
+     "first_seen": "2026-11-16 07:16:41"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "e8bbdcda86189418cf712ef40f6c619669912c2d",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-16 07:12:41"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "2187472d18ae94eb9b84594963c762f4bccb2bdc",
+     "family": "ApolloAgent C&C",
+     "first_seen": "2026-11-15 16:16:55"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "a0ced9d182ba868da0705b67b553d47fdae988e4",
+     "family": "PureLogsStealer C&C",
+     "first_seen": "2026-11-15 15:28:12"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "fc8993b811653fde5166bcc34d4a216096a93147",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-15 15:15:41"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "7bed55b6ae0398ce51ffb0eb1a2c70e696c80a55",
+     "family": "OffLoader C&C",
+     "first_seen": "2026-11-15 15:15:34"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "8ca4afdbe8bd72257d4e55b29eeaec241a7e5e5c",
+     "family": "OffLoader C&C",
+     "first_seen": "2026-11-15 15:15:30"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "e5c6bc2ac2d1652063eb67e480d46a4dc47540e5",
+     "family": "OffLoader C&C",
+     "first_seen": "2026-11-15 15:15:20"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "05c6a9e036d113011f89780eeea7427fd93584d5",
+     "family": "OffLoader C&C",
+     "first_seen": "2026-11-15 15:14:45"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "d85d66a961c9d2c9680b51f458425fb4f0d330cc",
+     "family": "OffLoader C&C",
+     "first_seen": "2026-11-15 15:14:10"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "c59f75bda1bb56a514bdfda31674f7344ec534ed",
+     "family": "OffLoader C&C",
+     "first_seen": "2026-11-15 15:13:59"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "16a95fe1ecb7f220df07fa546ccdef59bf5c9ca6",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-15 15:11:38"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "adc27d87353c64f0cedd18c66af8718a6dd0c4ab",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-15 13:47:38"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "cbe8f557e3190083e91514273c218917ec46534a",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-14 15:43:07"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "02d3e8f5f12d2b94432870d2c5a07e819001b6f3",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-14 15:40:56"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "e0df07e0a7e6dc641bca1a7f24403a0f2ef6996f",
+     "family": "RemusStealer C&C",
+     "first_seen": "2026-11-14 15:38:57"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "c8e6fc7bb95a5fe2122679cfca61f87c7ce2875a",
+     "family": "NativeLoader C&C",
+     "first_seen": "2026-11-14 09:14:20"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "0d04a50138c74a1ecfa1a7b4a3afddeb2a4be571",
+     "family": "QuasarRAT C&C",
+     "first_seen": "2026-11-14 08:35:11"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "d43053e6c4c7f1b6d00e860b690cdf1b964e1afa",
+     "family": "WARDENStealer C&C",
+     "first_seen": "2026-11-14 08:34:04"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "0038c1179510d131864264eb4a4a6648e8c54425",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-14 08:31:41"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "c18c0c3de038ac37fee18f385a8396789ffe7867",
+     "family": "FunStealer C&C",
+     "first_seen": "2026-11-13 19:52:03"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "6627379996ae380572b3d2893ff2f2f377def6ec",
+     "family": "FunStealer C&C",
+     "first_seen": "2026-11-13 19:52:01"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "262c1f81aee686adb3f6fc3a17951096265bf1b0",
+     "family": "FunStealer C&C",
+     "first_seen": "2026-11-13 19:50:49"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "9c24fe0ff6b7d2e3cd6fba2446f7ba0e4d18b737",
+     "family": "FunStealer C&C",
+     "first_seen": "2026-11-13 13:26:25"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "0799f487e606540102c11948be32f12439eee1ec",
+     "family": "FunStealer C&C",
+     "first_seen": "2026-11-13 13:26:24"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "9d0751a9eab469ff9a399a086ea2531b3c22dc30",
+     "family": "OffLoader C&C",
+     "first_seen": "2026-11-13 08:31:07"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "955d88cd421ad19859f6015a6ba3ea81e07b510c",
+     "family": "PureLogsStealer C&C",
+     "first_seen": "2026-11-13 08:30:13"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "45972ca5b00612d1f51e51325f7662d60cdd7860",
+     "family": "WARDENStealer C&C",
+     "first_seen": "2026-11-13 08:28:49"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "adc24b6b9445798ed026d417fe423b72aa290ebc",
+     "family": "WARDENStealer C&C",
+     "first_seen": "2026-11-13 08:28:46"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "041028a7248ce181b5c083d17d31ef9443364b70",
+     "family": "WARDENStealer C&C",
+     "first_seen": "2026-11-13 08:28:43"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "0335d3d009c55ea6f49e57aeb54fbdb84e5def8e",
+     "family": "FunStealer C&C",
+     "first_seen": "2026-11-13 08:27:01"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "d313c92a2c0c535a7b60359f758b0032db60b99b",
+     "family": "FunStealer C&C",
+     "first_seen": "2026-11-13 08:27:00"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "187d60de02b8184158547240aec75f31b8e93a27",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-13 07:31:05"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "e637e68e3a9cdbe38b1c1c3ca411596797a0fd66",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-13 07:29:45"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "c197cc60215219ca6d3781953e16ed060be8ed9a",
+     "family": "ACRStealer C&C",
+     "first_seen": "2026-11-12 09:40:02"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "5961621983c7a3175a43032505457983fd0422f5",
+     "family": "ACRStealer C&C",
+     "first_seen": "2026-11-12 09:38:17"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "206699fd6ec97741dcdfe7d8ff2a066f1788a3f7",
+     "family": "ConnectWise C&C",
+     "first_seen": "2026-11-12 09:33:43"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "0f01c1b3f102f81f42772aed3893c2c9e0f48fb7",
+     "family": "ACRStealer C&C",
+     "first_seen": "2026-11-12 09:09:12"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "8850bca458b507876f7d39297d44bdb1634ba915",
+     "family": "PureLogsStealer C&C",
+     "first_seen": "2026-11-12 09:05:56"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "2d5618f557611ad38b3addcb60b3e7424006b79b",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-12 09:05:33"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "7cf49de496a65869f8cf0c0b6a12c6fa5ab1c70f",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-12 09:04:22"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "d81ba5307163e9ab6460623840036fff7d856104",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-12 09:00:57"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "3c9cf61da071dea44abcb047a6290104588fb791",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-12 09:00:22"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "dc26a2f39a41b1f6341aea0fb4cdbe57ff564917",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-12 07:31:43"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "2c4f45913d2f0f0869145d6eb5399d6e00a303ea",
+     "family": "PureLogsStealer C&C",
+     "first_seen": "2026-11-11 13:41:45"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "b60be83fabb664ff9b542c3f0f9d7d514b9c1fa3",
+     "family": "RatonRAT C&C",
+     "first_seen": "2026-11-11 10:14:23"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "25235b80d03ab6eaf4e2b0eeed5663d302ec38b1",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-11 10:13:28"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "bfa41aa99aa3dcd67f178a96fd369e74277234cf",
+     "family": "Vidar C&C",
+     "first_seen": "2026-11-11 10:11:37"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "f04b05a8f3f341ac61c3244469516cc850edde00",
+     "family": "PavinLoader C&C",
+     "first_seen": "2026-11-11 08:52:43"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "0796ad594b2148e4fe97407cc4703c2e78ffa752",
+     "family": "ACRStealer C&C",
+     "first_seen": "2026-11-11 08:01:57"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "baa0e54314fcd527db444d8782d41003a661f84d",
+     "family": "Havoc C&C",
+     "first_seen": "2026-11-11 08:01:41"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "9d191436a0dcb9dd826614de108db06cfc158b57",
+     "family": "PureRAT C&C",
+     "first_seen": "2026-11-11 08:01:17"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "78fef26abba5424bfa791ced6cd78f0f87d34c1e",
+     "family": "PureLogsStealer C&C",
+     "first_seen": "2026-11-11 08:00:59"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "19a8b5f296bc373c894efccb1afb9ef601b495c6",
+     "family": "Malware C&C",
+     "first_seen": "2026-11-10 17:21:31"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "b05b9b740f218f28eb17bfded00a13c2aba7798d",
+     "family": "ACRStealer C&C",
+     "first_seen": "2026-11-10 17:21:01"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "1cffce18a067f905ef42108b7c833bc6d80edf89",
+     "family": "CobraRAT C&C",
+     "first_seen": "2026-11-10 12:36:07"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "6dabd1e1610022f44a5193e3f613d332b0449119",
+     "family": "PureLogsStealer C&C",
+     "first_seen": "2026-11-10 10:08:22"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "4e13fc3de8cecc9a0238827e64ed0a530912dea0",
+     "family": "ACRStealer C&C",
+     "first_seen": "2026-11-10 10:06:21"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "ae4f978f970ebd6485a1c6993022a9b905f269ba",
+     "family": "OffLoader C&C",
+     "first_seen": "2026-11-10 10:03:06"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "311e268a12c312f6327c3d7a7d697320793481c8",
+     "family": "ACRStealer C&C",
+     "first_seen": "2026-11-10 10:02:54"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "f645b552ec56cfc6550b89e3202c53f74c2e980a",
+     "family": "OffLoader C&C",
+     "first_seen": "2026-11-10 10:01:57"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "96b81644c0b65e34116351415b2bec72bf7fc5be",
+     "family": "PureLogsStealer C&C",
+     "first_seen": "2026-11-10 10:01:14"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "0de85864ac1b98530883c917890196a0c99fd520",
+     "family": "ACRStealer C&C",
+     "first_seen": "2026-11-10 09:59:02"
+    },
+    {
+     "type": "ja3-or-cert-sha1",
+     "value": "0d983264dd1f51176b28d44e1ab03223062c08ff",
+     "family": "PureLogsStealer C&C",
+     "first_seen": "2026-11-10 09:58:24"
+    }
+   ]
+  },
+  "ipsum": {
+   "name": "IPsum (stamparm)",
+   "url": "https://raw.githubusercontent.com/stamparm/ipsum/master/ipsum.txt",
+   "ok": true,
+   "fetched": "2026-12-12T17:04Z",
+   "count": 154717,
+   "families": {},
+   "items": [
+    {
+     "type": "ip",
+     "value": "193.47.62.152",
+     "lists": 10
+    },
+    {
+     "type": "ip",
+     "value": "103.48.192.48",
+     "lists": 9
+    },
+    {
+     "type": "ip",
+     "value": "167.71.8.90",
+     "lists": 9
+    },
+    {
+     "type": "ip",
+     "value": "193.47.62.149",
+     "lists": 9
+    },
+    {
+     "type": "ip",
+     "value": "193.47.62.153",
+     "lists": 9
+    },
+    {
+     "type": "ip",
+     "value": "27.150.188.148",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "45.17.39.120",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "45.61.187.220",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "50.84.211.204",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "64.62.197.137",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "66.132.172.186",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "74.225.156.91",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "77.87.40.114",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "77.239.124.212",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "91.92.199.36",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "93.123.109.183",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "95.58.255.251",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "96.78.175.36",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "102.220.45.186",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "103.53.158.121",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "103.159.199.43",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "104.244.79.113",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "112.161.75.207",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "115.178.75.243",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "117.62.22.127",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "121.147.201.82",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "131.161.249.165",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "137.131.139.17",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "141.98.11.11",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "147.185.132.45",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "147.185.133.231",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "182.93.50.90",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "185.87.121.27",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "188.152.238.126",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "193.46.255.86",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "193.47.62.148",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "196.189.116.182",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "196.190.151.250",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "199.165.159.185",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "202.51.214.99",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "202.165.14.135",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "202.165.15.132",
+     "lists": 8
+    },
+    {
+     "type": "ip",
+     "value": "1.222.42.237",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "2.57.121.112",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "2.57.122.166",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "2.57.122.209",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "3.131.220.121",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "4.193.104.104",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "4.224.40.94",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "5.182.83.231",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "18.116.101.220",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "20.102.98.53",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "20.212.36.139",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "27.254.192.185",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "34.142.110.144",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "35.206.140.186",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "35.206.167.114",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "35.210.1.5",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "35.210.4.255",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "35.210.10.117",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "35.210.22.147",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "35.210.123.201",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "35.210.125.55",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "35.210.142.71",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "35.210.150.149",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "35.210.160.35",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "35.210.167.3",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "35.210.237.229",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "35.222.117.243",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "35.237.94.18",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "36.66.16.233",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "36.67.227.241",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "40.117.97.0",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "41.204.63.118",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "42.1.65.89",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "43.128.233.54",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "43.133.49.97",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "43.156.145.16",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "43.156.162.193",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "43.159.39.203",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "43.161.196.76",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "43.167.198.92",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "45.7.231.221",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "45.78.235.78",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "45.164.39.253",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "45.194.92.12",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "45.232.73.84",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "49.0.87.123",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "50.6.194.35",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "50.6.198.171",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "50.6.200.152",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "50.6.205.189",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "50.6.205.197",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "50.6.206.120",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "50.6.206.232",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "50.6.207.12",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "50.6.207.65",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "50.6.207.74",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "50.6.241.208",
+     "lists": 7
+    },
+    {
+     "type": "ip",
+     "value": "51.68.151.167",
+     "lists": 7
+    }
+   ]
+  },
+  "openphish": {
+   "name": "OpenPhish community feed",
+   "url": "https://openphish.com/feed.txt",
+   "ok": true,
+   "fetched": "2026-12-12T17:04Z",
+   "count": 300,
+   "families": {
+    "phishing": 300
+   },
+   "items": [
+    {
+     "type": "url",
+     "value": "https://publication-quarterly-95d9.s3227.workers.dev/analysis_workspace/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://lannoams.com/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://giang5272829-ops.github.io/gh-officialverrified/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://ef-shipping.github.io/dhl.express/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://kucoin-frozen.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://blokfelognn.webflow.io/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://www.asureindirect.blogspot.com/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://asureindirect.blogspot.com/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://www.instagram-demo.blogspot.com/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://www.bankofhartowmiboksd.vercel.app/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://www.bet-facebook.blogspot.com/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://auth-secure.me/E.szirhS61340?/servus-credit-union/post/id=dmljdGltdXNlckBjb21wYW55LmNvbQ?#mention&id=who+does+this",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://norton-dmv.pages.dev/offer.html.htm/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://emilianocarmona.com/izlx/swiss.html",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://www.facebook-mx.blogspot.com/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://www.facebook-verification-system5.blogspot.com/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://sp21ct-kavok-biz-nemi-zaru.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://i8sv9d-9v5p0k-e2r11-ty4b78.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://szs6-emo-56v-9sl-nudfm-yct.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://sp20ct-formek-biz-halqin-larsov.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://sp21ct-kavem-biz-rilo-zanu.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://okzc0-h97-8a51-2u9jh-13-10-2026-aa.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://sp20ct-dravon-biz-felqes-hormik.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://zafmuro-mpt-qelvani-k7x5pe91.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://l4e4p-5fm-o76f-m9zin-13-10-2026-aa.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://web-nickkoutrelakos-eco-178-unblock-permissioned-f27a9b-uniswap.vercel.app/portfolio/pools",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://web-nickkoutrelakos-eco-178-unblock-permissioned-f27a9b-uniswap.vercel.app/explore",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://web-nickkoutrelakos-eco-178-unblock-permissioned-f27a9b-uniswap.vercel.app/portfolio/tokens",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://www.kucoinlogin.blogspot.com/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://interpretation-methods-3d74.s2351-979.workers.dev/Digital_Review_House/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://credential-vault-2369.s2444.workers.dev/analysis_workspace/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://support-wallet-ledger-live-login-cd-lyart.vercel.app/ledger%20form/device.html",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://policy-bcakroung.vercel.app/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://customer-sp-kleberhutchinson05.pages.dev/help/contact/611181780886938appeals/submit-appeal-form/return/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://bucainao1.netlify.app/bu1trieudo",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://endroidy066-wq.github.io/pro-1/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://benchmarking-industry-620c.s2333.workers.dev/Campaign_Review_Commons/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://netflix-clone-website-iota.vercel.app/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://accusation-motive-60ab.s4551.workers.dev/analysis_workspace/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://benchmarking-industry-620c.s2333.workers.dev/document-index",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://roblox.com.ss/users/5830467197/profile",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://suite-io-trezur.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://track.assistance-ui.info/PDq",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://vodafoneproxy.yuankun-gao.workers.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://www.roblox.com.ss/games/127888232241302/Anime-Pixel-Legends?privateServerLinkCode=54887375904802836103894276267134",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://www.loginfacebook.blogspot.com/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://www.facebokksecurity.blogspot.com/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://whatsappwebred.blogspot.com/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://s.teamns.co/p/sst-cgj/hweqtsbl",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://www.facebookloginreview.blogspot.com/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://freefiregarenadetayler.blogspot.com/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://track.assistance-ui.info/3AS",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://www.instagramlogin68.blogspot.com/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://www.roblox.com.ss/communities/838487772/SHOTERKETU-GIVEAWAYSsss",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://www.facebook-fb-com.blogspot.com/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://www.updatedmailingonanotherlevel.weebly.com/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://www.mclarenf1car.ebaymclaren-austin.eventshouse.app/microsite/index/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://forum.pubgmobiletr.com/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://www.forum.pubgmobiletr.com/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://738747hfuvhwwwww.weebly.com/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://rbcode.net/v/7c22b534e44d7655440eb15c975b2f72",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://www.facebook-carol.blogspot.com/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://www.books-facebook.blogspot.com/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://books-facebook.blogspot.com/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://www.whatsappwebred.blogspot.com/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://pp8ckghnsjg-dfyqul4wyw-25epj5sy17j-vbb79jye.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://www.javascript-amazon-project-six.vercel.app/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://www.roblox.com.pt/users/362896692458/profile",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://track.assistance-ui.info/u1z",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://e8u9b-seh-ug0p-7bkmj-10122026-aa.pages.dev/welcome?welcome=111028431603422&token248=111028431603422&name_token136=ClickPress",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://hbsqe-glm-z33v-x3vve-11122026-aa.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://21ibf-ljv-fixd-cj6a2-11122026-aa.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://kavlori-zulmero-ruldani.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://f9kv5-z7d-owkf-0cj4v-11122026-aa.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://zavdari-kervuko-mavzelo-48r.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://dorkelo-zermuko-kavdari.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://kavzani-zulmero-ruldelo.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://kervani-ravzelo-mavdumo.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://w83li-v1l-uqb1-wgaa2-11122026-aa.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://mavdumo-zavkelo-ravlori.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://velmuko-zavkavi-ravdari.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://mavdari-zulmero-kavzuko.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://qkhhed1c-k1e5ahxl-6026325-5445821.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://2fpelypeba-ze67jsrenx-jpqtoau-1238778.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://dazvuko-rulzani-velkelo.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://dorkumo-zavkelo-rulvani.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://mavzelo-rulvuko-zavdari.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://mavkelo-velzani-zorkumo-57t.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://rulzuko-kelmari-veldari.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://ravzuko-kavdari-kelmelo-5nk.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://4dwit-r53-chdy-2shp8-10122026-aa.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://murkelo-davzumo-velkavi-40n.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://e2hz3-td6-4scy-689fa-10122026-aa.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://kavmelo-zorkavi-ravzani.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://g37mj-7cr-e27l-b1zdg-11122026-aa.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://hf4li-v3s-uivp-y3yn0-11122026-aa.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://n2zg6-q0r-1doj-talee-11122026-aa.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://rulvori-kavzani-zermuko.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "https://ravlani-velkumo-dorkelo-7nn.pages.dev/",
+     "family": "phishing"
+    },
+    {
+     "type": "url",
+     "value": "http://rulvani-velkumo-zavmero.pages.dev/",
+     "family": "phishing"
+    }
+   ]
+  },
+  "spamhaus_drop": {
+   "name": "Spamhaus DROP (hijacked netblocks)",
+   "url": "https://www.spamhaus.org/drop/drop.txt",
+   "ok": true,
+   "fetched": "2026-12-12T17:04Z",
+   "count": 1757,
+   "families": {
+    "hijacked/criminal netblock": 1757
+   },
+   "items": [
+    {
+     "type": "cidr",
+     "value": "1.10.16.0/20",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL256894"
+    },
+    {
+     "type": "cidr",
+     "value": "1.19.0.0/16",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL434604"
+    },
+    {
+     "type": "cidr",
+     "value": "1.32.128.0/18",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL286275"
+    },
+    {
+     "type": "cidr",
+     "value": "2.26.75.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL698389"
+    },
+    {
+     "type": "cidr",
+     "value": "2.27.5.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL698390"
+    },
+    {
+     "type": "cidr",
+     "value": "2.27.62.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL699649"
+    },
+    {
+     "type": "cidr",
+     "value": "2.56.192.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL459831"
+    },
+    {
+     "type": "cidr",
+     "value": "2.57.122.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL636050"
+    },
+    {
+     "type": "cidr",
+     "value": "2.57.232.0/23",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL538946"
+    },
+    {
+     "type": "cidr",
+     "value": "2.57.234.0/23",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL538947"
+    },
+    {
+     "type": "cidr",
+     "value": "2.58.56.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL696366"
+    },
+    {
+     "type": "cidr",
+     "value": "2.59.152.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL697455"
+    },
+    {
+     "type": "cidr",
+     "value": "2.59.153.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL697501"
+    },
+    {
+     "type": "cidr",
+     "value": "5.42.92.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL625300"
+    },
+    {
+     "type": "cidr",
+     "value": "5.101.86.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL694579"
+    },
+    {
+     "type": "cidr",
+     "value": "5.105.220.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL627956"
+    },
+    {
+     "type": "cidr",
+     "value": "5.175.169.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL699722"
+    },
+    {
+     "type": "cidr",
+     "value": "5.175.182.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL700511"
+    },
+    {
+     "type": "cidr",
+     "value": "5.175.189.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL699033"
+    },
+    {
+     "type": "cidr",
+     "value": "5.175.253.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL701126"
+    },
+    {
+     "type": "cidr",
+     "value": "5.183.60.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL463004"
+    },
+    {
+     "type": "cidr",
+     "value": "5.188.236.0/23",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL544034"
+    },
+    {
+     "type": "cidr",
+     "value": "5.230.201.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL698393"
+    },
+    {
+     "type": "cidr",
+     "value": "5.231.63.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL699034"
+    },
+    {
+     "type": "cidr",
+     "value": "14.128.32.0/20",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL657011"
+    },
+    {
+     "type": "cidr",
+     "value": "14.128.48.0/21",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL656501"
+    },
+    {
+     "type": "cidr",
+     "value": "14.152.94.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL656012"
+    },
+    {
+     "type": "cidr",
+     "value": "19.200.0.0/16",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL698680"
+    },
+    {
+     "type": "cidr",
+     "value": "23.94.145.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL701223"
+    },
+    {
+     "type": "cidr",
+     "value": "23.94.252.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL699757"
+    },
+    {
+     "type": "cidr",
+     "value": "23.128.48.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL699695"
+    },
+    {
+     "type": "cidr",
+     "value": "23.129.252.0/23",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL630797"
+    },
+    {
+     "type": "cidr",
+     "value": "23.132.164.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL688228"
+    },
+    {
+     "type": "cidr",
+     "value": "23.142.16.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL699696"
+    },
+    {
+     "type": "cidr",
+     "value": "23.143.16.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL698941"
+    },
+    {
+     "type": "cidr",
+     "value": "23.146.240.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL680468"
+    },
+    {
+     "type": "cidr",
+     "value": "23.146.241.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL681852"
+    },
+    {
+     "type": "cidr",
+     "value": "23.146.242.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL679712"
+    },
+    {
+     "type": "cidr",
+     "value": "23.147.52.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL689777"
+    },
+    {
+     "type": "cidr",
+     "value": "23.147.148.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL689966"
+    },
+    {
+     "type": "cidr",
+     "value": "23.147.156.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL689967"
+    },
+    {
+     "type": "cidr",
+     "value": "23.147.164.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL689968"
+    },
+    {
+     "type": "cidr",
+     "value": "23.148.144.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL680469"
+    },
+    {
+     "type": "cidr",
+     "value": "23.148.146.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL681855"
+    },
+    {
+     "type": "cidr",
+     "value": "23.164.152.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL680302"
+    },
+    {
+     "type": "cidr",
+     "value": "23.164.153.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL680303"
+    },
+    {
+     "type": "cidr",
+     "value": "23.172.112.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL655002"
+    },
+    {
+     "type": "cidr",
+     "value": "23.176.184.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL688276"
+    },
+    {
+     "type": "cidr",
+     "value": "23.235.128.0/19",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL226494"
+    },
+    {
+     "type": "cidr",
+     "value": "23.247.176.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL694690"
+    },
+    {
+     "type": "cidr",
+     "value": "24.137.16.0/20",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL502541"
+    },
+    {
+     "type": "cidr",
+     "value": "24.170.208.0/20",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL502917"
+    },
+    {
+     "type": "cidr",
+     "value": "24.233.0.0/19",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL210084"
+    },
+    {
+     "type": "cidr",
+     "value": "24.236.0.0/19",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL502928"
+    },
+    {
+     "type": "cidr",
+     "value": "27.50.63.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL613485"
+    },
+    {
+     "type": "cidr",
+     "value": "27.99.128.0/17",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL677409"
+    },
+    {
+     "type": "cidr",
+     "value": "27.100.28.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL124545"
+    },
+    {
+     "type": "cidr",
+     "value": "27.112.32.0/19",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL237955"
+    },
+    {
+     "type": "cidr",
+     "value": "27.122.32.0/20",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL682162"
+    },
+    {
+     "type": "cidr",
+     "value": "27.123.208.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL137265"
+    },
+    {
+     "type": "cidr",
+     "value": "27.124.0.0/18",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL668364"
+    },
+    {
+     "type": "cidr",
+     "value": "27.124.17.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL613430"
+    },
+    {
+     "type": "cidr",
+     "value": "27.124.41.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL613196"
+    },
+    {
+     "type": "cidr",
+     "value": "27.126.160.0/20",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL257064"
+    },
+    {
+     "type": "cidr",
+     "value": "27.146.0.0/16",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL326434"
+    },
+    {
+     "type": "cidr",
+     "value": "31.40.204.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL701049"
+    },
+    {
+     "type": "cidr",
+     "value": "31.43.185.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL699431"
+    },
+    {
+     "type": "cidr",
+     "value": "31.56.19.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL700257"
+    },
+    {
+     "type": "cidr",
+     "value": "31.56.52.0/23",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL699585"
+    },
+    {
+     "type": "cidr",
+     "value": "31.57.184.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL694577"
+    },
+    {
+     "type": "cidr",
+     "value": "31.57.185.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL700870"
+    },
+    {
+     "type": "cidr",
+     "value": "31.59.163.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL701038"
+    },
+    {
+     "type": "cidr",
+     "value": "31.76.32.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL698391"
+    },
+    {
+     "type": "cidr",
+     "value": "31.129.49.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL680605"
+    },
+    {
+     "type": "cidr",
+     "value": "31.217.252.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL618813"
+    },
+    {
+     "type": "cidr",
+     "value": "31.222.236.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL618814"
+    },
+    {
+     "type": "cidr",
+     "value": "36.0.8.0/21",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL225949"
+    },
+    {
+     "type": "cidr",
+     "value": "36.0.128.0/17",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL677404"
+    },
+    {
+     "type": "cidr",
+     "value": "36.37.48.0/20",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL258006"
+    },
+    {
+     "type": "cidr",
+     "value": "36.116.0.0/16",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL303895"
+    },
+    {
+     "type": "cidr",
+     "value": "36.119.0.0/16",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL303894"
+    },
+    {
+     "type": "cidr",
+     "value": "36.255.97.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL693107"
+    },
+    {
+     "type": "cidr",
+     "value": "36.255.98.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL688268"
+    },
+    {
+     "type": "cidr",
+     "value": "36.255.216.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL395331"
+    },
+    {
+     "type": "cidr",
+     "value": "36.255.236.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL395332"
+    },
+    {
+     "type": "cidr",
+     "value": "37.49.148.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL675012"
+    },
+    {
+     "type": "cidr",
+     "value": "37.72.140.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL693418"
+    },
+    {
+     "type": "cidr",
+     "value": "37.77.150.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL692136"
+    },
+    {
+     "type": "cidr",
+     "value": "37.140.251.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL618815"
+    },
+    {
+     "type": "cidr",
+     "value": "37.156.64.0/23",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL493556"
+    },
+    {
+     "type": "cidr",
+     "value": "38.107.120.0/21",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL693166"
+    },
+    {
+     "type": "cidr",
+     "value": "38.133.213.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL700494"
+    },
+    {
+     "type": "cidr",
+     "value": "38.134.3.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL700495"
+    },
+    {
+     "type": "cidr",
+     "value": "40.183.136.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL697037"
+    },
+    {
+     "type": "cidr",
+     "value": "41.71.128.0/17",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL647149"
+    },
+    {
+     "type": "cidr",
+     "value": "41.71.150.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL647138"
+    },
+    {
+     "type": "cidr",
+     "value": "41.71.222.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL647139"
+    },
+    {
+     "type": "cidr",
+     "value": "41.71.223.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL647140"
+    },
+    {
+     "type": "cidr",
+     "value": "41.71.224.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL647141"
+    },
+    {
+     "type": "cidr",
+     "value": "41.71.225.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL647142"
+    },
+    {
+     "type": "cidr",
+     "value": "41.71.226.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL647143"
+    },
+    {
+     "type": "cidr",
+     "value": "41.71.229.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL647144"
+    },
+    {
+     "type": "cidr",
+     "value": "41.71.230.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL647145"
+    },
+    {
+     "type": "cidr",
+     "value": "41.71.240.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL647146"
+    },
+    {
+     "type": "cidr",
+     "value": "41.79.219.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL216949"
+    },
+    {
+     "type": "cidr",
+     "value": "41.138.192.0/18",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL699037"
+    },
+    {
+     "type": "cidr",
+     "value": "42.0.32.0/19",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL265729"
+    },
+    {
+     "type": "cidr",
+     "value": "42.0.128.0/17",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL677405"
+    },
+    {
+     "type": "cidr",
+     "value": "42.128.0.0/12",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL262062"
+    },
+    {
+     "type": "cidr",
+     "value": "42.160.0.0/12",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL262364"
+    },
+    {
+     "type": "cidr",
+     "value": "42.208.0.0/12",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL283229"
+    },
+    {
+     "type": "cidr",
+     "value": "43.226.17.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL696721"
+    },
+    {
+     "type": "cidr",
+     "value": "43.228.156.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL697584"
+    },
+    {
+     "type": "cidr",
+     "value": "43.228.157.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL692930"
+    },
+    {
+     "type": "cidr",
+     "value": "43.229.52.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL256092"
+    },
+    {
+     "type": "cidr",
+     "value": "43.229.240.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL287973"
+    },
+    {
+     "type": "cidr",
+     "value": "43.229.244.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL261014"
+    },
+    {
+     "type": "cidr",
+     "value": "43.231.220.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL501564"
+    },
+    {
+     "type": "cidr",
+     "value": "43.236.0.0/16",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL240624"
+    },
+    {
+     "type": "cidr",
+     "value": "43.239.104.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL480922"
+    },
+    {
+     "type": "cidr",
+     "value": "43.240.12.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL693192"
+    },
+    {
+     "type": "cidr",
+     "value": "43.248.40.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL287975"
+    },
+    {
+     "type": "cidr",
+     "value": "43.249.92.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL655250"
+    },
+    {
+     "type": "cidr",
+     "value": "43.254.13.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL701586"
+    },
+    {
+     "type": "cidr",
+     "value": "43.254.15.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL701587"
+    },
+    {
+     "type": "cidr",
+     "value": "45.3.62.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL692224"
+    },
+    {
+     "type": "cidr",
+     "value": "45.9.168.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL655464"
+    },
+    {
+     "type": "cidr",
+     "value": "45.11.76.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL695649"
+    },
+    {
+     "type": "cidr",
+     "value": "45.11.197.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL701585"
+    },
+    {
+     "type": "cidr",
+     "value": "45.13.37.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL682859"
+    },
+    {
+     "type": "cidr",
+     "value": "45.13.44.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL701584"
+    },
+    {
+     "type": "cidr",
+     "value": "45.13.213.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL682860"
+    },
+    {
+     "type": "cidr",
+     "value": "45.15.21.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL689965"
+    },
+    {
+     "type": "cidr",
+     "value": "45.42.80.0/20",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL696146"
+    },
+    {
+     "type": "cidr",
+     "value": "45.56.192.0/23",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL700030"
+    },
+    {
+     "type": "cidr",
+     "value": "45.56.194.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL700031"
+    },
+    {
+     "type": "cidr",
+     "value": "45.56.200.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL700021"
+    },
+    {
+     "type": "cidr",
+     "value": "45.64.52.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL676674"
+    },
+    {
+     "type": "cidr",
+     "value": "45.64.74.0/23",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL675893"
+    },
+    {
+     "type": "cidr",
+     "value": "45.65.32.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL462997"
+    },
+    {
+     "type": "cidr",
+     "value": "45.66.118.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL693981"
+    },
+    {
+     "type": "cidr",
+     "value": "45.74.0.0/18",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL690740"
+    },
+    {
+     "type": "cidr",
+     "value": "45.74.3.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL699754"
+    },
+    {
+     "type": "cidr",
+     "value": "45.74.7.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL696401"
+    },
+    {
+     "type": "cidr",
+     "value": "45.74.10.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL682262"
+    },
+    {
+     "type": "cidr",
+     "value": "45.74.16.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL677596"
+    },
+    {
+     "type": "cidr",
+     "value": "45.74.21.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL699814"
+    },
+    {
+     "type": "cidr",
+     "value": "45.74.40.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL692243"
+    },
+    {
+     "type": "cidr",
+     "value": "45.74.47.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL692150"
+    },
+    {
+     "type": "cidr",
+     "value": "45.74.52.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL700857"
+    },
+    {
+     "type": "cidr",
+     "value": "45.74.59.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL697035"
+    },
+    {
+     "type": "cidr",
+     "value": "45.74.252.0/23",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL697484"
+    },
+    {
+     "type": "cidr",
+     "value": "45.80.37.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL690077"
+    },
+    {
+     "type": "cidr",
+     "value": "45.80.158.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL696368"
+    },
+    {
+     "type": "cidr",
+     "value": "45.80.248.0/23",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL494022"
+    },
+    {
+     "type": "cidr",
+     "value": "45.81.154.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL700455"
+    },
+    {
+     "type": "cidr",
+     "value": "45.83.28.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL696369"
+    },
+    {
+     "type": "cidr",
+     "value": "45.83.31.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL697646"
+    },
+    {
+     "type": "cidr",
+     "value": "45.88.186.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL682998"
+    },
+    {
+     "type": "cidr",
+     "value": "45.91.227.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL508101"
+    },
+    {
+     "type": "cidr",
+     "value": "45.92.1.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL696370"
+    },
+    {
+     "type": "cidr",
+     "value": "45.93.20.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL690072"
+    },
+    {
+     "type": "cidr",
+     "value": "45.94.31.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL696372"
+    },
+    {
+     "type": "cidr",
+     "value": "45.95.82.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL692989"
+    },
+    {
+     "type": "cidr",
+     "value": "45.95.84.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL701583"
+    },
+    {
+     "type": "cidr",
+     "value": "45.113.4.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL265059"
+    },
+    {
+     "type": "cidr",
+     "value": "45.114.184.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL265063"
+    },
+    {
+     "type": "cidr",
+     "value": "45.114.200.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL679559"
+    },
+    {
+     "type": "cidr",
+     "value": "45.115.26.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL701266"
+    },
+    {
+     "type": "cidr",
+     "value": "45.116.76.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL697966"
+    },
+    {
+     "type": "cidr",
+     "value": "45.116.224.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL261016"
+    },
+    {
+     "type": "cidr",
+     "value": "45.117.140.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL265068"
+    },
+    {
+     "type": "cidr",
+     "value": "45.121.204.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL283285"
+    },
+    {
+     "type": "cidr",
+     "value": "45.125.12.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL692280"
+    },
+    {
+     "type": "cidr",
+     "value": "45.125.32.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL692453"
+    },
+    {
+     "type": "cidr",
+     "value": "45.125.33.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL687352"
+    },
+    {
+     "type": "cidr",
+     "value": "45.125.66.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL625544"
+    },
+    {
+     "type": "cidr",
+     "value": "45.129.187.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL692448"
+    },
+    {
+     "type": "cidr",
+     "value": "45.133.73.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL692432"
+    },
+    {
+     "type": "cidr",
+     "value": "45.133.246.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL639581"
+    },
+    {
+     "type": "cidr",
+     "value": "45.135.48.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL645086"
+    },
+    {
+     "type": "cidr",
+     "value": "45.135.193.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL679273"
+    },
+    {
+     "type": "cidr",
+     "value": "45.135.194.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL679271"
+    },
+    {
+     "type": "cidr",
+     "value": "45.136.5.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL694282"
+    },
+    {
+     "type": "cidr",
+     "value": "45.137.201.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL692437"
+    },
+    {
+     "type": "cidr",
+     "value": "45.138.12.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL700608"
+    },
+    {
+     "type": "cidr",
+     "value": "45.138.16.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL687508"
+    },
+    {
+     "type": "cidr",
+     "value": "45.139.104.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL636771"
+    },
+    {
+     "type": "cidr",
+     "value": "45.141.12.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL692272"
+    },
+    {
+     "type": "cidr",
+     "value": "45.141.56.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL635065"
+    },
+    {
+     "type": "cidr",
+     "value": "45.141.58.0/23",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL632422"
+    },
+    {
+     "type": "cidr",
+     "value": "45.141.84.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL680524"
+    },
+    {
+     "type": "cidr",
+     "value": "45.141.148.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL701050"
+    },
+    {
+     "type": "cidr",
+     "value": "45.141.215.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL682999"
+    },
+    {
+     "type": "cidr",
+     "value": "45.142.152.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL691440"
+    },
+    {
+     "type": "cidr",
+     "value": "45.142.155.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL640405"
+    },
+    {
+     "type": "cidr",
+     "value": "45.142.193.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL671783"
+    },
+    {
+     "type": "cidr",
+     "value": "45.144.212.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL673344"
+    },
+    {
+     "type": "cidr",
+     "value": "45.144.212.0/22",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL687164"
+    },
+    {
+     "type": "cidr",
+     "value": "45.148.10.0/24",
+     "family": "hijacked/criminal netblock",
+     "ref": "SBL678435"
+    }
+   ]
+  },
+  "dshield": {
+   "name": "DShield top attacking networks (SANS ISC)",
+   "url": "https://feeds.dshield.org/block.txt",
+   "ok": true,
+   "fetched": "2026-12-12T17:04Z",
+   "count": 20,
+   "families": {
+    "US": 13,
+    "-": 4,
+    "UA": 1,
+    "IR": 1,
+    "FR": 1
+   },
+   "items": [
+    {
+     "type": "cidr",
+     "value": "65.49.1.0/24",
+     "family": "US",
+     "attacks": 353
+    },
+    {
+     "type": "cidr",
+     "value": "64.62.197.0/24",
+     "family": "US",
+     "attacks": 344
+    },
+    {
+     "type": "cidr",
+     "value": "199.165.159.0/24",
+     "family": "-",
+     "attacks": 343
+    },
+    {
+     "type": "cidr",
+     "value": "205.210.31.0/24",
+     "family": "US",
+     "attacks": 342
+    },
+    {
+     "type": "cidr",
+     "value": "66.132.186.0/24",
+     "family": "-",
+     "attacks": 337
+    },
+    {
+     "type": "cidr",
+     "value": "216.180.246.0/24",
+     "family": "US",
+     "attacks": 336
+    },
+    {
+     "type": "cidr",
+     "value": "69.5.169.0/24",
+     "family": "US",
+     "attacks": 334
+    },
+    {
+     "type": "cidr",
+     "value": "138.226.239.0/24",
+     "family": "-",
+     "attacks": 334
+    },
+    {
+     "type": "cidr",
+     "value": "195.182.16.0/24",
+     "family": "UA",
+     "attacks": 330
+    },
+    {
+     "type": "cidr",
+     "value": "198.235.24.0/24",
+     "family": "US",
+     "attacks": 328
+    },
+    {
+     "type": "cidr",
+     "value": "151.243.11.0/24",
+     "family": "IR",
+     "attacks": 327
+    },
+    {
+     "type": "cidr",
+     "value": "91.230.168.0/24",
+     "family": "FR",
+     "attacks": 324
+    },
+    {
+     "type": "cidr",
+     "value": "167.94.145.0/24",
+     "family": "US",
+     "attacks": 323
+    },
+    {
+     "type": "cidr",
+     "value": "77.67.26.0/24",
+     "family": "US",
+     "attacks": 321
+    },
+    {
+     "type": "cidr",
+     "value": "91.196.152.0/24",
+     "family": "US",
+     "attacks": 321
+    },
+    {
+     "type": "cidr",
+     "value": "77.239.124.0/24",
+     "family": "-",
+     "attacks": 320
+    },
+    {
+     "type": "cidr",
+     "value": "100.29.192.0/24",
+     "family": "US",
+     "attacks": 317
+    },
+    {
+     "type": "cidr",
+     "value": "147.185.132.0/24",
+     "family": "US",
+     "attacks": 317
+    },
+    {
+     "type": "cidr",
+     "value": "193.47.62.0/24",
+     "family": "US",
+     "attacks": 317
+    },
+    {
+     "type": "cidr",
+     "value": "64.205.72.0/24",
+     "family": "US",
+     "attacks": 316
+    }
+   ]
+  },
+  "et_comp": {
+   "name": "Emerging Threats compromised IPs",
+   "url": "https://rules.emergingthreats.net/blockrules/compromised-ips.txt",
+   "ok": true,
+   "fetched": "2026-12-12T17:04Z",
+   "count": 1801,
+   "families": {},
+   "items": [
+    {
+     "type": "ip",
+     "value": "101.32.116.104",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.32.126.162",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.32.240.31",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.32.241.122",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.33.68.140",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.33.81.189",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.35.218.172",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.36.114.181",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.36.118.49",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.36.119.203",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.46.67.26",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.47.134.75",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.47.158.56",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.47.20.56",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.47.8.113",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.53.149.146",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.53.149.165",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.59.102.62",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.79.167.183",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.96.192.45",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.96.193.145",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "102.140.97.134",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "102.210.148.92",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "102.210.149.105",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "102.216.240.51",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "102.220.160.67",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "102.220.161.171",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "102.220.161.174",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "102.220.161.85",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "102.220.45.186",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "102.223.92.101",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "102.23.122.235",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "102.88.137.145",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "102.88.137.213",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "102.88.137.80",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.112.54.86",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.118.82.254",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.123.53.42",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.130.90.169",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.131.61.136",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.132.243.250",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.143.10.140",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.143.231.24",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.143.239.193",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.143.239.201",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.143.239.254",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.14.33.174",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.14.33.254",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.144.106.72",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.144.246.94",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.146.159.173",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.147.159.91",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.154.241.42",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.154.62.14",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.154.77.48",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.155.47.50",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.159.199.43",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.159.54.61",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.161.16.196",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.163.118.115",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.165.212.18",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.165.227.178",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.168.135.187",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.170.22.248",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.170.22.249",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.170.22.250",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.170.22.251",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.172.113.196",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.172.236.15",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.172.236.241",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.172.28.62",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.174.64.201",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.175.146.252",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.176.20.115",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.177.111.164",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.179.27.226",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.179.95.103",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.182.132.154",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.186.128.10",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.187.165.26",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.189.208.13",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.189.234.27",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.189.89.145",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.191.14.243",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.191.17.155",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.193.179.139",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.194.243.199",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.195.236.196",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.195.236.35",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.195.237.134",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.195.30.133",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.200.25.198",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.200.25.79",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.20.122.54",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.207.9.246",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.20.97.197",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.214.174.245",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.215.187.144",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.241.43.193",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.243.27.155",
+     "family": ""
+    }
+   ]
+  },
+  "cins": {
+   "name": "CINS Army bad actors",
+   "url": "https://cinsscore.com/list/ci-badguys.txt",
+   "ok": true,
+   "fetched": "2026-12-12T17:04Z",
+   "count": 15000,
+   "families": {},
+   "items": [
+    {
+     "type": "ip",
+     "value": "1.117.232.51",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.14.3.170",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.14.97.198",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.145.6.181",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.177.162.2",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.189.41.213",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.192.216.192",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.193.63.125",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.193.63.233",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.193.63.41",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.199.73.6",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.213.214.233",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.221.38.205",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.221.65.174",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.225.194.172",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.233.158.9",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.10",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.101",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.102",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.104",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.109",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.11",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.113",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.116",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.118",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.128",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.129",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.13",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.130",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.14",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.147",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.149",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.150",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.151",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.152",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.162",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.168",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.171",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.177",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.178",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.185",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.186",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.194",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.198",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.201",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.203",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.204",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.206",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.21",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.210",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.214",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.215",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.222",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.230",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.231",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.235",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.236",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.237",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.238",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.246",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.247",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.248",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.251",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.252",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.30",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.33",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.37",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.40",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.43",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.48",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.51",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.52",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.53",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.56",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.58",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.59",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.61",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.7",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.70",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.73",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.83",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.84",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.87",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.92",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.96",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.230.51",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.24.171",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.92.196",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.247.58.36",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.25.19.189",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.25.64.183",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.28.125.137",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.29.172.195",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.30.81.18",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.54.60.97",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.83.125.101",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.83.125.102",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.83.125.104",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.83.125.11",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.83.125.114",
+     "family": ""
+    }
+   ]
+  },
+  "blocklistde": {
+   "name": "blocklist.de attackers (SSH, mail, web)",
+   "url": "https://lists.blocklist.de/lists/all.txt",
+   "ok": true,
+   "fetched": "2026-12-12T17:04Z",
+   "count": 24854,
+   "families": {},
+   "items": [
+    {
+     "type": "ip",
+     "value": "1.1.176.212",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.1.220.166",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.116.125.33",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.117.204.155",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.12.252.163",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.13.174.12",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.13.2.15",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.13.79.149",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.14.11.138",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.14.14.45",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.14.43.237",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.14.60.125",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.141.32.230",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.15.24.14",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.15.64.129",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.162.241.239",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.179.247.18",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.197.169.48",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.209.148.143",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.212.225.99",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.214.214.114",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.215.233.74",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.222.42.237",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.222.80.212",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.226.84.248",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.234.27.159",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.234.53.65",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.234.75.76",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.235.183.146",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.235.192.214",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.241.234.39",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.247.245.61",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.250.67.114",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.250.67.190",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.26.90.14",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.27.251.252",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.4.129.48",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.4.135.161",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.40.183.184",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.52.163.236",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.55.96.241",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.64.16.166",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.73.22.163",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.92.89.183",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "100.11.123.52",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "100.16.156.60",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "100.16.34.174",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "100.29.41.231",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "100.33.35.19",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "100.36.117.39",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "100.37.14.54",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "100.53.132.122",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "100.54.151.134",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "100.58.106.35",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "100.62.95.144",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.100.194.252",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.124.0.151",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.126.11.137",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.126.24.71",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.126.26.93",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.126.4.240",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.126.64.76",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.128.110.79",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.128.99.6",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.13.1.58",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.13.2.176",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.13.2.183",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.13.4.119",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.13.4.120",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.13.5.195",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.13.5.28",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.13.5.32",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.13.5.49",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.13.6.86",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.13.6.91",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.168.5.67",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.2.164.55",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.200.124.12",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.201.38.226",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.201.71.54",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.205.122.213",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.206.211.65",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.207.83.183",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.227.203.162",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.227.236.176",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.231.95.130",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.30.18.181",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.32.240.31",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.32.241.122",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.32.7.20",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.32.73.141",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.35.129.221",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.35.136.62",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.36.104.239",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.36.104.46",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.36.105.50",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.36.106.134",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.36.118.49",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.36.119.203",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.36.121.238",
+     "family": ""
+    }
+   ]
+  },
+  "greensnow": {
+   "name": "GreenSnow blocklist",
+   "url": "https://blocklist.greensnow.co/greensnow.txt",
+   "ok": true,
+   "fetched": "2026-12-12T17:04Z",
+   "count": 2024,
+   "families": {},
+   "items": [
+    {
+     "type": "ip",
+     "value": "79.124.59.82",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "79.124.49.134",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "79.124.58.134",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "78.128.114.174",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "94.26.68.131",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "124.226.219.166",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "79.124.40.142",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "121.148.71.200",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "79.124.49.62",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "47.98.170.47",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "182.50.249.59",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "202.111.131.240",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "39.103.169.109",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "61.164.57.90",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "123.176.38.70",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "121.229.40.225",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "125.212.239.144",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "115.78.225.181",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "85.217.140.38",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.215.138.43",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "5.160.228.186",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "85.217.140.50",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "101.231.133.210",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "103.181.26.210",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "85.217.140.47",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "45.33.12.231",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "85.217.140.49",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "183.129.148.70",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "45.33.16.187",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "85.217.140.42",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "60.173.151.40",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "50.116.30.65",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "85.217.140.10",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "45.33.88.175",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "85.217.140.43",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "50.116.23.44",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "97.107.139.94",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "35.168.26.206",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "85.217.140.46",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "79.124.49.146",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "143.42.188.111",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "104.237.132.63",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "45.79.175.85",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "194.195.208.25",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "45.56.72.13",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "192.155.84.147",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "45.56.100.206",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "139.144.135.236",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "60.173.161.143",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "223.94.45.50",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "85.217.140.12",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "85.217.140.37",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "92.154.95.236",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "113.160.142.10",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "139.177.206.6",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "50.116.2.219",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "85.217.140.39",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "85.217.140.16",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "114.219.56.203",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "104.237.132.58",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "45.33.96.41",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "14.17.126.136",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "85.217.140.41",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "50.116.23.67",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "45.79.214.122",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "192.155.84.74",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "85.217.140.9",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "74.207.253.160",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "173.230.155.26",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "45.79.67.28",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "45.56.94.61",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "94.26.68.133",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "173.230.155.151",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "45.33.96.174",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "104.237.132.65",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "85.217.140.13",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "85.217.140.51",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "85.217.140.8",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "173.255.247.156",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "194.195.208.6",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "45.33.7.4",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "50.116.44.176",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "143.42.238.18",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "45.79.7.213",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "172.104.5.74",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "72.14.186.195",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "162.216.16.86",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "97.107.134.31",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "45.33.113.96",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "104.237.150.123",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "222.179.105.58",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "62.60.130.90",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "89.109.54.201",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "85.217.140.54",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "194.195.208.213",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "96.126.106.177",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "194.195.208.70",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "161.117.129.100",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "161.117.138.100",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "47.102.213.58",
+     "family": ""
+    }
+   ]
+  },
+  "tor_exit": {
+   "name": "Tor bulk exit nodes",
+   "url": "https://check.torproject.org/torbulkexitlist",
+   "ok": true,
+   "fetched": "2026-12-12T17:04Z",
+   "count": 1344,
+   "families": {
+    "tor exit": 1344
+   },
+   "items": [
+    {
+     "type": "ip",
+     "value": "171.25.193.25",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "80.67.167.81",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "109.70.100.4",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "192.42.116.99",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "192.42.116.44",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "87.118.116.103",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "192.42.116.12",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "109.70.100.1",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "179.43.182.232",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "109.70.100.2",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "195.176.3.23",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "109.70.100.6",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "192.42.116.42",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "192.42.116.92",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "192.42.116.14",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "109.70.100.11",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "109.70.100.7",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "192.42.116.50",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "192.42.116.43",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "192.42.116.95",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "192.42.116.94",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "190.120.229.98",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "192.42.116.46",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "192.42.116.15",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "87.118.122.51",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "192.42.116.93",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "171.25.193.79",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "192.42.116.48",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "195.176.3.24",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "192.42.116.51",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "109.70.100.12",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "194.15.112.133",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "192.42.116.49",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "192.42.116.102",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "192.42.116.13",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "91.208.75.4",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "162.251.5.152",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "192.42.116.47",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "109.70.100.5",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "192.42.116.45",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "109.70.100.13",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "66.146.193.33",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "139.99.172.11",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "192.42.116.97",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "109.70.100.3",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "192.42.116.98",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "190.211.254.97",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "192.42.116.100",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "212.73.134.204",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "171.25.193.234",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "192.42.116.16",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "192.42.116.101",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "185.181.61.203",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "138.59.18.110",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "192.42.116.17",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "192.42.116.52",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "179.43.182.58",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "195.88.74.206",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "109.70.100.10",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "94.230.208.147",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "94.230.208.148",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "95.128.43.164",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "171.25.193.20",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "102.130.113.9",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "185.227.134.106",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "91.208.75.178",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "185.246.188.74",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "192.42.116.96",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "91.208.75.153",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "87.118.116.90",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "185.129.62.62",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "87.118.122.30",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "171.25.193.77",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "81.16.33.42",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "216.73.159.101",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "160.119.249.240",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "171.25.193.80",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "103.109.101.105",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "46.232.251.191",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "185.56.171.94",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "91.208.75.239",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "193.105.134.150",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "204.85.191.7",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "91.208.75.156",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "185.154.110.142",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "91.206.26.26",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "162.216.18.62",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "185.82.219.109",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "185.130.47.58",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "109.169.33.163",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "5.2.67.226",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "198.58.107.53",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "45.66.35.21",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "45.66.35.20",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "198.96.155.3",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "185.129.62.63",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "5.255.117.56",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "179.43.159.78",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "81.17.28.95",
+     "family": "tor exit"
+    },
+    {
+     "type": "ip",
+     "value": "91.92.109.43",
+     "family": "tor exit"
+    }
+   ]
+  },
+  "phishdb": {
+   "name": "Phishing.Database active domains",
+   "url": "https://raw.githubusercontent.com/mitchellkrogza/Phishing.Database/master/phishing-domains-ACTIVE.txt",
+   "ok": true,
+   "fetched": "2026-12-12T17:04Z",
+   "count": 393248,
+   "families": {
+    "phishing": 393248
+   },
+   "items": [
+    {
+     "type": "domain",
+     "value": "00000000000000000000000000000000000000000.xyz",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "00000000000000000000000000000000000000dfjjjhv.000webhostapp.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0000000000000000000000000.findyourjacket.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "00000000000000000000000056000005-102299.weeblysite.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000000000000000000gg.000webhostapp.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "00000000000000000update.emy.ba",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000000000000000ooooo.000webhostapp.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000-00-000-000000.pages.dev",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0000000000c0.x9xcax2a.workers.dev",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000000000a0uutlook.weebly.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "00000000920.us-south.cf.appdomain.cloud",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0000000095.godaddysites.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "00000002.c1.biz",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0000000666666.000webhostapp.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0000000o.weebly.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0000000wer.000webhostapp.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000000541840000.co.vu",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0000006738.vercel.app",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000000788-66666666.000webhostapp.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "00000078uu7u8790090900.000webhostapp.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000000login.weebly.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000001010010104106.cloud",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000002456171.ml",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000002456180.ml",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000003.000000000013.repl.co",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0000091193.xyz",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "00000--bancogeneral3.repl.co",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "00000f.nuevaconfirma.repl.co",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "00000microsof.tonohost.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "00000wefv.000webhostapp.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "00001062.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000012151000.co.vu",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000012223.weebly.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "00001-888887766.weebly.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0000-1t8.pages.dev",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000025123.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "00003.godaddysites.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0000666688887777.000webhostapp.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000066.godaddysites.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000083.godaddysites.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "00008.godaddysites.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0000bbffxzzzz900.000webhostapp.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0000.com.my",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0.0.0.0forum.cryptonight.net",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0000guatec.davieelchirinos.repl.co",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0000h00003.byethost7.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0000.hopto.org",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0.0.0.0mailgate.cryptonight.net",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0000mscautorizationclientid.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0.0.0.0ns10.cryptonight.net",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0000qwew341432edxzt.000webhostapp.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0.0.0.0ssl.cryptonight.net",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0000wa0outlook.weebly.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "00010xsea34dsd.co.vu",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000111.pages.net.br",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "00012sbcglobal.weebly.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000133210.000webhostapp.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0001.353527440.workers.dev",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000193.azurewebsites.net",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0001home.webflow.io",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0001qwis.webflow.io",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000220.000webhostapp.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000247aa8f117a13af2094b691ab1b3e.serveo.net",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0002-i-nastolatek-to-przegrales-zycie-i-to-z-kretesem.fun",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "00030ae9.qepfmq.shop",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000343594567126312342754pgsbsnsswrng.000webhostapp.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0005tecnicoasistente.000webhostapp.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000667993.codepen.website",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000690750.deployed.codepen.website",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0006.mediafirew.xyz",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0006.uk",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000717-coinbase.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0007854.atwebpages.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0007933738373.myportfolio.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000-7yt65t564656ythygy.000webhostapp.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000811893962007154932393170597959432.hanefra7bikiemta.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000838774343.000webhostapp.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "00099881111.000webhostapp.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0009aak.pages.dev",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000.abreubueno91.repl.co",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000agreementmail.weebly.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0.0.0assets.cryptonight.net",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000cc-ed5446.pages.dev",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000ccee008762200ccceecc.pages.dev",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000chgojhd78jhvbwreuvk.webnode.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000codashoppfreee-771.duckdns.org",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0.0.0dbs.cryptonight.net",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000e-239f-23ea3-yah100-8ta1xb1rs33.netlify.app",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000f9e-48.myshopify.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000ficohs99onli22.125mb.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0.0.0fileserver.cryptonight.net",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000ind002.webflow.io",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000int-5403945int.xyz",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000itkw.lfd.myj.mybluehost.me",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000jbjdvvdhjvbdjvndvdv.s3.us-east-2.amazonaws.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000l34e.wcomhost.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000l.weebly.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000m8ih.wcomhost.com",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "0.0.0mail3.cryptonight.net",
+     "family": "phishing"
+    },
+    {
+     "type": "domain",
+     "value": "000mclogin.micloud-object-storage-xc-cos-static-web-hosting-qny.s3.us-east.cloud-object-storage.appdomain.cloud",
+     "family": "phishing"
+    }
+   ]
+  }
+ }
+}
