@@ -42,6 +42,7 @@
       ["markets.html", "Markets", "Volatility, yield curve and cross-asset panels", "stocks economy stress trade exports partners"]
     ] },
     { label: "Dossier", href: "dossier.html", kw: "dossier threat topic actor profile rundown context" },
+    { label: "Link graph", href: "graph.html", kw: "entities links relations network connections who named together" },
     { label: "Data Lab", href: "datalab.html", kw: "trends shifts overlays forecast predict correlation analysis statistics search" },
     { label: "Alerts", href: "alerts.html", badge: 1, kw: "surge burst watchlist notify" },
     { label: "System", items: [

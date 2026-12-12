@@ -11690,7 +11690,7 @@
       "status": "Developing",
       "severity": "High",
       "topic": "Industrial supply chain",
-      "updated": "2026-12-11",
+      "updated": "2026-12-12",
       "started": "2026-12-03",
       "takeaways": [
         "The legitimate DEUTZ Update Tool for SerDia diagnostic software delivered a credential-theft toolkit that Blackpoint calls ZZStealer. [1][3]",
@@ -11764,6 +11764,14 @@
           "s": [
             3
           ]
+        },
+        {
+          "d": "2026-12-11",
+          "t": "Roundup coverage",
+          "x": "A news summary repeats that DEUTZ placed the incident at a service provider; it adds no new technical detail. [8]",
+          "s": [
+            8
+          ]
         }
       ],
       "sections": [
@@ -11782,7 +11790,11 @@
             "The compromise is described as being on the distribution side, at a service provider of DEUTZ; how that provider was breached has not been published. [1]",
             "Because the updater is trusted and expected to write files, the delivery would not look like an ordinary download. [1][2]",
             "Field Effect observed the files being delivered again after antivirus had quarantined them. [2]",
-            "Blackpoint describes this as its second recent case of a trusted update mechanism being abused, after a Node.js backdoor it calls IkonRAT in an unnamed automotive-industry application; no link between the two operators is stated. [1][3]"
+            "Blackpoint describes this as its second recent case of a trusted update mechanism being abused, after a Node.js backdoor it calls IkonRAT in an unnamed automotive-industry application; no link between the two operators is stated. [1][3]",
+            "DEUTZ describes SerDia as the diagnostic tool used by its service technicians worldwide, with an integrated web service that updates engine control unit software and sends engine data back to DEUTZ's engine cloud; users install SerDia with the Update Tool. [6]",
+            "A third-party owner guide says the Update Tool sits in the Windows taskbar and checks for updates when the PC restarts, so a poisoned update would be pulled automatically at restart rather than needing a user to click a download. [7]",
+            "The same guide describes SerDia 4.0 as needing Windows 10 or 11, internet access, a DEUTZ interface (HS-Light or DeCom) and registration in the ZNV system, which links the software to licence records that the stealer was seeking. [1][7]",
+            "Argos view: that update-on-restart behaviour is Argos's inference from one non-vendor source; DEUTZ's own page does not describe the timing. [6][7]"
           ]
         },
         {
@@ -11792,7 +11804,9 @@
             "No count of affected computers, customers or countries has been published. [1][2]",
             "Targets of the collection include Chrome, Edge, Brave and Firefox logins, cookies, autofill and encryption keys; Windows Credential Manager and DPAPI material; PuTTY, WinSCP, FileZilla, mRemoteNG, RDP and VNC settings; AWS, Git and SSH credentials; VPN and wireless profiles; and certificates and private keys. [1]",
             "It also looks for DEUTZ update-tool configuration, SerDia licensing material and browser data matching the words serdia, znv and telematics. [1][3]",
-            "ZNV is the DEUTZ central user administration where SerDia licences are registered. [5]"
+            "ZNV is the DEUTZ central user administration where SerDia licences are registered. [5]",
+            "The vendor page says access is tiered; the owner guide describes a public level with a 12-month licence and dealer levels that add emissions service and calibration functions, which suggests the user base spans independent mechanics, dealers and fleet teams, though no source counts them. [7]",
+            "That guide also notes DEUTZ retired the older SerDia 2010 from 1 August 2023 and points users to SerDia 4.0, so the exposed population should be limited to SerDia 4.0 installations that run the Update Tool, but no source confirms which versions received the malicious files. [7]"
           ]
         },
         {
@@ -11846,7 +11860,9 @@
           "p": [
             "Field Effect's 4 December account said delivery was unconfirmed and that a software supply-chain compromise was still being investigated; Blackpoint's later account and DEUTZ's service-provider statement support delivery through the update channel. [1][2][4]",
             "Unknown: when distribution began, how many machines received the files, whether stolen credentials have been used and who is responsible. [1][2]",
-            "DEUTZ's own statement was not found on the SerDia page Argos opened, so its position here rests on Blackpoint's account (single source for the wording). [1][5]"
+            "DEUTZ's own statement was not found on the SerDia page Argos opened, so its position here rests on Blackpoint's account (single source for the wording). [1][5]",
+            "A news roundup (GazeWire, 11 December) says the DEUTZ incident has been remediated, but it states it is a synthesised report drawing on The Hacker News and gives no date or wording for DEUTZ's statement; Argos treats that as unconfirmed beyond Blackpoint's account that the source was disabled and the server taken offline. [1][3][8]",
+            "DEUTZ's SerDia page, as opened, carries no security or incident notice. [6]"
           ]
         },
         {
@@ -11969,7 +11985,8 @@
       "gaps": [
         "Number of affected systems and first distribution date unpublished. [1][2]",
         "No public DEUTZ advisory page was found. [5]",
-        "No actor attribution. [1][2]"
+        "No actor attribution. [1][2]",
+        "Which SerDia versions received the files is not published. [6][7]"
       ],
       "sources": [
         {
@@ -12011,6 +12028,30 @@
           "date": "2026",
           "url": "https://serdia.deutz.com/en/serdia40/",
           "type": "Vendor page"
+        },
+        {
+          "n": 6,
+          "title": "SerDia diagnostic tool for DEUTZ engines",
+          "pub": "DEUTZ AG",
+          "date": "2026",
+          "url": "https://serdia.deutz.com/en/",
+          "type": "Vendor page"
+        },
+        {
+          "n": 7,
+          "title": "Deutz SerDia and Deutz-Fahr Diagnostic Tools: What Owners Need to Know",
+          "pub": "Eco Tractor Tune",
+          "date": "2026",
+          "url": "https://ecotractortune.com/deutz-fahr-diagnostic-tools/",
+          "type": "Analysis"
+        },
+        {
+          "n": 8,
+          "title": "AI-Driven Malware and Supply-Chain Attacks Dominate Latest Threat Landscape",
+          "pub": "GazeWire",
+          "date": "11 Dec 2026",
+          "url": "https://gazewire.com/technology-innovation/cybersecurity/ai-driven-malware-and-supply-chain-attacks-dominate-latest-threat-landscape",
+          "type": "News"
         }
       ],
       "related": {
@@ -16363,7 +16404,7 @@
       "severity": "Medium",
       "topic": "Browsers",
       "started": "2026-12-08",
-      "updated": "2026-12-11",
+      "updated": "2026-12-12",
       "takeaways": [
         "Chrome 159 (8 December) carries 273 security fixes, six rated critical, all memory-safety bugs in graphics, audio or shape detection components. [1][3]",
         "Firefox 162 fixes 114 CVEs, 61 of them High; no source reports exploitation of either browser's December flaws. [4][5]",
@@ -16386,11 +16427,20 @@
       ],
       "timeline": [
         {
-          "d": "2026-12-01",
-          "t": "Chrome 158 security update",
-          "x": "229 fixes, 21 of them critical. [5]",
+          "d": "2026-11-17",
+          "t": "Chrome 158 stable",
+          "x": "204 fixes, 6 critical; Google reported no exploitation in the release notes. [11]",
           "s": [
-            5
+            11
+          ]
+        },
+        {
+          "d": "2026-12-01",
+          "t": "Chrome 158 update",
+          "x": "229 fixes, 21 critical, none reported exploited. [5][12]",
+          "s": [
+            5,
+            12
           ]
         },
         {
@@ -16410,6 +16460,15 @@
             2,
             3,
             4
+          ]
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Edge 159 and Brave",
+          "x": "Microsoft lists Edge Stable 159.0.4402.55 and Extended Stable 156.0.4314.140; Brave moves to Chromium 159. [10][13]",
+          "s": [
+            10,
+            13
           ]
         }
       ],
@@ -16441,7 +16500,14 @@
             "Firefox ESR 153.9 covers 103 CVEs and ESR 115.47 covers 38; counted once each, the three releases cover 126. [5]",
             "Many of the High items are use-after-free bugs and sandbox escapes, and several privilege escalation flaws were fixed. [4][5]",
             "OpenAI's security teams are credited with 26 of the Firefox bugs. [4][5]",
-            "Thunderbird 162 patches 121 vulnerabilities, with some fixes also in Thunderbird 153.9. [4]"
+            "Thunderbird 162 patches 121 vulnerabilities, with some fixes also in Thunderbird 153.9. [4]",
+            "Mozilla's own advisory for Firefox 162 (MFSA 2026-136, announced 8 December) lists 114 CVEs: none Critical, 61 High, 33 Moderate and 20 Low, which matches the press counts. [8]",
+            "Examples marked High include a privilege escalation through a use-after-free in the CanvasWebGL graphics component (CVE-2026-147061), a sandbox escape through incorrect boundary conditions in XPCOM (CVE-2026-147064) and a sandbox escape through a use-after-free in IPC (CVE-2026-147068). [8]",
+            "The advisory credits OpenAI Codex Security with 26 of the CVEs (22 under one handle and 4 under another) and Mozilla itself with 59; it does not mention Anthropic. [8]",
+            "The separate advisory for Firefox ESR 153.9 (MFSA 2026-138) covers 103 CVEs: 66 High, 25 Moderate and 12 Low, again with many sandbox escapes and use-after-free bugs and about 27 entries credited to OpenAI Codex Security. [9]",
+            "The ESR 153.9 advisory does not say whether any flaw is exploited. [9]",
+            "Mozilla published five advisories on 8 December: Firefox 162, ESR 153.9, ESR 115.47, Thunderbird 162 and Thunderbird 153.9. [7][8][9]",
+            "MS-ISAC rated the Mozilla release as able to allow arbitrary code execution, listed affected builds as Firefox below 162, ESR below 153.9 and ESR below 115.47, and stated there were no reports of exploitation. [7]"
           ]
         },
         {
@@ -16450,14 +16516,22 @@
             "Chrome builds before 159.0.8154.58 on Linux and Windows and before 159.0.8154.59 on Mac are listed as affected by CERT-FR. [2]",
             "Google gives the fixed desktop builds as 159.0.8154.58 for Linux and 159.0.8154.58 or .59 for Windows and Mac, rolling out over days or weeks. [1]",
             "Android Chrome 159.0.8154.58 was released the same day with the same fixes. [3]",
-            "The sources read do not state which build of Microsoft Edge or other Chromium-based browsers contains these fixes, so check each vendor separately. [1][3]"
+            "The sources read do not state which build of Microsoft Edge or other Chromium-based browsers contains these fixes, so check each vendor separately. [1][3]",
+            "Microsoft's Edge security notes list Edge Stable 159.0.4402.55 and Extended Stable 156.0.4314.140 on 10 December as carrying the latest Chromium security updates, with no exploited-in-the-wild note for December; the notes said CVE details would be added as available. [10]",
+            "PC-Welt reports that Edge 159.0.4402.55 is based on Chromium 159.0.8154.59, Opera One 142.0.6098.32 uses Chromium 159.0.8154.59, Brave moved to Chromium 159 on 10 December, and Vivaldi stays on the Extended Stable base (Chromium 156.0.8078.151) that Google still patches until Chromium 160 arrives in January 2027. [13]",
+            "The Edge and PC-Welt build mapping agree on the Chromium build; Argos could not open Brave's, Opera's or Vivaldi's own release notes, so those lines rest on one source. [10][13]",
+            "For Firefox, a trade-press guide advises checking each branch separately (162, ESR 153.9, ESR 115.47), since a device already on a newer security release in its branch need not be rolled back, and notes that a pushed update is not applied until restart. [14]"
           ]
         },
         {
           "h": "Scope and scale",
           "p": [
             "No source gives a count of unpatched installs. [1][4]",
-            "Argos view: in managed estates the lag is usually caused by browsers left running for days, virtual desktop images that are rebuilt rarely, kiosks and long-term support channels."
+            "Argos view: in managed estates the lag is usually caused by browsers left running for days, virtual desktop images that are rebuilt rarely, kiosks and long-term support channels.",
+            "Chrome has now had three large security releases in three weeks: Chrome 158 on 17 November with 204 fixes (6 critical, 62 high, 82 medium, 54 low), a Chrome 158 update on 1 December with 229 fixes (21 critical, 182 high, 21 medium, 5 low), and Chrome 159 on 8 December with 273. [1][11][12]",
+            "Google gave no sign of exploitation for the November or 1 December releases either. [11][12]",
+            "Per PC-Welt, Google found 175 of the 273 Chrome 159 bugs internally and external researchers reported 98; an Anthropic researcher is credited with 18, said to have been found with Claude, and OpenAI Codex Security with four, with $86,000 paid to external researchers so far. [13]",
+            "SecurityWeek says Anthropic and OpenAI researchers reported nearly 20 of the Chrome bugs, which is lower than the PC-Welt total of 22 for the two; the sources count differently or at different times. [4][13]"
           ]
         },
         {
@@ -16472,7 +16546,9 @@
           "h": "Detection and hunting",
           "p": [
             "Neither vendor publishes indicators for these releases in the material read. [1][5]",
-            "Argos view: the useful hunt is for version drift, listing endpoints still reporting builds below the fixed numbers, and for browser child processes starting shells or script hosts, which is unusual in normal use."
+            "Argos view: the useful hunt is for version drift, listing endpoints still reporting builds below the fixed numbers, and for browser child processes starting shells or script hosts, which is unusual in normal use.",
+            "MS-ISAC's generic guidance for the Firefox release is to run browsers without administrator rights, enable exploit-protection features, restrict risky web content, filter DNS and URLs, and use application allow-listing. [7]",
+            "Neither Mozilla advisory nor the Edge notes publish indicators of compromise. [8][9][10]"
           ]
         },
         {
@@ -16481,7 +16557,9 @@
             "On Windows and macOS, open Help then About Google Chrome and relaunch; Linux users update through the package manager. [3]",
             "Update Android devices through Google Play. [3]",
             "Move Firefox to 162 or the current ESR build and update Thunderbird. [4][5]",
-            "Argos view: set a forced relaunch deadline in browser policy, because a downloaded update protects nothing until the browser restarts. Updates also do nothing about malicious extensions, which Argos tracks in separate stories."
+            "Argos view: set a forced relaunch deadline in browser policy, because a downloaded update protects nothing until the browser restarts. Updates also do nothing about malicious extensions, which Argos tracks in separate stories.",
+            "Chrome Extended Stable (Windows and macOS) is on Chromium 156.0.8078.149 per PC-Welt, and Chrome 160 is expected in January; teams on Extended Stable should confirm their channel build rather than assume a major-version jump. [13]",
+            "For Edge on managed estates, confirm 159.0.4402.55 (Stable) or 156.0.4314.140 (Extended Stable) from Microsoft's notes. [10]"
           ]
         },
         {
@@ -16498,7 +16576,9 @@
             "SecurityOnline's table also scores a High GPU flaw (CVE-2026-148031) at 9.6 alongside the critical ones. [6]",
             "Ivanti wrote on release day that Google had not yet published CVE details; the release note now lists them. [1][5]",
             "Not known: whether any of the bugs can be chained into a sandbox escape, and when technical details will open.",
-            "The assessment would rise to High or Critical if Google marks any of these flaws as exploited or a working exploit is published."
+            "The assessment would rise to High or Critical if Google marks any of these flaws as exploited or a working exploit is published.",
+            "Two Chrome 158 releases are easy to confuse: eSecurityPlanet reports 204 fixes (6 critical) on 17 November, while a later report counts 229 fixes (21 critical) for the 1 December update. Both fit a first release and a follow-up, and Argos treats them as separate. [11][12]",
+            "Microsoft's page says CVE lists would follow for Edge's December builds and shows none yet, so which of Google's CVEs are confirmed fixed in Edge relies on Microsoft's statement that the build includes the latest Chromium security updates. [10]"
           ]
         },
         {
@@ -16576,8 +16656,9 @@
       ],
       "assets": "Managed desktops, virtual desktop images, kiosks and mobile devices running Chrome, Firefox or Thunderbird.",
       "gaps": [
-        "Edge and other Chromium browser fix builds were not checked.",
-        "Mozilla's own advisories were not opened; Firefox figures rely on Ivanti and SecurityWeek."
+        "Brave, Opera and Vivaldi fix builds rest on one press source (PC-Welt). [13]",
+        "Microsoft's Edge notes list no CVEs for the December builds yet. [10]",
+        "Bug details are restricted, so chaining into a sandbox escape cannot be assessed. [1]"
       ],
       "sources": [
         {
@@ -16627,10 +16708,107 @@
           "date": "9 Dec 2026",
           "url": "https://securityonline.info/chrome-159-security-update-cve-2026-147933/",
           "type": "News"
+        },
+        {
+          "n": 7,
+          "title": "Multiple Vulnerabilities in Mozilla Products Could Allow for Arbitrary Code Execution (MS-ISAC 2026-146)",
+          "pub": "MS-ISAC / CIS",
+          "date": "8 Dec 2026",
+          "url": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-mozilla-products-could-allow-for-arbitrary-code-execution_2026-146",
+          "type": "Government advisory"
+        },
+        {
+          "n": 8,
+          "title": "Mozilla Foundation Security Advisory 2026-136: Security Vulnerabilities fixed in Firefox 162",
+          "pub": "Mozilla",
+          "date": "8 Dec 2026",
+          "url": "https://www.mozilla.org/en-US/security/advisories/mfsa2026-136/",
+          "type": "Vendor advisory"
+        },
+        {
+          "n": 9,
+          "title": "Mozilla Foundation Security Advisory 2026-138: Security Vulnerabilities fixed in Firefox ESR 153.9",
+          "pub": "Mozilla",
+          "date": "8 Dec 2026",
+          "url": "https://www.mozilla.org/en-US/security/advisories/mfsa2026-138/",
+          "type": "Vendor advisory"
+        },
+        {
+          "n": 10,
+          "title": "Release notes for Microsoft Edge Security Updates",
+          "pub": "Microsoft",
+          "date": "10 Dec 2026",
+          "url": "https://learn.microsoft.com/DeployEdge/microsoft-edge-relnotes-security",
+          "type": "Vendor advisory"
+        },
+        {
+          "n": 11,
+          "title": "Chrome 158 Patches 204 Security Flaws, Including Six Critical Bugs",
+          "pub": "eSecurityPlanet",
+          "date": "19 Nov 2026",
+          "url": "https://www.esecurityplanet.com/threats/news-chrome-158-security-update-204-vulnerabilities/",
+          "type": "News"
+        },
+        {
+          "n": 12,
+          "title": "Chrome 158 minor update: 229 security fixes",
+          "pub": "helentech.jp",
+          "date": "2 Dec 2026",
+          "url": "https://helentech.jp/news-chrome-158-minor-update-229-security-fixes-94329/",
+          "type": "News"
+        },
+        {
+          "n": 13,
+          "title": "Google schliesst mit Upgrade auf Chrome 159 ueber 250 Browser-Luecken",
+          "pub": "PC-Welt",
+          "date": "9 Dec 2026",
+          "url": "https://www.pcwelt.de/article/3309239/google-schliest-mit-upgrade-auf-chrome-159-uber-250-browser-lucken.html",
+          "type": "News"
+        },
+        {
+          "n": 14,
+          "title": "Firefox 162 security update: which version should you install?",
+          "pub": "eSecurityPlanet",
+          "date": "9 Dec 2026",
+          "url": "https://www.esecurityplanet.com/ja/trends/news-firefox-162-december-security-update-esr-ja/",
+          "type": "News"
         }
       ],
       "related": {
         "q": "Chrome"
+      },
+      "table": {
+        "title": "Recent Chrome stable security releases",
+        "head": [
+          "Release",
+          "Date",
+          "Fixes",
+          "Critical",
+          "High"
+        ],
+        "rows": [
+          [
+            "Chrome 158",
+            "17 Nov 2026",
+            "204",
+            "6",
+            "62 [11]"
+          ],
+          [
+            "Chrome 158 update",
+            "1 Dec 2026",
+            "229",
+            "21",
+            "182 [12]"
+          ],
+          [
+            "Chrome 159",
+            "8 Dec 2026",
+            "273",
+            "6",
+            "100 [1]"
+          ]
+        ]
       }
     },
     {
@@ -33372,11 +33550,12 @@
       "status": "Developing",
       "severity": "High",
       "topic": "Fraud and public sector",
-      "updated": "2026-12-10",
+      "updated": "2026-12-12",
       "started": "2026-12-04",
       "takeaways": [
         "Attacks reported to have begun on 4 December hit the unemployment insurance systems of at least 17 US states, and at least seven took portals offline. [1][2][3]",
         "The Labor Department's Office of Inspector General says it is investigating with a \"whole-of-government response\". [4]",
+        "A Labor Department spokesman says a criminal investigation is open; some states (Missouri, South Carolina, South Dakota) say service is restored, while others remained offline on 10 December. [6][7]",
         "An unnamed state official reported spikes in claims filed in dead people's names and unusual changes to claimants' email and bank details. [1][3]",
         "The AI element is reported, not demonstrated: no source names the tools, the technique or the attackers. [1][4]",
         "Banks should expect altered payout destinations and money-mule activity around benefit payments; that is an Argos judgement."
@@ -33403,12 +33582,28 @@
       ],
       "timeline": [
         {
+          "d": "2026-12-02",
+          "t": "New Jersey takes systems offline",
+          "x": "After unusual single sign-on activity, per StateScoop. [6]",
+          "s": [
+            6
+          ]
+        },
+        {
           "d": "2026-12-04",
           "t": "Attacks reported to begin",
           "x": "A Friday, according to the official quoted by AP. [1][3]",
           "s": [
             1,
             3
+          ]
+        },
+        {
+          "d": "2026-12-07",
+          "t": "Kansas detects suspicious activity",
+          "x": "It disabled public access to its UI benefits site the next day, 8 December. [8]",
+          "s": [
+            8
           ]
         },
         {
@@ -33436,6 +33631,14 @@
             3,
             4
           ]
+        },
+        {
+          "d": "2026-12-11",
+          "t": "Restorations and criminal investigation reported",
+          "x": "Bloomberg reports an open criminal investigation and that some states have recovered. [7]",
+          "s": [
+            7
+          ]
         }
       ],
       "sections": [
@@ -33445,7 +33648,10 @@
             "State unemployment insurance websites in at least 17 states were hit over about six days, according to an official who spoke to the Associated Press and to figures from a state and Labor Department call first reported by the Washington Post. [1][2]",
             "At least seven states took their sites down. [1][4]",
             "AP found sites offline on Wednesday evening in Kansas, Maryland, Missouri, New Jersey, Pennsylvania, South Carolina, South Dakota, Texas and Wisconsin, and said it was not clear that all nine outages were due to attacks. [1][4]",
-            "Argos view: these portals decide where money is paid. An attacker who changes the bank account on a claimant record does not need to break a bank."
+            "Argos view: these portals decide where money is paid. An attacker who changes the bank account on a claimant record does not need to break a bank.",
+            "StateScoop confirmed seven systems still offline on Thursday 10 December: Kansas, Missouri, New Jersey, Pennsylvania, Wisconsin, Texas and Maryland, several citing maintenance. [6][8]",
+            "The attacks also touched state payroll: Illinois and Iowa said payment-services vendor CGI took websites down to protect information, Arizona is re-running a payroll from two weeks earlier, and Wyoming's state payroll system had been down since Monday afternoon, per the AP. [9]",
+            "Utah's workforce department posted that payments may be delayed that week because of a system issue, though Bloomberg notes it was unclear whether every maintenance notice was related. [7]"
           ]
         },
         {
@@ -33455,7 +33661,12 @@
             "The official described spikes in claims from deceased people and unusual numbers of email and banking changes, with the activity varying by state. [1][3]",
             "No vendor flaw, CVE, malware or intrusion route has been named in the reporting Argos read. [1][4]",
             "AP's accounts call the attacks AI or AI-assisted, on an official's word and in AP's own framing; the specific tools are not identified. [1][4]",
-            "Argos reading: the symptoms fit automated account takeover and identity fraud more than an intrusion into state back-end systems. That is a hypothesis, not a finding, and it would be wrong if a state reports server compromise."
+            "Argos reading: the symptoms fit automated account takeover and identity fraud more than an intrusion into state back-end systems. That is a hypothesis, not a finding, and it would be wrong if a state reports server compromise.",
+            "Kansas says staff detected suspicious activity on Monday, disabled public access to its benefits site on Tuesday, sees no evidence of compromise and is investigating unusual patterns; it will reopen when certain there is no risk to claimants or employers. [8]",
+            "Missouri's labor department says monitoring tools flagged suspicious activity and an unauthorised access attempt, access was restricted late the previous week, and the system has since been restored; its CIO said Missouri is facing the same attacks as other states with no breach at that time. [6][7]",
+            "New Jersey told StateScoop it took UI, temporary disability, family leave and workers' compensation systems offline on 2 December after unusual activity on single sign-on servers; it says export of personal data was prevented but an investigation found information on 112 people compromised, and no bank account data was exposed. [6]",
+            "Argos view: New Jersey's 2 December date is earlier than the Friday 4 December start the AP source gives, so either New Jersey saw an earlier probe of the same activity or the attacks are not one campaign; no source resolves this. [1][6]",
+            "Bloomberg reports the FBI warned on Saturday that hackers are using AI tools to run intrusions with limited human involvement; that is a general warning and does not name these incidents. [7]"
           ]
         },
         {
@@ -33465,7 +33676,10 @@
             "It did not say whether the incident is tied to the account takeovers or whether a ransom was demanded. [3][5]",
             "Maryland Governor Wes Moore acknowledged outages in multiple states including his own and said the state was taking every precaution. [2][3]",
             "Wisconsin said it took its portal offline to protect claimant information and that claims are still being processed. [1][4]",
-            "Inspector General Anthony D'Esposito said federal and state agencies are working together to protect the programmes and hold those responsible to account. [4]"
+            "Inspector General Anthony D'Esposito said federal and state agencies are working together to protect the programmes and hold those responsible to account. [4]",
+            "Bloomberg and ABC News quote the Labor inspector general's statement that his office is aware of cybersecurity incidents at state workforce agencies, and a department spokesman confirmed an open criminal investigation. [7][8]",
+            "MS-ISAC told StateScoop it is engaging with affected states and expects such attacks to become more frequent and sophisticated as AI helps attackers find weaknesses, recommending prompt updates, fixes for known vulnerabilities and CIS Controls Implementation Group 1. [6]",
+            "Wisconsin's governor's office pointed to bad actors attempting to infiltrate its UI programme, per StateScoop's report of the Milwaukee Journal Sentinel. [6]"
           ]
         },
         {
@@ -33473,7 +33687,8 @@
           "p": [
             "No attacker is identified. [1][2]",
             "Haywood Talcove of LexisNexis Risk Solutions Government suggested the actors may be overseas; AP presents this as his view, and his firm sells fraud-prevention services to government. [1][4]",
-            "It is also not clear whether the incidents in different states are one campaign. [1]"
+            "It is also not clear whether the incidents in different states are one campaign. [1]",
+            "Jordan Burris of identity vendor Socure called the activity industrialised fraud and said Socure saw attempted-fraud spikes across public-sector clients since early December; his firm sells identity verification, so Argos treats it as an interested view. [6]"
           ]
         },
         {
@@ -33490,7 +33705,8 @@
           "p": [
             "Talcove advises agencies to block AI agents for now and flags state revenue departments as a concern. [1][4]",
             "Claimants in affected states are being told to use telephone lines while sites are down; Texas points users to its Tele-Center. [1][5]",
-            "Argos view: blocking automated agents does not undo bank details already changed, and taking a portal offline does not stop payments already scheduled to an attacker's account. Review scheduled payments separately. Claimants should change reused passwords and check payee details when portals return."
+            "Argos view: blocking automated agents does not undo bank details already changed, and taking a portal offline does not stop payments already scheduled to an attacker's account. Review scheduled payments separately. Claimants should change reused passwords and check payee details when portals return.",
+            "Michele Evermore of the National Employment Law Project told Bloomberg that disruption will probably affect next week's initial claims count, possibly making it artificially low until agencies catch up; the Labor Department said initial claims rose last week while the four-week average fell to its lowest level since the 1960s. [7]"
           ]
         },
         {
@@ -33505,14 +33721,18 @@
           "h": "Conflicting or uncertain points",
           "p": [
             "The count of states offline differs by method: seven that took systems down per the call figures, nine that AP found offline, and Forbes saw outage notices on six portals with Kansas unreachable. [1][2]",
-            "The 17-state figure traces to a Labor Department call and an unnamed official; Argos found no published official list. [1][2]"
+            "The 17-state figure traces to a Labor Department call and an unnamed official; Argos found no published official list. [1][2]",
+            "AP's account says it was not clear all nine outages were attacks, and Utah and others cited maintenance; only Maryland posted that it was responding to a cybersecurity incident on its own site, per StateScoop. [6][9]",
+            "Kansas says no evidence of compromise, while New Jersey reports 112 individuals' data compromised, so the data-loss picture differs by state. [6][8]",
+            "The AP texts carried by Yahoo and ABC7 are the same wire story, so they are one source for AP-attributed claims, not two. [4][9]"
           ]
         },
         {
           "h": "What is not known",
           "p": [
             "How access was obtained, whether data was stolen, how many fraudulent claims were filed or paid, which states make up the 17, and what AI tooling was involved. [1][4]",
-            "A technical advisory from federal agencies, or a state confirming a software exploit, would change this assessment."
+            "A technical advisory from federal agencies, or a state confirming a software exploit, would change this assessment.",
+            "Whether the CGI-related payroll outages in Illinois and Iowa are linked to the unemployment attacks is not stated. [9]"
           ]
         },
         {
@@ -33580,9 +33800,10 @@
       "iocs": [],
       "assets": "State benefit portals, claimant identities and bank details; receiving banks.",
       "gaps": [
-        "No technical advisory or indicators are public. [1][4]",
+        "No technical advisory or indicators are public. [1][4][6]",
         "AI involvement is not demonstrated. [1]",
-        "The Washington Post original could not be opened; its figures come through Forbes and The Next Web. [2][3]"
+        "The Washington Post original could not be opened; its figures come through Forbes and The Next Web. [2][3]",
+        "Whether New Jersey's earlier activity and the later wave are one campaign is not stated. [1][6]"
       ],
       "sources": [
         {
@@ -33624,10 +33845,87 @@
           "date": "8 Dec 2026",
           "url": "https://www.scworld.com/brief/texas-workforce-commission-systems-remain-offline-following-account-takeover-reports",
           "type": "News"
+        },
+        {
+          "n": 6,
+          "title": "At least 7 state unemployment systems remain offline after cyberattacks leveraged by AI",
+          "pub": "StateScoop",
+          "date": "10 Dec 2026",
+          "url": "https://statescoop.com/at-least-7-state-unemployment-systems-remain-offline-after-cyberattacks-leveraged-by-ai/",
+          "type": "News"
+        },
+        {
+          "n": 7,
+          "title": "US Unemployment Insurance Sites Hit by Cybersecurity Incidents",
+          "pub": "Claims Journal (Bloomberg)",
+          "date": "11 Dec 2026",
+          "url": "https://www.claimsjournal.com/news/national/2026/12/11/341772.htm",
+          "type": "News"
+        },
+        {
+          "n": 8,
+          "title": "Multiple state unemployment sites unavailable amid cybersecurity incidents",
+          "pub": "ABC News",
+          "date": "10 Dec 2026",
+          "url": "https://abcnews.com/US/multiple-state-unemployment-sites-unavailable-amid-cybersecurity-incidents/story?id=138813621",
+          "type": "News"
+        },
+        {
+          "n": 9,
+          "title": "Cyberattacks are affecting unemployment claims and government paychecks in multiple states",
+          "pub": "Associated Press via ABC7",
+          "date": "10 Dec 2026",
+          "url": "https://abc7.com/story/us-labor-department-says-investigating-ai-assisted-attacks-hit-state-unemployment-systems/20142431/",
+          "type": "News"
         }
       ],
       "related": {
         "q": "unemployment"
+      },
+      "table": {
+        "title": "Reported state status, 9 to 11 December",
+        "head": [
+          "State",
+          "Reported status",
+          "Source"
+        ],
+        "rows": [
+          [
+            "Maryland",
+            "BEACON offline in response to a cybersecurity incident",
+            "[6]"
+          ],
+          [
+            "Kansas",
+            "Public access disabled Tuesday after suspicious activity Monday; no evidence of compromise",
+            "[8]"
+          ],
+          [
+            "Missouri",
+            "Access restricted, since restored",
+            "[7]"
+          ],
+          [
+            "New Jersey",
+            "Systems offline after unusual single sign-on activity; 112 people's data compromised; adjudication system restored",
+            "[6]"
+          ],
+          [
+            "Texas",
+            "Emergency maintenance; payments continue",
+            "[6][9]"
+          ],
+          [
+            "Wisconsin",
+            "Portal taken offline pre-emptively; claims processing continues",
+            "[6][9]"
+          ],
+          [
+            "Utah",
+            "Payments may be delayed this week",
+            "[7]"
+          ]
+        ]
       }
     },
     {

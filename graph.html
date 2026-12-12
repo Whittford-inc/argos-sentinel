@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Argos Sentinel · Link graph</title><meta name="claude:search" content="Link graph: who and what is named together in the news, with source articles."><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#F2F2F7" media="(max-width:0px) and (min-width:1px)"><meta name="theme-color" content="#000000" media="(min-width:0px)"><link rel="stylesheet" href="apple.css"><script>const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();matchMedia("(min-width:0px)").addEventListener("change",()=>location.reload())</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230A0A0F%22/%3E%3Cpath%20d%3D%22M3%2016C7%2010%2011%208%2016%208s9%202%2013%208c-4%206-8%208-13%208S7%2022%203%2016Z%22%20fill%3D%22none%22%20stroke%3D%22%23F5F7FA%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%225%22%20fill%3D%22%230A84FF%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222%22%20fill%3D%22%230A0A0F%22/%3E%3C/svg%3E"><style>
+h2.sec{font:700 22px var(--font);letter-spacing:-.02em;margin:28px 0 8px}
+section[hidden],#empty[hidden]{display:none}
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.kv b{font:700 30px/1.1 var(--font);letter-spacing:-.03em}
+.up2{color:var(--red)}.dn2{color:var(--green)}.fl{color:var(--label2)}
+.spark{width:100%;height:34px;display:block;margin-top:6px}
+.pr{height:6px;border-radius:3px;background:var(--fill);margin:8px 0 2px;position:relative}.pr i{position:absolute;top:-2px;width:10px;height:10px;border-radius:50%;background:var(--tint);margin-left:-5px}
+.gauge{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--green),var(--yellow),var(--orange),var(--red));position:relative;margin:14px 0 8px}.gauge i{position:absolute;top:-5px;width:6px;height:24px;border-radius:3px;background:var(--label);margin-left:-3px}
+.lv{font:700 34px var(--font);letter-spacing:-.03em}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 12px;border-radius:99px;background:var(--fill);color:var(--label);font:500 14px var(--font);cursor:pointer;border:0}.chip[aria-pressed=true]{background:var(--tint);color:#fff}
+#ct td,#ct th,#st td,#st th{white-space:nowrap}#ct td.n,#st td.n{white-space:normal;min-width:180px}
+#ct svg{width:110px;height:26px;display:block}
+.ev a{color:var(--label);text-decoration:none;font-weight:500}.ev a:hover{text-decoration:underline}
+</style>
+</head><body>
+<header><a class="brand" href="index.html" aria-label="Argos Sentinel home"><b><span>Arg<svg class="eyeo" viewBox="0 5 32 22" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="16" r="5.8" fill="var(--tint)"/><circle cx="16" cy="16" r="2.3" fill="var(--bg)"/></svg>s</span><em>Sentinel</em></b></a><div class="anav" id="anav"><a class="t" href="index.html">Home</a><a class="t" href="globe.html">Map</a><a class="t" href="news.html">News</a><a class="t" href="alerts.html">Alerts</a><a class="t" href="status.html" aria-current="page">Status</a></div></header><script src="argos_nav.js"></script>
+<main>
+<h1 style="margin:8px 0">Link graph</h1>
+<p class="m">Who and what is named together in the news. Pick an entity to see the others named in the same articles, when they appeared and where, with the source articles for each link. Links come from a machine labeler (about 77% accurate on topics), so they show co-mentions, not verified relationships. Sports and entertainment stories are left out. Entity data from the <a href="https://www.gdeltproject.org/">GDELT Project</a> news index.</p>
+<div class="ctl"><input type="search" id="gq" list="gl" placeholder="Search an entity, e.g. NATO, OpenAI, Pentagon" autocomplete="off" aria-label="Search an entity"><datalist id="gl"></datalist></div>
+<div id="gtop" class="hits" aria-label="Most mentioned"></div>
+<div id="gout"><p class="m" id="gmsg">Loading the graph…</p></div>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},E=[],byName={};
+function h(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function spark(m){var k=Object.keys(m).filter(function(x){return x}).sort();if(k.length<2)return"";var v=k.map(function(x){return m[x]}),mx=Math.max.apply(null,v),w=300,hh=40;
+ var pts=v.map(function(y,i){return(i*w/(v.length-1)).toFixed(1)+","+(hh-2-(y/mx)*(hh-6)).toFixed(1)}).join(" ");
+ return'<svg viewBox="0 0 '+w+' '+hh+'" class="spark" role="img" aria-label="Mentions by month"><polyline fill="none" stroke="currentColor" stroke-width="2" points="'+pts+'"/></svg><p class="m">'+k[0]+' to '+k[k.length-1]+', peak '+mx+' a month</p>'}
+function safeUrl(u){return"https://"+String(u).replace(/^https?:\/\//,"").replace(/"/g,"%22")}
+function show(name){
+ var r=byName[name];if(!r)return;$("gq").value=name;try{history.replaceState(null,"","#e="+encodeURIComponent(name))}catch(e){}
+ $("gout").innerHTML='<p class="m">Loading '+h(name)+'…</p>';
+ fetch("graph/nb/"+r[6]+".json").then(function(x){return x.json()}).then(function(d){
+  var c=Object.keys(d.countries).map(function(k){return h(k)+" "+d.countries[k]}).join(" · "),t=Object.keys(d.topics).map(function(k){return h(k.replace(/_/g," "))+" "+d.topics[k]}).join(" · ");
+  var L=d.links.map(function(l){var ok=byName[l[0]];return'<div class="sx-row"><b>'+(ok?'<a href="#e='+encodeURIComponent(l[0])+'" data-e="'+h(l[0])+'">'+h(l[0])+'</a>':h(l[0]))+'</b> <span class="m">named together in '+l[1]+' article'+(l[1]==1?"":"s")+'</span><br>'+l[2].map(function(a){return'<span class="m">'+h(a[0])+'</span> <a href="'+h(safeUrl(a[2]))+'" target="_blank" rel="noopener noreferrer">'+h(a[1]||a[2])+'</a>'}).join('<br>')+'</div>'}).join("");
+  $("gout").innerHTML='<div class="card sx-card"><h2 class="sec" style="margin-top:0">'+h(d.name)+'</h2><div class="kv"><span>Articles naming it</span><b>'+d.n+'</b></div>'+spark(d.months)+'<p class="m">Countries (source country of the article): '+c+'</p><p class="m">Topics: '+t+'</p></div><h2 class="sec">Most often named alongside</h2>'+(L||'<p class="m">No repeat links yet.</p>')+'<p class="m">Machine-labelled, unverified. Each link lists up to three source articles.</p>';
+ }).catch(function(){$("gout").innerHTML='<p class="m">Could not load this entity.</p>'});
+}
+fetch("graph/entities.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+ E=j;j.forEach(function(r){byName[r[0]]=r});
+ $("gl").innerHTML=j.slice(0,2000).map(function(r){return'<option value="'+h(r[0])+'">'}).join("");
+ $("gtop").innerHTML=j.slice(0,16).map(function(r){return'<button class="chip" data-e="'+h(r[0])+'">'+h(r[0])+'</button>'}).join("");
+ var m=/#e=([^&]+)/.exec(location.hash);if(m)show(decodeURIComponent(m[1]));else $("gout").innerHTML='<p class="m">'+j.length+' entities. Pick one above or type a name.</p>';
+}).catch(function(){$("gmsg").textContent="The link graph data is not published on this site yet. It is built locally from the labelled articles and will appear here once published."});
+document.addEventListener("click",function(e){var a=e.target.closest("[data-e]");if(a){e.preventDefault();show(a.getAttribute("data-e"))}});
+$("gq").addEventListener("change",function(){show(this.value)});
+$("gq").addEventListener("keydown",function(e){if(e.key==="Enter")show(this.value)});
+})();
+</script>
+</body></html>
