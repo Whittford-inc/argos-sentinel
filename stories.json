@@ -1,6 +1,509 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "stories": [
+    {
+      "id": "vite-dev-server-rce-140097-2026-12",
+      "title": "Vite CVE-2026-140097: exposed dev servers are being used to run code and drop a Havoc implant, a month after the fix",
+      "status": "Developing",
+      "severity": "High",
+      "topic": "Software supply chain / developer tooling",
+      "started": "2026-11-09",
+      "updated": "2026-12-12",
+      "takeaways": [
+        "Vite's own advisory, published 10 Nov, says a remote attacker with no login can read files and run code on a Vite development server that is exposed to a network with --host or server.host (CVSS v4 9.1); production builds and localhost-only servers are not covered. [1][4][6]",
+        "Palo Alto Networks Unit 42 reported on 10 Dec that it had seen exploitation of public-facing Vite dev servers that ended in a Rust loader (cellbudget.exe) and a customised Havoc Demon implant; CISA added the flaw to KEV on 11 Dec with a 14 Dec federal deadline. [2][3]",
+        "Fixes exist for every supported line (6.4.6, 7.3.8, 8.1.7, 8.2.5, 8.3.7, vite-plus 1.5.1), but upgrading does not show whether a server was already reached, so secrets the server could read should be treated as exposed. [1][8][10]",
+        "No actor is named and no victim count is published; the Unit 42 file has no mitigation section, and several relays disagree on small details. [2][10][11]"
+      ],
+      "frameworks": [
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1190",
+          "label": "Exploit Public-Facing Application",
+          "note": "Argos mapping: crafted requests to an exposed Vite dev server."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1105",
+          "label": "Ingress Tool Transfer",
+          "note": "Argos mapping: curl, PowerShell and certutil used to fetch the loader. [2]"
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1027",
+          "label": "Obfuscated Files or Information",
+          "note": "Argos mapping: shellcode hidden in an embedded data table and decrypted in memory. [2][7]"
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1055.012",
+          "label": "Process Hollowing",
+          "note": "Argos mapping: Unit 42 saw preparation for hollowing into dllhost.exe. [2][8]"
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1071.001",
+          "label": "Application Layer Protocol: Web",
+          "note": "Argos mapping: HTTPS beacons shaped like Kubernetes API calls. [2][8]"
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1552.001",
+          "label": "Credentials In Files",
+          "note": "Argos mapping: the flaw reads files, and dev servers often sit beside environment files; no victim data theft is reported."
+        }
+      ],
+      "timeline": [
+        {
+          "d": "2026-11-09",
+          "t": "Fixed Vite releases ship",
+          "x": "The 8.3.7 release page lists a Rolldown bump and no security note; the advisory follows a day later. [14][8]",
+          "s": [
+            14,
+            8
+          ]
+        },
+        {
+          "d": "2026-11-10",
+          "t": "Vite publishes advisory GHSA-p4f5-76q4-ffq7",
+          "x": "Rated Critical, CVSS v4 9.1, CWE-116; it says it was submitted with AI assistance and credits four reporters. [1]",
+          "s": [
+            1
+          ]
+        },
+        {
+          "d": "2026-11-30",
+          "t": "CVE record and NVD entry published",
+          "x": "Wiz and Ostorlab give this date; the advisory was updated the same day per a third-party read. [4][5][6]",
+          "s": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "d": "2026-12-01",
+          "t": "VulnCheck lists the CVE; KISA issues a notice; Ostorlab says no exploitation known",
+          "x": "The VulnCheck listing is single-source (relayed by HOL and WindowsForum, not opened at VulnCheck). Ostorlab's write-up of the same day says no exploitation was known and it was not in CISA KEV. [4][6][8][9]",
+          "s": [
+            4,
+            6,
+            8,
+            9
+          ]
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Unit 42 reports in-the-wild exploitation",
+          "x": "A file in Palo Alto Networks' public timely-threat-intel repository describes exploitation of public-facing Vite dev servers and a Rust loader delivered through LOLBins. [2]",
+          "s": [
+            2
+          ]
+        },
+        {
+          "d": "2026-12-11",
+          "t": "CISA adds the flaw to KEV",
+          "x": "Due date 14 Dec, forensic triage marked yes, ransomware use unknown. [3]",
+          "s": [
+            3
+          ]
+        },
+        {
+          "d": "2026-12-12",
+          "t": "Argos writes this story",
+          "x": "Compiled from the primary advisory, Unit 42's file, the CISA catalog entry and relays; the CISA alert page itself could not be opened. [1][2][3]",
+          "s": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "h": "What happened and why it matters",
+          "p": [
+            "CVE-2026-140097 is a code-injection flaw in the development server of Vite, a widely used JavaScript front-end build tool. Vite's advisory says a remote attacker with no account can make the server read files outside its allowed paths and run code in its Node.js process, but only if the dev server has been exposed to a network with --host or the server.host option. [1][4]",
+            "Unit 42 says attackers are already doing this: it saw exploitation of public-facing Vite dev servers that led to a Rust loader named cellbudget.exe, and CISA lists the flaw as exploited. [2][3]",
+            "Argos view: this is a narrower target than a production web server, because the default binding is localhost and the flaw is in the dev server only. [1][6] It matters because dev servers run on developer laptops, containers, cloud workspaces and CI machines that often hold source code, tokens and environment files, and they are rarely inventoried like production assets."
+          ]
+        },
+        {
+          "h": "Background and root cause",
+          "p": [
+            "Vite's resolver plugin builds two virtual modules, named __vite-browser-external and __vite-optional-peer-dep, and places the module identifier taken from the request URL into generated JavaScript without escaping it. [1][4]",
+            "Because Vite trusts module code, injected code can import any path, and the imported file is added to the server.fs allow list, so a later request can return a file that was meant to be blocked. [1][4]",
+            "Vite also evaluates source text to extract values for new Worker and import.meta.glob, which gives injected code a route to run on the server as the user who started it. The advisory says Vite's blocklist of globals such as require is not a security boundary and names globalThis.process.getBuiltinModule as a bypass. [1][4]",
+            "The weakness is classed CWE-116, improper encoding or escaping of output. [1][3] The fix, as Ostorlab describes it, passes the identifier through JSON.stringify so it is treated as string data; the same change covers the optimizer stub. [4]",
+            "Affected: Vite 4.0.0 to 6.4.5, 7.0.0 to 7.3.7, 8.0.0 to 8.1.6, 8.2.0 to 8.2.4 and 8.3.0 to 8.3.6, plus vite-plus up to 1.5.0. Fixed in 6.4.6, 7.3.8, 8.1.7, 8.2.5, 8.3.7 and vite-plus 1.5.1. [1][6] On Vite 8 the vulnerable code sits in the Rolldown binary, and the advisory ties 8.2.5 and 8.3.7 to Rolldown 1.2.17 and 8.1.7 to Rolldown 1.1.7; one relay notes the 8.3.7 release record mentions Rolldown 1.2.18, so the pairing is not exact. [1][6][14]",
+            "Vite 4 and 5 are in the affected range but have no fix on their own line, so those projects must move to a patched 6.x or later. [1][9]"
+          ]
+        },
+        {
+          "h": "Scope and scale",
+          "p": [
+            "No source Argos opened gives a count of exposed Vite dev servers, a victim name, a sector or a country. [2][10]",
+            "Unit 42's file describes public-facing dev servers and notes that attackers may also target reverse proxies in front of them. [2] Ostorlab adds that Vite binds to loopback by default, so exposure usually comes from --host, a server.host setting or a proxy. [4]",
+            "Debian's tracker lists only an intent-to-package entry for node-vite and no fixed Debian version. [12]",
+            "Argos view: the exposed population is probably small compared with all Vite users but unevenly valuable, because the machines that run dev servers on public addresses are often cloud workspaces and shared build boxes. That is an inference, not a measured count."
+          ]
+        },
+        {
+          "h": "Attack chain, step by step",
+          "p": [
+            "1. Find a Vite dev server reachable over the network. (T1190, Argos mapping) [2][4]",
+            "2. Send unauthenticated GET requests to the virtual-module paths with code inside the identifier; read restricted files, then run OS commands through Node.js. [2][7]",
+            "3. Run discovery commands and test outbound access, then download cellbudget.exe from a staging server with curl, PowerShell or certutil. (T1105) [2][8]",
+            "4. The loader, a Rust 64-bit program presenting as a battery-management tool, hides encrypted shellcode in an embedded chemistry data table, derives keys and decrypts a second stage in memory. (T1027) [2][7][10]",
+            "5. The stage-2 payload is a customised Havoc Demon implant that beacons over HTTPS to a path shaped like Kubernetes pod traffic and prepares process hollowing into dllhost.exe. (T1071.001, T1055.012) [2][8]",
+            "6. A watchdog sends about one request a minute to check that the exploited server is still up. [2]",
+            "The staging host also held a kernel-driver dropper, obfuscated GodPotato privilege-escalation builds and PowerShell helpers. One relay stresses that their presence does not show they were used against victims. [2][10]"
+          ]
+        },
+        {
+          "h": "Actor and attribution",
+          "p": [
+            "No actor is named. One relay says Unit 42 has not attributed the activity to a known group and has not said how many organisations were affected. [10] The Unit 42 file itself, as Argos read it, names no group. [2]",
+            "CISA marks ransomware use as unknown. [3] Argos has no basis to say whether this is criminal access brokering, espionage or something else; Havoc is a public command-and-control framework, so its use does not point to one operator. [2]"
+          ]
+        },
+        {
+          "h": "Indicators, detection and hunting",
+          "p": [
+            "Unit 42 lists an exploit source address 185.189.160[.]75, a payload staging address 167.254.242[.]39 on port 80, the command host verify.windows-upgrade[.]app on port 443 with path /api/v1/pods, and SHA-256 hashes for the loader and the stage-2 shellcode. It also lists a JA3 (2800f914a7a4ba98aa9df62d316a460c) and JA4 (t12d201200_2b729b4bf6f3_e24568c0d440) fingerprint. [2][10]",
+            "For logs, Ostorlab suggests searching web or dev-server logs for requests containing __vite-browser-external or __vite-optional-peer-dep with encoded quotes, backticks, semicolons or newlines, and for successful /@fs/ requests to paths outside the project root. It says these are leads, not proof, and an empty log does not rule out an attempt. [4][8]",
+            "On hosts, Unit 42's chain implies unexpected child processes of node, curl.exe, PowerShell or certutil fetching cellbudget.exe, and dllhost.exe making outbound HTTPS connections. [2][8] The indicator list is single-publisher (Unit 42) with relays that repeat it, so treat it as one source's view."
+          ]
+        },
+        {
+          "h": "Mitigation, remediation and what the fix does not cover",
+          "p": [
+            "Upgrade to the fixed version for your line and restart the dev server; vite-plus needs 1.5.1. [1][4]",
+            "If you cannot upgrade, stop using --host or server.host, bind to loopback, and block the dev-server port (5173 by default) at the firewall. [4][9] Vite's advisory lists no workaround other than upgrading, so these steps reduce exposure but are not vendor-documented fixes. [1]",
+            "Upgrading does not reveal whether the server was reached. Rotate environment files, tokens and CI or shell secrets that the Node process could read, and look for unexpected processes, files and outbound connections on any machine that exposed a dev server. [8][9][10]",
+            "Argos view: because the flaw also allows file reads, a machine can have lost secrets with no process or file left behind."
+          ]
+        },
+        {
+          "h": "Business and regulatory impact",
+          "p": [
+            "CISA's catalog entry carries a 14 Dec due date under BOD 26-04 and marks forensic triage as required, which binds US federal civilian agencies, not private firms. [3][9]",
+            "Argos view for financial-services and critical-infrastructure readers: the exposure is in engineering environments, not customer-facing systems, so the likely harm is stolen source code, API keys and deployment credentials rather than direct service disruption. A leaked credential can still become a supply-chain or cloud-access incident, so firms with outsourced or contractor developers should ask those teams whether any dev server was shared over a network. No source reports a specific regulatory consequence."
+          ]
+        },
+        {
+          "h": "Where sources differ",
+          "p": [
+            "Exploitation: Ostorlab (1 Dec) says no exploitation was known; Unit 42 (10 Dec) and CISA (11 Dec) say it is exploited. The difference is timing, not disagreement. [2][3][4]",
+            "KEV timing and due date: WindowsForum's page gives no KEV due date; the catalog entry gives 14 Dec, and Argos follows the catalog entry. [3][9]",
+            "Severity: the advisory gives CVSS v4 9.1 and leaves v3 blank; Wiz and WindowsForum quote a v3.1 score of 8.1, attributing the latter to Red Hat. [1][5][6][9] Wiz says its page is AI-generated. [5]",
+            "EPSS: about 1.8% on Wiz and about 2.3% (30-day) on another relay; EPSS is a probability estimate, not evidence of exploitation. [5][7]",
+            "Hashes: relays disagree on how the driver dropper and the decrypted driver are labelled, so Argos lists only the loader and stage-2 hashes. [2][10]",
+            "Publication date: Wiz notes the fix merged on 9 Nov and the CVE page is dated 30 Nov without explaining the gap. [5]"
+          ]
+        },
+        {
+          "h": "Context: Vite dev servers have been scanned before",
+          "p": [
+            "Singapore's CSA reported on 17 Sep that F5 Labs had seen a mass scanning campaign against exposed Vite dev servers using a different flaw, CVE-2026-39364, which bypassed file-deny settings to read restricted files. [13] That is a separate bug, but it shows the exposed-dev-server population is already on attackers' lists."
+          ]
+        },
+        {
+          "h": "What is not known",
+          "p": [
+            "Argos has not found: how many servers were compromised, whether Linux or macOS hosts were hit (the published chain uses Windows tools), who is behind it, whether secrets were stolen and used, or why the CISA listing came ten days after VulnCheck's. [2][3][8]",
+            "Argos could not open CISA's alert page, so the KEV facts come from the catalog data Argos holds. [3] The Unit 42 file was read through a summarising fetcher, which could not reproduce it verbatim; hashes and addresses should be checked against the file. [2]",
+            "What would change this assessment: a named victim, evidence of mass scanning for the virtual-module paths, an exploit chain on non-Windows hosts, or a link to ransomware."
+          ]
+        },
+        {
+          "h": "Argos assessment and outlook",
+          "p": [
+            "Argos rates this High, not Critical: the flaw is exploited and unauthenticated, but it needs a non-default exposure and reaches development machines rather than production by itself. Confidence: high that exploitation is real (Unit 42 and CISA, two publishers), medium on scale, low on attribution.",
+            "Outlook, 7 to 30 days (Argos judgement): scanning for exposed dev servers is likely to continue because a public proof of concept exists and the fix is a short diff. [1][4] Expect more indicator sets from other vendors. The most useful new fact would be a victim report showing stolen secrets being used elsewhere. Status stays Developing."
+          ]
+        }
+      ],
+      "table": {
+        "title": "Fixed versions by release line",
+        "head": [
+          "Release line",
+          "Affected",
+          "Fixed in"
+        ],
+        "rows": [
+          [
+            "4.x to 6.x",
+            "4.0.0 to 6.4.5",
+            "6.4.6 [1]"
+          ],
+          [
+            "7.x",
+            "7.0.0 to 7.3.7",
+            "7.3.8 [1]"
+          ],
+          [
+            "8.0 and 8.1",
+            "8.0.0 to 8.1.6",
+            "8.1.7 [1]"
+          ],
+          [
+            "8.2",
+            "8.2.0 to 8.2.4",
+            "8.2.5 [1]"
+          ],
+          [
+            "8.3",
+            "8.3.0 to 8.3.6",
+            "8.3.7 [1]"
+          ],
+          [
+            "vite-plus",
+            "up to 1.5.0",
+            "1.5.1 [1]"
+          ]
+        ]
+      },
+      "actions": [
+        {
+          "priority": "P1",
+          "a": "Find every Vite dev server bound beyond localhost (--host, server.host, containers, cloud workspaces, CI, proxies) and take it off untrusted networks",
+          "owner": "Platform engineering lead",
+          "when": "within 24 h",
+          "invest": "low",
+          "risk": "Exposed dev server",
+          "metric": "List of exposed dev servers is empty or documented",
+          "src": [
+            1,
+            4
+          ]
+        },
+        {
+          "priority": "P1",
+          "a": "Upgrade Vite to the fixed version for the line (6.4.6, 7.3.8, 8.1.7, 8.2.5, 8.3.7) or vite-plus 1.5.1, and restart; move Vite 4 and 5 projects to a patched release",
+          "owner": "Application engineering lead",
+          "when": "by 14 Dec",
+          "invest": "medium",
+          "risk": "Code execution on dev servers",
+          "metric": "Lockfiles show fixed versions",
+          "src": [
+            1,
+            9
+          ]
+        },
+        {
+          "priority": "P1",
+          "a": "Search network and endpoint telemetry for the Unit 42 indicators (addresses, domain, hashes, JA3/JA4) and for node spawning curl, PowerShell or certutil",
+          "owner": "SOC lead",
+          "when": "within 24 h",
+          "invest": "hours",
+          "risk": "Undetected compromise",
+          "metric": "Hunt recorded, hits escalated",
+          "src": [
+            2,
+            8
+          ]
+        },
+        {
+          "priority": "P2",
+          "a": "For any dev server that was exposed, rotate environment-file secrets, tokens and CI or shell credentials the Node process could read",
+          "owner": "Application security lead",
+          "when": "within 72 h",
+          "invest": "medium",
+          "risk": "Stolen secrets",
+          "metric": "Rotation log complete",
+          "src": [
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "priority": "P2",
+          "a": "Review dev-server request logs for the virtual-module prefixes with unusual characters and for /@fs/ reads outside the project root",
+          "owner": "SOC lead",
+          "when": "within 72 h",
+          "invest": "hours",
+          "risk": "Missed attempts",
+          "metric": "Log review recorded",
+          "src": [
+            4,
+            8
+          ]
+        }
+      ],
+      "iocs": [
+        {
+          "type": "ip",
+          "value": "185.189.160[.]75",
+          "confidence": "single publisher (Unit 42), relayed",
+          "source": "Unit 42 file; darkwebinformer relay [2][10]"
+        },
+        {
+          "type": "ip",
+          "value": "167.254.242[.]39",
+          "confidence": "single publisher (Unit 42), relayed",
+          "source": "Unit 42 file; darkwebinformer relay [2][10]"
+        },
+        {
+          "type": "domain",
+          "value": "verify.windows-upgrade[.]app",
+          "confidence": "single publisher (Unit 42), relayed",
+          "source": "Unit 42 file; HOL, darkwebinformer, ZeroHour relays [2][8][10][11]"
+        },
+        {
+          "type": "sha256",
+          "value": "ed8381e7d14b8df61dc73133c030d1cce3e51c867853f192792cf5f1518516f0",
+          "confidence": "single publisher (Unit 42), relayed",
+          "source": "cellbudget.exe loader [2][7][10]"
+        },
+        {
+          "type": "sha256",
+          "value": "896689365589de4b65c11ceb1519fcc47dea3618b26d60f8e9da062e9306a4f2",
+          "confidence": "single publisher (Unit 42), relayed",
+          "source": "Stage-2 Havoc shellcode [2][10]"
+        }
+      ],
+      "detections": [
+        {
+          "lang": "grep",
+          "title": "Vite virtual-module requests with injection-style characters (lead only; validate before use)",
+          "code": "grep -E '__vite-(browser-external|optional-peer-dep)' access.log | grep -Ei '%22|%27|%60|%3B|%0A|;'",
+          "src": [
+            4,
+            8
+          ]
+        }
+      ],
+      "families": [
+        "Havoc"
+      ],
+      "assets": "Developer laptops, containers, cloud workspaces and CI hosts that run a Vite dev server bound beyond localhost; the source code, environment files and tokens those hosts can read. [1][4][8]",
+      "gaps": [
+        "No victim count, sector or geography has been published. [2][10]",
+        "CISA's alert page could not be opened; KEV facts come from the catalog data in Argos's kev.json. [3]",
+        "The Unit 42 file was read through a summarising fetcher and not verbatim; check indicators against the original. [2]",
+        "VulnCheck's 1 Dec listing is single-source (relays only). [8][9]",
+        "No Linux or macOS exploitation chain has been published. [2]"
+      ],
+      "related": {
+        "q": "Vite"
+      },
+      "sources": [
+        {
+          "n": 1,
+          "title": "Remote code execution using __vite-browser-external virtual module (GHSA-p4f5-76q4-ffq7)",
+          "pub": "Vite (vitejs/vite)",
+          "date": "10 Nov 2026",
+          "url": "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+          "type": "Vendor advisory"
+        },
+        {
+          "n": 2,
+          "title": "2026-12-10 in-the-wild exploitation of CVE-2026-140097",
+          "pub": "Palo Alto Networks Unit 42",
+          "date": "10 Dec 2026",
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-10-in-the-wild-exploitation-of-CVE-2026-140097.txt",
+          "type": "Research"
+        },
+        {
+          "n": 3,
+          "title": "CISA Adds One Known Exploited Vulnerability to Catalog (CVE-2026-140097); KEV record read from kev.json",
+          "pub": "CISA",
+          "date": "11 Dec 2026",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog",
+          "type": "Government"
+        },
+        {
+          "n": 4,
+          "title": "Vite Dev Server RCE on Network-Exposed Hosts (CVE-2026-140097)",
+          "pub": "Ostorlab",
+          "date": "1 Dec 2026",
+          "url": "https://blog.ostorlab.co/vite-dev-server-rce-cve-2026-140097.html",
+          "type": "Research"
+        },
+        {
+          "n": 5,
+          "title": "CVE-2026-140097 vulnerability database entry (page says AI-generated)",
+          "pub": "Wiz",
+          "date": "Dec 2026",
+          "url": "https://www.wiz.io/vulnerability-database/cve/cve-2026-140097",
+          "type": "Vendor report"
+        },
+        {
+          "n": 6,
+          "title": "Vite CVE-2026-140097: Fixed Versions and Who Is Affected",
+          "pub": "braindetox.kr",
+          "date": "2 Dec 2026",
+          "url": "https://braindetox.kr/en/posts/vite_dev_server_rce_cve_2026_140097.html",
+          "type": "News"
+        },
+        {
+          "n": 7,
+          "title": "CVE-2026-140097: Vite RCE Actively Exploited, Patch Now",
+          "pub": "SecurityOnline",
+          "date": "Dec 2026",
+          "url": "https://securityonline.info/cve-2026-140097-vite-dev-server-rce-exploited/",
+          "type": "News"
+        },
+        {
+          "n": 8,
+          "title": "Attackers are running code on exposed Vite dev servers, and the patch does not clear a hit machine",
+          "pub": "HOL",
+          "date": "Dec 2026",
+          "url": "https://hol.org/blog/cve-2026-140097-vite-dev-server-rce",
+          "type": "Research"
+        },
+        {
+          "n": 9,
+          "title": "CVE-2026-140097: CISA Flags Exploited Vite Dev Server RCE; Patch Exposed Hosts",
+          "pub": "WindowsForum",
+          "date": "11 Dec 2026",
+          "url": "https://windowsforum.com/news/cve-2026-140097-cisa-flags-exploited-vite-dev-server-rce-patch-exposed-hosts.456528/",
+          "type": "News"
+        },
+        {
+          "n": 10,
+          "title": "Critical Vite Flaw Exploited to Deploy Havoc Malware",
+          "pub": "Dark Web Informer",
+          "date": "11 Dec 2026",
+          "url": "https://darkwebinformer.com/critical-vite-flaw-exploited-to-deploy-havoc-malware/",
+          "type": "News"
+        },
+        {
+          "n": 11,
+          "title": "CISA flags exploited Vite flaw used to deploy Havoc",
+          "pub": "ZeroHour",
+          "date": "11 Dec 2026",
+          "url": "https://zerohour.day/story/7f4594c14b407a95272c85617bc121173da50208",
+          "type": "News"
+        },
+        {
+          "n": 12,
+          "title": "CVE-2026-140097 tracker entry",
+          "pub": "Debian Security Tracker",
+          "date": "Dec 2026",
+          "url": "https://security-tracker.debian.org/tracker/CVE-2026-140097",
+          "type": "Vendor advisory"
+        },
+        {
+          "n": 13,
+          "title": "Active Exploitation of Vulnerability in Vite Development Servers (AL-2026-124)",
+          "pub": "Cyber Security Agency of Singapore",
+          "date": "17 Sep 2026",
+          "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-124/",
+          "type": "Government"
+        },
+        {
+          "n": 14,
+          "title": "Vite v8.3.7 release",
+          "pub": "Vite (GitHub)",
+          "date": "9 Nov 2026",
+          "url": "https://github.com/vitejs/vite/releases/tag/v8.3.7",
+          "type": "Vendor advisory"
+        }
+      ]
+    },
     {
       "id": "n-able-n-central-exploited-chains-2026-12",
       "title": "N-able N-central: root takeover of MSP management servers exploited since November, and a new hotfix closes nine more flaws with exploit code public",
@@ -3063,13 +3566,14 @@
       "severity": "Medium",
       "topic": "Operating systems",
       "started": "2026-12-03",
-      "updated": "2026-12-11",
+      "updated": "2026-12-12",
       "takeaways": [
         "The Xen Project published advisories XSA-544 to XSA-548 on 9 December; CERT-FR lists confidentiality, denial-of-service and privilege-escalation risks. [1]",
         "Several are in Linux paravirtual drivers, so Linux kernels in hosts or guests need patching, not only the hypervisor. [2][3][4][5]",
         "XSA-543, published on 3 December, may allow privilege escalation from an HVM or PVH guest on x86 and has no known mitigation. [7]",
         "No exploitation is reported in the pages opened. [1][2][6][7]",
-        "Argos: multi-tenant Xen operators should treat XSA-543 and XSA-544 as the priority pair."
+        "Argos: multi-tenant Xen operators should treat XSA-543 and XSA-544 as the priority pair.",
+        "XSA-542, published on 3 December alongside XSA-543, lets a guest crash an x86 host through VCVTPS2PH emulation (Xen 4.11 and later) and has no known mitigation. [8]"
       ],
       "frameworks": [
         {
@@ -3088,10 +3592,11 @@
       "timeline": [
         {
           "d": "2026-12-03",
-          "t": "XSA-543 published",
-          "x": "Grant unmapping checks for HVM and PVH guests. [7]",
+          "t": "XSA-542 and XSA-543 published",
+          "x": "XSA-542 covers a guest-triggered host crash through VCVTPS2PH emulation; XSA-543 covers grant unmapping checks for HVM and PVH guests. [7][8]",
           "s": [
-            7
+            7,
+            8
           ]
         },
         {
@@ -3108,6 +3613,14 @@
           "x": "Lists the five new advisories. [1]",
           "s": [
             1
+          ]
+        },
+        {
+          "d": "2026-12-12",
+          "t": "Argos deepens the story",
+          "x": "Added XSA-542, which the earlier version of this story did not cover. [8]",
+          "s": [
+            8
           ]
         }
       ],
@@ -3127,6 +3640,16 @@
             "The consequences listed are privilege escalation, host-wide denial of service or information leaks. [7]",
             "It affects Xen 4.0 and later on x86; Arm and 3.4 or older are not affected; no mitigation is known and a patch is provided. [7]",
             "It was found by an automated scan run by AMD. [7]"
+          ]
+        },
+        {
+          "h": "XSA-542: an emulated instruction that can crash the host (CVE-2026-142563)",
+          "p": [
+            "The same 3 December release as XSA-543 includes XSA-542: the emulation of the x86 instruction VCVTPS2PH lacks suitable exception handling, so Xen can hit an unhandled exception and crash. [8]",
+            "A malicious guest may be able to crash Xen and so deny service to the whole host. The advisory lists Xen 4.11 and later as affected, x86 only, Arm not affected, and Xen 4.10 and earlier not vulnerable. [8]",
+            "No mitigation is known. Patches are provided for xen-unstable, Xen 4.18.x to 4.22.x and Xen 4.17.x, and the advisory advises moving to the tip of the stable branch first because the patches may not apply cleanly to release tarballs. [8]",
+            "The advisory credits an automated scan run by AMD and has no embargo; it says the issue was also reported publicly. [8]",
+            "Argos view: the headline of this story names XSA-543 to 548, but XSA-542 belongs to the same round and carries the same host-wide denial-of-service risk from a single guest, so patch it with XSA-543."
           ]
         },
         {
@@ -3237,7 +3760,8 @@
       "assets": "Xen hosts, dom0 and driver-domain kernels, Linux guests, hosting providers built on Xen.",
       "gaps": [
         "No exploitation or indicators. [1]",
-        "Vendor product bulletins were not reviewed."
+        "Vendor product bulletins were not reviewed.",
+        "Vendor product bulletins (distributions, appliance makers) were still not reviewed on this run."
       ],
       "related": {
         "q": "Xen"
@@ -3297,6 +3821,14 @@
           "pub": "Xen.org security team",
           "date": "3 Dec 2026",
           "url": "https://seclists.org/oss-sec/2026/q4/1005",
+          "type": "Vendor advisory"
+        },
+        {
+          "n": 8,
+          "title": "Xen Security Advisory 542 v1 (CVE-2026-142563): x86: VCVTPS2PH used by a guest to crash Xen",
+          "pub": "Xen.org security team (via Openwall oss-security)",
+          "date": "3 Dec 2026",
+          "url": "https://openwall.com/lists/oss-security/2026/12/03/20",
           "type": "Vendor advisory"
         }
       ]
@@ -9518,7 +10050,8 @@
         "NRG Energy said in a 4 December filing that an unauthorised party obtained company data including some customer information. [1][2]",
         "The data appears to be mainly names, addresses and dates of birth of current and prospective customers, and power generation and customer service were not affected. [1][3]",
         "LockBit had listed the subsidiary Direct Energy on 30 November with a 15 December publication threat and no proof; no link to NRG's disclosure is confirmed. [3][4]",
-        "No victim count, intrusion date, entry route or attacker has been disclosed. [5]"
+        "No victim count, intrusion date, entry route or attacker has been disclosed. [5]",
+        "The 8-K is signed 4 December with 3 December as the report date, and sits beside a pending 4.9 GW gas-plant sale expected to close in the second quarter of 2027. [1]"
       ],
       "frameworks": [
         {
@@ -9530,6 +10063,14 @@
       ],
       "timeline": [
         {
+          "d": "2026-11-09",
+          "t": "NRG agrees a gas-plant sale",
+          "x": "NRG agreed to sell six gas generation assets of about 4.9 GW to an affiliate of LS Power Equity Advisors; the 8-K mentions this deal alongside the incident. [1]",
+          "s": [
+            1
+          ]
+        },
+        {
           "d": "2026-11-30",
           "t": "LockBit lists Direct Energy",
           "x": "Publication threatened for 15 December. [3][4]",
@@ -9539,9 +10080,18 @@
           ]
         },
         {
+          "d": "2026-12-01",
+          "t": "Breachsense logs the LockBit claim",
+          "x": "Breachsense records the Direct Energy claim with a discovery date of 1 December, a day after the date SecurityWeek gives. [3][8]",
+          "s": [
+            3,
+            8
+          ]
+        },
+        {
           "d": "2026-12-03",
-          "t": "Date of earliest event in the filing",
-          "x": "The 8-K report date. [1]",
+          "t": "Date of earliest event in the filing; antitrust wait ends",
+          "x": "The 8-K report date; the same filing says NRG received notice of early termination of the Hart-Scott-Rodino waiting period for the gas-plant sale that day. [1]",
           "s": [
             1
           ]
@@ -9549,10 +10099,19 @@
         {
           "d": "2026-12-04",
           "t": "NRG files Form 8-K",
-          "x": "Cybersecurity incident disclosed. [1]",
+          "x": "Cybersecurity incident disclosed under Item 8.01; signed and dated 4 December. [1][2][9]",
           "s": [
             1,
-            2
+            2,
+            9
+          ]
+        },
+        {
+          "d": "2026-12-09",
+          "t": "Follow-up reporting adds no new facts",
+          "x": "Daily Security Review repeats the filing's content and says no link between the listing and the disclosed intrusion is confirmed. [7]",
+          "s": [
+            7
           ]
         },
         {
@@ -9595,6 +10154,14 @@
           ]
         },
         {
+          "h": "Corporate context in the filing",
+          "p": [
+            "The same 8-K reports that on 9 November NRG agreed to sell six natural gas generation assets, about 4.9 GW, to an affiliate of LS Power Equity Advisors, that the Hart-Scott-Rodino waiting period ended early on 3 December, and that closing is expected in the second quarter of 2027 subject to other conditions including regulatory approvals. [1]",
+            "NRG lists additional findings about the incident, litigation, regulatory action, reputational harm and transaction delay among the risks that could make results differ from its statements. [1]",
+            "Argos view: the filing places the incident notice next to a pending asset sale, so a wider scope, a regulator's inquiry or class-action activity could matter to approvals and timing; no source says that is happening. [1]"
+          ]
+        },
+        {
           "h": "The LockBit listing",
           "p": [
             "On 30 November the LockBit ransomware group listed Direct Energy, an NRG subsidiary, on its leak site and threatened to publish stolen data on 15 December. [3][4]",
@@ -9602,6 +10169,23 @@
             "NRG's filing mentions neither ransomware nor Direct Energy, so it is unclear whether the two are connected. [1][3]",
             "BleepingComputer reported that no extortion group had claimed the incident when it published, which conflicts with the LockBit listing that SecurityWeek and Security Affairs describe. [2][3][4]",
             "Argos assessment on attribution: unconfirmed. Treat the listing as a claim until data or a company statement supports it."
+          ]
+        },
+        {
+          "h": "What the claim record does and does not show",
+          "p": [
+            "Breachsense, a threat-intelligence vendor, lists the Direct Energy claim as made by LockBit, with a discovery date of 1 December, a leak size of unknown and no stated deadline, and says the claim is the actor's and has not been verified. [8]",
+            "That date and the missing deadline differ from SecurityWeek, which gives 30 November for the listing and 15 December for threatened publication; the likely explanation is that Breachsense recorded the claim a day after it appeared, but no source says so (Argos view). [3][8]",
+            "Breachsense reports no data samples attached to the claim. [8]",
+            "Argos view: the listing is two sources deep (SecurityWeek and Security Affairs describe the leak-site entry; Breachsense independently logs it), so the existence of the claim is reasonably established, while its truth is not. [3][4][8]"
+          ]
+        },
+        {
+          "h": "Credential exposure data attached to the Direct Energy domain (single source)",
+          "p": [
+            "Breachsense's page also tallies logins for the Direct Energy domain seen elsewhere: 1,734 addresses at the domain in external breaches, 2,204 credentials for the domain itself, and 531 infostealer-log logins from 316 infected devices, the latest dated 5 December, as last checked on 6 December. [8]",
+            "Breachsense itself says these logins may belong to customers or staff and are not necessarily connected to the LockBit claim. [8]",
+            "Argos view: these counts describe a general level of credential exposure for the brand and are not evidence of how data was taken from NRG. They are, however, a reason for any energy retailer to enforce multi-factor authentication on staff and customer portals. This section rests on one vendor page and has not been confirmed elsewhere."
           ]
         },
         {
@@ -9617,7 +10201,17 @@
           "p": [
             "SecurityWeek notes that another Texas energy company, CenterPoint Energy, notified Texas authorities in October that personal information of more than 1 million people had been compromised. [3]",
             "No source links the two incidents. [3]",
-            "Argos view: two customer-data incidents do not make a campaign, but energy retailers hold identity data that is useful for utility-impersonation fraud."
+            "Argos view: two customer-data incidents do not make a campaign, but energy retailers hold identity data that is useful for utility-impersonation fraud.",
+            "All About Cookies lists ENGIE (October) and JERA (November) as other energy-sector data incidents this year; Argos has not opened those notices, so treat the list as a lead, not a finding. [9]"
+          ]
+        },
+        {
+          "h": "Conflicting and uncertain accounts",
+          "p": [
+            "BleepingComputer reported that no extortion group had publicly claimed the incident, while SecurityWeek and Security Affairs describe a LockBit listing for Direct Energy made days earlier; both can be right, because the listing names a subsidiary and carries no proof, and NRG's filing does not name the subsidiary. [1][2][3][4]",
+            "All About Cookies repeats the no-claim line and says the disclosure follows energy-sector breaches at ENGIE in October and JERA in November; that comparison is single-source here and was not checked against an original ENGIE or JERA notice. [9]",
+            "Daily Security Review says the filing came 'this week' without giving a date, whereas the filing itself is signed 4 December and lists 3 December as the report date. [1][7]",
+            "Argos view: the sources agree on every fact that originates in the filing and differ only on how they describe the LockBit claim, so the open question is the connection, not the disclosure."
           ]
         },
         {
@@ -9669,7 +10263,9 @@
       "gaps": [
         "No victim count or brands named. [6]",
         "Entry route and attacker not disclosed. [5]",
-        "LockBit claim has no supporting data. [3]"
+        "LockBit claim has no supporting data. [3]",
+        "Whether the LockBit listing and the filed incident are the same event is not established. [3][7]",
+        "No notification letters, regulator filings or counts had been published in the sources read. [1][9]"
       ],
       "sources": [
         {
@@ -9718,6 +10314,30 @@
           "pub": "Open Class Actions",
           "date": "7 Dec 2026",
           "url": "https://openclassactions.com/news/data-breaches/nrg-energy-data-breach-2026.php",
+          "type": "News"
+        },
+        {
+          "n": 7,
+          "title": "NRG Energy Discloses Customer Data Theft; LockBit Lists Direct Energy",
+          "pub": "Daily Security Review",
+          "date": "9 Dec 2026",
+          "url": "https://dailysecurityreview.com/ransomware/nrg-energy-discloses-customer-data-theft-lockbit-lists-direct-energy/",
+          "type": "News"
+        },
+        {
+          "n": 8,
+          "title": "Direct Energy data breach claim",
+          "pub": "Breachsense",
+          "date": "1 Dec 2026",
+          "url": "https://www.breachsense.com/breaches/direct-energy-data-breach/",
+          "type": "Threat-intelligence vendor listing"
+        },
+        {
+          "n": 9,
+          "title": "NRG Energy data breach",
+          "pub": "All About Cookies",
+          "date": "8 Dec 2026",
+          "url": "https://allaboutcookies.org/nrg-energy-data-breach",
           "type": "News"
         }
       ],
@@ -14488,7 +15108,7 @@
       "severity": "High",
       "topic": "Industrial control systems",
       "started": "2026-11-15",
-      "updated": "2026-12-11",
+      "updated": "2026-12-12",
       "takeaways": [
         "AGCO told the SEC it detected unauthorised access on 15 November to business and manufacturing systems at PTx, its precision agriculture technology business. [1]",
         "Some PTx facility operations were still unavailable at the time of the filing and order fulfilment was affected. [1][3]",
@@ -14552,6 +15172,15 @@
           "s": [
             5
           ]
+        },
+        {
+          "d": "2026-12-12",
+          "t": "Argos deepens the story",
+          "x": "Added a reading of the filing's dates and wording and The Record's account; no new facts on method, actor or data were found. [1][8]",
+          "s": [
+            1,
+            8
+          ]
         }
       ],
       "sections": [
@@ -14590,6 +15219,17 @@
             "AGCO declined to speculate about the attacker or the method. [2]",
             "No ransomware group had publicly claimed the attack at the time of the reports. [2][4]",
             "Argos view: shutting facilities and a material warning are consistent with a disruptive extortion intrusion, but that is inference and is not confirmed by AGCO or by any claim. The ATT&CK entries above are hunting hypotheses, not findings."
+          ]
+        },
+        {
+          "h": "What the filing says and leaves out",
+          "p": [
+            "The 8-K gives 15 November as the date AGCO detected the access and 6 December as the date of the earliest event reported, with the form dated 7 December. The filing as read does not say what happened on 6 December or when AGCO judged the incident material, so Argos reads the later date as a likely materiality decision, which is an inference. [1]",
+            "The filing says AGCO activated incident response and business continuity protocols, is investigating with outside advisers, has notified law enforcement and its insurance carriers, and believes it has contained the threat within PTx. [1][8]",
+            "It says the incident is reasonably likely to have a material impact on fourth-quarter and full-year 2026 results, expects to recover a meaningful part of the lost PTx revenue at an unknown time, and does not expect a material effect on long-term financial condition. It includes no financial statements. [1]",
+            "Its forward-looking risk list covers further system or data impairment, difficulty restoring PTx operations, unauthorised release of confidential or third-party data, litigation, effects on customer and supplier relationships, reputational harm and regulatory scrutiny. [1]",
+            "The Record adds that AGCO reported $2.3 billion in net sales in the latest quarter, which gives scale to the revenue at risk, but it says the article does not state when PTx will be restored, who is responsible, whether data was stolen, how the attack worked or the dollar size of the hit; AGCO did not answer its request for comment. [8]",
+            "The Record and BleepingComputer agree that no group had claimed the attack at the time they wrote, on 8 December. [2][8] A later claim, if one appears, would be new information."
           ]
         },
         {
@@ -14685,7 +15325,9 @@
       "assets": "PTx precision agriculture facilities, business and manufacturing systems; dealer and customer order pipeline.",
       "gaps": [
         "Method, actor and data impact undisclosed.",
-        "No indicators published."
+        "No indicators published.",
+        "The filing does not explain the gap between detection on 15 November and the 6 December event date. [1]",
+        "No claim, indicator or technical detail had appeared in sources opened on 12 December. [2][8]"
       ],
       "sources": [
         {
@@ -14743,6 +15385,14 @@
           "date": "May 2022",
           "url": "https://www.bankinfosecurity.com/black-basta-claims-responsibility-for-agco-attack-a-19146",
           "type": "News"
+        },
+        {
+          "n": 8,
+          "title": "Farm equipment giant AGCO reports business and manufacturing disruption after cyberattack",
+          "pub": "The Record from Recorded Future News",
+          "date": "8 Dec 2026",
+          "url": "https://therecord.media/agco-agriculture-company-ptx-hacked",
+          "type": "News"
         }
       ],
       "related": {
@@ -14762,7 +15412,9 @@
         "The highest scores, 8.7, are denial-of-service problems that need no login. [1][4]",
         "Other flaws let some authenticated users read or change data that roles or views were meant to protect, and one can return other users' authentication material. [1]",
         "Target 7.0.50, 8.0.40, 8.3.18 or 9.0.9. [2][3]",
-        "No source read reports exploitation or a public proof of concept for the December set. [4]"
+        "No source read reports exploitation or a public proof of concept for the December set. [4]",
+        "Sharded clusters on 7.0 and 8.0 are the ones exposed to the cluster-time flaw CVE-2026-147582; standalone servers and replica sets are not, according to one source. [6]",
+        "A December 2025 pre-login MongoDB flaw, CVE-2025-14847, was listed in CISA's KEV on 29 December 2025; that is a precedent for speed, not a sign these flaws are being used. [8][10]"
       ],
       "frameworks": [
         {
@@ -14780,11 +15432,35 @@
       ],
       "timeline": [
         {
+          "d": "2025-12-12",
+          "t": "MongoDB detects an earlier pre-login flaw",
+          "x": "MongoDB's security team detected the issue later tracked as CVE-2025-14847; Atlas was patched by 18 December and the CVE was published on 19 December per MongoDB. [8]",
+          "s": [
+            8
+          ]
+        },
+        {
+          "d": "2025-12-29",
+          "t": "Earlier MongoDB flaw reaches KEV",
+          "x": "The Canadian Cyber Centre says CISA added CVE-2025-14847 to its Known Exploited Vulnerabilities database on 29 December. [10]",
+          "s": [
+            10
+          ]
+        },
+        {
           "d": "2026-09-08",
           "t": "Earlier authorization flaw",
           "x": "MongoDB's record and fix for CVE-2026-82067, which can leave authorization off if the setting is mis-cased, are dated 8 September. [5]",
           "s": [
             5
+          ]
+        },
+        {
+          "d": "2026-09-15",
+          "t": "Singapore alert on the authorization flaw",
+          "x": "CSA rated CVE-2026-82067 at 8.1 and advised prompt updating. [7]",
+          "s": [
+            7
           ]
         },
         {
@@ -14831,6 +15507,17 @@
           ]
         },
         {
+          "h": "Closer look: the cluster-time flaw, CVE-2026-147582",
+          "p": [
+            "SecurityOnline's record says a missing authentication check in the sharding component lets an unauthenticated client with network access to a shard or config server set internal logical time values, making routed reads, writes and admin operations unavailable. [6]",
+            "It says recovery may require stopping and restarting all nodes together, and sometimes a manual repair, and that standalone servers and replica sets outside a sharded cluster are not affected. [6]",
+            "The page gives a CVSS 4.0 score of 8.7 and a CVSS 3.1 score of 7.5 with availability as the only impact, and lists the weakness as missing authentication for a critical function. [6]",
+            "It reports a 30-day EPSS of 0.50 percent and no confirmed exploitation; EPSS is a probability estimate, not evidence of whether anyone is attacking. [6]",
+            "The same page's title calls the flaw an auth bypass although its description and score describe only an availability impact; Argos follows the description, which matches MongoDB's own entry. [1][6]",
+            "Argos view: owners of sharded clusters on 7.0 and 8.0 should treat this as the first flaw to patch, because an outsider who can reach a shard port can take the cluster down and recovery means a coordinated restart; standalone and replica-set deployments are not exposed to this one."
+          ]
+        },
+        {
           "h": "Access-control and data exposure flaws",
           "p": [
             "CVE-2026-141618 (8.6) means connection-source restrictions on a role may not apply when the role arrives inside a client certificate; the holder of a trusted certificate naming such a role could use it from excluded network locations. [1][3]",
@@ -14858,6 +15545,16 @@
           ]
         },
         {
+          "h": "Precedent: the December 2025 pre-login flaw",
+          "p": [
+            "In December 2025 MongoDB fixed CVE-2025-14847, which the Canadian Cyber Centre describes as letting an unauthenticated remote attacker read uninitialised heap memory through mismatched length fields in zlib-compressed message headers, reachable before authentication. [9]",
+            "MongoDB says its security engineers detected the issue on 12 December, fixed it by 14 December, patched most of Atlas by 17 December and the rest by 18 December, and published the CVE on 19 December. [8]",
+            "The Cyber Centre said open-source reporting pointed to several public proofs of concept and exploitation, and later reported that CISA added the flaw to KEV on 29 December, ten days after MongoDB's stated publication date. [9][10]",
+            "The Cyber Centre's workaround while patching was to drop zlib from the configured compressors, restrict access to trusted addresses and avoid direct internet exposure. [9]",
+            "Argos view: this is the closest comparison for the current set, but it is not the same kind of bug. The 2025 flaw leaked memory, while the December 2026 pre-login entries are reported as crashes and cluster unavailability; the comparison shows how quickly an internet-reachable pre-login MongoDB flaw can be weaponised, not that these ones will be."
+          ]
+        },
+        {
           "h": "Attack chain and actor",
           "p": [
             "No attack has been observed and no actor is associated with these flaws. [4]",
@@ -14878,7 +15575,9 @@
             "Block public access to mongod and mongos ports and allow only trusted application hosts. [4]",
             "Review who holds cluster-monitoring and view-only roles. [4]",
             "Separately, check the exact spelling of the authorization setting: CVE-2026-82067, fixed in September in 7.0.41, 8.0.30 and 8.3.9, left authorization disabled when a self-managed server was started with a mis-cased value such as Enabled. [5]",
-            "Upgrading does not reveal whether authentication material was already read from diagnostic output; rotate it where untrusted accounts held diagnostic privileges (Argos view). [1]"
+            "Upgrading does not reveal whether authentication material was already read from diagnostic output; rotate it where untrusted accounts held diagnostic privileges (Argos view). [1]",
+            "CSA says CVE-2026-82067 lets an unauthenticated attacker with network access run administrative operations on an affected deployment because case-sensitivity mishandling in configuration validation can leave authorization disabled at startup, and advises prompt updating. [7]",
+            "If compression is in use and patching of an older, still-supported line is delayed, the 2025 precedent shows removing zlib from the configured compressors was the stopgap; no source says the same applies to the 2026 entries, so Argos does not recommend it as a mitigation for them. [9]"
           ]
         },
         {
@@ -14893,6 +15592,15 @@
             "One write-up gives inconsistent severity tallies (26 or 25 High) and lists 8.0.39 for a flaw while its summary names 8.0.40; use the vendor entry for each CVE. [4][1]",
             "The Canadian advisory links only the X.509 role tickets, while CERT-FR lists the whole set; reading the Canadian notice alone would understate the scope. [2][3]",
             "Only the first part of MongoDB's long alerts page was read; it contained all the December entries."
+          ]
+        },
+        {
+          "h": "Further conflicts between sources",
+          "p": [
+            "MongoDB's own post says the 2025 CVE was published on 19 December, whereas the Cyber Centre's AV25-862 says MongoDB published an advisory on 15 December and AL25-021 says 19 December; the Cyber Centre's two pages disagree with each other. [8][9][10]",
+            "The two Cyber Centre pages also give different upper bounds for the affected 7.0 line in 2025 (7.0.27 versus 7.0.26), so Argos would not rely on either for that boundary and would check the vendor's ticket. [9][10]",
+            "SecurityOnline's record shows a modified time of 12 November in its metadata while giving 8 December as the publication date; the vendor's alerts page dates the entries 8 December. [1][6]",
+            "For the September authorization flaw, Singapore's CSA lists affected lines but names no fixed versions, while Brandefense gives 7.0.41, 8.0.30 and 8.3.9; those fixed levels are consistent with CSA's affected ranges but are single-source. [5][7]"
           ]
         },
         {
@@ -14993,7 +15701,9 @@
       "gaps": [
         "Atlas service status not checked.",
         "No indicators published.",
-        "CVE record pages could not be rendered; details rely on the vendor alerts page."
+        "CVE record pages could not be rendered; details rely on the vendor alerts page.",
+        "EPSS for CVE-2026-147582 is 0.50 percent in one source; a probability estimate only. [6]",
+        "Fixed versions for CVE-2026-82067 are single-source. [5][7]"
       ],
       "sources": [
         {
@@ -15035,6 +15745,46 @@
           "date": "9 Dec 2026",
           "url": "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-82067/",
           "type": "Research"
+        },
+        {
+          "n": 6,
+          "title": "CVE-2026-147582: MongoDB Server (Watchtower record)",
+          "pub": "SecurityOnline",
+          "date": "8 Dec 2026",
+          "url": "https://securityonline.info/cve-watchtower/cve-2026-147582/",
+          "type": "Research"
+        },
+        {
+          "n": 7,
+          "title": "High-Severity Vulnerability in MongoDB Server (AL-2026-122)",
+          "pub": "Cyber Security Agency of Singapore",
+          "date": "15 Sep 2026",
+          "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-122/",
+          "type": "Government advisory"
+        },
+        {
+          "n": 8,
+          "title": "MongoDB Server Security Update, December 2025",
+          "pub": "MongoDB",
+          "date": "29 Dec 2025",
+          "url": "https://mongodb.com/company/blog/news/mongodb-server-security-update-december-2025",
+          "type": "Vendor advisory"
+        },
+        {
+          "n": 9,
+          "title": "Alert AL25-021: Vulnerability affecting MongoDB (CVE-2025-14847)",
+          "pub": "Canadian Centre for Cyber Security",
+          "date": "29 Dec 2025",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories/al25-021-vulnerability-affecting-mongodb-cve-2025-14847",
+          "type": "Government advisory"
+        },
+        {
+          "n": 10,
+          "title": "MongoDB security advisory (AV25-862) - Update 1",
+          "pub": "Canadian Centre for Cyber Security",
+          "date": "29 Dec 2025",
+          "url": "https://cyber.gc.ca/en/alerts-advisories/mongodb-security-advisory-av25-862",
+          "type": "Government advisory"
         }
       ],
       "related": {
@@ -21616,7 +22366,9 @@
         "Rapid7 scores CVE-2026-93643 and CVE-2026-93646 at 9.8 for the anonymous route and 8.8 for a logged-in user, and has published proof-of-concept code. [1]",
         "ZCS 10.1.21 blocks the demonstrated routes but, according to Rapid7, leaves the underlying logic unchanged; 10.1.22 adds no fix for these findings. [1][2]",
         "A routine maintenance command, zmfixperms -e, can restore the file permissions that make one of the code execution routes work. [1][2][4]",
-        "No exploitation in the wild had been reported in the sources read, the latest checked on 9 December. [2][4]"
+        "No exploitation in the wild had been reported in the sources read, the latest checked on 9 December. [2][4]",
+        "The CVE record for CVE-2026-93646 says it is not in CISA's KEV catalog and that it was reserved on 18 September, before the 10.1.21 release. [5]",
+        "The SSRF CVE-2026-93644 was rescored from 8.6 to 5.3 on 10 December; the behaviour described, including reaching metadata addresses, is unchanged. [6]"
       ],
       "frameworks": [
         {
@@ -21656,6 +22408,14 @@
           ]
         },
         {
+          "d": "2026-09-18",
+          "t": "CVE identifiers reserved",
+          "x": "The record for CVE-2026-93646 shows it was reserved on 18 September, six days before 10.1.21. [5]",
+          "s": [
+            5
+          ]
+        },
+        {
           "d": "2026-09-24",
           "t": "ZCS 10.1.21 released",
           "x": "The release made the OnlyOffice program tree root-owned and added a proxy rule blocking the public DocBuilder route. [1][4]",
@@ -21686,10 +22446,35 @@
         {
           "d": "2026-12-03",
           "t": "Further CVE records",
-          "x": "Records for the remaining findings, including CVE-2026-93646, were published. [2][4]",
+          "x": "Records for the remaining findings, including CVE-2026-93646 at CVSS 9.8, were published and the NVD record was not yet analysed. [2][4][5]",
           "s": [
             2,
-            4
+            4,
+            5
+          ]
+        },
+        {
+          "d": "2026-12-04",
+          "t": "CVE-2026-93646 record modified",
+          "x": "The record was modified the day after publication. [5]",
+          "s": [
+            5
+          ]
+        },
+        {
+          "d": "2026-12-07",
+          "t": "Action1 advisory",
+          "x": "Action1 published a patch-management advisory for CVE-2026-93646 describing fifteen vulnerabilities in the batch, six Critical and nine High. [7]",
+          "s": [
+            7
+          ]
+        },
+        {
+          "d": "2026-12-10",
+          "t": "CVE-2026-93644 rescored",
+          "x": "The SSRF record's score was lowered from 8.6 to 5.3 on 10 December, the same day as Rapid7's Part 3. [6]",
+          "s": [
+            6
           ]
         },
         {
@@ -21746,6 +22531,18 @@
           ]
         },
         {
+          "h": "What the vulnerability records say",
+          "p": [
+            "The CVE-2026-93646 record, which names Rapid7 as the assigner, titles it an OnlyOffice DocBuilder authorization bypass through an editor-session token and classes it as incorrect authorization (CWE-863). [5]",
+            "It carries a CVSS 3.1 score of 9.8 with a network vector, no privileges and no user interaction, supplied by the CNA and listed in NVD as a secondary source. [5]",
+            "The record says the identifier was reserved on 18 September, published on 3 December and modified on 4 December, that it is not in CISA's Known Exploited Vulnerabilities catalog, and that it affects ZCS 10.1.16 through 10.1.20. [5]",
+            "It repeats that 10.1.21 blocks the public DocBuilder route and hardens the converter directory without changing the token-authorization logic. [5]",
+            "The CVE-2026-93644 record describes the SSRF as letting an editor-token holder make the server send GET requests to internal, loopback or metadata addresses and read the answers through the public printfile handler, with CWE-918 and CWE-863. [6]",
+            "That record's score fell from 8.6 (scope changed, high confidentiality impact) to 5.3 (low confidentiality impact) on 10 December; the NVD entry still shows Awaiting Analysis, so 5.3 is the CNA's figure carried over, not an independent NVD score. [6]",
+            "Argos view: the rescoring reduces the headline number but not the behaviour described, which still includes reaching cloud metadata addresses; judge exposure on what the server can reach, not on the revised number. [6]"
+          ]
+        },
+        {
           "h": "Related stored script flaws",
           "p": [
             "Ostorlab also lists stored cross-site scripting flaws from the same research that need a signed-in recipient to open a crafted message or attachment. [2]",
@@ -21759,7 +22556,8 @@
             "None of the pages read gives a count of exposed Zimbra servers, a count of affected customers or any victim. [1][2][4]",
             "HOL cites an EPSS score of about 2 percent, in the 83rd percentile, for exploitation of CVE-2026-93646 over 30 days. [4]",
             "EPSS is a statistical estimate and not evidence of whether anyone is attacking; Argos would not use that low figure to delay action while exploit code is public.",
-            "Argos view: real exposure depends on how many deployments have Document Editing switched on and allow public Briefcase sharing, which only each owner can check."
+            "Argos view: real exposure depends on how many deployments have Document Editing switched on and allow public Briefcase sharing, which only each owner can check.",
+            "The CVE-2026-93644 record lists an EPSS below 1 percent and neither it nor the CVE-2026-93646 record shows a KEV listing; EPSS is a probability estimate, not evidence of whether anyone is attacking. [5][6]"
           ]
         },
         {
@@ -21822,6 +22620,15 @@
             "Zimbra's table also describes a separate OnlyOffice JavaScript injection that an authenticated user could use, with no CVE identifier listed in the text read, whereas Rapid7 rates the DocBuilder flaw as reachable anonymously through a public document. [1][3]",
             "Affected ranges differ by finding: 10.1.16 to 10.1.20 for the DocBuilder route and up to 10.1.22 for the file-write chain. [2][4]",
             "Publication dates differ in emphasis: Ostorlab and HOL date Rapid7's proof of concept to 2 December, while Rapid7's own timeline dates this Part 3 disclosure to 10 December. [1][2][4]"
+          ]
+        },
+        {
+          "h": "Further differences between sources",
+          "p": [
+            "Action1 gives the affected range as ZCS 10.1.0 through 10.1.21 and counts fifteen vulnerabilities, six Critical and nine High, in the update, whereas the CVE record gives 10.1.16 through 10.1.20 for CVE-2026-93646 and Ostorlab gives 10.1.16 to 10.1.22 for the file-write chain. [2][5][7]",
+            "Action1's page was cut off in the portion read, so it does not show which other CVEs make up the fifteen or what fix it recommends; Argos did not use it for anything beyond the batch size and range. [7]",
+            "Three ranges for one product line is a reason to confirm exposure by checking the OnlyOffice component and its permissions on each node, not by version number alone (Argos view). [2][5][7]",
+            "The CVE-2026-93644 score changed on 10 December, so any ticket or scanner output that quotes 8.6 predates that change. [6]"
           ]
         },
         {
@@ -21961,7 +22768,8 @@
       "gaps": [
         "No network or file-hash indicators are published. [1][4]",
         "No exploitation report exists in the sources read. [2][4]",
-        "Only four publishers' pages could be opened in this run."
+        "Action1's page was truncated; the other CVEs in its batch of fifteen were not read. [7]",
+        "The affected range for the batch differs across sources (10.1.0 to 10.1.21, 10.1.16 to 10.1.20, 10.1.16 to 10.1.22). [2][5][7]"
       ],
       "sources": [
         {
@@ -21995,6 +22803,30 @@
           "date": "4 Dec 2026",
           "url": "https://hol.org/blog/cve-2026-93646-zimbra-onlyoffice-rce",
           "type": "Research"
+        },
+        {
+          "n": 5,
+          "title": "CVE-2026-93646 record (CVE and NVD data)",
+          "pub": "OpenCVE",
+          "date": "4 Dec 2026",
+          "url": "https://app.opencve.io/cve/CVE-2026-93646",
+          "type": "Vulnerability record (mirror of CVE and NVD data)"
+        },
+        {
+          "n": 6,
+          "title": "CVE-2026-93644 record (CVE and NVD data)",
+          "pub": "OpenCVE",
+          "date": "10 Dec 2026",
+          "url": "https://app.opencve.io/cve/CVE-2026-93644",
+          "type": "Vulnerability record (mirror of CVE and NVD data)"
+        },
+        {
+          "n": 7,
+          "title": "CVE-2026-93646 - Zimbra Collaboration Suite (ZCS)",
+          "pub": "Action1",
+          "date": "7 Dec 2026",
+          "url": "https://www.action1.com/vulnerabilities/cve-2026-93646/",
+          "type": "Vendor patch-management advisory"
         }
       ],
       "related": {
@@ -41952,7 +42784,7 @@
       "status": "Monitoring",
       "severity": "Low",
       "topic": "Messaging and fraud",
-      "updated": "2026-12-11",
+      "updated": "2026-12-12",
       "started": "2026-11-20",
       "takeaways": [
         "WhatsApp fixed CVE-2026-23871 (CVSS 3.5) in Android versions before 2.26.17.4: incomplete validation of ad-reply URLs could make a device reveal its IP information to an attacker. [1][2]",
@@ -41976,6 +42808,14 @@
           "x": "The record from the vendor, as numbering authority, is dated 20 November. [6]",
           "s": [
             6
+          ]
+        },
+        {
+          "d": "2026-11-23",
+          "t": "CSIRT Italia reports exploitation (as relayed)",
+          "x": "Single-source: a news site reports the Italian agency saw active exploitation; the agency page was not opened. [9]",
+          "s": [
+            9
           ]
         },
         {
@@ -42004,6 +42844,15 @@
             5,
             6,
             7
+          ]
+        },
+        {
+          "d": "2026-12-12",
+          "t": "Argos deepens the story again",
+          "x": "Re-opened WhatsApp's advisory page, which now carries the entry; added the vendor's exploitation wording per flaw and a relayed CSIRT Italia report. [8][9]",
+          "s": [
+            8,
+            9
           ]
         }
       ],
@@ -42053,6 +42902,17 @@
             "The reported sequence is: a scam account sends a crafted ad-reply message, the recipient opens the thread, the app fetches media from the attacker's address, and the attacker records the IP information. [1][5]",
             "No scam group, region, sender number or victim count has been published. [2][4]",
             "Argos maps the visible step to MITRE ATT&CK T1590, Gather Victim Network Information."
+          ]
+        },
+        {
+          "h": "What WhatsApp's own advisory says, and what an Italian agency reported",
+          "p": [
+            "WhatsApp's advisory page, opened again on this run, now lists CVE-2026-23871 under its November update. It says a crafted Click to WhatsApp ad-reply could make a target's device reveal its IP address, that the issue may have been abused in conjunction with specific spam messages, and it credits internal researchers on the WhatsApp Security Team. [8]",
+            "The entry gives no 'not seen in the wild' statement. Such a statement appears only on CVE-2026-102769, where WhatsApp says it saw no evidence of exploitation, and on CVE-2026-44908, where it points to a binary transparency ledger as confirming no exploitation. That settles the earlier doubt: the 'no exploitation' wording in some coverage belongs to the other two flaws, not to this one. [2][8]",
+            "The advisory page shows only the month, 'November Update', so the exact publication day of each entry could not be read from it. [8]",
+            "A secondary report says CSIRT Italia reported on 23 November that active exploitation of CVE-2026-23871 had been detected in the wild; the page gives none of CSIRT Italia's own wording, and Argos did not open the agency's page, so treat this as single-source. [9]",
+            "Detail on the two other flaws, per WhatsApp: CVE-2026-102769 needs a specially crafted order-details message from an unofficial client and can delete local WhatsApp files, and if the user is online can leak one bit about the chat database through crash timing; CVE-2026-44908 is a certificate-chain check flaw in the attestation verifier for Meta AI's confidential-computing backend, which WhatsApp says would need someone inside Meta's infrastructure to exploit. [8][9]",
+            "Argos view: the vendor wording 'may have been abused' is weaker than the CISA listing and the CSIRT Italia report. The three together say the flaw was probably used for real, but none says how often, against whom or with what result."
           ]
         },
         {
@@ -42129,8 +42989,9 @@
       "iocs": [],
       "gaps": [
         "Scale and success of the abuse are undisclosed. [2]",
-        "WhatsApp's advisory page, opened on this run, returned an older stored copy without this CVE; vendor wording here rests on SecurityWeek, The Hacker News and other secondary reports. [1][2]",
-        "No indicators or sender details were published. [4]"
+        "No indicators or sender details were published. [4]",
+        "CSIRT Italia's own notice was not opened; its exploitation report rests on one news relay. [9]",
+        "WhatsApp's advisory page shows only the month for each entry, not a publication day. [8]"
       ],
       "sources": [
         {
@@ -42188,6 +43049,22 @@
           "date": "Dec 2026",
           "url": "https://www.gblock.app/articles/whatsapp-cve-2026-23871-ip-address-leak-2026",
           "type": "Analysis"
+        },
+        {
+          "n": 8,
+          "title": "WhatsApp security advisories 2026 (November update entries)",
+          "pub": "WhatsApp",
+          "date": "Nov 2026",
+          "url": "https://www.whatsapp.com/security/advisories/2026?lang=fa",
+          "type": "Vendor advisory"
+        },
+        {
+          "n": 9,
+          "title": "CSIRT Italia reports active WhatsApp flaw exploitation",
+          "pub": "Neoteo",
+          "date": "Nov 2026",
+          "url": "https://www.neoteo.com/en/csirt-italia-reports-active-whatsapp-flaw-exploitation",
+          "type": "News"
         }
       ],
       "related": {
@@ -43058,7 +43935,9 @@
         "Half of the 2026 zero-days (13 of 26) were listed on the patch date or earlier. [1][3]",
         "Speed does not bring the shortest deadline. Of the 26 zero-days added in 2026, 14 got 14 days, 10 got 21 days and 2 got three days. [1][3]",
         "Since 10 June 2026, 2 of 9 zero-days on the list got a three-day deadline, against 161 of 199 other new entries. The chance of a gap this large arising by luck is about 0.04% (Fisher exact test). [1][3]",
-        "The criteria CISA publishes for adding a flaw do not mention how deadlines are set. Why zero-days get longer deadlines is not in the data. [2]"
+        "The criteria CISA publishes for adding a flaw do not mention how deadlines are set. Why zero-days get longer deadlines is not in the data. [2]",
+        "The deadline length is set by four yes/no factors under CISA's BOD 26-04 (exposure, KEV, automatable, total or partial control), not by patch age. Sources disagree on which combination earns three days. [4][5][6][8]",
+        "21-day deadlines appear only on entries added before 9 March 2026 in the Argos KEV copy, so the 2026 deadline split mixes regimes; since 10 June only 3-day and 14-day deadlines occur. [3]"
       ],
       "frameworks": [],
       "timeline": [
@@ -43105,6 +43984,59 @@
             1,
             3
           ]
+        },
+        {
+          "d": "2026-01-07",
+          "t": "21-day deadlines in the KEV copy begin",
+          "x": "In the Argos KEV copy, 44 entries added from 7 January to 5 March 2026 carry a 21-day deadline; none added later do. The copy also holds 3-day deadlines from 27 January. Why is not stated in the sources opened. [3]",
+          "s": [
+            3
+          ]
+        },
+        {
+          "d": "2026-03-09",
+          "t": "14-day deadlines become the standard lower tier",
+          "x": "The first entry with a 14-day deadline in 2026 was added on 9 March 2026 in the Argos KEV copy. [3]",
+          "s": [
+            3
+          ]
+        },
+        {
+          "d": "2026-06-10",
+          "t": "CISA issues BOD 26-04",
+          "x": "The directive tells federal agencies to rank fixes by four factors: public exposure, KEV status, whether exploitation can be automated, and whether it gives total or partial control. Sources say it replaces BOD 22-01 and BOD 19-02, though CISA's own announcement says only that it harmonizes and improves them. [4][6][7]",
+          "s": [
+            4,
+            6,
+            7
+          ]
+        },
+        {
+          "d": "2026-08-07",
+          "t": "Agency policy deadline",
+          "x": "FedRAMP's notice lists 7 August 2026 as the date by which agency policies must support ongoing vulnerability remediation. Other sources describe a 60-day step. [7][9]",
+          "s": [
+            7,
+            9
+          ]
+        },
+        {
+          "d": "2026-12-07",
+          "t": "Full BOD 26-04 timelines due to apply",
+          "x": "FedRAMP lists 7 December 2026 as the date agencies must begin evaluating and remediating on the directive's timelines; BleepingComputer gives a 180-day window, which matches. The deadlines in the KEV copy have used a 3-day or 14-day pattern since the directive was issued. [3][7][9]",
+          "s": [
+            3,
+            7,
+            9
+          ]
+        },
+        {
+          "d": "2026-12-10",
+          "t": "KEV copy used here",
+          "x": "Of 208 entries added since 10 June, 135 are flagged for forensic triage and carry a 3-day deadline, 28 carry 3 days without triage and 45 carry 14 days. [3]",
+          "s": [
+            3
+          ]
         }
       ],
       "sections": [
@@ -43133,10 +44065,47 @@
           ]
         },
         {
-          "h": "What may explain it",
+          "h": "What may explain it (revised 11 Dec 2026)",
           "p": [
-            "Inferred: the deadline may track how long a fix has existed or how widely the product is deployed, not how new the exploit is. A patch released the same day is untested in most environments, while a flaw listed weeks after its patch leaves less excuse. This is a reading of the pattern, not something CISA states in the pages checked. [2][3]",
-            "Rival reading: the zero-day list is incomplete for recent months. Any real zero-day not yet on the list falls into the \"all others\" group and would dilute the comparison. The newest patch date on the list is 9 November. [1]"
+            "The earlier reading in this story was that a deadline tracks how old the patch is or how widely a product is used. The directive sources point elsewhere: deadline length follows four yes/no factors, and patch age is not one of them. [5][6][8]",
+            "Argos reading, not a CISA statement: six of the nine zero-days in the table carry memory-corruption weakness types in the catalog (for example CWE-416 and CWE-787), which may be partial-control or hard to automate in the way the directive defines; that would put them in the 14-day tier. The two with 3-day deadlines (CWE-77 and CWE-306 in the catalog, a Windows and a SharePoint flaw) both carry the triage flag. None of the nine was tested against the four factors, because CISA's per-CVE answers were not opened. [3][5][6]",
+            "The rival reading from the first version still stands: the zero-day list may lag for recent months, which would dilute the comparison. [1]"
+          ]
+        },
+        {
+          "h": "Background: BOD 26-04 and where deadlines come from",
+          "p": [
+            "CISA issued Binding Operational Directive 26-04, \"Prioritizing Security Updates Based on Risk\", on 10 June 2026. Its announcement says it applies to federal agencies and weighs asset exposure, KEV status, exploit automation and the technical impact after exploitation. [4]",
+            "Two outside write-ups give the same four factors as yes/no questions per vulnerability and asset: is the asset reachable from the internet, is the CVE in KEV, can an attacker automate every step, and does exploitation give total or only partial control. The agency decides exposure; CISA publishes the other three for each CVE through its Vulnrichment programme. [5][6]",
+            "Those write-ups say the 16 combinations map to five tiers: 3 days with a check for prior compromise, 3 days without that check, 14 days, 60 days, and fix at the next system upgrade. The Tenable page says the full matrix is in the directive's appendix, which Argos could not open. [5][6]",
+            "The scope is federal civilian executive branch agencies and their systems, including cloud. Private companies and contractors are excluded, though CSA notes CISA told agencies to update contracts so suppliers can meet the same duties. [6][7]"
+          ]
+        },
+        {
+          "h": "Scope and scale",
+          "p": [
+            "In the Argos KEV copy of 10 December 2026, 208 of the 1,825 entries were added on or after 10 June 2026. Of these, 163 (78%) carry a 3-day deadline and 45 carry 14 days. None carries 21 or 60 days. [3]",
+            "135 of the 208 are flagged \"forensic triage: Yes\" in the catalog. All 135 have a 3-day deadline. Another 28 have 3 days without the flag. [3]",
+            "Before the directive the picture differs. In the same copy, 44 entries added from 7 January to 5 March 2026 have 21 days, and the first 14-day entry appears on 9 March. 3-day deadlines already appear from 27 January. The sources opened do not explain this earlier pattern. [3]",
+            "The 26 zero-days patched in 2026 therefore span at least two deadline regimes, and the 14-versus-21-day split in Finding 2 is partly a date effect. The comparison that matters is the nine since 10 June, and it is small. [1][3]"
+          ]
+        },
+        {
+          "h": "What the sources disagree on",
+          "p": [
+            "Which combination earns three days is described differently. Tenable and CSA put 3 days with forensic triage at \"in KEV and total control\". SecurityWeek says publicly exposed KEV flaws that attackers can automate get three days, and the same urgency applies to total-control flaws even without automation. BleepingComputer gives only the three-day and two-week ends. Argos could not open the directive's matrix to settle it. [5][6][7][8]",
+            "Tenable's page names no 21-day tier, and none of the other pages opened do. KEV entries with 21 days all pre-date 9 March 2026 in the Argos copy, which fits the explanation that they belong to the earlier regime. This is Argos's reading. [3][5][6]",
+            "On whether the directive replaces earlier rules, CISA's own announcement says it harmonizes and improves BOD 19-02 and BOD 22-01, while CSA and BleepingComputer say it supersedes and revokes them. [4][6][7]"
+          ]
+        },
+        {
+          "h": "Business and regulatory impact",
+          "p": [
+            "For financial-services and critical-infrastructure readers the directive does not bind them directly. CSA expects the four-factor structure to spread into private expectations, as BOD 22-01's KEV catalog did after 2021, and advises documenting a forensic-triage process before patching high-impact exploited flaws. [6]",
+            "FedRAMP has tied its own rules to the directive. From 7 December 2026 its vulnerability rules become mandatory for cloud offerings seeking or keeping certification, with a grace period to 7 March 2027 after which certification is revoked for offerings that do not comply. A supplier of federal cloud services is therefore on the same clock. [9]",
+            "Compensating mitigation counts: CSA says a firewall rule that removes public exposure is treated as equal to patching for meeting a deadline, and FedRAMP says providers may mitigate until a flaw is no longer automatable or internet-reachable. CSA warns such controls can fail silently between assessments. [6][9]",
+            "The baseline the directive targets is slow: CSA cites the Verizon 2026 DBIR, via CyberScoop, for a median of 43 days to fix KEV flaws in 2025 and only 26% fully fixed (38% a year earlier). This is a second-hand figure; Argos did not open the DBIR. [6]",
+            "Critics quoted: Tod Beardsley doubts three days is achievable across more than 100 agencies; BeyondTrust's Kevin Greene says the model measures severity on a component but not the privilege path that follows. [6][8]"
           ]
         },
         {
@@ -43149,7 +44118,15 @@
         {
           "h": "What would change this view",
           "p": [
-            "The finding weakens if the zero-day list is updated for September to December and the share of zero-days with three-day deadlines rises above 40%. It also weakens if CISA publishes its deadline rules and they depend on something other than patch age or product type. The finding strengthens if the next 10 zero-days listed after the patch again get 14 or 21 days. [1][2][3]"
+            "The finding weakens if CISA's per-CVE answers (its Vulnrichment data) show that most of the 14-day zero-days are in fact automatable with total control, since that would not fit the tiers described. It also weakens if the zero-day list is updated for September to December and the share of three-day zero-days rises above 40%. It strengthens if the next 10 zero-days listed again get 14 days and none carry the triage flag. [1][3][5][6]"
+          ]
+        },
+        {
+          "h": "Argos assessment",
+          "p": [
+            "Argos's reading, medium confidence: the earlier headline that fast listing comes with slow deadlines is true in the data but is better explained by the directive's factors than by anything about speed. The listing speed finding (25 of 26 within three days) is unaffected. [1][3][5][6]",
+            "Practical effect for a patch team: the zero-day label does not predict the deadline, and neither does listing speed. The triage flag in KEV is the clearest in-catalog marker of the top tier. A team that uses it can separate flaws that need a compromise check from those that need only a patch. [3][5]",
+            "Outlook, 7 to 30 days: with the full timelines due from 7 December, Argos expects the 3-day share of new entries to stay near its post-June level (78%) and the 14-day tier to continue for most browser and Apple zero-days. This is a projection from nine zero-days and 208 entries, not a finding. If a zero-day in an edge device or a Microsoft server product is added, the 3-day tier is likelier. [3][9]"
           ]
         }
       ],
@@ -43281,7 +44258,7 @@
           ]
         ]
       },
-      "method": "Join key: CVE ID. Inputs: the Project Zero \"All\" tab (export supplied by the user, 413 CVEs; the page states no reuse licence, so only derived counts and dates are published here) and the KEV catalog copy dated 10 December 2026 (1,825 entries). Waits are measured only for patches from 3 November 2021, when KEV began. The deadline comparison uses 9 zero-days and is small. The list covers mainly Microsoft, Google and Apple, not edge devices. Script: build_zeroday_kev.py. [1][3]",
+      "method": "Join key: CVE ID. Inputs: the Project Zero \"All\" tab (export supplied by the user, 413 CVEs; the page states no reuse licence, so only derived counts and dates are published here) and the KEV catalog copy dated 10 December 2026 (1,825 entries). Waits are measured only for patches from 3 November 2021, when KEV began. The deadline comparison uses 9 zero-days and is small. The list covers mainly Microsoft, Google and Apple, not edge devices. Script: build_zeroday_kev.py. [1][3] Update 11 Dec 2026: deadline and triage-flag counts since 10 June come from the same KEV copy; the directive explanation comes from sources 4 to 9. [3][4][5][6][7][8][9]",
       "actions": [
         {
           "priority": "P2",
@@ -43307,17 +44284,46 @@
           "src": [
             3
           ]
+        },
+        {
+          "priority": "P2",
+          "a": "Add the KEV forensic-triage flag to patch tickets so a 3-day flaw also triggers a compromise check on the affected asset",
+          "owner": "SOC lead",
+          "when": "within 2 weeks",
+          "invest": "medium",
+          "risk": "Patching a system that was already compromised",
+          "metric": "Share of triage-flagged KEV flaws with a documented compromise check",
+          "src": [
+            3,
+            5,
+            6
+          ]
+        },
+        {
+          "priority": "P3",
+          "a": "If you supply cloud services to US federal agencies, check your FedRAMP vulnerability-rule plan against the 7 December 2026 and 7 March 2027 dates",
+          "owner": "Compliance lead",
+          "when": "within 30 days",
+          "invest": "medium",
+          "risk": "Loss of certification",
+          "metric": "Plan mapped to the FedRAMP rules",
+          "src": [
+            9
+          ]
         }
       ],
       "iocs": [],
       "detections": [],
       "assets": "Vulnerability management teams that patch Microsoft, Google and Apple products and follow CISA deadlines.",
       "gaps": [
-        "How CISA sets the deadline for each entry is not in the pages checked, so the explanation is inferred. [2]",
         "The Project Zero sheet intro still shows an old update date but holds entries to November 2026. The newest patch date is 9 November, so recent zero-days may be missing. [1]",
         "The deadline comparison covers 9 zero-days. The wait comparison covers 26 in 2026. Both are small samples. [1][3]",
         "Zero-days in edge devices from vendors Project Zero does not track (for example Fortinet, Citrix, Cisco) are outside the list, so this finding says nothing about them. [1]",
-        "The sheet export was supplied by the user. Argos could not open the Google Sheet link directly. [1]"
+        "The sheet export was supplied by the user. Argos could not open the Google Sheet link directly. [1]",
+        "The directive's own page and implementation guidance could not be fetched (client error). Tier details come from CISA's announcement and four secondary pages, two of which disagree on the 3-day rule. [4][5][6][8]",
+        "CISA's per-CVE answers on automation and technical impact were not opened, so the Argos link between the zero-days and the 14-day tier is untested. [5]",
+        "Why 3-day deadlines appear from 27 January 2026, before the directive, is not explained in the sources opened. [3]",
+        "Two sources (the CISA bulletin and the CSA note) were served as stored copies dated 27 October and 11 December 2026, not live pages. [4][6]"
       ],
       "sources": [
         {
@@ -43343,6 +44349,54 @@
           "date": "10 Dec 2026",
           "url": "datalab.html",
           "type": "Argos data"
+        },
+        {
+          "n": 4,
+          "title": "CISA Releases Binding Operational Directive 26-04 on Prioritizing Security Updates Based on Risk",
+          "pub": "CISA (GovDelivery bulletin)",
+          "date": "10 Jun 2026",
+          "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/41b445a",
+          "type": "Primary (regulator)"
+        },
+        {
+          "n": 5,
+          "title": "CISA BOD 26-04: frequently asked questions on the new risk-based patching directive",
+          "pub": "Tenable",
+          "date": "2026",
+          "url": "https://www.tenable.com/blog/cisa-bod-26-04-FAQ-vulnerability-remediation-impact",
+          "type": "Vendor analysis"
+        },
+        {
+          "n": 6,
+          "title": "CISA's BOD 26-04: A Risk-Based Reset of Patch Rules",
+          "pub": "Cloud Security Alliance (AI Safety Initiative research note)",
+          "date": "20 Aug 2026",
+          "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-cisa-bod-26-04-risk-based-vulnerability-re/",
+          "type": "Industry research note"
+        },
+        {
+          "n": 7,
+          "title": "CISA tells govt agencies to patch critical exploited flaws in 3 days",
+          "pub": "BleepingComputer",
+          "date": "Jun 2026",
+          "url": "https://www.bleepingcomputer.com/news/security/cisa-tells-govt-agencies-to-patch-critical-exploited-flaws-in-3-days/amp",
+          "type": "Press"
+        },
+        {
+          "n": 8,
+          "title": "CISA Directs Federal Agencies to Prioritize Security Patches Based on Risk",
+          "pub": "SecurityWeek",
+          "date": "11 Jun 2026",
+          "url": "https://www.securityweek.com/cisa-directs-federal-agencies-to-prioritize-security-patches-based-on-risk/",
+          "type": "Press"
+        },
+        {
+          "n": 9,
+          "title": "FedRAMP Response to CISA BOD 26-04 (NTC-0014)",
+          "pub": "FedRAMP (US government)",
+          "date": "16 Jun 2026",
+          "url": "https://fedramp.gov/notices/0014",
+          "type": "Primary (regulator)"
         }
       ],
       "families": []
