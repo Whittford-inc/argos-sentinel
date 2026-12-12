@@ -4,6 +4,1067 @@
     {
       "status": "Developing",
       "updated": "2026-12-12",
+      "id": "radnet-deephealth-erad-incidents-2026-12",
+      "title": "RadNet discloses three intrusions touching its DeepHealth imaging software unit since October; patient data possibly exposed, cloud services disrupted",
+      "severity": "High",
+      "topic": "Healthcare",
+      "started": "2026-10",
+      "takeaways": [
+        "RadNet told the SEC on 11 December of three incidents tied to DeepHealth and its eRAD software, in October, November and December. [1][2]",
+        "Attackers exploited a flaw in older eRAD versions in October to reach one customer's data; the company has not published a CVE or affected version numbers in the filing. [1][2]",
+        "The December incident in DeepHealth's cloud forced services offline, interrupting some customers and some RadNet-owned centres, and is still being investigated. [1][5]",
+        "RadNet reports potential patient data exposure for the October and November events and gives no count of people. [1][2]",
+        "Argos view: providers running eRAD on premises should not wait for a public advisory; ask DeepHealth which versions are affected and rotate integration credentials now. [1]"
+      ],
+      "frameworks": [
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1190",
+          "label": "Exploit Public-Facing Application",
+          "note": "Argos mapping of the October exploitation; the filing does not say the software was internet-facing."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1199",
+          "label": "Trusted Relationship",
+          "note": "Argos mapping of the third-party integration server incident."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1552",
+          "label": "Unsecured Credentials",
+          "note": "Argos mapping: the company suspended potentially exposed credentials."
+        }
+      ],
+      "timeline": [
+        {
+          "d": "2026-10",
+          "t": "Older eRAD software exploited",
+          "x": "RadNet became aware of incidents affecting one DeepHealth customer. [1]",
+          "s": [
+            1
+          ]
+        },
+        {
+          "d": "2026-11",
+          "t": "Integration server incident",
+          "x": "A third-party server used for eRAD on-premise data exchange was isolated and credentials suspended. [1]",
+          "s": [
+            1
+          ]
+        },
+        {
+          "d": "2026-12",
+          "t": "DeepHealth cloud incident",
+          "x": "Environments were isolated and some services taken offline. [1]",
+          "s": [
+            1
+          ]
+        },
+        {
+          "d": "2026-12-11",
+          "t": "SEC filing",
+          "x": "RadNet filed a Form 8-K under Item 8.01 describing all three. [1][2]",
+          "s": [
+            1,
+            2
+          ]
+        },
+        {
+          "d": "2026-12-12",
+          "t": "Argos story opened",
+          "x": "Written from the sources listed. [1][2][3]",
+          "s": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "h": "What happened and why it matters",
+          "p": [
+            "RadNet, a US provider of outpatient diagnostic imaging, filed a report with the Securities and Exchange Commission on 11 December describing three cybersecurity incidents since October that involve its subsidiary DeepHealth. [1][5]",
+            "DeepHealth makes the eRAD imaging software, so the events touch both a software supplier's customers and RadNet's own imaging centres. [2][5]",
+            "The company says it is, like many US healthcare companies, seeing a recent increase in AI-driven attempted intrusions. [1]",
+            "Argos view: imaging software sits between scanners, patient records and referring doctors. An attacker or a precautionary shutdown there can stop scheduling and reading of studies, which is a patient-care risk even without any data theft."
+          ]
+        },
+        {
+          "h": "The three incidents",
+          "p": [
+            "October: a vulnerability in older versions of eRAD software was exploited to access data for a single DeepHealth customer; services were restored after remediation, and the investigation so far has found no other customer environments compromised through these incidents. [1][2]",
+            "November: a third-party integration server used for data exchange in eRAD's on-premise solutions was involved; RadNet isolated it, moved services to another server and suspended potentially exposed credentials, and says customer clinical workflows were not disrupted. [1][5]",
+            "December: an incident in DeepHealth's cloud environment led the company to isolate environments and take some services offline, interrupting operations for a limited set of DeepHealth customers and some RadNet-owned centres. [1][2]",
+            "For the October and November events the company identified potential exposure of patient data; for December it was still assessing whether customer or patient information was affected. [1][2]"
+          ]
+        },
+        {
+          "h": "Root cause and affected products",
+          "p": [
+            "The only technical cause disclosed is for October: a flaw in older eRAD versions. [1][2]",
+            "The filing gives no CVE identifier, version range, patch name or attack method for any of the three. [1]",
+            "Nothing opened by Argos shows that the three incidents share an actor, a method or an entry point. [1][2]",
+            "Argos view: three events in one product family in three months could mean one party working through the same technology, or unrelated opportunism against a newly interesting target. The public record does not separate these."
+          ]
+        },
+        {
+          "h": "Scope and scale",
+          "p": [
+            "No number of affected patients, customers or centres has been published. [1][2]",
+            "RadNet says it has engaged outside cybersecurity specialists, has incurred and expects further costs, carries customary cyber insurance and, as of the filing date, has not had a material disruption to its business or ability to serve patients. [1][5]",
+            "On-premise eRAD users and users of the cloud service face different questions, because the November event concerned an integration server for on-premise deployments and the December event concerned the cloud environment. [1]"
+          ]
+        },
+        {
+          "h": "Attack chain",
+          "p": [
+            "Only fragments are public: exploitation of older software leading to access to one customer's data, a compromised or suspect integration server with credentials possibly exposed, and a cloud incident whose containment took services down. [1]",
+            "Argos view: we map these to exploitation of a public-facing application (T1190), trusted relationship (T1199) and unsecured credentials (T1552). These are analyst mappings from a short filing, not forensic findings, and there is no evidence of encryption or an extortion demand in the sources opened."
+          ]
+        },
+        {
+          "h": "Actor and attribution",
+          "p": [
+            "No actor is named and no group's claim appears in the sources opened. [1][2]",
+            "RadNet's reference to AI-driven attempts describes a trend it is seeing; the text does not state that each of the three incidents was carried out with AI. [1]",
+            "Some filing summaries have presented all three as AI-driven intrusions; readers should rely on the filing's own wording. [1]"
+          ]
+        },
+        {
+          "h": "Sector context",
+          "p": [
+            "Palo Alto Networks' Unit 42 wrote on 9 December that healthcare accounted for almost 10% of critical-infrastructure security incidents in the third quarter of 2026 against a historical 7.5%, citing Health-ISAC. [3]",
+            "The same article says attackers use AI agents to find exposed systems, tailor lures and identify valuable accounts, and that shared vendors in healthcare can open access to many organisations at once. [3]",
+            "That article is vendor research that also promotes the vendor's products, and it does not discuss RadNet. [3]"
+          ]
+        },
+        {
+          "h": "Indicators, detection and hunting",
+          "p": [
+            "No indicators of compromise have been published for these incidents. [1]",
+            "Argos view: eRAD operators should review authentication and data-export logs since 1 October for unusual accounts, bulk study retrievals and connections from the integration server, confirm that any credential used by that server has been changed, and keep logs before rebuilding anything. These are general practice, not vendor-published detections."
+          ]
+        },
+        {
+          "h": "Mitigation, and what it does not cover",
+          "p": [
+            "RadNet's described steps are remediation of the October flaw, isolation and replacement of the November server, suspension of credentials, and isolation and staged restoration in December. [1][5]",
+            "Argos view: customers should ask for the affected eRAD versions and the fixed release in writing, restrict integration servers to the addresses that need them, and rehearse reading and reporting studies with the software unavailable. None of this tells a customer whether data already left, which only the investigation can."
+          ]
+        },
+        {
+          "h": "Business and regulatory impact",
+          "p": [
+            "Under the HIPAA rule, a business associate must tell the covered entity about a breach without unreasonable delay and no later than 60 days after discovering it, and covered entities have the same outer limit to notify individuals. [4]",
+            "Breaches affecting 500 or more people must be reported to the HHS Secretary within that period, and media notice applies where more than 500 residents of a state are affected. [4]",
+            "An impermissible use or disclosure of protected health information is presumed a breach unless a risk assessment shows a low probability of compromise. [4]",
+            "Argos view: with the October event first, DeepHealth customers should check now that they have received any required notice and started their own clock assessment. The filing was made under Item 8.01, other events, which in our reading signals the company has not classed the incidents as material. [1]",
+            "Argos view: insurers and lenders with exposure to imaging providers should treat repeat incidents at one software supplier as a concentration risk and ask borrowers or insureds which of them depend on it."
+          ]
+        },
+        {
+          "h": "What is not known and what would change the assessment",
+          "p": [
+            "Unknown: affected versions, how the December intrusion began, whether data was taken, the number of people, and whether any demand has been made. [1][2]",
+            "The rating would rise with confirmed large-scale patient data theft, exploitation of eRAD at more customers, or a lasting loss of imaging services. It would fall if the investigation finds no data left the environment."
+          ]
+        },
+        {
+          "h": "Argos assessment and outlook",
+          "p": [
+            "Severity High: a company filing confirms exploitation, possible patient data exposure and a service outage at a clinical software supplier, but no scale is known. Status Developing.",
+            "Confidence: high that the incidents occurred as described, since the company reports them; low on their scope and on any link between them.",
+            "Outlook for 7 to 30 days: expect customer notifications or regulator entries if data exposure is confirmed, possible law-firm investigations and, possibly, a claim by a criminal group. This is judgement."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "priority": "P1",
+          "a": "Ask DeepHealth which eRAD versions are affected, apply the fixed release and record the answer",
+          "owner": "Clinical IT lead",
+          "when": "within 48 h",
+          "invest": "hours",
+          "risk": "Exploitation of older software",
+          "metric": "Written confirmation and version inventory",
+          "src": [
+            1
+          ]
+        },
+        {
+          "priority": "P1",
+          "a": "Rotate credentials used by eRAD integration and data-exchange servers",
+          "owner": "Identity team",
+          "when": "within 48 h",
+          "invest": "low",
+          "risk": "Reuse of exposed credentials",
+          "metric": "All integration accounts rotated",
+          "src": [
+            1
+          ]
+        },
+        {
+          "priority": "P2",
+          "a": "Start a HIPAA risk assessment for any data held in affected systems and check business associate notices",
+          "owner": "Privacy officer",
+          "when": "within 2 weeks",
+          "invest": "hours",
+          "risk": "Missed notification deadline",
+          "metric": "Assessment documented",
+          "src": [
+            4
+          ]
+        },
+        {
+          "priority": "P2",
+          "a": "Test a downtime procedure for imaging reads and scheduling",
+          "owner": "Radiology operations",
+          "when": "within 30 days",
+          "invest": "medium",
+          "risk": "Care disruption from service isolation",
+          "metric": "Exercise completed",
+          "src": [
+            1
+          ]
+        }
+      ],
+      "iocs": [],
+      "assets": "DeepHealth eRAD on-premise deployments, their integration servers, DeepHealth cloud services, imaging centre workflows.",
+      "gaps": [
+        "No CVE or affected version published.",
+        "No patient or customer count.",
+        "No actor or indicators.",
+        "No DeepHealth technical advisory found."
+      ],
+      "related": {
+        "q": "RadNet"
+      },
+      "sources": [
+        {
+          "n": 1,
+          "title": "RadNet, Inc. Form 8-K, Item 8.01 Other Events",
+          "pub": "US Securities and Exchange Commission (company filing)",
+          "date": "11 Dec 2026",
+          "url": "https://www.sec.gov/Archives/edgar/data/0000790526/000168316826009451/radnet_8k.htm",
+          "type": "Regulatory filing"
+        },
+        {
+          "n": 2,
+          "title": "RadNet says cyber incidents may have exposed patient data, disrupted some services",
+          "pub": "Reuters via KFGO",
+          "date": "11 Dec 2026",
+          "url": "https://kfgo.com/2026/12/11/radnet-says-cyber-incidents-may-have-exposed-patient-data-disrupted-some-services/",
+          "type": "News"
+        },
+        {
+          "n": 3,
+          "title": "How Agentic AI Is Changing the Healthcare Cyberthreat Landscape",
+          "pub": "Palo Alto Networks Unit 42",
+          "date": "9 Dec 2026",
+          "url": "https://unit42.paloaltonetworks.com/agentic-ai-healthcare-landscape/",
+          "type": "Vendor research"
+        },
+        {
+          "n": 4,
+          "title": "Breach Notification Rule",
+          "pub": "US Department of Health and Human Services",
+          "date": "accessed 12 Dec 2026",
+          "url": "https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html",
+          "type": "Regulator guidance"
+        },
+        {
+          "n": 5,
+          "title": "RadNet (RDNT) Discloses Third Cybersecurity Incident Since October",
+          "pub": "GuruFocus",
+          "date": "11 Dec 2026",
+          "url": "https://www.gurufocus.com/news/9253350/radnet-rdnt-discloses-third-cybersecurity-incident-since-october",
+          "type": "Financial news"
+        }
+      ],
+      "detections": []
+    },
+    {
+      "status": "Developing",
+      "updated": "2026-12-12",
+      "id": "ledger-taproot-nonce-flaw-2026-12",
+      "title": "Ledger wallets: older Bitcoin app versions could leak Taproot private keys; users told to move funds as researchers flag drained addresses",
+      "severity": "High",
+      "topic": "Cryptocurrency security",
+      "started": "2026-12-01",
+      "takeaways": [
+        "Ledger told users on 11 December that any account that sent bitcoin from a Taproot (bc1p) address with a Bitcoin app older than 2.6.0 should be treated as at risk, and the funds moved. [2][4]",
+        "Galaxy Research counted 22 Taproot addresses emptied between 1 and 10 December, about 1.1 BTC in total, in a pattern that fits the reports; on-chain data does not show who did it. [3][4]",
+        "Galaxy's wider figure of about 1,211 BTC on roughly 52,000 heavily reused addresses is a screen across all wallet types, not a count of Ledger funds at risk. [3][4]",
+        "The change that closed the hole was merged in October as standards conformance work and shipped on 12 November; Ledger calls it general hardening. [1][2][7]",
+        "Argos view: updating alone does not protect funds behind a key that may already be exposed. Move them. [2][5]"
+      ],
+      "frameworks": [
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1552.004",
+          "label": "Unsecured Credentials: Private Keys",
+          "note": "Argos mapping: the reported method derives keys from public signatures rather than taking key files."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1657",
+          "label": "Financial Theft",
+          "note": "Argos mapping of the reported address drains."
+        }
+      ],
+      "timeline": [
+        {
+          "d": "2026-10-08",
+          "t": "Code change proposed",
+          "x": "A Ledger developer opened pull request 574 to use synthetic nonces and verify Schnorr signatures. [1]",
+          "s": [
+            1
+          ]
+        },
+        {
+          "d": "2026-10-19",
+          "t": "Change merged",
+          "x": "The pull request was merged after two approvals. [1]",
+          "s": [
+            1
+          ]
+        },
+        {
+          "d": "2026-11-12",
+          "t": "Bitcoin app 2.6.0 released",
+          "x": "The first release to carry the change. [5][7]",
+          "s": [
+            5,
+            7
+          ]
+        },
+        {
+          "d": "2026-12-01",
+          "t": "Drains begin in Galaxy's data",
+          "x": "Start of the window in which 22 addresses were emptied. [2][3]",
+          "s": [
+            2,
+            3
+          ]
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Public warning",
+          "x": "Developer Robert Clarke warned Ledger users late in the day. [6][7]",
+          "s": [
+            6,
+            7
+          ]
+        },
+        {
+          "d": "2026-12-11",
+          "t": "Ledger confirms",
+          "x": "Ledger posted a security notice and told affected users to move funds; Galaxy published its counts. [2][4][7]",
+          "s": [
+            2,
+            4,
+            7
+          ]
+        },
+        {
+          "d": "2026-12-12",
+          "t": "Argos story opened",
+          "x": "Written from the sources listed. [1][2][3]",
+          "s": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "h": "What happened and why it matters",
+          "p": [
+            "On 11 December the hardware wallet maker Ledger warned that older versions of its Bitcoin app left a route to exploit Taproot signing, and told affected users to move their funds the same day. [2][3]",
+            "The notice covers users who have sent bitcoin from a Taproot address (one beginning bc1p) using a Bitcoin app older than 2.6.0, and Ledger says to treat the whole account as at risk, not only the address that was used. [2][4]",
+            "A spokesperson told reporters that a potential avenue to exploitation was present in some older versions and that 2.6.0, released in November as general security hardening, also closed it. [2][3]",
+            "Argos view: this matters beyond retail holders because a hardware wallet is normally the control that keeps keys out of reach. If a signature published on a public ledger can help recover the key, the device boundary does not help, and there is no way to withdraw a signature already on chain."
+          ]
+        },
+        {
+          "h": "Background and root cause",
+          "p": [
+            "Taproot spends are authorised with Schnorr signatures as defined in BIP-340, and each signature uses a one-time secret number called a nonce. [5][9]",
+            "BIP-340's default method derives the nonce by mixing the secret key, fresh auxiliary randomness, the public key and the message, so that the randomness adds protection but is not the only thing the nonce depends on. [9]",
+            "The standard also recommends checking each signature before releasing it, as a guard against computation errors that could leak information about the key. [9]",
+            "Ledger's pull request 574 says the change computes the nonce from both the message and auxiliary randomness instead of only relying on the device's true random number generator, and adds that verification step. [1]",
+            "Press accounts describe the older app as using the hardware generator's output directly as the nonce. [6][8]",
+            "Ledger has not published the technical cause or the exact attack method. [5]",
+            "Argos view: a good random nonce used once is safe in Schnorr signing, so the reports of key recovery imply the older nonces were biased, repeated or otherwise predictable in some condition. That is our inference; no opened source establishes which."
+          ]
+        },
+        {
+          "h": "Affected products and preconditions",
+          "p": [
+            "Ledger's notice names the Nano S Plus, Nano X, Nano Gen5, Flex and Stax, and gives separate advice for the original Nano S. [4][6]",
+            "Ledger says bc1q, nested SegWit (starting 3) and legacy (starting 1) addresses are not at risk, nor are Taproot accounts that have only ever received bitcoin, and that recovery phrases are not affected. [2][3]",
+            "Risk rises with the number of signatures published from the same address. A developer, Alex Hanley, said he reproduced the problem on a Nano S+ running app 2.4.6 and estimated that about 50 spends from one address could expose its key; this is a single reproduction reported second-hand. [6][7]",
+            "Galaxy says each of the 22 drained addresses had signed at least 61 inputs. [3][7]",
+            "Argos view: no source gives a safe lower number of signatures. A low spend count should not be read as clearance, because Ledger's own advice covers any account that sent from Taproot with an old app. [4]"
+          ]
+        },
+        {
+          "h": "Scope and scale",
+          "p": [
+            "Galaxy screened for bitcoin-holding Taproot addresses that had signed about 55 or more inputs before the fix, excluding exchanges and bridges, and found roughly 52,000 addresses holding about 1,211 BTC, or 0.006% of supply. [2][3]",
+            "That screen counts addresses signed by any device, so the amount held behind old Ledger software is unknown. [4][7]",
+            "The total changes with the threshold chosen: one report gives 1,764 BTC across 76,260 addresses at 30 inputs and 1,103 BTC across 45,205 at 70 (single source). [7]",
+            "Galaxy put the 22 emptied addresses at about 1.1 BTC combined and said the coins had not moved since being taken. [2][7]",
+            "Ledger's follow-up referred to about one bitcoin in transactions consistent with exploitation and said the figure may change. [6]",
+            "Galaxy said it knew of no other signer implicated and that the problem is almost certainly specific to Ledger's app, not to Taproot or Bitcoin. [2][4]"
+          ]
+        },
+        {
+          "h": "Attack chain",
+          "p": [
+            "Based on the published accounts, an attacker would collect the signatures an address has already placed on the blockchain, compute the private key from them, then sign a transaction moving the remaining balance. [5][6][8]",
+            "No physical access, PIN or recovery phrase is needed on that account of the method, which was offered by the chief executive of a rival wallet maker, OneKey. [8]",
+            "Clarke said he had been helping users whose Taproot balances were emptied while other addresses from the same recovery phrase were left alone. [3][4]",
+            "Argos view on ATT&CK: there is no intrusion into the victim's systems to map. We tag private key compromise (T1552.004) and financial theft (T1657) only as the nearest categories."
+          ]
+        },
+        {
+          "h": "Actor and attribution",
+          "p": [
+            "No actor or group has been named, and Galaxy says the data does not show who emptied the addresses. [3][7]",
+            "It is also not proven that each of the 22 drains used this flaw; Galaxy describes them as fitting the reports. [2][4]",
+            "A separate theft wave linked to tampered Ledger devices sold through a reseller, reported at about $87 million, is a different problem and should not be merged with this one. [3][7]"
+          ]
+        },
+        {
+          "h": "Indicators, detection and hunting",
+          "p": [
+            "No malicious addresses, hashes or other indicators were published in the sources opened. [2][3]",
+            "To check exposure, open the Ledger Wallet application, confirm the Bitcoin app version under My Ledger, and look for accounts tagged Taproot; an account is in scope if any address in it sent bitcoin before the update, even if the app is now 2.6.0. [5]",
+            "Public addresses can be checked on a block explorer you type in yourself; never enter a 24-word recovery phrase into any site or tool. [5]",
+            "Argos view: treasury and custody teams should list every Taproot output they control, record which signer and app version produced past spends, and alert on any outbound movement they did not initiate."
+          ]
+        },
+        {
+          "h": "Mitigation, and what it does not cover",
+          "p": [
+            "Update the Bitcoin app to 2.6.0 through Ledger Wallet, updating the device operating system first if required. [2][4]",
+            "Then move the funds, preferably to a wallet with a new recovery phrase generated on the updated device; at minimum use a different account or a bc1q address. [3][4]",
+            "Sending to the next Taproot address in the same account leaves funds in the flagged account. [4]",
+            "Original Nano S owners are told to move Taproot funds to a Native SegWit account and retire the old Taproot account. [4][6]",
+            "Check the destination address on the device's own screen before approving, and expect fake apps and sites that ask for a recovery phrase. [4]",
+            "The update does not undo past signatures: funds left in an exposed account stay exposed after patching. That follows from Ledger's advice to move them. [2][5]",
+            "Moving funds in a hurry has its own risk. Argos view: an attacker who already holds a key could compete with the rescue transaction, so set an adequate fee and move the largest balances first."
+          ]
+        },
+        {
+          "h": "Business and regulatory impact",
+          "p": [
+            "Argos view: the firms most exposed are those holding client or corporate bitcoin on consumer-grade signers, funds and trading desks that reuse deposit addresses, and collectors or issuers of Bitcoin-based tokens, whose workflows often reuse one Taproot address. [6]",
+            "Argos view: a custodian should treat this as a key compromise event under its own incident rules, document which keys were rotated and when, and check whether client notification or insurer notice is required. We found no regulator statement, fine or advisory on this flaw.",
+            "Criticism has also been aimed at the design: Samson Mow, chief executive of JAN3, argued that an anti-exfiltration protocol in which the host computer adds randomness would have prevented the leak (his opinion, single source). [6]",
+            "Some have asked why a change shipped on 12 November was not announced as a security fix; Ledger had not confirmed the reports in the first hours after Clarke's warning. [5][7]"
+          ]
+        },
+        {
+          "h": "Conflicting accounts and what is not known",
+          "p": [
+            "Clarke's first post tied the problem to Ledger OS older than 2.6.0; later accounts, and Ledger's guidance, tie it to the Bitcoin app version. [7][4]",
+            "Ledger frames 2.6.0 as general hardening, while the public pull request shows a specific change to Taproot nonce generation. [1][2]",
+            "Unknown: the root cause of weak nonces, how many users or coins were affected, when exploitation started, and whether drains before 1 December exist. [5][7]",
+            "Clarke said he would publish a fuller technical write-up after users have had time to move funds. [6][7]",
+            "The assessment would rise if drains accelerate, if the attack is shown to work with few signatures, or if another signer shares the code. It would fall if Ledger or researchers show the drains had another cause."
+          ]
+        },
+        {
+          "h": "Argos assessment and outlook",
+          "p": [
+            "Severity High: confirmed by the vendor, irreversible loss of funds is possible and drains consistent with exploitation are recorded, but the reported theft is small and the conditions are specific. It is not rated Critical on that basis.",
+            "Status Developing. Confidence: high that a fix was needed and affected users should move funds, because the vendor says so and the code change is public; low on how much is really at risk and on whether all 22 drains share this cause.",
+            "Outlook for 7 to 30 days: expect a technical write-up, more attempts against remaining exposed addresses once the method is public, and phishing that uses this notice as a pretext. This is judgement."
+          ]
+        }
+      ],
+      "table": {
+        "title": "Galaxy screen: how the potential-exposure figure moves with the signature threshold (all signer types, not Ledger-only)",
+        "head": [
+          "Minimum signed inputs",
+          "Addresses",
+          "BTC held",
+          "Source"
+        ],
+        "rows": [
+          [
+            "30",
+            "76,260",
+            "1,764",
+            "single-source [7]"
+          ],
+          [
+            "about 55",
+            "about 52,000",
+            "about 1,211",
+            "[2][3]"
+          ],
+          [
+            "70",
+            "45,205",
+            "1,103",
+            "single-source [7]"
+          ]
+        ]
+      },
+      "actions": [
+        {
+          "priority": "P1",
+          "a": "Inventory Taproot accounts signed with Ledger app versions below 2.6.0 and move funds to a new seed or at least a different, non-Taproot account",
+          "owner": "Custody or treasury lead",
+          "when": "within 24 h",
+          "invest": "hours",
+          "risk": "Theft of funds through key recovery",
+          "metric": "No balance left in any flagged account",
+          "src": [
+            2,
+            4
+          ]
+        },
+        {
+          "priority": "P1",
+          "a": "Update the Bitcoin app to 2.6.0 (and device OS if required) before signing anything else",
+          "owner": "Wallet operations",
+          "when": "before next signature",
+          "invest": "low",
+          "risk": "Further exposure from new signatures",
+          "metric": "All signers report 2.6.0 or later",
+          "src": [
+            4,
+            5
+          ]
+        },
+        {
+          "priority": "P2",
+          "a": "Warn staff and clients that no one will ask for a recovery phrase; block look-alike wallet sites reported to you",
+          "owner": "Security awareness lead",
+          "when": "within 48 h",
+          "invest": "low",
+          "risk": "Phishing using the notice",
+          "metric": "Notice sent",
+          "src": [
+            3,
+            4
+          ]
+        },
+        {
+          "priority": "P2",
+          "a": "Stop reusing receive addresses",
+          "owner": "Treasury operations",
+          "when": "within 2 weeks",
+          "invest": "low",
+          "risk": "Signature accumulation on one key",
+          "metric": "New address per receipt",
+          "src": [
+            8
+          ]
+        }
+      ],
+      "iocs": [],
+      "assets": "Bitcoin held on Ledger hardware signers, especially reused Taproot addresses in treasury, custody and token workflows.",
+      "gaps": [
+        "Root cause of weak nonces not published.",
+        "Number of affected users and Ledger-specific exposure unknown.",
+        "Ledger's notices were read through press reports, not the original posts.",
+        "No indicators of attacker addresses published in opened sources."
+      ],
+      "related": {
+        "q": "Ledger"
+      },
+      "sources": [
+        {
+          "n": 1,
+          "title": "Improve BIP-340 conformance, pull request #574",
+          "pub": "LedgerHQ on GitHub",
+          "date": "8-19 Oct 2026",
+          "url": "https://github.com/LedgerHQ/app-bitcoin/pull/574",
+          "type": "Vendor source code"
+        },
+        {
+          "n": 2,
+          "title": "Ledger confirms flaw in older Bitcoin app versions, urges affected Taproot users to move funds today",
+          "pub": "The Block",
+          "date": "11 Dec 2026",
+          "url": "https://www.theblock.co/news/business/2026-12-11-ledger-confirms-flaw-in-older-bitcoin-app-versions-urges-affected-taproot-users-to-move-funds-today-454711",
+          "type": "News with vendor statement"
+        },
+        {
+          "n": 3,
+          "title": "Ledger Confirms Taproot Flaw in Older Bitcoin App, Urges Users to Move Funds Today",
+          "pub": "Decrypt",
+          "date": "11 Dec 2026",
+          "url": "https://decrypt.co/384994/ledger-users-urged-to-move-taproot-bitcoin-after-researcher-flags-key-exposure-flaw",
+          "type": "News with vendor statement"
+        },
+        {
+          "n": 4,
+          "title": "Reusing a 'bc1p' Bitcoin Taproot address on an older Ledger could put the whole account at risk",
+          "pub": "CryptoSlate",
+          "date": "11 Dec 2026",
+          "url": "https://cryptoslate.com/reusing-a-bc1p-bitcoin-taproot-address-on-an-older-ledger-could-put-the-whole-account-at-risk/",
+          "type": "News"
+        },
+        {
+          "n": 5,
+          "title": "Ledger Taproot vulnerability: how to check your bitcoin and what to do now",
+          "pub": "Recoveris",
+          "date": "11 Dec 2026",
+          "url": "https://recoveris.io/ledger-taproot-bitcoin-vulnerability/",
+          "type": "Security firm guidance"
+        },
+        {
+          "n": 6,
+          "title": "Ledger Taproot Flaw: Weak Bitcoin App Nonces Drain 22 Addresses, Leave 52,000 Exposed",
+          "pub": "Crypto Times",
+          "date": "11 Dec 2026",
+          "url": "https://www.cryptotimes.io/2026/12/11/ledger-taproot-flaw-weak-bitcoin-app-nonces-drain-22-addresses-leave-52000-exposed/",
+          "type": "News"
+        },
+        {
+          "n": 7,
+          "title": "Ledger Fixed Its Taproot Flaw Before Researcher's 10 December Warning",
+          "pub": "Altcoinbuzz",
+          "date": "11 Dec 2026",
+          "url": "https://www.altcoinbuzz.io/ledger-bitcoin-taproot-flaw-warning",
+          "type": "News"
+        },
+        {
+          "n": 8,
+          "title": "Ledger Confirms Taproot Bug, Urges Users to Move Bitcoin Now",
+          "pub": "Bitcoin.com News",
+          "date": "11 Dec 2026",
+          "url": "https://news.bitcoin.com/security/ledger-confirms-taproot-bug-urges-users-to-move-bitcoin-now/",
+          "type": "News"
+        },
+        {
+          "n": 9,
+          "title": "BIP-340: Schnorr Signatures for secp256k1",
+          "pub": "Bitcoin Improvement Proposals",
+          "date": "accessed 12 Dec 2026",
+          "url": "https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki",
+          "type": "Technical standard"
+        }
+      ],
+      "detections": []
+    },
+    {
+      "status": "Developing",
+      "updated": "2026-12-12",
+      "id": "turkey-ransomware-claims-surge-2026-12",
+      "covers": [
+        "dl:rw:country:TR"
+      ],
+      "title": "Turkey: ransomware leak-site claims jump, with a payments firm, a large contractor and aviation services named; none confirmed as attacks by the victims",
+      "severity": "High",
+      "topic": "Ransomware",
+      "started": "2026-12-04",
+      "takeaways": [
+        "Argos Data Lab counts 7 claims against Turkish organisations in seven days against about 1.5 expected, 4.7 times the recent baseline. [1]",
+        "A public tracker lists nine Turkish claims first seen between 4 and 11 December, four of them by The Gentlemen. [2]",
+        "BlackNevas claims it encrypted the payments firm Parolapara; the company was already under a criminal investigation announced in June. [4][5]",
+        "No victim statement confirming any of the December claims was found. A listing is a criminal's accusation, not a fact. [2][3]",
+        "Argos view: the rise is real in claim counts but too small and too mixed to show a campaign against Turkey. [1][2]"
+      ],
+      "frameworks": [
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1190",
+          "label": "Exploit Public-Facing Application",
+          "note": "Reported initial access for The Gentlemen generally, not shown for any Turkish claim."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1133",
+          "label": "External Remote Services",
+          "note": "VPN access reported for The Gentlemen generally."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1078",
+          "label": "Valid Accounts",
+          "note": "Stolen or brute-forced VPN credentials, reported generally."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1486",
+          "label": "Data Encrypted for Impact",
+          "note": "Claimed by BlackNevas for Parolapara; unverified."
+        }
+      ],
+      "timeline": [
+        {
+          "d": "2026-06-05",
+          "t": "Police action at Parolapara",
+          "x": "Istanbul Anadolu prosecutors reported detentions, searches and seizures in a betting and money-laundering inquiry. [5]",
+          "s": [
+            5
+          ]
+        },
+        {
+          "d": "2026-12-04",
+          "t": "First claims of the cluster",
+          "x": "MailMak and a mapping site appear on leak trackers. [2]",
+          "s": [
+            2
+          ]
+        },
+        {
+          "d": "2026-12-05",
+          "t": "Aviation claim",
+          "x": "SoulGroup lists Turkish Airlines Business Class Services. [6]",
+          "s": [
+            6
+          ]
+        },
+        {
+          "d": "2026-12-07",
+          "t": "Second aviation claim",
+          "x": "SoulGroup lists Genel Havacılık. [7]",
+          "s": [
+            7
+          ]
+        },
+        {
+          "d": "2026-12-09",
+          "t": "Payments firm claim",
+          "x": "BlackNevas lists Parolapara. [4][11]",
+          "s": [
+            4,
+            11
+          ]
+        },
+        {
+          "d": "2026-12-11",
+          "t": "Three claims in one day",
+          "x": "The Gentlemen list Polat Yol Yap, Dorak Holding and Komart. [2][3]",
+          "s": [
+            2,
+            3
+          ]
+        },
+        {
+          "d": "2026-12-12",
+          "t": "Argos story opened",
+          "x": "Written from the sources listed. [1][2][5]",
+          "s": [
+            1,
+            2,
+            5
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "h": "What happened and why it matters",
+          "p": [
+            "Argos Data Lab recorded 7 ransomware claims naming Turkish organisations in the last seven days against about 1.5 expected from the prior four weeks, a 4.7-fold rise, and forecasts about 8.9 for the next seven days with an 80% range of 6.9 to 12.2. [1]",
+            "The tracker Ransomware.live shows nine claims against Turkish organisations first seen from 4 to 11 December, spanning finance, construction, aviation and business services. [2]",
+            "Those named include an electronic money company, one of the country's larger infrastructure contractors by the attacker's description, and two business aviation operators. [3][4][6][7]",
+            "Argos view: this is worth watching for anyone with Turkish suppliers, payment partners or projects, but the base numbers are small, so a handful of listings by one group moves the ratio a great deal."
+          ]
+        },
+        {
+          "h": "The claims",
+          "p": [
+            "The Gentlemen account for four of the nine: MailMak on 4 December and Polat Yol Yap, Dorak Holding and Komart on 11 December. [2]",
+            "SoulGroup accounts for two, Turkish Airlines Business Class Services and Genel Havacılık, and BlackNevas, Qilin and M3rx for one each. [2]",
+            "For Polat Yol Yap, an Istanbul contractor working on roads, railways and dams according to the listing, the tracker records infostealer-related exposure including 8 infected employee machines and 291 leaked passwords; exposure of this kind does not show how, or whether, an intrusion happened. [3]",
+            "SoulGroup is marked by the tracker as a new group whose claims should be treated with caution. [6][7]",
+            "The Turkish Airlines name belongs to a business aviation services listing; nothing opened by Argos shows that the national airline's passenger systems are involved. [6]",
+            "The Genel Havacılık listing gives two different deadline dates, which the tracker does not reconcile. [7]"
+          ]
+        },
+        {
+          "h": "The Parolapara case",
+          "p": [
+            "BlackNevas claims that it encrypted Parolapara's ESXi virtualisation servers and Veeam backups and took about 1.5 TB of data; the tracker says it has not verified this and had no comment from the company or investigators. [4]",
+            "A second monitoring site reports the listing and a threat to publish unless a company representative makes contact, with no detail on the intrusion. [11]",
+            "Separately, the Istanbul Anadolu Chief Public Prosecutor's Office announced on 5 June that a central bank report had found capital, reporting, internal control and customer identification failures at the company, and that 24 of 26 suspects had been detained in an inquiry into illegal betting and laundering. [5]",
+            "The criminal group's text refers to those searches and to a central bank licence revocation. [4]",
+            "Argos view: the group's story that encryption destroyed evidence serves its own interest in attention and should carry no weight. An investigation is not a finding of guilt, and nothing here links the company's alleged conduct to the intrusion claim. If server equipment had already been seized, as the claim itself says, the timing of any encryption is a question investigators would need to answer. [4]"
+          ]
+        },
+        {
+          "h": "Actors and how they work",
+          "p": [
+            "The Gentlemen are a ransomware-as-a-service operation; a compilation of vendor research reports 1,012 claims from 1 January to 27 October 2026, second only to Qilin. [8]",
+            "The same compilation cites Check Point, Sophos, Unit 42 and Trend Micro for entry through unpatched VPNs and firewalls, including Fortinet's CVE-2024-55591, and through brute-forced or stolen VPN credentials and infostealer logs. [8]",
+            "It reports that the group disables Defender and the firewall, deletes shadow copies and logs, abuses vulnerable drivers to stop security tools, spreads by Group Policy and can encrypt Windows, Linux and ESXi. [8]",
+            "These are the group's habits across many victims. No source shows which method, if any, was used on a Turkish organisation this month. [3][8]",
+            "Public material on SoulGroup is limited to its listings. [6][7]"
+          ]
+        },
+        {
+          "h": "Scope, scale and earlier baseline",
+          "p": [
+            "A Turkish tracker that records only verified or clearly labelled observations had four entries for August and September, spread across healthcare, manufacturing and construction, of which three rest partly on official confirmation; it had none for December when opened. [10]",
+            "That tracker says its count is not a total of incidents in Türkiye. [10]",
+            "Argos view: verified incidents and leak-site claims measure different things and lag each other by weeks. A quiet verified list in December is not a contradiction of the claim spike."
+          ]
+        },
+        {
+          "h": "Indicators, detection and hunting",
+          "p": [
+            "No indicators specific to these Turkish claims have been published. [2][4]",
+            "For The Gentlemen, the compiled vendor guidance is to alert on scheduled tasks named gentlemen*, changes to NETLOGON, loading of the drivers ThrottleStop.sys or ThrottleBlood.sys, and remote-access or file-transfer tools such as AnyDesk and WinSCP where they are not expected. [8]",
+            "Argos view: check your own and your Turkish suppliers' names on leak trackers, and search infostealer exposure for corporate domains, since the tracker shows leaked credentials for some listed firms. [3][7]"
+          ]
+        },
+        {
+          "h": "Mitigation, and what it does not cover",
+          "p": [
+            "Vendor-named defences are to patch edge devices first, remove internet-facing RDP, require phishing-resistant multi-factor authentication, turn on tamper protection, block vulnerable drivers, keep ESXi SSH off and keep offline immutable backups. [8]",
+            "Argos view: these reduce the chance of encryption but do nothing about data already taken, and they do not protect you against a supplier's weakness. Ask Turkish counterparties directly whether they are affected and require notice in contracts."
+          ]
+        },
+        {
+          "h": "Business and regulatory impact",
+          "p": [
+            "Turkish data controllers must notify the data protection authority within 72 hours of becoming aware that personal data was unlawfully accessed, and inform affected people as soon as possible. [9]",
+            "Published breach notices now stay on the authority's website for at most 60 days. [9]",
+            "Argos view: for banks and payment firms with Turkish partners, the Parolapara listing is a prompt to check for shared accounts, API keys or settlement links and to revoke what is no longer needed, given the central bank findings reported by prosecutors. [5]",
+            "Argos view: critical infrastructure owners using Turkish construction or aviation contractors should ask what project drawings, credentials or passenger data those firms hold."
+          ]
+        },
+        {
+          "h": "Conflicting accounts and what is not known",
+          "p": [
+            "Unknown: whether any of the nine organisations was actually breached, what was taken, whether demands were made or paid and whether any of the listings recycle older data. [2][4]",
+            "Argos counts seven claims in its seven-day window and the tracker shows nine from 4 to 11 December; the windows and sources differ, so the numbers should not be compared one to one. [1][2]",
+            "The assessment would rise if victims or the regulator confirm incidents, or if a single entry method is shown across several of them. It would fall if the listings prove false or recycled."
+          ]
+        },
+        {
+          "h": "Argos assessment and outlook",
+          "p": [
+            "Severity High, following the statistical signal and the inclusion of a payments firm and large companies; the rating is about the need to check, not about proven harm. Status Developing.",
+            "Confidence: high that the listings were posted; low that any particular one reflects a successful attack; low that they form a coordinated campaign.",
+            "Outlook for 7 to 30 days: more listings are likely while The Gentlemen keep their pace, and some victims may file notices with the authority. This is judgement."
+          ]
+        }
+      ],
+      "table": {
+        "title": "Turkish organisations named on leak sites, first seen 4-11 December (claims, not confirmed breaches)",
+        "head": [
+          "First seen",
+          "Name as listed",
+          "Claiming group",
+          "Source"
+        ],
+        "rows": [
+          [
+            "4 Dec",
+            "MailMak",
+            "The Gentlemen",
+            "[2]"
+          ],
+          [
+            "4 Dec",
+            "kureharita.com.tr",
+            "M3rx",
+            "[2]"
+          ],
+          [
+            "5 Dec",
+            "Turkish Airlines Business Class Services",
+            "SoulGroup",
+            "[2][6]"
+          ],
+          [
+            "7 Dec",
+            "Genel Havacılık A.Ş.",
+            "SoulGroup",
+            "[2][7]"
+          ],
+          [
+            "9 Dec",
+            "Parolapara",
+            "BlackNevas",
+            "[4][11]"
+          ],
+          [
+            "10 Dec",
+            "Bati Group",
+            "Qilin",
+            "[2]"
+          ],
+          [
+            "11 Dec",
+            "Polat Yol Yap",
+            "The Gentlemen",
+            "[3]"
+          ],
+          [
+            "11 Dec",
+            "Dorak Holding",
+            "The Gentlemen",
+            "[2]"
+          ],
+          [
+            "11 Dec",
+            "Komart",
+            "The Gentlemen",
+            "[2]"
+          ]
+        ]
+      },
+      "actions": [
+        {
+          "priority": "P2",
+          "a": "Check whether any listed name is a supplier, client or payment partner and contact them",
+          "owner": "Third-party risk lead",
+          "when": "within 48 h",
+          "invest": "hours",
+          "risk": "Unnoticed exposure through a counterparty",
+          "metric": "Each match contacted and recorded",
+          "src": [
+            2
+          ]
+        },
+        {
+          "priority": "P2",
+          "a": "Patch internet-facing VPN and firewall devices, including CVE-2024-55591, and enforce multi-factor authentication",
+          "owner": "Infrastructure lead",
+          "when": "within 1 week",
+          "invest": "medium",
+          "risk": "Entry method used by The Gentlemen",
+          "metric": "No unpatched edge device; MFA on all remote access",
+          "src": [
+            8
+          ]
+        },
+        {
+          "priority": "P3",
+          "a": "Hunt for gentlemen* scheduled tasks, vulnerable driver loads and unexpected AnyDesk or WinSCP",
+          "owner": "SOC lead",
+          "when": "within 2 weeks",
+          "invest": "hours",
+          "risk": "Intrusion in progress",
+          "metric": "Hunt closed",
+          "src": [
+            8
+          ]
+        }
+      ],
+      "iocs": [],
+      "assets": "Turkish suppliers, payment partners, contractors and subsidiaries; internet-facing VPNs, firewalls, ESXi and backup servers.",
+      "gaps": [
+        "No victim confirmation found for any December claim.",
+        "No intrusion method shown for any listed organisation.",
+        "SoulGroup and M3rx are poorly documented."
+      ],
+      "families": [
+        "The Gentlemen",
+        "Qilin"
+      ],
+      "related": {
+        "q": "Turkey"
+      },
+      "sources": [
+        {
+          "n": 1,
+          "title": "Argos Data Lab: ransomware claims, country TR",
+          "pub": "Argos Sentinel",
+          "date": "2026-12-12",
+          "url": "datalab.html",
+          "type": "Argos data"
+        },
+        {
+          "n": 2,
+          "title": "Ransomware victims in Türkiye",
+          "pub": "Ransomware.live",
+          "date": "accessed 12 Dec 2026",
+          "url": "https://www.ransomware.live/map/TR",
+          "type": "Leak-site tracker"
+        },
+        {
+          "n": 3,
+          "title": "Victim: Polat Yol Yap",
+          "pub": "Ransomware.live",
+          "date": "11 Dec 2026",
+          "url": "https://www.ransomware.live/id/UG9sYXQgWW9sIFlhcEB0aGVnZW50bGVtZW4",
+          "type": "Leak-site tracker"
+        },
+        {
+          "n": 4,
+          "title": "Victim: Parolapara Elektronik Para ve Ödeme Hizmetleri A.Ş",
+          "pub": "Ransomware.live",
+          "date": "9 Dec 2026",
+          "url": "https://www.ransomware.live/id/UGFyb2xhcGFyYSBFbGVrdHJvbmlrIFBhcmEgdmUgw5ZkZW1lIEhpem1ldGxlcmkgQS7FnkBibGFja25ldmFz",
+          "type": "Leak-site tracker"
+        },
+        {
+          "n": 5,
+          "title": "Press statement on Parolapara Elektronik Para ve Ödeme Hizmetleri AŞ (Turkish)",
+          "pub": "Istanbul Anadolu Chief Public Prosecutor's Office",
+          "date": "5 Jun 2026",
+          "url": "https://istanbulanadolu.adalet.gov.tr/istanbul-anadolu-cumhuriyet-bassavciliginin-parolapara-elektronik-para-ve-odeme-hizmetleri-asye-il",
+          "type": "Prosecutor statement"
+        },
+        {
+          "n": 6,
+          "title": "Victim: Turkish Airlines Business Class Services",
+          "pub": "Ransomware.live",
+          "date": "5 Dec 2026",
+          "url": "https://www.ransomware.live/id/VHVya2lzaCBBaXJsaW5lcyBCdXNpbmVzcyBDbGFzcyBTZXJ2aWNlc0BTb3VsR3JvdXA",
+          "type": "Leak-site tracker"
+        },
+        {
+          "n": 7,
+          "title": "Victim: Genel Havacılık A.Ş.",
+          "pub": "Ransomware.live",
+          "date": "7 Dec 2026",
+          "url": "https://www.ransomware.live/id/R2VuZWwgSGF2YWPEsWzEsWsgQS7Fni5AU291bEdyb3Vw",
+          "type": "Leak-site tracker"
+        },
+        {
+          "n": 8,
+          "title": "The Gentlemen Ransomware: Profile and Defenses",
+          "pub": "Brandefense",
+          "date": "2026",
+          "url": "https://brandefense.io/knowledge-hub/ransomware-groups/the-gentlemen/",
+          "type": "Vendor compilation"
+        },
+        {
+          "n": 9,
+          "title": "KVKK limits publication period for data breach notices to 60 days",
+          "pub": "CMS",
+          "date": "2026",
+          "url": "https://cms.law/en/tur/legal-updates/kvkk-limits-publication-period-for-data-breach-notices-to-60-days",
+          "type": "Law firm note"
+        },
+        {
+          "n": 10,
+          "title": "Türkiye Ransomware Nabzı",
+          "pub": "fidyeyazilim.com",
+          "date": "accessed 12 Dec 2026",
+          "url": "https://fidyeyazilim.com/turkiye",
+          "type": "National tracker"
+        },
+        {
+          "n": 11,
+          "title": "Black Nevas Targets Turkish Firm Parolapara Elektronik",
+          "pub": "DeXpose",
+          "date": "10 Dec 2026",
+          "url": "https://www.dexpose.io/black-nevas-targets-turkish-firm-parolapara-elektronik/",
+          "type": "Monitoring site"
+        }
+      ],
+      "detections": []
+    },
+    {
+      "status": "Developing",
+      "updated": "2026-12-12",
       "detections": [],
       "id": "unm-health-cyberattack-byod-2026-10",
       "title": "UNM Health: cyberattack forced New Mexico's only Level I trauma centre to divert ambulances; group's data-theft claim unconfirmed",
@@ -569,6 +1630,17 @@
           "s": [
             4
           ]
+        },
+        {
+          "d": "2026-12-12",
+          "t": "Story deepened",
+          "x": "Argos set out which account of the exposed data to rely on and added steps for fraud and help-desk teams; no new company statement was found. [1][2][3][6]",
+          "s": [
+            1,
+            2,
+            3,
+            6
+          ]
         }
       ],
       "sections": [
@@ -584,6 +1656,13 @@
           "p": [
             "Two reports carried by Yahoo quote the email: the Online Doctor service used, medicines prescribed, consultation history and outcomes and the dispensing pharmacy chosen may have been accessed, along with home address, security question and answer and Boots Advantage Card number. [1][2]",
             "A separate account of the notice lists date of birth, security question and answer, mobile number and home address, and says there is no evidence that medical information or payment details were taken. [3] London Streets notes both versions and says public material does not reconcile them. [4] Argos view: different customers may have received different letters, but that is a guess; until Boots says so, assume the wider set if your email listed it."
+          ]
+        },
+        {
+          "h": "Which account to rely on",
+          "p": [
+            "The fuller list, which includes medicines and consultation outcomes, comes from reporting that quotes the customer email directly. [1][2] The narrower list, with no medical information, appears in another account of the company's notice. [3] A later rewrite of press coverage repeats the fuller list and adds no independent confirmation. [6]",
+            "Argos view: for protective decisions use the fuller list, because underestimating exposure of treatment data costs customers more than overestimating it. Do not report either list as settled."
           ]
         },
         {
@@ -615,6 +1694,13 @@
           "h": "Detection and hunting",
           "p": [
             "No indicators are published. Argos suggestions for organisations running patient or customer portals: alert on unusual volumes of account record reads, review access to security question data, and watch help desks for callers who know address and prescription details."
+          ]
+        },
+        {
+          "h": "What fraud and help-desk teams should do",
+          "p": [
+            "A caller who can quote a home address, Advantage Card number or a medicine may still be a criminal, since those are among the fields customers were told may have been accessed. [1][2] Argos view: banks, pharmacies and clinics should not treat such details as proof of identity, should route medication or payment queries through call-back, and should record suspected lure messages so patterns can be seen.",
+            "Organisations running similar online prescribing services should check, as an Argos suggestion, how security answers are stored, whether support staff can view consultation history without a logged reason, and whether bulk reads of patient records raise an alert."
           ]
         },
         {
@@ -717,6 +1803,14 @@
           "pub": "Malay Mail (PA/dpa)",
           "date": "12 Dec 2026",
           "url": "https://www.malaymail.com/news/money/2026/12/12/wizz-air-jet2-premier-inn-gumtree-among-latest-companies-hit-by-data-breaches/246978",
+          "type": "News"
+        },
+        {
+          "n": 6,
+          "title": "Boots Online Doctor Cyber Incident May Have Exposed Health Data and Personal Details",
+          "pub": "ByteWire News (rewrite citing RTÉ, Independent, The National)",
+          "date": "11 Dec 2026",
+          "url": "https://bytewire.news/boots-online-doctor-cyber-incident-may-have-exposed-health-data-and-personal-details/",
           "type": "News"
         }
       ],
@@ -1045,6 +2139,14 @@
           ]
         },
         {
+          "d": "2026-05-22",
+          "t": "Deeper analysis published",
+          "x": "Elastic described the earlier build's injection, persistence and the sender-check weakness. [4]",
+          "s": [
+            4
+          ]
+        },
+        {
           "d": "2026-06-18",
           "t": "Updated resolver seen",
           "x": "A transaction decodes to a server address under the new scheme. [1]",
@@ -1068,6 +2170,16 @@
             1,
             3
           ]
+        },
+        {
+          "d": "2026-12-12",
+          "t": "Story deepened",
+          "x": "Argos added capabilities, persistence, the new encryption scheme, hashes and a note on outdated sinkhole advice. [4][5][6]",
+          "s": [
+            4,
+            5,
+            6
+          ]
         }
       ],
       "sections": [
@@ -1082,21 +2194,35 @@
           "h": "Delivery seen earlier",
           "p": [
             "In the April campaign, attackers posing as a venture capital firm approached targets on LinkedIn, moved them to a Telegram group and asked them to open an attacker-controlled Obsidian vault. [2] Once the victim enabled community plugin sync, the Shell Commands plugin ran attacker commands; on Windows a PowerShell script fetched the PHANTOMPULL loader, and on macOS an AppleScript dropper set up persistence. [2] No software vulnerability was needed. [2]",
-            "Elastic's new report concerns the implant and loader; it does not establish how the updated sample reached anyone. [3]"
+            "Elastic's new report concerns the implant and loader; it does not establish how the updated sample reached anyone. [3]",
+            "Step by step, the April chain was: contact on LinkedIn, a move to Telegram, a request to use a shared Obsidian cloud vault as a management database, the victim switching on community plugin sync, and the pre-staged Shell Commands setting launching Base64-encoded PowerShell when the vault opened. [6]",
+            "On Windows the script used BitsTransfer to fetch PHANTOMPULL, which decrypts an AES-256-CBC payload and loads the implant into memory. [6] On macOS the dropper created a LaunchAgent and could fall back to a Telegram channel to obtain a backup server domain. [6]"
+          ]
+        },
+        {
+          "h": "Capabilities and persistence",
+          "p": [
+            "Elastic's May analysis of the earlier build listed eight commands: inject, drop, screenshot, keylog, uninstall, elevate, downgrade and self-restart. [4] The elevate command uses a known user account control bypass. [4]",
+            "Injection takes three routes: shellcode stomped into dbghelp.dll, executables launched through debugging interfaces, and DLLs mapped by hand with thread hijacking. [4]",
+            "Persistence on Windows used three scheduled tasks named DotNetSvcUpdateTask, DotNetSvcCoreTask and DotNetSvcUserTask, each running rundll32.exe against a stub DLL, svcagent.dll, placed under ProgramData\\AssetMon with fallbacks to the user profile and temp folders. [4]",
+            "Whether the December build keeps the same task names is not stated in the sources Argos opened, so treat them as hunting leads rather than current facts. [4][5]"
           ]
         },
         {
           "h": "What changed",
           "p": [
             "Three commands start, run and stop a PowerShell session through an embedded .NET helper called PSBridge, inside the host process. [1][3] It writes a temporary DLL named psb_ plus hexadecimal characters and an output file that is read back and deleted. [1][3]",
-            "The loader checks for debuggers, virtual machines and analysis tools and stops above a score threshold, then decrypts the implant and tries to place it over a section of a legitimate Windows DLL, falling back to private memory. [1][3] After repeated connection failures the implant waits longer between attempts. [1]"
+            "The loader checks for debuggers, virtual machines and analysis tools and stops above a score threshold, then decrypts the implant and tries to place it over a section of a legitimate Windows DLL, falling back to private memory. [1][3] After repeated connection failures the implant waits longer between attempts. [1]",
+            "The loader requires at least two processors and exits if its environment score exceeds three; it maps the payload over apphelp.dll or propsys.dll. [5] Output from the PowerShell session is capped at 240 KiB per post, with a default timeout of 30 seconds. [5]"
           ]
         },
         {
           "h": "Command and control",
           "p": [
             "The implant asks public Blockscout explorers on Ethereum, Base and Optimism for transactions from a configured wallet, decrypts a server address from the transaction data and then talks to that server directly. [1][3] The blockchain supplies only the address. [3]",
-            "Previously anyone who knew the wallet could decode or redirect it. The new scheme uses an embedded secret and a sender check, so that sinkhole method and searches for the old fixed prefix no longer work. [1][3]"
+            "Previously anyone who knew the wallet could decode or redirect it. The new scheme uses an embedded secret and a sender check, so that sinkhole method and searches for the old fixed prefix no longer work. [1][3]",
+            "In the new scheme the key is derived with HMAC-SHA256 from a 32-byte embedded secret, the first 16 bytes of the transaction data are a nonce, at most 511 bytes are accepted and the decrypted text must begin with http. [5]",
+            "The earlier fixed server paths under /v1/telemetry/ were replaced with paths that differ by build. [4][5] The new build also queries a newer Blockscout address-transactions interface. [5]"
           ]
         },
         {
@@ -1109,13 +2235,20 @@
           "h": "Indicators, detection and hunting",
           "p": [
             "Indicators listed below come from Elastic's two reports and are single-source. [1][2] Useful behaviours: Obsidian spawning a shell or PowerShell; new Obsidian plugin files from a synced vault; psb_ files in the temp folder correlated with the process that wrote them; and workstation requests to blockchain explorer interfaces from processes that have no reason to make them. [1][2][3]",
-            "A query to Blockscout alone is weak evidence; pair it with the wallet, file hashes or endpoint activity. [3]"
+            "A query to Blockscout alone is weak evidence; pair it with the wallet, file hashes or endpoint activity. [3]",
+            "The December report lists SHA-256 values for the new implant, the PSBridge helper and the delivery wrapper; they are given in the indicator table as printed by GBHackers. [5] Elastic published a YARA rule named Windows_Trojan_PhantomPulse with the May analysis. [4] A rule written for the older build may not match the new one, which is an Argos caution."
           ]
         },
         {
           "h": "Mitigation and what it does not cover",
           "p": [
             "Restrict Obsidian community plugins and sync from unknown vaults, treat requests to enable plugin sync as suspicious and block the published indicators. [2] Script-block and process-based PowerShell monitoring may not see in-process use, and blocking one domain does not stop the operators publishing a new one on-chain. [1][3]"
+          ]
+        },
+        {
+          "h": "Conflicting or dated guidance",
+          "p": [
+            "A research note from April advised that defenders could redirect infected machines by posting a newer transaction, because the implant did not check the sender. [6] That was true of the earlier build and Elastic's May paper said the same; the December update adds a sender check, so the advice no longer holds for it. [4][5]"
           ]
         },
         {
@@ -1195,13 +2328,44 @@
           "value": "0xB18ECA22C43a34021d885c63340e81f4d5a6a68e",
           "confidence": "single-source",
           "source": "Elastic"
+        },
+        {
+          "type": "sha256",
+          "value": "2ba84f218b65b2f15a8514c0b2ac530f490576d3f083139bf4267c150facf002",
+          "confidence": "single-source; verify length against Elastic before blocking",
+          "source": "GBHackers citing Elastic"
+        },
+        {
+          "type": "sha256",
+          "value": "70bbb38b70fd836d66e8166ec27be9aa8535b3876596fc80c45e3de4ce327980",
+          "confidence": "single-source; earlier loader; verify against Elastic",
+          "source": "Elastic"
+        },
+        {
+          "type": "wallet",
+          "value": "0xc117688c530b660e15085bF3A2B664117d8672aA",
+          "confidence": "single-source; earlier campaign",
+          "source": "Elastic"
+        },
+        {
+          "type": "sha256",
+          "value": "1d9f89f590f68f12126c1196ed5520c1bf40eb2631392497a55d109e3cec32ed",
+          "confidence": "single-source; verify against Elastic before blocking",
+          "source": "GBHackers citing Elastic"
+        },
+        {
+          "type": "sha256",
+          "value": "6dcf6401113111e7b4991efbcbb1735f5abe84a7ea2b866ccda10daf80f86820",
+          "confidence": "single-source; verify against Elastic before blocking",
+          "source": "GBHackers citing Elastic"
         }
       ],
       "assets": "Windows and macOS workstations of finance and crypto staff.",
       "gaps": [
         "Delivery of new version unknown.",
         "No actor.",
-        "File hashes not copied; take them from the Elastic report."
+        "Persistence in the December build not confirmed.",
+        "Published hashes should be checked against Elastic's own table before blocking."
       ],
       "sources": [
         {
@@ -1227,6 +2391,30 @@
           "date": "11 Dec 2026",
           "url": "https://cybersecuritynews.com/phantompulse-rat/",
           "type": "News"
+        },
+        {
+          "n": 4,
+          "title": "PHANTOMPULSE: anatomy of a hijackable blockchain-C2 RAT",
+          "pub": "Elastic Security Labs",
+          "date": "22 May 2026",
+          "url": "https://elastic.co/security-labs/blockchain-c2-phantompulse-rat-sinkhole",
+          "type": "Original research"
+        },
+        {
+          "n": 5,
+          "title": "Hackers Upgrade PhantomPulse Malware to Run Hidden PowerShell Commands on Windows",
+          "pub": "GBHackers",
+          "date": "11 Dec 2026",
+          "url": "https://gbhackers.com/phantompulse-malware-attack/",
+          "type": "News"
+        },
+        {
+          "n": 6,
+          "title": "PHANTOMPULSE research note",
+          "pub": "Cloud Security Alliance Labs",
+          "date": "16 Apr 2026",
+          "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-phantompulse-rat-obsidian-20260416-csa-sty/",
+          "type": "Research note"
         }
       ],
       "related": {
@@ -4550,6 +5738,15 @@
             4,
             5
           ]
+        },
+        {
+          "d": "2026-12-12",
+          "t": "Story deepened",
+          "x": "Argos added the confirmed scale of the Bordeaux case, the gap between claimed and estimated volume there, and public advice. [6][7]",
+          "s": [
+            6,
+            7
+          ]
         }
       ],
       "sections": [
@@ -4570,7 +5767,17 @@
         {
           "h": "Background",
           "p": [
-            "In February 2026 Cegedim Santé disclosed a separate breach of its MLM software: about 1,500 of 3,800 doctors affected and 15.8 million administrative patient records in the published file, with about 165,000 carrying a sensitive doctor's note and no medical records included. [3] One report gives about 15 million people and nearly 169,000 annotated records, so the annotated figure differs between accounts. [4] No link between that incident and this claim is established. [2][4]"
+            "In February 2026 Cegedim Santé disclosed a separate breach of its MLM software: about 1,500 of 3,800 doctors affected and 15.8 million administrative patient records in the published file, with about 165,000 carrying a sensitive doctor's note and no medical records included. [3] One report gives about 15 million people and nearly 169,000 annotated records, so the annotated figure differs between accounts. [4] No link between that incident and this claim is established. [2][4]",
+            "Accounts of the February incident also differ on the headline figure, with one report citing the Health Ministry for about 15 million people affected through the MonLogicielMedical product. [7]"
+          ]
+        },
+        {
+          "h": "The Bordeaux case and what it does and does not show",
+          "p": [
+            "CHU de Bordeaux confirmed that medical and identity data on nearly four million people was posted on the dark web, a provisional figure pending a final forensic report. [6] The hospital estimated about 30 GB was taken, 2 GB of it from patient records, while ScarlettGroup said it held 747 GB, which the hospital had not confirmed. [6]",
+            "Attackers reportedly used a flaw in unnamed third-party software there, and two systems were affected: the patient record system and a server holding administrative and legal documents. [6]",
+            "The gap between 30 GB estimated by the victim and 747 GB claimed by the group is a reason to treat the 84 GB claimed for Cegedim with care (Argos view). [6][7]",
+            "No technical link between the Bordeaux intrusion and the Cegedim claim has been established. [7] Argos does not assume the same software or entry route."
           ]
         },
         {
@@ -4598,6 +5805,12 @@
           ]
         },
         {
+          "h": "Advice for people who may be in the data",
+          "p": [
+            "French reporting advises caution with calls or messages that pose as laboratories, insurers or banks, never passing on codes received by text message, calling back on official numbers and watching accounts for unknown direct debits. [7] Suspicious texts can be reported to 33700 and help is available from cybermalveillance.gouv.fr. [7]"
+          ]
+        },
+        {
           "h": "Business and regulatory impact",
           "p": [
             "Health data is sensitive under EU data protection law, and a confirmed breach would bring notification duties; none is reported yet. For banks, exposed company bank details raise payment-fraud risk (Argos view). Insurers that use Cegedim processing should ask for written confirmation of scope."
@@ -4619,7 +5832,8 @@
           "h": "Argos assessment and outlook",
           "p": [
             "Severity Medium while unconfirmed; High if Cegedim confirms patient or payment data. Confidence: low on the claim's scope. Status Developing.",
-            "Outlook for 7 to 30 days: expect a company statement and possibly publication after the deadline."
+            "Outlook for 7 to 30 days: expect a company statement and possibly publication after the deadline.",
+            "What the Bordeaux case adds is that this group has published data from a confirmed victim, so the deadline for Cegedim should be taken seriously even though the contents are unproven. [6]"
           ]
         }
       ],
@@ -4696,6 +5910,22 @@
           "date": "12 Dec 2026",
           "url": "https://www.ransomware.live/id/Y2VnZWRpbS5jb21AU2NhcmxldHRncm91cA",
           "type": "Leak-site tracker"
+        },
+        {
+          "n": 6,
+          "title": "Cyberattaque au CHU de Bordeaux : quatre millions de patients exposés",
+          "pub": "Entrevue",
+          "date": "Dec 2026",
+          "url": "https://entrevue.fr/sante/sante-publique/cyberattaque-au-chu-de-bordeaux-quatre-millions-de-patients-exposes/",
+          "type": "News"
+        },
+        {
+          "n": 7,
+          "title": "Cegedim piraté : données médicales et RIB revendiqués",
+          "pub": "iPhonote",
+          "date": "12 Dec 2026",
+          "url": "https://www.iphonote.com/actu/389253/cegedim-piratage-donnees-medicales-rib",
+          "type": "News"
         }
       ],
       "related": {
