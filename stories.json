@@ -2,6 +2,1265 @@
   "updated": "2026-12-12",
   "stories": [
     {
+      "id": "lg-group-cyberattacks-production-halt-2026-12",
+      "title": "LG Group cyberattacks: battery maker halts all 15 plants for up to 87 hours, and the government links incidents at three affiliates",
+      "status": "Developing",
+      "severity": "High",
+      "topic": "Cyberattack",
+      "started": "2026-12-06",
+      "updated": "2026-12-12",
+      "takeaways": [
+        "LG Energy Solution detected an external cyberattack early on 6 December, cut its networks in Korea and abroad, and suspended production at its plants worldwide. [2][5]",
+        "All 15 facilities in six countries were running again by the night of 9 December, about 87 hours after production stopped. [8][9]",
+        "LG CNS, the group's IT arm, found signs of intrusion the same day on a server managing cloud PCs for some affiliates, and LG Electronics reported its own incident on 8 December. [1][4][10]",
+        "Korea's science ministry says the three incidents are related and formed a public-private investigation team on 11 December, but has not said how they connect. [9][11]",
+        "Ransomware is suspected in Korean media but not confirmed, no group had claimed the attack at the time of reporting, and the company says the malware it found had not been activated. [3][5]"
+      ],
+      "frameworks": [
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1199",
+          "label": "Trusted Relationship",
+          "note": "Argos hypothesis only: a shared IT provider's management server serves several affiliates. No source says this was the route."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1486",
+          "label": "Data Encrypted for Impact",
+          "note": "Watch item only. Ransomware is suspected, and the company says the malware found had not been activated."
+        }
+      ],
+      "timeline": [
+        {
+          "d": "2025-11-01",
+          "t": "Earlier ransomware event",
+          "x": "A ransomware attack at an LG Energy Solution overseas plant temporarily disrupted operations in November 2025, and the Akira group claimed about 1.7 TB of data. The day shown is a placeholder for the month. [3]",
+          "s": [
+            3
+          ]
+        },
+        {
+          "d": "2026-11-27",
+          "t": "Separate partner-system intrusion",
+          "x": "An unauthorised party accessed a vendor account registration system, exposing some employees' names, departments and email addresses. [2]",
+          "s": [
+            2
+          ]
+        },
+        {
+          "d": "2026-12-06",
+          "t": "Attack detected, plants stopped",
+          "x": "LG Energy Solution detected the attack early on Sunday and shut down its networks. LG CNS found signs of intrusion in its cloud PC environment. [2][4][5]",
+          "s": [
+            2,
+            4,
+            5
+          ]
+        },
+        {
+          "d": "2026-12-07",
+          "t": "Filing and first restarts",
+          "x": "The company filed with the exchange, and seven of 15 plants had resumed by 3 p.m. and ten by 10 p.m. Seoul time. [2][5][6]",
+          "s": [
+            2,
+            5,
+            6
+          ]
+        },
+        {
+          "d": "2026-12-08",
+          "t": "LG Electronics reports; 13 plants running",
+          "x": "LG Electronics reported an incident, and 13 of the battery maker's 15 plants were operating. [1][10]",
+          "s": [
+            1,
+            10
+          ]
+        },
+        {
+          "d": "2026-12-09",
+          "t": "All plants running",
+          "x": "The last plant, Nanjing Plant 2 in China, restarted at about 10 p.m. [8][9]",
+          "s": [
+            8,
+            9
+          ]
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Serious incident finding",
+          "x": "A government review committee classed the incidents as serious, and the President called for urgent security checks of strategic technology facilities. [1][8]",
+          "s": [
+            1,
+            8
+          ]
+        },
+        {
+          "d": "2026-12-11",
+          "t": "Joint investigation opens",
+          "x": "The Ministry of Science and ICT formed a public-private team covering LG CNS, LG Energy Solution and LG Electronics. [1][11]",
+          "s": [
+            1,
+            11
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "h": "What happened and why it matters",
+          "p": [
+            "LG Energy Solution, South Korea's largest battery maker, detected an external cyberattack in the early hours of Sunday 6 December and shut down network systems to stop it spreading. [2][7]",
+            "The shutdown suspended manufacturing at all of its facilities worldwide, in South Korea, the United States, Canada, Poland, China and Indonesia. [2]",
+            "The company supplies carmakers including Tesla, General Motors and Hyundai, and also makes energy storage systems. [7]",
+            "Over the same weekend LG CNS, the group's IT services affiliate, detected suspected intrusion activity in the cloud PC service it provides to some LG companies, and LG Electronics later reported an incident of its own. [4][1]",
+            "Argos judges this important beyond Korea for one reason: a single defensive decision to cut the network stopped every plant of a global manufacturer at once, so the business impact came from how sites depend on central systems as much as from the intrusion itself. A company spokesperson has been quoted as saying the global network is linked for technology sharing, which means an attack on one system can spread across it. [8]"
+          ]
+        },
+        {
+          "h": "Background and root cause",
+          "p": [
+            "The root cause is not public. Investigators have not said how the attacker got in, what malware was used or which system was entered first. [3][9]",
+            "The one technical location reported so far is at LG CNS: the suspicious activity was found on a central server that manages virtual desktop (cloud PC) accounts for affiliates, not on individual employee devices. [10][4]",
+            "Affiliates reported to use that service include LG Electronics, LG Innotek and LG Display. [10]",
+            "A virtual desktop management server controls which users reach which hosted machines, so Argos regards a confirmed compromise there as serious for every company that relies on it. That is a general statement about the technology and not a finding about this case.",
+            "LG Energy Solution had a separate security event nine days earlier, on 27 November, when an unauthorised party accessed a vendor account registration system and some employees' names, departments and email addresses were exposed. [2]",
+            "The company said no customer data, national identity numbers or financial information was exposed in that earlier event. [2][3]",
+            "It also had a ransomware attack at an overseas plant in November 2025 that temporarily disrupted operations and that the Akira group claimed. [3]",
+            "No source Argos opened establishes a link between either earlier event and the December attack. The company has been reported to be checking for a link to the November partner-system intrusion. [8]"
+          ]
+        },
+        {
+          "h": "Scope and scale",
+          "p": [
+            "LG Energy Solution has 15 production facilities in six countries, and all of them stopped. [8][4]",
+            "Production stopped at 7 a.m. Seoul time on 6 December and the final plant restarted at 10 p.m. on 9 December, a span of 87 hours. [8][9]",
+            "The first seven sites back were in the United States: Holland and Lansing in Michigan, two sites in Arizona, and joint ventures with General Motors in Tennessee, Honda in Ohio and Hyundai in Georgia. [4]",
+            "Sites still idle on the afternoon of 7 December included a second General Motors joint venture plant in Ohio, the Ochang complex in Korea, Windsor in Canada, Wroclaw in Poland, Karawang in Indonesia and the Chinese plants. [4]",
+            "The exchange filing put the affected share at 32.4% of revenue, but that figure covers only the Korean operations at Ochang, so the worldwide share is larger. [5]",
+            "A separately quoted figure of 7.66 trillion won (about 5.82 billion US dollars) is the company's domestic revenue for last year from the suspended operations, not a loss estimate. [2]",
+            "The company says it is still working out the total loss, which depends on inventory at each plant and on how much delayed output can be made up. [9]",
+            "An outside estimate of about 200 billion won in lost revenue is unconfirmed, and the publication relaying it says the real figure may be smaller. [8]",
+            "No customer had announced a production stoppage in the reporting Argos reviewed, and Bloomberg Intelligence estimated that the company holds one to two months of inventory. [8][6]",
+            "Shares fell as much as 5.5% on 7 December before recovering part of the loss. [6]",
+            "Analysts differed on energy storage: one view was that there was almost no inventory buffer, another that deliveries may have slipped two to three days. [8]"
+          ]
+        },
+        {
+          "h": "Attack chain and ATT&CK mapping",
+          "p": [
+            "No attack chain has been published. The observable sequence is: detection of activity on the LG CNS cloud PC management server and of an external attack at LG Energy Solution on 6 December, network isolation, then staged restoration after security checks. [4][10][2]",
+            "Initial access, privilege escalation, lateral movement and exfiltration are all unreported. [9]",
+            "Argos offers two tentative ATT&CK reference points for hunting, not findings. Trusted Relationship (T1199) applies only if the shared IT provider turns out to be the route between companies. Data Encrypted for Impact (T1486) applies only if the suspected ransomware is confirmed.",
+            "The company has said follow-up checks showed the malware it found had not been activated, and media report that its internal investigation found no evidence that data was stolen or that manufacturing facilities were taken over. [3]"
+          ]
+        },
+        {
+          "h": "Actor and attribution",
+          "p": [
+            "No actor has been named by the company or the government. [3][11]",
+            "No ransomware group had claimed the attack when BleepingComputer reported on 7 December. [5]",
+            "Al Jazeera places the event in a run of attacks on Korean organisations, including an October campaign against financial firms that CrowdStrike assessed with moderate confidence as likely the work of a financially motivated Chinese speaker. [7]",
+            "That assessment concerns the financial sector campaign, and the report does not connect it to LG. [7]",
+            "Argos assesses attribution as unknown, and would not treat the earlier Akira claim from 2025 as evidence about who did this."
+          ]
+        },
+        {
+          "h": "Detection and hunting guidance",
+          "p": [
+            "No indicators of compromise, malware names or file hashes have been published by any source Argos opened. [3][5]",
+            "The guidance below is Argos's own, derived from the reported location of the activity, and needs validation in each environment.",
+            "Organisations that run virtual desktop infrastructure should review administrator sign-ins to the management or connection servers, new or changed administrator accounts, new scheduled tasks and services on those servers, and software pushed from them to hosted desktops.",
+            "Organisations that use an affiliate or outside provider for desktops should ask for that provider's logs for the same checks and confirm which of the provider's accounts can reach their network.",
+            "Manufacturers should check whether remote-access and desktop paths reach plant networks, and whether unexplained administration tools appear on servers at the boundary between office IT and factory systems, which is also the hunting advice one industrial security publication gives for this case. [8]"
+          ]
+        },
+        {
+          "h": "Mitigation and remediation",
+          "p": [
+            "LG Energy Solution isolated its networks, checked systems and restarted sites in stages. [2][5]",
+            "LG CNS shut down the affected system and suspended employee access, and reported that some affiliate systems had been restored after checks. [10][4]",
+            "LG Electronics moved staff from cloud PCs to local PCs and said operations remained normal. [4]",
+            "There is no vendor patch to apply, because no vulnerability has been identified. [3]",
+            "Argos suggests four measures that do not depend on knowing the entry point: put virtual desktop management consoles behind phishing-resistant multi-factor authentication and a separate administration network; decide in advance which plants can keep running on local control if corporate networks are cut; rehearse a phased restart; and keep offline backups of the systems production depends on.",
+            "Restarting plants does not show that the intruder is gone or that no data left. The investigation that would answer both is still open. [1][9]"
+          ]
+        },
+        {
+          "h": "Business and regulatory impact",
+          "p": [
+            "Three group companies have reported incidents to the authorities, and the ministry and the Korea Internet and Security Agency required each to preserve related data. [1]",
+            "The investigation team is led by the ministry's director-general for information security and network policy and includes the industry ministry, the agency and private experts in forensics, malware and cloud systems. [1]",
+            "The ministry says it will publish what it finds about cause and damage. [1]",
+            "Police were asked to investigate and reportedly upgraded the matter to a formal investigation on 8 December. [8]",
+            "For critical-infrastructure and energy readers, this supplier also makes energy storage systems, so delivery delays could matter to storage projects. [7][8]",
+            "For financial-services readers, Argos sees two transferable questions: which shared IT provider could take several of your entities or suppliers offline at once, and whether your plans cover an outage caused by your own containment decision."
+          ]
+        },
+        {
+          "h": "Competing and conflicting accounts",
+          "p": [
+            "Ransomware: Korean media report it as suspected, while the company has not confirmed it. [3][5]",
+            "Malware: the company says malicious code was found but had not activated, which sits uneasily with early talk of ransomware; neither account is detailed enough to reconcile them. [3][8]",
+            "Data: the company called a serious data breach unlikely and media report no evidence of theft, but no forensic finding has been published. [2][3]",
+            "Linkage: on 7 December LG CNS had not said the two incidents were connected, while by 11 December the ministry was treating the three as related. [4][9][11]",
+            "Restart count: reports of seven, ten, thirteen and fifteen plants reflect different times of day and different days, not a disagreement. [4][5][8]"
+          ]
+        },
+        {
+          "h": "What is not yet known and what would change the assessment",
+          "p": [
+            "Unknown are the entry point, how the cloud PC intrusion relates to the production halt, where the activity started, whether it moved between affiliates and what evidence supports the government's finding of a link. [9]",
+            "Also unknown are whether any data was taken and how large the loss is. [9]",
+            "Argos would raise severity to Critical if the ministry reports theft of battery or manufacturing technology, control of plant systems, or a route through LG CNS that reached customers outside the group. It would lower it if the investigation shows the intrusion was confined to office systems with no data taken."
+          ]
+        },
+        {
+          "h": "Argos assessment and outlook",
+          "p": [
+            "Argos assesses with high confidence that production stopped worldwide and resumed within four days, because company filings and statements are reported consistently by several publishers. [2][5][9]",
+            "Argos assesses with moderate confidence that the incidents at the three affiliates are connected, since this rests on the ministry's stated finding without published evidence. [9][11]",
+            "Argos has low confidence in any statement about the method, the actor or data loss.",
+            "Severity is High because of the worldwide production halt; status is Developing because the government investigation has only just opened. [1]",
+            "Over the next 7 to 30 days Argos expects preliminary findings or leaks about the entry route, possible data-exposure notices from any of the three companies, and a chance that an extortion group posts a claim. A claim alone would not prove theft.",
+            "Separately, Samsung Electronics is reported to be investigating a document leak through an outsourcing partner; no source links it to the LG incidents. [12]"
+          ]
+        }
+      ],
+      "table": {
+        "title": "LG Energy Solution plants back in operation (of 15)",
+        "head": [
+          "Time (Seoul)",
+          "Plants running",
+          "Source"
+        ],
+        "rows": [
+          [
+            "7 Dec, 3 p.m.",
+            "7",
+            "[2][4]"
+          ],
+          [
+            "7 Dec, 10 p.m.",
+            "10",
+            "[5][6]"
+          ],
+          [
+            "8 Dec",
+            "13",
+            "[8][10]"
+          ],
+          [
+            "9 Dec, about 10 p.m.",
+            "15",
+            "[8][9]"
+          ]
+        ]
+      },
+      "actions": [
+        {
+          "priority": "P1",
+          "a": "If LG CNS, LG Energy Solution or LG Electronics connects to your network or handles your data: ask what was accessed, review and restrict those connections, and rotate shared credentials",
+          "owner": "Third-party risk lead",
+          "when": "within 48 h",
+          "invest": "low",
+          "risk": "Onward access from an affected supplier",
+          "metric": "Connections inventoried, supplier response on file",
+          "src": [
+            1,
+            10
+          ]
+        },
+        {
+          "priority": "P2",
+          "a": "Review administrator activity on virtual desktop management servers and require phishing-resistant MFA for them",
+          "owner": "Infrastructure lead",
+          "when": "within 7 days",
+          "invest": "medium",
+          "risk": "Takeover of a server that controls many desktops",
+          "metric": "Admin accounts reviewed, MFA enforced",
+          "src": [
+            10
+          ]
+        },
+        {
+          "priority": "P2",
+          "a": "Battery and energy-storage buyers: confirm delivery dates and buffer stock for LG Energy Solution orders",
+          "owner": "Procurement",
+          "when": "within 7 days",
+          "invest": "low",
+          "risk": "Project delay",
+          "metric": "Written delivery confirmation",
+          "src": [
+            6,
+            8
+          ]
+        },
+        {
+          "priority": "P3",
+          "a": "Exercise a containment scenario in which corporate networks are cut and each site must run or restart alone",
+          "owner": "Business continuity lead",
+          "when": "within 90 days",
+          "invest": "medium",
+          "risk": "Company-wide stoppage from one isolation decision",
+          "metric": "Exercise completed with site restart times",
+          "src": [
+            8
+          ]
+        }
+      ],
+      "iocs": [],
+      "detections": [],
+      "families": [],
+      "assets": "Virtual desktop infrastructure, shared IT service providers, plant and office network boundaries, battery and energy-storage supply.",
+      "gaps": [
+        "No confirmed entry point, malware family or actor.",
+        "No published evidence for the government's link between the three incidents.",
+        "No loss figure from the company.",
+        "No DART filing or LG statement page was opened directly; company statements are as reported.",
+        "The ministry release was read as republished by a Korean outlet."
+      ],
+      "related": {
+        "q": "LG Energy Solution"
+      },
+      "sources": [
+        {
+          "n": 1,
+          "title": "Science ministry opens investigation into incidents at three LG affiliates (Korean, ministry release)",
+          "pub": "Hwangyeong Ilbo",
+          "date": "11 Dec 2026",
+          "url": "https://www.hkbs.co.kr/news/articleView.html?idxno=840888",
+          "type": "Government release (republished)"
+        },
+        {
+          "n": 2,
+          "title": "LG Energy Solution suspends global production after cyberattack",
+          "pub": "The Korea Times",
+          "date": "7 Dec 2026",
+          "url": "https://www.koreatimes.co.kr/business/companies/20261207/lg-energy-solution-suspends-global-production-after-cyberattack",
+          "type": "News"
+        },
+        {
+          "n": 3,
+          "title": "Battery giant LG Energy Solution restarts some factories after cyberattack halts production",
+          "pub": "The Record",
+          "date": "7 Dec 2026",
+          "url": "https://therecord.media/lg-energy-cyberattack-factories",
+          "type": "News"
+        },
+        {
+          "n": 4,
+          "title": "LG CNS probes hacking of affiliates' cloud PC server",
+          "pub": "AJP (Aju Press)",
+          "date": "7 Dec 2026",
+          "url": "https://www.ajupress.com/view/20261207155313187",
+          "type": "News"
+        },
+        {
+          "n": 5,
+          "title": "LG Energy Solution cyberattack disrupts global production",
+          "pub": "BleepingComputer",
+          "date": "7 Dec 2026",
+          "url": "https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/",
+          "type": "News"
+        },
+        {
+          "n": 6,
+          "title": "LG Energy resumes most battery production after cyberattack",
+          "pub": "Transport Topics (Bloomberg)",
+          "date": "Dec 2026",
+          "url": "https://www.ttnews.com/articles/lg-energy-cyberattack",
+          "type": "News"
+        },
+        {
+          "n": 7,
+          "title": "South Korea's LG battery plants hit by cyberattack: What we know",
+          "pub": "Al Jazeera",
+          "date": "7 Dec 2026",
+          "url": "https://www.aljazeera.com/amp/news/2026/12/7/south-koreas-lg-battery-plants-hit-by-cyberattack-what-we-know",
+          "type": "News"
+        },
+        {
+          "n": 8,
+          "title": "LG Energy Solution cyberattack: 87 hours down, chips next?",
+          "pub": "Shattered",
+          "date": "12 Dec 2026",
+          "url": "https://shattered.io/lg-energy-solution-cyberattack-87-hour-shutdown-semiconductor-risk-dec-12/",
+          "type": "News analysis"
+        },
+        {
+          "n": 9,
+          "title": "Government investigates cause and damage of incidents at LG affiliates (Korean)",
+          "pub": "Insight",
+          "date": "11 Dec 2026",
+          "url": "https://www.insight.co.kr/news/585836",
+          "type": "News"
+        },
+        {
+          "n": 10,
+          "title": "LG CNS hacking traces found on VDI management server (Korean)",
+          "pub": "Gyeongin Broadcasting",
+          "date": "9 Dec 2026",
+          "url": "https://news.ifm.kr/news/articleView.html?idxno=486776",
+          "type": "News"
+        },
+        {
+          "n": 11,
+          "title": "Government forms joint public-private team to investigate cyber incidents at LG affiliates",
+          "pub": "The Asia Business Daily",
+          "date": "11 Dec 2026",
+          "url": "https://view.asiae.co.kr/en/article/2026121108164140806",
+          "type": "News"
+        },
+        {
+          "n": 12,
+          "title": "Samsung could be facing a major data breach involving thousands of internal files",
+          "pub": "Digital Trends",
+          "date": "12 Dec 2026",
+          "url": "https://www.digitaltrends.com/computing/samsung-cyberattack-data-breach/",
+          "type": "News"
+        }
+      ]
+    },
+    {
+      "id": "samsung-cloud-contractor-document-leak-2026-12",
+      "title": "Samsung Electronics investigates a leak of thousands of internal documents, reportedly taken through a cloud outsourcing partner",
+      "status": "Developing",
+      "severity": "High",
+      "topic": "Data breach",
+      "started": "2026-12-11",
+      "updated": "2026-12-12",
+      "takeaways": [
+        "Korean outlet IT Chosun reported on 11 December that thousands of internal Samsung Electronics work files, mostly office documents, were leaked from a cloud-based work system. Every other account Argos opened relies on that report. (single-source origin) [1][2][5]",
+        "The reported route is a domestic outsourcing partner that manages the system: attackers are said to have used access rights obtained there, without breaking into Samsung's core network. (single-source origin) [2][7]",
+        "Samsung is reported to say it is investigating; it has not named the partner, said what the files hold or given a date for the intrusion. [1][4]",
+        "Volume estimates differ: more than 10 GB in some accounts, tens of gigabytes in others. [2][7]",
+        "No group has claimed it and no link to the LG Group incidents of 6 to 8 December has been shown. [4][6]"
+      ],
+      "frameworks": [
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1199",
+          "label": "Trusted Relationship",
+          "note": "Argos mapping of the reported route through an outsourcing partner."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1078",
+          "label": "Valid Accounts",
+          "note": "Argos mapping of the reported use of access rights obtained through the partner."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1530",
+          "label": "Data from Cloud Storage",
+          "note": "Argos mapping of files taken from a cloud work system."
+        }
+      ],
+      "timeline": [
+        {
+          "d": "2026-12-06",
+          "t": "Separate LG incidents begin",
+          "x": "LG CNS detected unauthorised activity on a cloud PC management server used by LG affiliates. No source links this to Samsung. [3][6]",
+          "s": [
+            3,
+            6
+          ]
+        },
+        {
+          "d": "2026-12-11",
+          "t": "First report",
+          "x": "IT Chosun reported that internal Samsung documents had been leaked through a partner-managed cloud work system, as relayed by other outlets. [2][5][7]",
+          "s": [
+            2,
+            5,
+            7
+          ]
+        },
+        {
+          "d": "2026-12-12",
+          "t": "Wider coverage",
+          "x": "Further outlets reported that Samsung is looking into what happened, with no details on contents or timing. [1][6]",
+          "s": [
+            1,
+            6
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "h": "What happened and why it matters",
+          "p": [
+            "Samsung Electronics is investigating after Korean press reported that thousands of its internal work documents had been leaked from a cloud-based business system. [1]",
+            "The material is described as office documents and other everyday work files. [2][3]",
+            "The attackers are reported not to have broken directly into Samsung's own network, and to have gone through a domestic partner that manages the cloud work system. [2][5]",
+            "All of this traces to one original report by the Korean outlet IT Chosun, which Argos could not open; the outlets cited here are relaying it. [2][3][5]",
+            "Argos judges the story worth tracking despite that because of the company's position in semiconductors and electronics, and because the reported route, an outside administrator of a cloud workspace, is one many large organisations share."
+          ]
+        },
+        {
+          "h": "Background and root cause",
+          "p": [
+            "Outsourcing the running of a cloud work platform gives the provider accounts that can reach the customer's files. One report says the attackers obtained access permissions through the partner and used them to enter Samsung's cloud environment. [1]",
+            "Other accounts call these access credentials. [3][5]",
+            "How the partner itself was compromised has not been reported. [7]",
+            "One publication headlines the case as a stolen contractor token, but its own text attributes the intrusion only to access rights, and no report it cites says a token was stolen. [7]",
+            "Argos therefore does not treat token theft, session hijacking or any particular authentication weakness as established. No software vulnerability has been identified in the accounts Argos opened. [4][7]"
+          ]
+        },
+        {
+          "h": "Scope and scale",
+          "p": [
+            "The number of documents is given only as thousands. [1][2]",
+            "SamMobile and others put the volume at more than 10 GB. [2][3]",
+            "Other accounts of the same original report say tens of gigabytes. [1][7]",
+            "Size says little about harm: Samsung has not said what the files contain or whether commercially sensitive material is among them. [4][7]",
+            "Nothing reported so far indicates that customer accounts or consumer services were involved, but the company has not ruled it out. [1]",
+            "The partner has not been named, so other customers of the same provider cannot yet tell whether they are exposed. [4][5]"
+          ]
+        },
+        {
+          "h": "Attack chain and ATT&CK mapping",
+          "p": [
+            "The reported chain has three steps: compromise of the outsourcing partner, use of access obtained there to enter the cloud work system, and removal of files that were then exposed outside the company. [1][3]",
+            "Argos maps these to Trusted Relationship (T1199), Valid Accounts (T1078) and Data from Cloud Storage (T1530). The mapping rests on press accounts and no forensic finding.",
+            "Persistence, the duration of access, the exfiltration channel and where the files appeared have not been described. [1][4]"
+          ]
+        },
+        {
+          "h": "Actor and attribution",
+          "p": [
+            "The identity of the attackers has not been made public. [1]",
+            "No group is reported to have claimed the incident. [4]",
+            "Argos assesses attribution as unknown. The timing next to other attacks on Korean companies is not evidence of a common actor."
+          ]
+        },
+        {
+          "h": "Detection and hunting guidance",
+          "p": [
+            "No indicators of compromise, account names or addresses have been published in the material Argos opened. [4][7]",
+            "For organisations whose cloud workspace is run by a partner, one publication suggests checking who at the supplier can sign in and with which account, whether phishing-resistant multi-factor authentication is required, and whether the customer can see and export the supplier's logs. [4]",
+            "The same publication suggests alerts on bulk downloads and, when access is suspected, ending sessions and revoking tokens as well as changing secrets. [4]",
+            "Argos adds that hunting should start with partner identities: sign-ins from new networks or devices, access to sites or folders the partner does not normally touch, and large or unusual download volumes over at least the past 90 days. These are starting points that need tuning, not signatures from this case."
+          ]
+        },
+        {
+          "h": "Mitigation and remediation",
+          "p": [
+            "Samsung has not published containment or remediation steps; it is reported to be investigating how the intrusion happened and which files left its systems. [3]",
+            "Published advice for buyers of managed services includes splitting access by project, giving administrator rights only for limited periods, and writing notification deadlines in hours, audit rights and subcontractor disclosure into contracts. [4]",
+            "Argos suggests also confirming that the customer, not only the provider, can disable the provider's accounts at any hour.",
+            "Argos notes that rotating credentials after an incident does not recover documents already copied, so affected teams will need to review what the files contained once that is known."
+          ]
+        },
+        {
+          "h": "Business and regulatory impact",
+          "p": [
+            "For Samsung the open question is whether design, supplier or employee information is in the files; no report has established that. [1][5]",
+            "Companies that exchange documents with Samsung should be alert to messages that quote real internal material, which Argos expects to be the most likely follow-on risk if the files circulate.",
+            "No regulator action on this incident appears in the sources Argos opened. [4]",
+            "Separately, Korea's science ministry has formed a joint team to investigate the LG Group incidents. [6]",
+            "For financial-services and critical-infrastructure readers, the lesson Argos draws is about outsourced administration: a provider's account is effectively a privileged insider account and should be monitored as one."
+          ]
+        },
+        {
+          "h": "Competing and conflicting accounts",
+          "p": [
+            "The leaked volume is given as more than 10 GB in some reports and tens of gigabytes in others. [2][7]",
+            "The means of access is described as permissions, credentials or a token; only the first two are attributed to the original report by the outlets that relay it. [1][5][7]",
+            "The agreement among outlets should not be read as independent confirmation, since they share one origin. [2][3][5]"
+          ]
+        },
+        {
+          "h": "What is not yet known and what would change the assessment",
+          "p": [
+            "Unknown are the partner's name, when the intrusion began and ended, what the files contain, who took them and where they were published. [1][4]",
+            "Argos would raise severity to Critical if Samsung or a regulator confirms that chip design or manufacturing process data, or personal data at large scale, was taken. It would lower it to Medium if the files prove to be routine office material, or if the report is withdrawn."
+          ]
+        },
+        {
+          "h": "Argos assessment and outlook",
+          "p": [
+            "Argos assesses with moderate confidence that documents did leave a Samsung cloud work system, since the company is reported to be investigating rather than denying. [1]",
+            "Argos has low confidence in the reported volume and route, which rest on a single original report. [2][7]",
+            "Severity is High on the potential sensitivity of a major manufacturer's internal documents; status is Developing.",
+            "In the next 7 to 30 days Argos expects a fuller company statement, possible naming of the partner, and possibly samples or a claim from whoever holds the files."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "priority": "P1",
+          "a": "List partner accounts that can read your cloud document stores; require phishing-resistant MFA and remove what is not needed",
+          "owner": "Identity lead",
+          "when": "within 72 h",
+          "invest": "low",
+          "risk": "Bulk document theft through a supplier account",
+          "metric": "Partner accounts reviewed, MFA coverage 100%",
+          "src": [
+            4
+          ]
+        },
+        {
+          "priority": "P2",
+          "a": "Turn on and review bulk-download alerts for partner identities, looking back 90 days",
+          "owner": "SOC lead",
+          "when": "within 7 days",
+          "invest": "low",
+          "risk": "Undetected past copying",
+          "metric": "Review completed, alerts live",
+          "src": [
+            4
+          ]
+        },
+        {
+          "priority": "P3",
+          "a": "Add notification deadlines in hours, log access and audit rights to managed-service contracts",
+          "owner": "Vendor management",
+          "when": "at next renewal",
+          "invest": "medium",
+          "risk": "Late or partial notice",
+          "metric": "Clauses present in critical contracts",
+          "src": [
+            4
+          ]
+        }
+      ],
+      "iocs": [],
+      "detections": [],
+      "families": [],
+      "assets": "Cloud work and document platforms administered by outside providers; supplier and partner identities.",
+      "gaps": [
+        "The original IT Chosun report could not be opened; all details are relayed.",
+        "No Samsung statement was opened directly.",
+        "Partner, dates, file contents and actor unknown."
+      ],
+      "related": {
+        "q": "Samsung"
+      },
+      "sources": [
+        {
+          "n": 1,
+          "title": "Samsung could be facing a major data breach involving thousands of internal files",
+          "pub": "Digital Trends",
+          "date": "12 Dec 2026",
+          "url": "https://www.digitaltrends.com/computing/samsung-cyberattack-data-breach/",
+          "type": "News"
+        },
+        {
+          "n": 2,
+          "title": "Thousands of internal Samsung documents leaked in latest cyberattack",
+          "pub": "SamMobile",
+          "date": "11 Dec 2026",
+          "url": "https://www.sammobile.com/news/thousands-of-internal-samsung-documents-leaked-in-latest-cyberattack/",
+          "type": "News"
+        },
+        {
+          "n": 3,
+          "title": "Hackers leak thousands of Samsung internal documents after breaching a cloud partner",
+          "pub": "Android Headlines",
+          "date": "11 Dec 2026",
+          "url": "https://www.androidheadlines.com/2026/12/samsung-cloud-partner-breach-internal-documents.html",
+          "type": "News"
+        },
+        {
+          "n": 4,
+          "title": "Samsung's document leak reportedly came through a supplier",
+          "pub": "CloudNews",
+          "date": "Dec 2026",
+          "url": "https://cloudnews.tech/samsungs-document-leak-reportedly-came-through-a-supplier-what-companies-outsourcing-their-cloud-workspace-should-check/",
+          "type": "News analysis"
+        },
+        {
+          "n": 5,
+          "title": "Hackers pull 10GB of Samsung internal files via contractor cloud",
+          "pub": "Chip Dispatch",
+          "date": "12 Dec 2026",
+          "url": "https://chipdispatch.com/articles/hackers-pull-10gb-of-samsung-internal-files-via-contractor-cloud",
+          "type": "News"
+        },
+        {
+          "n": 6,
+          "title": "Samsung hit by a cyberattack, thousands of internal documents leaked",
+          "pub": "NewsBytes",
+          "date": "12 Dec 2026",
+          "url": "https://www.newsbytesapp.com/news/science/hackers-leak-samsung-s-internal-documents-via-3rd-party-software-vendor/story",
+          "type": "News"
+        },
+        {
+          "n": 7,
+          "title": "Samsung was hacked through its contractor: inside the Samsung Electronics breach",
+          "pub": "The CyberSec Guru",
+          "date": "12 Dec 2026",
+          "url": "https://thecybersecguru.com/news/samsung-cloud-breach-contractor-token-supply-chain-attack/",
+          "type": "Blog analysis"
+        }
+      ]
+    },
+    {
+      "id": "mixpanel-media-upload-intrusion-2026-12",
+      "title": "Mixpanel: intrusion through a web upload endpoint forces all customers to replace API credentials; affected data not disclosed",
+      "status": "Developing",
+      "severity": "Medium",
+      "topic": "Supply chain",
+      "started": "2026-11-26",
+      "updated": "2026-12-12",
+      "takeaways": [
+        "Mixpanel, a product analytics provider, says an attacker exploited a flaw in third-party open-source software behind its web application's media upload endpoint from 26 November; it blocked an address on 30 November and fixed the flaw on 1 December. [4][7]",
+        "Secrets, tokens and service accounts issued before the incident will not be restored, so customers must create new ones and update integrations. [1][5]",
+        "Mixpanel says a subset of customers was affected but has not given a number, the data involved or the name of the vulnerable component. [3][4]",
+        "The export and query APIs now require service accounts, and project-secret authentication is due to be fully retired on 3 March 2027. [2][3]",
+        "Customers were told to watch for phishing that asks for credentials or payment. [3][7]"
+      ],
+      "frameworks": [
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1190",
+          "label": "Exploit Public-Facing Application",
+          "note": "Argos mapping of the reported exploitation of the upload endpoint."
+        }
+      ],
+      "timeline": [
+        {
+          "d": "2026-11-26",
+          "t": "Exploitation begins",
+          "x": "An attacker began exploiting the media upload endpoint. [4][7]",
+          "s": [
+            4,
+            7
+          ]
+        },
+        {
+          "d": "2026-11-30",
+          "t": "Detected",
+          "x": "Mixpanel identified suspicious activity and blocked a known malicious IP address. [4][6]",
+          "s": [
+            4,
+            6
+          ]
+        },
+        {
+          "d": "2026-12-01",
+          "t": "Flaw fixed; API calls begin failing",
+          "x": "Mixpanel fixed the flaw and brought in outside experts; its status page reported query and export requests failing for authentication reasons. [1][4]",
+          "s": [
+            1,
+            4
+          ]
+        },
+        {
+          "d": "2026-12-02",
+          "t": "Old credentials will not return",
+          "x": "The status page told customers that previous secrets, tokens and service accounts would not be restored. [1]",
+          "s": [
+            1
+          ]
+        },
+        {
+          "d": "2026-12-04",
+          "t": "Customers notified",
+          "x": "Mixpanel began emailing known affected customers and published a security update. [4][7]",
+          "s": [
+            4,
+            7
+          ]
+        },
+        {
+          "d": "2026-12-05",
+          "t": "Scope statement",
+          "x": "Mixpanel said a subset of customers was affected and the investigation continued. [4][6]",
+          "s": [
+            4,
+            6
+          ]
+        },
+        {
+          "d": "2027-03-03",
+          "t": "Project secrets retired (scheduled)",
+          "x": "Project-secret authentication is due to be fully retired. [2]",
+          "s": [
+            2
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "h": "What happened and why it matters",
+          "p": [
+            "Mixpanel says an unauthorised party exploited a vulnerability in third-party, open-source software used by its web application, and that the incident affected a subset of customers. [3]",
+            "Exploitation through a media upload endpoint began on 26 November, the company identified it on 30 November, and it remediated the flaw on 1 December. [4][8]",
+            "Product analytics services receive event data from customers' websites and apps, so an intrusion at one provider can touch many organisations at once. Argos states this as context: what data was reached here has not been disclosed. [3]",
+            "The practical effect was immediate for every customer that reads data by API, whether or not their data was touched, because old credentials stopped working and were not coming back. [1][5]"
+          ]
+        },
+        {
+          "h": "Background and root cause",
+          "p": [
+            "The root cause is a flaw in an open-source component that Mixpanel has not named. [3][5]",
+            "No CVE identifier has been published, and the company declined to tell BleepingComputer what was exploited, how many customers were affected or whether data was stolen. [3][8]",
+            "Without the component name, other operators of the same software cannot check themselves against this case. Argos regards that as the most important gap for readers who are not Mixpanel customers.",
+            "This is the second Mixpanel incident in about a year: a breach in November 2025 that followed an SMS phishing attack affected several companies, including OpenAI and CoinTracker. [3]",
+            "In December 2025 the ShinyHunters group extorted PornHub over analytics data it was alleged to have taken from Mixpanel, and Mixpanel disputed that the data came from the November 2025 breach. [3]",
+            "Nothing Argos opened connects the 2025 events to this one. [3]"
+          ]
+        },
+        {
+          "h": "Scope and scale",
+          "p": [
+            "Mixpanel describes the affected group as a subset of customers and has given no count. [4][6]",
+            "It has not said which data categories were accessed, or which data-residency regions were involved. [5][7]",
+            "The credential action is wider than the reported data impact: project API secrets and service account credentials issued before the incident were revoked, along with OAuth access for connected third-party applications. [3][4]",
+            "Sending events through software development kits and the tracking endpoints with a project token should continue to work, according to one practitioner reading of the notices. [5]"
+          ]
+        },
+        {
+          "h": "Attack chain and ATT&CK mapping",
+          "p": [
+            "The only published step is exploitation of the media upload endpoint, which Argos maps to Exploit Public-Facing Application (T1190). [4]",
+            "What the attacker did after that, including which systems or stores were reached, has not been described. [7]",
+            "Mixpanel's response, signing out users, rotating internal credentials, purging cached content and revoking connected-application access, shows what it wanted to close off; it does not show what was used. [3][7]"
+          ]
+        },
+        {
+          "h": "Actor and attribution",
+          "p": [
+            "No actor has been named and no group is reported to have claimed this incident in the sources Argos opened. [3][4]",
+            "Argos assesses attribution as unknown and would not carry over the ShinyHunters allegation from 2025."
+          ]
+        },
+        {
+          "h": "Indicators, detection and hunting",
+          "p": [
+            "Mixpanel says it blocked a known malicious IP address, but the address and other indicators do not appear in the accounts Argos opened. [8]",
+            "Suggested customer steps are to verify any notice through Mixpanel's own channels, list every job, dashboard, pipeline and connector that calls the export or query APIs, and list OAuth applications that held Mixpanel connections. [6]",
+            "Then confirm that staff can sign in and review membership, service account permissions, OAuth grants and export activity against the vendor's timeline, using UTC and preserving logs. [6]",
+            "A job that fails after the change is first a compatibility problem and not by itself evidence of compromise. [6]",
+            "Argos suggests a lookback from 26 November to at least 5 December for unexplained exports and new service accounts, and a search of code and configuration stores for old secrets so they are removed."
+          ]
+        },
+        {
+          "h": "Mitigation and remediation",
+          "p": [
+            "Create service accounts for the export and query APIs, which no longer accept project API secrets. [3][5]",
+            "Reset project API secrets where they are still needed, create new OAuth and GDPR tokens, reconnect third-party applications and update every stored credential. [1][5]",
+            "Do not use the Reset Project function for this, since a practitioner guide warns that it deactivates the project and its data. [5]",
+            "Plan the move away from project secrets before 3 March 2027, when that method is due to be retired; newly created projects already have no secret. [2]",
+            "Separately from the security incident, some event import calls signed with a project secret were rejected between 23 and 24 November, and Mixpanel holds no copy of the refused events, so teams should check for a data gap. [5]",
+            "Argos notes that replacing credentials does nothing about data that may already have been read."
+          ]
+        },
+        {
+          "h": "Business and regulatory impact",
+          "p": [
+            "Organisations that received a notice need to decide whether the data held in their Mixpanel projects includes personal data and, if so, whether notification duties are triggered; the notices as reported do not list data categories that would settle it. [6][7]",
+            "Argos suggests asking Mixpanel for account-specific findings and keeping the reply in the incident record, which one guide also recommends. [6]",
+            "Financial-services teams that use analytics tools in banking or trading apps should check what identifiers and transaction attributes they send, since that decides the exposure whatever the vendor's root cause turns out to be.",
+            "No regulator action appears in the sources Argos opened. [3][4]"
+          ]
+        },
+        {
+          "h": "Competing and conflicting accounts",
+          "p": [
+            "The status page between 1 and 4 December described authentication failures on query and export endpoints and gave recovery steps, referring customers to the Trust Center on 4 December. [1]",
+            "The security disclosure that explains them is dated 4 December. [4][8]",
+            "Argos notes that customers relying on the status page alone would have seen a technical fault for about three days before the security account was public.",
+            "No source disputes the dates. Accounts agree on what Mixpanel said and, equally, on what it did not say. [4][5][7]"
+          ]
+        },
+        {
+          "h": "What is not yet known and what would change the assessment",
+          "p": [
+            "Unknown are the vulnerable component, the number of customers, the data accessed, whether anything was exfiltrated and who was responsible. [3][5]",
+            "Argos could not open the text of Mixpanel's Trust Center security update, so the company's words are taken from its status page, its developer documentation and reporting on the update.",
+            "Argos would raise severity to High if Mixpanel or a customer confirms theft of personal or financial data, or if the component proves to be widely deployed and unpatched elsewhere."
+          ]
+        },
+        {
+          "h": "Argos assessment and outlook",
+          "p": [
+            "Argos assesses with high confidence that the intrusion and credential revocation happened, since the company's own status page and documentation and several publishers agree. [1][2][4]",
+            "Severity is Medium: the confirmed effect is forced credential replacement and an undefined subset of affected customers. Status is Developing because the investigation was still open on 5 December. [4][6]",
+            "In the next 7 to 30 days Argos expects customer disclosures from organisations that were notified, possible identification of the open-source component, and phishing that uses the incident as a pretext."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "priority": "P1",
+          "a": "Replace all Mixpanel secrets, tokens and service accounts; reconnect only the OAuth applications still needed",
+          "owner": "Application owner",
+          "when": "within 48 h",
+          "invest": "low",
+          "risk": "Broken pipelines and reuse of old secrets",
+          "metric": "All integrations running on new credentials",
+          "src": [
+            1,
+            6
+          ]
+        },
+        {
+          "priority": "P2",
+          "a": "Review export activity, members and grants from 26 November; ask Mixpanel for account-specific findings",
+          "owner": "SOC lead",
+          "when": "within 7 days",
+          "invest": "low",
+          "risk": "Unnoticed access to your analytics data",
+          "metric": "Review recorded, vendor reply on file",
+          "src": [
+            6
+          ]
+        },
+        {
+          "priority": "P2",
+          "a": "Inventory personal data sent to Mixpanel and assess notification duties if you received a notice",
+          "owner": "Data protection officer",
+          "when": "within 72 h",
+          "invest": "low",
+          "risk": "Missed statutory notification",
+          "metric": "Documented decision",
+          "src": [
+            6
+          ]
+        },
+        {
+          "priority": "P3",
+          "a": "Migrate off project-secret authentication",
+          "owner": "Engineering lead",
+          "when": "before 3 March 2027",
+          "invest": "medium",
+          "risk": "Outage at retirement",
+          "metric": "No project secrets in use",
+          "src": [
+            2
+          ]
+        }
+      ],
+      "iocs": [],
+      "detections": [],
+      "families": [],
+      "assets": "Product analytics integrations, export pipelines, OAuth connections, stored API secrets.",
+      "gaps": [
+        "Trust Center update text not opened.",
+        "No customer count, data categories or component name.",
+        "No indicators published in opened sources."
+      ],
+      "related": {
+        "q": "Mixpanel"
+      },
+      "sources": [
+        {
+          "n": 1,
+          "title": "Authentication issues affecting query/export endpoints (incident history)",
+          "pub": "Mixpanel Status",
+          "date": "1-4 Dec 2026",
+          "url": "https://www.mixpanelstatus.com/incidents/6n0cjkcm95tv",
+          "type": "Vendor status page"
+        },
+        {
+          "n": 2,
+          "title": "Project Secret [Deprecated]",
+          "pub": "Mixpanel Docs",
+          "date": "Dec 2026",
+          "url": "https://docs.mixpanel.com/reference/project-secret",
+          "type": "Vendor documentation"
+        },
+        {
+          "n": 3,
+          "title": "Mixpanel discloses new security breach impacting customers",
+          "pub": "BleepingComputer",
+          "date": "5 Dec 2026",
+          "url": "https://bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers",
+          "type": "News"
+        },
+        {
+          "n": 4,
+          "title": "Mixpanel resets credentials in response to cyberattack",
+          "pub": "SecurityWeek",
+          "date": "7 Dec 2026",
+          "url": "https://www.securityweek.com/mixpanel-resets-credentials-in-response-to-cyberattack/amp/",
+          "type": "News"
+        },
+        {
+          "n": 5,
+          "title": "Mixpanel revokes all pre-incident API secrets",
+          "pub": "TheTechBag",
+          "date": "7 Dec 2026",
+          "url": "https://www.thetechbag.com/blog/mixpanel-revokes-all-api-secrets-service-accounts",
+          "type": "Analysis"
+        },
+        {
+          "n": 6,
+          "title": "Mixpanel incident response: customer steps",
+          "pub": "Brandefense",
+          "date": "6 Dec 2026",
+          "url": "https://brandefense.io/security-news/mixpanel-incident-response-december-2026/",
+          "type": "Security vendor analysis"
+        },
+        {
+          "n": 7,
+          "title": "Mixpanel breach: five days of access and security in doubt",
+          "pub": "Observatorio Blockchain",
+          "date": "6 Dec 2026",
+          "url": "https://observatorioblockchain.com/en/cybersecurity/mixpanel-incidente-exportacion-api-oauth/",
+          "type": "News"
+        },
+        {
+          "n": 8,
+          "title": "Mixpanel breach December 2026: what to rotate and re-authorise",
+          "pub": "TimelineDigi",
+          "date": "Dec 2026",
+          "url": "https://timelinedigi.com/news/mixpanel-security-incident-december-2026-open-source-flaw-what-to-rotate",
+          "type": "Analysis"
+        }
+      ]
+    },
+    {
+      "id": "eve-online-login-service-breach-2026-12",
+      "title": "EVE Online: stolen login-service credential used to collect account data that can tie game characters to real people",
+      "status": "Developing",
+      "severity": "Medium",
+      "topic": "Data breach",
+      "started": "2026-12-05",
+      "updated": "2026-12-12",
+      "takeaways": [
+        "Fenris Creations, formerly CCP Games, says a third party obtained an internal credential for the EVE Online login service from one of its websites on 5 December and used it to collect account information at scale. [1][2]",
+        "Email addresses, usernames and character names were taken for most accounts, and full names and dates of birth for some, mostly accounts created before June 2019. [1][3]",
+        "Passwords and payment information were not exposed, and the company reports no evidence of access to characters, assets or in-game currency. [1][2]",
+        "The main harm is linkage: characters on one account can be connected to each other, to an email address and sometimes to a real person. [1]",
+        "The company has not said how many accounts are affected. [2][3]"
+      ],
+      "frameworks": [
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1552",
+          "label": "Unsecured Credentials",
+          "note": "Argos mapping of a service credential obtained from a website. How it was exposed is not stated."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1078",
+          "label": "Valid Accounts",
+          "note": "Argos mapping of use of the internal credential."
+        }
+      ],
+      "timeline": [
+        {
+          "d": "2026-12-05",
+          "t": "Credential obtained and used",
+          "x": "A third party obtained an internal login-service credential and used it to collect account information. [1][2]",
+          "s": [
+            1,
+            2
+          ]
+        },
+        {
+          "d": "2026-12-09",
+          "t": "Detected and closed",
+          "x": "The company identified the incident, closed the vulnerability and replaced the credential. [1][3]",
+          "s": [
+            1,
+            3
+          ]
+        },
+        {
+          "d": "2026-12-11",
+          "t": "Public notice",
+          "x": "Fenris Creations published a security update and began emailing affected players. [1][3]",
+          "s": [
+            1,
+            3
+          ]
+        },
+        {
+          "d": "2026-12-12",
+          "t": "Wider reporting",
+          "x": "Press reported the breach; the number of affected players remained undisclosed. [2][4]",
+          "s": [
+            2,
+            4
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "h": "What happened and why it matters",
+          "p": [
+            "Fenris Creations, the Icelandic developer of EVE Online, says a third party obtained an internal credential for the game's login service from one of the company's websites and used it to collect account information at scale. [1][2]",
+            "The accounts concerned also serve EVE Vanguard, so players of that game may be affected. [1][4]",
+            "EVE is a game in which many players keep separate characters and do not want them connected. The company warns that the data can link characters to each other, to an account and email address, and in some cases to the person behind them. [1]",
+            "BleepingComputer reports the company's advice to players who keep characters separate: assume those links are now known. [2]",
+            "Argos judges the privacy and harassment risk higher than the financial risk, since no passwords or payment data were reported taken. [1]"
+          ]
+        },
+        {
+          "h": "Background and root cause",
+          "p": [
+            "The company describes the cause as an internal credential for the login service that could be obtained from one of its websites, and says it closed the vulnerability. [1]",
+            "It has not said what the weakness on that website was or how the credential came to be reachable from it. [2]",
+            "Argos's general observation is that a credential able to read account records in bulk, reachable from a web property, combines two control failures worth checking for elsewhere: exposure of the secret and breadth of what it could read.",
+            "A separate problem was disclosed in September 2026, when a game client flaw let a modified client see other players' wallet balances. The company said no usernames or email addresses were exposed in that case. Nothing Argos opened links it to this breach. [5]"
+          ]
+        },
+        {
+          "h": "Scope and scale",
+          "p": [
+            "For most accounts the data is email address, account username and character names. [1]",
+            "For some accounts, mostly created before June 2019, it also includes full name and date of birth. [1][3]",
+            "Not affected, according to the company, are passwords, payment information, and access to characters, assets or ISK, the in-game currency. [1]",
+            "No count of affected accounts or countries has been published. [2][3]",
+            "The company had found no evidence of account takeovers or of the data being published when it issued the notice. [1]"
+          ]
+        },
+        {
+          "h": "Attack chain and ATT&CK mapping",
+          "p": [
+            "The published chain is short: a credential was obtained from a company website on 5 December, used against the login service to collect records in bulk, and revoked after detection on 9 December. [1][3]",
+            "Argos maps this to Unsecured Credentials (T1552) and Valid Accounts (T1078).",
+            "The bulk collection ran somewhere within the four days between first access and detection; the company has not said how long it lasted. [1]"
+          ]
+        },
+        {
+          "h": "The September wallet exposure, for comparison",
+          "p": [
+            "On 4 September 2026 a player using four accounts and a modified client sent about one million zero-value donations over six hours and collected a snapshot of recipients' character and corporation wallet balances. [5]",
+            "Fenris fixed that flaw during the 8 September downtime and warned that the balance snapshots were likely already circulating. [5]",
+            "Argos draws one caution from holding the two cases side by side, without claiming they are connected: balances exposed in September were tied to character names, and names exposed in December can in some cases be tied to real people, so anyone holding both sets could rank targets by in-game wealth. No source reports that anyone has done this."
+          ]
+        },
+        {
+          "h": "What players and server defenders can check",
+          "p": [
+            "Affected players are being emailed directly, so a player who receives no message should still follow the precautions if in doubt, particularly users of EVE Vanguard, who share EVE accounts. [1][4]",
+            "The company asks players to report suspicious activity, harassment or exposure of character data to customer support, and to send questions about their personal data to request@privacy.fenris.com. [1]",
+            "Account creation before June 2019 is the company's rough marker for who may have had name and date of birth taken, but it says mostly, so newer accounts should not assume they are clear. [1][3]",
+            "Argos suggests that player organisations with sensitive roles, such as those who handle shared assets, review which members' alternate characters were meant to be separate and treat unexpected approaches to those members with care."
+          ]
+        },
+        {
+          "h": "Actor and attribution",
+          "p": [
+            "No actor is named and no extortion demand has been reported; BleepingComputer says it is unclear whether one was made. [2]",
+            "Argos assesses motive and attribution as unknown."
+          ]
+        },
+        {
+          "h": "Detection, hunting and player protection",
+          "p": [
+            "The company says it blocked the accounts and network addresses involved but has not published them. [1][4]",
+            "Players should enable two-factor authentication on both the game account and the email account, and change the game password anywhere it was reused. [1]",
+            "Anyone using date of birth as a security answer elsewhere should change it. [1]",
+            "Players should treat messages that use their real name or character names with suspicion, including in game and on Discord, and log in only through the official site or launcher. [1]",
+            "The company says its notification emails contain no login links and ask for no information, and that it will never ask for passwords, authenticator codes or payment details. [1]",
+            "A change of character name does not break the link, because the character's identifier stays the same. [4]",
+            "For organisations, Argos suggests alerting on a service credential being used from a new source or reading far more records than usual."
+          ]
+        },
+        {
+          "h": "Mitigation, impact and regulation",
+          "p": [
+            "Fenris says it replaced the credential, added protections to affected services, blocked the accounts and addresses involved and started a full review of its systems. [1]",
+            "It says it has started notifying the Icelandic Data Protection Authority. [1]",
+            "Questions about personal data go to the company's data protection team, and harassment or exposure of character data to customer support. [1]",
+            "Argos notes that these measures do not recall the data already collected.",
+            "For financial-services readers the relevance is indirect: names, dates of birth and email addresses together are useful for impersonation, and staff or customers who are players may see targeted messages."
+          ]
+        },
+        {
+          "h": "What is not known and how accounts differ",
+          "p": [
+            "Unknown are the number of accounts, the website weakness, how long collection ran, who did it and whether the data will be released or sold. [2][3]",
+            "The accounts Argos opened agree on the facts and all derive from the company's notice, so they add reach and not independent verification. [1][2][3]"
+          ]
+        },
+        {
+          "h": "Argos assessment and outlook",
+          "p": [
+            "Argos assesses with high confidence that account data was taken, since the company states it directly. [1]",
+            "Severity is Medium: no passwords or payment data, but identity linkage that cannot be undone. Status is Developing.",
+            "In the next 7 to 30 days Argos expects targeted phishing and possible attempts to expose or pressure well-known players, and possibly an account count. Argos would raise severity if the data is published or if account takeovers are confirmed."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "priority": "P2",
+          "a": "Tell staff and community moderators who play EVE to enable 2FA and expect phishing using real names or character names",
+          "owner": "Security awareness lead",
+          "when": "within 7 days",
+          "invest": "low",
+          "risk": "Targeted phishing and harassment",
+          "metric": "Advice issued",
+          "src": [
+            1
+          ]
+        },
+        {
+          "priority": "P2",
+          "a": "Check that no internal service credential can be retrieved from a public website, and limit what each can read",
+          "owner": "Application security lead",
+          "when": "within 30 days",
+          "invest": "medium",
+          "risk": "Bulk collection with one stolen secret",
+          "metric": "Secrets scan clean, read scopes reviewed",
+          "src": [
+            1
+          ]
+        }
+      ],
+      "iocs": [],
+      "detections": [],
+      "families": [],
+      "assets": "Customer login and identity services, service credentials held by web properties.",
+      "gaps": [
+        "No affected-account count.",
+        "Website weakness not described.",
+        "Indicators not published."
+      ],
+      "related": {
+        "q": "EVE Online"
+      },
+      "sources": [
+        {
+          "n": 1,
+          "title": "Important EVE Online Security Update - 11 December 2026",
+          "pub": "Fenris Creations (EVE Online)",
+          "date": "11 Dec 2026",
+          "url": "https://www.eveonline.com/news/view/important-eve-online-security-update-11-december-2026",
+          "type": "Company notice"
+        },
+        {
+          "n": 2,
+          "title": "EVE Online data breach exposes players' real-world identities",
+          "pub": "BleepingComputer",
+          "date": "12 Dec 2026",
+          "url": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
+          "type": "News"
+        },
+        {
+          "n": 3,
+          "title": "EVE Online breach exposes player emails and character names",
+          "pub": "SMTPedia",
+          "date": "12 Dec 2026",
+          "url": "https://smtpedia.com/eve-online-breach-player-email-addresses-character-names/",
+          "type": "News"
+        },
+        {
+          "n": 4,
+          "title": "EVE Online data breach exposes real names and birth dates for some accounts",
+          "pub": "Inquisitr",
+          "date": "12 Dec 2026",
+          "url": "https://www.inquisitr.com/eve-online-data-breach-real-names/",
+          "type": "News"
+        },
+        {
+          "n": 5,
+          "title": "EVE Online Security Update - 8 September, 2026",
+          "pub": "Fenris Creations (EVE Online)",
+          "date": "8 Sep 2026",
+          "url": "https://www.eveonline.com/news/view/eve-online-security-update-8-september-2026",
+          "type": "Company notice"
+        }
+      ]
+    },
+    {
       "id": "rakuten-securities-staging-breach-2026-12",
       "title": "Rakuten Securities: unmasked customer data in a test system was taken through a SQL injection, about 4.41 million records with personal details",
       "status": "Developing",
@@ -5454,6 +6713,15 @@
           ]
         },
         {
+          "d": "2026-08-18",
+          "t": "Claim date in one account",
+          "x": "SecurityWeek reports that Payouts King claimed the attack on 18 August, before the company's 2 September discovery; other accounts date the listing to 2 September. [8][5]",
+          "s": [
+            8,
+            5
+          ]
+        },
+        {
           "d": "2026-09-02",
           "t": "Discovery and claim",
           "x": "Proliance identified the unauthorised activity; Payouts King listed it the same day according to one account. [3][5]",
@@ -5487,6 +6755,15 @@
           "s": [
             4
           ]
+        },
+        {
+          "d": "2026-12-12",
+          "t": "Argos update",
+          "x": "Expanded with the conflicting claim date, earlier security events and monitoring terms; two sources added. [8][9]",
+          "s": [
+            8,
+            9
+          ]
         }
       ],
       "sections": [
@@ -5494,7 +6771,10 @@
           "h": "What happened and why it matters",
           "p": [
             "Proliance says it found unauthorised network activity on 2 September and that an investigation with an outside firm showed an actor had accessed and acquired certain systems and files. [2][3] The review finished on 2 November. [3]",
-            "The group provides surgical and non-surgical care in Washington state. [4] The affected files tie identities to diagnoses, treatment and insurance, which is durable material for fraud. [3]"
+            "The group provides surgical and non-surgical care in Washington state. [4] The affected files tie identities to diagnoses, treatment and insurance, which is durable material for fraud. [3]",
+            "The company posted its website notice in early November, and written notices followed from about 10 November; it is reported to have sent them by email through the response firm Cyberscout. [8][9]",
+            "The people affected are not only patients: employees and contractors are included, with names and Social Security numbers. [3][9]",
+            "Argos view: for a surgical practice the harm runs longer than for a payment breach, because a person can replace a card but not a diagnosis or a treatment history."
           ]
         },
         {
@@ -5507,14 +6787,20 @@
         {
           "h": "Scope and scale",
           "p": [
-            "An Oregon filing gives 1,689,801 people. [4][5] Another account reports 1,741,350, including 6,255 Texas residents. [6] Both may be snapshots of different filings; the sources do not explain the gap."
+            "An Oregon filing gives 1,689,801 people. [4][5] Another account reports 1,741,350, including 6,255 Texas residents. [6] Both may be snapshots of different filings; the sources do not explain the gap.",
+            "SecurityWeek likewise reports the Oregon figure of 1,689,801. [8]",
+            "A partial count of 126 Rhode Island residents was the only number available to one summary writer, which shows that early state-by-state figures should not be read as totals. [9]",
+            "The sources do not say how many of those affected had Social Security numbers exposed, which is the figure that decides how many receive monitoring. [3][8]"
           ]
         },
         {
           "h": "Background and root cause",
           "p": [
             "No entry method, exploited flaw or malware has been disclosed. [2][6] The intrusion appears to have run from late July until detection on 2 September. [4][5]",
-            "In February 2023 Proliance suffered a ransomware attack affecting more than 437,000 people; it agreed to a $4.45 million class settlement, with payments issued on 28 August 2026. [5][7] No link between the two incidents has been reported."
+            "In February 2023 Proliance suffered a ransomware attack affecting more than 437,000 people; it agreed to a $4.45 million class settlement, with payments issued on 28 August 2026. [5][7] No link between the two incidents has been reported.",
+            "The 2023 attack began on 11 February 2023, involved ransomware, and notice letters went out in November 2023, about nine months later. [9]",
+            "Before that, the group's online payment page was compromised from November 2019 to June 2020, and a December 2020 notice said card information may have been exposed. [9]",
+            "Argos view: three disclosed security events in about seven years justify questions from regulators and business partners about what was changed after each, but they do not show a common weakness, and none has been reported."
           ]
         },
         {
@@ -5526,20 +6812,26 @@
         {
           "h": "Actor and attribution",
           "p": [
-            "Payouts King listed Proliance on its leak site. [4][5] The group appeared in 2025, uses double extortion and has been linked by analysts to former Black Basta affiliates; that link is assessment, not proof. [5] The reporter could not view the listing and did not verify the claims. [5] Attribution rests on the group's own claim, so Argos rates it low."
+            "Payouts King listed Proliance on its leak site. [4][5] The group appeared in 2025, uses double extortion and has been linked by analysts to former Black Basta affiliates; that link is assessment, not proof. [5] The reporter could not view the listing and did not verify the claims. [5] Attribution rests on the group's own claim, so Argos rates it low.",
+            "SecurityWeek describes Payouts King as having emerged in April 2025 and as believed to be operated by former Black Basta affiliates. [8]",
+            "The listing is reported to say the data has been published; neither the company nor an independent party has confirmed that. [8][5]"
           ]
         },
         {
           "h": "Detection and hunting",
           "p": [
-            "Neither the notices nor the coverage publish indicators. [2][3][4] Argos suggestions for providers: alert on large outbound transfers and archive creation on file servers, and review access to document stores holding clinical and financial files since late July."
+            "Neither the notices nor the coverage publish indicators. [2][3][4] Argos suggestions for providers: alert on large outbound transfers and archive creation on file servers, and review access to document stores holding clinical and financial files since late July.",
+            "Argos suggestions for affected individuals' insurers and providers: flag new claims, address changes or prescription requests that cite correct record numbers but arrive through unusual channels. These checks are not drawn from indicators in this case."
           ]
         },
         {
           "h": "Mitigation and what it does not cover",
           "p": [
             "People whose Social Security numbers were exposed are offered TransUnion cyber monitoring and must enrol within 90 days of their letter; the help line is 1-855-711-8476. [3] The notice advises checking statements and credit reports and considering a fraud alert or freeze. [3]",
-            "Monitoring covers financial identity, not the disclosure of medical details, and patients without exposed Social Security numbers may get no monitoring offer. [2][3]"
+            "Monitoring covers financial identity, not the disclosure of medical details, and patients without exposed Social Security numbers may get no monitoring offer. [2][3]",
+            "The monitoring offer is reported as 12 months of single-bureau credit monitoring, with enrolment required within 90 days. [9]",
+            "Single-bureau monitoring watches one credit file, so a person who wants fuller cover would need to check the other bureaux or place freezes with each; this is Argos advice.",
+            "The notices do not describe technical changes that Argos could assess as closing the route used, because the route is not disclosed. [2][3]"
           ]
         },
         {
@@ -5552,7 +6844,9 @@
         {
           "h": "Competing and conflicting accounts",
           "p": [
-            "Start date: 30 July in the California listing and 26 July in one report. [1][4] Count: 1,689,801 against 1,741,350. [4][6] Social Security numbers: excluded in adult letters, included for some in the website notice. [2][3] Claim timing: one account has the listing on 2 September, the day of discovery. [5]"
+            "Start date: 30 July in the California listing and 26 July in one report. [1][4] Count: 1,689,801 against 1,741,350. [4][6] Social Security numbers: excluded in adult letters, included for some in the website notice. [2][3] Claim timing: one account has the listing on 2 September, the day of discovery. [5]",
+            "SecurityWeek dates the Payouts King claim to 18 August, about two weeks before Proliance became aware of the intrusion, while other accounts give 2 September, the day of discovery. [8][5][9]",
+            "Argos cannot resolve this from the material opened. If the August date is right, a public claim preceded the company's detection, which would be worth establishing."
           ]
         },
         {
@@ -5565,7 +6859,8 @@
           "h": "Argos assessment and outlook",
           "p": [
             "Severity High: about 1.69 million people and clinical data. Confidence: high on the company's account of access and data types; low on attribution and volume claimed. Status Developing.",
-            "Outlook for 7 to 30 days: class action filings, a federal portal entry and possibly more detail on the count are likely. This is judgement."
+            "Outlook for 7 to 30 days: class action filings, a federal portal entry and possibly more detail on the count are likely. This is judgement.",
+            "Argos would raise severity to Critical if the claimed data is verified as public and includes clinical records at the scale of the filing, and would lower concern about ongoing access only once the company states how the intruder got in and was removed."
           ]
         }
       ],
@@ -5660,6 +6955,22 @@
           "date": "Dec 2026",
           "url": "https://www.beckersasc.com/asc-news/proliance-surgeons-hit-with-another-data-breach-after-4-45m-settlement/",
           "type": "Trade press"
+        },
+        {
+          "n": 8,
+          "title": "Proliance Surgeons, Omni Insurance data breaches each affect over 1 million",
+          "pub": "SecurityWeek",
+          "date": "2 Dec 2026",
+          "url": "https://www.securityweek.com/proliance-surgeons-omni-insurance-data-breaches-each-affect-over-1-million/",
+          "type": "News"
+        },
+        {
+          "n": 9,
+          "title": "Proliance Surgeons data breach (law firm summary)",
+          "pub": "Emery Reddy",
+          "date": "Dec 2026",
+          "url": "https://www.emeryreddy.com/blog/data-breach/proliance-surgeons-data-breach-lawsuit",
+          "type": "Law firm summary"
         }
       ],
       "related": {
