@@ -17,13 +17,18 @@ section[hidden],#empty[hidden]{display:none}
 <header><a class="brand" href="index.html" aria-label="Argos Sentinel home"><b><span>Arg<svg class="eyeo" viewBox="0 5 32 22" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="16" r="5.8" fill="var(--tint)"/><circle cx="16" cy="16" r="2.3" fill="var(--bg)"/></svg>s</span><em>Sentinel</em></b></a><div class="anav" id="anav"><a class="t" href="index.html">Home</a><a class="t" href="globe.html">Map</a><a class="t" href="news.html">News</a><a class="t" href="alerts.html">Alerts</a><a class="t" href="status.html" aria-current="page">Status</a></div></header><script src="argos_nav.js"></script>
 <main>
 <h1 style="margin:8px 0">Link graph</h1>
-<p class="m">Who and what is named together in the news. Pick an entity to see the others named in the same articles, when they appeared and where, with the source articles for each link. Links come from a machine labeler (about 77% accurate on topics), so they show co-mentions, not verified relationships. Sports and entertainment stories are left out. Entity data from the <a href="https://www.gdeltproject.org/">GDELT Project</a> news index.</p>
+<p class="m">Who and what is named together in the news. Pick an entity to see the others it is linked with. Each link is tagged Strong, Moderate, Weak or Chance-level by how far above chance the pair appears. Nothing is hidden, when they appeared and where, with the source articles for each link. Links come from a machine labeler (about 77% accurate on topics), so they show co-mentions, not verified relationships. Sports and entertainment stories are left out. Entity data from the <a href="https://www.gdeltproject.org/">GDELT Project</a> news index.</p>
 <div class="ctl"><input type="search" id="gq" list="gl" placeholder="Search an entity, e.g. NATO, OpenAI, Pentagon" autocomplete="off" aria-label="Search an entity"><datalist id="gl"></datalist></div>
 <div id="gtop" class="hits" aria-label="Most mentioned"></div>
 <div id="gout"><p class="m" id="gmsg">Loading the graph…</p></div>
+<h2 class="sec" id="s-story">Story builder</h2>
+<p class="m">Select entities with "Add to story". Argos shows how the selected nodes connect, with source articles, and drafts a fact-only outline you can edit and export. The draft only restates counts, dates and headlines from the data. The "named together" links are co-mentions, not confirmed relationships, so check each source before you rely on it.</p>
+<div id="gtray" class="hits"></div>
+<div id="gstory"><p class="m">No nodes selected yet.</p></div>
 </main>
 <script>
 (function(){
+function STR(c,l,g){return c>=10&&l>=5&&g>=50?"Strong":c>=5&&l>=3&&g>=10.83?"Moderate":c>=2&&l>=1.5&&g>=3.84?"Weak":"Chance-level"}
 var $=function(i){return document.getElementById(i)},E=[],byName={};
 function h(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function spark(m){var k=Object.keys(m).filter(function(x){return x}).sort();if(k.length<2)return"";var v=k.map(function(x){return m[x]}),mx=Math.max.apply(null,v),w=300,hh=40;
@@ -35,17 +40,93 @@ function show(name){
  $("gout").innerHTML='<p class="m">Loading '+h(name)+'…</p>';
  fetch("graph/nb/"+r[6]+".json").then(function(x){return x.json()}).then(function(d){
   var c=Object.keys(d.countries).map(function(k){return h(k)+" "+d.countries[k]}).join(" · "),t=Object.keys(d.topics).map(function(k){return h(k.replace(/_/g," "))+" "+d.topics[k]}).join(" · ");
-  var L=d.links.map(function(l){var ok=byName[l[0]];return'<div class="sx-row"><b>'+(ok?'<a href="#e='+encodeURIComponent(l[0])+'" data-e="'+h(l[0])+'">'+h(l[0])+'</a>':h(l[0]))+'</b> <span class="m">named together in '+l[1]+' article'+(l[1]==1?"":"s")+'</span><br>'+l[2].map(function(a){return'<span class="m">'+h(a[0])+'</span> <a href="'+h(safeUrl(a[2]))+'" target="_blank" rel="noopener noreferrer">'+h(a[1]||a[2])+'</a>'}).join('<br>')+'</div>'}).join("");
-  $("gout").innerHTML='<div class="card sx-card"><h2 class="sec" style="margin-top:0">'+h(d.name)+'</h2><div class="kv"><span>Articles naming it</span><b>'+d.n+'</b></div>'+spark(d.months)+'<p class="m">Countries (source country of the article): '+c+'</p><p class="m">Topics: '+t+'</p></div><h2 class="sec">Most often named alongside</h2>'+(L||'<p class="m">No repeat links yet.</p>')+'<p class="m">Machine-labelled, unverified. Each link lists up to three source articles.</p>';
+  function row(l){var ok=byName[l[0]],st=STR(l[1],l[3]||0,l[4]||0),why=(l[5]&&l[5].length?'usually in '+l[5].map(function(x){return h(x.replace(/_/g," "))}).join(", ")+' coverage':'')+(l[6]&&l[6].length?', mostly in '+l[6].map(h).join(", "):'');
+   return'<div class="sx-row"><b>'+(ok?'<a href="#e='+encodeURIComponent(l[0])+'" data-e="'+h(l[0])+'">'+h(l[0])+'</a>':h(l[0]))+'</b> <span class="tag">'+st+'</span> <span class="m">named together in '+l[1]+' article'+(l[1]==1?"":"s")+(l[3]?', '+l[3]+' times what chance predicts':'')+'</span>'+(why?'<br><span class="m">'+why+'</span>':'')+'<br>'+l[2].map(function(a){return'<span class="m">'+h(a[0])+'</span> <a href="'+h(safeUrl(a[2]))+'" target="_blank" rel="noopener noreferrer">'+h(a[1]||a[2])+'</a>'}).join('<br>')+'</div>'}
+  var grp={Strong:[],Moderate:[],Weak:[],"Chance-level":[]};d.links.forEach(function(l){grp[STR(l[1],l[3]||0,l[4]||0)].push(l)});
+  var L=["Strong","Moderate"].map(function(k){return grp[k].length?'<h3>'+k+' links</h3>'+grp[k].map(row).join(""):""}).join("")+(grp.Weak.length||grp["Chance-level"].length?'<details><summary class="m">Weak and chance-level links ('+(grp.Weak.length+grp["Chance-level"].length)+')</summary><p class="m">These are named together, but not much more often than chance would give. Treat them as coincidence unless the sources show otherwise.</p>'+grp.Weak.concat(grp["Chance-level"]).map(row).join("")+'</details>':"");
+  $("gout").innerHTML='<div class="card sx-card"><button class="chip" data-add="'+h(d.name)+'" style="float:right">Add to story</button><h2 class="sec" style="margin-top:0">'+h(d.name)+'</h2><div class="kv"><span>Articles naming it</span><b>'+d.n+'</b></div>'+spark(d.months)+'<p class="m">Countries (source country of the article): '+c+'</p><p class="m">Topics: '+t+'</p></div><h2 class="sec">How it connects</h2><p class="m">Links are ranked by how far above chance the pair appears, not by raw counts, so big names do not dominate. The tag shows how clear the relationship is.</p>'+(L||'<p class="m">No repeat links yet.</p>')+'<p class="m">Machine-labelled, unverified. Each link lists up to three source articles.</p>';
  }).catch(function(){$("gout").innerHTML='<p class="m">Could not load this entity.</p>'});
 }
-fetch("graph/entities.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
- E=j;j.forEach(function(r){byName[r[0]]=r});
+var PM={},NTOT=1;fetch("graph/pairs.json").then(function(r){return r.json()}).then(function(p){NTOT=p.N;p.pairs.forEach(function(x){PM[x[0]+"|"+x[1]]=x})}).catch(function(){});fetch("graph/entities.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+ E=j;j.forEach(function(r,i){r[7]=i;byName[r[0]]=r});
  $("gl").innerHTML=j.slice(0,2000).map(function(r){return'<option value="'+h(r[0])+'">'}).join("");
  $("gtop").innerHTML=j.slice(0,16).map(function(r){return'<button class="chip" data-e="'+h(r[0])+'">'+h(r[0])+'</button>'}).join("");
- var m=/#e=([^&]+)/.exec(location.hash);if(m)show(decodeURIComponent(m[1]));else $("gout").innerHTML='<p class="m">'+j.length+' entities. Pick one above or type a name.</p>';
+ S=S.filter(function(n){return byName[n]});story();var m=/#e=([^&]+)/.exec(location.hash);if(m)show(decodeURIComponent(m[1]));else $("gout").innerHTML='<p class="m">'+j.length+' entities. Pick one above or type a name.</p>';
 }).catch(function(){$("gmsg").textContent="The link graph data is not published on this site yet. It is built locally from the labelled articles and will appear here once published."});
-document.addEventListener("click",function(e){var a=e.target.closest("[data-e]");if(a){e.preventDefault();show(a.getAttribute("data-e"))}});
+
+var S=[],NB={},NOTES={title:"",body:""};
+try{var sv=JSON.parse(localStorage.getItem("argos_story")||"null");if(sv){S=sv.s||[];NOTES=sv.n||NOTES}}catch(e){}
+var hm=/[#&]s=([^&]+)/.exec(location.hash);if(hm){S=decodeURIComponent(hm[1]).split("|").filter(Boolean)}
+function save(){try{localStorage.setItem("argos_story",JSON.stringify({s:S,n:NOTES}))}catch(e){}}
+function load(n){return NB[n]?Promise.resolve(NB[n]):fetch("graph/nb/"+byName[n][6]+".json").then(function(r){return r.json()}).then(function(d){NB[n]=d;return d})}
+function addNode(n){if(byName[n]&&S.indexOf(n)<0)S.push(n);save();story()}
+function story(){
+ $("gtray").innerHTML=S.map(function(n){return'<button class="chip" data-rm="'+h(n)+'" aria-label="Remove '+h(n)+'">'+h(n)+' \u00d7</button>'}).join("");
+ if(!S.length){$("gstory").innerHTML='<p class="m">No nodes selected yet.</p>';return}
+ Promise.all(S.map(load)).then(function(D){
+  var out=[],md=[];var title=NOTES.title||"Untitled story";
+  md.push("# "+title,"","Built in Argos Sentinel Link graph from machine-labelled news (GDELT Project, https://www.gdeltproject.org/). Co-mentions, not verified relationships.","");
+  md.push("## Nodes");var nodesH="";
+  D.forEach(function(d){var k=Object.keys(d.months).filter(Boolean).sort();var c=Object.keys(d.countries).slice(0,4).join(", ");
+   nodesH+='<li><b>'+h(d.name)+'</b>: named in '+d.n+' articles'+(k.length?', '+k[0]+' to '+k[k.length-1]:'')+(c?', mostly in '+h(c):'')+'</li>';
+   md.push("- **"+d.name+"**: named in "+d.n+" articles"+(k.length?", "+k[0]+" to "+k[k.length-1]:"")+(c?", mostly in "+c:""))});
+  out.push('<h3>Nodes</h3><ul>'+nodesH+'</ul>');
+  md.push("","## Direct links");var linkH="",any=false;
+  for(var i=0;i<D.length;i++)for(var j=i+1;j<D.length;j++){var l=D[i].links.filter(function(x){return x[0]===D[j].name})[0];if(!l)continue;any=true;
+   linkH+='<div class="sx-row"><b>'+h(D[i].name)+' and '+h(D[j].name)+'</b> <span class="tag">'+STR(l[1],l[3]||0,l[4]||0)+'</span> <span class="m">named together in '+l[1]+' articles'+(l[5]&&l[5].length?', usually in '+h(l[5].join(", ").replace(/_/g," "))+' coverage':'')+'</span><br>'+l[2].map(function(a){return'<span class="m">'+h(a[0])+'</span> <a href="'+h(safeUrl(a[2]))+'" target="_blank" rel="noopener noreferrer">'+h(a[1]||a[2])+'</a>'}).join("<br>")+'</div>';
+   md.push("- **"+D[i].name+" and "+D[j].name+"** ["+STR(l[1],l[3]||0,l[4]||0)+"]: named together in "+l[1]+" articles"+(l[5]&&l[5].length?", usually in "+l[5].join(", ").replace(/_/g," ")+" coverage":""));l[2].forEach(function(a){md.push("  - "+a[0]+" ["+(a[1]||a[2])+"](https://"+a[2].replace(/^https?:\/\//,"")+")")})}
+  if(!any){linkH='<p class="m">No direct co-mention among the selected nodes in the data (links need at least 2 shared articles).</p>';md.push("- None found in the data.")}
+  out.push('<h3>Direct links</h3>'+linkH);
+  md.push("","## Common connections");var cm={};
+  D.forEach(function(d){d.links.forEach(function(l){if(S.indexOf(l[0])>=0)return;var o=cm[l[0]]||(cm[l[0]]={by:[],n:0});o.by.push(d.name);o.n+=l[1]})});
+  var C=Object.keys(cm).filter(function(k){return cm[k].by.length>=2||D.length===1}).sort(function(a,b){return cm[b].by.length-cm[a].by.length||cm[b].n-cm[a].n}).slice(0,12);
+  out.push('<h3>Common connections</h3>'+(C.length?'<ul>'+C.map(function(k){var m=cm[k];return'<li><a href="#" data-add="'+h(k)+'">'+h(k)+'</a> <span class="m">linked to '+m.by.map(h).join(", ")+' ('+m.n+' co-mentions)</span></li>'}).join("")+'</ul>':'<p class="m">No entity is linked to two or more selected nodes. Add more nodes to find bridges.</p>'));
+  md.push(C.length?C.map(function(k){return"- "+k+": linked to "+cm[k].by.join(", ")+" ("+cm[k].n+" co-mentions)"}).join("\n"):"- None found.");
+
+  var T=[];function chk(l,st,d){T.push({l:l,s:st,d:d})}
+  var pairsN=D.length*(D.length-1)/2,dl=[],ex=[];
+  for(var i=0;i<D.length;i++)for(var j=i+1;j<D.length;j++){var l=D[i].links.filter(function(x){return x[0]===D[j].name})[0];if(l){dl.push(l);l[2].forEach(function(a){ex.push(a)})}}
+  var gateFail=[],weak=[],strong=0,edges=[];
+  if(D.length<2)chk("Enough nodes","warn","Select at least two nodes. A story needs a relationship between things.");
+  else{
+   for(var i=0;i<D.length;i++)for(var j=i+1;j<D.length;j++){var a=D[i].name,b=D[j].name,ia=byName[a][7],ib=byName[b][7],k=Math.min(ia,ib)+"|"+Math.max(ia,ib),p=PM[k],na=byName[a][1],nb=byName[b][1],exp=(na*nb/NTOT);
+    var c=p?p[2]:0,lift=p?p[3]:0,g=p?p[4]:0,pass=p&&c>=5&&lift>=3&&g>=10.83;
+    if(pass){strong++;edges.push([i,j])}else gateFail.push(a+" and "+b+": "+(p?"["+STR(c,lift,g)+"] named together in "+c+" article"+(c==1?"":"s")+", "+(lift>0?lift+" times what chance predicts":"less often than chance"):"no repeat co-mention in "+NTOT.toLocaleString()+" articles (chance alone predicts "+exp.toFixed(1)+")"));
+    }
+   var par=D.map(function(_,i){return i});function f(x){return par[x]===x?x:(par[x]=f(par[x]))}edges.forEach(function(e){par[f(e[0])]=f(e[1])});var roots={};D.forEach(function(_,i){roots[f(i)]=1});var conn=Object.keys(roots).length===1;
+   chk("Relationship test",conn?"ok":"warn",conn?"The selected nodes are connected by relationships well above chance: named together at least 5 times, at least 3 times more often than chance predicts, and statistically significant.":"The selected nodes do not form one connected group. Pairs that fail: "+gateFail.join("; ")+". Being named in the same article is only a relationship if it happens more often than chance. This is advice, not a block: add nodes that connect them, or check the sources.");
+  }
+  var dl=[],ex=[];for(var i=0;i<D.length;i++)for(var j=i+1;j<D.length;j++){var l=D[i].links.filter(function(x){return x[0]===D[j].name})[0];if(l){dl.push(l);l[2].forEach(function(a){ex.push(a)})}}
+  if(D.length>1&&dl.length){
+    var mn=Math.min.apply(null,dl.map(function(l){return l[1]}));chk("Volume",mn>=10?"ok":mn>=3?"warn":"bad","The weakest direct link has "+mn+" shared articles. One or two is anecdote; ten or more is a pattern.");
+    var dm={},tt={},ds=[];ex.forEach(function(a){var m=String(a[2]).replace(/^https?:\/\//,"").split("/")[0].replace(/^www\./,"");dm[m]=1;tt[(a[1]||"").toLowerCase().slice(0,60)]=1;if(a[0])ds.push(a[0])});
+    var nd=Object.keys(dm).length;chk("Source diversity",nd>=4?"ok":nd>=2?"warn":"bad","The sample articles come from "+nd+" different site"+(nd==1?"":"s")+". The tool keeps up to six per link, so this is a sample, not the full count.");
+    var nt=Object.keys(tt).length;chk("Independence",nt>=ex.length*0.7?"ok":"warn",nt+" distinct headlines among "+ex.length+" sample articles. Repeated headlines usually mean one story copied across sites, which is not independent confirmation.");
+    ds.sort();var span=ds.length>1?Math.round((new Date(ds[ds.length-1])-new Date(ds[0]))/864e5):0;chk("Time spread",span>=7?"ok":"warn","The sample articles span "+span+" day"+(span==1?"":"s")+(span<7?". A one-off burst may be a single event, not a lasting link.":"."))}
+  var allM={};D.forEach(function(d){Object.keys(d.months).forEach(function(m){if(m)allM[m]=1})});var nm=Object.keys(allM).length;chk("Data window",nm>=6?"ok":"warn","The data covers "+nm+" month"+(nm==1?"":"s")+". "+(nm<6?"That is too short to show a link persists or changes over time.":""));
+  if(D.length>1){var cs=D.map(function(d){return Object.keys(d.countries).slice(0,3)}),sh=cs[0].filter(function(c){return cs.every(function(x){return x.indexOf(c)>=0})});chk("Shared place",sh.length?"ok":"warn",sh.length?"The nodes are all covered in the same country's news ("+sh.join(", ")+").":"The nodes are mostly covered in different countries' news. Check the link is not just a global outlet naming both.")}
+  var amb=D.filter(function(d){var tk=Object.keys(d.topics),tot=tk.reduce(function(a,k){return a+d.topics[k]},0);return d.name.length<=4||tk.filter(function(k){return d.topics[k]/tot>=0.15}).length>=3}).map(function(d){return d.name});
+  chk("Ambiguous names",amb.length?"warn":"ok",amb.length?amb.join(", ")+" could mean more than one thing (short name or spread across several topics). Open the source articles and confirm they mean the same entity.":"No selected name looks ambiguous by length or topic spread.");
+  var bad=T.filter(function(x){return x.s==="bad"}).length,warn=T.filter(function(x){return x.s==="warn"}).length;
+  var verdict=(T[0]&&T[0].l==="Relationship test"&&T[0].s==="warn")?"Relationship unclear: some selected nodes are not linked above chance in the data":bad?"Not ready: the data does not support a story yet":warn>=3?"Needs more checking before publishing":warn?"A lead worth pursuing, with caveats":"Passes the data checks";
+  var CL=["I read at least one primary source (the original article or document), not only headlines","I confirmed a second source that is independent of the first","I checked headlines in other languages by translating them","I looked for evidence that contradicts the story","I considered an innocent or boring explanation for the co-mentions","The dates and places in my draft match the sources"];
+  NOTES.chk=NOTES.chk||[];
+  var icon={ok:"✅",warn:"⚠️",bad:"❌"};
+  out.push('<h3>Pressure test</h3><p class="m">Automatic checks on the selected nodes. They test whether the data can carry a story, not whether the story is true.</p><div class="card sx-card"><b>'+h(verdict)+'</b><ul>'+T.map(function(x){return'<li>'+icon[x.s]+' <b>'+h(x.l)+'</b>: <span class="m">'+h(x.d)+'</span></li>'}).join("")+'</ul></div><h3>Your hypothesis</h3><textarea id="ghyp" rows="2" style="width:100%;padding:10px;border-radius:10px;font:inherit" placeholder="What do you think happened, in one or two sentences?">'+h(NOTES.hyp||"")+'</textarea><textarea id="gdis" rows="2" style="width:100%;padding:10px;border-radius:10px;font:inherit;margin-top:6px" placeholder="What evidence would prove this wrong? Did you look for it?">'+h(NOTES.dis||"")+'</textarea><h3>Before publishing</h3>'+CL.map(function(c,i){return'<label class="chk" style="display:flex"><input type="checkbox" data-ck="'+i+'"'+(NOTES.chk[i]?" checked":"")+'> '+h(c)+'</label>'}).join(""));
+  md.push("","## Pressure test","","**"+verdict+"**","");T.forEach(function(x){md.push("- "+({ok:"[pass]",warn:"[caution]",bad:"[fail]"})[x.s]+" "+x.l+": "+x.d)});
+  md.push("","**Hypothesis:** "+(NOTES.hyp||"(not written)"),"","**What would disprove it:** "+(NOTES.dis||"(not written)"),"","## Checklist","");CL.forEach(function(c,i){md.push("- ["+(NOTES.chk[i]?"x":" ")+"] "+c)});
+  md.push("","## Notes","",NOTES.body||"(add your analysis here)");
+  var text=md.join("\n");
+  $("gstory").innerHTML='<input type="text" id="gtitle" placeholder="Story title" value="'+h(NOTES.title)+'" style="width:100%;min-height:36px;padding:6px 12px;border-radius:10px;margin:6px 0;font:inherit">'+out.join("")+'<h3>Your notes</h3><textarea id="gnotes" rows="6" style="width:100%;padding:10px;border-radius:10px;font:inherit" placeholder="Your analysis. Check each source before relying on a link.">'+h(NOTES.body)+'</textarea><p><button class="chip" id="gcopy">Copy as Markdown</button> <button class="chip" id="gdl">Download .md</button> <button class="chip" id="gshare">Copy link to this selection</button> <button class="chip" id="gclr">Clear</button></p><p class="m" id="gst"></p>';
+  $("gtitle").oninput=function(){NOTES.title=this.value;save()};$("ghyp").oninput=function(){NOTES.hyp=this.value;save()};$("gdis").oninput=function(){NOTES.dis=this.value;save()};Array.prototype.forEach.call(document.querySelectorAll("[data-ck]"),function(b){b.onchange=function(){NOTES.chk[+b.getAttribute("data-ck")]=b.checked;save()}});$("gnotes").oninput=function(){NOTES.body=this.value;save()};
+  function cur(){NOTES.title=$("gtitle").value;NOTES.body=$("gnotes").value;NOTES.hyp=$("ghyp").value;NOTES.dis=$("gdis").value;text=text.replace(/\*\*Hypothesis:\*\* .*/,"**Hypothesis:** "+(NOTES.hyp||"(not written)")).replace(/\*\*What would disprove it:\*\* .*/,"**What would disprove it:** "+(NOTES.dis||"(not written)"));text=text.replace(/- \[[ x]\] /g,function(){return"- [ ] "});var ck=document.querySelectorAll("[data-ck]"),n0=0;text=text.replace(/- \[ \] /g,function(){var b=ck[n0++];return"- ["+(b&&b.checked?"x":" ")+"] "});return text.replace(/^# .*/,"# "+(NOTES.title||"Untitled story")).replace(/\(add your analysis here\)/,"(add your analysis here)").replace(/## Notes\n\n[\s\S]*$/,"## Notes\n\n"+(NOTES.body||"(add your analysis here)"))}
+  $("gcopy").onclick=function(){var t=cur();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){$("gst").textContent="Copied."}).catch(function(){$("gst").textContent="Copy failed. Use Download."})};
+  $("gdl").onclick=function(){var b=new Blob([cur()],{type:"text/markdown"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=(NOTES.title||"argos-story").replace(/[^A-Za-z0-9 _-]/g,"").trim().replace(/ +/g,"-")+".md";document.body.appendChild(a);a.click();a.remove()};
+  $("gshare").onclick=function(){var u=location.origin+location.pathname+"#s="+encodeURIComponent(S.join("|"));(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){$("gst").textContent="Link copied. It restores the nodes, not your notes."}).catch(function(){$("gst").textContent=u})};
+  $("gclr").onclick=function(){S=[];NOTES={title:"",body:""};save();story()};
+ }).catch(function(){$("gstory").innerHTML='<p class="m">Could not load a selected node.</p>'});
+}
+document.addEventListener("click",function(e){var ad=e.target.closest("[data-add]");if(ad){e.preventDefault();addNode(ad.getAttribute("data-add"));return}var rm=e.target.closest("[data-rm]");if(rm){S=S.filter(function(x){return x!==rm.getAttribute("data-rm")});save();story();return}var a=e.target.closest("[data-e]");if(a){e.preventDefault();show(a.getAttribute("data-e"))}});
 $("gq").addEventListener("change",function(){show(this.value)});
 $("gq").addEventListener("keydown",function(e){if(e.key==="Enter")show(this.value)});
 })();

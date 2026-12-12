@@ -6,7 +6,7 @@ Writes graph/entities.json   = [[name, articles, firstDate, lastDate, topCountri
        graph/index.json      = summary and build time.
 An edge means two entities were named in the same article. Entity names come from a machine labeler (about 77% topic accuracy), so every edge keeps its source articles.
 Not published unless the owner decides to."""
-import os, csv, gzip, glob, json, hashlib, re, time, heapq, collections as C
+import os, csv, gzip, glob, json, hashlib, re, time, heapq, math, collections as C
 B = os.environ.get("ARGOS_BULK") or r"C:\Argos\bulk"; H = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(H, "graph")
 csv.field_size_limit(10**7)
 ALIAS = {"un": "United Nations", "u.n.": "United Nations", "eu": "European Union", "america": "United States", "us": "United States", "u.s.": "United States", "usa": "United States",
@@ -32,13 +32,13 @@ t0 = time.time(); art = {}
 for p in sorted(glob.glob(os.path.join(B, "ARGOS-Data", "labels", "progress", "labels_progress_*_part*.csv.gz"))):
     with gzip.open(p, "rt", encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
-            if not r.get("entities") or r.get("topic") == "other": continue
+            if not r.get("entities"): continue
             es = split(r["entities"])
             if es: art[r["id"]] = (es, r["topic"], r.get("url", ""), (r.get("title") or "")[:160])
 pre = C.Counter(e for v in art.values() for e in v[0]); KEEP0 = {e for e, c in pre.items() if c >= 3}
 art = {k: ([e for e in v[0] if e in KEEP0][:6],) + v[1:] for k, v in art.items()}; art = {k: v for k, v in art.items() if v[0]}
 print("articles with usable entities:", len(art), "entities kept:", len(KEEP0), flush=True)
-cnt = C.Counter(); first = {}; last = {}; ctry = {}; tops = {}; months = {}; pair = C.Counter(); ex = {}; n = 0
+cnt = C.Counter(); first = {}; last = {}; ctry = {}; tops = {}; months = {}; pair = C.Counter(); ex = {}; ptop = {}; pcc = {}; n = 0
 for p in sorted(glob.glob(os.path.join(B, "labels_urls*.csv.gz"))):
     with gzip.open(p, "rt", encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
@@ -54,22 +54,35 @@ for p in sorted(glob.glob(os.path.join(B, "labels_urls*.csv.gz"))):
             for i in range(len(es)):
                 for j in range(i + 1, len(es)):
                     k = (es[i], es[j]) if es[i] < es[j] else (es[j], es[i]); pair[k] += 1
+                    ptop.setdefault(k, C.Counter())[topic] += 1; pcc.setdefault(k, C.Counter())[cc] += 1
                     L = ex.setdefault(k, [])
-                    if len(L) < 3: L.append([d, title, url])
+                    if len(L) < 6: L.append([d, title, url])
 print("joined articles:", n, "entities:", len(cnt), "pairs:", len(pair), "in %.0fs" % (time.time() - t0), flush=True)
 keep = {e for e, c in cnt.items() if c >= 3}
 os.makedirs(os.path.join(OUT, "nb"), exist_ok=True)
-nbr = {}
+nbr = {}; NT = max(n, 1)
+def stats(c, na, nb):
+    d = NT - na - nb + c; o = [c, na - c, nb - c, d]
+    if min(o) < 0: return 0.0, 0.0
+    e = [na * nb / NT, na * (NT - nb) / NT, (NT - na) * nb / NT, (NT - na) * (NT - nb) / NT]
+    g2 = 2 * sum(x * math.log(x / y) for x, y in zip(o, e) if x > 0 and y > 0)
+    return (c * NT) / (na * nb), g2 if c * NT >= na * nb else -g2
 for (a, b), c in pair.items():
     if c < 2 or a not in keep or b not in keep: continue
-    nbr.setdefault(a, []).append((c, b, (a, b))); nbr.setdefault(b, []).append((c, a, (a, b) if a < b else (b, a)))
+    lift, g2 = stats(c, cnt[a], cnt[b])
+    nbr.setdefault(a, []).append((g2, b, (a, b), c, lift)); nbr.setdefault(b, []).append((g2, a, (a, b), c, lift))
 def key(e): return hashlib.md5(e.encode("utf-8")).hexdigest()[:10]
 top = [e for e, _ in cnt.most_common(30000) if e in keep]
 for e in top:
-    links = [[o, c, ex[k]] for c, o, k in heapq.nlargest(40, nbr.get(e, []))]
+    links = [[o, c, ex[k], round(l, 1), round(g), [t for t, _ in ptop[k].most_common(3)], [x for x, _ in pcc[k].most_common(3)]] for g, o, k, c, l in heapq.nlargest(60, nbr.get(e, []))]
     json.dump({"name": e, "n": cnt[e], "months": dict(sorted(months[e].items())), "countries": dict(ctry[e].most_common(8)), "topics": dict(tops[e].most_common(5)), "links": links},
               open(os.path.join(OUT, "nb", key(e) + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 json.dump([[e, cnt[e], first.get(e, ""), last.get(e, ""), [c for c, _ in ctry[e].most_common(3)], [t for t, _ in tops[e].most_common(2)], key(e)] for e in top],
           open(os.path.join(OUT, "entities.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+ix = {e: i for i, e in enumerate(top)}; PJ = []
+for (a, b), c in pair.items():
+    if c >= 2 and a in ix and b in ix:
+        l, g = stats(c, cnt[a], cnt[b]); PJ.append([ix[a], ix[b], c, round(l, 1), round(g)])
+json.dump({"N": NT, "pairs": PJ}, open(os.path.join(OUT, "pairs.json"), "w"), separators=(",", ":"))
 json.dump({"asof": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()), "articles": n, "entities": len(top), "note": "co-mentions in the same article; machine-labelled, unverified"}, open(os.path.join(OUT, "index.json"), "w"), separators=(",", ":"))
 print("graph: %d entities written" % len(top))

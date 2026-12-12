@@ -27585,9 +27585,9 @@
       "severity": "High",
       "topic": "Ransomware",
       "started": "2026-12-06",
-      "updated": "2026-12-10",
+      "updated": "2026-12-12",
       "takeaways": [
-        "Nestlé confirmed on 10 December that an unauthorised third party accessed some company data, including employee information and certain consumer and partner data; it says operations are unaffected. [1][5]",
+        "Nestlé's own statement of 10 December confirms unauthorised third-party access to some company data, including employee information and certain consumer and partner data, with operations unaffected; it gives no volumes. [1][5][6][7]",
         "Two groups claim it: Emperador, which says it took 51 GB and demands $80 million with a 26 December deadline, and The Cabal, which says it holds about 987,000 directory records. Neither claim's scope is verified. [1][2][3]",
         "Nestlé has not said how many people are affected, how the intruder got in or who did it. [1]",
         "Symantec's research on Emperador, which is not about Nestlé, shows the group pivoting between sister companies and disabling security tools with a signed driver; its indicators are worth hunting now. [4]"
@@ -27643,12 +27643,39 @@
           ]
         },
         {
+          "d": "2026-12-06",
+          "t": "Emperador listing, Sunday evening (BleepingComputer)",
+          "x": "218.4 KB sample published and $80 million demanded. [8]",
+          "s": [
+            8
+          ]
+        },
+        {
           "d": "2026-12-07",
           "t": "Nestlé says it is investigating; The Cabal posts",
           "x": "No operational impact identified. [2][3]",
           "s": [
             2,
             3
+          ]
+        },
+        {
+          "d": "2026-12-07",
+          "t": "Nestlé's first statement",
+          "x": "Investigating indications of an incident, outside experts engaged, no operational impact identified. [7][8][9]",
+          "s": [
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "d": "2026-12-07",
+          "t": "The CABAL posts a 62 MB archive (BleepingComputer: Monday)",
+          "x": "Claims 987,400 Entra ID records. eSecurity Planet dates this claim to 8 December, so the day differs between sources. [8][9]",
+          "s": [
+            8,
+            9
           ]
         },
         {
@@ -27668,6 +27695,15 @@
             1,
             5
           ]
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Nestlé's newsroom statement and FAQ updated",
+          "x": "Unauthorised access confirmed; authorities and, where appropriate, individuals being informed; affected people to be contacted when the investigation concludes. [6][7]",
+          "s": [
+            6,
+            7
+          ]
         }
       ],
       "sections": [
@@ -27680,12 +27716,40 @@
           ]
         },
         {
+          "h": "What Nestlé itself has said",
+          "p": [
+            "Nestlé's newsroom statement of 10 December says it identified unauthorised third-party access of some company data, including information on employees and certain consumer and partner data, that it has taken steps to contain the incident and engaged external specialists, and that operations and its ability to serve customers are unaffected. [6]",
+            "The company says it is informing the relevant authorities and, where appropriate, individuals, and that updates will appear on its Ask Nestlé page. [6]",
+            "That page describes the 10 December result as preliminary, says anyone affected will be contacted once the investigation is complete, and advises staying alert to unexpected emails, texts or calls asking for login or payment details. [7]",
+            "The wording moved between 7 December, when the company spoke of investigating indications of an incident with no operational impact identified, and 10 December, when it confirmed access. [7]",
+            "Neither Nestlé page names a regulator, a country, a number of people, the systems involved, the entry route, either extortion group or the ransom demand. [6][7]",
+            "Argos: a company statement that confirms access but not scope leaves the attacker claims as the only numbers in circulation, and they should be read as claims."
+          ]
+        },
+        {
           "h": "The two claims",
           "p": [
             "Emperador listed the company on its leak site over the weekend of 6 December, claiming 51 GB in about 360,000 files and demanding $80 million in Bitcoin or Monero before publication around 26 December. [2][3][5]",
             "Its claimed haul includes nearly 988,000 employee records, more than 138,000 ID photos, benefits records, customer personal data, payment-related logs and data from a payment system. [2][3]",
             "The Cabal listed Nestlé on 7 December with a published sample, claiming more than 987,000 user records from the Microsoft Entra ID directory covering staff, guests and partners: names, email addresses, phone numbers, job titles, office locations and account status. [1][3]",
             "Nestlé has not commented on the ransom demand or attributed the intrusion. [1][5]"
+          ]
+        },
+        {
+          "h": "Where the claims and reports disagree",
+          "p": [
+            "Size: Emperador's listing is reported as 51 GB in about 360,000 files by several outlets, but eSecurity Planet notes that the leak-site listing itself shows 17 GB and calls the gap unresolved. [2][3][9]",
+            "Sample: BleepingComputer says Emperador's published sample was 218.4 KB and The CABAL's archive 62 MB compressed. [8]",
+            "Timing of The CABAL's post: BleepingComputer says Monday, which was 7 December; eSecurity Planet says 8 December. [8][9] Argos has not resolved this and the timeline shows the BleepingComputer date.",
+            "Record counts: BleepingComputer gives 987,909 for Emperador and 987,400 for The CABAL, a gap of 509, and found matching Entra ID records with identical account IDs, names, email addresses, job titles and departments in both samples. [8]",
+            "Internal and guest accounts both appear; The CABAL's set adds office locations, phone numbers, company names and account status. [8]",
+            "BleepingComputer says it did not establish whether the groups are linked, share a source or breached Nestlé separately, and eSecurity Planet says the overlap suggests a shared source; that is an inference, not a finding. [8][9]",
+            "Payment data: BleepingComputer saw internal logs dated 8 October 2026 that appear to come from Nestlé's NestPay system and found no customer personal data or card details in them, while the claim lists payment logs and, per eSecurity Planet, 24.4 million log messages. [8][9]",
+            "A French observatory's review of four sample files, as relayed by eSecurity Planet, found 500 distinct Microsoft accounts, 305 of them apparently external guests, and references to NestPay, Adyen and Amazon Aurora, with no full card numbers or usable security codes. [9]",
+            "The 305 of 500 figure is about 61%, matching the share already reported by Help Net Security. [2][9]",
+            "eSecurity Planet notes that company names such as SAP, DHL, UPS and Sumitomo Pharma appear among accounts, and says that does not show those companies were breached. [9]",
+            "Claimed ID photos: 138,421 according to eSecurity Planet, against 'more than 138,000' elsewhere; consistent. [3][9]",
+            "Confirmation language: eSecurity Planet's page title says Nestlé investigates an alleged breach while its headline says confirms; its text records the 10 December confirmation. Argos treats Nestlé's own page [6] as the authority. [9]"
           ]
         },
         {
@@ -27724,6 +27788,8 @@
             "Symantec lists file hashes for the encryptor, the killer and its driver, and the Chisel binary; a selection is carried in the Rush report fields. [4]",
             "Behaviour to hunt: a service named SystemKiller, the driver KSLDriver.sys loaded from an unusual path, a scheduled task named WUCache, a Run key named WindowsUpdate, the registry value LocalAccountTokenFilterPolicy being set across many hosts, and unapproved NetBird, Cloudflare tunnel or Chisel use. [4]",
             "For the directory claim specifically, no source gives an access method or indicator. [1][3]",
+            "eSecurity Planet advises security teams to review identity-provider activity, especially privileged and guest accounts, to revoke suspicious sessions and to rotate credentials that may be exposed; this is that outlet's advice, not a Nestlé instruction. [9]",
+            "No source lists file hashes, addresses or domains tied to the Nestlé intrusion itself; the hashes carried here come from Symantec's separate Emperador research. [4][8]",
             "Argos: review Entra ID audit and sign-in logs for bulk directory reads through the Graph API, new application consents and guest accounts with more read rights than needed."
           ]
         },
@@ -27738,6 +27804,7 @@
           "h": "Business and regulatory impact",
           "p": [
             "Nestlé says authorities and affected individuals are being notified but names no regulator or jurisdiction. [1][5]",
+            "Nestlé says affected individuals will be contacted at the end of the investigation, so notification letters, and any regulator filings, are likely to follow rather than precede the 26 December deadline. [7] Argos: that sequencing is a judgement, not a stated plan.",
             "Argos: partners and suppliers should expect phishing and invoice fraud that quotes real names and titles, and finance teams should verify any change of bank details by a known phone number. A leak of employee ID photos, if real, would raise identity fraud risk and data protection exposure in Switzerland and the EU."
           ]
         },
@@ -27745,13 +27812,15 @@
           "h": "What is unknown, and conflicting accounts",
           "p": [
             "Unknown: number of people affected, entry route, dwell time, whether the two groups are connected and whether any ransom talks exist. [1]",
+            "Also unknown: which regulators and jurisdictions are notified, what 'consumer data' means in practice, whether any ransom talks exist, and whether the NestPay-dated logs came from a live payment system or an archive. [6][7][8]",
+            "What would change the assessment: a Nestlé notice with counts, a partial leak that confirms the 51 GB or 17 GB claim, evidence the two groups share a broker, or any sign of encryption. [6][8][9]",
             "The claims differ in kind: Emperador describes files, payment logs and photos, while The Cabal describes only directory records. [2][3]"
           ]
         },
         {
           "h": "Argos assessment and outlook",
           "p": [
-            "Argos rates this High: the company confirms access to employee, consumer and partner data, but the volumes are attacker claims and no disruption is reported. Status is Developing. Confidence: high that data was accessed, low on how much.",
+            "Argos rates this High: Nestlé itself now confirms access to employee, consumer and partner data [6][7], but the volumes are attacker claims, two outlets disagree on the leak-site size [9], and no disruption is reported. Status is Developing. Confidence: high that data was accessed, low on how much and on whether one or two actors are involved.",
             "Outlook, an Argos judgement: watch the 26 December deadline; a partial leak before it, a fuller company statement or regulator notices are the likeliest developments."
           ]
         }
@@ -27828,7 +27897,8 @@
       "assets": "Entra ID directory, supplier and partner contacts, finance payment processes, VPN and firewall logins.",
       "gaps": [
         "No indicators tied to the Nestlé intrusion itself. [1][3]",
-        "Claimed volumes unverified. [1][2]"
+        "Claimed volumes unverified. [1][2]",
+        "Leak-site size 17 GB versus claimed 51 GB unresolved. [9]"
       ],
       "related": {
         "q": "Nestlé"
@@ -27872,6 +27942,38 @@
           "pub": "Euronews",
           "date": "10 Dec 2026",
           "url": "https://www.euronews.com/2026/12/10/nestle-probes-data-breach-as-hackers-demand-80m-ransom-in-crypto",
+          "type": "News"
+        },
+        {
+          "n": 6,
+          "title": "Cybersecurity incident",
+          "pub": "Nestlé (company newsroom)",
+          "date": "10 Dec 2026",
+          "url": "https://www.nestle.com/media/news/cyber-security-incident-december-2026",
+          "type": "Primary"
+        },
+        {
+          "n": 7,
+          "title": "Investigating indications of a cybersecurity incident (Ask Nestlé)",
+          "pub": "Nestlé",
+          "date": "7 and 10 Dec 2026",
+          "url": "https://www.nestle.com/ask-nestle/our-company/answers/cyber-security-incident",
+          "type": "Primary"
+        },
+        {
+          "n": 8,
+          "title": "Nestlé investigates cyberattack claimed by two hacking groups",
+          "pub": "BleepingComputer",
+          "date": "8 Dec 2026",
+          "url": "https://www.bleepingcomputer.com/news/security/nestl-investigates-cyberattack-claimed-by-two-hacking-groups/",
+          "type": "News"
+        },
+        {
+          "n": 9,
+          "title": "Hackers Threaten to Leak Nestlé Data Unless Company Pays $80 Million",
+          "pub": "eSecurity Planet",
+          "date": "8 Dec 2026 (modified 11 Dec)",
+          "url": "https://www.esecurityplanet.com/threats/news-nestle-breach-investigation-ransom-demand/",
           "type": "News"
         }
       ]
