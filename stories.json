@@ -2,6 +2,1536 @@
   "updated": "2026-12-12",
   "stories": [
     {
+      "id": "rakuten-securities-staging-breach-2026-12",
+      "title": "Rakuten Securities: unmasked customer data in a test system was taken through a SQL injection, about 4.41 million records with personal details",
+      "status": "Developing",
+      "severity": "High",
+      "topic": "Financial services",
+      "started": "2026-10-27",
+      "updated": "2026-12-12",
+      "takeaways": [
+        "Attackers got into a staging (test) environment at Japanese online broker Rakuten Securities from 27 October and took customer data on 11 and 15 to 16 November. [2]",
+        "About 4.41 million records with personal information were taken, and about 11.98 million accounts had only branch or customer codes and login IDs exposed. [3][5]",
+        "The company names two causes of the intrusion path: a missing setting that should have blocked traffic bypassing the web application firewall, and weaker monitoring and firewall settings than production, with real data loaded without the required exception approval. [2][5]",
+        "On 11 December the company offered 2,000 yen to about 2.71 million people and banned direct use of production data in staging. [1]",
+        "No leaked passwords or trading PINs and no unauthorised trades have been reported by the company. [2]"
+      ],
+      "frameworks": [
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1190",
+          "label": "Exploit Public-Facing Application",
+          "note": "Argos mapping: SQL injection against an exposed staging API. [2]"
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1505",
+          "label": "Server Software Component",
+          "note": "Argos mapping: a malicious program was planted; its type is not disclosed. [2]"
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1213",
+          "label": "Data from Information Repositories",
+          "note": "Argos mapping: records copied from the test database. [2]"
+        }
+      ],
+      "timeline": [
+        {
+          "d": "2026-10-27",
+          "t": "Unauthorised access starts",
+          "x": "It began against an externally supplied API in the staging environment. [2]",
+          "s": [
+            2
+          ]
+        },
+        {
+          "d": "2026-11-08",
+          "t": "Intruder moves inside staging",
+          "x": "The company reports the intruder reached the internal staging environment. [2]",
+          "s": [
+            2
+          ]
+        },
+        {
+          "d": "2026-11-11",
+          "t": "First data taken",
+          "x": "Further copying followed on 15 and 16 November. [2]",
+          "s": [
+            2
+          ]
+        },
+        {
+          "d": "2026-11-16",
+          "t": "Staff detect the intrusion",
+          "x": "All staging servers were shut down and the attacker's IP address blocked. [2]",
+          "s": [
+            2
+          ]
+        },
+        {
+          "d": "2026-11-17",
+          "t": "First public notice",
+          "x": "Individual customer notices also began. [2]",
+          "s": [
+            2
+          ]
+        },
+        {
+          "d": "2026-11-19",
+          "t": "Regulator orders a report",
+          "x": "Japan's Financial Services Agency ordered the company to report. [3][4]",
+          "s": [
+            3,
+            4
+          ]
+        },
+        {
+          "d": "2026-11-20",
+          "t": "Investigation team formed",
+          "x": "Rakuten Bank, Rakuten Group, Mizuho Financial Group and outside experts take part. [2]",
+          "s": [
+            2
+          ]
+        },
+        {
+          "d": "2026-11-24",
+          "t": "Second report sets out the data",
+          "x": "It confirmed data had been taken and listed the fields. [3]",
+          "s": [
+            3
+          ]
+        },
+        {
+          "d": "2026-12-04",
+          "t": "Third report gives the cause",
+          "x": "SQL injection through a gap around the web application firewall, plus unmasked data. [2]",
+          "s": [
+            2
+          ]
+        },
+        {
+          "d": "2026-12-07",
+          "t": "Dark web claim not confirmed",
+          "x": "Rakuten Group said it had found nothing linking data offered for sale to this breach. [7]",
+          "s": [
+            7
+          ]
+        },
+        {
+          "d": "2026-12-11",
+          "t": "Fourth report and first press conference",
+          "x": "Payment of 2,000 yen per eligible person and new controls announced. [1][3]",
+          "s": [
+            1,
+            3
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "h": "What happened and why it matters",
+          "p": [
+            "Rakuten Securities, one of Japan's large online brokers, has disclosed that customer information was taken out of a staging environment, the copy of its live platform used for final checks before release. [2][3] The staging database held real, unmasked production data that had been loaded to test an update to the core customer database. [2][3]",
+            "The scale is large. About 4.41 million records contained personal information such as names, dates of birth, addresses and phone numbers, and a further 11.98 million accounts had only branch or customer codes and brokerage login IDs exposed. [5] Argos's view is that the combination of contact details, employer, bank account and self-declared wealth bands is what makes this serious, because it lets a fraudster choose victims by how much they hold. That is a judgement; the company has not reported misuse. [2]"
+          ]
+        },
+        {
+          "h": "Background and root cause",
+          "p": [
+            "The company's third report describes the technical route. A web application firewall (WAF) protected the staging environment, but part of it lacked the setting that blocks access which does not pass through the WAF. [2][4] Attackers used SQL injection against an API supplied by an outside vendor and planted a malicious program. [2][4] Neither the vendor nor the API has been named in the material Argos opened. [3]",
+            "The second cause is control failure around data and environment. Staging had less frequent monitoring and weaker firewall settings than production. [5] Company rules require a special exception approval before unmasked production data is used in testing; only an ordinary request was filed and the exception was never sought. [2][3] eSecurity Planet reports that staff believed masked data might not give matching results before and after the database upgrade. [5] Argos found that explanation in this one source only.",
+            "Argos notes that the failure is a familiar pattern: the data moved to a lower-trust environment without the controls moving with it."
+          ]
+        },
+        {
+          "h": "Scope and scale",
+          "p": [
+            "The second report listed about 4.41 million personal-information records, which may include duplicates: about 3.22 million relating to account holders and about 1.19 million to people who never opened an account. [3][5] About 1.68 million records also carried asset balances by product, about 14,000 carried self-reported annual income and about 2.71 million carried self-reported financial assets. [3][6]",
+            "The fields listed include name, kana name, birth date, address, phone, email, employer, the withdrawal bank account (bank, number and holder), self-reported income and assets, holdings by product and last login date, and later gender, nationality, fax number, the customer's Rakuten Securities deposit account details and registration survey answers. [3] Customers who had closed accounts are included. [3]",
+            "Figures differ between releases. The first notice spoke of up to about 4.47 million accounts with detailed data and about 11.25 million with codes and login IDs only, while the second report gave about 4.41 million and 11.98 million. [3] Argos uses the later figures."
+          ]
+        },
+        {
+          "h": "Attack chain, step by step",
+          "p": [
+            "1. Initial access: from 27 October the attacker targeted an outside vendor's API in staging that could be reached without passing through the WAF, using SQL injection (Argos maps this to T1190). [2]",
+            "2. Persistence or execution: a malicious program was planted through the injection. [2] Its family and function have not been published. [3]",
+            "3. Lateral movement: on 8 November the intruder reached the internal staging environment. [2]",
+            "4. Collection and exfiltration: customer data was copied out of the verification database on 11 November and again on 15 to 16 November. [2]",
+            "5. Detection: staff noticed on 16 November, about 20 days after the first access, then stopped staging servers and blocked the source address. [2][4] The company reports no intrusion into the production core database. [2]"
+          ]
+        },
+        {
+          "h": "Actor and attribution",
+          "p": [
+            "No person or group has been identified or claimed responsibility in any source Argos opened. [3][4] Separately, the Sankei Shimbun reported on 6 December that data described as Rakuten Group member information, covering 100 million people, was on sale on the dark web for about 700 US dollars. [7] Rakuten Group said it had found no facts confirming the data was real or connected to this breach. [7]",
+            "The same report says lists of people holding 10 million yen or more in assets have circulated since the breach, reportedly for a few hundred dollars; this is unverified and single-source. [7] The company said on 11 December that it had not found the leaked customer data on the dark web. [1]"
+          ]
+        },
+        {
+          "h": "Indicators, detection and hunting",
+          "p": [
+            "No IP addresses, hashes or domains have been published in the pages Argos opened. [1][3]",
+            "For organisations checking their own estate, the behaviours the sources describe are: SQL injection against an API in a non-production environment, requests reaching an application directly instead of through the WAF, a new program appearing on a staging server, and bulk reads from a test database. [2][4] eSecurity Planet advises confirming that staging web traffic goes through the approved firewall, that database activity is logged and monitored and that accounts outside the test group cannot reach the data before real data is loaded. [5]"
+          ]
+        },
+        {
+          "h": "Mitigation, remediation and what the fix does not cover",
+          "p": [
+            "Rakuten Securities has suspended its staging environment, banned direct use of production data in staging in favour of dummy or masked data, required risk assessment and specialist sign-off for production and test work, and is adding real-time monitoring and routine port scanning. [1] It is making passkey login mandatory. [2] It will also review whether it needs to keep records on people who never opened an account or have closed one. [1][4]",
+            "Customers are told that the company's emails contain no links and staff do not ask for personal or login details by phone, and that they can suspend trading and withdrawals in security settings. [2]",
+            "What this does not cover: data already copied cannot be recalled, and passkeys protect login but not phishing calls, bank-account fraud or impersonation that uses the leaked details (Argos assessment)."
+          ]
+        },
+        {
+          "h": "Business and regulatory impact",
+          "p": [
+            "The Financial Services Agency ordered a report, and the company said it received that order under the Financial Instruments and Exchange Act and the personal information law. [3][4] Japan Cyber Watch reports that parent Rakuten Bank expects an extraordinary loss of up to about 5.4 billion yen. [3] Argos could not open the underlying filing, so treat that figure as single-source.",
+            "The payment of 2,000 yen goes to people whose name, birth date, address or phone leaked together with at least one financial detail; people with actual losses are assessed case by case. [1][4] Disciplinary action is deferred until the investigation ends. [1]",
+            "For financial-services readers, Argos sees two lessons: supervisors will ask why real data was outside production, and former and never-onboarded applicants held for record-keeping count in the breach total. [3][4]",
+            "This is also separate from the KARTE/PLAID marketing-platform incident that Rakuten Securities disclosed on 10 December, which exposed hashed customer codes and demographic fields. [3] Argos covers that in its KARTE story."
+          ]
+        },
+        {
+          "h": "Where sources differ",
+          "p": [
+            "The accounts of cause and dates agree across the company releases and press. [2][4][5] They differ on counts between the first and later notices, as above. [3] The company describes the data as used for the database test without the required exception procedure, and press summaries describe it as a breach of internal rules; these are consistent. [2][4]"
+          ]
+        },
+        {
+          "h": "What is not known",
+          "p": [
+            "Not known: who attacked, the vendor and API involved, what the planted program was and whether it was found elsewhere, whether staff or contractors used the staging system, and whether any copy of the data is being traded. [3] No regulator finding or penalty has been published. [1][3] Confirmed fraud using the data, or a named actor, would change Argos's assessment."
+          ]
+        },
+        {
+          "h": "Argos assessment and outlook",
+          "p": [
+            "Argos rates this High and Developing: millions of records with contact, bank and wealth data, a known route, and no reported account takeover. [1][2] Confidence in the facts of intrusion and scope is high because they come from the company's own reports, and low on actor and downstream misuse.",
+            "Over the next 7 to 30 days Argos expects targeted phishing and telephone fraud against affected customers, further detail from the investigation team, and possible supervisory action. Evidence of sale of the data or losses tied to it would justify raising severity. These are Argos's judgements."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "priority": "P1",
+          "a": "Find every non-production environment holding real customer data; mask or delete it and record the exceptions",
+          "owner": "Data protection lead",
+          "when": "within 7 days",
+          "invest": "medium",
+          "risk": "Exposure through test systems",
+          "metric": "Zero unapproved copies of production data",
+          "src": [
+            1,
+            5
+          ]
+        },
+        {
+          "priority": "P1",
+          "a": "Confirm all internet-reachable test and staging applications accept traffic only through the WAF or are not exposed at all",
+          "owner": "Application security lead",
+          "when": "within 72 h",
+          "invest": "low",
+          "risk": "SQL injection that bypasses the WAF",
+          "metric": "External scan shows no direct origin access",
+          "src": [
+            2,
+            4
+          ]
+        },
+        {
+          "priority": "P2",
+          "a": "Warn fraud teams and customers to expect impersonation using name, bank and asset details",
+          "owner": "Fraud operations lead",
+          "when": "within 7 days",
+          "invest": "low",
+          "risk": "Targeted phishing and phone fraud",
+          "metric": "Alert issued and scripts updated",
+          "src": [
+            2
+          ]
+        }
+      ],
+      "iocs": [],
+      "detections": [],
+      "families": [],
+      "assets": "Japanese brokerage customers, applicants and former customers; non-production environments holding copied production data",
+      "gaps": [
+        "No actor, malware family or indicators published",
+        "Vendor and API not named",
+        "Extraordinary-loss figure is single-source",
+        "Rakuten Bank filing not opened"
+      ],
+      "related": {
+        "q": "Rakuten"
+      },
+      "sources": [
+        {
+          "n": 1,
+          "title": "Fourth report on the unauthorised access incident (Japanese)",
+          "pub": "Rakuten Securities",
+          "date": "11 Dec 2026",
+          "url": "https://www.rakuten-sec.co.jp/web/info/info20261211-05.html",
+          "type": "Company statement"
+        },
+        {
+          "n": 2,
+          "title": "Third report on the unauthorised access incident (Japanese)",
+          "pub": "Rakuten Securities",
+          "date": "4 Dec 2026",
+          "url": "https://www.rakuten-sec.co.jp/web/info/info20261204-02.html",
+          "type": "Company statement"
+        },
+        {
+          "n": 3,
+          "title": "Rakuten Securities: data held in a test environment was taken",
+          "pub": "Japan Cyber Watch",
+          "date": "Dec 2026",
+          "url": "https://japancyberwatch.com/articles/rakuten-securities-test-environment-data-leak-2026",
+          "type": "News / analysis"
+        },
+        {
+          "n": 4,
+          "title": "Rakuten Securities to pay 2,000 yen each to 2.7 million customers after breach",
+          "pub": "The Next Web",
+          "date": "11 Dec 2026",
+          "url": "https://thenextweb.com/news/rakuten-securities-data-breach-2000-yen-payment",
+          "type": "News"
+        },
+        {
+          "n": 5,
+          "title": "Rakuten Securities says hackers stole customer data used in a test",
+          "pub": "eSecurity Planet",
+          "date": "4 Dec 2026",
+          "url": "https://www.esecurityplanet.com/threats/news-rakuten-securities-data-breach-apac-japan/",
+          "type": "News"
+        },
+        {
+          "n": 6,
+          "title": "Rakuten Securities eyes compensation for data breach victims",
+          "pub": "Jiji Press via nippon.com",
+          "date": "4 Dec 2026",
+          "url": "https://www.nippon.com/en/articles/-/58449",
+          "type": "News agency"
+        },
+        {
+          "n": 7,
+          "title": "Rakuten Group says no link confirmed between dark web data and Rakuten Securities breach",
+          "pub": "BigGo Finance",
+          "date": "7 Dec 2026",
+          "url": "https://finance.biggo.com/news/15f99766-2349-42c0-94b9-aa929f61be4e",
+          "type": "News"
+        }
+      ]
+    },
+    {
+      "id": "lotte-on-member-data-breach-2026-12",
+      "title": "Lotte ON: data on about 7.14 million members exposed, including identity linking values, refund bank accounts and building entry codes",
+      "status": "Developing",
+      "severity": "High",
+      "topic": "Data breach",
+      "started": "2026-12-05",
+      "updated": "2026-12-12",
+      "takeaways": [
+        "Lotte ON, the e-commerce platform of Lotte Shopping, said on 10 December that data on about 7.14 million individual members was exposed through unauthorised external access. [1][2]",
+        "About 3.36 million had only their connecting information (CI), an identity-linking value, exposed; about 3.78 million also had other member data exposed. [1][2]",
+        "The list of possibly exposed fields includes refund bank account, delivery addresses, order history, shared entrance passwords and personal customs clearance codes. [5][6]",
+        "The company says technical limits stop it saying which items each customer lost, and it has not explained the underlying weakness. [1][7]",
+        "Reports differ on when the company noticed: 5 December or about 7 December. [2][3][6]"
+      ],
+      "frameworks": [
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1190",
+          "label": "Exploit Public-Facing Application",
+          "note": "Argos mapping from reported abnormal external system calls; the flaw is not disclosed. [1]"
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1078",
+          "label": "Valid Accounts",
+          "note": "Argos mapping from the company's description of illegitimate logins. [1][4]"
+        }
+      ],
+      "timeline": [
+        {
+          "d": "2026-12-05",
+          "t": "Unauthorised access at about 10:00",
+          "x": "The company dates the leak to abnormal external system calls and illegitimate logins. [1][4]",
+          "s": [
+            1,
+            4
+          ]
+        },
+        {
+          "d": "2026-12-07",
+          "t": "Company aware, by several accounts",
+          "x": "Herald Business, Coxnews and AJP place detection or awareness around 7 December; other reports say 5 December. [1][3][6]",
+          "s": [
+            1,
+            3,
+            6
+          ]
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Public disclosure",
+          "x": "Homepage notice and apology from chief executive Chu Dae-sik; customers notified individually. [1][5][6]",
+          "s": [
+            1,
+            5,
+            6
+          ]
+        },
+        {
+          "d": "2026-12-12",
+          "t": "Pulmuone discloses a separate breach",
+          "x": "Korea's retail breach run continues; no common actor has been established. [9]",
+          "s": [
+            9
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "h": "What happened and why it matters",
+          "p": [
+            "Lotte ON disclosed on 10 December that personal information belonging to about 7.14 million individual members had leaked after unauthorised external access. [1][2][3] It said it blocked the attacking IP address and access route, reported to the Korea Internet and Security Agency (KISA) and the Personal Information Protection Commission (PIPC), and asked police to investigate. [1][5]",
+            "Argos rates the event High for two reasons it draws from the field list: connecting information can link one person's records across Korean services, and entrance codes and addresses create a physical-world risk that password resets do not remove. [2][6] The second point is Argos's judgement."
+          ]
+        },
+        {
+          "h": "Background and root cause",
+          "p": [
+            "The company's account is that personal data leaked through illegitimate logins made with abnormal system calls from outside. [1][4] It has not said which interface was called, what check failed or how the caller obtained access. [7] The Korea Herald reports it is reviewing its application programming interfaces (APIs) for vulnerabilities. [2] Argos infers that an API authorisation or authentication weakness is one plausible explanation, but no source says so and it should not be treated as fact.",
+            "CI, or connection information, is described by Coxnews as a value used for online identity verification and derived by encrypting the resident registration number. [6] The Korea Herald calls it a unique identifier used to link personal records across services. [2]"
+          ]
+        },
+        {
+          "h": "Scope and scale",
+          "p": [
+            "Of about 7.14 million members, about 3.36 million had CI alone exposed and about 3.78 million had additional member data exposed. [1][5]",
+            "Fields reported as potentially exposed include member number, ID, name, mobile number, email, birth date and gender. [1][4] They also include the Lotte Members customer number, the personal customs clearance code used for overseas purchases, delivery names, addresses and contacts, the refund bank name and account number and order history. [6] Shared entrance passwords for apartment buildings are listed as well. [3][5] Coxnews adds that employee information and corporate members' business registration numbers and representatives' names fell within the notification scope; this is single-source. [6]",
+            "The list is of possible items, not confirmed ones for each person: the company said technical limitations prevented it from identifying which items each customer lost. [1][3] Actual exposure for an individual may therefore be narrower (Argos reading of [6])."
+          ]
+        },
+        {
+          "h": "Attack chain, step by step",
+          "p": [
+            "1. Access: an external party made abnormal system calls and obtained logins on 5 December at about 10:00 (Argos maps to T1190 or T1078; the mechanism is undisclosed). [1][4]",
+            "2. Collection: member data was read and leaked; how much was taken in what time is not stated. [1][2]",
+            "3. Containment: the company blocked the IP address and route and notified authorities. [1][5] No data publication, ransom demand or sale has been reported in the pages Argos opened. [7]"
+          ]
+        },
+        {
+          "h": "Actor and attribution",
+          "p": [
+            "No actor has claimed the attack and none has been named. [7] AJP, writing on the separate Pulmuone breach, says no common perpetrator or use of artificial intelligence has been established in the latest retail breaches. [9]"
+          ]
+        },
+        {
+          "h": "Indicators, detection and hunting",
+          "p": [
+            "No indicators have been published; the company refers only to a blocked attacking IP address without giving it. [1]",
+            "Argos suggests that operators of customer APIs look for bursts of member-detail or login calls from single external sources, calls outside the normal client sequence, and one caller reading many different member records. These are general checks, not indicators from this incident."
+          ]
+        },
+        {
+          "h": "Mitigation, remediation and what the fix does not cover",
+          "p": [
+            "The company plans a full vulnerability review, system reinforcement and stronger real-time monitoring, and has opened a consultation centre. [1][5][7] Customers are advised to change their Lotte ON password and any reused passwords and to avoid unclear links. [4][6] BreachNews adds that customers should consider changing their building's entrance code and be sceptical of delivery, customs or refund messages. [7]",
+            "A password change does not undo exposure of CI, date of birth, address or bank account number, and it does nothing about customs codes already copied (Argos assessment)."
+          ]
+        },
+        {
+          "h": "Business and regulatory impact",
+          "p": [
+            "Under Korea's revised Personal Information Protection Act, in force since September, fines of up to 10 percent of revenue apply to intentional or grossly negligent leaks affecting 10 million or more people, to repeated violations within three years, or to breaches after ignoring a corrective order. [8] At about 7.14 million, this case is below the headcount trigger; Argos has seen nothing establishing either of the other two. [1][8]",
+            "The same law requires affected people to be told within 72 hours of learning of a high likelihood of exposure. [8] A 10 December notice fits within 72 hours of awareness on 7 December but not of awareness on the morning of 5 December, so the date the company knew is likely to matter to the regulator (Argos assessment). [1][2][8]",
+            "For banks and payment firms, refund account numbers combined with names and phone numbers support convincing refund and account-verification scams (Argos assessment). Firms that rely on CI or personal details to confirm identity should not treat them as secrets. [2][6]"
+          ]
+        },
+        {
+          "h": "Conflicting accounts",
+          "p": [
+            "The Korea Herald says unauthorised access was detected at about 10 a.m. on Saturday, 5 December. [2] SBS says the company confirmed unauthorised login attempts at that time. [4] AJP says detection was on Monday, and Herald Business and Coxnews say the company became aware around the 7th. [1][3][6] Argos cannot resolve this from the pages opened; the 5th may be the time of the access established afterwards.",
+            "Field lists also differ in length between outlets, with the shorter English summaries omitting customs codes and entrance passwords that Korean-language reports include. [2][5][6]"
+          ]
+        },
+        {
+          "h": "Context",
+          "p": [
+            "Pulmuone reported on 12 December a breach affecting about 570,000 customers, also including building entrance codes. [9] AJP places these incidents in a run that includes NHN Payco, Hyundai Card and several financial institutions. [9] No link between Lotte ON and those events is shown. [9]"
+          ]
+        },
+        {
+          "h": "What is not known",
+          "p": [
+            "Not known: the flaw used, how long access lasted, how many records each category really covers, whether data was copied in bulk, who did it, and whether the company knew before 7 December. [1][7] A published root cause, a claim or sale of data, or a regulator finding on timing would change the assessment."
+          ]
+        },
+        {
+          "h": "Argos assessment and outlook",
+          "p": [
+            "Argos rates this High and Developing. Confidence that a leak of this size was disclosed is high, since it rests on the company's notice as carried by several Korean outlets; confidence about the method is low. [1][2][3] Argos could not open the company's own notice page.",
+            "Over the next 7 to 30 days Argos expects a PIPC and KISA inquiry to proceed, scam messages that imitate delivery and refund notices, and possibly revised counts. Publication of data or a finding of late notification would raise the stakes. These are Argos's judgements."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "priority": "P1",
+          "a": "Treat delivery, customs and refund contacts that quote personal details as suspect; brief fraud and call-centre staff",
+          "owner": "Fraud operations lead",
+          "when": "within 72 h",
+          "invest": "low",
+          "risk": "Scams built on exposed data",
+          "metric": "Scripts updated and alert sent",
+          "src": [
+            6,
+            7
+          ]
+        },
+        {
+          "priority": "P2",
+          "a": "Review customer APIs for object-level authorisation and rate limits, and alert on one source reading many member records",
+          "owner": "Application security lead",
+          "when": "within 14 days",
+          "invest": "medium",
+          "risk": "Bulk reading of member data",
+          "metric": "All member-data endpoints tested",
+          "src": [
+            1,
+            2
+          ]
+        },
+        {
+          "priority": "P2",
+          "a": "If your service holds CI or uses it to match identity, require a further factor for account recovery and payout changes",
+          "owner": "Identity team",
+          "when": "within 30 days",
+          "invest": "medium",
+          "risk": "Identity-linking misuse",
+          "metric": "High-risk changes need a second factor",
+          "src": [
+            2,
+            6
+          ]
+        }
+      ],
+      "iocs": [],
+      "detections": [],
+      "families": [],
+      "assets": "Member identity data, CI, refund bank accounts, addresses and entrance codes held by an e-commerce platform",
+      "gaps": [
+        "Company notice page not opened; all company statements are via news outlets",
+        "Method and actor undisclosed",
+        "Detection date disputed",
+        "No indicators published"
+      ],
+      "related": {
+        "q": "Lotte"
+      },
+      "sources": [
+        {
+          "n": 1,
+          "title": "Lotte ON leaks personal data of 7.14 million members (Korean)",
+          "pub": "Herald Business",
+          "date": "10 Dec 2026",
+          "url": "https://biz.heraldcorp.com/article/10965807",
+          "type": "News"
+        },
+        {
+          "n": 2,
+          "title": "Lotte On suffers data leak of 7.14 million members",
+          "pub": "The Korea Herald",
+          "date": "10 Dec 2026",
+          "url": "https://www.koreaherald.com/article/10965995",
+          "type": "News"
+        },
+        {
+          "n": 3,
+          "title": "Lotte ON data breach affects 7.14 million customers",
+          "pub": "AJP",
+          "date": "10 Dec 2026",
+          "url": "https://www.ajupress.com/view/20261210172711094",
+          "type": "News"
+        },
+        {
+          "n": 4,
+          "title": "Lotte ON leaks personal info of 7.14 million users",
+          "pub": "SBS",
+          "date": "10 Dec 2026",
+          "url": "https://news.sbs.co.kr/english/article.do?news_id=N1008887139",
+          "type": "News"
+        },
+        {
+          "n": 5,
+          "title": "Lotte On: 7.14 million people's data leaked, including customs codes and refund accounts (Korean)",
+          "pub": "ZDNet Korea",
+          "date": "10 Dec 2026",
+          "url": "https://zdnet.co.kr/view/?no=20261210162445",
+          "type": "News"
+        },
+        {
+          "n": 6,
+          "title": "Lotte On data leak: entrance passwords and refund accounts (Korean)",
+          "pub": "Coxnews",
+          "date": "11 Dec 2026",
+          "url": "https://www.coxnews.co.kr/news/articleView.html?idxno=7302",
+          "type": "News"
+        },
+        {
+          "n": 7,
+          "title": "Lotte ON data breach exposes 7.14 million customers",
+          "pub": "BreachNews",
+          "date": "11 Dec 2026",
+          "url": "https://breachnews.com/breaches/lotte-on-data-breach-7-million-customers/",
+          "type": "News"
+        },
+        {
+          "n": 8,
+          "title": "Korea raises data breach fines to 10% of revenue",
+          "pub": "Korea JoongAng Daily",
+          "date": "Sep 2026",
+          "url": "https://koreajoongangdaily.com/business/korea-raises-data-breach-fines-to-10-of-revenue/12869899",
+          "type": "News"
+        },
+        {
+          "n": 9,
+          "title": "Pulmuone joins growing list of hacked Korean firms",
+          "pub": "AJP",
+          "date": "12 Dec 2026",
+          "url": "https://www.ajupress.com/view/20261212154003963",
+          "type": "News"
+        }
+      ]
+    },
+    {
+      "id": "epal-lisbon-water-cyberattack-2026-12",
+      "title": "EPAL: Lisbon's water supplier confirms attackers accessed staff and customer data; a group's claim of deeper access is unverified",
+      "status": "Developing",
+      "severity": "High",
+      "topic": "Critical infrastructure",
+      "started": "2026-12-08",
+      "updated": "2026-12-12",
+      "takeaways": [
+        "EPAL, part of Portugal's Aguas de Portugal group, disclosed on 8 December a cyberattack on part of its information systems and says water supply and quality were not affected. [4]",
+        "On 10 December it confirmed unauthorised access to personal data of employees and direct customers and said it had filed a criminal complaint. [1][2]",
+        "A group calling itself Islanders New Generation Cartel claims access to domain controllers, backups, mail and SCADA telemetry servers; neither the company nor authorities have confirmed that claim. [5][6]",
+        "The claimed seven-day publication deadline falls around 15 December. [6]",
+        "The company has not said what data was accessed, how many people are affected or how the attackers got in. [3]"
+      ],
+      "frameworks": [
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1530",
+          "label": "Data from Cloud Storage",
+          "note": "Listed by Brinztech for the claim; Argos treats it as unconfirmed. [6]"
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1078",
+          "label": "Valid Accounts",
+          "note": "Listed by Brinztech for the claim; no access method is confirmed. [6]"
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1486",
+          "label": "Data Encrypted for Impact",
+          "note": "The claimant says an encryption attempt failed; unconfirmed. [6]"
+        }
+      ],
+      "timeline": [
+        {
+          "d": "2026-07-31",
+          "t": "Earlier attack on the parent group",
+          "x": "Aguas de Portugal suffered a separate attack on administrative IT across 13 operating companies, disclosed 4 August. [9]",
+          "s": [
+            9
+          ]
+        },
+        {
+          "d": "2026-12-08",
+          "t": "EPAL discloses a cyberattack",
+          "x": "Part of its information systems affected; website taken offline; water unaffected. [4][7]",
+          "s": [
+            4,
+            7
+          ]
+        },
+        {
+          "d": "2026-12-08",
+          "t": "Forum claim appears",
+          "x": "A new account claims the attack and threatens publication within seven days. [5][6]",
+          "s": [
+            5,
+            6
+          ]
+        },
+        {
+          "d": "2026-12-10",
+          "t": "Personal data access confirmed",
+          "x": "Employees and direct customers; scope still under assessment. [1][2]",
+          "s": [
+            1,
+            2
+          ]
+        },
+        {
+          "d": "2026-12-11",
+          "t": "Public warning on impersonation",
+          "x": "Reporting relays advice to be wary of messages and calls using EPAL's name. [3]",
+          "s": [
+            3
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "h": "What happened and why it matters",
+          "p": [
+            "EPAL supplies water to Lisbon and other municipalities, with one report putting the figure at about three million people in 35 municipalities. [4][7] It announced on 8 December that a cyberattack had affected part of its information systems, without affecting water supply or quality. [4]",
+            "Two days later it confirmed that the attackers had gained unauthorised access to personal data of internal users and direct customers. [1][2] It filed a criminal complaint and is working with the National Cybersecurity Centre (CNCS), the data protection authority (CNPD) and the Judicial Police (PJ). [1][2]",
+            "Argos rates this High because a supplier of an essential service has confirmed a data intrusion, and an unverified claim reaches toward systems near operations. The second reason rests on a claim and is Argos's judgement. [5]"
+          ]
+        },
+        {
+          "h": "What is confirmed and what is claimed",
+          "p": [
+            "Confirmed by the company: an attack on part of its information systems, access to employee and customer personal data, recovery work in progress, a criminal complaint, added monitoring and unaffected water supply and quality. [1][2] The company took its website offline, and customers could still use the MyAqua app, the epalnet digital counter and the phone contact centre. [2][4]",
+            "Claimed only: a post by an account created the same day, speaking for Islanders New Generation Cartel, asserts access to Active Directory domain controllers, Veeam backup servers, mail servers and SCADA telemetry hosts, theft of data and a ransomware attempt that failed. [5][6] The post offered ten sample files and threatened to publish company data, credentials and customer records within seven days unless EPAL negotiated. [5][6] Pplware stated it had no independent confirmation of the attack as described, and that there was no evidence water control systems were compromised. [5]"
+          ]
+        },
+        {
+          "h": "Background",
+          "p": [
+            "The parent group reported a separate high-complexity attack on 31 July, disclosed on 4 August, on administrative systems of 13 mainland operating companies; water was unaffected and investigators then found no evidence of personal data leaving. [9] Escudo Digital also refers to that summer incident. [7] No source Argos opened links the two attacks. [7][9]",
+            "In the same week the Justice Ministry reported unauthorised changes to one of its sites; CyberProTech says there is no proven link between that and EPAL. [8] A forum advert claiming to sell records on 11 million Portuguese citizens also appeared, which is unverified and is covered in a separate Argos story. [8]"
+          ]
+        },
+        {
+          "h": "Scope and scale",
+          "p": [
+            "The company has not listed the data categories involved or the number of people affected and says it is still assessing the extent. [1][3] The groups named are employees and direct customers. [1][3] Brinztech says the claimant's samples included property registry booklets, scanned administrative records and data from a mail service account; their authenticity is not verified. [6]",
+            "Geographically the affected customer base is Lisbon and surrounding municipalities. [4][6] Sector exposure is water; no other utility has been reported affected by this incident. [7]"
+          ]
+        },
+        {
+          "h": "Attack chain, step by step",
+          "p": [
+            "The confirmed chain has only two points: intrusion into some information systems and access to personal data. [1][4] The entry vector, timing of first access, and tools used are not published. [1][6]",
+            "If the claim were accurate, it would describe compromise of identity infrastructure (domain controllers), reach into backup and mail servers, collection and exfiltration of data, and an attempted encryption stage. [6] Argos would map those to T1078, T1530 and T1486 as Brinztech does, but stresses that none is established. [6]"
+          ]
+        },
+        {
+          "h": "Actor and attribution",
+          "p": [
+            "Attribution is not established. [3][4] The name Islanders New Generation Cartel comes from the claim itself. [5] Brinztech says the group has no known track record and the post gives no access vector, malware family, vulnerability, indicator or record count. [6] The company has not named any actor. [4]",
+            "Argos treats the claim as unverified. A brand-new single-post account is weak evidence either way. [6][8]"
+          ]
+        },
+        {
+          "h": "Indicators, detection and hunting",
+          "p": [
+            "No indicators of compromise have been published. [6]",
+            "Utilities and their suppliers can use the claim as a checklist without accepting it: review domain controller sign-ins, look for access to backup consoles and unexpected deletion or changes to backup jobs, check mail servers for bulk export, and confirm that telemetry hosts cannot be reached from office networks (Argos advice)."
+          ]
+        },
+        {
+          "h": "Mitigation, remediation and what the fix does not cover",
+          "p": [
+            "EPAL says it has strengthened monitoring and response and taken measures to secure its systems, and that recovery is continuing. [1][2] It asks the public to rely only on official channels, and reporting advises caution with messages or calls that use its name. [1][3]",
+            "Restoring systems does not retrieve accessed data, and the company has not said whether credentials were exposed (Argos reading of [1]). Customers should not trust a caller who knows account details as proof that the caller is from EPAL."
+          ]
+        },
+        {
+          "h": "Business and regulatory impact",
+          "p": [
+            "The data protection authority is involved. [1][2] Under GDPR Article 33, an organisation should notify the supervisory authority of a personal data breach where feasible within 72 hours, which CyberProTech notes. [8] Portugal's cybersecurity regime law (Decree-Law 125/2025) has been in force since 3 April 2026, according to Brandefense; Argos has not checked what duties it places on EPAL. [9]",
+            "Financial firms with customers in Lisbon may see bill-themed payment fraud; IBAN change requests should be confirmed by calling a number already on file, which CyberProTech advises generally. [8]"
+          ]
+        },
+        {
+          "h": "Where sources differ",
+          "p": [
+            "Company statements and most outlets agree on the confirmed facts. [1][2][4] The difference is between the company's narrow account and the claimant's broad one. [1][6] The claim says ransomware failed; the company has not mentioned ransomware at all. [1][5]"
+          ]
+        },
+        {
+          "h": "What is not known",
+          "p": [
+            "Not known: how access was gained, how long it lasted, what categories and volume of data were accessed, whether credentials or bank details were included, whether any operational technology was reached, and whether the claimant is real. [1][3][6] Publication of files, a CNCS or PJ statement, or a company notice naming data fields would change the assessment."
+          ]
+        },
+        {
+          "h": "Argos assessment and outlook",
+          "p": [
+            "Argos rates this High and Developing. Confidence that personal data was accessed is high (company statement, several outlets); confidence in the claimed depth of access is low. [1][2][6]",
+            "Over the next 7 to 30 days the deadline around 15 December is the near test: publication of credible internal files would support the claim and raise concern for water sector peers, while silence would not disprove it. [6] Expect impersonation attempts aimed at customers. Severity would rise to Critical only with evidence of operational technology access or disruption to supply. These are Argos's judgements."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "priority": "P1",
+          "a": "Warn customers and staff in the EPAL service area about calls and messages using EPAL's name or account details",
+          "owner": "Fraud and communications lead",
+          "when": "within 72 h",
+          "invest": "low",
+          "risk": "Impersonation using accessed data",
+          "metric": "Notice issued",
+          "src": [
+            3
+          ]
+        },
+        {
+          "priority": "P1",
+          "a": "For water and utility operators: verify backups are offline or immutable and review domain controller and backup console access",
+          "owner": "Infrastructure security lead",
+          "when": "within 7 days",
+          "invest": "medium",
+          "risk": "The access paths named in the claim",
+          "metric": "Restore test passed and admin logins reviewed",
+          "src": [
+            6
+          ]
+        },
+        {
+          "priority": "P2",
+          "a": "Watch for publication of EPAL files around 15 December and reassess",
+          "owner": "Threat intelligence analyst",
+          "when": "by 16 Dec",
+          "invest": "low",
+          "risk": "Late evidence of wider compromise",
+          "metric": "Assessment updated",
+          "src": [
+            6
+          ]
+        }
+      ],
+      "iocs": [],
+      "detections": [],
+      "families": [],
+      "assets": "Water utility IT systems, employee and customer records; possibly identity, backup, mail and telemetry servers if the claim holds",
+      "gaps": [
+        "Company has not listed data categories or counts",
+        "Claim of SCADA telemetry access unverified",
+        "No indicators published",
+        "EPAL's own statement page not opened; statements are via news agency reporting"
+      ],
+      "related": {
+        "q": "EPAL"
+      },
+      "sources": [
+        {
+          "n": 1,
+          "title": "EPAL confirms unauthorised access to customers' personal data (Portuguese)",
+          "pub": "Pplware",
+          "date": "10 Dec 2026",
+          "url": "https://pplware.sapo.pt/internet/seguranca/ataque-informatico-a-epal-empresa-confirma-acesso-indevido-a-dados-pessoais-de-clientes/",
+          "type": "News"
+        },
+        {
+          "n": 2,
+          "title": "Cyberattack on EPAL accessed data of workers and customers (Portuguese)",
+          "pub": "Observador / Lusa",
+          "date": "10 Dec 2026",
+          "url": "https://observador.pt/2026/12/10/ciberataque-a-epal-acedeu-a-dados-de-trabalhadores-e-clientes-empresa-apresentou-queixa-crime/",
+          "type": "News agency"
+        },
+        {
+          "n": 3,
+          "title": "Attack on EPAL exposes customers' personal data (Portuguese)",
+          "pub": "Postal",
+          "date": "11 Dec 2026",
+          "url": "https://postal.pt/nacional/ataque-informatico-a-epal-expoe-dados-pessoais-de-clientes-empresa-esclarece-o-que-aconteceu/",
+          "type": "News"
+        },
+        {
+          "n": 4,
+          "title": "Justice portal and EPAL targeted by cyberattacks (Portuguese)",
+          "pub": "Tek Noticias",
+          "date": "9 Dec 2026",
+          "url": "https://tek.sapo.pt/noticias/internet/artigos/portal-da-justica-e-epal-alvo-de-ciberataques-no-arranque-da-semana/",
+          "type": "News"
+        },
+        {
+          "n": 5,
+          "title": "EPAL may have been targeted; hackers threaten to publish data (Portuguese)",
+          "pub": "Pplware",
+          "date": "8 Dec 2026",
+          "url": "https://pplware.sapo.pt/informacao/epal-tera-sido-alvo-de-ciberataque-hackers-ameacam-divulgar-dados-em-sete-dias/",
+          "type": "News"
+        },
+        {
+          "n": 6,
+          "title": "EPAL claims full infrastructure breach, data leak threatened in 7 days",
+          "pub": "Brinztech",
+          "date": "8 Dec 2026",
+          "url": "https://www.brinztech.com/breach-alerts/brinztech-alert-epal-lisbons-water-utility-claims-full-infrastructure-breach-data-leak-threatened-in-7-days",
+          "type": "Threat alert"
+        },
+        {
+          "n": 7,
+          "title": "Portugal hit by cyberattacks targeting Justice Ministry and largest water utility",
+          "pub": "Escudo Digital",
+          "date": "10 Dec 2026",
+          "url": "https://www.escudodigital.com/en/cybersecurity/portugal-hit-by-cyberattacks-targeting-justice-ministry-and-largest-water-utility.html",
+          "type": "News"
+        },
+        {
+          "n": 8,
+          "title": "A country for sale",
+          "pub": "CyberProTech",
+          "date": "Dec 2026",
+          "url": "https://cyberprotech.pt/en/newsroom/a-country-for-sale/",
+          "type": "Analysis"
+        },
+        {
+          "n": 9,
+          "title": "Portugal Cyber Threat Landscape Report 2026",
+          "pub": "Brandefense",
+          "date": "Nov 2026",
+          "url": "https://brandefense.io/odin-research/country-reports/portugal-2026/",
+          "type": "Research report"
+        }
+      ]
+    },
+    {
+      "id": "wp-rocket-rce-125812-2026-12",
+      "title": "WP Rocket CVE-2026-125812: unauthenticated code execution on WordPress sites is being attacked when two optional settings are on",
+      "status": "Developing",
+      "severity": "High",
+      "topic": "Web applications",
+      "started": "2026-11-25",
+      "updated": "2026-12-12",
+      "takeaways": [
+        "CVE-2026-125812 (CVSS 9.8) lets a visitor with no login make WP Rocket save attacker content as a PHP file and run it. [1][5]",
+        "It is exploitable only when LazyLoad for CSS background images or self-hosted (Host Fonts Locally) Google Fonts is on; both are off by default. [1][2]",
+        "WP Rocket 3.24.2, released 19 November, fixes it; updating does not remove files already planted. [1][6]",
+        "Attempts began on 25 November and reached tens of thousands blocked on 26 November; blocked requests are not confirmed compromises. [1][6]",
+        "The plugin runs on more than 5.5 million sites by the maker's figure; the number of vulnerable sites is unknown. [2][6]"
+      ],
+      "frameworks": [
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1190",
+          "label": "Exploit Public-Facing Application",
+          "note": "Argos mapping: crafted POST to admin-ajax.php. [1]"
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1505.003",
+          "label": "Web Shell",
+          "note": "Argos mapping: PHP files planted in the web root. [1][4]"
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1105",
+          "label": "Ingress Tool Transfer",
+          "note": "Argos mapping: the site downloads attacker content. [1]"
+        }
+      ],
+      "timeline": [
+        {
+          "d": "2026-11-04",
+          "t": "Reported through Patchstack's bug bounty",
+          "x": "SOCRadar dates the report to this day. [5]",
+          "s": [
+            5
+          ]
+        },
+        {
+          "d": "2026-11-19",
+          "t": "WP Rocket 3.24.2 released",
+          "x": "The release that fixes the flaw. [1][3]",
+          "s": [
+            1,
+            3
+          ]
+        },
+        {
+          "d": "2026-11-23",
+          "t": "Flaw publicly listed",
+          "x": "Patchstack and Wordfence database listings. [3][5]",
+          "s": [
+            3,
+            5
+          ]
+        },
+        {
+          "d": "2026-11-25",
+          "t": "CVE published and first attack seen",
+          "x": "First exploitation attempt at 15:27 UTC. [1][5]",
+          "s": [
+            1,
+            5
+          ]
+        },
+        {
+          "d": "2026-11-26",
+          "t": "Automated mass attempts; 3.24.3 released",
+          "x": "Tens of thousands of attempts blocked in a day. [1][3]",
+          "s": [
+            1,
+            3
+          ]
+        },
+        {
+          "d": "2026-12-02",
+          "t": "ThaiCERT repeats the warning",
+          "x": "It reported the same findings as Patchstack. [6]",
+          "s": [
+            6
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "h": "What happened and why it matters",
+          "p": [
+            "WP Rocket is a paid caching and performance plugin for WordPress. [2] A flaw in how it processes page measurement reports lets an unauthenticated attacker write PHP to a site and execute it, which amounts to full control of the web application. [1][5]",
+            "Attacks started six days after the fix shipped and became automated within a day. [1][6] Argos had no story on this although it remains under attack in the reporting opened; it rates it High rather than Critical because two non-default settings are needed. [1]"
+          ]
+        },
+        {
+          "h": "Background and root cause",
+          "p": [
+            "The plugin's browser script sends page-measurement URLs to a public AJAX endpoint, the rocket_beacon action, and the plugin used those reported URLs without strict enough validation. [1][5] A crafted report makes the server fetch remote content and save it as a PHP file that can then be requested and run. [1][5] The CVE record classes it as path traversal (CWE-22). [5][6]",
+            "ComputingForGeeks describes the 3.24.2 change: path segments are resolved, writes are confined to the per-host cache directory, only .css and .css.json names are allowed and font file signatures are checked. [3]"
+          ]
+        },
+        {
+          "h": "Affected versions and preconditions",
+          "p": [
+            "Sources disagree on the lower bound. WP Rocket's advisory, as reported, names 3.15 through 3.24.1, while Patchstack and Wordfence say every version below 3.24.2. [3][6] ComputingForGeeks, reading public code tags, found the relevant code paths appearing between 3.15 and 3.18 but did not test old builds. [3] Treat every version below 3.24.2 as affected if either setting is on. [1][3]",
+            "The two settings are LazyLoad for CSS background images and Host Fonts Locally (self-hosted Google Fonts). [1][6] Both are off by default",
+            "The handler checks a nonce, but both advisories still rate the flaw unauthenticated, so exposure should be judged by version and settings only. [3]"
+          ]
+        },
+        {
+          "h": "Scope and scale",
+          "p": [
+            "The maker's figure is more than 5.5 million WordPress sites, and The Hacker News adds more than 386,000 customers. [2] How many run a vulnerable version with a setting on is unknown. [6]",
+            "Patchstack reports tens of thousands of blocked attempts on 26 November. [1] Wordfence's figure of 135 blocked attacks in a 24-hour period was quoted on 1 December. [2] SOCRadar quotes nearly 400 in 24 hours, and ComputingForGeeks cites a Wordfence rolling counter of 22,369 on 2 December. [3][5] These are different counters at different times and measure blocked requests, not victims. [6]"
+          ]
+        },
+        {
+          "h": "Attack chain, step by step",
+          "p": [
+            "1. The attacker sends POST /wp-admin/admin-ajax.php with action=rocket_beacon carrying a crafted URL report (T1190). [1][3]",
+            "2. The site fetches content from an attacker server, seen as bare IP addresses, nip.io names, trycloudflare.com tunnels or apparently compromised WordPress sites (T1105). [1]",
+            "3. The content is stored as a PHP file in the web tree (T1505.003). [1]",
+            "4. The attacker requests the file to run it. [4][5]",
+            "UnderDefense describes an attempt against its own site on 26 November: five requests planted a link in the plugin's font table at 09:48 to 09:53, the server began rejecting the attacker at 09:53:56, and an ordinary visitor's page view at 10:39 then made the plugin process the link and write the file. [4] It says the file was never run and nothing else was affected. [4] Argos draws from this that blocking the source address does not clear a payload reference already stored (judgement based on [4])."
+          ]
+        },
+        {
+          "h": "Actor and attribution",
+          "p": [
+            "No actor or group has been named; the activity is described as automated, from multiple sources. [1][2]"
+          ]
+        },
+        {
+          "h": "Indicators, detection and hunting",
+          "p": [
+            "Patchstack and The Hacker News list these source IP addresses of blocked attempts: 103.235.74.71, 157.245.122.230, 152.89.170.194, 180.232.236.101, 103.235.74.72, 201.79.120.217, 112.78.154.32, 167.71.75.155, 43.163.8.253 and 51.79.199.209. [1][2] SOCRadar warns they rotate quickly and are mainly useful for searching old logs. [5]",
+            "UnderDefense saw payload host pulled-precisely-meant-requires.trycloudflare.com, a file wp-content/ls-poc.php and renamed files matching wp-content/[a-z0-9]{4,32}-shell.php. [4]",
+            "Hunt for wp-media-*.php files in wp-content/wp-rocket-config/, wp-content/uploads/ and wp-content/; rocket_beacon requests from clients that never loaded the reported page; and outbound web server connections to bare IPs, nip.io or trycloudflare.com. [1][2] Check the preload fonts table for external domains and audit administrator accounts and scheduled tasks. [4]"
+          ]
+        },
+        {
+          "h": "Mitigation, remediation and what the fix does not cover",
+          "p": [
+            "Update to 3.24.2 or later, or turn off both features until you can. [1][6] A vendor mitigation helper plugin exists and must be activated on each affected Multisite subsite. [6] Patchstack offers a virtual patch rule. [1]",
+            "The update stops new attacks but does not remove planted files. [1][2] Sites with an expired licence are not offered the update, and a plugin update command that reports nothing to do on a vulnerable build is a false success. [3] The helper plugin deletes nothing. [3]",
+            "A web server rule that matches the action only in the query string misses the POST body; blocking PHP execution in uploads and wp-rocket-config helps but does not cover the wp-content root. [3]",
+            "After a confirmed hit, preserve the files and logs, remove unknown administrators, rotate WordPress salts and the database password, and reinstall core and plugins from clean copies. [3]"
+          ]
+        },
+        {
+          "h": "Business and regulatory impact",
+          "p": [
+            "A compromised site can expose any data the web application can read, including customer records, and can be used to serve malicious content to visitors (Argos assessment). Financial and critical-infrastructure firms should check marketing sites and agency-managed sites, where paid plugins are often installed by a third party (Argos view)."
+          ]
+        },
+        {
+          "h": "What is not known",
+          "p": [
+            "Not known: how many sites were compromised, what the planted files do after execution, and who is behind the campaigns. [1][6] CVE-2026-125812 was not in Argos's copy of the CISA KEV catalogue when this was written on 12 December (Argos check). A KEV listing or victim reports would change the assessment."
+          ]
+        },
+        {
+          "h": "Argos assessment and outlook",
+          "p": [
+            "Argos rates this High and Developing: critical unauthenticated code execution under automated attack, limited by two settings and fixed for three weeks. [1][6] Confidence in the mechanism and exploitation is high; scale of compromise is unknown.",
+            "Over the next 7 to 30 days Argos expects continued scanning, particularly of unpatched and unlicensed installs, and more reports of planted files found after patching. This is Argos's judgement."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "priority": "P1",
+          "a": "Inventory WP Rocket installs, update to 3.24.2 or later, or switch off both features",
+          "owner": "Web platform lead",
+          "when": "within 24 h",
+          "invest": "low",
+          "risk": "Unauthenticated code execution",
+          "metric": "No site below 3.24.2 with either setting on",
+          "src": [
+            1,
+            6
+          ]
+        },
+        {
+          "priority": "P1",
+          "a": "For any site that was exposed since 25 November, hunt for planted PHP files and rocket_beacon requests",
+          "owner": "Security operations lead",
+          "when": "within 72 h",
+          "invest": "medium",
+          "risk": "Persisting web shells",
+          "metric": "Hunt completed and documented per site",
+          "src": [
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "priority": "P2",
+          "a": "Block PHP execution in uploads and wp-rocket-config and review expired plugin licences",
+          "owner": "Web platform lead",
+          "when": "within 14 days",
+          "invest": "low",
+          "risk": "Missed updates and dropped files",
+          "metric": "Rules in place; no unlicensed installs",
+          "src": [
+            3
+          ]
+        }
+      ],
+      "iocs": [
+        {
+          "type": "ip",
+          "value": "103.235.74.71",
+          "confidence": "source of blocked attempts; rotates",
+          "source": "Patchstack, The Hacker News [1][2]"
+        },
+        {
+          "type": "ip",
+          "value": "157.245.122.230",
+          "confidence": "source of blocked attempts; rotates",
+          "source": "Patchstack, The Hacker News [1][2]"
+        },
+        {
+          "type": "ip",
+          "value": "152.89.170.194",
+          "confidence": "source of blocked attempts; rotates",
+          "source": "Patchstack, The Hacker News [1][2]"
+        },
+        {
+          "type": "ip",
+          "value": "180.232.236.101",
+          "confidence": "source of blocked attempts; rotates",
+          "source": "Patchstack, The Hacker News [1][2]"
+        },
+        {
+          "type": "ip",
+          "value": "103.235.74.72",
+          "confidence": "source of blocked attempts; rotates",
+          "source": "Patchstack, The Hacker News [1][2]"
+        },
+        {
+          "type": "ip",
+          "value": "201.79.120.217",
+          "confidence": "source of blocked attempts; rotates",
+          "source": "Patchstack, The Hacker News [1][2]"
+        },
+        {
+          "type": "ip",
+          "value": "112.78.154.32",
+          "confidence": "source of blocked attempts; rotates",
+          "source": "Patchstack, The Hacker News [1][2]"
+        },
+        {
+          "type": "ip",
+          "value": "167.71.75.155",
+          "confidence": "source of blocked attempts; rotates",
+          "source": "Patchstack, The Hacker News [1][2]"
+        },
+        {
+          "type": "ip",
+          "value": "43.163.8.253",
+          "confidence": "source of blocked attempts; rotates",
+          "source": "Patchstack, The Hacker News [1][2]"
+        },
+        {
+          "type": "ip",
+          "value": "51.79.199.209",
+          "confidence": "source of blocked attempts; rotates",
+          "source": "Patchstack, The Hacker News [1][2]"
+        },
+        {
+          "type": "domain",
+          "value": "pulled-precisely-meant-requires.trycloudflare.com",
+          "confidence": "single source, one incident",
+          "source": "UnderDefense [4]"
+        }
+      ],
+      "detections": [
+        {
+          "lang": "grep",
+          "title": "Beacon POSTs in web logs (lead only; legitimate WP Rocket traffic also uses this action, and POST bodies may not be logged)",
+          "code": "grep -E 'admin-ajax\\.php' access.log | grep -E 'rocket_beacon'",
+          "src": [
+            1,
+            3
+          ]
+        },
+        {
+          "lang": "shell",
+          "title": "Find planted-file name patterns (validate hits)",
+          "code": "find wp-content -type f \\( -name 'wp-media-*.php' -o -name 'ls-poc.php' -o -name '*-shell.php' \\)",
+          "src": [
+            1,
+            4
+          ]
+        }
+      ],
+      "families": [],
+      "assets": "WordPress sites running WP Rocket, including marketing and agency-managed sites",
+      "gaps": [
+        "No compromise count",
+        "Lower bound of affected versions disputed",
+        "Vendor advisory page not opened directly",
+        "IP indicators rotate"
+      ],
+      "related": {
+        "q": "WP Rocket"
+      },
+      "sources": [
+        {
+          "n": 1,
+          "title": "Critical WP Rocket RCE (CVE-2026-125812) under active attack",
+          "pub": "Patchstack",
+          "date": "Nov 2026",
+          "url": "https://patchstack.com/articles/critical-wp-rocket-rce-cve-2026-125812-under-active-attack/",
+          "type": "Original research"
+        },
+        {
+          "n": 2,
+          "title": "Hackers target critical WP Rocket flaw allowing unauthenticated remote code execution",
+          "pub": "The Hacker News",
+          "date": "1 Dec 2026",
+          "url": "https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html",
+          "type": "News"
+        },
+        {
+          "n": 3,
+          "title": "WP Rocket CVE-2026-125812: check, patch and hunt planted files",
+          "pub": "ComputingForGeeks",
+          "date": "Dec 2026",
+          "url": "https://computingforgeeks.com/wp-rocket-cve-2026-125812/",
+          "type": "Technical guide"
+        },
+        {
+          "n": 4,
+          "title": "WP Rocket vulnerability CVE-2026-125812: our postmortem of a hacking attempt",
+          "pub": "UnderDefense",
+          "date": "Dec 2026",
+          "url": "https://underdefense.com/blog/wp-rocket-vulnerability-cve-2026-125812/",
+          "type": "First-hand incident report"
+        },
+        {
+          "n": 5,
+          "title": "WP Rocket vulnerability CVE-2026-125812 lets attackers plant PHP files",
+          "pub": "SOCRadar",
+          "date": "Dec 2026",
+          "url": "https://socradar.io/blog/wp-rocket-vulnerability-cve-2026-125812/",
+          "type": "Vendor research"
+        },
+        {
+          "n": 6,
+          "title": "Critical WP Rocket flaw under attack: which WordPress sites face risk?",
+          "pub": "eSecurity Planet",
+          "date": "1 Dec 2026",
+          "url": "https://www.esecurityplanet.com/vulnerabilities/news-wp-rocket-vulnerability-active-exploitation/",
+          "type": "News"
+        }
+      ]
+    },
+    {
+      "id": "acronis-backup-plugin-87887-2026-12",
+      "title": "Acronis Backup plugin CVE-2026-87887: exploited flaw lets outsiders read sensitive data from cPanel hosting servers",
+      "status": "Developing",
+      "severity": "High",
+      "topic": "Software supply chain",
+      "started": "2026-12-03",
+      "updated": "2026-12-12",
+      "takeaways": [
+        "Acronis disclosed CVE-2026-87887 (CVSS 7.5) on 3 December in its backup add-ons for cPanel & WHM and Plesk, and reported limited, targeted attacks against cPanel & WHM. [1][4]",
+        "An unauthenticated remote caller can read sensitive information; the published vector rates confidentiality impact only, not code execution. [2][3]",
+        "CISA added it to the Known Exploited Vulnerabilities catalogue the same day, with a federal due date of 17 December. [3]",
+        "Fixed builds are 1.9.3.1031 for cPanel & WHM and 1.8.12-659 for Plesk; there was no fixed 1.9.4 build, so those users were told to downgrade. [1][3]",
+        "Acronis has published no indicators, and HOL says it offers no setting that switches the flawed behaviour off. [3][4]"
+      ],
+      "frameworks": [
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1190",
+          "label": "Exploit Public-Facing Application",
+          "note": "Argos mapping: unauthenticated network access to the plugin. [3]"
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1552",
+          "label": "Unsecured Credentials",
+          "note": "Argos mapping of the risk if readable data includes secrets; not confirmed. [2]"
+        }
+      ],
+      "timeline": [
+        {
+          "d": "2026-09-16",
+          "t": "Earlier flaw in the same plugins listed by CISA",
+          "x": "CVE-2026-87886, a local privilege escalation also reported as exploited. [5]",
+          "s": [
+            5
+          ]
+        },
+        {
+          "d": "2026-12-03",
+          "t": "Advisory SEC-12645 and KEV listing",
+          "x": "Acronis released hotfixes and CISA added the CVE. [3][4]",
+          "s": [
+            3,
+            4
+          ]
+        },
+        {
+          "d": "2026-12-04",
+          "t": "Wider reporting",
+          "x": "Help Net Security and CSO Online carried the fix and check steps. [1][2]",
+          "s": [
+            1,
+            2
+          ]
+        },
+        {
+          "d": "2026-12-09",
+          "t": "Still no fixed 1.9.4 build",
+          "x": "HOL reports downgrade remained the route for 1.9.4. [4]",
+          "s": [
+            4
+          ]
+        },
+        {
+          "d": "2026-12-17",
+          "t": "US federal deadline",
+          "x": "Date by which federal civilian agencies must act. [3][4]",
+          "s": [
+            3,
+            4
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "h": "What happened and why it matters",
+          "p": [
+            "The Acronis Backup plugin connects cPanel, WHM and Plesk hosting panels to Acronis Cyber Protect Cloud to recover websites, databases, mailboxes and hosting accounts. [3] On 3 December Acronis disclosed an incorrect authorisation flaw in these add-ons and said exploitation had been detected in limited, targeted attacks on cPanel & WHM deployments. [1][4]",
+            "Argos rates it High because it is confirmed exploited, needs no login and sits in software that handles backups for shared hosting, where one server often hosts many customer sites. [3][5] It is not rated Critical: the reported impact is disclosure and the attacks are described as limited. [1][3] This is Argos's judgement."
+          ]
+        },
+        {
+          "h": "Background and root cause",
+          "p": [
+            "The weakness is classed as CWE-863, incorrect authorisation. [3][4] The CVSS 3.0 vector is AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N: network reachable, low complexity, no privileges or interaction, high confidentiality impact and none on integrity or availability. [3]",
+            "The affected endpoint, the request that triggers it and the data returned have not been published. [3][4] No public proof of concept is known to HOL. [4]",
+            "This is the second exploited flaw reported in the same plugins this year: CVE-2026-87886, a local privilege escalation rated 7.8, was warned about in September. [1][3]"
+          ]
+        },
+        {
+          "h": "Affected products and versions",
+          "p": [
+            "Affected: Acronis Backup plugin for cPanel & WHM on Linux before build 1.9.3.1031, the 1.9.4 line, and the Acronis Backup extension for Plesk on Linux before build 1.8.12-659. [2][3] The CVE record lists 1.9.4 builds up to 1.9.4.1022. [3][4]",
+            "Note that a higher version number is not safe here: the 1.9.4 line was vulnerable while the fix shipped on 1.9.3. [2][3]",
+            "Precondition: network access to the plugin interface. [3]"
+          ]
+        },
+        {
+          "h": "Scope and scale",
+          "p": [
+            "No count of affected or exposed installations has been published in the pages Argos opened. [5] HOL reports an EPSS estimate of 1.8 percent chance of exploitation activity over 30 days as of 8 December; EPSS is a probability estimate, not evidence about exploitation, and here exploitation is already reported. [4]",
+            "Exposure is concentrated in web hosting providers and organisations running their own cPanel or Plesk servers. [1][5]"
+          ]
+        },
+        {
+          "h": "Attack chain, step by step",
+          "p": [
+            "1. A remote caller reaches the plugin on a hosting server without logging in (T1190). [3]",
+            "2. The flawed authorisation check lets the caller read sensitive information held by the plugin. [3]",
+            "3. Any later steps are unknown. [4] CSO Online advises rotating database passwords, panel credentials and backup tokens, which implies a risk that such secrets are reachable; no source confirms what is returned. [2][4]",
+            "Acronis asks customers to look for unexpected changes to protection plans and unknown pre or post commands in Backup Options. [1][3] HOL says any link between the data leak and planted commands is its own guess and is not confirmed by Acronis. [4] Argos notes that these checks suggest the vendor is concerned about more than reading, and treats that as unproven."
+          ]
+        },
+        {
+          "h": "Actor and attribution",
+          "p": [
+            "No actor is named and HOL lists who is exploiting it and who reported it as unknown. [4]"
+          ]
+        },
+        {
+          "h": "Indicators, detection and hunting",
+          "p": [
+            "No indicators of compromise, log patterns or proof of concept have been published. [3][4]",
+            "Check builds with rpm -q --qf '%{NAME}-%{VERSION}-%{RELEASE}\\n' acronis-backup-cpanel on cPanel and plesk bin extension --list | grep -i acronis on Plesk. [3][4]",
+            "Review every protection plan for new plans or changed schedule, destination or retention, and every account's Backup Options for pre or post commands you did not set; do this on all servers, whatever their current build, because a read-only attacker may leave no trace. [4] If you find something, preserve server state before cleaning, rotate the plugin's Acronis credentials and check the tenant for unknown recovery points. [3][4]"
+          ]
+        },
+        {
+          "h": "Mitigation, remediation and what the fix does not cover",
+          "p": [
+            "Update cPanel & WHM 1.9.3 to build 1.9.3.1031; move 1.9.4 installs down to that build; update Plesk to 1.8.12-659, from the command line if the extension catalogue does not yet offer it. [1][3]",
+            "Restrict network access to the plugin interface until patched; this reduces exposure but does not fix the flaw. [3][4]",
+            "Patching does not revoke data already read. [4] Rotate secrets that the plugin could see, and keep a tested offline or immutable backup copy, as CSO Online's quoted experts advise. [2]"
+          ]
+        },
+        {
+          "h": "Business and regulatory impact",
+          "p": [
+            "Hosting providers that lose customer data through this route may have notification duties to customers and regulators, depending on jurisdiction and contract (Argos view).",
+            "Financial firms should ask web agencies and hosting suppliers whether they run these add-ons and at what build; CSO Online's commentators stress that backup tools hold a map of what they protect. [2]"
+          ]
+        },
+        {
+          "h": "Where sources differ",
+          "p": [
+            "Acronis's exploitation warning names cPanel & WHM only, and HOL says Acronis reports no evidence of Plesk exploitation, although Plesk builds are affected. [1][4] securityonline.info contains an internal inconsistency, saying the CVE was not yet in KEV as of an earlier catalogue version while its own update says it was added on 3 December. [5]"
+          ]
+        },
+        {
+          "h": "What is not known",
+          "p": [
+            "Not known: the vulnerable endpoint, the data exposed, the number of victims, who is attacking and whether Plesk servers have been targeted. [3][4] Argos could not open the Acronis advisory page or CISA's alert directly, so vendor statements are relayed by the publications cited."
+          ]
+        },
+        {
+          "h": "Argos assessment and outlook",
+          "p": [
+            "Argos rates this High and Developing. Confidence in exploitation and fixed builds is high (several publications quoting the vendor and CISA listing); confidence about impact beyond disclosure is low. [1][3]",
+            "Over the next 7 to 30 days Argos expects a fixed 1.9.4 build, possible publication of technical detail that would broaden attacks, and remaining unpatched hosting servers to be probed. Evidence of takeover through modified backup commands would raise severity. These are Argos's judgements."
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "priority": "P1",
+          "a": "Update or downgrade to the fixed builds on every cPanel, WHM and Plesk server",
+          "owner": "Hosting operations lead",
+          "when": "within 24 h",
+          "invest": "low",
+          "risk": "Unauthenticated data disclosure",
+          "metric": "All servers show 1.9.3.1031 or 1.8.12-659",
+          "src": [
+            1,
+            3
+          ]
+        },
+        {
+          "priority": "P1",
+          "a": "Review protection plans and pre or post commands; rotate Acronis and panel credentials where exposed",
+          "owner": "Security operations lead",
+          "when": "within 72 h",
+          "invest": "medium",
+          "risk": "Use of stolen secrets or tampered backups",
+          "metric": "Review signed off per server",
+          "src": [
+            1,
+            4
+          ]
+        },
+        {
+          "priority": "P2",
+          "a": "Ask hosting suppliers for their plugin build and restrict access to plugin interfaces",
+          "owner": "Third-party risk lead",
+          "when": "within 14 days",
+          "invest": "low",
+          "risk": "Exposure at suppliers",
+          "metric": "Written confirmation received",
+          "src": [
+            2,
+            3
+          ]
+        }
+      ],
+      "iocs": [],
+      "detections": [
+        {
+          "lang": "shell",
+          "title": "Find the installed Acronis add-on build (exposure check, not an intrusion detection)",
+          "code": "rpm -q --qf '%{NAME}-%{VERSION}-%{RELEASE}\\n' acronis-backup-cpanel\nplesk bin extension --list | grep -i acronis",
+          "src": [
+            3,
+            4
+          ]
+        }
+      ],
+      "families": [],
+      "assets": "cPanel, WHM and Plesk hosting servers with Acronis backup add-ons, and the backups and credentials they handle",
+      "gaps": [
+        "Vendor advisory and CISA alert not opened directly",
+        "No indicators or exposure count",
+        "Exposed data not described"
+      ],
+      "related": {
+        "q": "Acronis"
+      },
+      "sources": [
+        {
+          "n": 1,
+          "title": "Attackers exploit new Acronis backup plugin vulnerability (CVE-2026-87887)",
+          "pub": "Help Net Security",
+          "date": "4 Dec 2026",
+          "url": "https://www.helpnetsecurity.com/2026/12/04/acronis-backup-plugin-vulnerability-exploited-cve-2026-87887/",
+          "type": "News"
+        },
+        {
+          "n": 2,
+          "title": "Attackers exploiting an Acronis backup flaw that allows unauthenticated access",
+          "pub": "CSO Online",
+          "date": "4 Dec 2026",
+          "url": "https://www.csoonline.com/article/4257005/attackers-exploiting-an-acronis-backup-flaw-that-allows-unauthenticated-access.html",
+          "type": "News"
+        },
+        {
+          "n": 3,
+          "title": "Acronis Backup plugin access control flaw exploited (CVE-2026-87887)",
+          "pub": "Ostorlab",
+          "date": "Dec 2026",
+          "url": "https://blog.ostorlab.co/acronis-backup-plugin-access-control-flaw-cve-2026-87887.html",
+          "type": "Vendor research"
+        },
+        {
+          "n": 4,
+          "title": "Attackers are exploiting Acronis Backup, and the newest build is the one you have to leave",
+          "pub": "HOL",
+          "date": "Dec 2026",
+          "url": "https://hol.org/blog/cve-2026-87887-acronis-backup-kev",
+          "type": "Analysis"
+        },
+        {
+          "n": 5,
+          "title": "CVE-2026-87887: Acronis Backup data leak actively exploited, patch now",
+          "pub": "securityonline.info",
+          "date": "Dec 2026",
+          "url": "https://securityonline.info/acronis-backup-plugin-cve-2026-87887-exploited/",
+          "type": "News"
+        }
+      ]
+    },
+    {
       "status": "Developing",
       "updated": "2026-12-12",
       "id": "face-search-embeddings-exposure-2026-12",
@@ -162,9 +1692,10 @@
       "started": "2026-11-30",
       "takeaways": [
         "An unauthorised party reached consumer contact details on 30 November through an automated attack on one of Monta's API links, according to reporting on Monta's statements [2].",
-        "Names, addresses, email addresses and sometimes phone numbers were exposed; Monta says passwords, payment data and purchase data were not [1][3].",
+        "Names, addresses, email addresses and sometimes phone numbers were exposed; Monta says passwords, payment data and purchase data were not [1][5].",
         "Monta serves more than 3,000 online shops and has not said how many consumers are affected [3][4].",
-        "Shoppers should expect convincing delivery-themed phishing [2]."
+        "Action, Dille & Kamille and NRC Webwinkel are among the shops reported as affected [2][5].",
+        "Shoppers should expect convincing delivery-themed phishing by email, text or phone [2][5]."
       ],
       "frameworks": [
         {
@@ -172,6 +1703,12 @@
           "id": "T1190",
           "label": "Exploit Public-Facing Application",
           "note": "Argos mapping of the automated attack on an API link."
+        },
+        {
+          "name": "MITRE ATT&CK",
+          "id": "T1119",
+          "label": "Automated Collection",
+          "note": "Argos mapping of automated retrieval of records; the technique is not named by Monta."
         }
       ],
       "timeline": [
@@ -185,12 +1722,21 @@
           ]
         },
         {
+          "d": "2026-12-04",
+          "t": "A shop is told",
+          "x": "NRC Webwinkel says Monta notified it on this day [5].",
+          "s": [
+            5
+          ]
+        },
+        {
           "d": "2026-12-07",
           "t": "Disclosure",
-          "x": "The incident became known and Monta published statements; shops began informing customers [2][4].",
+          "x": "The incident became known and Monta published statements; shops began informing customers [2][4][7].",
           "s": [
             2,
-            4
+            4,
+            7
           ]
         },
         {
@@ -200,78 +1746,109 @@
           "s": [
             1
           ]
+        },
+        {
+          "d": "2026-12-12",
+          "t": "Argos update",
+          "x": "Story expanded with shop notices as reported, retention detail, a discovery-date conflict, phishing guidance and supplier context. An unsourced note about a different product of the same name was removed.",
+          "s": []
         }
       ],
       "sections": [
         {
           "h": "What happened and why it matters",
           "p": [
-            "Monta, a Dutch e-commerce fulfilment company, says an unauthorised third party was able to access certain consumer contact details in an IT security incident on 30 November [1]. The people affected are shoppers who ordered from online stores that use Monta to ship purchases [4].",
-            "The Dutch Daily, reporting Monta's statements, says access was achieved by an automated attack on one of the company's API links with other systems, and that Monta closed the leak the same day [2]. Argos's view is that this is a supplier breach of a familiar kind: the shopper has no relationship with the firm that lost the data and may not recognise its name."
+            "Monta, a Dutch e-commerce fulfilment company, says an unauthorised third party was able to access certain consumer contact details in an IT security incident on 30 November [1]. The people affected are shoppers who ordered from online stores that use Monta to ship their purchases [4][6].",
+            "Reporting on Monta's statements says access was achieved by an automated attack on one of the company's API links with other systems, and that Monta closed the leak the same day [2]. An API link is a connection that lets one system request data from another without a person logging in (Argos explanation).",
+            "Monta handles storage, order picking, packing and shipping for webshops from several warehouses, and is described as a DHL subsidiary [4][7]. Argos's view is that this is a supplier breach of a familiar kind: the shopper has no direct relationship with the firm that lost the data and may not recognise its name, which makes a later scam message harder to judge."
           ]
         },
         {
-          "h": "Scope and data involved",
+          "h": "Scope: who and what is affected",
           "p": [
-            "Exposed data comprises names, addresses, email addresses and in some cases phone numbers [1][3]. Monta says passwords, payment data and purchase data were not taken, and reporting adds that account numbers and copies of identity documents were not leaked [1][3]. The Dutch Daily also lists national service numbers as not exposed [2].",
-            "Monta serves more than 3,000 online retailers and is described by teiss as a DHL subsidiary with over 1,500 employees in several European countries [3][4]. Retailers named in reporting include Action, Dille & Kamille and NRC Webwinkel as affected, and Cybernews lists further Monta clients without saying they were affected [2][3]. The number of consumers is unpublished [3][4].",
-            "Monta says its retention policy means the data covers a limited period [1]. The Dutch Daily reports that contact details are anonymised after 90 days by default, which would point to orders from about September to November 2026; that window is the publication's inference [2]."
+            "The exposed data comprises names, addresses, places of residence, email addresses and, in some cases, phone numbers [5][6]. Monta says passwords, payment data and purchase data were not taken, and reporting adds that account numbers and copies of identity documents did not leak [1][5]. The Dutch Daily also lists national service numbers (BSN) as not exposed [2].",
+            "Monta serves more than 3,000 online retailers and is reported to have over 1,500 employees in France, Germany, Italy, the Netherlands and the United Kingdom [3]. Neither the number of affected consumers nor the number of affected shops has been disclosed [3][5].",
+            "Retailers named as affected include Action, Dille & Kamille and NRC Webwinkel, and Action emailed affected customers [5]. The Dutch Daily, citing Security.NL, also names Stoov and Lindt; Argos treats those two as single-source [2]. Monta does not publish a client list, so smaller shops may also be involved [2].",
+            "Monta says the data cannot be linked by the intruder to a specific webshop or order [5][6]. Argos notes that this limits how precisely a scammer can personalise a message, but does not stop a generic parcel or payment lure sent to a real name and address."
           ]
         },
         {
-          "h": "Background and root cause",
+          "h": "Retention window",
           "p": [
-            "Monta has not said what weakness the automated attack used, such as missing authentication, weak authorisation or a leaked key [3]. The company says other systems were unaffected and the attacker did not reach its internal IT environment [4].",
-            "Monta also states that it is ISO 27001 certified and complies with NIS2 requirements [3][4]. Argos notes that certification does not tell readers how this API was protected.",
-            "Separately, CISA published flaws in an EV charging platform also named Monta (monta.app) in October; that is a different product, and Argos found no source linking it to this fulfilment company."
+            "Monta says that because of its retention policy the incident involves data from a limited period [1]. The Dutch Daily reports that contact details are anonymised after 90 days by default, which would point to orders from roughly September to November 2026; that window is the publication's inference [2].",
+            "NRC Webwinkel likewise says Monta anonymises contact data after 90 days, so that for its shop only customers with orders in the previous three months were probably affected, while Monta itself gives no exact retention period [5]. Shops with different retention settings should confirm their own window rather than assume 90 days (Argos advice)."
           ]
         },
         {
-          "h": "Attack chain and actor",
+          "h": "Root cause",
           "p": [
-            "The known chain is an automated attack on an API connection from outside, retrieval of contact records, and closure of the weakness [1][2] (Argos mapping: T1190). How many requests were made and how long the access lasted are unpublished [3].",
-            "No actor is named, and Argos makes no attribution [1][3]. Monta says it has no sign so far that the data has been misused [1]."
+            "Monta has not said what weakness the automated attack used, such as missing authentication, weak authorisation or a leaked key [3][4]. The company says other systems were unaffected and that the intruder did not reach its internal IT environment [4][7].",
+            "Monta says it is ISO 27001 certified, meets NIS2 requirements and has its security tested externally on a regular basis [6]. Argos notes that certification does not tell readers how this particular API link was authenticated, rate limited or monitored."
           ]
         },
         {
-          "h": "Indicators and hunting",
+          "h": "Attack chain",
           "p": [
-            "No indicators have been published [1][3].",
-            "Argos suggests that shops and logistics providers review integration APIs for bulk or sequential record reads, requests without expected client identity, and spikes outside normal order flow around 30 November. These are Argos's checks."
+            "Step 1, initial access: an automated attack from outside on one of Monta's API links [2] (Argos mapping: T1190).",
+            "Step 2, collection: consumer contact records were accessed [1][6] (Argos mapping: T1119, inferred from the description of the attack as automated).",
+            "Step 3, containment: Monta says it discovered the problem itself, closed it immediately and added security measures, with service continuing [1][5].",
+            "How many requests were made, how long the access lasted and whether records were copied in bulk have not been published [3][5]."
           ]
         },
         {
-          "h": "Mitigation and consumer advice",
+          "h": "Actor",
           "p": [
-            "Monta says it closed the vulnerability and added security measures [1].",
-            "The Dutch Daily advises shoppers not to click links in unexpected messages, to check orders directly on the shop's site, never to share passwords, codes or payment details, and to report suspicious mail to the Dutch Fraudehelpdesk [2]. Anyone who has already clicked should contact their bank, file a police report and have the device checked if they opened an attachment [2].",
-            "A patch does not take back data already read, so parcel-themed scams remain possible for as long as the addresses stay accurate (Argos assessment)."
+            "No person or group has been named, and Monta reports no signs of misuse and no contact from the intruder [6]. Argos makes no attribution and found no public claim of the data in the sources opened for this story."
+          ]
+        },
+        {
+          "h": "Indicators, detection and hunting",
+          "p": [
+            "Monta and the reporting reviewed publish no indicators of compromise [1][3].",
+            "Argos suggests that shops and logistics providers review integration APIs for bulk or sequential record reads, calls without the expected client identity, unusual source networks and request volumes that do not follow order flow around 30 November. Retailers can also watch for customer reports of parcel messages that use a delivery address given only to the shop. These are Argos's checks, not published detections."
+          ]
+        },
+        {
+          "h": "What shoppers should do",
+          "p": [
+            "Shops and reporting advise watching for suspicious messages such as fake parcel notices or requests for extra shipping costs [5]. Scams may come by email, text or telephone and can use real names [2].",
+            "The Dutch Daily advises not to click links or open attachments in unexpected messages, to check orders directly on the shop's site, never to share passwords, codes or payment details, and to report suspicious messages to the Fraudehelpdesk [2]. Questions should go to the shop where the order was placed, because Monta acts as a processor for the webshops [6]."
+          ]
+        },
+        {
+          "h": "What the fix does not cover",
+          "p": [
+            "Closing the weakness stops further access by that route but does not recover data already read (Argos assessment). Addresses and email accounts usually stay in use for years, so the value of the data to a scammer is likely to outlast the incident (Argos assessment). Compensation is not automatic and depends on conditions such as a failure to meet GDPR security requirements [2]."
           ]
         },
         {
           "h": "Business and regulatory impact",
           "p": [
-            "Monta made a notification to the Dutch data protection authority and informed the affected webshops [1][2]. Monta considers it unlikely that the incident poses a high risk to consumers [4].",
-            "For retailers, Argos's advice is that each controller should record its own assessment rather than rely only on the processor's view, and check that fulfilment contracts limit retention and require prompt notice."
+            "Monta made a notification to the Dutch data protection authority, the Autoriteit Persoonsgegevens, which The Dutch Daily describes as preliminary, and informed the affected webshops [1][2]. Monta considers it unlikely that the incident poses a high risk to consumers [4][6].",
+            "For retailers, Argos's advice is that each controller records its own risk assessment rather than relying only on the processor's view, decides whether to tell customers, and checks that fulfilment contracts limit retention and require prompt notice.",
+            "For banks and payment firms, the practical risk is payment-redirect or card-harvesting lures themed on deliveries, so fraud teams serving Dutch customers may wish to watch for them; no source reports such a campaign so far (Argos assessment).",
+            "Dutch shoppers have seen a similar pattern this year: in August, Bol and de Bijenkorf warned customers that names, addresses and phone numbers may have been exposed through an incident at their logistics partner CEVA Logistics [8]. Argos found no source linking the two incidents."
           ]
         },
         {
           "h": "Competing and conflicting accounts",
           "p": [
-            "Accounts agree on the data types. Cybernews says the access method remains unclear, while The Dutch Daily reports an automated attack on an API link from Monta's statements [2][3]. Argos treats the API detail as resting on one outlet's reading of the company's notice [2]."
+            "Accounts agree on the categories of data exposed [1][5]. They differ on method: Cybernews says how the intruder got in remains unclear, while The Dutch Daily reports an automated attack on an API link from Monta's statements [2][3]. Argos treats the API detail as resting on one outlet's reading of the company's notice [2].",
+            "They also differ on timing: teiss reports that Monta learned of the incident on 7 December, while NRC Webwinkel says Monta notified it on 4 December [4][5]. The earlier date suggests Monta knew by 4 December at the latest (Argos reading). The date matters for the GDPR 72-hour clock, and Argos found no statement giving the time of discovery."
           ]
         },
         {
-          "h": "What is not known, and outlook",
+          "h": "What is not known, and Argos assessment",
           "p": [
-            "Unknown: the number of consumers, the full list of affected shops, the weakness exploited and whether the data is being offered or used [2][3].",
-            "Argos rates this Medium and Developing: contact data only, from a supplier with a wide retail base, and no reported misuse [1][3]. Confidence in the data types is high. Over the next 7 to 30 days Argos expects more shops to notify customers and some delivery-themed phishing; evidence of sale or large counts would raise the severity. This is Argos's judgement."
+            "Unknown: the number of consumers and shops, the weakness exploited, when exactly Monta detected it, and whether the data is being offered or used [3][5].",
+            "Argos rates this Medium and Developing: contact data only, from a supplier with a wide retail base, and no reported misuse [1][6]. Confidence is high on the data types and moderate on the attack method. Over the next 7 to 30 days Argos expects more shops to notify customers and some delivery-themed phishing. A published count in the millions, evidence of sale, or proof that order details were also read would raise the severity. This is Argos's judgement."
           ]
         }
       ],
       "actions": [
         {
           "priority": "P2",
+          "a": "Retailers using Monta: confirm whether your customers are included and which order period applies, record your GDPR assessment and warn customers about parcel-themed phishing",
           "owner": "Privacy and customer service",
           "when": "within 72 h",
           "invest": "low",
@@ -279,12 +1856,13 @@
           "metric": "Assessment on file",
           "src": [
             1,
-            2
-          ],
-          "a": "Retailers using Monta: confirm whether your customers are included, record your GDPR assessment and warn customers about parcel-themed phishing"
+            2,
+            5
+          ]
         },
         {
           "priority": "P3",
+          "a": "Review integration APIs for authentication, per-client authorisation, rate limits and bulk-read alerts",
           "owner": "Application security",
           "when": "within 30 days",
           "invest": "medium",
@@ -292,16 +1870,29 @@
           "metric": "APIs reviewed",
           "src": [
             2
-          ],
-          "a": "Review integration APIs for authentication, rate limits and bulk-read alerts"
+          ]
+        },
+        {
+          "priority": "P3",
+          "a": "Check fulfilment contracts for retention limits and breach-notice deadlines",
+          "owner": "Vendor management",
+          "when": "within 30 days",
+          "invest": "low",
+          "risk": "Over-retention and late notice at suppliers",
+          "metric": "Contracts checked",
+          "src": [
+            1,
+            5
+          ]
         }
       ],
       "iocs": [],
       "detections": [],
       "assets": "Monta API integration and consumer contact data of client webshops",
       "gaps": [
-        "Affected count unpublished",
+        "Affected consumer and shop count unpublished",
         "Weakness unnamed",
+        "Discovery date conflicts between accounts",
         "No indicators"
       ],
       "related": {
@@ -339,6 +1930,38 @@
           "date": "11 Dec 2026",
           "url": "https://www.teiss.co.uk/news/dhl-subsidiary-monta-discloses-data-breach-affecting-online-shoppers-18618",
           "type": "News"
+        },
+        {
+          "n": 5,
+          "title": "Monta informeert over datalek",
+          "pub": "Fulfilmentbedrijven.nl",
+          "date": "9 Dec 2026",
+          "url": "https://www.fulfilmentbedrijven.nl/monta-informeert-over-datalek/",
+          "type": "Trade news"
+        },
+        {
+          "n": 6,
+          "title": "Datalek Monta: contactgegevens van webshopklanten blootgesteld via incident",
+          "pub": "Dataleaks.org",
+          "date": "8 Dec 2026",
+          "url": "https://dataleaks.org/2026/12/08/datalek-monta-contactgegevens-van-webshopklanten-blootgesteld-via-incident/",
+          "type": "News"
+        },
+        {
+          "n": 7,
+          "title": "Datalek bij fulfilmentbedrijf Monta: klantgegevens webshops toegankelijk voor derden",
+          "pub": "Warehouse Totaal",
+          "date": "Dec 2026",
+          "url": "https://www.warehousetotaal.nl/veiligheid-en-personeel/cyber-security/datalek-bij-fulfilmentbedrijf-monta-klantgegevens-webshops-toegankelijk-voor-derden/146759/",
+          "type": "Trade news"
+        },
+        {
+          "n": 8,
+          "title": "Bol en de Bijenkorf waarschuwen klanten voor mogelijk datalek",
+          "pub": "NOS",
+          "date": "5 Aug 2026",
+          "url": "https://nos.nl/l/2625681",
+          "type": "News (context)"
         }
       ],
       "families": []
