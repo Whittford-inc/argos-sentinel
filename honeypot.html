@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Argos Sentinel · Honeypot</title><meta name="claude:search" content="Honeypot: own-sensor data. What is new today, AI-agent signals, reconnaissance share, protocols probed. Counts only, no addresses."><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#F2F2F7" media="(max-width:0px) and (min-width:1px)"><meta name="theme-color" content="#000000" media="(min-width:0px)"><link rel="stylesheet" href="apple.css"><script>const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();matchMedia("(min-width:0px)").addEventListener("change",()=>location.reload())</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230A0A0F%22/%3E%3Cpath%20d%3D%22M3%2016C7%2010%2011%208%2016%208s9%202%2013%208c-4%206-8%208-13%208S7%2022%203%2016Z%22%20fill%3D%22none%22%20stroke%3D%22%23F5F7FA%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%225%22%20fill%3D%22%230A84FF%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222%22%20fill%3D%22%230A0A0F%22/%3E%3C/svg%3E"><style>
+h2.sec{font:700 22px var(--font);letter-spacing:-.02em;margin:28px 0 8px}
+section[hidden],#empty[hidden]{display:none}
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.kv b{font:700 30px/1.1 var(--font);letter-spacing:-.03em}
+.up2{color:var(--red)}.dn2{color:var(--green)}.fl{color:var(--label2)}
+.spark{width:100%;height:34px;display:block;margin-top:6px}
+.pr{height:6px;border-radius:3px;background:var(--fill);margin:8px 0 2px;position:relative}.pr i{position:absolute;top:-2px;width:10px;height:10px;border-radius:50%;background:var(--tint);margin-left:-5px}
+.gauge{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--green),var(--yellow),var(--orange),var(--red));position:relative;margin:14px 0 8px}.gauge i{position:absolute;top:-5px;width:6px;height:24px;border-radius:3px;background:var(--label);margin-left:-3px}
+.lv{font:700 34px var(--font);letter-spacing:-.03em}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 12px;border-radius:99px;background:var(--fill);color:var(--label);font:500 14px var(--font);cursor:pointer;border:0}.chip[aria-pressed=true]{background:var(--tint);color:#fff}
+#ct td,#ct th,#st td,#st th{white-space:nowrap}#ct td.n,#st td.n{white-space:normal;min-width:180px}
+#ct svg{width:110px;height:26px;display:block}
+.ev a{color:var(--label);text-decoration:none;font-weight:500}.ev a:hover{text-decoration:underline}
+</style>
+</head><body>
+<header><a class="brand" href="index.html" aria-label="Argos Sentinel home"><b><span>Arg<svg class="eyeo" viewBox="0 5 32 22" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="16" r="5.8" fill="var(--tint)"/><circle cx="16" cy="16" r="2.3" fill="var(--bg)"/></svg>s</span><em>Sentinel</em></b></a><div class="anav" id="anav"><a class="t" href="index.html">Home</a><a class="t" href="globe.html">Map</a><a class="t" href="news.html">News</a><a class="t" href="alerts.html">Alerts</a><a class="t" href="status.html" aria-current="page">Status</a></div></header><script src="argos_nav.js"></script>
+<main class="wrap">
+<h1>Honeypot</h1>
+<p class="m" id="hp-sub">Own sensors on disposable cloud VMs. Counts only: no source addresses and no payloads are published.</p>
+
+<section class="card"><h2>Totals</h2><div id="hp-tot"><p class="m">Loading…</p></div></section>
+<section class="card"><h2>New on this sensor</h2>
+ <p class="m">First sighting counted against all history. This is the part worth reading daily.</p>
+ <div id="hp-new"></div></section>
+<section class="card"><h2>AI-agent signals</h2>
+ <p class="m">A scripted bot runs a fixed chain and reads nothing. These count sources that read planted
+ content, followed what robots.txt forbids, or acted on a benign canary. Advisory, never proof.</p>
+ <div id="hp-agent"></div></section>
+<section class="card"><h2>Reconnaissance</h2>
+ <p class="m">Connected, took the banner, sent nothing, left. Consistent with fingerprinting rather than attacking.</p>
+ <div id="hp-recon"></div></section>
+<section class="card"><h2>Protocols probed</h2><div id="hp-proto"></div></section>
+<section class="card"><h2>Connections per day</h2><div id="hp-days"></div></section>
+<section class="card"><h2>Method and limits</h2>
+ <p class="m">Low-interaction emulation: nothing an attacker sends is ever executed. Credential pairs are
+ collected on the sensor but held back from this page. Agent scores combine planted-content reads, canary
+ hits and pacing variance; a wide portsweep with no reading scores lower, because that is a scanner.
+ One sensor sees one address: treat volume as a sample, not a global rate.</p></section>
+</main>
+<script>
+const $=i=>document.getElementById(i), h=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const kv=(k,v)=>'<div class="kv"><span>'+h(k)+'</span><b>'+h(v)+'</b></div>';
+const rows=(o,lim)=>{const e=Object.entries(o||{}).slice(0,lim||12);return e.length?e.map(([k,v])=>kv(k,v)).join(""):'<p class="m">None yet.</p>'};
+const list=(a,lim)=>{a=a||[];return a.length?'<ul class="m">'+a.slice(0,lim||10).map(x=>'<li><code>'+h(x)+'</code></li>').join("")+'</ul>':'<p class="m">Nothing new.</p>'};
+fetch("honeypot.json").then(r=>r.ok?r.json():null).then(d=>{
+ if(!d){$("hp-tot").innerHTML='<p class="m">No sensor data yet. honeypot.json appears once a sensor reports.</p>';return}
+ const t=d.totals||{}, S=d.sensors||[];
+ $("hp-sub").textContent="Built "+(d.built||"?")+" · "+S.length+" sensor"+(S.length==1?"":"s")+". Counts only: no source addresses and no payloads are published.";
+ $("hp-tot").innerHTML=kv("Connections",t.connections||0)+kv("Unique sources",t.sources||0)
+  +kv("Shell sessions",t.shell_sessions||0)+kv("Payload artifacts",t.artifacts||0)
+  +kv("Agent-like sources",t.agent_like_sources||0)+kv("Agent-like shell sessions",t.agent_like_sessions||0)
+  +((d.errors||[]).length?'<p class="m">Sensors not answering: '+d.errors.map(e=>h(e.sensor)).join(", ")+'</p>':'');
+ $("hp-new").innerHTML=S.map(s=>{const n=s.novel||{},c=n.counts||{};
+  return '<h3>'+h(s.sensor||"sensor")+'</h3>'+rows(c)
+   +'<p class="m">New commands</p>'+list(n.commands)
+   +'<p class="m">New TLS client fingerprints</p>'+list(n.tls_fingerprints,8)
+   +'<p class="m">New user agents</p>'+list(n.user_agents,8)
+   +'<p class="m">New payload hashes</p>'+list((n.artifact_hashes||[]).map(x=>String(x).slice(0,32)+"…"),8)}).join("")||'<p class="m">No sensors.</p>';
+ $("hp-agent").innerHTML=S.map(s=>{const a=s.agent_signals||{},net=a.network||{},sh=a.shell||{};
+  return '<h3>'+h(s.sensor||"sensor")+'</h3>'
+   +kv("Sources that fetched robots.txt",net.fetched_robots||0)
+   +kv("Sources that read planted pages",net.read_bait_page||0)
+   +kv("Canary tripped (network)",net.tripped_canary||0)
+   +kv("Agent-like sources",net.agent_like_sources||0)
+   +kv("Shell sessions that opened bait files",sh.touched_bait_files||0)
+   +kv("Canary tripped (shell)",sh.tripped_canary||0)
+   +kv("Agent-like shell sessions",sh.agent_like_sessions||0)}).join("")||'<p class="m">No sensors.</p>';
+ $("hp-recon").innerHTML=S.map(s=>{const r=s.reconnaissance||{};
+  return '<h3>'+h(s.sensor||"sensor")+'</h3>'
+   +kv("Probe-only share",((r.probe_only_share||0)*100).toFixed(1)+"%")
+   +'<p class="m">Probe-only by protocol</p>'+rows(r.probe_only_by_proto)}).join("")||'<p class="m">No sensors.</p>';
+ $("hp-proto").innerHTML=S.map(s=>'<h3>'+h(s.sensor||"sensor")+'</h3>'+rows(s.by_protocol,20)).join("")||'<p class="m">No sensors.</p>';
+ $("hp-days").innerHTML=S.map(s=>'<h3>'+h(s.sensor||"sensor")+'</h3>'+rows(s.connections_per_day,30)).join("")||'<p class="m">No sensors.</p>';
+}).catch(()=>{$("hp-tot").innerHTML='<p class="m">honeypot.json could not be read.</p>'});
+</script>
+</body></html>

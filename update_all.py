@@ -107,6 +107,8 @@ step("Astronomy headlines (NASA, EarthSky)",["update_astro_news.py"],optional=Tr
 step("Science headlines (NASA, Nature, Science and others)",["update_science_news.py"],optional=True,sid="scinews",timeout=150)
 step("Security news and advisory headlines (public RSS)",["update_cyber_rss.py"],optional=True,sid="cyberrss",timeout=150)
 step("Extra feeds: Feodo botnet C2, NASA EONET, NOAA NHC",["update_extra_feeds.py"],optional=True,sid="extrafeeds",timeout=150)
+step("CISA Vulnrichment: exploitation and automatable ratings for KEV/top-EPSS CVEs (CC0)",["update_vulnrichment.py"],optional=True,sid="vulnrichment",timeout=200)
+step("Honeypot sensors: own-sensor summary over SSH (runs on GitHub, skips on the PC)",["update_honeypot.py"],optional=True,sid="honeypot",timeout=240)
 step("Story detector: what needs a story",["detect_stories.py"],optional=True,sid="stories",timeout=60)
 step("Navigation bar on every page",["nav.py"])
 step("Local Llama tagging of country news (skips if Ollama is not running)",["update_llm_tags.py","--budget","300"],sid="llm")

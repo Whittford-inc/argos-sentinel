@@ -27,7 +27,9 @@ jobs:
 
       - name: Bring back accumulated history (needed by What's new)
         run: |
-          git fetch --depth=1 origin data && git checkout FETCH_HEAD -- history.json conflicts_history.json || echo "no history yet"
+          git fetch --depth=1 origin data || { echo "no data branch yet"; exit 0; }
+          git checkout FETCH_HEAD -- history.json conflicts_history.json || echo "no history yet"
+          git checkout FETCH_HEAD -- honeypot.json || echo "no honeypot data yet"
 
       - name: Assemble site
         run: |

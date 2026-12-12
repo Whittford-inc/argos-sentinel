@@ -36,8 +36,29 @@ jobs:
       - name: Restore previous data (history accumulates between runs)
         run: python ci_data.py restore
 
+      # Honeypot sensors are pulled from here, never from the owner's PC, so a sensor only
+      # ever sees GitHub's addresses. Key and address come from encrypted secrets and are
+      # written to the runner's temp folder, which is wiped at the end of the job.
+      - name: Honeypot sensor access (from encrypted secrets)
+        env:
+          HP_KEY: ${{ secrets.HONEYPOT_SSH_KEY }}
+          HP_HOST: ${{ secrets.HONEYPOT_HOST }}
+          HP_KNOWN: ${{ secrets.HONEYPOT_KNOWN_HOSTS }}
+        run: |
+          if [ -z "$HP_HOST" ] || [ -z "$HP_KEY" ]; then echo "no honeypot secrets set, skipping"; exit 0; fi
+          umask 077
+          d="$RUNNER_TEMP/hp"; mkdir -p "$d"
+          printf '%s\n' "$HP_KEY" > "$d/key"
+          if [ -n "$HP_KNOWN" ]; then printf '%s\n' "$HP_KNOWN" > "$d/known_hosts"; echo "HONEYPOT_KNOWN_HOSTS=$d/known_hosts" >> "$GITHUB_ENV"; fi
+          python3 -c "import json,os; t=os.environ['RUNNER_TEMP']+'/hp'; json.dump([{'name':'s1','host':os.environ['HP_HOST'],'user':'ubuntu','port':22222,'key':t+'/key'}], open(t+'/sensors.json','w'))"
+          echo "HONEYPOT_SENSORS=$d/sensors.json" >> "$GITHUB_ENV"
+
       - name: Refresh (every step is optional; failures are logged, never fatal)
         run: python update_all.py
+
+      - name: Wipe honeypot key from the runner
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/hp"
 
       - name: Self-test and run summary
         run: |
@@ -62,9 +83,14 @@ jobs:
           du -sh _site
 
       - name: Refuse to publish if a secret pattern is present
+        env:
+          HP_HOST: ${{ secrets.HONEYPOT_HOST }}
         run: |
-          if grep -rIlE "ghp_[A-Za-z0-9]{6}|github_pat_|BEGIN (RSA|EC) PRIVATE" _site; then
+          if grep -rIlE "ghp_[A-Za-z0-9]{6}|github_pat_|BEGIN [A-Z ]*PRIVATE KEY" _site; then
             echo "Secret pattern found, not publishing"; exit 1
+          fi
+          if [ -n "$HP_HOST" ] && grep -rIlF "$HP_HOST" _site; then
+            echo "Honeypot sensor address found in the site, not publishing"; exit 1
           fi
 
       - uses: actions/configure-pages@v5

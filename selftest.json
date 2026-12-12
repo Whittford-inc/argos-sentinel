@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T02:39:41+00:00",
+ "at": "2026-12-12T07:53:04+00:00",
  "checks": [
   {
    "id": "json",
@@ -17,7 +17,7 @@
    "id": "news_ids",
    "label": "News row ids are unique",
    "status": "ok",
-   "detail": "21420 rows"
+   "detail": "26423 rows"
   },
   {
    "id": "news_shape",
@@ -29,7 +29,7 @@
    "id": "news_age",
    "label": "News hub rebuilt recently",
    "status": "ok",
-   "detail": "built 2026-12-11"
+   "detail": "built 2026-12-12"
   },
   {
    "id": "markets",
@@ -47,13 +47,13 @@
    "id": "symbols_src",
    "label": "All stock-list sources refreshed",
    "status": "warn",
-   "detail": "failed, showing earlier copy: moex, szse, sse"
+   "detail": "failed, showing earlier copy: moex, sse, moexwd"
   },
   {
    "id": "pulse",
    "label": "Pulse summary small, fresh, every headline linked",
    "status": "ok",
-   "detail": "103 KB, 0 hours old, 6 headlines, 0 without a link, stale: feed: IODA internet outage signals (24 h); feed: abuse.ch URLhaus recent URLs; rss: Sophos News; rss: Trend Micro Research"
+   "detail": "105 KB, 0 hours old, 6 headlines, 0 without a link, stale: rss: Sophos News; rss: Trend Micro Research; rss: GitHub security advisories; rss: ACSC advisories (Australia)"
   },
   {
    "id": "links",
@@ -71,7 +71,7 @@
    "id": "llm",
    "label": "Local Llama tagging has run",
    "status": "ok",
-   "detail": "866 headlines tagged by llama3.1:8b"
+   "detail": "877 headlines tagged by llama3.1:8b"
   },
   {
    "id": "llm_review",
@@ -83,13 +83,13 @@
    "id": "events",
    "label": "All-country relations data is fresh and sane",
    "status": "ok",
-   "detail": "1971 pairs, newest day 2026-12-10 (1 days old)"
+   "detail": "1961 pairs, newest day 2026-12-11 (1 days old)"
   },
   {
    "id": "cities",
    "label": "City-tagged news exists",
    "status": "ok",
-   "detail": "4139 stories placed in cities across 143 countries (as of 2026-12-11)"
+   "detail": "4303 stories placed in cities across 158 countries (as of 2026-12-12)"
   }
  ],
  "summary": {
