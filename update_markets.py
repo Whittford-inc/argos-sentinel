@@ -7,7 +7,7 @@
 Each source is fetched on its own. A source that fails keeps the previous copy of its data and is reported; nothing is ever
 invented or filled in. Exit code 1 only if nothing at all could be refreshed. SEC asks for a contact in the User-Agent:
 set the ARGOS_CONTACT environment variable (an email or URL) if you want to identify yourself."""
-import urllib.request,urllib.error,csv,io,json,os,sys,time,datetime as dt
+import urllib.request,urllib.parse,urllib.error,csv,io,json,os,sys,time,datetime as dt
 D=os.path.dirname(os.path.abspath(__file__));os.chdir(D)
 CONTACT=os.environ.get("ARGOS_CONTACT","personal dashboard")
 UA={"User-Agent":"ArgosSentinel/1.0 ("+CONTACT+")","Accept":"*/*"}
@@ -172,6 +172,19 @@ def src_moex():
         for r in j["securities"]["data"]:
             if r[i]:out.append([str(r[i])+".ME",(r[n] or r[sn] or "").strip(),"Moscow Exchange","RU",etf,0,0])
     if len(out)<100:raise ValueError(f"only {len(out)} MOEX rows parsed")
+    MOEX_OK[0]=True
+    return out
+MOEX_OK=[False]
+def src_moex_wd():
+    # Backup only when the exchange's own list could not be fetched. Wikidata (CC0) lists the better-known issuers, not every security.
+    if MOEX_OK[0]:return []
+    q='SELECT ?t ?name WHERE { ?ex rdfs:label "Moscow Exchange"@en. ?c p:P414 ?st. ?st ps:P414 ?ex; pq:P249 ?t. ?c rdfs:label ?name. FILTER(LANG(?name)="en") } LIMIT 2000'
+    j=json.loads(get("https://query.wikidata.org/sparql?format=json&query="+urllib.parse.quote(q),60))
+    seen=set();out=[]
+    for r in j["results"]["bindings"]:
+        t=r["t"]["value"].strip().upper();nm=r["name"]["value"].strip()
+        if t and t.isalnum() and t not in seen:seen.add(t);out.append([t+".ME",nm,"Moscow Exchange","RU",0,0,0])
+    if len(out)<20:raise ValueError(f"only {len(out)} Wikidata rows parsed")
     return out
 def src_szse():
     raw=get("https://www.szse.cn/api/report/ShowReport?SHOWTYPE=xlsx&CATALOGID=1110&TABKEY=tab1&random=0.1",90)
@@ -204,7 +217,7 @@ def src_dropin(spec,fname):
         out.append([sym+spec.get("suffix",""),r[b].strip(),spec["exchange"],spec.get("country",""),1 if (e is not None and len(r)>e and r[e].strip().upper() in ("Y","YES","1","TRUE","ETF")) else 0,0,0])
     if not out:raise ValueError("no rows parsed; check sources.json column names")
     return out
-SRC=[("us","US: Nasdaq Trader + NYSE/other + SEC",src_us),("nse","India: NSE",src_nse),("moex","Russia: Moscow Exchange (ISS)",src_moex),("szse","China: Shenzhen SE",src_szse),("sse","China: Shanghai SE",src_sse),("asx","Australia: ASX",src_asx)]
+SRC=[("us","US: Nasdaq Trader + NYSE/other + SEC",src_us),("nse","India: NSE",src_nse),("moex","Russia: Moscow Exchange (ISS)",src_moex),("moexwd","Russia: Moscow Exchange, backup from Wikidata (partial, only used if the exchange list fails)",src_moex_wd),("szse","China: Shenzhen SE",src_szse),("sse","China: Shanghai SE",src_sse),("asx","Australia: ASX",src_asx)]
 try:
     spec=json.load(open("exchange_lists/sources.json",encoding="utf-8"))
     for fname,sp in spec.items():

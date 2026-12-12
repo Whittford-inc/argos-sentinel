@@ -12,6 +12,8 @@ Needs a person or an AI assistant (research + sources): world_news.json, legal_i
 trade.json. The report lists them with their age and the prompt to use; run prompts/run-in-claude.md
 in Claude to do them all in one go. Each step that fails is reported and skipped, never faked."""
 import subprocess,sys,os,json,datetime,glob
+_TLS_D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'tls_site')
+_TLS_ENV=dict(os.environ,PYTHONPATH=_TLS_D+os.pathsep+os.environ.get('PYTHONPATH','')) if os.path.isdir(_TLS_D) else None
 D=os.path.dirname(os.path.abspath(__file__));os.chdir(D);os.environ["PYTHONUTF8"]="1"
 TODAY=datetime.date.today()
 RUN={"at":datetime.datetime.now().isoformat(timespec="seconds"),"steps":{}}
@@ -24,7 +26,7 @@ def step(label,args,optional=True,sid=None,timeout=900):
     """Runs one update script. A crash, a hang or a missing file in ONE step is logged and skipped; it never stops the run
     (unless optional=False), and it never raises."""
     print(f"\n== {label}",flush=True)
-    try:r=subprocess.run([sys.executable]+args,timeout=timeout);code=r.returncode
+    try:r=subprocess.run([sys.executable]+args,timeout=timeout,env=_TLS_ENV);code=r.returncode
     except subprocess.TimeoutExpired:print(f"   TIMED OUT after {timeout}s ({label})",flush=True);code=124
     except KeyboardInterrupt:print(f"   interrupted ({label}); skipping this step",flush=True);code=130
     except Exception as e:print(f"   could not start ({label}): {e}",flush=True);code=127
