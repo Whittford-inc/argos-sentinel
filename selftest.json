@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T05:45:08+00:00",
+ "at": "2026-12-14T06:57:20+00:00",
  "checks": [
   {
    "id": "json",
@@ -17,7 +17,7 @@
    "id": "news_ids",
    "label": "News row ids are unique",
    "status": "ok",
-   "detail": "26517 rows"
+   "detail": "26476 rows"
   },
   {
    "id": "news_shape",
@@ -53,7 +53,7 @@
    "id": "pulse",
    "label": "Pulse summary small, fresh, every headline linked",
    "status": "ok",
-   "detail": "106 KB, 0 hours old, 6 headlines, 0 without a link, stale: feed: IODA internet outage signals (24 h); rss: Sophos News; rss: Trend Micro Research; rss: CERT-EU advisories"
+   "detail": "106 KB, 0 hours old, 6 headlines, 0 without a link, stale: rss: Sophos News; rss: Trend Micro Research; rss: CERT-EU advisories; rss: GitHub security advisories"
   },
   {
    "id": "links",
@@ -65,13 +65,13 @@
    "id": "steps",
    "label": "Last update: every step succeeded",
    "status": "warn",
-   "detail": "failed: labelingest"
+   "detail": "failed: regtr"
   },
   {
    "id": "llm",
    "label": "Local Llama tagging has run",
    "status": "ok",
-   "detail": "912 headlines tagged by llama3.1:8b"
+   "detail": "921 headlines tagged by llama3.1:8b"
   },
   {
    "id": "llm_review",
@@ -89,7 +89,7 @@
    "id": "cities",
    "label": "City-tagged news exists",
    "status": "ok",
-   "detail": "4394 stories placed in cities across 156 countries (as of 2026-12-14)"
+   "detail": "4366 stories placed in cities across 156 countries (as of 2026-12-14)"
   }
  ],
  "summary": {
