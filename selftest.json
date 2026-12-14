@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T06:57:20+00:00",
+ "at": "2026-12-14T07:45:35+00:00",
  "checks": [
   {
    "id": "json",
@@ -17,7 +17,7 @@
    "id": "news_ids",
    "label": "News row ids are unique",
    "status": "ok",
-   "detail": "26476 rows"
+   "detail": "26431 rows"
   },
   {
    "id": "news_shape",
@@ -64,8 +64,8 @@
   {
    "id": "steps",
    "label": "Last update: every step succeeded",
-   "status": "warn",
-   "detail": "failed: regtr"
+   "status": "ok",
+   "detail": "all steps ok"
   },
   {
    "id": "llm",
@@ -89,12 +89,12 @@
    "id": "cities",
    "label": "City-tagged news exists",
    "status": "ok",
-   "detail": "4366 stories placed in cities across 156 countries (as of 2026-12-14)"
+   "detail": "4330 stories placed in cities across 156 countries (as of 2026-12-14)"
   }
  ],
  "summary": {
-  "ok": 12,
-  "warn": 3,
+  "ok": 13,
+  "warn": 2,
   "fail": 0
  }
 }
