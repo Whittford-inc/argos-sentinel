@@ -5,7 +5,10 @@
 "use strict";
 const $ = (i) => document.getElementById(i);
 const H = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const J = (u) => fetch(u, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+var ARCH="https://raw.githubusercontent.com/Whittford-inc/argos-labels-archive/main/";
+function archJ(p){return fetch(ARCH+p+".gz").then(function(r){if(!r.ok)throw 0;return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json()})}
+function labJ(p){if(window.__argosArchOnly)return archJ(p);return fetch(p,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){window.__argosArchOnly=1;return archJ(p)})}
+const J = (u) => (/^labels_all\//.test(u) ? labJ(u).catch(() => null) : fetch(u, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null));
 const P = ["cc", "t", "tone", "conf", "from", "to", "q", "ent", "cmp"];
 const S = {}; P.forEach((k) => (S[k] = ""));
 let IDX = null, AGG = null, DL = null, SITE = null, DAYS = [], TOPICS = [], ROWS = [], SRC = "", SHOWN = 100, FILT = [];

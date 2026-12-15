@@ -2,10 +2,13 @@
 loaded in chunks only when opened. Machine labels, may be wrong. Only runs on country-news.html. */
 (function(){
 if(window.__argosAll||!/country-news\.html$/i.test(location.pathname))return;window.__argosAll=1;
+var ARCH="https://raw.githubusercontent.com/Whittford-inc/argos-labels-archive/main/";
+function archJ(p){return fetch(ARCH+p+".gz").then(function(r){if(!r.ok)throw 0;return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json()})}
+function labJ(p){if(window.__argosArchOnly)return archJ(p);return fetch(p,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){window.__argosArchOnly=1;return archJ(p)})}
 var IDX=null,cache={},E=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 function nm(s){return String(s||"").replace(/_/g," ")}
 function lnk(u){return /^https?:\/\//i.test(u)?u:"https://"+u}
-function chunk(cc,k,cb){var key=cc+"_"+k;if(cache[key])return cb(cache[key]);fetch("labels_all/"+key+".json").then(function(r){return r.ok?r.json():[]}).then(function(j){cache[key]=j;cb(j)}).catch(function(){cb([])})}
+function chunk(cc,k,cb){var key=cc+"_"+k;if(cache[key])return cb(cache[key]);labJ("labels_all/"+key+".json").then(function(j){cache[key]=j;cb(j)}).catch(function(){cb([])})}
 function build(cc,info,host){
  var w=document.createElement("div");w.id="argosAll";w.setAttribute("data-cc",cc);
  w.style.cssText="margin:12px 0;padding:10px 12px;border:1px solid #2a3a48;border-radius:10px;background:#0f161d;color:#d7e1ea;font:13px system-ui,sans-serif";
@@ -26,5 +29,5 @@ function tick(){if(!IDX)return;var leaf=[].slice.call(document.querySelectorAll(
  if(!cc){if(ex)ex.remove();return}if(ex&&ex.getAttribute("data-cc")===cc)return;if(ex)ex.remove();
  var box=leaf.parentElement&&leaf.parentElement.parentElement;if(!box||!box.parentElement)return;box.parentElement.insertBefore(build(cc,IDX.cc[cc]),box.nextSibling)}
 var t;function soon(){clearTimeout(t);t=setTimeout(tick,150)}
-fetch("labels_all/index.json").then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;IDX=j;new MutationObserver(soon).observe(document.body,{childList:true,subtree:true});soon()}).catch(function(){});
+labJ("labels_all/index.json").then(function(j){if(!j)return;IDX=j;new MutationObserver(soon).observe(document.body,{childList:true,subtree:true});soon()}).catch(function(){});
 })();

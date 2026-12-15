@@ -3,7 +3,10 @@
 var $=function(i){return document.getElementById(i)};
 var H=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
 var CACHE={};
-function J(u){if(!CACHE[u])CACHE[u]=fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null});return CACHE[u]}
+var ARCH="https://raw.githubusercontent.com/Whittford-inc/argos-labels-archive/main/";
+function archJ(p){return fetch(ARCH+p+".gz").then(function(r){if(!r.ok)throw 0;return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json()})}
+function labJ(p){if(window.__argosArchOnly)return archJ(p);return fetch(p,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){window.__argosArchOnly=1;return archJ(p)})}
+function J(u){if(!CACHE[u])CACHE[u]=(/^labels_all\//.test(u)?labJ(u):fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()})).catch(function(){return null});return CACHE[u]}
 function safeUrl(u){u=String(u||"");return /^https?:\/\//i.test(u)||/^[\w.\-]+\.html([?#][\w=&%.\-+]*)?$/.test(u)?u:""}
 function refang(s){return String(s||"").replace(/\[\.\]|\(\.\)|\[dot\]/gi,".").replace(/^hxxp/i,"http").replace(/\[:\]/g,":").replace(/\[@\]/g,"@")}
 function norm(s){return refang(s).toLowerCase()}
