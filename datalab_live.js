@@ -67,7 +67,15 @@
       return Promise.all(files.map(function (n) { return fetch(RAW + encodeURIComponent(n)).then(function (r) { if (!r.ok) throw new Error(n + ": HTTP " + r.status); return r.arrayBuffer(); }).then(gunzip).then(csv); }));
     }).then(buildRows);
   }
-  window.ArgosLive = { fetchRows: fetchRows };
+  function inDay(n, d) { var m = /^(\d{4}-\d{2}-\d{2})_\d{4}ET_to_(\d{4}-\d{2}-\d{2})_/.exec(n); return m ? (m[1] <= d && d <= m[2]) : n.slice(0, 10) === d; }
+  function fetchDay(d) {
+    return listFiles().then(function (names) {
+      var files = names.filter(function (n) { return inDay(n, d); });
+      if (!files.length) return [];
+      return Promise.all(files.map(function (n) { return fetch(RAW + encodeURIComponent(n)).then(function (r) { if (!r.ok) throw new Error(n + ": HTTP " + r.status); return r.arrayBuffer(); }).then(gunzip).then(csv); })).then(buildRows);
+    });
+  }
+  window.ArgosLive = { fetchRows: fetchRows, fetchDay: fetchDay };
   function opts(sel, vals, any) { var cur = sel.value; sel.innerHTML = '<option value="">' + any + "</option>" + vals.map(function (v) { return '<option value="' + H(v[0]) + '">' + H(v[1]) + "</option>"; }).join(""); sel.value = cur; }
   function fillOpts() {
     var tc = {}, cc = {}; ROWS.forEach(function (r) { if (r.top) tc[r.top] = (tc[r.top] || 0) + 1; if (r.cc) cc[r.cc] = [r.cn || r.cc, (cc[r.cc] ? cc[r.cc][1] : 0) + 1]; });
