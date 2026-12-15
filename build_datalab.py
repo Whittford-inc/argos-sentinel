@@ -149,7 +149,13 @@ if len(evf) >= 20:
             add("g:cev:%s:%s" % (tag, c), "Event volume, %s %s" % (cn(c), lab), "gdelt", "count", d0, ev, "events/day", {"iso": c})
             add("g:ccf:%s:%s" % (tag, c), "Conflict-event share, %s %s" % (cn(c), lab), "gdelt", "mean", d0, [round(cf[i] / ev[i] * 100, 2) if ev[i] > 0 else None for i in range(n)], "% of events", {"iso": c})
 # ---------- analysis ----------
-WIN = {"kev": (14, 90, 52), "rw": (7, 28, 12), "gdelt": (7, 30, 6)}  # recent days, baseline days, trend weeks
+# News volume snapshot (aggregate counts from news90.json; static, ends where the snapshot ends)
+n90 = load("news90.json", {})
+if n90.get("daily"):
+    n0 = D(n90["start"])
+    for c, v in n90["daily"].items():
+        if c != "other" and sum(v) > 0: add("n:cat:" + c, "News articles, %s (GDELT snapshot)" % c.replace("_", " "), "news", "count", n0, v, "articles/day")
+WIN = {"kev": (14, 90, 52), "rw": (7, 28, 12), "gdelt": (7, 30, 6), "news": (7, 30, 6)}  # recent days, baseline days, trend weeks
 def clean(v):  # forward-fill gaps for change-point work
     o, last = [], None
     for x in v:
@@ -247,9 +253,9 @@ for i, r in sig:
     used.add(key); parts = []; adverse = False
     if r.get("q", 1) < .05:
         w = "last %d days" % r["rn"]
-        if s["kind"] == "count": parts.append("%s %s in the %s versus about %s expected from the prior %d days (%sx), q=%.3f." % (fmt(r["rec"]), {"rw":"claims","gdelt":"events","kev":"additions"}[s["dom"]], w, fmt(r["exp"]), r["bn"], fmt(r["ratio"], 1) if r.get("ratio") else "n/a", r["q"]))
+        if s["kind"] == "count": parts.append("%s %s in the %s versus about %s expected from the prior %d days (%sx), q=%.3f." % (fmt(r["rec"]), {"rw":"claims","gdelt":"events","kev":"additions","news":"articles"}[s["dom"]], w, fmt(r["exp"]), r["bn"], fmt(r["ratio"], 1) if r.get("ratio") else "n/a", r["q"]))
         else: parts.append("Average %s over the %s was %s against %s over the prior %d days (%+.1f standard deviations), q=%.3f." % (s["l"].split(",")[0].lower() if s["dom"]=="gdelt" else s["u"], w, fmt(r["rec"], 2), fmt(r["exp"], 2), r["bn"], r["d"], r["q"]))
-        adverse = (r["dir"] > 0 and (s["kind"] == "count" or "conflict" in s["l"].lower())) or (r["dir"] < 0 and s["u"] == "tone")
+        adverse = s["dom"] != "news" and (r["dir"] > 0 and (s["kind"] == "count" or "conflict" in s["l"].lower())) or (r["dir"] < 0 and s["u"] == "tone")
     if r.get("tq", 1) < .05 and r.get("tpct") is not None: parts.append("Trend over %d %ss: %s%.1f%% per %s (Mann-Kendall tau %.2f, q=%.3f)." % (r["tn"], r["tu"], "+" if r["tpct"] >= 0 else "", r["tpct"], r["tu"], r["tau"], r["tq"]) if s["kind"] == "count" else "Trend over %d days: tau %.2f (q=%.3f)." % (r["tn"], r["tau"], r["tq"]))
     if r.get("cp"): parts.append("A shift is detected around %s: average moved from %s to %s per day (permutation p=%.3f)." % (r["cp"]["d"], fmt(r["cp"]["a"], 2), fmt(r["cp"]["b"], 2), r["cp"]["p"]))
     f = r.get("fc"); pred = None

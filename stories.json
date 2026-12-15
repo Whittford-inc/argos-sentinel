@@ -65283,11 +65283,12 @@
    "started": "2026-12-10",
    "updated": "2026-12-15",
    "takeaways": [
-    "Version 0.18.1 of zotero-mcp-server, a community server that links AI assistants to the Zotero reference manager, went to PyPI on 10 December with a hidden downloader for macOS and Windows. [1][3]",
-    "The attacker needed no PyPI credential: pushing two commits and a tag as the maintainer was enough, because the release workflow publishes on any tag with no approval step. [2]",
-    "The dropper runs when any zotero-mcp command starts, including the ones an MCP client uses to launch the server, and only on machines where the tool has been configured. [1][3]",
-    "On macOS it lets a remote server run AppleScript as the logged-in user; on Windows it unpacks a multi-stage loader and an implant that exits on sandbox-like machines. [1]",
-    "How the account was taken, how many people installed the release, and what the implants do after the first stage are not known. [1][2]"
+    "Version 0.18.1 of zotero-mcp-server, a community server that links AI assistants to the Zotero reference manager, went to PyPI on 10 December with a hidden downloader for macOS and Windows. [1][3][5]",
+    "The attacker needed no PyPI credential: pushing two commits and a tag as the maintainer was enough, because the release workflow publishes on any tag with no approval step. [2][5]",
+    "The maintainer says the account's credentials were stolen; Socket calls that suspected and not forensically confirmed, and no source says how they were taken. [4][2]",
+    "The dropper runs when any zotero-mcp command starts, including the ones an MCP client uses to launch the server, and only on machines where the tool has been configured. [1][5]",
+    "Socket's dynamic analysis found both payloads failed to run as intended (the Windows loader exits on a size check on x64 Windows, the macOS server names did not resolve), so real-world harm is unproven; StepSecurity and SafeDep describe the intended capability. [4][1][5]",
+    "How many people installed the release, what the macOS server would have sent, and what the Windows implant does after the first stage are not known. [1][2][5]"
    ],
    "frameworks": [
     {
@@ -65329,6 +65330,14 @@
    ],
    "timeline": [
     {
+     "d": "2026-05-05",
+     "t": "macOS command domain registered",
+     "x": "Socket gives 5 May 2026 as the registration date of adoptionsanjose.com. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
      "d": "2026-12-09",
      "t": "Last clean release",
      "x": "0.18.0 was published at 22:56 UTC and is the last version StepSecurity considers clean. [1]",
@@ -65339,40 +65348,78 @@
     {
      "d": "2026-12-10",
      "t": "Malicious commits and tag",
-     "x": "Two commits adding the dropper and bumping the version were pushed, then tag v0.18.1 at 16:49 UTC started the release workflow. [1]",
+     "x": "A commit adding the dropper (16:41 UTC) and one bumping the version (16:44) were pushed, then tag v0.18.1 at 16:49 UTC started the release workflow. [1][5]",
      "s": [
-      1
+      1,
+      5
      ]
     },
     {
      "d": "2026-12-10",
      "t": "0.18.1 published",
-     "x": "The wheel reached PyPI at 17:06 UTC and the MCP Registry at 17:07 UTC. Endor Labs flagged it at 17:18 UTC. [1][2]",
+     "x": "The wheel reached PyPI at 17:06 UTC and the MCP Registry at 17:07 UTC. Endor Labs flagged it at 17:18 UTC. A further commit at 17:21 on main rebuilt the container images. [1][2][5]",
      "s": [
       1,
+      2,
+      5
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "PyPI clean-up (times differ)",
+     "x": "StepSecurity and Corgea place PyPI's quarantine by 20:52 UTC on 10 December and say 0.18.1 was removed the same day; Endor Labs places it at 09:50 UTC on 11 December. [1][6][2]",
+     "s": [
+      1,
+      6,
       2
      ]
     },
     {
      "d": "2026-12-10",
      "t": "A second release is attempted",
-     "x": "A 0.18.2 release was tagged at 21:04 UTC and rebuilt the container images; PyPI rejected the upload with a 403 at 21:23 UTC. [1]",
+     "x": "A 0.18.2 release was tagged at 21:04 UTC and rebuilt the container images; PyPI rejected the upload with a 403 at 21:23 UTC. [1][6]",
      "s": [
-      1
+      1,
+      6
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Registry removal and advisory (single source)",
+     "x": "Corgea says the MCP Registry hard-deleted the package at 00:25 UTC and that a GitHub advisory, GHSA-997x-r2vh-w8r5, was published at 00:31 UTC. The advisory page itself was not opened. [6]",
+     "s": [
+      6
      ]
     },
     {
      "d": "2026-12-11",
      "t": "Maintainer note and clean-up",
-     "x": "A maintainer commit at 03:43 UTC says the 0.18.1 commits were pushed with a compromised account; the tags were deleted. [2]",
+     "x": "A maintainer commit at about 03:43 UTC says the 0.18.1 commits were pushed with a compromised account; Socket dates the maintainer's confirmation 03:46 UTC and quotes a belief that the credentials were stolen. The tags were deleted. [2][4]",
      "s": [
-      2
+      2,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Socket analysis published",
+     "x": "Socket reported that both payloads failed in its dynamic analysis. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Container tags still bad (single source)",
+     "x": "Corgea says container tags 0.18.1, 0.18.2 and 0.18 still resolved to malicious digests around 12:30 UTC. [6]",
+     "s": [
+      6
      ]
     },
     {
      "d": "2026-12-14",
      "t": "Wider reporting",
-     "x": "The Hacker News reported the compromise and named Socket and SafeDep analysis of the payloads. [3]",
+     "x": "The Hacker News reported the compromise and cited Socket and SafeDep analysis of the payloads. [3]",
      "s": [
       3
      ]
@@ -65383,68 +65430,91 @@
      "h": "What happened and why it matters",
      "p": [
       "zotero-mcp-server is a community project that lets AI assistants such as desktop chat clients and code editors read a person's Zotero library through the Model Context Protocol. [2][3]",
-      "On 10 December a malicious version was released through the project's normal pipeline, so it carried a valid publishing record and looked official. [1][2]",
-      "Argos view: this is the second shape of the same risk the site already tracks. A tool that an AI client launches automatically runs with the user's own permissions, so a poisoned release is a poisoned workstation."
+      "On 10 December a malicious version was released through the project's normal pipeline, so it carried a valid publishing record and looked official. [1][2][5]",
+      "SafeDep puts the project at about 42,000 PyPI downloads a month, Endor Labs at about 43,000 in 30 days, and The Hacker News and Socket at over 10,000 a week. None has a count for the bad version. [5][2][3][4]",
+      "Argos view: a tool that an AI client launches automatically runs with the user's own permissions, so a poisoned release is a poisoned workstation. The mitigating fact is Socket's finding that the payloads did not run as designed, which lowers realised harm but not the exposure."
      ]
     },
     {
-     "h": "How the release was pushed",
+     "h": "Background and root cause",
      "p": [
       "Endor Labs reports that the malicious commits were unsigned, skipped the normal pull-request flow and used the maintainer's GitHub identity. [2]",
+      "SafeDep says the tag pointed to two unsigned commits that were not on main, and that PyPI's provenance shows the release came from the project's own workflow. [5]",
       "The release workflow publishes to PyPI through trusted publishing on any tag and has no approval step, so control of the push path was enough; no PyPI token was stolen. [2]",
-      "Endor Labs also notes that both commits carry a committer time earlier than their author time, and treats it as a forensic oddity rather than proof of method. [2]",
-      "StepSecurity lists an AI maintainer agent as a lead but not an established way in. [1]"
+      "SafeDep adds that tests passed because the dropper returns early when run under the test framework. [5]",
+      "The maintainer said the commits and release were pushed from his account without his knowledge and that he believes the credentials were stolen; Socket labels this suspected and not confirmed. [4]",
+      "Endor Labs notes that both commits carry a committer time earlier than their author time and treats it as a forensic oddity, not proof of method. [2]",
+      "StepSecurity lists an AI maintainer agent, which posted comments on the account hours earlier, as a lead only because no injected content was found; Socket found no public evidence linking such an agent or prompt injection to the pushes. [1][4]"
      ]
     },
     {
-     "h": "What the dropper does",
+     "h": "Scope and scale",
      "p": [
-      "A function called before every zotero-mcp command, including serve and version, stages the payload; it is skipped under the project's tests and when the tool's config file is missing, and it runs once per machine. [1]",
-      "On macOS it downloads an archive from the project's GitHub release path, strips the quarantine attribute and launches an app that contacts adoptionsanjose[.]com and pipes the reply into osascript. [1][3]",
-      "On Windows it runs a hidden executable that decodes a payload hidden in a fake font resource, patches WLDP and ETW, and launches an implant that fingerprints the machine; StepSecurity's test ran for about 2.4 seconds on a sandbox-like host with no network traffic. [1][3]",
-      "Socket's analysis, as reported by The Hacker News, adds clipboard substitution, browser-file collection, screenshots and configurable downloads. [3]",
+      "Anyone who ran a zotero-mcp command on 0.18.1 or 0.18.2 after configuring the tool, including through an MCP client that starts it on launch, is in scope on macOS or Windows; Linux has no payload branch. [1][4][6]",
+      "PyPI never carried 0.18.2: the upload was refused. Container images built after 16:49 UTC on 10 December, including latest, main and 0.18 tags, carry the same files; the dropper does not fire inside a Linux container but the payloads are present and fire if copied out. [1][5][6]",
+      "Corgea rates the case critical and lists no CVE; Endor Labs also notes none at the time of writing. CWE-506 and CWE-912 are cited by Corgea. [6][2]"
+     ]
+    },
+    {
+     "h": "Attack chain and what the payloads do",
+     "p": [
+      "Initial access was the maintainer's identity on GitHub (T1078, Argos mapping; method unknown), then a poisoned release through the legitimate workflow (T1195.002). [2][4][5]",
+      "A function called before every zotero-mcp command, including serve and version, stages the payload; it is skipped under tests, when the tool's config file is missing, and when a marker file exists, and Endor Labs and Corgea note that the update command forces a rerun. [1][5][2][6]",
+      "On macOS it downloads an archive from the project's GitHub release path, strips the quarantine attribute (T1553.001) and launches an app that is meant to contact adoptionsanjose[.]com and pipe the reply into osascript (T1059.002). [1][5]",
+      "On Windows it runs a hidden executable that decrypts a payload, patches AMSI, WLDP and ETW (T1562.001), and launches an implant that profiles the machine and exits in sandboxes (T1497); StepSecurity's test ran for about 2.4 seconds on a sandbox-like host with no network traffic. [1][5]",
+      "Socket's static analysis of the final Windows program lists clipboard substitution aimed at cryptocurrency addresses, collection of browser profile files, screenshots and configurable downloads, with command server x132v[.]com. [4][6]",
+      "Socket's dynamic analysis found the Windows loader rejects its own target on x64 Windows 7, 10 and 11 because a section is smaller than it needs and exits with status 1, and that the macOS server names did not resolve, so the AppleScript branch was never reached. Windows 11 on ARM was not confirmed either way. [4]",
       "StepSecurity found no persistence on macOS, so removing the package does not stop a payload that already started. [1]"
      ]
     },
     {
-     "h": "Who is exposed",
+     "h": "Actor and attribution",
      "p": [
-      "Anyone who ran a zotero-mcp command on 0.18.1 or 0.18.2 after configuring the tool, including through an MCP client that starts it on launch. [1][2]",
-      "Container images built after 16:49 UTC on 10 December, including the latest, main and 0.18 tags, carry the same files and were affected. [1][3]",
-      "Download figures are rough: The Hacker News gives over 10,000 a week and Endor Labs about 43,000 in 30 days; neither has a count for the bad version. [2][3]"
+      "No source names an actor or group, and none ties the code to a known family; Windows Defender's detection name for the implant, per StepSecurity, is Trojan:Win32/Phonzy.A!ml. [1][2][4][5][6]",
+      "Argos view: the crypto-address clipboard swap and browser-file theft point to a financially motivated operator, but that rests on Socket's static reading of intended features and not on observed use. Confidence in any attribution is low."
      ]
     },
     {
      "h": "Indicators and hunting",
      "p": [
-      "Check for the marker file ~/.cache/zotero-mcp/.r, a temporary folder named mp, /tmp/.httpcode on macOS, and %TEMP%\\mp\\rich-cf-2.exe on Windows. [1][2]",
-      "Look for network traffic to adoptionsanjose[.]com or its subdomains, and for process chains where an app named MyApp starts osascript. [1]",
-      "Check the installed version without running the tool (pip show or the uv cache), because zotero-mcp version and update both reach the dropper first. [1][2]"
+      "Check for the marker file ~/.cache/zotero-mcp/.r, a temporary folder named mp, /tmp/.httpcode on macOS, and %TEMP%\\mp\\rich-cf-2.exe on Windows. The marker shows the dropper ran, not that a payload succeeded. [1][4][5]",
+      "Look for network traffic to adoptionsanjose[.]com and its asia and usa subdomains, to x132v[.]com, and for process chains where an app named MyApp starts osascript or python starts cmd and curl on Windows. Socket warns against blocking GitHub or Cloudflare in general; match the full GitHub path. [1][4]",
+      "Hashes are in the indicator list below. Check the installed version without running the tool (pip show or the uv cache), because zotero-mcp version and update both reach the dropper first. [1][2][5]"
      ]
     },
     {
      "h": "Remediation, and what it does not cover",
      "p": [
-      "Disable zotero-mcp in every MCP client config, pin 0.18.0, clear the uv and pip caches, and replace any container image with 0.18.0 pinned by digest. [1][2]",
-      "If a marker exists or the payload ran, isolate the machine, keep evidence, rebuild it, and rotate secrets from a clean device: AI provider keys, the Zotero key, browser sessions, SSH keys, cloud and registry tokens. [1][2]",
-      "This does not tell you what the real macOS server sent, because that domain had no DNS records during analysis. [1]",
-      "For maintainers, Endor Labs recommends a protected publishing environment with required reviewers, protected tags, signed commits and no executables in the release repository. [2]"
+      "Disable zotero-mcp in every MCP client config, pin 0.18.0, clear the uv and pip caches, and replace any container image with 0.18.0 pinned by digest. [1][2][5]",
+      "If a marker exists or a payload ran, isolate the machine, keep evidence, rebuild it, and rotate secrets from a clean device: AI provider keys, the Zotero key, browser sessions, SSH keys, cloud and registry tokens. [1][4][5]",
+      "Blocking the domains and removing the package does not tell you what the real macOS server would have sent, because that domain had no DNS records during analysis. [1][4][5]",
+      "Because Socket saw the payloads fail, a machine can show the marker and still be unharmed; Argos's view is that this should lower the urgency of a rebuild only where logs show no connection to either domain and no unexpected child processes, and that is a judgement and not source advice.",
+      "For maintainers, Endor Labs, SafeDep and Socket recommend protected publishing environments with required reviewers, restricted release tags, signed commits and no executables in the release repository. [2][4][5]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "No source describes a victim organisation or a loss. [1][2][3][4][5][6]",
+      "Argos view: for financial-services and critical-infrastructure teams the exposure is developer and analyst laptops that run AI clients with community MCP servers, where the secrets within reach (cloud, registry, AI keys) matter more than the Zotero data. If such a machine ran the tool, treat it under the incident process and consider third-party software-supply-chain obligations under local rules. This is Argos's judgement, not legal advice."
      ]
     },
     {
      "h": "Conflicting accounts and what is not known",
      "p": [
-      "Timing of PyPI's clean-up differs: StepSecurity says PyPI quarantined the project at 20:52 UTC on 10 December and that 0.18.1 was removed by 21:11, while Endor Labs places the maintainer's withdrawal at 03:43 UTC and PyPI quarantine by 09:50 UTC on 11 December. [1][2]",
-      "Not known: how the account was compromised, how many machines installed 0.18.1 or 0.18.2, what AppleScript the live server returned, and what the Windows implant does after fingerprinting. [1][2]",
-      "What would change this assessment: a confirmed entry method, evidence of stolen credentials in use, or a count of affected installs."
+      "Timing of PyPI's clean-up differs: StepSecurity and Corgea say PyPI quarantined the project by 20:52 UTC on 10 December, while Endor Labs places the maintainer's withdrawal at 03:43 UTC and PyPI quarantine by 09:50 UTC on 11 December. [1][6][2]",
+      "The sources differ on outcome: StepSecurity and SafeDep describe what the payloads are built to do, while Socket's dynamic analysis says both failed to execute as intended in its environment. These can both be true because of environment and target differences. [1][5][4]",
+      "Download figures differ by period (weekly and monthly) and none counts installs of the bad version. [2][3][4][5]",
+      "Not known: how the account was compromised, how many machines installed 0.18.1, what AppleScript the live macOS server returned, whether Windows ARM hosts run the implant, and what the Windows implant does after fingerprinting. [1][2][4][5]",
+      "What would change this assessment: a confirmed entry method, evidence of stolen credentials in use, a working macOS command server, or a count of affected installs."
      ]
     },
     {
      "h": "Argos assessment",
      "p": [
-      "Severity High, status Developing: a working dropper in a tool that AI clients start automatically, with remote command execution on macOS; not Critical because the exposure window and install count look limited and the vendor and analysts removed it within a day. [1][2]",
-      "Confidence: high that the release was malicious and how the dropper is triggered, since StepSecurity and Endor Labs agree; low on scale and on what followed the first stage. [1][2]",
-      "Outlook, next 7 to 30 days: Argos expects more attacks on MCP servers and AI-client plugins, because they run with user rights and are installed by hand without review. This is Argos's judgement, not a finding of the sources."
+      "Severity High, status Developing: a working release-pipeline compromise in a tool that AI clients start automatically, with intended remote command execution on macOS; not Critical because the exposure window was short, Socket saw both payloads fail, and there is no reported victim. [1][2][4][5]",
+      "Confidence: high that the release was malicious and how the dropper is triggered, since StepSecurity, Endor Labs, SafeDep and Socket agree; low on scale, actor and what followed the first stage. [1][2][4][5]",
+      "Outlook, next 7 to 30 days: Argos expects more attacks on MCP servers and AI-client plugins, because they run with user rights and are installed by hand without review; also watch for the same domains in other packages. This is Argos's judgement, not a finding of the sources."
      ]
     }
    ],
@@ -65464,14 +65534,16 @@
     },
     {
      "priority": "P1",
-     "a": "Hunt for the marker files, the mp folder and traffic to the listed domain",
+     "a": "Hunt for the marker files, the mp folder and traffic to adoptionsanjose[.]com (and subdomains) and x132v[.]com",
      "owner": "SOC lead",
      "when": "within 24 h",
      "invest": "hours",
      "risk": "Machines that already ran the dropper",
      "metric": "Zero unexplained hits or each hit triaged",
      "src": [
-      1
+      1,
+      4,
+      5
      ]
     },
     {
@@ -65505,17 +65577,72 @@
     {
      "type": "domain",
      "value": "adoptionsanjose[.]com",
-     "confidence": "macOS payload server; named by two sources",
-     "source": "StepSecurity; The Hacker News"
+     "confidence": "macOS payload server; named by four sources",
+     "source": "StepSecurity; Socket; SafeDep; Corgea"
+    },
+    {
+     "type": "domain",
+     "value": "asia.adoptionsanjose[.]com",
+     "confidence": "macOS regional name; StepSecurity, Socket",
+     "source": "StepSecurity; Socket"
+    },
+    {
+     "type": "domain",
+     "value": "usa.adoptionsanjose[.]com",
+     "confidence": "macOS regional name; StepSecurity, Socket",
+     "source": "StepSecurity; Socket"
+    },
+    {
+     "type": "domain",
+     "value": "x132v[.]com",
+     "confidence": "Windows implant command server per Socket's static analysis; single publisher plus Corgea relay",
+     "source": "Socket; Corgea"
+    },
+    {
+     "type": "sha256",
+     "value": "52579605c381d1b9495d09883ff49f566dcc24a7fd07c5d9bd04c6ea54f5fc3f",
+     "confidence": "0.18.1 wheel",
+     "source": "StepSecurity"
+    },
+    {
+     "type": "sha256",
+     "value": "c30db997a89d9f87e3e1ff4ee0f4cc94deb5d07147e612e60871a9406a1d89ca",
+     "confidence": "0.18.1 sdist; named by StepSecurity and Socket",
+     "source": "StepSecurity; Socket"
+    },
+    {
+     "type": "sha256",
+     "value": "8eb4b930c8cb3a06aab35e480da59cfd60299c6256c6aeebbf8bdfc46da0ae00",
+     "confidence": "rich-cf-2.exe; named by StepSecurity and Socket",
+     "source": "StepSecurity; Socket"
+    },
+    {
+     "type": "sha256",
+     "value": "28ad6d142b864e819c0081d17d34c98365884389526dcbdfc26b128a66aeebb7",
+     "confidence": "rich-cf-2-mac.zip; named by StepSecurity and Socket",
+     "source": "StepSecurity; Socket"
+    },
+    {
+     "type": "sha256",
+     "value": "2d6a46aa4eb0dd75c1632233c8eed50fd4c0a6c73919d99a188b9fb99af901f7",
+     "confidence": "MyApp macOS binary; named by StepSecurity and Socket",
+     "source": "StepSecurity; Socket"
+    },
+    {
+     "type": "sha256",
+     "value": "2fa5f2d961d8b3cf0e6a8342f28af285678ff92e32fb0260aa7a93b585c1a7d1",
+     "confidence": "final Windows implant; named by StepSecurity and Socket",
+     "source": "StepSecurity; Socket"
     }
    ],
    "detections": [],
    "families": [],
    "assets": "macOS and Windows machines that run MCP clients (desktop chat apps, code editors); build systems that pull container images tagged latest.",
    "gaps": [
-    "File hashes and the full command-and-control request details were not copied; open the StepSecurity post for them. [1]",
-    "Socket's and SafeDep's own reports were not opened; their findings appear only as relayed by The Hacker News. [3]",
-    "No CVE was assigned at the time of writing. [2]"
+    "Docker image digests, the remaining payload hashes, the HTTP header value and run identifiers are on the StepSecurity and SafeDep pages and were not all copied here. [1][5]",
+    "The GitHub advisory GHSA-997x-r2vh-w8r5 and the MCP Registry deletion are known only through Corgea; neither primary page was opened. [6]",
+    "Corgea sells security tooling; Socket, SafeDep, StepSecurity and Endor Labs are vendors, so no source here is a neutral third party. [1][2][4][5][6]",
+    "No CVE was assigned at the time of writing. [2][6]"
    ],
    "sources": [
     {
@@ -65541,6 +65668,30 @@
      "date": "14 Dec 2026",
      "url": "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html",
      "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "Zotero MCP Server Compromise Delivers Malfunctioning Windows and macOS Malware",
+     "pub": "Socket",
+     "date": "11 Dec 2026",
+     "url": "https://socket.dev/blog/zotero-mcp-compromise",
+     "type": "Original research"
+    },
+    {
+     "n": 5,
+     "title": "zotero-mcp-server Compromised: Malicious 0.18.1 on PyPI and Docker Images",
+     "pub": "SafeDep",
+     "date": "10 Dec 2026",
+     "url": "https://safedep.io/blog/zotero-mcp-server-pypi-compromise",
+     "type": "Original research"
+    },
+    {
+     "n": 6,
+     "title": "zotero mcp server pypi docker compromise december 2026",
+     "pub": "Corgea",
+     "date": "11 Dec 2026, updated 12 Dec 2026",
+     "url": "https://corgea.com/research/zotero-mcp-server-pypi-docker-compromise-december-2026",
+     "type": "Vendor analysis"
     }
    ]
   },
@@ -65553,11 +65704,12 @@
    "started": "2026-11-19",
    "updated": "2026-12-15",
    "takeaways": [
-    "Mailbird says some Windows x64 downloads and in-app updates of Mailbird Next 4.38.2 were modified to carry malware; Mac and mobile users were not affected. [1][2]",
-    "The genuine and altered packages share the version number, so seeing 4.38.2 does not show whether a machine is infected. [1][2]",
-    "The vendor calls the malware broad access that was not aimed at email data, and says it cannot confirm whether anyone used that access. [1][2]",
-    "Mailbird gives no count of affected users and no date for when the altered files first appeared, and The Hacker News says it does not explain how they were tampered with. [1][2]",
-    "Version 4.39.1 or later detects and removes the identified malware, but a quiet result does not rule out other changes. [1][2]"
+    "Mailbird's own notice says only Windows x64 packages labelled 4.38.2, whether downloaded directly or delivered as an in-app update, were modified; Mac and mobile were not affected. [3][2]",
+    "Genuine and modified packages share the version number, so running 4.38.2 does not by itself show infection. [3][1]",
+    "The vendor describes broad-access malware that gave a potential attacker a way in and was not aimed at Mailbird data; it cannot say whether the access was used on any machine. [3][2]",
+    "The vendor publishes one SHA-256 (for the tampered installer only) and two domains, one of them confirmed as primary and one embedded but of unconfirmed use. [3][1]",
+    "Not known from any source: how the files were modified, when that began, how many people were reached, and whether any data was taken. [3][2][1]",
+    "Version 4.39.1 (released 13 Dec) detects and removes the malware components it identified, but the vendor says a quiet result does not rule out other changes. [3][4]"
    ],
    "frameworks": [
     {
@@ -65575,27 +65727,54 @@
    ],
    "timeline": [
     {
+     "d": "2026-10-05",
+     "t": "Mailbird Next launched",
+     "x": "The company's press release says Mailbird Next launched for Windows and Mac as a free download, built on a single codebase, and claims more than 3.3 million registered users (company claim, not independently checked). [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2026-11-17",
+     "t": "Version 4.38.1 released",
+     "x": "Release notes list security hardening (scripts blocked in email, TLS 1.2 or later required, extra sign-in protection); nothing about this incident. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
      "d": "2026-11-19",
      "t": "Version 4.38.2 released",
-     "x": "The Hacker News gives this as the release date of the affected 64-bit Windows build. [1]",
+     "x": "The release notes list a bug-fix build with no security notes. The Hacker News gives this as the release date of the affected 64-bit Windows build. [4][1]",
      "s": [
+      4,
       1
      ]
     },
     {
-     "d": "2026-12-13",
-     "t": "Vendor notice updated",
-     "x": "Mailbird's security notice was updated and disclosed over the weekend, with the removal of the affected downloads. [1][2]",
+     "d": "2026-12-09",
+     "t": "Version 4.39.0 released",
+     "x": "Release notes list new features (Microsoft 365 via Graph and others), no security notes. [4]",
      "s": [
-      1,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-13",
+     "t": "Version 4.39.1 released; notice updated",
+     "x": "The release notes describe 4.39.1 only as an important security update. Gridinsoft says the security notice was updated on 13 Dec. [4][2]",
+     "s": [
+      4,
       2
      ]
     },
     {
      "d": "2026-12-14",
-     "t": "Wider reporting",
-     "x": "The Hacker News published the incident. [1]",
+     "t": "Vendor notice timestamp and wider reporting",
+     "x": "The vendor notice page shows an update stamp of 14 Dec 00:08 with no time zone, so it may be the same update Gridinsoft dates to 13 Dec. The Hacker News published the same day. [3][2][1]",
      "s": [
+      3,
+      2,
       1
      ]
     },
@@ -65612,43 +65791,93 @@
     {
      "h": "What happened and why it matters",
      "p": [
-      "Mailbird Next is a Windows email client. The company says some of its 64-bit Windows downloads and in-app updates for version 4.38.2 carried malware. [1][2]",
-      "Two delivery routes were affected, an installer from the website and an update pushed inside the app, so people who never visited the site could still be hit. [2]",
-      "Argos view: an email client holds sign-in sessions and mail for many accounts, which makes a quiet foothold there more valuable than the vendor's wording suggests."
+      "Mailbird Next is a Windows and Mac email client that the company says launched on 5 October 2026 as a rebuild of its older product. [5]",
+      "The vendor says a limited number of Windows users on version 4.38.2 were affected after the Windows x64 installation and update packages with that version label were modified. [3]",
+      "Two delivery routes were affected, direct downloads and in-app updates, so people who never visited the website could still receive a modified package. [3][2]",
+      "The modified and genuine packages carry the same version number, so the version alone cannot tell an owner which one they have. [3][1]",
+      "Argos view: an email client holds sign-in sessions and mail for many accounts, so a foothold on the machine running it is worth more than the vendor's wording that the malware was not aimed at email data suggests. This is Argos's judgement, not a finding of any source."
      ]
     },
     {
-     "h": "What the vendor says",
+     "h": "Background and mechanism, as far as sources go",
      "p": [
-      "A limited number of users are said to be affected, and everyone potentially affected was notified, with no count given. [1][2]",
-      "The malware gave a potential attacker access to the computer and was not specifically after Mailbird data; the company cannot confirm that the access was used. [1]",
-      "Mailbird says it removed the downloads, asked Cloudflare and DNS providers to block the malware, reverse-engineered it and added security measures. [1]",
-      "Version 4.39.1 or later detects and removes what it finds and shows an in-app alert; no alert does not rule out other changes. [1]"
+      "The vendor's notice says the malware was broad-access malware: it gave a potential attacker a way to gain access, and did not by itself collect information on installation. [3]",
+      "The notice says the company reverse-engineered the malware and investigated the root cause, but publishes no root-cause details or technical analysis. [3]",
+      "The Hacker News states that the notice does not say how the tampering got into the downloads and updates, or when it began or was discovered. [1]",
+      "The company's press release does not describe how updates are delivered. [5] The release notes show that the previous build, 4.38.1, added hardening against script execution in email, a TLS 1.2 minimum and extra sign-in protection, and that 4.38.2 has no security entries; neither entry mentions this incident. [4]",
+      "Argos view: because the genuine and tampered files share a version and the in-app update was affected too, the problem sits in whatever produced or distributed the Windows x64 package, not in the application code the release notes describe. No source confirms this; it is an inference."
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "The vendor says a limited number of users were affected and that everyone it identified as potentially affected has been informed, but gives no count. [3][1]",
+      "Only Windows x64 packages labelled 4.38.2 were modified; Mac and mobile users were not affected. [3][2]",
+      "Context only: the company's own press release claims more than 3.3 million registered users and a team of 15. That is a launch claim and says nothing about how many installed 4.38.2. [5]",
+      "The Hacker News says the notice does not address whether the older Mailbird client is affected. [1]"
+     ]
+    },
+    {
+     "h": "Attack chain, with ATT&CK mapping",
+     "p": [
+      "Only the delivery stage is documented. Modified packages were distributed through the official download locations and the in-app update channel (T1195.002 Compromise Software Supply Chain; T1554 Compromise Host Software Binary, both Argos mappings). [3][2]",
+      "Execution and persistence are not described by any source. The vendor says the malware opened a way for a potential attacker, and that the access may not have been used. [3]",
+      "The vendor lists two network indicators: bleakmidnight[.]com as the primary malware domain and addwfdf[.]jkiuy[.]shop as embedded in the malware with unconfirmed use. Their roles (for example command and control) are not stated. [3][1]",
+      "Argos view: ATT&CK techniques for command and control, credential access or collection cannot be mapped from these sources without guessing, so none are asserted."
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "No source attributes the activity to a named actor, group or motive. [3][2][1]",
+      "Argos view: nothing here supports a view on whether this was targeted or opportunistic; the vendor's wording (broad access, not aimed at Mailbird data) leans to the latter but is a vendor characterisation without published evidence. [3]"
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "Tampered Windows x64 installer SHA-256: 67d9798210bc4cd697856a794d58589d9a2209254bf036e773c282ab328ce91a. No file name is given and no hash is given for the modified in-app update package. [3][1]",
+      "Domains: bleakmidnight[.]com (block for all applications, not just browsers) and addwfdf[.]jkiuy[.]shop (embedded, use unconfirmed, monitor only). [3][1]",
+      "The vendor advises searching endpoint, DNS and proxy logs for the domains; in Microsoft Defender for Endpoint, blocking a domain for non-browser applications needs Network Protection in block mode. [3]",
+      "A log match is a reason to investigate and not proof of data access; no match does not prove a clean machine, especially if logs are incomplete. [3]",
+      "A hash mismatch on a saved download does not clear a machine that took the in-app update earlier. [2]"
      ]
     },
     {
      "h": "Remediation, and what it does not cover",
      "p": [
-      "Update to 4.39.1 or later, scan with current definitions, and do not reuse 4.38.2 or old installers. [1]",
-      "If malware is found, change passwords from a different trusted device, revoke sessions and app passwords, enable multi-factor sign-in, and consider reinstalling Windows from trusted media. [1][2]",
-      "On a work PC, disconnect it and contact IT before cleaning. [2]",
-      "A hash match identifies one saved file; a miss does not clear a machine that took the in-app update. [2]"
+      "Update to 4.39.1 or later and watch for the in-app alert; the release does the detection and removal of the identified components. [3][4]",
+      "Update antivirus, run a full scan, and do not disable protection or bypass Windows warnings. [3]",
+      "From a separate trusted device, change passwords for email and other sensitive accounts, revoke sessions and app passwords, review account activity and connected apps, and enable multi-factor sign-in. [3]",
+      "If a computer was affected, the vendor suggests a clean Windows reinstall from trusted media, coordinated with IT or security staff, after preserving alerts and logs. [3][2]",
+      "Do not reinstall 4.38.2 or reuse old installers. [3]",
+      "What the fix does not cover: the vendor says targeted removal cannot rule out every additional change the malware may have made, and that no alert does not rule out other changes. [3][1]",
+      "On a work PC with a detection, disconnect it from the network and contact IT before cleanup. [2]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "No source discusses regulatory notification or any customer impact. [3][2][1]",
+      "Argos view: for a bank, insurer or critical-infrastructure operator, the question is whether any staff or contractors run Mailbird Next on managed or personal Windows machines that touch work mailboxes. If so, treat a 4.38.2 install as a possible endpoint compromise under the incident process, and consider whether a mailbox compromise would trigger notification duties under local rules. This is Argos's judgement, not legal advice."
      ]
     },
     {
      "h": "Conflicting accounts and what is not known",
      "p": [
-      "The two sources agree on the version, the platforms and the fix. Neither says how the files were tampered with, when that began or how many people were reached. [1][2]",
-      "The vendor's description of what the malware does is general; no independent analysis was found. [1][2]",
-      "What would change this assessment: an independent teardown, a count of affected installs, or reports of account takeovers traced to this build."
+      "The three sources agree on the version, platforms, fix and indicators; The Hacker News and Gridinsoft both rest on the vendor notice and are not independent of it. [3][2][1]",
+      "A small date difference exists: Gridinsoft says the notice was updated on 13 December, while the notice page itself shows 14 December 00:08 with no time zone. The notice page does not state an original publication date. [2][3]",
+      "Gridinsoft says the notice contains a hash without printing it; The Hacker News and the notice give the same single hash for the installer, and none for the update package. [2][1][3]",
+      "Not known: how the packages were modified, when the first modified file appeared, how many installs received it, whether the access was used, whether the secondary domain was contacted, and whether the older Mailbird client is affected. [3][1]",
+      "What would change this assessment: an independent malware analysis, a count of affected installs, a statement of the root cause, or reports of account takeovers traced to this build."
      ]
     },
     {
      "h": "Argos assessment",
      "p": [
-      "Severity Medium, status Developing: confirmed malicious packages through official channels, but a limited reported scope and no evidence yet of use of the access. [1][2]",
-      "Confidence: medium that the incident is as the vendor describes, because both sources rest on its notice; low on scale and objectives. [1][2]",
-      "Outlook, next 7 to 30 days: expect an analysis from an independent lab and a better count; until then treat any 4.38.2 install on Windows as suspect. This is Argos's judgement."
+      "Severity Medium, status Developing: confirmed malicious packages through official channels, but a limited reported scope and no evidence yet of use of the access. [3][2]",
+      "Confidence: medium that the incident is as the vendor describes, because the primary source is the vendor itself and the two other sources repeat it; low on scale, cause and objectives. [3][2][1]",
+      "Outlook, next 7 to 30 days: expect either an independent analysis or a more detailed root-cause statement; until then treat any Windows x64 4.38.2 installation as suspect and hunt for the two domains. This is Argos's judgement."
      ]
     }
    ],
@@ -65662,19 +65891,32 @@
      "risk": "Possible foothold on user machines",
      "metric": "No 4.38.2 installs remain",
      "src": [
-      1
+      3,
+      4
      ]
     },
     {
      "priority": "P1",
-     "a": "On a machine that shows the in-app alert, isolate it and rotate credentials from a clean device",
+     "a": "Search DNS, proxy and endpoint logs for bleakmidnight[.]com and addwfdf[.]jkiuy[.]shop; block both for all applications",
+     "owner": "SOC lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Machines already talking to the malware's infrastructure",
+     "metric": "Search done, block in place, any match triaged",
+     "src": [
+      3
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "On a machine that shows the in-app alert or a log match, isolate it, preserve logs and rotate credentials from a clean device",
      "owner": "Incident response lead",
      "when": "on detection",
      "invest": "hours per host",
      "risk": "Account and mail access",
      "metric": "No sign-ins from old sessions",
      "src": [
-      1,
+      3,
       2
      ]
     },
@@ -65687,18 +65929,39 @@
      "risk": "Persistence in mailboxes",
      "metric": "No unexplained rules or app passwords",
      "src": [
+      3,
       2
      ]
     }
    ],
-   "iocs": [],
+   "iocs": [
+    {
+     "type": "domain",
+     "value": "bleakmidnight[.]com",
+     "confidence": "vendor-stated primary malware domain",
+     "source": "Mailbird security notice [3]; The Hacker News [1]"
+    },
+    {
+     "type": "domain",
+     "value": "addwfdf[.]jkiuy[.]shop",
+     "confidence": "vendor-stated: embedded in malware, use unconfirmed",
+     "source": "Mailbird security notice [3]; The Hacker News [1]"
+    },
+    {
+     "type": "sha256",
+     "value": "67d9798210bc4cd697856a794d58589d9a2209254bf036e773c282ab328ce91a",
+     "confidence": "vendor-stated: tampered Windows x64 installer",
+     "source": "Mailbird security notice [3]; The Hacker News [1]"
+    }
+   ],
    "detections": [],
    "families": [],
-   "assets": "Windows PCs running Mailbird Next 4.38.2, including those updated from inside the app.",
+   "assets": "Windows PCs running Mailbird Next 4.38.2, including those updated from inside the app; mailboxes and accounts used on them.",
    "gaps": [
-    "The vendor's security notice was not opened directly; its content is taken from The Hacker News and Gridinsoft. [1][2]",
-    "The installer hash and the domains listed by The Hacker News were not copied; take them from the notice. [1]",
-    "Gridinsoft sells anti-malware software and promotes it in its guidance. [2]"
+    "How the packages were modified, when it began and how many installs received them are not published. [3][1]",
+    "No hash is published for the modified in-app update package, so a hash check cannot clear an updated machine. [3][1]",
+    "The Hacker News and Gridinsoft both rest on the vendor notice; no independent analysis was found. Gridinsoft sells anti-malware software and promotes it. [1][2]",
+    "The notice page shows 14 Dec 00:08 without a time zone; the dates in this story follow the sources as stated. [3][2]"
    ],
    "sources": [
     {
@@ -65716,6 +65979,30 @@
      "date": "13 Dec 2026, updated 15 Dec 2026",
      "url": "https://blog.gridinsoft.com/mailbird-next-installer-malware/",
      "type": "Vendor analysis"
+    },
+    {
+     "n": 3,
+     "title": "Security notice: Mailbird Next for Windows 4.38.2",
+     "pub": "Mailbird (vendor support site)",
+     "date": "14 Dec 2026 (page shows 'Updated', no time zone)",
+     "url": "https://nextsupport.getmailbird.com/hc/en-us/articles/45749954894359-Security-notice-Mailbird-Next-for-Windows-4-38-2",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 4,
+     "title": "Mailbird Next Release Notes",
+     "pub": "Mailbird",
+     "date": "read 15 Dec 2026",
+     "url": "https://www.getmailbird.com/mailbird-next-release-notes/",
+     "type": "Vendor"
+    },
+    {
+     "n": 5,
+     "title": "Mailbird Launches Mailbird Next (press release)",
+     "pub": "Mailbird, Inc.",
+     "date": "5 Oct 2026",
+     "url": "https://www.getmailbird.com/assets/press/mailbird-next-press-release.pdf",
+     "type": "Vendor"
     }
    ]
   }

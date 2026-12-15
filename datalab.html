@@ -58,7 +58,7 @@ section[hidden],#empty[hidden]{display:none}
 </div>
 <details class="sx-fold" id="s-all"><summary><h2 class="sec">All signals</h2></summary>
 <div class="card" style="padding:10px 16px">
-<div class="ctl"><input id="tq" type="search" placeholder="Filter table"><select id="td"><option value="">All sources</option><option value="kev">CISA KEV</option><option value="rw">Ransomware</option><option value="gdelt">GDELT</option></select><label class="chk"><input type="checkbox" id="tsig" checked> Significant only</label></div>
+<div class="ctl"><input id="tq" type="search" placeholder="Filter table"><select id="td"><option value="">All sources</option><option value="kev">CISA KEV</option><option value="rw">Ransomware</option><option value="gdelt">GDELT</option><option value="news">News volume</option></select><label class="chk"><input type="checkbox" id="tsig" checked> Significant only</label></div>
 <div style="overflow:auto;max-height:560px"><table id="tab"><thead><tr><th>Series</th><th>Recent</th><th>Expected</th><th>Change</th><th>q (level)</th><th>Trend</th><th>Next 7d</th><th>Last 45d</th></tr></thead><tbody></tbody></table></div>
 </div>
 </details>
@@ -123,5 +123,5 @@ $("tab").tBodies[0].innerHTML=ids.slice(0,150).map(function(i){var r=D.res[i],s=
 document.querySelectorAll("#tab tbody tr[data-id]").forEach(function(tr){tr.onclick=function(){pick(tr.dataset.id);$("plot").scrollIntoView({behavior:"smooth",block:"center"})}})}
 })();
 </script>
-<script src="datalab_search.js?v=lab1"></script><script src="datalab_graphology.js?v=gx1"></script><script src="datalab_labels.js?v=lb5"></script><script src="datalab_plus.js"></script><script src="datalab_3d.js"></script>
+<script src="datalab_search.js?v=lab1"></script><script src="datalab_graphology.js?v=gx1"></script><script src="datalab_labels.js?v=lb5"></script><script src="datalab_live.js?v=lv2"></script><script src="datalab_plus.js"></script><script src="datalab_3d.js"></script>
 </body></html>
