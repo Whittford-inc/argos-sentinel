@@ -36,3 +36,18 @@ Data added this pass: Cloudflare Radar (radar.json, CC BY-NC 4.0), AlienVault OT
 - Radar vs ransomware claims: no story. Radar holds one normalized global 28-day series plus a single-day country share snapshot; no country-level time series to join. Not enough to test.
 - Format change: stories can now carry a `narrative` block (dek, short sections, pull line) shown first, with the old technical record collapsed. Applied to the Zimbra story after user feedback that the old layout was hard to read and had no pattern. Other long stories still use the old layout.
 - Hourly job: the 23:10 run was still on the markets step; new fetchers have only run via the manual launcher.
+
+## Scheduled run, 2026-12-15
+
+Instruments: coverage MINIMAL (KEV and EPSS stale since 2026-12-11; curated news and legal stale; MOEX and SSE exchange lists fail; Africa and Latin America 2 items each in 72 h). Selftest 12 ok, 3 warn (stock-list sources, last update steps `labelingest` and `attacklinks` failed, 3 Llama/curated country-tag mismatches). Because KEV is stale, December KEV counts (16 adds) are incomplete.
+
+Review check: no row has a review date on or before 2026-12-15 (earliest is 2026-12-24), so no Result was set. Early look: KEV adds 43 (Sep), 36 (Oct), 44 (Nov) are above the "near 25" trigger and three-day share is 71-85% since June, so the patch-clock story has not faded so far. No story trigger fired.
+
+| Candidate | Pattern | Kill tests | Score | Outcome |
+|---|---|---|---|---|
+| 2027 Dataleaks claims (`rw:g:2027 Dataleaks`) | New entrant | No claims before 2026-11-06, then 45 claims by 2026-12-13 in batches of 8, 10, 7 and 15 (none of 20 or more, so not a formal batch). One source type (leak-site claims, unverified); no opened second publisher; group not linked to a CVE, victim or indicator | about 5 | Dropped. Watch trigger: still posting 15 or more claims a week on 2026-12-29 |
+| BrainCipher and Orova | New entrant or spike | Both sit on one or two days (19 and 11 for BrainCipher; 9 and 6 for Orova), so batches | about 3 | Dropped |
+| Switzerland claims (`rw:country:CH`) | Concentration | 23 in 7 days against 4.5 expected, but 10 on one day and `ven0m` holds 59% of 30-day CH claims | about 4 | Dropped as batch driven |
+| UK ransomware | Concentration | Already covered by `ransomware-uk-retail-n0n-2026-12` (GB 86 claims in 30 days, N0n 73%). Not rerun | not rerun | Review stays 2026-12-24 |
+
+Result: no new trend met 9 points, no story added, `stories.json` unchanged, no draft saved.

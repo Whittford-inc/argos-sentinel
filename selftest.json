@@ -1,5 +1,5 @@
 {
- "at": "2026-12-14T12:51:47+00:00",
+ "at": "2026-12-15T13:54:14+00:00",
  "checks": [
   {
    "id": "json",
@@ -17,7 +17,7 @@
    "id": "news_ids",
    "label": "News row ids are unique",
    "status": "ok",
-   "detail": "26381 rows"
+   "detail": "26294 rows"
   },
   {
    "id": "news_shape",
@@ -29,31 +29,31 @@
    "id": "news_age",
    "label": "News hub rebuilt recently",
    "status": "ok",
-   "detail": "built 2026-12-14"
+   "detail": "built 2026-12-15"
   },
   {
    "id": "markets",
    "label": "Markets series fresh",
    "status": "ok",
-   "detail": "37 series, 0 hours old"
+   "detail": "37 series, 7 hours old"
   },
   {
    "id": "symbols",
    "label": "Stock listings well formed",
    "status": "ok",
-   "detail": "20995 rows, 0 malformed"
+   "detail": "20979 rows, 0 malformed"
   },
   {
    "id": "symbols_src",
    "label": "All stock-list sources refreshed",
    "status": "warn",
-   "detail": "failed, showing earlier copy: moex, sse, moexwd"
+   "detail": "failed, showing earlier copy: moex, sse"
   },
   {
    "id": "pulse",
    "label": "Pulse summary small, fresh, every headline linked",
    "status": "ok",
-   "detail": "106 KB, 0 hours old, 6 headlines, 0 without a link, stale: rss: Sophos News; rss: Trend Micro Research; rss: GitHub security advisories; rss: ACSC advisories (Australia)"
+   "detail": "106 KB, 0 hours old, 6 headlines, 0 without a link, stale: CISA KEV; Earthquakes; Threat feeds; Security news"
   },
   {
    "id": "links",
@@ -64,14 +64,14 @@
   {
    "id": "steps",
    "label": "Last update: every step succeeded",
-   "status": "ok",
-   "detail": "all steps ok"
+   "status": "warn",
+   "detail": "failed: labelingest, attacklinks"
   },
   {
    "id": "llm",
    "label": "Local Llama tagging has run",
    "status": "ok",
-   "detail": "971 headlines tagged by llama3.1:8b"
+   "detail": "1054 headlines tagged by llama3.1:8b"
   },
   {
    "id": "llm_review",
@@ -83,18 +83,18 @@
    "id": "events",
    "label": "All-country relations data is fresh and sane",
    "status": "ok",
-   "detail": "1934 pairs, newest day 2026-12-13 (1 days old)"
+   "detail": "1934 pairs, newest day 2026-12-13 (2 days old)"
   },
   {
    "id": "cities",
    "label": "City-tagged news exists",
    "status": "ok",
-   "detail": "4287 stories placed in cities across 157 countries (as of 2026-12-14)"
+   "detail": "4050 stories placed in cities across 157 countries (as of 2026-12-15)"
   }
  ],
  "summary": {
-  "ok": 13,
-  "warn": 2,
+  "ok": 12,
+  "warn": 3,
   "fail": 0
  }
 }
