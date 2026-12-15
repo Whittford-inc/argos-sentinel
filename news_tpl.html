@@ -16,7 +16,7 @@
 <div id="out"></div><p class="m" id="more"></p>
 <p class="m" style="margin-top:18px">Geography: conflict items use the country of the reported location; legal items use the regulator's jurisdiction; cyber vulnerabilities and threat actors have no single location, so they sit under Global. Trade rows with a 2022 date are reference data. The coloured dot is an importance level (red, amber, yellow, green; purple is law and regulation) from a rule-based 0 to 100 score, a triage aid and not a verified rating. Every item carries a short summary. Conflict items are auto-classified alerts and are not verified.</p>
 </main>
-<script src="argos.js"></script><script src="datalab_live.js?v=lv2"></script>
+<script src="argos.js"></script><script>window.ARGOS_LIVE_NOPANEL=1</script><script src="datalab_live.js?v=lv3"></script>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let D,cat="All",lv="All",view=location.hash==="#data"?"d":"f",shown=40;const prm=new URLSearchParams(location.search);
@@ -38,9 +38,20 @@ function initRewind(){fetch("history.json").then(r=>r.ok?r.json():null).then(h=>
  }).catch(()=>{});
  fetch("/api/refresh",{headers:{"X-Argos":"1"}}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;$("rw").hidden=false;$("rf").hidden=false;const rf=$("rf");rf.onclick=()=>{rf.disabled=true;rf.textContent="Refreshing…";fetch("/api/refresh",{method:"POST",headers:{"X-Argos":"1","Content-Type":"application/json"},body:"{}"}).then(r=>r.json()).then(poll)};
   const poll=()=>fetch("/api/refresh",{headers:{"X-Argos":"1"}}).then(r=>r.json()).then(j=>{if(j.running){setTimeout(poll,4000)}else{rf.textContent=j.ok===false?"Refresh failed":"Updated. Reloading…";if(j.ok!==false)setTimeout(()=>location.reload(),800);else rf.disabled=false}});if(j.running){rf.disabled=true;rf.textContent="Refreshing…";poll()}}).catch(()=>{})}
+let LB=0,LBN=0;
+const TONEW={"-1":"negative","0":"neutral","1":"positive"};
+function mergeLabeled(h){if(!window.ArgosLive||!D)return;const b=$("lbm");if(b){b.disabled=true;b.textContent="Loading labeled articles…"}
+ ArgosLive.fetchRows(h).then(rows=>{D.rows=D.rows.filter(r=>r[1]!=="Labeled");
+  rows.forEach(r=>{const sm=[r.top&&("Topic: "+r.top.replace(/_/g," ")+(r.sub?" ("+r.sub+")":"")),isNaN(r.tone)?"":"tone "+(TONEW[r.tone]||r.tone),r.rel&&("relation: "+r.rel.replace(/_/g," ")),r.conf&&("confidence "+r.conf),r.ent&&("entities: "+r.ent),r.dom].filter(Boolean).join(" · ");
+   D.rows.push([r.d.slice(0,10),"Labeled",r.reg||"Global / unassigned",r.cn||r.cc,r.t||r.u,sm+". Machine labels, may be wrong. News metadata from GDELT.",r.u,"lb"+r.u.length+r.u.slice(-12),[],null,"G"])});
+  D.rows.sort((a,b)=>b[0]<a[0]?-1:b[0]>a[0]?1:0);if(!D.cats.includes("Labeled"))D.cats.push("Labeled");LB=rows.length;LBN=h;
+  const regs=[...new Set(D.rows.map(r=>r[2]))].sort(),cur=$("rg").value;$("rg").innerHTML='<option value="">All regions</option>'+regs.map(r=>`<option>${esc(r)}</option>`).join("");$("rg").value=cur;
+  $("sub").textContent=D.rows.length.toLocaleString()+" records ("+LB.toLocaleString()+" labeled, last "+h+" h) · built "+D.built;
+  if(h<24)$("sub").insertAdjacentHTML("beforeend",' <button id="lbm">Load 24 h of labeled articles</button>');shown=40;draw()}).catch(e=>{$("sub").textContent+=" · labeled articles unavailable: "+e.message})}
+document.addEventListener("click",e=>{if(e.target&&e.target.id==="lbm")mergeLabeled(24)});
 fetch("news_data.json").then(r=>r.json()).then(j=>{D=j;window.ATK=j.attack||{};setTimeout(initRewind,0);if(prm.get("cat")&&j.cats.includes(prm.get("cat")))cat=prm.get("cat");
 const regs=[...new Set(j.rows.map(r=>r[2]))].sort();$("rg").innerHTML='<option value="">All regions</option>'+regs.map(r=>`<option>${esc(r)}</option>`).join("");
-$("sub").textContent=j.rows.length.toLocaleString()+" records · built "+j.built;draw()}).catch(e=>{$("sub").textContent="Could not load data: "+e.message});
+$("sub").textContent=j.rows.length.toLocaleString()+" records · built "+j.built;draw();setTimeout(()=>mergeLabeled(6),0)}).catch(e=>{$("sub").textContent="Could not load data: "+e.message});
 const LVN={R:"Red",A:"Amber",Y:"Yellow",G:"Green",P:"Purple (law)"},lvOf=r=>r[10]||"G",scOf=r=>r[9]==null?10:r[9];
 const flt=()=>{const g=$("rg").value,q=$("q").value.trim().toLowerCase();const o=D.rows.filter(r=>(cat==="All"||r[1]===cat)&&(lv==="All"||lvOf(r)===lv)&&(!g||r[2]===g)&&(!q||(r[4]+" "+r[5]+" "+r[3]+" "+r[2]+" "+(r[8]||[]).map(i=>i+" "+((D.attack||{})[i]||"")).join(" ")).toLowerCase().includes(q)));if($("so").value==="s")o.sort((a,b)=>scOf(b)-scOf(a)||(b[0]<a[0]?-1:1));return o};
 function draw(){const rows=flt(),c={};D.rows.forEach(r=>c[r[1]]=(c[r[1]]||0)+1);

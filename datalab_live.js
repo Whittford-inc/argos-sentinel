@@ -42,20 +42,32 @@
       return Promise.all(files.map(function (n) {
         return fetch(RAW + encodeURIComponent(n)).then(function (r) { if (!r.ok) throw new Error(n + ": HTTP " + r.status); return r.arrayBuffer(); }).then(gunzip).then(function (t) { done++; st.textContent = "Read " + done + " of " + files.length + " files…"; return csv(t); });
       })).then(function (parts) {
+        ROWS = buildRows(parts);
+        LOADED = pick[0] + " to " + pick[pick.length - 1]; fillOpts(); apply();
+      });
+    });
+  }
+  function buildRows(parts) {
         var rows = [], seen = {};
         parts.forEach(function (p) {
           if (!p.length) return; var h = p[0], ix = {}; h.forEach(function (k, i) { ix[k] = i; });
           var g = function (r, k) { return ix[k] == null ? "" : r[ix[k]] || ""; };
           for (var i = 1; i < p.length; i++) {
             var r = p[i], u = g(r, "url"); if (!/^https?:\/\//i.test(u) || seen[u]) continue; seen[u] = 1;
-            rows.push({ u: u, t: g(r, "title"), d: g(r, "published_utc"), dom: g(r, "source_domain"), cc: g(r, "country_code"), cn: g(r, "country_name"), top: g(r, "topic"), sub: g(r, "subtype"), rel: g(r, "relation"), tone: parseInt(g(r, "tone"), 10), ent: g(r, "entities"), conf: g(r, "conf"), ac: g(r, "actor_country"), tc: g(r, "target_country") });
+            rows.push({ u: u, t: g(r, "title"), d: g(r, "published_utc"), dom: g(r, "source_domain"), cc: g(r, "country_code"), reg: g(r, "region"), cn: g(r, "country_name"), top: g(r, "topic"), sub: g(r, "subtype"), rel: g(r, "relation"), tone: parseInt(g(r, "tone"), 10), ent: g(r, "entities"), conf: g(r, "conf"), ac: g(r, "actor_country"), tc: g(r, "target_country") });
           }
         });
         rows.sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : 0; });
-        ROWS = rows; LOADED = pick[0] + " to " + pick[pick.length - 1]; fillOpts(); apply();
-      });
-    });
+    return rows;
   }
+  function fetchRows(hours) {
+    return listFiles().then(function (names) {
+      var by = {}; names.forEach(function (n) { (by[stamp(n)] = by[stamp(n)] || []).push(n); });
+      var pick = Object.keys(by).sort().slice(-Math.max(1, hours)), files = []; pick.forEach(function (k) { files = files.concat(by[k]); });
+      return Promise.all(files.map(function (n) { return fetch(RAW + encodeURIComponent(n)).then(function (r) { if (!r.ok) throw new Error(n + ": HTTP " + r.status); return r.arrayBuffer(); }).then(gunzip).then(csv); }));
+    }).then(buildRows);
+  }
+  window.ArgosLive = { fetchRows: fetchRows };
   function opts(sel, vals, any) { var cur = sel.value; sel.innerHTML = '<option value="">' + any + "</option>" + vals.map(function (v) { return '<option value="' + H(v[0]) + '">' + H(v[1]) + "</option>"; }).join(""); sel.value = cur; }
   function fillOpts() {
     var tc = {}, cc = {}; ROWS.forEach(function (r) { if (r.top) tc[r.top] = (tc[r.top] || 0) + 1; if (r.cc) cc[r.cc] = [r.cn || r.cc, (cc[r.cc] ? cc[r.cc][1] : 0) + 1]; });
@@ -88,6 +100,7 @@
   }
   function go() { $("lv-go").disabled = true; load(parseInt($("lv-h").value, 10)).catch(function (e) { $("lv-st").textContent = "Could not load: " + e.message + " Files are listed at github.com/" + REPO + "/tree/main/live"; }).then(function () { $("lv-go").disabled = false; }); }
   function mount() {
+    if (window.ARGOS_LIVE_NOPANEL) return true;
     var old = $("s-finds"), nw = !old && $("more"); if ((!old && !nw) || $("s-live")) return false;
     var d = document.createElement("div");
     d.innerHTML = '<h2 class="sec" id="s-live" style="margin:24px 0 4px">Live labeled articles</h2><p class="m">Articles with their URLs and machine labels (topic, tone, relation, entities), read in your browser from the hourly files of the public ARGOS-Data repository. Labels can be wrong. News metadata: <a href="https://www.gdeltproject.org/" target="_blank" rel="noopener noreferrer">GDELT Project</a>.</p>' +
