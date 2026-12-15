@@ -20,8 +20,8 @@ FEEDS = [
  # Vendor and researcher security blogs added 2026-12-10 (public RSS/Atom, headline + link only). A feed that fails is skipped and shown as not ok on the feeds page.
  ("CrowdStrike blog", "https://www.crowdstrike.com/en-us/blog/feed"), ("SentinelOne Labs", "https://www.sentinelone.com/labs/feed/"),
  ("watchTowr Labs", "https://labs.watchtowr.com/rss/"), ("Huntress blog", "https://www.huntress.com/blog/rss.xml"),
- ("Sophos News", "https://news.sophos.com/en-us/feed/"), ("Malwarebytes Labs", "https://www.malwarebytes.com/blog/feed/index.xml"),
- ("Trend Micro Research", "https://feeds.trendmicro.com/TrendMicroResearch"), ("Rapid7 blog", "https://www.rapid7.com/blog/rss/"),
+ ("Sophos News", "https://news.sophos.com/en-us/category/threat-research/feed/"), ("Malwarebytes Labs", "https://www.malwarebytes.com/blog/feed/index.xml"),
+ ("Trend Micro Research", "https://newsroom.trendmicro.com/cyberthreat?pagetemplate=rss"), ("Rapid7 blog", "https://www.rapid7.com/blog/rss/"),
  ("SANS Internet Storm Center", "https://isc.sans.edu/rssfeed.xml"), ("Google Project Zero", "https://googleprojectzero.blogspot.com/feeds/posts/default"),
  ("Schneier on Security", "https://www.schneier.com/feed/atom/"), ("Help Net Security", "https://www.helpnetsecurity.com/feed/"),
  # National CERT and agency advisories, vendor PSIRTs and vulnerability sources added 2026-12-10 (public, keyless). Unverified addresses fail soft.
@@ -31,7 +31,7 @@ FEEDS = [
  ("Zero Day Initiative advisories", "https://www.zerodayinitiative.com/rss/published/"), ("Fortinet PSIRT", "https://filestore.fortinet.com/fortiguard/rss/ir.xml"),
  ("Cisco security advisories", "https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml"), ("Palo Alto Networks advisories", "https://security.paloaltonetworks.com/rss.xml"),
  ("GitHub security advisories", "https://github.com/advisories.atom"),
- ("ACSC advisories (Australia)", "https://www.cyber.gov.au/rss/advisories"), ("ACSC alerts (Australia)", "https://www.cyber.gov.au/rss/alerts"),
+ ("ACSC advisories (Australia)", "https://www.cyber.gov.au/acsc/view-all-content/advisories/rss"), ("ACSC alerts (Australia)", "https://www.cyber.gov.au/rss/alerts"),
  ("ACSC news (Australia)", "https://www.cyber.gov.au/acsc/view-all-content/news/rss"),
  ("BSI press and news (Germany)", "https://www.bsi.bund.de/SiteGlobals/Functions/RSSFeed/RSSNewsfeed/RSSNewsfeed_Presse_Veranstaltungen.xml?nn=910128"),
  ("CERT-Bund vulnerability notices (BSI)", "https://wid.cert-bund.de/content/public/securityAdvisory/rss"), ("CERT-Bund citizen notices (BSI)", "https://wid.cert-bund.de/content/public/buergercert/rss"),
@@ -41,8 +41,8 @@ FEEDS = [
 # Every feed in these two lists is checked against the host's robots.txt before it is fetched; a disallow skips it.
 VERIFIED_NEW = [("Vectra AI blog", "https://www.vectra.ai/blog/rss.xml"), ("Zscaler ThreatLabz", "https://www.zscaler.com/blogs/feeds/security-research"), ("Banken.nl", "https://www.banken.nl/rss/banken_rssfeed.xml")]
 CANDIDATES = [("Cybernews", "https://cybernews.com/feed/"), ("Forkast", "https://forkast.news/feed/"), ("Web Hosting Today", "https://webhosting.today/feed/"), ("T-Minus 365", "https://tminus365.com/feed/"),
- ("secnews.gr", "https://www.secnews.gr/en/feed/"), ("CSO Online", "https://www.csoonline.com/feed/"), ("MS-ISAC advisories", "https://www.cisecurity.org/feed/advisories"),
- ("MSRC update guide", "https://api.msrc.microsoft.com/update-guide/rss"), ("Intel 471 blog", "https://www.intel471.com/blog/rss.xml")]
+ ("secnews.gr", "https://www.secnews.gr/en/feed/"), ("MS-ISAC advisories", "https://www.cisecurity.org/feed/advisories"),
+ ("MSRC update guide", "https://api.msrc.microsoft.com/update-guide/rss")]
 FEEDS += VERIFIED_NEW + CANDIDATES
 ROBOTS_CHECKED = {n for n, _ in VERIFIED_NEW + CANDIDATES}; CAND = {n for n, _ in CANDIDATES}
 import urllib.robotparser, urllib.parse
@@ -61,7 +61,7 @@ try:
         print("cyber rss: fresh (< 55 min old), skipped"); raise SystemExit(0)
 except OSError:
     pass
-UA = {"User-Agent": "ArgosSentinel/1.0 (personal, open-source; +https://github.com/Whittford-inc/argos-sentinel)", "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml"}
+UA = {"User-Agent": "ArgosSentinel/1.0 (personal, open-source; +https://github.com/Whittford-inc/argos-sentinel)", "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, */*;q=0.5"}
 ln = lambda e: e.tag.split("}")[-1]
 def txt(e, n):
     for c in e:
@@ -90,7 +90,7 @@ for name, u in FEEDS:
     if name in ROBOTS_CHECKED and not robots_ok(u):
         health[name] = {"ok": False, "n": 0, "err": "robots.txt disallows"}; continue
     try:
-        with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=25) as r:
+        with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=45) as r:
             root = ET.fromstring(r.read())
         n = 0
         for e in root.iter():
