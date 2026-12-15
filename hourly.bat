@@ -22,6 +22,8 @@ python build_poc.py
   git remote get-url origin >nul 2>&1 && git push -u origin main
   popd
  )
+ echo === rebuild Pulse after stories, news and tags
+ python build_pulse_summary.py
  echo === secrets scan
  findstr /s /i /r /m "ghp_[A-Za-z0-9][A-Za-z0-9][A-Za-z0-9][A-Za-z0-9][A-Za-z0-9][A-Za-z0-9] github_pat_ BEGIN.RSA.PRIVATE BEGIN.EC.PRIVATE" *.json *.py *.html *.js *.md > secrets_hits.txt
  for %%A in (secrets_hits.txt) do if %%~zA GTR 0 (echo SECRET PATTERN FOUND, not pushing & type secrets_hits.txt & exit /b 2)
