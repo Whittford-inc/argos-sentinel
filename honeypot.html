@@ -19,6 +19,26 @@ section[hidden],#empty[hidden]{display:none}
 <h1>Honeypot</h1>
 <p class="m" id="hp-sub">Own sensors on disposable cloud VMs. Counts only: no source addresses and no payloads are published.</p>
 
+<section class="card"><h2>What this honeypot is for</h2>
+ <p class="m">A honeypot is a decoy: a machine that looks like something worth attacking but holds nothing real,
+ so every visit is unsolicited and worth a look. Ours is a small set of fake internet-facing systems on
+ disposable cloud servers, kept apart from any real network.</p>
+ <h3>What it pretends to be</h3>
+ <ul class="m">
+  <li>A Linux server with remote login (SSH and Telnet) and a fake shell that accepts logins and lets visitors "look around".</li>
+  <li>The kind of web-facing gear attackers scan for: admin panels, routers, cameras and exposed databases.</li>
+  <li>Newer targets: AI tooling such as agent (MCP) endpoints, model servers and vector databases.</li>
+ </ul>
+ <h3>What it is meant to capture</h3>
+ <ul class="m">
+  <li><b>Opportunistic attacks</b>: the automated password guessing, exploit attempts and botnet loaders that hit every public address.</li>
+  <li><b>What attackers do after getting in</b>: the commands they run, what they look for, whether they try to stay.</li>
+  <li><b>New behaviour</b>: first sightings of a command, tool or client fingerprint, which matter more than raw volume.</li>
+  <li><b>Automation versus people versus AI agents</b>: a script follows a fixed chain, an agent reads and reacts to planted content.</li>
+  <li><b>Where it comes from</b>: how many attackers are really one operator rotating addresses, shown here only as counts.</li>
+ </ul>
+ <p class="m">Nothing an attacker sends is ever run. Anything they try to download is fetched separately and
+ stored inert for analysis, and it stays private. The numbers below are the summary.</p></section>
 <section class="card"><h2>Totals</h2><div id="hp-tot"><p class="m">Loading…</p></div></section>
 <section class="card"><h2>New on this sensor</h2>
  <p class="m">First sighting counted against all history. This is the part worth reading daily.</p>
