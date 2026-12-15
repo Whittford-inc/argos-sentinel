@@ -19,26 +19,24 @@ section[hidden],#empty[hidden]{display:none}
 <h1>Honeypot</h1>
 <p class="m" id="hp-sub">Own sensors on disposable cloud VMs. Counts only: no source addresses and no payloads are published.</p>
 
-<section class="card"><h2>What this honeypot is for</h2>
- <p class="m">A honeypot is a decoy: a machine that looks like something worth attacking but holds nothing real,
- so every visit is unsolicited and worth a look. Ours is a small set of fake internet-facing systems on
- disposable cloud servers, kept apart from any real network.</p>
- <h3>What it pretends to be</h3>
+<section class="card"><h2>Scope and collection goals</h2>
+ <h3>Emulated surface</h3>
  <ul class="m">
-  <li>A Linux server with remote login (SSH and Telnet) and a fake shell that accepts logins and lets visitors "look around".</li>
-  <li>The kind of web-facing gear attackers scan for: admin panels, routers, cameras and exposed databases.</li>
-  <li>Newer targets: AI tooling such as agent (MCP) endpoints, model servers and vector databases.</li>
+  <li>Linux host: SSH and Telnet with an emulated shell (Cowrie). Accepts credentials, records session commands and file transfers.</li>
+  <li>Web and IoT: admin panels, router and camera interfaces, exposed database ports. Records requests, paths, headers and exploit strings.</li>
+  <li>AI infrastructure: MCP endpoints, Ollama-style model APIs, Qdrant and Chroma vector stores.</li>
  </ul>
- <h3>What it is meant to capture</h3>
+ <h3>Collection goals</h3>
  <ul class="m">
-  <li><b>Opportunistic attacks</b>: the automated password guessing, exploit attempts and botnet loaders that hit every public address.</li>
-  <li><b>What attackers do after getting in</b>: the commands they run, what they look for, whether they try to stay.</li>
-  <li><b>New behaviour</b>: first sightings of a command, tool or client fingerprint, which matter more than raw volume.</li>
-  <li><b>Automation versus people versus AI agents</b>: a script follows a fixed chain, an agent reads and reacts to planted content.</li>
-  <li><b>Where it comes from</b>: how many attackers are really one operator rotating addresses, shown here only as counts.</li>
+  <li><b>Credential and exploit telemetry</b>: brute-force and spray patterns, exploit attempts by path and CVE family, botnet loader chains.</li>
+  <li><b>Post-auth behaviour</b>: command sequences, discovery and persistence attempts, payload fetch URLs and hashes.</li>
+  <li><b>First-seen tracking</b>: new commands, client fingerprints (SSH/HTTP/TLS) and payload families scored against full history.</li>
+  <li><b>Actor class</b>: fixed-chain scripts versus interactive operators versus LLM agents (reads planted content, ignores or honours robots.txt, acts on benign canaries).</li>
+  <li><b>Source clustering</b>: /24 and ASN grouping, shared fingerprints and payloads to estimate operators behind rotating addresses.</li>
+  <li><b>Recon-only sessions</b>: connect, banner grab, no payload.</li>
  </ul>
- <p class="m">Nothing an attacker sends is ever run. Anything they try to download is fetched separately and
- stored inert for analysis, and it stays private. The numbers below are the summary.</p></section>
+ <h3>Handling</h3>
+ <p class="m">No attacker input is executed. Payloads are fetched host-side, stored inert and kept private. This page publishes aggregate counts only.</p></section>
 <section class="card"><h2>Totals</h2><div id="hp-tot"><p class="m">Loading…</p></div></section>
 <section class="card"><h2>New on this sensor</h2>
  <p class="m">First sighting counted against all history. This is the part worth reading daily.</p>
