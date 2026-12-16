@@ -15,7 +15,7 @@
       return;
     }
     var _pg = (location.pathname.match(/([^\/]+)\.html$/) || [])[1];
-    var _map = { "country-news": "news.html#v=country", "regional": "news.html#v=regional", "cities": "news.html#v=cities", "science": "news.html#v=science", "cyber-tags": "news.html#v=cyber", "labeled": "news.html?cat=Labeled", "legal": "news.html?cat=Legal", "status": "system.html#v=status", "coverage": "system.html#v=coverage", "feeds": "system.html#v=feeds", "datasets": "system.html#v=datasets", "report": "system.html#v=report", "about": "system.html#v=about", "brief": "today.html#v=brief", "whatsnew": "today.html#v=whatsnew", "alerts": "today.html#v=alerts", "hotsheet": "countries.html#v=hotsheet", "country-risk": "countries.html#v=risk", "relations": "countries.html#v=relations", "vulns": "cyber.html#v=vulns", "ransomware": "cyber.html#v=ransomware", "lookup": "cyber.html#v=lookup", "actors": "cyber.html#v=actors", "shipping": "maplayers.html#v=shipping", "grid": "maplayers.html#v=grid", "cameras": "maplayers.html#v=cameras", "traffic-cams": "maplayers.html#v=trafficcams", "stories": "research.html#v=stories", "blog": "research.html#v=blog", "blog-artex-december-2026": "research.html#v=artex", "dossier": "research.html#v=dossier", "candidates": "research.html#v=candidates", "datalab": "analysis.html#v=datalab", "graph": "analysis.html#v=graph" };
+    var _map = { "country-news": "news.html#v=country", "regional": "news.html#v=regional", "cities": "news.html#v=cities", "science": "news.html#v=science", "cyber-tags": "news.html#v=cyber", "labeled": "news.html?cat=Labeled", "legal": "news.html?cat=Legal", "status": "system.html#v=status", "coverage": "system.html#v=coverage", "feeds": "system.html#v=feeds", "datasets": "system.html#v=datasets", "report": "system.html#v=report", "about": "system.html#v=about", "brief": "today.html#v=brief", "whatsnew": "today.html#v=whatsnew", "alerts": "today.html#v=alerts", "conflicts": "world.html#v=conflicts", "markets": "world.html#v=markets", "hotsheet": "world.html#v=hotsheet", "country-risk": "world.html#v=risk", "relations": "world.html#v=relations", "vulns": "cyber.html#v=vulns", "ransomware": "cyber.html#v=ransomware", "lookup": "cyber.html#v=lookup", "actors": "cyber.html#v=actors", "shipping": "maplayers.html#v=shipping", "grid": "maplayers.html#v=grid", "cameras": "maplayers.html#v=cameras", "traffic-cams": "maplayers.html#v=trafficcams", "stories": "research.html#v=stories", "blog": "research.html#v=blog", "blog-artex-december-2026": "research.html#v=artex", "dossier": "research.html#v=dossier", "candidates": "research.html#v=candidates", "datalab": "analysis.html#v=datalab", "graph": "analysis.html#v=graph" };
     if (_pg && _map[_pg]) {
       var _h = location.hash ? location.hash.slice(1) : "";
       location.replace(_map[_pg] + (_h && _map[_pg].indexOf("#v=") > -1 ? "&h=" + encodeURIComponent(_h) : ""));
@@ -50,18 +50,7 @@
       ["cyber.html#v=lookup", "Indicator lookup", "Check an IP, domain or CVE against every feed", "ioc ip domain cve search threat"],
       ["cyber.html#v=actors", "Threat actors", "Groups, aliases, software and techniques", "mitre attack apt"]
     ] },
-    { label: "World", items: [
-      ["conflicts.html", "Conflicts", "Events, regions and timelines", "war strikes drones acled"],
-      ["countries.html#v=hotsheet", "Country hot sheets", "What is going on and why it matters, per country", "summary brief country dossier"],
-      ["countries.html#v=relations", "Country relations", "How countries treat each other over time", "sentiment tone gdelt diplomacy"],
-      ["countries.html#v=risk", "Country risk", "Cyber and physical risk index", "score forecast"],
-      ["news.html#v=country", "News by country", "Headlines for each country", "region"],
-      ["news.html#v=cyber", "Cyber news tags", "Recent news headlines sorted into cyber topics by a small local model (machine labels)", "llm tagging incidents ransomware breach gdelt"],
-      ["news.html#v=science", "Science news", "Headlines from NASA, Nature, Science, Quanta and more", "research space physics biology"],
-      ["news.html#v=regional", "Local news", "States, provinces, counties and districts in 35 countries", "regional state county local province district"],
-      ["news.html#v=cities", "Cities", "Where a country's news comes from", "map location"],
-      ["markets.html", "Markets", "Volatility, yield curve and cross-asset panels", "stocks economy stress trade exports partners"]
-    ] },
+    { label: "World", href: "world.html#v=hotsheet", kw: "countries conflicts war strikes drones acled hot sheets country risk score forecast relations sentiment tone diplomacy markets stocks economy stress trade exports" },
     { label: "Research", items: [
       ["research.html#v=stories", "Stories", "Sourced write-ups", "reports analysis"],
       ["research.html#v=candidates", "Story candidates", "Flagged by the hourly detector, not yet written up", "detector unwritten new"],
