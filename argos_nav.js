@@ -15,7 +15,7 @@
       return;
     }
     var _pg = (location.pathname.match(/([^\/]+)\.html$/) || [])[1];
-    var _map = { "country-news": "news.html#v=country", "regional": "news.html#v=regional", "cities": "news.html#v=cities", "science": "news.html#v=science", "cyber-tags": "news.html#v=cyber", "labeled": "news.html?cat=Labeled", "legal": "news.html?cat=Legal", "status": "system.html#v=status", "coverage": "system.html#v=coverage", "feeds": "system.html#v=feeds", "datasets": "system.html#v=datasets", "report": "system.html#v=report", "about": "system.html#v=about", "brief": "today.html#v=brief", "whatsnew": "today.html#v=whatsnew", "alerts": "today.html#v=alerts", "conflicts": "world.html#v=conflicts", "markets": "world.html#v=markets", "hotsheet": "world.html#v=hotsheet", "country-risk": "world.html#v=risk", "relations": "world.html#v=relations", "vulns": "cyber.html#v=vulns", "ransomware": "cyber.html#v=ransomware", "lookup": "cyber.html#v=lookup", "actors": "cyber.html#v=actors", "shipping": "globe.html", "grid": "globe.html", "cameras": "globe.html", "traffic-cams": "globe.html", "stories": "research.html#v=stories", "blog": "research.html#v=blog", "blog-artex-december-2026": "research.html#v=artex", "dossier": "research.html#v=dossier", "candidates": "research.html#v=candidates" };
+    var _map = { "honeypot": "cyber.html#v=honeypot", "country-news": "news.html#v=country", "regional": "news.html#v=regional", "cities": "news.html#v=cities", "science": "news.html#v=science", "cyber-tags": "news.html#v=cyber", "labeled": "news.html?cat=Labeled", "legal": "news.html?cat=Legal", "status": "system.html#v=status", "coverage": "system.html#v=coverage", "feeds": "system.html#v=feeds", "datasets": "system.html#v=datasets", "report": "system.html#v=report", "about": "system.html#v=about", "brief": "today.html#v=brief", "whatsnew": "today.html#v=whatsnew", "alerts": "today.html#v=alerts", "conflicts": "world.html#v=conflicts", "markets": "world.html#v=markets", "hotsheet": "world.html#v=hotsheet", "country-risk": "world.html#v=risk", "relations": "world.html#v=relations", "vulns": "cyber.html#v=vulns", "ransomware": "cyber.html#v=ransomware", "lookup": "cyber.html#v=lookup", "actors": "cyber.html#v=actors", "shipping": "globe.html", "grid": "globe.html", "cameras": "globe.html", "traffic-cams": "globe.html", "stories": "research.html#v=stories", "blog": "research.html#v=blog", "blog-artex-december-2026": "research.html#v=artex", "dossier": "research.html#v=dossier", "candidates": "research.html#v=candidates" };
     if (_pg && _map[_pg]) {
       var _h = location.hash ? location.hash.slice(1) : "";
       location.replace(_map[_pg] + (_h && _map[_pg].indexOf("#v=") > -1 ? "&h=" + encodeURIComponent(_h) : ""));
@@ -42,7 +42,8 @@
       ["cyber.html#v=vulns", "Exploited vulnerabilities", "CISA KEV with exploit-likelihood scores", "cve kev epss ransomware"],
       ["cyber.html#v=ransomware", "Ransomware", "Claims by group, country and sector; SEC 8-K filings", "leak site groups victims 8-K"],
       ["cyber.html#v=lookup", "Indicator lookup", "Check an IP, domain or CVE against every feed", "ioc ip domain cve search threat"],
-      ["cyber.html#v=actors", "Threat actors", "Groups, aliases, software and techniques", "mitre attack apt"]
+      ["cyber.html#v=actors", "Threat actors", "Groups, aliases, software and techniques", "mitre attack apt"],
+      ["cyber.html#v=honeypot", "Honeypot", "What our own sensor captures: attackers, AI agents, malware", "honeypot sensor trap attackers ai agents malware canary own data"]
     ] },
     { label: "World", href: "world.html#v=hotsheet", kw: "countries conflicts war strikes drones acled hot sheets country risk score forecast relations sentiment tone diplomacy markets stocks economy stress trade exports" },
     { label: "Research", items: [
@@ -51,7 +52,6 @@
       ["research.html#v=dossier", "Dossier", "Everything Argos holds on any threat, actor, CVE or topic", "profile rundown context lookup"]
     ], kw: "dossier threat topic actor profile rundown context" , kw: "dossier threat topic actor profile rundown context" },
     { label: "Link graph", href: "graph.html", kw: "entities links relations network connections who named together" },
-    { label: "Honeypot", href: "honeypot.html", kw: "honeypot sensor trap attackers ai agents malware canary own data" },
     { label: "Data Lab", href: "datalab.html", kw: "trends shifts overlays forecast predict correlation analysis statistics search" },
     { label: "Alerts", href: "today.html#v=alerts", badge: 1, kw: "surge burst watchlist notify" },
     { label: "System", items: [
