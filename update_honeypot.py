@@ -49,7 +49,17 @@ def pull(s):
     if r.returncode != 0:
         last = (r.stderr or "ssh failed").strip().splitlines() or ["ssh failed"]
         raise RuntimeError(scrub(last[-1], s))
-    return json.loads(r.stdout)
+    return clean(json.loads(r.stdout), s)
+
+def clean(o, s):
+    """Replace the sensor's own address with <sensor> in every key and value. The sensor sees traffic aimed at itself, so its own address can
+    show up in the summary; scrubbing it here keeps the public file free of it, and the gates below still refuse anything else that looks like an address."""
+    h = s.get("host")
+    if not h: return o
+    if isinstance(o, str): return o.replace(h, "<sensor>")
+    if isinstance(o, dict): return {(k.replace(h, "<sensor>") if isinstance(k, str) else k): clean(v, s) for k, v in o.items()}
+    if isinstance(o, list): return [clean(v, s) for v in o]
+    return o
 
 out, errs = [], []
 for s in sensors:
