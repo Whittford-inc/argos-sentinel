@@ -134,6 +134,8 @@
   function build() {
     var root = el("div", "anav");
     root.id = "anav";
+    root.setAttribute("role", "navigation");
+    root.setAttribute("aria-label", "Main");
     var mb = el("button", "an-mb", '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu');
     mb.type = "button";
     mb.setAttribute("aria-expanded", "false");
@@ -530,7 +532,7 @@ var s=document.createElement("style");s.id="an-redesign";s.textContent=
 "html .anav .an-i{border-radius:var(--a-r-s,6px);padding:9px 12px}html .anav .an-i .an-ti{font:600 14px/1.3 var(--a-sans,system-ui,sans-serif)}html .anav .an-i .an-ds{font:400 12.5px/1.35 var(--a-sans,system-ui,sans-serif);color:var(--a-ink-2,#b4b0a8)}"+
 "html .anav .an-i:hover,html .anav .an-i:focus{background:var(--a-wash-strong,rgba(255,255,255,.12))}html .anav .an-i[aria-current]{background:var(--a-wash,rgba(255,255,255,.06))}html .anav .an-i[aria-current] .an-ti::after{background:var(--a-iris,#c6f24e)}"+
 "html .anav .an-bd{background:var(--a-orange,#ff9f2e);color:var(--a-ink-inverse,#0b0b0c);font:700 10px/16px var(--a-mono,monospace);min-width:16px;height:16px;border-radius:8px;padding:0 4px}html .anav .an-bd.an-hi{background:var(--a-red,#ff5a4f);color:var(--a-ink-inverse,#0b0b0c)}"+
-"html .anav .an-qs svg{width:18px;height:18px}html .anav .an-qs{width:36px;height:36px;border-radius:var(--a-r-s,6px);background:none;color:var(--a-ink-2,#b4b0a8)}html .anav .an-qs:hover{background:var(--a-wash,rgba(255,255,255,.06));color:var(--a-ink,#f3f1ec)}"+
+"html .anav .an-qs svg{width:18px;height:18px;flex:none}html .anav .an-qs{padding:0!important;min-height:0;width:36px;height:36px;border-radius:var(--a-r-s,6px);background:none;color:var(--a-ink-2,#b4b0a8)}html .anav .an-qs:hover{background:var(--a-wash,rgba(255,255,255,.06));color:var(--a-ink,#f3f1ec)}"+
 "html .anav-q{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:15px/1.3 var(--a-sans,system-ui,sans-serif)}html .anav-q .bx{background:var(--a-raised,#1b1b1e);border:1px solid var(--a-line-strong,rgba(255,255,255,.2));border-radius:var(--a-r-l,14px)}html .anav-q li a{border-radius:var(--a-r-s,6px);min-height:44px;align-items:center}html .anav-q li a.on{background:var(--a-wash-strong,rgba(255,255,255,.12))}html .anav-q li a small,html .anav-q .ft{font-family:var(--a-mono,monospace);font-size:11px;color:var(--a-ink-3,#918d85)}"+
 /* masthead: brand left, menu right of it; they share a grid so they cannot overlap */
 "header .brand b{font-size:15px!important}header .brand .eyeo,header[data-brand] h1 svg{width:1.5em!important;margin:0 .12em!important}header[data-brand] h1{font-size:15px!important}"+
@@ -545,7 +547,7 @@ var s=document.createElement("style");s.id="an-redesign";s.textContent=
 "html .anav .an-m .an-i{color:var(--a-ink,#f3f1ec)}html .anav .an-m .an-ti{font:500 16px var(--a-sans,system-ui,sans-serif)!important}html .anav .an-m .an-ds{color:var(--a-ink-2,#b4b0a8)!important;font-family:var(--a-sans,system-ui,sans-serif)!important}html .anav .an-m .an-i[aria-current]{background:var(--a-wash,rgba(255,255,255,.06))}html .anav .an-m .an-i[aria-current] .an-ti{color:var(--a-ink,#f3f1ec)}html .anav .an-g>.an-m,html .anav .an-g.an-open>.an-m{border-color:var(--a-line,rgba(255,255,255,.1))}html .anav .an-ml>.an-t::after,html .anav .an-g>.an-t .an-car{border-color:var(--a-ink-3,#918d85)!important}html .anav .an-g>.an-t .an-n{color:var(--a-ink-3,#918d85)}}"+
 /* helpers that used to float over content now sit in the page flow */
 "#argos-rpt{position:static!important;display:flex!important;width:max-content;margin:8px auto 28px max(16px,calc((100vw - 1180px)/2 + 16px))!important;min-height:44px!important;padding:0 2px!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:var(--a-ink-3,#918d85)!important;font:500 12px/1 var(--a-mono,monospace)!important;text-decoration:underline!important;text-underline-offset:3px}#argos-rpt:hover{color:var(--a-ink,#f3f1ec)!important}"+
-"@media (prefers-reduced-motion:reduce){.brand .eyeo{animation:none!important}}";
+"@media (min-width:981px){html .anav .an-n{display:none!important}}@media (prefers-reduced-motion:reduce){.brand .eyeo{animation:none!important}}";
 document.head.appendChild(s);
 }catch(_){}})();
 
@@ -554,9 +556,9 @@ document.head.appendChild(s);
 (function(){try{
 if(self!==top)return;
 function boot(){var f=document.getElementById("pnl");if(!f||f.tagName!=="IFRAME"||f.getAttribute("data-fit"))return;f.setAttribute("data-fit","1");
- var st=document.createElement("style");st.textContent="html.hubfs,html.hubfs body{height:auto!important;overflow:visible!important}html.hubfs body{display:block!important}html.hubfs main{display:block!important}html.hubfs #pnl{display:block;width:100%;min-height:60vh!important;height:60vh;border-radius:0!important;background:none!important}html.hubfs .foot{display:flex!important}.hubtools{margin-top:-8px!important}.hubtools a{color:var(--a-ink-3,#918d85);font:500 12px var(--a-mono,monospace)!important}";document.head.appendChild(st);
+ var st=document.createElement("style");st.textContent="html.hubfs,html.hubfs body{height:auto!important;overflow:visible!important}html.hubfs body{display:block!important}html.hubfs main{display:block!important}html.hubfs #pnl{display:block;width:100%;min-height:60vh!important;flex:none!important;border-radius:0!important;background:none!important}html.hubfs .foot{display:flex!important}.hubtools{margin-top:-8px!important}.hubtools a{color:var(--a-ink-3,#918d85);font:500 12px var(--a-mono,monospace)!important}";document.head.appendChild(st);
  var ro=null;
- function fit(){try{var d=f.contentDocument;if(!d||!d.body)return;var h=Math.ceil(Math.max(d.body.getBoundingClientRect().height,d.body.scrollHeight>d.documentElement.clientHeight+4?d.body.scrollHeight:0))+24;if(Math.abs(h-f.clientHeight)>2)f.style.height=Math.max(h,Math.round(innerHeight*.6))+"px"}catch(e){}}
+ function fit(){try{var d=f.contentDocument;if(!d||!d.body)return;var h=Math.ceil(Math.max(d.body.getBoundingClientRect().height,d.body.scrollHeight>d.documentElement.clientHeight+4?d.body.scrollHeight:0))+24;if(Math.abs(h-f.clientHeight)>2)f.style.setProperty("height",Math.max(h,Math.round(innerHeight*.6))+"px","important")}catch(e){}}
  function into(){try{var w=f.contentWindow,d=f.contentDocument;if(!d||!d.body)return;
    d.documentElement.style.overflow="hidden";d.documentElement.style.height="auto";d.body.style.height="auto";d.body.style.minHeight="0";
    if(ro)ro.disconnect();if(window.ResizeObserver){ro=new ResizeObserver(fit);ro.observe(d.body)}
@@ -572,4 +574,23 @@ function boot(){var f=document.getElementById("pnl");if(!f||f.tagName!=="IFRAME"
  f.addEventListener("load",into);try{if(f.contentDocument&&f.contentDocument.readyState==="complete")into()}catch(e){}
  addEventListener("resize",fit)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+}catch(_){}})();
+
+/* Accessibility helpers for every page, including the compiled map: a skip link, a main landmark target,
+   names for unlabelled fields and for the globe canvas. */
+(function(){try{
+if(self!==top||/[?&]embed=1/.test(location.search))return;
+function run(){
+ var m=document.querySelector("main,[role=main]");
+ if(m&&!document.querySelector(".a-skip,.skip")){if(!m.id)m.id="main";var a=document.createElement("a");a.className="a-skip";a.href="#"+m.id;a.textContent="Skip to content";
+  if(!document.getElementById("an-skip-css")){var st=document.createElement("style");st.id="an-skip-css";st.textContent=".a-skip{position:absolute;left:8px;top:-80px;z-index:2147483600;background:var(--a-action,#f3f1ec);color:var(--a-action-ink,#0b0b0c)!important;padding:10px 14px;border-radius:6px;font:600 13px var(--a-sans,system-ui,sans-serif);text-decoration:none!important}.a-skip:focus{top:8px}";document.head.appendChild(st)}
+  document.body.insertBefore(a,document.body.firstChild);if(!m.hasAttribute("tabindex"))m.setAttribute("tabindex","-1")}
+ name()}
+function name(){
+ [].forEach.call(document.querySelectorAll("input:not([type=hidden]),select,textarea"),function(e){
+  if(e.getAttribute("aria-label")||e.getAttribute("aria-labelledby")||(e.id&&document.querySelector('label[for="'+e.id+'"]'))||e.closest("label"))return;
+  var n=e.getAttribute("placeholder")||e.getAttribute("title")||(e.tagName==="SELECT"&&e.options&&e.options[0]?String(e.options[0].text).replace(/\s*\(\d+\)\s*$/,""):"")||(e.type==="range"?"Slider":"");if(n)e.setAttribute("aria-label",n)});
+ [].forEach.call(document.querySelectorAll("#globe canvas,#w canvas"),function(c){if(c.getAttribute("role"))return;c.setAttribute("role","img");c.setAttribute("aria-label","Interactive globe with the selected threat layers. Country scores, the news wire and layer lists beside it carry the same information as text.")})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+var n=0,t=setInterval(function(){name();if(++n>8)clearInterval(t)},1500);
 }catch(_){}})();
