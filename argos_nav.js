@@ -5,6 +5,23 @@
 (function () {
   if (window.__argosNav) return;
   window.__argosNav = 1;
+  /* News merge: five pages now live as tabs inside news.html (iframes with ?embed=1); labeled and legal are News category chips. */
+  try {
+    var _emb = self !== top || /[?&]embed=1/.test(location.search);
+    if (_emb) {
+      var _st = document.createElement("style");
+      _st.textContent = "header,.hd,.anav,#anav,.subnav,.tkw{display:none!important}body{padding-top:0!important}";
+      (document.head || document.documentElement).appendChild(_st);
+      return;
+    }
+    var _pg = (location.pathname.match(/([^\/]+)\.html$/) || [])[1];
+    var _map = { "country-news": "news.html#v=country", "regional": "news.html#v=regional", "cities": "news.html#v=cities", "science": "news.html#v=science", "cyber-tags": "news.html#v=cyber", "labeled": "news.html?cat=Labeled", "legal": "news.html?cat=Legal" };
+    if (_pg && _map[_pg]) {
+      var _h = location.hash ? location.hash.slice(1) : "";
+      location.replace(_map[_pg] + (_h && _map[_pg].indexOf("#v=") > -1 ? "&h=" + encodeURIComponent(_h) : ""));
+      return;
+    }
+  } catch (e) {}
   /* Explore-in-Data-Lab button (selection or Alt+click) */
   try { if (!window.__argosSnd2 && !/pulse\.html$/i.test(location.pathname)) { var _q = document.createElement("script"); _q.src = "argos_sounds.js"; _q.defer = true; (document.head || document.documentElement).appendChild(_q); } } catch (e) {}
   try { var _s = document.createElement("script"); _s.src = "datalab_link.js"; _s.defer = true; (document.head || document.documentElement).appendChild(_s); } catch (e) {}
@@ -14,11 +31,10 @@
     { label: "Home", href: "pulse.html", kw: "start pulse landing situation room" },
     { label: "Map", href: "globe.html", kw: "globe layers satellites flights infrastructure ships shipping power grid plants cameras bases cables nuclear" },
     { label: "News", items: [
-      ["news.html", "All news", "One scored feed for every category", "headlines feed"],
+      ["news.html", "All news", "One scored feed for every category, including legal and machine-labeled articles", "headlines feed legal regulatory labeled tags tone topic"],
       ["brief.html", "Daily brief", "One-page executive summary to read or print", "executive summary print"],
       ["stories.html", "Threat stories", "In-depth, sourced write-ups", "reports analysis"],
       ["blog.html", "Blog", "Longer posts and analysis from Argos Sentinel", "articles writing posts analysis"],
-      ["legal.html", "Legal and regulatory", "Laws, enforcement and guidance", "sec nydfs finra doj compliance"],
       ["whatsnew.html", "What's new", "Changes since your last visit", "latest recent"],
       ["news.html#data", "Download data", "CSV or JSON of any view", "export csv json"]
     ] },
@@ -33,12 +49,11 @@
       ["hotsheet.html", "Country hot sheets", "What is going on and why it matters, per country", "summary brief country dossier"],
       ["relations.html", "Country relations", "How countries treat each other over time", "sentiment tone gdelt diplomacy"],
       ["country-risk.html", "Country risk", "Cyber and physical risk index", "score forecast"],
-      ["country-news.html", "News by country", "Headlines for each country", "region"],
-      ["cyber-tags.html", "Cyber news tags", "Recent news headlines sorted into cyber topics by a small local model (machine labels)", "llm tagging incidents ransomware breach gdelt"],
-      ["labeled.html", "Machine-labeled news", "Headlines with automatic topic, relation and tone labels (drafts that can be wrong)", "labels tags tone relation topic model classification gdelt"],
-      ["science.html", "Science news", "Headlines from NASA, Nature, Science, Quanta and more", "research space physics biology"],
-      ["regional.html", "Local news", "States, provinces, counties and districts in 35 countries", "regional state county local province district"],
-      ["cities.html", "Cities", "Where a country's news comes from", "map location"],
+      ["news.html#v=country", "News by country", "Headlines for each country", "region"],
+      ["news.html#v=cyber", "Cyber news tags", "Recent news headlines sorted into cyber topics by a small local model (machine labels)", "llm tagging incidents ransomware breach gdelt"],
+      ["news.html#v=science", "Science news", "Headlines from NASA, Nature, Science, Quanta and more", "research space physics biology"],
+      ["news.html#v=regional", "Local news", "States, provinces, counties and districts in 35 countries", "regional state county local province district"],
+      ["news.html#v=cities", "Cities", "Where a country's news comes from", "map location"],
       ["markets.html", "Markets", "Volatility, yield curve and cross-asset panels", "stocks economy stress trade exports partners"]
     ] },
     { label: "Dossier", href: "dossier.html", kw: "dossier threat topic actor profile rundown context" },

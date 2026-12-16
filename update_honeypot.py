@@ -20,7 +20,7 @@ except Exception:
     print("honeypot: no sensors configured, skipped"); raise SystemExit(0)
 
 IPV4 = re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}\b")
-MIN_DELAY_H = 24
+MIN_DELAY_H = 6
 # Anything matching these must never reach the public file: addresses, cloud ids, keys, mail, links.
 FORBID = [("ip address", IPV4), ("ipv6 address", re.compile(r"\b(?:[0-9a-f]{1,4}:){3,7}[0-9a-f]{1,4}\b", re.I)),
           ("cloud id", re.compile(r"ocid1\.|tenancy|\.oraclecloud\.com", re.I)),
@@ -92,7 +92,7 @@ for d in out:
 agg = {"built": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
        "sensors": out, "errors": errs, "totals": t,
        "note": ("Own-sensor data from Argos honeypots on disposable cloud VMs. "
-                "Counts only, published at least 24 hours late: no source addresses, credentials, payloads or sensor details. Agent scores are advisory.")}
+                "Counts only, published at least 6 hours late: no source addresses, credentials, payloads or sensor details. Agent scores are advisory.")}
 blob = json.dumps(agg, separators=(",", ":"))
 for s in sensors:                                # last line of defence: never publish a sensor address
     if s.get("host") and s["host"] in blob:
