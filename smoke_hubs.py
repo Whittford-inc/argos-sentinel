@@ -14,7 +14,7 @@ def ok(p, minsize=300, js=False):
         return d
     except Exception as e:
         bad.append(f"{p}: {e}"); return None
-hubs = ["system","today","world","cyber","maplayers","research","analysis"]
+hubs = ["system","today","world","cyber","maplayers","research"]
 for h in hubs:
     d = ok(h + ".html")
     if d:

@@ -18,8 +18,6 @@ HUBS = {
    [("shipping","Shipping","shipping.html"),("grid","Power grid","grid.html"),("cameras","Cameras","cameras.html"),("trafficcams","Traffic cameras","traffic-cams.html")]),
  "research": ("Research", "Threat stories, unwritten story candidates, topic dossiers and long-form posts.",
    [("stories","Stories","stories.html"),("candidates","Candidates","candidates.html"),("dossier","Dossier","dossier.html"),("blog","Blog","blog.html"),("artex","December 2026 post","blog-artex-december-2026.html")]),
- "analysis": ("Analysis", "Data Lab and the entity link graph.",
-   [("datalab","Data Lab","datalab.html"),("graph","Link graph","graph.html")]),
 }
 
 news = open("news_tpl.html", encoding="utf-8").read()
@@ -31,7 +29,7 @@ def page(key, title, blurb, views):
     hp = re.sub(r"<title>.*?</title>", f"<title>Argos Sentinel · {title}</title>", head_prefix, flags=re.S)
     hp = re.sub(r'<meta name="claude:search" content=".*?">', f'<meta name="claude:search" content="{title}: {blurb}">', hp)
     vj = json.dumps([[a, b, c] for a, b, c in views])
-    return f"""{hp}<style>.chips{{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}}.chips button{{min-height:36px}}.hubtools{{display:flex;gap:8px;margin:0 0 8px;justify-content:flex-end}}.hubtools a,.hubtools button{{font-size:13px}}html.hubfs,html.hubfs body{{height:100%;overflow:hidden}}html.hubfs body{{display:flex;flex-direction:column}}html.hubfs main{{width:100%;box-sizing:border-box;flex:1;min-height:0;display:flex;flex-direction:column;padding-bottom:12px}}html.hubfs #pnl{{flex:1;height:auto!important;min-height:0!important}}html.hubfs .foot{{display:none}}</style></head><body>
+    return f"""{hp}<style>.chips{{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}}.chips button{{min-height:36px}}.hubtools{{display:flex;gap:8px;margin:0 0 8px;justify-content:flex-end}}.hubtools a,.hubtools button{{font-size:13px}}html.hubfs,html.hubfs body{{height:100%;overflow:hidden}}html.hubfs body{{display:flex;flex-direction:column}}html.hubfs main{{width:100%;box-sizing:border-box;flex:1;min-height:0;display:flex;flex-direction:column;padding-bottom:12px}}html.hubfs #pnl{{flex:1;height:auto!important;min-height:0!important}}html.hubfs .foot{{display:none}}html.hubfs main>h1,html.hubfs main>p.m{{display:none}}</style></head><body>
 {hdr}
 <main><h1 style="margin:8px 0">{title}</h1><p class="m">{blurb}</p>
 <div class="chips" id="vtabs" role="tablist" aria-label="{title} view"></div>
