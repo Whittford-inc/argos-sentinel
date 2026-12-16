@@ -1,5 +1,5 @@
 {
- "at": "2026-12-16T14:45:43+00:00",
+ "at": "2026-12-16T23:33:29+00:00",
  "checks": [
   {
    "id": "json",
@@ -17,7 +17,7 @@
    "id": "news_ids",
    "label": "News row ids are unique",
    "status": "ok",
-   "detail": "26393 rows"
+   "detail": "26502 rows"
   },
   {
    "id": "news_shape",
@@ -41,7 +41,7 @@
    "id": "symbols",
    "label": "Stock listings well formed",
    "status": "ok",
-   "detail": "21012 rows, 0 malformed"
+   "detail": "21014 rows, 0 malformed"
   },
   {
    "id": "symbols_src",
@@ -53,7 +53,7 @@
    "id": "pulse",
    "label": "Pulse summary small, fresh, every headline linked",
    "status": "ok",
-   "detail": "105 KB, 0 hours old, 6 headlines, 0 without a link, stale: feed: IODA internet outage signals (24 h); rss: CERT-EU advisories; rss: Cisco security advisories; rss: GitHub security advisories"
+   "detail": "104 KB, 0 hours old, 6 headlines, 0 without a link, stale: Security news; feed: IODA internet outage signals (24 h); rss: CERT-EU advisories; rss: Cisco security advisories"
   },
   {
    "id": "links",
@@ -65,19 +65,19 @@
    "id": "steps",
    "label": "Last update: every step succeeded",
    "status": "warn",
-   "detail": "failed: labelingest"
+   "detail": "failed: labelingest, cyberrss"
   },
   {
    "id": "llm",
    "label": "Local Llama tagging has run",
    "status": "ok",
-   "detail": "1198 headlines tagged by llama3.1:8b"
+   "detail": "1278 headlines tagged by llama3.1:8b"
   },
   {
    "id": "llm_review",
    "label": "Llama and curated country tags agree",
    "status": "warn",
-   "detail": "4 items to review: Russia-linked Caspian Raven hackers targ (Kazakhstan vs RU); Megaspeed executives reportedly linked t (Singapore vs US,CN); Chinese CEO charged with conspiracy to d (United States vs CN)"
+   "detail": "5 items to review: Arrest in Morocco over ManageMyHealth cy (New Zealand vs MA); Russia-linked Caspian Raven hackers targ (Kazakhstan vs RU); Megaspeed executives reportedly linked t (Singapore vs US,CN)"
   },
   {
    "id": "events",
@@ -89,7 +89,7 @@
    "id": "cities",
    "label": "City-tagged news exists",
    "status": "ok",
-   "detail": "4080 stories placed in cities across 158 countries (as of 2026-12-16)"
+   "detail": "4325 stories placed in cities across 158 countries (as of 2026-12-16)"
   }
  ],
  "summary": {

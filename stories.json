@@ -3395,7 +3395,7 @@
    "severity": "High",
    "topic": "Identity and phishing",
    "started": "2026-02",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "takeaways": [
     "Huntress has tied an adversary-in-the-middle phishing kit it calls Hostile Harbor to more than 2,890 successful Microsoft 365 logins across 286 identities at 265 organisations it protects. [1]",
     "The kit scripts the takeover: about 18 seconds after the first sign-in at its fastest, it registers a code-only authenticator named NO_DEVICE, which keeps working after the password is changed. [1][2]",
@@ -3495,10 +3495,37 @@
      ]
     },
     {
-     "d": "2026-12-15",
-     "t": "Gap review",
-     "x": "Argos rechecked the open gaps in this story against newly opened sources.",
-     "s": []
+     "d": "2026-09-24",
+     "t": "Landing page build stable",
+     "x": "Huntress says the kit's page build has been stable since 24 September. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-11-14",
+     "t": "Namecheap host goes quiet",
+     "x": "Huntress records the earlier takeover host going quiet on 14 November, with password relays from Namecheap addresses active from 9 to 23 November. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Some pages retired",
+     "x": "Some landing and lure pages were retired on 3 and 8 December; Huntress observed the Turnstile and anti-analysis gate active on 11 December. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-16",
+     "t": "Deepening review",
+     "x": "Argos reread Huntress's report for infrastructure, evasion and caveat detail and added wider context on other Microsoft 365 token kits. [1][6]",
+     "s": [
+      1,
+      6
+     ]
     }
    ],
    "sections": [
@@ -3572,7 +3599,8 @@
      "p": [
       "Several headlines describe 2,800 hijacked accounts. Huntress's own figures are 2,890 logins across 286 identities. [1][2][3]",
       "Huntress describes NO_DEVICE as the characteristic authenticator name, while TechRadar's summary says attackers often add methods named iPhone or iPad. WindowsForum advises reviewing both. Hunting only for one name would miss cases. [1][2][3]",
-      "Push Security's tracking covers RedLogin generally and does not independently confirm Huntress's victim counts. [4]"
+      "Push Security's tracking covers RedLogin generally and does not independently confirm Huntress's victim counts. [4]",
+      "Huntress itself flags two limits: its ATT&CK table appears to link the T1556.002 label to the T1566.002 technique, which looks like a mismatch, and some elements, such as the compromised sender and the likely compromised redirector sites, are inferred. [1] Argos has used its own ATT&CK mapping above for that reason."
      ]
     },
     {
@@ -3580,6 +3608,21 @@
      "p": [
       "The operator, whether the kit is sold as a service, the total number of victims beyond Huntress's customers and the losses that followed are unknown. [1][2]",
       "Argos view: the assessment would rise with independent telemetry showing large victim numbers or confirmed payment fraud, and would fall if infrastructure takedowns are followed by a sustained drop in detections."
+     ]
+    },
+    {
+     "h": "Infrastructure, evasion and churn (added 16 December)",
+     "p": [
+      "Huntress says it live-captured the landing page on 2 December and traced infrastructure through passive DNS, IP enrichment and shared victim sign-in logs. [1] It reports that 229 identities clicked the OAuth-bounce links in a three-day window and only 2 reached kit infrastructure, that 11 lure applications were linked to incidents with each live for up to about 14 days, and that the latest build inserts 45 hidden characters into its Please wait text. [1] Visitors are filtered by address and by Cloudflare Turnstile, and developer tools are blocked. [1]",
+      "Huntress cautions that the residential proxy exits are labelled with upstream pool names, so blocking by address at the password stage is close to useless, and that blocking broad ranges risks catching Cloudflare WARP and commercial VPNs; it advises blocking only the specific kit addresses and treating the takeover host and behavioural signals as the most durable. [1] It rates its identification of the replay exit addresses on hijacked sessions at lower confidence. [1]",
+      "Argos view: the pace of change, with pages retired within weeks and the replay domain moved on 2 December, means indicator lists in this story will be stale quickly; behavioural detections should carry the weight."
+     ]
+    },
+    {
+     "h": "Wider context: other Microsoft 365 token kits (added 16 December)",
+     "p": [
+      "A Huntress-sponsored article in BleepingComputer from 17 November describes three other kits the vendor had analysed, EvilTokens, Knight Office and Kali365, which capture sign-in tokens through device code phishing or adversary-in-the-middle relay and replay them into sessions where login and MFA are already complete. [6] The article says Knight Office can set up persistence across tenant accounts, and it advises hunting for new devices, authentication methods and mailbox activity, revoking refresh tokens, restricting device code authentication where possible, and continuing to hunt after the phishing domain disappears. [6] It does not say how attackers add authenticators or what survives a password reset, so it does not support or contradict Huntress's NO_DEVICE finding. [6]",
+      "Argos view: Hostile Harbor is one of a family of kits, so controls aimed at one kit's artefacts (a domain, an authenticator name) will miss the next; the durable controls are phishing-resistant MFA, gated security-info registration and revocation of sessions on every identity incident. This is a sponsored vendor article, so it counts as vendor context and not independent confirmation."
      ]
     },
     {
@@ -3670,6 +3713,30 @@
      "value": "deck-luck.com",
      "confidence": "replay page from 2 Dec",
      "source": "Huntress [1]"
+    },
+    {
+     "type": "domain",
+     "value": "yjmssdxcsi.jacobsncompany[.]com",
+     "confidence": "landing page; ages quickly",
+     "source": "Huntress [1]"
+    },
+    {
+     "type": "domain",
+     "value": "thdferjgfq.zimageeditor[.]com",
+     "confidence": "landing page; ages quickly",
+     "source": "Huntress [1]"
+    },
+    {
+     "type": "domain",
+     "value": "gqitipysyn.xavofflence[.]com",
+     "confidence": "landing page, retired",
+     "source": "Huntress [1]"
+    },
+    {
+     "type": "domain",
+     "value": "res.proxy-seller[.]com",
+     "confidence": "residential proxy gateway (103.152.136.28); shared service, do not block broadly",
+     "source": "Huntress [1]"
     }
    ],
    "detections": [
@@ -3689,7 +3756,9 @@
    "assets": "Microsoft 365 and Entra ID accounts, especially finance, payroll, treasury and claims mailboxes.",
    "gaps": [
     "Victim counts come from one vendor's customer base. [1]",
-    "Checked 15 Dec, still not public: loss figures or the operator's identity; a search found no further reporting on this kit beyond what is cited. [2]"
+    "Checked 15 Dec, still not public: loss figures or the operator's identity; a search found no further reporting on this kit beyond what is cited. [2]",
+    "Huntress rates replay exit addresses on hijacked sessions at lower confidence; address-based blocking at the password stage is described as close to useless. [1]",
+    "BleepingComputer article is vendor-sponsored and does not cover this kit. [6]"
    ],
    "sources": [
     {
@@ -3731,6 +3800,14 @@
      "date": "13 Jan 2026",
      "url": "https://labs.eye.security/microsoft-login-page-abused-as-phishing-redirector/",
      "type": "Original research"
+    },
+    {
+     "n": 6,
+     "title": "Inside Modern Phishing Kits Built to Steal Microsoft 365 Sessions (sponsored by Huntress Labs)",
+     "pub": "BleepingComputer",
+     "date": "17 Nov 2026",
+     "url": "https://bleepingcomputer.com/news/security/inside-modern-phishing-kits-built-to-steal-microsoft-365-sessions",
+     "type": "Sponsored vendor article"
     }
    ],
    "related": {
@@ -24767,7 +24844,7 @@
    "severity": "High",
    "topic": "Financial services",
    "started": "2026-12-10",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "takeaways": [
     "Markel says it is aware that an unauthorized third party has obtained certain data related to the company, that it is investigating and that operations are normal. [1][2]",
     "The Everest group listed Markel on its leak site on 10 December (US Eastern time) and claims 1,544,403 files totalling 784 GB. [1][3]",
@@ -24829,11 +24906,31 @@
      ]
     },
     {
-     "d": "2026-12-15",
-     "t": "Gap review",
-     "x": "Argos rechecked the open gaps in this story against newly opened sources. [1]",
+     "d": "2026-06-29",
+     "t": "March incident review complete",
+     "x": "Markel's filed notice says it finished analysing the affected data on 29 June. [8]",
      "s": [
-      1
+      8
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Trackers and law-firm page appear",
+     "x": "Breachsense records the claim as discovered on 11 December, and ClassAction.org opens an investigation page the same day. [6][7]",
+     "s": [
+      6,
+      7
+     ]
+    },
+    {
+     "d": "2026-12-16",
+     "t": "Deepening review",
+     "x": "Argos opened four further sources, including the filed March notice and a precedent for Everest claims against insurers. [6][7][8][9]",
+     "s": [
+      6,
+      7,
+      8,
+      9
      ]
     }
    ],
@@ -24874,6 +24971,13 @@
      ]
     },
     {
+     "h": "Precedent: Everest claims against insurers",
+     "p": [
+      "In May Everest claimed about 108 GB of Liberty Mutual data, said it had been taken on 30 April, and began leaking it on 4 May after saying the insurer failed to respond. [9] Liberty Mutual said the matter appeared to involve an incident at a third-party vendor and that its review did not indicate a compromise of its own systems. [9] The page does not say whether the claims were accurate or which vendor was meant. [9]",
+      "Argos view: the Markel files could likewise have come from a broker, a claims administrator or a file-sharing supplier, which would change who must notify whom. Nothing opened shows which route applies, so this is a lead for counterparties to ask about, not a finding."
+     ]
+    },
+    {
      "h": "Scope and scale",
      "p": [
       "The only figures for this incident are Everest's and they are unconfirmed. [1][2] The group's overall record, as counted by one vendor, was 451 claimed victims as of 7 December, 22 of them in the previous 30 days; these are claims, not verified incidents. [5]"
@@ -24904,6 +25008,21 @@
      ]
     },
     {
+     "h": "Conflicting accounts, dates and entity scope",
+     "p": [
+      "Dates differ in kind. The listing is dated the evening of 10 December Eastern time, which is 02:03 UTC on 11 December. [1][3] Breachsense records the claim as discovered on 11 December, and ClassAction.org says the suspected attack was estimated to have occurred on 11 December. [6][7] Argos view: the 11 December date marks when the claim became public, not when the intrusion happened, which no source gives.",
+      "A countdown timer is reported by one outlet, while Breachsense's entry mentions neither a countdown nor samples. [1][7] Cybernews calls Markel a conglomerate with revenue above $15.5 billion, whereas Breachsense describes the listed domain as the insurance division of Markel Group Inc.; which entity's systems are involved is not stated. [2][7]",
+      "Breachsense separately counts 91 markel.com addresses in external breaches and 63 markel.com logins in combination lists and infostealer logs, says they may belong to customers or staff, and says they are not necessarily connected to the Everest claim. [7] Argos view: leaked staff logins are a plausible entry route in general, but no source ties them to this incident, so they are a reason to check password resets rather than evidence of cause."
+     ]
+    },
+    {
+     "h": "Filed notice for the March incident, and litigation",
+     "p": [
+      "The copy of the 2 July consumer notice filed with the California Attorney General matches the company's own: an actor used social engineering on two employees, accessed a limited portion of systems on 17 and 18 March, and Markel says it detected and blocked the activity, hired outside experts and notified law enforcement. [8] The notice says the person's name and unspecified data elements were involved, offers two years of credit monitoring with enrolment by 10 October, and gives a call centre number. [8] This remains a separate event from the Everest claim. [8]",
+      "ClassAction.org opened an investigation page on 11 December saying attorneys are looking at whether a class action can be filed; it lists the data types as to be determined and is a lead-generation page for a sponsoring law firm, so it is evidence of litigation interest and not of any confirmed breach. [6]"
+     ]
+    },
+    {
      "h": "Filling the gaps: checked 15 December",
      "p": [
       "Everest's claim breaks down as 1,544,403 files and 784.16 GB, including more than 965,000 PDFs and about 308,000 Outlook emails; its count of roughly 19,000 PDFs with possible Social Security numbers came from an automated scan it concedes was not checked. These are actor claims. [1]",
@@ -24913,7 +25032,8 @@
     {
      "h": "What is not known and what would change the assessment",
      "p": [
-      "Unknown: the intrusion date, entry route, data categories, number of people, whether any ransom contact occurred and whether email accounts were the source. [1][2] A regulatory filing, a consumer notice or publication of the data would settle much of it."
+      "Unknown: the intrusion date, entry route, data categories, number of people, whether any ransom contact occurred and whether email accounts were the source. [1][2] A regulatory filing, a consumer notice or publication of the data would settle much of it.",
+      "Still unknown after the 16 December review: whether the files came from Markel's own systems or a supplier's, whether the March social-engineering intrusion and the Everest claim are related, which Markel entity is affected, what data types are in scope, and whether any people will be notified. [1][2][6][7][8] A Markel statement naming the source, a regulatory filing or Everest publishing samples would settle most of these."
      ]
     },
     {
@@ -24995,6 +25115,9 @@
    "gaps": [
     "Checked 15 Dec, still not public: entry route, intrusion date or indicators. [1]",
     "Claim contents unverified beyond sample screenshots. [1]",
+    "The leak site itself was not opened.",
+    "Attack date, entry route and affected entity still unstated as of 16 Dec. [6][7]",
+    "ClassAction.org is a lead-generation page and Breachsense repeats actor claims; neither verifies the breach. [6][7]",
     "The leak site itself was not opened."
    ],
    "related": {
@@ -25040,6 +25163,38 @@
      "date": "Dec 2026",
      "url": "https://www.provendata.com/blog/everest-ransomware",
      "type": "Vendor profile"
+    },
+    {
+     "n": 6,
+     "title": "Markel Data Breach? (investigation page)",
+     "pub": "ClassAction.org",
+     "date": "11 Dec 2026",
+     "url": "https://www.classaction.org/data-breach-lawsuits/markel-december-2026",
+     "type": "Law-firm lead page"
+    },
+    {
+     "n": 7,
+     "title": "Markel data breach claim",
+     "pub": "Breachsense",
+     "date": "11 Dec 2026 (credentials checked 13 Dec)",
+     "url": "https://www.breachsense.com/breaches/markel-data-breach/",
+     "type": "Breach tracker"
+    },
+    {
+     "n": 8,
+     "title": "Sample individual notice (Markel Insurance, 2 July 2026)",
+     "pub": "California Attorney General (filed copy)",
+     "date": "2 Jul 2026",
+     "url": "https://oag.ca.gov/system/files/Exhibit%20A%20-%20Sample%20Individual%20Notice%20%2807.02.2026%29.pdf",
+     "type": "Regulatory filing"
+    },
+    {
+     "n": 9,
+     "title": "Everest Group Begins Leaking Alleged Liberty Mutual Data",
+     "pub": "BankInfoSecurity",
+     "date": "May 2026",
+     "url": "https://www.bankinfosecurity.com/everest-group-begins-leaking-alleged-liberty-mutual-data-a-31589",
+     "type": "Reporting"
     }
    ]
   },
@@ -50975,13 +51130,15 @@
    "severity": "Medium",
    "topic": "Enterprise software",
    "started": "2026-12-09",
-   "updated": "2026-12-15",
+   "updated": "2026-12-16",
    "takeaways": [
     "Use these Atlassian fixed releases: Bamboo 13.0.3, 12.1.15 or 10.2.28; Bitbucket 10.5.3 or later or 10.2.10 or later; Confluence 11.1.0, 10.2.22 or later or 9.2.31; Crowd 7.2.7; Fisheye and Crucible 4.9.17; Jira and Jira Service Management 11.3.15 or 10.3.29. [2][5]",
     "Correction: an earlier version of this story listed versions such as Bamboo 12.1.14 and Jira 11.3.14 as fixed. Atlassian lists them as affected. [5]",
     "Atlassian counts 154 high-severity flaws and 27 critical flaws in third-party components, and says it assesses the bulletin's third-party items as a non-critical risk to its customers. [5]",
     "The leading first-party flaw is CVE-2026-21614 (8.7) in Bamboo Data Center, reachable by a low-privileged logged-in user. [5][6]",
-    "GitLab released 19.6.3, 19.5.10 and 19.4.12, fixing 30 flaws: 2 High, 20 Medium and 8 Low. [3][4]",
+    "GitLab released 19.6.3, 19.5.10 and 19.4.12, fixing 30 flaws: 2 High, 22 Medium and 6 Low by the vendor's own table. [3][7]",
+    "Correction (16 Dec): an earlier version of this story gave 20 Medium and 8 Low. GitLab's table lists 22 Medium and 6 Low. [3][7]",
+    "The leading GitLab flaw, CVE-2026-109113 (8.5), lets an authenticated user run code in merge request pipelines with access to secrets and runners reserved for protected branches; it affects every release from 18.1 up to the fixed builds. [3][8]",
     "Neither vendor's material opened here reports exploitation of the newly fixed flaws. [2][3]"
    ],
    "frameworks": [
@@ -51031,6 +51188,16 @@
      "t": "Gap review",
      "x": "Argos rechecked the open gaps in this story against newly opened sources.",
      "s": []
+    },
+    {
+     "d": "2026-12-16",
+     "t": "Argos deepening and correction",
+     "x": "GitLab's patch page and two secondary write-ups were opened. The severity counts were corrected to 22 Medium and 6 Low, and the GitLab section was expanded with the protected-branch secrets path, affected branches and interim controls. [3][7][8]",
+     "s": [
+      3,
+      7,
+      8
+     ]
     }
    ],
    "sections": [
@@ -51068,17 +51235,22 @@
     {
      "h": "GitLab: the flaws that matter",
      "p": [
-      "The more severe of the two High items is CVE-2026-109113 (8.5), an authorisation error in merge request pipelines reachable by an authenticated low-privilege user, affecting versions from 18.1. [3]",
-      "The second is CVE-2026-137111 (7.6), an authorisation error involving composite identity that needs a high-privilege token, affecting versions from 18.4. [3]",
-      "Several lower-rated items need no login, including denial of service through large requests or notification email and a client-certificate bypass on GitLab Pages. [3]",
+      "The more severe of the two High items is CVE-2026-109113 (8.5), an incorrect-authorisation flaw in merge request pipelines that could let an authenticated user run code with access to secrets and runners reserved for protected branches; it affects all versions from 18.1 before 19.4.12, 19.5 before 19.5.10 and 19.6 before 19.6.3. [3]",
+      "The second is CVE-2026-137111 (7.6), where a user holding a composite identity token could run pipelines on protected branches and tags that its service account was not permitted to use; it affects versions from 18.4 up to the same fixed builds. [3]",
+      "The 30 fixes break down as 2 High, 22 Medium and 6 Low in GitLab's table; 17 are marked CE/EE and 13 are Enterprise Edition only (Argos count from the table). [3][7]",
+      "Several Medium items need no login, including denial of service through large requests or notification email (CVE-2026-141365, CVE-2026-145260), a client-certificate exposure on GitLab Pages (CVE-2026-141181) and a GitLab for Slack authentication flaw (CVE-2026-110942). [3][7]",
+      "Two Medium items weaken policy enforcement: CVE-2026-13349 (scan execution policies, 6.5) and CVE-2026-92884 (pipeline execution policies, 5.4); five further items concern GitLab Duo settings and the Duo Agent Platform. [3][7]",
       "GitLab.com is already patched and GitLab Dedicated customers need take no action. [3]",
-      "GitLab says the releases add no database migrations and that multi-node deployments should not need downtime. [3]"
+      "GitLab says the releases add no database migrations and that multi-node deployments should not need downtime; Omnibus packages still stop, migrate and restart by default unless a skip-auto-reconfigure file is present. [3]"
      ]
     },
     {
      "h": "Attack chain, actor and indicators",
      "p": [
-      "No actor, campaign or indicator of compromise is published for the flaws in either round. [2][3]",
+      "No actor, campaign or indicator of compromise is published for the flaws in either round. [2][3][7]",
+      "How the leading GitLab flaw would be used, per a secondary write-up: an account that can open a merge request (Developer level or above) triggers a merge request pipeline and reaches protected CI/CD variables and protected runners; the example accounts named are a contractor, an employee or anyone who registered while sign-up was open. [8]",
+      "Argos mapping to ATT&CK: valid or newly created accounts (T1078) feed credential access from CI/CD variables (T1552.001, Unsecured Credentials: Credentials In Files is the nearest fit and is Argos's choice) and, if the stolen secrets reach deployment, supply chain compromise (T1195).",
+      "Single-source caution: the Computing for Geeks page says one GitHub repository claims a proof of concept, which its authors did not run or link; no vendor or government source confirms a public exploit. [8]",
       "Argos view: the realistic abuse path for the leading items starts with an existing low-privilege account, so account hygiene on contractor and bot users is the main compensating control while patches roll out."
      ]
     },
@@ -51086,16 +51258,20 @@
      "h": "Mitigation and what the fixes do not cover",
      "p": [
       "Upgrade to the fixed releases in Atlassian's table and GitLab's patch release. [3][5]",
+      "GitLab lists no workaround; its recommendation is to upgrade affected self-managed installations as soon as possible. [3][8]",
+      "Interim controls suggested by one secondary source, not by GitLab, are to turn off open sign-up, remove unneeded Developer memberships, clear the setting that lets merge request pipelines reach protected variables and runners, and make forks private on projects holding protected variables. [8]",
       "Server-branded Atlassian products are listed as affected while most recommended fixes are Data Center only, so check that a fixed build exists for the licence you hold. [1][5]",
       "A team that upgraded earlier this week to a version taken from the Cyber Centre's 'prior to' numbers may still be on an affected build and should check again. [1][5]",
-      "Upgrading does not remove tokens, accounts or pipeline changes created before the patch; Argos view: review service accounts and CI variables on any instance that was open to untrusted users."
+      "Upgrading does not remove tokens, accounts or pipeline changes created before the patch; Argos view: review service accounts and CI variables on any instance that was open to untrusted users.",
+      "The same secondary source advises rotating protected CI/CD variables after patching where untrusted users had Developer access, creating the new credential before revoking the old one; patching does not undo any secret already read. [8]"
      ]
     },
     {
      "h": "Detection and hunting",
      "p": [
-      "No indicators or detection rules are published for the flaws in either round. [3][5]",
-      "Argos hunting suggestions: on Bamboo, review build plan, agent and permission changes made by low-privilege and service accounts; on Fisheye and Crucible, look for unexpected child processes of the application and for path traversal sequences in requests; on Jira, review links with script content in query strings; on GitLab, review merge request pipelines started by accounts that do not normally run them."
+      "No indicators or detection rules are published for the flaws in either round. [3][5][7]",
+      "Hunting guidance offered by secondary sources, not vendors: check pipeline logs for merge request jobs that used protected runners or variables unexpectedly, review who can open merge requests in projects with protected secrets, and list recent merge request pipeline authors for unfamiliar accounts. [7][8]",
+      "Argos hunting suggestions: on Bamboo, review build plan, agent and permission changes made by low-privilege and service accounts; on Fisheye and Crucible, look for unexpected child processes of the application and for path traversal sequences in requests; on Jira, review links with script content in query strings; on GitLab, review merge request pipelines started by accounts that do not normally run them. Validate any detection before production use."
      ]
     },
     {
@@ -51109,7 +51285,9 @@
      "p": [
       "Library scores of 9.1 to 9.8 sit against Atlassian's reported view that the risk in its products is lower; both can be true, and the public base score should not be read as proof of exploitability. [2]",
       "SecurityOnline's page gives 181 flaws in one place and a roundup of 15 CVEs in another; Atlassian's introduction supports the larger figure of 154 high and 27 critical third-party items. [2][5]",
-      "The GitLab release page gives an affected range starting at version 2.1 for one item, which looks like a typographical error; check the CVE record. [3]",
+      "Counts differ across Argos's own earlier text and the sources: GitLab's table and SecurityOnline both give 22 Medium and 6 Low, so the earlier figure of 20 and 8 was wrong. [3][7]",
+      "The version-range oddity noted earlier (a range beginning at 2.1) was not reproduced on the GitLab page read on 16 December, which gives 18.1 for the leading flaw; it may refer to a different row. [3]",
+      "Exploitation status rests on absence: GitLab's page does not mention exploitation, and two secondary sources say none is reported; one of them adds that CISA does not list the CVE and quotes an EPSS value of 0.00504, which is a probability estimate and not evidence of attack. [3][7][8]",
       "Argos assessment: Medium and Developing, moderate confidence. It would rise on any report of exploitation or a public exploit for the Bamboo or merge request pipeline flaws.",
       "Outlook for 7 to 30 days (Argos): low chance of mass exploitation of the first-party items given that most need an account; watch the unauthenticated library paths for researcher follow-up."
      ]
@@ -51126,24 +51304,24 @@
      [
       "High",
       "2",
-      "[3]"
+      "[3][7]"
      ],
      [
       "Medium",
-      "20",
-      "[3]"
+      "22",
+      "[3][7]"
      ],
      [
       "Low",
-      "8",
-      "[3]"
+      "6",
+      "[3][7]"
      ]
     ]
    },
    "actions": [
     {
      "priority": "P2",
-     "a": "Upgrade self-managed GitLab to 19.6.3, 19.5.10 or 19.4.12",
+     "a": "Upgrade self-managed GitLab to 19.6.3, 19.5.10 or 19.4.12, then rotate protected CI/CD variables on instances where untrusted users held Developer access",
      "owner": "DevOps platform lead",
      "when": "within 1 week",
      "invest": "low",
@@ -51151,7 +51329,8 @@
      "metric": "All instances on a fixed release",
      "src": [
       3,
-      4
+      4,
+      8
      ]
     },
     {
@@ -51169,7 +51348,8 @@
    ],
    "gaps": [
     "Checked 15 Dec: no report of exploitation of the flaws in these two December releases was found. Exploitation attempts reported this month against Jira relate to the separate November bulletin. [2][3]",
-    "Fixed releases for some Bitbucket branches should be read from Atlassian's bulletin directly. [5]"
+    "Fixed releases for some Bitbucket branches should be read from Atlassian's bulletin directly. [5]",
+    "Whether the GitHub proof-of-concept claim for CVE-2026-109113 is genuine is unverified; it rests on one secondary source. [8]"
    ],
    "sources": [
     {
@@ -51219,6 +51399,22 @@
      "date": "9 Dec 2026",
      "url": "https://app.opencve.io/cve/CVE-2026-21614",
      "type": "Tracker"
+    },
+    {
+     "n": 7,
+     "title": "GitLab 19.6.3 fixes 30 vulnerabilities",
+     "pub": "SecurityOnline",
+     "date": "2026-12 (undated on page)",
+     "url": "https://securityonline.info/gitlab-19-6-3-fixes-30-vulnerabilities/",
+     "type": "News"
+    },
+    {
+     "n": 8,
+     "title": "GitLab CVE-2026-109113: check and patch the MR pipeline flaw",
+     "pub": "Computing for Geeks",
+     "date": "12 Dec 2026",
+     "url": "https://computingforgeeks.com/gitlab-cve-2026-109113/",
+     "type": "News"
     }
    ],
    "related": {
@@ -90001,6 +90197,790 @@
      "date": "2026",
      "url": "https://www.sentinelone.com/vulnerability-database/cve-2026-86934/",
      "type": "Analysis"
+    }
+   ]
+  },
+  {
+   "id": "cisa-kev-22-batch-old-web-edge-flaws-2026-12-16",
+   "title": "CISA's 16 December KEV batch: 22 listings, mostly years-old web and edge flaws in Next.js, Grafana, Zyxel, Argo CD, Tomcat, Apache httpd, Adobe Experience Manager and F5, with no campaign named",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Edge devices and vulnerabilities",
+   "started": "2026-12-16",
+   "updated": "2026-12-16",
+   "takeaways": [
+    "CISA added 22 entries to its Known Exploited Vulnerabilities catalogue on 16 December, and 14 of them carry CVE numbers from 2022 to 2025, among them Next.js CVE-2025-29927, Zyxel CVE-2022-0342, Grafana CVE-2025-4123, Argo CD CVE-2024-37152, Tomcat CVE-2023-45648 and Adobe Experience Manager CVE-2025-54249. [12][13]",
+    "The CISA enrichment in the CVE records for Argo CD, Tomcat and Experience Manager now shows exploitation as active, and each record lists an Italian advisory on AI-agent compromise campaigns as a reference; none of the opened sources says who exploited which flaw. [1][2][3]",
+    "Some exploitation signals predate CISA by months: GreyNoise saw Next.js CVE-2025-29927 attacked from hundreds of sources in late August, and an EU list carried several of these flaws from 23 November. [11][15]",
+    "Single-source caution: the Grafana advisory and the CVE record disagree on which builds are fixed, so check the vendor page before relying on a version number. [5][6]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping for the web, edge and management-interface flaws in the batch. [1][4][7]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1595.002",
+     "label": "Active Scanning: Vulnerability Scanning",
+     "note": "Argos mapping for the broad probing GreyNoise recorded against Next.js. [11]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1189",
+     "label": "Drive-by Compromise",
+     "note": "Argos mapping for the Grafana flaw, which needs a user to follow a crafted link. [5]"
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2022-03-28",
+     "t": "Zyxel flaw published",
+     "x": "CVE-2022-0342, an authentication bypass in the CGI program of Zyxel USG, USG FLEX, ATP, VPN and NSG firmware, is published. [7]",
+     "s": [
+      7
+     ]
+    },
+    {
+     "d": "2023-10-10",
+     "t": "Tomcat flaw published",
+     "x": "CVE-2023-45648, a trailer-header parsing flaw that can turn one request into several behind a reverse proxy, is published. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2024-06-06",
+     "t": "Argo CD flaw published",
+     "x": "CVE-2024-37152 exposes settings through /api/v1/settings without a login; fixes are 2.9.17, 2.10.12 and 2.11.3. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2024-07-01",
+     "t": "Apache httpd flaw published",
+     "x": "CVE-2024-38474 is published with 2.4.60 as the fixed release. [9]",
+     "s": [
+      9
+     ]
+    },
+    {
+     "d": "2025-03-21",
+     "t": "Next.js flaw published",
+     "x": "CVE-2025-29927 is published with fixes in 12.3.5, 13.5.9, 14.2.25 and 15.2.3. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
+     "d": "2025-05-01",
+     "t": "ADOdb flaw published",
+     "x": "CVE-2025-46337, scored 10.0, is published with 5.22.9 as the fix. [10]",
+     "s": [
+      10
+     ]
+    },
+    {
+     "d": "2025-05-22",
+     "t": "Grafana flaw published",
+     "x": "CVE-2025-4123 is published; CISA's enrichment at that time recorded no exploitation. [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2025-09-09",
+     "t": "Experience Manager flaw published",
+     "x": "CVE-2025-54249 is published for versions up to 6.5.23.0. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2025-10-17",
+     "t": "VulnCheck lists Zyxel flaw",
+     "x": "One aggregator reports a VulnCheck KEV entry for CVE-2022-0342 dated 17 October 2025. [16]",
+     "s": [
+      16
+     ]
+    },
+    {
+     "d": "2026-05-13",
+     "t": "F5 flaw published",
+     "x": "CVE-2026-41225 is published; the CISA enrichment then recorded no exploitation and not automatable. [8]",
+     "s": [
+      8
+     ]
+    },
+    {
+     "d": "2026-08-30",
+     "t": "Next.js attacks seen",
+     "x": "GreyNoise reports daily unique sources against CVE-2025-29927 rising from no more than 3 to 426, with 798 of 802 sources classed malicious, over 23 to 30 August. [11]",
+     "s": [
+      11
+     ]
+    },
+    {
+     "d": "2026-11-23",
+     "t": "EU list adds four",
+     "x": "An aggregator shows EU-list entries dated 23 November for Liferay CVE-2025-4576 and CVE-2025-4388, Grafana CVE-2025-4123 and Next.js CVE-2025-29927. [15]",
+     "s": [
+      15
+     ]
+    },
+    {
+     "d": "2026-11-25",
+     "t": "Italy and Switzerland warn",
+     "x": "Italy's agency and Switzerland's centre report attacks run by autonomous AI agents that use known flaws and weak passwords on exposed systems. [17][18]",
+     "s": [
+      17,
+      18
+     ]
+    },
+    {
+     "d": "2026-12-16",
+     "t": "CISA adds 22 entries",
+     "x": "The alert lists 22 additions; a third-party tracker shows 19 December as the date for most and 30 December for Chromium. [12][13]",
+     "s": [
+      12,
+      13
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "On 16 December CISA added 22 vulnerabilities to its Known Exploited Vulnerabilities catalogue, citing evidence of active exploitation. [12] Several are already covered in separate Argos stories (Cisco ASA and FTD, FortiWeb, SAP NetWeaver, Veeam, Claris, the Windows HTTP.sys flaw and Chromium). This story covers the rest: older web, edge and DevOps flaws that most patch programmes closed long ago, or never inventoried. [13][14]",
+      "Argos view: a listing of a 2022 firewall bug next to a 2026 zero-day is a reminder that KEV is a record of what attackers use, not of what is new. Estates with unpatched legacy edge devices and forgotten internal tools are the ones this batch hits."
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "The flaws share little technically. Next.js CVE-2025-29927 lets a caller add one HTTP header, x-middleware-subrequest, so the framework skips middleware where many applications run authorisation checks; affected lines run from 11.1.4 up to the fixes at 12.3.5, 13.5.9, 14.2.25 and 15.2.3, and the score is 9.1. [4] Zyxel CVE-2022-0342 is an authentication bypass in the CGI program that gives administrative access on USG/ZyWALL 4.20 to 4.70, USG FLEX 4.50 to 5.20, ATP 4.32 to 5.20, VPN 4.30 to 5.20 and NSG 1.20 to 1.33 Patch 4, scored 9.8. [7]",
+      "Argo CD CVE-2024-37152 lets an unauthenticated caller read the settings endpoint; the record says all sensitive settings are hidden except passwordPattern, scores it 5.3, and lists 2.9.3 to before 2.9.17, 2.10.0 to before 2.10.12 and 2.11.0 to before 2.11.3 as affected. [1] Tomcat CVE-2023-45648 mis-parses invalid HTTP trailer headers, which can make one request count as several and enable request smuggling behind a reverse proxy; the record scores it 5.3. [2] Adobe Experience Manager CVE-2025-54249 is a server-side request forgery in versions up to 6.5.23.0 that lets a low-privileged user read data they should not, scored 6.5. [3]",
+      "Grafana CVE-2025-4123 combines a client-side path traversal with an open redirect to run attacker JavaScript from a plugin on another site; it needs no editor permission and works with anonymous access, and the default content security policy connect-src setting blocks the XSS. [5][6] Apache httpd CVE-2024-38474 is an encoding weakness in mod_rewrite fixed in 2.4.60, and ADOdb CVE-2025-46337 is a SQL injection in the PostgreSQL pg_insert_id() method fixed in 5.22.9. [9][10]",
+      "F5 CVE-2026-41225 differs: it needs an authenticated attacker with at least the Manager role, who can create configuration objects that run commands. The record scores it 7.2 on CVSS 3.1, 8.6 on version 4.0 and 9.1 in an Appliance Mode scenario, and lists 21.0.0 before 21.0.0.2, 17.5.0 before 17.5.1.6 and 17.1.0 before 17.1.3.2 as fixed, with all 16.1.0 releases affected and no fix listed. [8]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "The opened sources give no count of compromised systems, no victims and no geography for any of these listings. CISA's alert text as relayed says only that exploitation was evidenced. [12][13]",
+      "Exposure is uneven. Next.js was the only flaw for which an opened source recorded mass activity: GreyNoise saw daily unique sources rise from at most 3 to 426 and then 495 on a partial final day, with 798 of 802 sources malicious, in the week to 30 August, and noted the population was still growing when the window closed. [11] An aggregator shows EPSS values of 99 percent for Next.js, 97 percent for Grafana and 95 percent for Zyxel, against 2 percent for Argo CD, httpd and Experience Manager; EPSS is a probability estimate, not evidence of attack. [12]",
+      "Argos view: the likeliest victims are organisations that run these products on the internet without owning them centrally, such as a marketing team's Experience Manager, a platform team's Argo CD, an old branch firewall or a Grafana instance exposed for dashboards."
+     ]
+    },
+    {
+     "h": "Attack chain, step by step",
+     "p": [
+      "No source describes a single chain, and the flaws are probably used separately. What each opened source supports is below. [1][4][5][7]",
+      "1. Reconnaissance: attackers scan for reachable products; GreyNoise recorded this for Next.js. [11] (Argos mapping to T1595.002)",
+      "2. Initial access or exposure: a request with the x-middleware-subrequest header bypasses Next.js middleware checks; a crafted request to a vulnerable Zyxel CGI gives administrative access; an unauthenticated call to /api/v1/settings reveals Argo CD settings. [4][7][1] (Argos mapping to T1190)",
+      "3. Follow-on: what attackers do after access is not described in any opened source. Argos view: administrator access on a firewall, and application access behind a bypassed middleware, are the steps that let an attacker reach internal systems."
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "No actor is named in any opened source. The CVE records for Argo CD, Tomcat and Experience Manager each list an Italian advisory on AI-agent-driven compromise campaigns among their references, and the CISA enrichment in the Argo CD and Tomcat records was stamped 16 December with exploitation active and automatable yes. [1][2][3] Italy's agency and Switzerland's centre said in late November that autonomous agents were exploiting known vulnerabilities and weak passwords on exposed systems, and Italy named the tools ARTEX, CyberStrikeAI, DeepSeek Harness and PentAGI. [17][18] Neither article names Argo CD, Tomcat or Experience Manager. [17][18]",
+      "Argos view: the shared reference is a hint, not proof, that the listings follow AI-agent campaigns. The Italian advisory itself could not be opened, so this link is unconfirmed."
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "No addresses, hashes or domains have been published in the opened sources. The Next.js record advises blocking external requests that carry the x-middleware-subrequest header where patching is not possible, which also gives a log search. [4] Argos suggests, as its own judgement, searching web and proxy logs back to at least 21 March 2025 for that header, for unauthenticated hits on /api/v1/settings of Argo CD and for administrative sessions on Zyxel devices from unfamiliar addresses; many default logs do not record headers, so a clean result may mean nothing."
+     ]
+    },
+    {
+     "h": "Mitigation and remediation, and what the fix does not cover",
+     "p": [
+      "Upgrade to the fixed releases named in the records: Next.js 12.3.5, 13.5.9, 14.2.25 or 15.2.3; Argo CD 2.9.17, 2.10.12 or 2.11.3; Apache httpd 2.4.60; ADOdb 5.22.9; and the F5 releases 21.0.0.2, 17.5.1.6 or 17.1.3.2. [1][4][8][9][10] For Zyxel, the CVE record lists no fixed version and its advisory page could not be opened, so use Zyxel's advisory. [7] For Tomcat, the record's affected and fixed ranges overlap at 9.0.81, so take the version from Apache's own advisory. [2] Adobe's record does not state a fixed version and points to bulletin APSB25-90. [3]",
+      "On Grafana, the CVE record maps builds with the +security-01 suffix to affected and 10.4.19 to 12.0.1 as fixed, while Grafana's advisory lists the +security-01 builds as the fixed versions. [5][6] Argos view: install the newest release of the same minor line and do not rely on either list alone.",
+      "The upgrade removes the flaw but not any foothold taken before it. Devices that were exposed, particularly Zyxel firewalls, need credential rotation and a configuration review, which Argos recommends as judgement."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos view: for financial-services and critical-infrastructure readers the exposure is in supplier-run and shadow instances, such as a vendor's web front end built on Next.js or a regional office firewall. The federal due dates, 19 December for most and 30 December for Chromium by one tracker, bind only US civilian agencies, but 19 December is a useful internal benchmark for internet-facing systems. [13]"
+     ]
+    },
+    {
+     "h": "Competing and conflicting accounts",
+     "p": [
+      "Counts differ: the CISA alert and two relays say 22 entries, while Mallory reports the catalogue rising from 1,828 to 1,849, which is 21. [12][13][14] CVSS for Grafana is 7.6 in the CVE record and advisory but 6.1 in one aggregator table. [5][6][12] One tracker says Next.js was in the EU list from 23 November; another source shows it absent from CISA's catalogue in early September despite the attacks. [15][11]"
+     ]
+    },
+    {
+     "h": "What is not yet known",
+     "p": [
+      "Unknown: the evidence CISA relied on for each entry, which actors are exploiting them, how many systems were compromised, and whether the Italian advisory is the source for the Argo CD, Tomcat and Experience Manager listings. CISA's own alert and catalogue pages could not be opened in this run, so dates and flags come from relays. A named victim, a CISA or vendor statement, or a published indicator set would change the assessment."
+     ]
+    },
+    {
+     "h": "Argos assessment",
+     "p": [
+      "Argos rates this High and Developing. Confidence is high that the 22 entries were added on 16 December, moderate that the older flaws are being exploited at scale because only the Next.js activity is backed by independent traffic data, and low on actor and campaign.",
+      "Outlook for the next 7 to 30 days, in Argos's judgement: scanning for Next.js, Zyxel and Grafana is likely to continue, with new sightings of the lower-profile flaws as scanners add them. A named campaign or confirmed breach would raise the rating to Critical for the affected product."
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Inventory every instance of Next.js, Zyxel USG/ATP/VPN firewalls, Grafana, Argo CD, Tomcat, Apache httpd, Experience Manager, ADOdb and F5 BIG-IP, including supplier-run and unmanaged ones, and upgrade to fixed releases",
+     "owner": "IT operations and application owners",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Exploitation of years-old internet-facing flaws",
+     "metric": "No instance below the fixed versions in the records",
+     "src": [
+      1,
+      4,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Restrict management and administrative interfaces of Zyxel and F5 devices to trusted networks; rotate administrator credentials on any Zyxel device that was internet-reachable",
+     "owner": "Network security lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Administrator takeover of edge devices",
+     "metric": "No management interface reachable from the internet",
+     "src": [
+      7,
+      8
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Search logs back to 21 March 2025 for the x-middleware-subrequest header and unauthenticated requests to Argo CD /api/v1/settings",
+     "owner": "SOC lead",
+     "when": "within 5 days",
+     "invest": "4 to 8 hours",
+     "risk": "Undetected authorisation bypass",
+     "metric": "Review recorded per application",
+     "src": [
+      1,
+      4
+     ]
+    }
+   ],
+   "assets": "Internet-facing web applications, firewalls, Grafana dashboards, Argo CD and Tomcat or httpd servers, including those run by suppliers.",
+   "gaps": [
+    "CISA alert and catalogue pages could not be opened; dates and counts come from relays. [12][13]",
+    "No actor, victim or indicator published for any entry.",
+    "Italian advisory linked in CVE records could not be opened.",
+    "Apple, Liferay and Experience Manager fix details not independently opened."
+   ],
+   "iocs": [],
+   "detections": [
+    {
+     "lang": "spl",
+     "title": "Requests carrying the Next.js middleware-skip header (validate field names for your proxy logs)",
+     "code": "index=web \"x-middleware-subrequest\" | stats count by src_ip, uri_path, status",
+     "src": [
+      4
+     ]
+    }
+   ],
+   "families": [],
+   "sources": [
+    {
+     "n": 1,
+     "title": "CVE record CVE-2024-37152: Argo CD unauthenticated access to settings (record updated with KEV and SSVC data)",
+     "pub": "CVE Program (CVE.org)",
+     "date": "16 Dec 2026",
+     "url": "https://cveawg.mitre.org/api/cve/CVE-2024-37152",
+     "type": "Vulnerability record"
+    },
+    {
+     "n": 2,
+     "title": "CVE record CVE-2023-45648: Apache Tomcat trailer header parsing",
+     "pub": "CVE Program (CVE.org)",
+     "date": "16 Dec 2026",
+     "url": "https://cveawg.mitre.org/api/cve/CVE-2023-45648",
+     "type": "Vulnerability record"
+    },
+    {
+     "n": 3,
+     "title": "CVE record CVE-2025-54249: Adobe Experience Manager server-side request forgery",
+     "pub": "CVE Program (CVE.org)",
+     "date": "16 Dec 2026",
+     "url": "https://cveawg.mitre.org/api/cve/CVE-2025-54249",
+     "type": "Vulnerability record"
+    },
+    {
+     "n": 4,
+     "title": "CVE record CVE-2025-29927: Next.js middleware authorization bypass",
+     "pub": "CVE Program (CVE.org)",
+     "date": "8 Apr 2025",
+     "url": "https://cveawg.mitre.org/api/cve/CVE-2025-29927",
+     "type": "Vulnerability record"
+    },
+    {
+     "n": 5,
+     "title": "CVE record CVE-2025-4123: Grafana cross-site scripting via path traversal and open redirect",
+     "pub": "CVE Program (CVE.org)",
+     "date": "22 May 2025",
+     "url": "https://cveawg.mitre.org/api/cve/CVE-2025-4123",
+     "type": "Vulnerability record"
+    },
+    {
+     "n": 6,
+     "title": "CVE-2025-4123: XSS in Frontend Plugins in Grafana",
+     "pub": "Grafana Labs",
+     "date": "21 May 2025",
+     "url": "https://grafana.com/security/security-advisories/cve-2025-4123/",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 7,
+     "title": "CVE record CVE-2022-0342: Zyxel firewall authentication bypass",
+     "pub": "CVE Program (CVE.org)",
+     "date": "2 Aug 2024",
+     "url": "https://cveawg.mitre.org/api/cve/CVE-2022-0342",
+     "type": "Vulnerability record"
+    },
+    {
+     "n": 8,
+     "title": "CVE record CVE-2026-41225: F5 BIG-IP iControl REST incorrect use of privileged APIs",
+     "pub": "CVE Program (CVE.org)",
+     "date": "14 May 2026",
+     "url": "https://cveawg.mitre.org/api/cve/CVE-2026-41225",
+     "type": "Vulnerability record"
+    },
+    {
+     "n": 9,
+     "title": "CVE record CVE-2024-38474: Apache HTTP Server mod_rewrite encoding weakness",
+     "pub": "CVE Program (CVE.org)",
+     "date": "25 Mar 2025",
+     "url": "https://cveawg.mitre.org/api/cve/CVE-2024-38474",
+     "type": "Vulnerability record"
+    },
+    {
+     "n": 10,
+     "title": "CVE record CVE-2025-46337: ADOdb PostgreSQL pg_insert_id SQL injection",
+     "pub": "CVE Program (CVE.org)",
+     "date": "26 May 2025",
+     "url": "https://cveawg.mitre.org/api/cve/CVE-2025-46337",
+     "type": "Vulnerability record"
+    },
+    {
+     "n": 11,
+     "title": "At The Edge Clear: August 23 - 30, 2026",
+     "pub": "GreyNoise",
+     "date": "2 Sep 2026",
+     "url": "https://www.greynoise.io/resources/at-the-edge-clear-083126",
+     "type": "Original research"
+    },
+    {
+     "n": 12,
+     "title": "CISA Adds 22 Known Exploited Vulnerabilities to Catalog",
+     "pub": "zerohour.day (mirror of the CISA alert)",
+     "date": "16 Dec 2026",
+     "url": "https://zerohour.day/item/cbd10fe895131f1e6f042539d3cce8614fff84c5",
+     "type": "Aggregator"
+    },
+    {
+     "n": 13,
+     "title": "CISA Adds IIS2Bleed and 21 Other Exploited Flaws to KEV: Patch Windows Servers",
+     "pub": "WindowsForum",
+     "date": "16 Dec 2026",
+     "url": "https://windowsforum.com/news/cisa-adds-iis2bleed-and-21-other-exploited-flaws-to-kev-patch-windows-servers.457275/",
+     "type": "Reporting"
+    },
+    {
+     "n": 14,
+     "title": "CISA Expands KEV Catalog With Broad Set of Newly Exploited Enterprise Flaws",
+     "pub": "Mallory",
+     "date": "16 Dec 2026",
+     "url": "https://mallory.ai/stories/01a27cf6-ab97-7514-92d2-c2ff7384ccc9",
+     "type": "Aggregator"
+    },
+    {
+     "n": 15,
+     "title": "Known Exploited Vulnerabilities (CISA + EU KEV)",
+     "pub": "vuln.mlab.sh",
+     "date": "16 Dec 2026",
+     "url": "https://vuln.mlab.sh/kev",
+     "type": "Aggregator"
+    },
+    {
+     "n": 16,
+     "title": "CVE-2022-0342: Zyxel authentication bypass via CGI program",
+     "pub": "exploit-intel.com",
+     "date": "16 Dec 2026",
+     "url": "https://exploit-intel.com/vuln/CVE-2022-0342",
+     "type": "Aggregator"
+    },
+    {
+     "n": 17,
+     "title": "Italy and Switzerland warn of autonomous AI-driven cyberattacks",
+     "pub": "BleepingComputer",
+     "date": "25 Nov 2026",
+     "url": "https://bleepingcomputer.com/news/security/italy-and-switzerland-warn-of-autonomous-ai-driven-cyberattacks",
+     "type": "Reporting"
+    },
+    {
+     "n": 18,
+     "title": "Cyberattacchi con agenti AI: avvertimento dell'ACN",
+     "pub": "Punto Informatico",
+     "date": "26 Nov 2026",
+     "url": "https://www.punto-informatico.it/cyberattacchi-agenti-ai-avvertimento-acn/",
+     "type": "Reporting"
+    }
+   ]
+  },
+  {
+   "id": "drupal-installer-takeover-132165-136716-2026-12",
+   "title": "Drupal core installer takeover (CVE-2026-132165 and CVE-2026-136716): exploited within a day of the fix, a second flaw leaves patched sites open, and both are on CISA's exploited list",
+   "status": "Developing",
+   "severity": "Critical",
+   "topic": "Web platforms and vulnerabilities",
+   "started": "2026-11-18",
+   "updated": "2026-12-16",
+   "takeaways": [
+    "Drupal's first installer flaw, CVE-2026-132165, was fixed on 18 November and the Drupal Security Team received a report of exploitation on live sites as early as 19 November, about a day later. [1][4]",
+    "A second advisory on 25 November says sites that left the installer reachable can still be taken over after the first fix, that this is being exploited, and that the vulnerable state is not visible in the admin interface; fixed releases are 10.6.23, 11.3.23 and 11.4.14. [2][4]",
+    "One security-research note puts about 31,500 internet-facing sites on affected branches, while another page reads the same numbers as 46,500; both come from a single scan and neither is independently verified (single-source). [5][8]",
+    "Upgrading is not enough on its own: the installer should be blocked at the web server, the update hook must run, and administrator accounts, especially user 1, should be reviewed. [2][3][5]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping: the attacker reaches install.php on a live site. [1][2]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1499",
+     "label": "Endpoint Denial of Service",
+     "note": "Argos mapping for the resource exhaustion used to make the installer misread a failed database check. [6][8]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1136",
+     "label": "Create Account",
+     "note": "Argos mapping for attacker-controlled administrator accounts. [8]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1059",
+     "label": "Command and Scripting Interpreter",
+     "note": "Argos mapping for arbitrary PHP execution after takeover. [6][8]"
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-11-16",
+     "t": "Releases pre-announced",
+     "x": "Drupal announces that core security releases are coming. [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2026-11-18",
+     "t": "SA-CORE-2026-017",
+     "x": "Fixes for CVE-2026-132165 ship in 10.6.22, 11.3.22 and 11.4.13; the advisory is rated 20 of 25. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-11-19",
+     "t": "First exploitation reported",
+     "x": "The Security Team says it was told of exploitation on live sites as early as 19:00 UTC on 19 November. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-11-24",
+     "t": "Research published, KEV listing",
+     "x": "Searchlight Cyber publishes a technical write-up, and CISA adds CVE-2026-132165 to its exploited list with a 27 November due date. [5][6][8]",
+     "s": [
+      5,
+      6,
+      8
+     ]
+    },
+    {
+     "d": "2026-11-25",
+     "t": "SA-CORE-2026-019",
+     "x": "Drupal publishes the second advisory, rated 21 of 25, with fixes in 10.6.23, 11.3.23 and 11.4.14. [2][4][7]",
+     "s": [
+      2,
+      4,
+      7
+     ]
+    },
+    {
+     "d": "2026-11-26",
+     "t": "Exposure survey",
+     "x": "StepSecurity publishes a Shodan survey of internet-facing Drupal sites. [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2026-11-27",
+     "t": "Second KEV listing",
+     "x": "CVE-2026-136716 is listed with a 30 November due date and a forensic triage flag. [7]",
+     "s": [
+      7
+     ]
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Singapore alert",
+     "x": "Singapore's agency issues an alert, later updated on 16 December, saying both flaws are exploited. [3]",
+     "s": [
+      3
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "Drupal core ships an install.php file, and under specific conditions an attacker can use it to try to reinstall Drupal on a live site, which can lead to site takeover or remote code execution. [1] The Drupal Security Team received a report that the first flaw, CVE-2026-132165, was exploited on live sites as early as 19 November, a day after the fix. [1][4]",
+      "A week later Drupal said some sites remain open to takeover even after that fix, and that the new flaw, CVE-2026-136716, is also exploited. [2][4] Argos view: Drupal runs many government, education and regulated-sector portals, and installer takeovers give an attacker administrator rights without a password, so this belongs in the first tier of web patching."
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "CVE-2026-132165 is a failure to fail safely. According to the Cloud Security Alliance's research note, early installer checks treat a failed database query as not installed, so an attacker who exhausts database connections can make the installer show its setup forms on a live site, point it at a database they control and create an administrator. [5] SOCRadar and Tech Jacks describe the same mechanism and name file descriptors, database connections and TCP source ports as resources that can be exhausted. [6][8] Drupal itself says some, but not all, exploit paths are blocked if the web server cannot write to settings.php. [1]",
+      "Code execution can follow through Drupal's SQLite option: because the installer does not restrict the file extension of the database path, a .php file under the web root can hold attacker code, which an Apache rewrite weakness can then run. [5][8] Searchlight Cyber tested the technique on Apache and PHP-FPM with MySQL and PostgreSQL across Drupal 8.9 to 11. [8]",
+      "CVE-2026-136716 is described by Drupal as an access bypass affecting sites in unusual or incomplete install states, including production sites; the state is not apparent in the interface, and sites patched for the first flaw can still be affected. [2] The Cloud Security Alliance note says a stored state, an install task recorded without an install time, passed both new guards, but that reading comes from Hive Security and is not confirmed by Drupal. [5]",
+      "Drupal rates the two flaws 20 and 21 out of 25 on its own scale; Singapore's agency gives both 9.8 on CVSS 3.1. [1][2][3] Rescana says the 9.8 for the second flaw comes from CISA's enrichment and not from Drupal or NVD. [7]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "Affected for the first flaw are Drupal 10 before 10.6.22, 11.0.0 to 11.3.21 and 11.4.0 to 11.4.12; Drupal 8 and 9, 10.5 and older, and 11.2 and older are end of life and receive no security coverage. [1] For the second flaw the fixed releases are 10.6.23, 11.3.23 and 11.4.14, and sites already on the 18 November releases are still affected. [4][7]",
+      "On numbers, the Cloud Security Alliance note cites StepSecurity as finding about 55,800 internet-facing Drupal services on 26 November, about 31,500 on affected branches and about 15,000 of those on end-of-life Drupal 8 and 9. [5] Tech Jacks reads the same survey as about 31,500 on vulnerable branches plus roughly 15,000 more on end-of-life versions, a total of 46,500. [8] The two readings conflict, and both are lower bounds from one scan that does not measure the second flaw's exposure. [5][8]",
+      "No victim, sector or country breakdown has been published. [6][7] Argos view: because the attack needs no account and Drupal sites are easy to fingerprint, the real exposure is every Drupal site whose installer path answers, including staging and forgotten sites."
+     ]
+    },
+    {
+     "h": "Attack chain, step by step",
+     "p": [
+      "1. The attacker requests /core/install.php on a live site. [1][6] (Argos mapping to T1190)",
+      "2. For the first flaw, the attacker causes database or system resources to run out so the installer misreads the failure and offers setup. [5][6] (Argos mapping to T1499)",
+      "3. The attacker submits the installer form with database settings of their choice, rewrites settings.php and creates an administrator account. [5][8] (Argos mapping to T1136)",
+      "4. Where the SQLite path is used, PHP written into a .php database file is executed. [5][8] (Argos mapping to T1059)",
+      "5. For the second flaw, Drupal says a site in an unusual or incomplete install state can be taken over through the installer; Drupal has not published the exact trigger. [2][5]"
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "No actor has been named, and Drupal has published no attacker indicators or victim counts. [6][7] The first flaw was credited to Anthropic's OSS Scanner, and the Cloud Security Alliance note says Searchlight Cyber found the same bug independently and treats it as a duplicate. [1][5] The note says how attackers built their exploit is unknown and that any AI role in exploit development is unconfirmed. [5] The note itself says it is AI-assisted and has not been reviewed by the Alliance, so treat its analysis as single-source."
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "No indicators have been published. [6][7] The Cloud Security Alliance note lists hunting hypotheses: bursts of database refusal errors such as PostgreSQL too many clients, MySQL error 1040 and the message Cannot assign requested address alongside installer requests; POST requests to /core/install.php returning 302 or 303; unusually large responses; changes to user 1; unexpected administrators; a non-empty install_session_token; a recent install_time on an older site; extra hash_salt lines in settings.php; and PHP files in the public files directory. [5] StepSecurity suggests a correlation rule on requests matching a .php segment followed by /core/. [5] SOCRadar adds new .php files in the web root, a switch to SQLite in settings.php and a changed site name, and warns that a clean log review does not rule out compromise. [6]",
+      "Argos suggests capturing logs, the database, the file tree and install state before upgrading, because patching and the update hook change the evidence. [5]"
+     ]
+    },
+    {
+     "h": "Mitigation and remediation, and what the fix does not cover",
+     "p": [
+      "Upgrade to 10.6.23, 11.3.23 or 11.4.14, then run the update hook (update.php or drush updatedb) and confirm the install task reads done. [3][4][5] Block /core/install.php at the web server with a prefix match and check that /core/install.php/foo also returns 403 or 404; removing the file is not durable because Composer restores it on each install or update. [5][7] Make settings.php unwritable by the web server, which gives partial protection only. [1][6]",
+      "Drupal says to check logs for unauthorised access, especially changes to or by user 1, set the user 1 email to one you control and consider resetting the password. [2] Sites on end-of-life branches get no fix, so keep the installer blocked and plan a migration. [1][3] Drupal says Drupal Steward subscribers are protected from known vectors but should still upgrade. [1]",
+      "The fix does not tell you whether a site was taken over before it was applied, and a clean version check does not prove a site is clean, because a compromised site may no longer be in the vulnerable state. [7] If indicators appear, rebuild from trusted code, restore a pre-compromise backup, rotate secrets and end sessions. [5]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos view: an attacker with Drupal administrator rights can alter content, harvest form submissions and add scripts that reach visitors, which matters for regulated portals that collect customer or citizen data. Breach-notification duties under GDPR or sector rules depend on evidence of data access, so the log capture above matters before any cleanup. CISA listed the first flaw on 24 November and the second on 27 November, with three-day due dates that bind US civilian agencies only. [7][8]"
+     ]
+    },
+    {
+     "h": "Competing and conflicting accounts",
+     "p": [
+      "The exposure figures conflict, as set out above. [5][8] The Cloud Security Alliance note, written on 27 November, says the second flaw, although confirmed exploited by Drupal, was not yet in CISA's catalogue; Rescana records the listing on 27 November, so the two are consistent only if the listing came later that day. [5][7] Singapore's alert contains a garbled sentence on older affected versions, so version ranges should come from Drupal. [3]"
+     ]
+    },
+    {
+     "h": "What is not yet known",
+     "p": [
+      "Unknown: who is exploiting the flaws, how many sites were taken over, the exact trigger for the second flaw, and whether attackers used AI tools to build exploits. Drupal's advisory listing did not state fixed versions for the second flaw in the text Argos opened, so those come from BleepingComputer and Rescana. [2][4][7] Victim reports, a Drupal statement on the second flaw's trigger, or ransomware use would change the assessment."
+     ]
+    },
+    {
+     "h": "Argos assessment",
+     "p": [
+      "Argos rates this Critical and Developing: unauthenticated takeover, exploitation within a day, two KEV listings and an unpatched end-of-life population. Confidence is high on the mechanism, fixed versions and exploitation, moderate on exposure numbers, and low on actors and victims.",
+      "Outlook for the next 7 to 30 days, in Argos's judgement: opportunistic scanning for install.php should continue because the target list is easy to build, and sites patched only for the first flaw are the most likely to be found compromised. A named victim or a ransomware link would raise urgency further."
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Inventory all Drupal sites, including staging and forgotten ones, and upgrade to 10.6.23, 11.3.23 or 11.4.14, then run the update hook",
+     "owner": "Web platform owner",
+     "when": "within 24 h",
+     "invest": "medium",
+     "risk": "Unauthenticated site takeover",
+     "metric": "No Drupal site below the fixed releases; install task reads done",
+     "src": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Block /core/install.php (prefix match) at the web server on every production site and confirm /core/install.php/foo is refused",
+     "owner": "Web operations",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Installer reachable from the internet",
+     "metric": "External requests to the installer return 403 or 404",
+     "src": [
+      5,
+      7
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Capture logs, database and file tree, then review user 1 and all administrators and look for PHP files in the public files directory",
+     "owner": "SOC lead and web platform owner",
+     "when": "within 72 h",
+     "invest": "4 to 8 hours per site",
+     "risk": "Existing compromise before the patch",
+     "metric": "Review documented per site",
+     "src": [
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Plan migration for Drupal 8, 9 and end-of-life 10.x and 11.x sites",
+     "owner": "Application owner",
+     "when": "within 30 days",
+     "invest": "high",
+     "risk": "No future fixes",
+     "metric": "No end-of-life Drupal in production",
+     "src": [
+      1,
+      3
+     ]
+    }
+   ],
+   "assets": "Drupal core sites, including government, education and customer portals, and their web server logs, databases and settings.php files.",
+   "gaps": [
+    "No actor, victim count or indicators published. [6][7]",
+    "Exposure figures conflict and come from one scan. [5][8]",
+    "Drupal's advisory listing did not state fixed versions for the second flaw in the text opened.",
+    "Cloud Security Alliance note is AI-assisted and unreviewed; the sequel root cause is Hive Security's reading, not Drupal's. [5]",
+    "CISA's own catalogue entries were not opened; KEV dates come from Rescana and Tech Jacks. [7][8]"
+   ],
+   "iocs": [],
+   "detections": [
+    {
+     "lang": "spl",
+     "title": "POST requests to the Drupal installer returning a redirect (validate against your own baseline)",
+     "code": "index=web uri_path=\"/core/install.php*\" method=POST (status=302 OR status=303) | stats count by src_ip, uri_path, status",
+     "src": [
+      5
+     ]
+    },
+    {
+     "lang": "spl",
+     "title": "Installer path hidden behind a .php segment (StepSecurity correlation idea)",
+     "code": "index=web | regex uri_path=\"\\.php/core/\" | stats count by src_ip, uri_path, status",
+     "src": [
+      5
+     ]
+    }
+   ],
+   "families": [],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Drupal core - Highly critical - Remote code execution - SA-CORE-2026-017",
+     "pub": "Drupal Security Team (drupal.org)",
+     "date": "18 Nov 2026 (modified 21 Nov)",
+     "url": "https://www.drupal.org/sa-core-2026-017",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 2,
+     "title": "Drupal core security advisories: SA-CORE-2026-019 and SA-CORE-2026-017 entries",
+     "pub": "Drupal Security Team (drupal.org)",
+     "date": "25 Nov 2026",
+     "url": "https://www.drupal.org/security/core",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 3,
+     "title": "Active Exploitation of Critical Vulnerabilities in Drupal Core (AL-2026-172)",
+     "pub": "Cyber Security Agency of Singapore",
+     "date": "2 Dec 2026 (updated 16 Dec)",
+     "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-172/",
+     "type": "Government advisory"
+    },
+    {
+     "n": 4,
+     "title": "Drupal warns of new site takeover flaw exploited in attacks",
+     "pub": "BleepingComputer",
+     "date": "27 Nov 2026",
+     "url": "https://bleepingcomputer.com/news/security/drupal-warns-of-new-access-bypass-flaw-exploited-in-attacks",
+     "type": "Reporting"
+    },
+    {
+     "n": 5,
+     "title": "Fail2Install and Its Sequel: AI-Found Drupal Installer Takeover (research note)",
+     "pub": "Cloud Security Alliance labs",
+     "date": "27 Nov 2026",
+     "url": "https://labs.cloudsecurityalliance.org/wp-content/uploads/2026/11/CSA_research_note_drupal-fail2install-ai-found-installer-takeover_20261127-csa-styled.pdf",
+     "type": "Analysis"
+    },
+    {
+     "n": 6,
+     "title": "Drupal Fail2Install RCE (CVE-2026-132165) Exploited in the Wild",
+     "pub": "SOCRadar",
+     "date": "Nov 2026",
+     "url": "https://socradar.io/blog/drupal-fail2install-cve-2026-132165/",
+     "type": "Vendor blog"
+    },
+    {
+     "n": 7,
+     "title": "Drupal core CVE-2026-136716 exploited: site takeover in unusual install states, update now",
+     "pub": "Rescana",
+     "date": "Nov 2026",
+     "url": "https://www.rescana.com/post/drupal-core-cve-2026-136716-exploited-site-takeover-in-unusual-install-states-update-now",
+     "type": "Vendor blog"
+    },
+    {
+     "n": 8,
+     "title": "Drupal Installer Flaw Chain (CVE-2026-132165 / CVE-2026-136716) Under Active Exploitation With ~46,500 Sites Exposed",
+     "pub": "Tech Jacks Solutions",
+     "date": "Nov 2026",
+     "url": "https://techjacksolutions.com/scc-intel/drupal-installer-flaw-chain-cve-2026-132165-cve-2026-136716-under-active-exploitation-with-46500-sites-exposed/",
+     "type": "Vendor blog"
     }
    ]
   }
