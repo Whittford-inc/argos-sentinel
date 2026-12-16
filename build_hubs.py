@@ -31,16 +31,16 @@ def page(key, title, blurb, views):
     hp = re.sub(r"<title>.*?</title>", f"<title>Argos Sentinel · {title}</title>", head_prefix, flags=re.S)
     hp = re.sub(r'<meta name="claude:search" content=".*?">', f'<meta name="claude:search" content="{title}: {blurb}">', hp)
     vj = json.dumps([[a, b, c] for a, b, c in views])
-    return f"""{hp}<style>.chips{{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}}.chips button{{min-height:36px}}.hubtools{{display:flex;gap:8px;margin:0 0 8px;justify-content:flex-end}}.hubtools a,.hubtools button{{font-size:13px}}</style></head><body>
+    return f"""{hp}<style>.chips{{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}}.chips button{{min-height:36px}}.hubtools{{display:flex;gap:8px;margin:0 0 8px;justify-content:flex-end}}.hubtools a,.hubtools button{{font-size:13px}}html.hubfs,html.hubfs body{{height:100%;overflow:hidden}}html.hubfs body{{display:flex;flex-direction:column}}html.hubfs main{{flex:1;min-height:0;display:flex;flex-direction:column;padding-bottom:12px}}html.hubfs #pnl{{flex:1;height:auto!important;min-height:0!important}}html.hubfs .foot{{display:none}}</style></head><body>
 {hdr}
 <main><h1 style="margin:8px 0">{title}</h1><p class="m">{blurb}</p>
 <div class="chips" id="vtabs" role="tablist" aria-label="{title} view"></div>
 <div class="hubtools"><a id="alone" href="#" target="_blank" rel="noopener">Open this view on its own page</a><button id="prn" type="button">Print</button></div>
-<iframe id="pnl" title="{title} view" style="width:100%;height:calc(100vh - 230px);min-height:520px;border:0;border-radius:14px;background:var(--card)"></iframe></main>
+<iframe id="pnl" title="{title} view" style="width:100%;flex:1;min-height:0;border:0;border-radius:14px;background:var(--card)"></iframe></main>
 <script>
 const VIEWS={vj};
 function vp(){{const p=new URLSearchParams(location.hash.replace(/^#/,""));return{{v:p.get("v")||VIEWS[0][0],h:p.get("h")||""}}}}
-function show(){{const o=vp(),cur=VIEWS.find(x=>x[0]===o.v)||VIEWS[0];
+function show(){{document.documentElement.classList.add("hubfs");const o=vp(),cur=VIEWS.find(x=>x[0]===o.v)||VIEWS[0];
  document.getElementById("vtabs").innerHTML=VIEWS.map(x=>`<button role="tab" aria-selected="${{x[0]===cur[0]}}" aria-pressed="${{x[0]===cur[0]}}" data-v="${{x[0]}}">${{x[1]}}</button>`).join("");
  const f=document.getElementById("pnl");
  if(f.dataset.k!==cur[0]){{f.dataset.k=cur[0];f.src=cur[2]+"?embed=1"+(o.h?"#"+o.h:"")}}
