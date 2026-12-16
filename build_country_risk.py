@@ -30,7 +30,7 @@ def dl(x):
 def sig(r):
     return '; '.join('%s (%g)'%(x['name'],x['count']) for x in r['signals'][:4])
 tr="".join(f"<tr data-n='{e(r['name'])}' data-ph='{(r['physical'] or 0):.1f}' data-cb='{(r['cyber'] or 0):.1f}' data-ct='{r['cyber_target']}' data-co='{r['cyber_origin']}' data-dt='{dl(r['d_total'])}'><td>{i+1}</td><td><b>{e(r['name'])}</b> <span class='cvn'>{r['iso']}</span></td><td><span class='cv {'bad' if band(r['total'] or 0)=='R' else 'mid' if band(r['total'] or 0) in 'AY' else 'ok'}'>{(r['total'] or 0):.1f}</span></td><td>{(r['cyber'] or 0):.1f}</td><td>{(r['physical'] or 0):.1f}</td><td>{dl(r['d_total'])}</td><td>{'-' if r['p7'] is None or not SHOW_P7 else str(r['p7'])+'%'}</td><td class='cvn'>{e(sig(r))}</td></tr>" for i,r in enumerate(rows))
-page=open("cameras.html",encoding="utf-8").read();head=page[:page.index("<main>")]
+page=open("news_tpl.html",encoding="utf-8").read();head=page[:page.index("<main>")]
 head=re.sub(r"<title>.*?</title>","<title>Argos Sentinel · Country risk</title>",head,flags=re.S)
 head=re.sub(r'<meta name="claude:search" content=".*?">','<meta name="claude:search" content="Country risk index: cyber, physical and combined scores per country with daily change and a 7-day forecast probability, and the signals behind each score.">',head,flags=re.S)
 head=head.replace('aria-current="page">Cameras</a>','>Cameras</a>')

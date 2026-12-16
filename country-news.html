@@ -300,10 +300,6 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   /* quick jump to any page */
   var Q, CUR;
   var DETAIL = [
-    ["shipping.html", "Ship traffic view", "Detail view of the shipping layer", "vessels ais ports chokepoints"],
-    ["grid.html", "Power grid explorer", "Open grid catalogues (also a button on the map)", "electricity energy"],
-    ["cameras.html", "Camera catalogue", "Camera clusters and military sites", "alpr bases"],
-    ["traffic-cams.html", "Live traffic cameras", "US state DOT cameras", "webcams"]
   ];
   function flat() {
     var out = DETAIL.map(function (d) { return [d[0], d[1], "Map detail", d[2] + " " + d[3]]; });

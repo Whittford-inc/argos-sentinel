@@ -102,8 +102,8 @@ if d:
     stc = collections.Counter()
     for (city, st), n in cc.items():
         stc[st] += n
-        if n >= 8: add("Surveillance cameras", "%s, %s: %d cameras" % (city, st, n), "Surveillance camera catalogue (community)", "traffic-cams.html", d.get("asof", ""))
-    for st, n in stc.items(): add("Surveillance cameras", "%s state total: %d cameras" % (st, n), "Surveillance camera catalogue (community)", "traffic-cams.html", d.get("asof", ""))
+        if n >= 8: add("Surveillance cameras", "%s, %s: %d cameras" % (city, st, n), "Surveillance camera catalogue (community)", "globe.html", d.get("asof", ""))
+    for st, n in stc.items(): add("Surveillance cameras", "%s state total: %d cameras" % (st, n), "Surveillance camera catalogue (community)", "globe.html", d.get("asof", ""))
 # map layers
 d = L("layers", "map_pts.json")
 for p in d or []:

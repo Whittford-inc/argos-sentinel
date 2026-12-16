@@ -88,7 +88,7 @@ for x in cat["sources"]:grp.setdefault(x["group"],[]).append(x)
 ct_rows="".join(f"<tr><td colspan=4><b>{e(g)}</b> ({len(v)})</td></tr>"+"".join(f"<tr><td><a href='{e(x['url'])}' rel='noopener' target='_blank'>{e(x['name'])}</a></td><td>{e(x['what'])}</td><td>{e(x['access'])}</td><td>{e(x['use'])}</td></tr>" for x in v) for g,v in grp.items())
 cx_rows="".join(f"<tr><td>{e(x['name'])}</td><td>{e(x['why'])}</td></tr>" for x in cat["excluded"])
 cat_card=f"""<div class="card cvs" style="margin-top:14px"><h2>Source catalog ({len(cat['sources'])} free or open sources)</h2><p style="color:var(--label2);font-size:13px;margin:0 0 8px">Drawn from {e(cat.get('source',''))}. {e(cat.get('note',''))} These are candidates to ingest or use for enrichment; none is queried by Argos today.</p><table><tr><th>Source</th><th>What it offers</th><th>Access</th><th>Useful for</th></tr>{ct_rows}</table><h3 style="margin:16px 0 6px">Left out of the catalog</h3><table><tr><th>Source</th><th>Why</th></tr>{cx_rows}</table></div>"""
-page=open("cameras.html",encoding="utf-8").read();head=page[:page.index("<main>")]
+page=open("news_tpl.html",encoding="utf-8").read();head=page[:page.index("<main>")]
 head=re.sub(r"<title>.*?</title>","<title>Argos Sentinel · Coverage</title>",head,flags=re.S)
 head=re.sub(r'<meta name="claude:search" content=".*?">','<meta name="claude:search" content="Source coverage ledger: which sources Argos queried, which were skipped and why, how fresh each dataset is, and which regions have no news in the last 72 hours.">',head,flags=re.S)
 head=head.replace('aria-current="page">Cameras</a>','>Cameras</a>')

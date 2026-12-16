@@ -1,4 +1,4 @@
-"""Builds the hub pages (system, today, countries, cyber, maplayers, reports, analysis).
+"""Builds the hub pages (system, today, countries, cyber, reports, analysis).
 Each hub is a thin page with tabs; every tab shows an existing page in an iframe (?embed=1, header hidden by argos_nav.js).
 Old pages stay in place (they are the tab content) and redirect to their hub when opened directly (see _map in argos_nav.js).
 Safe to run repeatedly. Run from the site folder."""
@@ -14,8 +14,6 @@ HUBS = {
    [("hotsheet","Hot sheets","hotsheet.html"),("conflicts","Conflicts","conflicts.html"),("risk","Country risk","country-risk.html"),("relations","Relations","relations.html"),("markets","Markets","markets.html")]),
  "cyber": ("Cyber", "Exploited vulnerabilities, ransomware claims, indicator lookup and threat actors.",
    [("vulns","Vulnerabilities","vulns.html"),("ransomware","Ransomware","ransomware.html"),("lookup","Indicator lookup","lookup.html"),("actors","Threat actors","actors.html")]),
- "maplayers": ("Map layers", "Detail views of map layers: shipping, power grid and cameras.",
-   [("shipping","Shipping","shipping.html"),("grid","Power grid","grid.html"),("cameras","Cameras","cameras.html"),("trafficcams","Traffic cameras","traffic-cams.html")]),
  "research": ("Research", "Threat stories, unwritten story candidates, topic dossiers and long-form posts.",
    [("stories","Stories","stories.html"),("candidates","Candidates","candidates.html"),("dossier","Dossier","dossier.html"),("blog","Blog","blog.html"),("artex","December 2026 post","blog-artex-december-2026.html")]),
 }

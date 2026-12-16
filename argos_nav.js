@@ -15,7 +15,7 @@
       return;
     }
     var _pg = (location.pathname.match(/([^\/]+)\.html$/) || [])[1];
-    var _map = { "country-news": "news.html#v=country", "regional": "news.html#v=regional", "cities": "news.html#v=cities", "science": "news.html#v=science", "cyber-tags": "news.html#v=cyber", "labeled": "news.html?cat=Labeled", "legal": "news.html?cat=Legal", "status": "system.html#v=status", "coverage": "system.html#v=coverage", "feeds": "system.html#v=feeds", "datasets": "system.html#v=datasets", "report": "system.html#v=report", "about": "system.html#v=about", "brief": "today.html#v=brief", "whatsnew": "today.html#v=whatsnew", "alerts": "today.html#v=alerts", "conflicts": "world.html#v=conflicts", "markets": "world.html#v=markets", "hotsheet": "world.html#v=hotsheet", "country-risk": "world.html#v=risk", "relations": "world.html#v=relations", "vulns": "cyber.html#v=vulns", "ransomware": "cyber.html#v=ransomware", "lookup": "cyber.html#v=lookup", "actors": "cyber.html#v=actors", "shipping": "maplayers.html#v=shipping", "grid": "maplayers.html#v=grid", "cameras": "maplayers.html#v=cameras", "traffic-cams": "maplayers.html#v=trafficcams", "stories": "research.html#v=stories", "blog": "research.html#v=blog", "blog-artex-december-2026": "research.html#v=artex", "dossier": "research.html#v=dossier", "candidates": "research.html#v=candidates" };
+    var _map = { "country-news": "news.html#v=country", "regional": "news.html#v=regional", "cities": "news.html#v=cities", "science": "news.html#v=science", "cyber-tags": "news.html#v=cyber", "labeled": "news.html?cat=Labeled", "legal": "news.html?cat=Legal", "status": "system.html#v=status", "coverage": "system.html#v=coverage", "feeds": "system.html#v=feeds", "datasets": "system.html#v=datasets", "report": "system.html#v=report", "about": "system.html#v=about", "brief": "today.html#v=brief", "whatsnew": "today.html#v=whatsnew", "alerts": "today.html#v=alerts", "conflicts": "world.html#v=conflicts", "markets": "world.html#v=markets", "hotsheet": "world.html#v=hotsheet", "country-risk": "world.html#v=risk", "relations": "world.html#v=relations", "vulns": "cyber.html#v=vulns", "ransomware": "cyber.html#v=ransomware", "lookup": "cyber.html#v=lookup", "actors": "cyber.html#v=actors", "shipping": "globe.html", "grid": "globe.html", "cameras": "globe.html", "traffic-cams": "globe.html", "stories": "research.html#v=stories", "blog": "research.html#v=blog", "blog-artex-december-2026": "research.html#v=artex", "dossier": "research.html#v=dossier", "candidates": "research.html#v=candidates" };
     if (_pg && _map[_pg]) {
       var _h = location.hash ? location.hash.slice(1) : "";
       location.replace(_map[_pg] + (_h && _map[_pg].indexOf("#v=") > -1 ? "&h=" + encodeURIComponent(_h) : ""));
@@ -29,13 +29,7 @@
   /* [href, label, one-line description, extra search words] */
   var GROUPS = [
     { label: "Home", href: "pulse.html", kw: "start pulse landing situation room" },
-    { label: "Map", items: [
-      ["globe.html", "Globe", "Satellites, flights, infrastructure, ships and more on one map", "globe layers satellites flights infrastructure ships shipping power grid plants cameras bases cables nuclear"],
-      ["maplayers.html#v=shipping", "Shipping", "Ports, routes and vessel traffic", "ships ports vessels"],
-      ["maplayers.html#v=grid", "Power grid", "Plants, lines and substations", "power electricity plants"],
-      ["maplayers.html#v=cameras", "Cameras", "Public camera feeds", "webcams"],
-      ["maplayers.html#v=trafficcams", "Traffic cameras", "Public traffic camera feeds", "roads traffic"]
-    ] },
+    { label: "Map", href: "globe.html", kw: "globe map satellites flights infrastructure ships shipping power grid plants cameras traffic bases cables nuclear" },
     { label: "News", items: [
       ["news.html", "All news", "One scored feed for every category, including legal and machine-labeled articles", "headlines feed legal regulatory labeled tags tone topic"],
       ["today.html#v=brief", "Daily brief", "One-page executive summary to read or print", "executive summary print"],
@@ -305,10 +299,6 @@
   /* quick jump to any page */
   var Q, CUR;
   var DETAIL = [
-    ["shipping.html", "Ship traffic view", "Detail view of the shipping layer", "vessels ais ports chokepoints"],
-    ["grid.html", "Power grid explorer", "Open grid catalogues (also a button on the map)", "electricity energy"],
-    ["cameras.html", "Camera catalogue", "Camera clusters and military sites", "alpr bases"],
-    ["traffic-cams.html", "Live traffic cameras", "US state DOT cameras", "webcams"]
   ];
   function flat() {
     var out = DETAIL.map(function (d) { return [d[0], d[1], "Map detail", d[2] + " " + d[3]]; });
