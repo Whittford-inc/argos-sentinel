@@ -15,7 +15,7 @@
       return;
     }
     var _pg = (location.pathname.match(/([^\/]+)\.html$/) || [])[1];
-    var _map = { "country-news": "news.html#v=country", "regional": "news.html#v=regional", "cities": "news.html#v=cities", "science": "news.html#v=science", "cyber-tags": "news.html#v=cyber", "labeled": "news.html?cat=Labeled", "legal": "news.html?cat=Legal" };
+    var _map = { "country-news": "news.html#v=country", "regional": "news.html#v=regional", "cities": "news.html#v=cities", "science": "news.html#v=science", "cyber-tags": "news.html#v=cyber", "labeled": "news.html?cat=Labeled", "legal": "news.html?cat=Legal", "status": "system.html#v=status", "coverage": "system.html#v=coverage", "feeds": "system.html#v=feeds", "datasets": "system.html#v=datasets", "report": "system.html#v=report", "about": "system.html#v=about", "brief": "today.html#v=brief", "whatsnew": "today.html#v=whatsnew", "alerts": "today.html#v=alerts", "hotsheet": "countries.html#v=hotsheet", "country-risk": "countries.html#v=risk", "relations": "countries.html#v=relations", "vulns": "cyber.html#v=vulns", "ransomware": "cyber.html#v=ransomware", "lookup": "cyber.html#v=lookup", "actors": "cyber.html#v=actors", "shipping": "maplayers.html#v=shipping", "grid": "maplayers.html#v=grid", "cameras": "maplayers.html#v=cameras", "traffic-cams": "maplayers.html#v=trafficcams", "stories": "research.html#v=stories", "blog": "research.html#v=blog", "blog-artex-december-2026": "research.html#v=artex", "dossier": "research.html#v=dossier", "candidates": "research.html#v=candidates", "datalab": "analysis.html#v=datalab", "graph": "analysis.html#v=graph" };
     if (_pg && _map[_pg]) {
       var _h = location.hash ? location.hash.slice(1) : "";
       location.replace(_map[_pg] + (_h && _map[_pg].indexOf("#v=") > -1 ? "&h=" + encodeURIComponent(_h) : ""));
@@ -29,26 +29,32 @@
   /* [href, label, one-line description, extra search words] */
   var GROUPS = [
     { label: "Home", href: "pulse.html", kw: "start pulse landing situation room" },
-    { label: "Map", href: "globe.html", kw: "globe layers satellites flights infrastructure ships shipping power grid plants cameras bases cables nuclear" },
+    { label: "Map", items: [
+      ["globe.html", "Globe", "Satellites, flights, infrastructure, ships and more on one map", "globe layers satellites flights infrastructure ships shipping power grid plants cameras bases cables nuclear"],
+      ["maplayers.html#v=shipping", "Shipping", "Ports, routes and vessel traffic", "ships ports vessels"],
+      ["maplayers.html#v=grid", "Power grid", "Plants, lines and substations", "power electricity plants"],
+      ["maplayers.html#v=cameras", "Cameras", "Public camera feeds", "webcams"],
+      ["maplayers.html#v=trafficcams", "Traffic cameras", "Public traffic camera feeds", "roads traffic"]
+    ] },
     { label: "News", items: [
       ["news.html", "All news", "One scored feed for every category, including legal and machine-labeled articles", "headlines feed legal regulatory labeled tags tone topic"],
-      ["brief.html", "Daily brief", "One-page executive summary to read or print", "executive summary print"],
-      ["stories.html", "Threat stories", "In-depth, sourced write-ups", "reports analysis"],
-      ["blog.html", "Blog", "Longer posts and analysis from Argos Sentinel", "articles writing posts analysis"],
-      ["whatsnew.html", "What's new", "Changes since your last visit", "latest recent"],
+      ["today.html#v=brief", "Daily brief", "One-page executive summary to read or print", "executive summary print"],
+      ["research.html#v=stories", "Threat stories", "In-depth, sourced write-ups", "reports analysis"],
+      ["research.html#v=blog", "Blog", "Longer posts and analysis from Argos Sentinel", "articles writing posts analysis"],
+      ["today.html#v=whatsnew", "What's new", "Changes since your last visit", "latest recent"],
       ["news.html#data", "Download data", "CSV or JSON of any view", "export csv json"]
     ] },
     { label: "Cyber", items: [
-      ["vulns.html", "Exploited vulnerabilities", "CISA KEV with exploit-likelihood scores", "cve kev epss ransomware"],
-      ["ransomware.html", "Ransomware", "Claims by group, country and sector; SEC 8-K filings", "leak site groups victims 8-K"],
-      ["lookup.html", "Indicator lookup", "Check an IP, domain or CVE against every feed", "ioc ip domain cve search threat"],
-      ["actors.html", "Threat actors", "Groups, aliases, software and techniques", "mitre attack apt"]
+      ["cyber.html#v=vulns", "Exploited vulnerabilities", "CISA KEV with exploit-likelihood scores", "cve kev epss ransomware"],
+      ["cyber.html#v=ransomware", "Ransomware", "Claims by group, country and sector; SEC 8-K filings", "leak site groups victims 8-K"],
+      ["cyber.html#v=lookup", "Indicator lookup", "Check an IP, domain or CVE against every feed", "ioc ip domain cve search threat"],
+      ["cyber.html#v=actors", "Threat actors", "Groups, aliases, software and techniques", "mitre attack apt"]
     ] },
     { label: "World", items: [
       ["conflicts.html", "Conflicts", "Events, regions and timelines", "war strikes drones acled"],
-      ["hotsheet.html", "Country hot sheets", "What is going on and why it matters, per country", "summary brief country dossier"],
-      ["relations.html", "Country relations", "How countries treat each other over time", "sentiment tone gdelt diplomacy"],
-      ["country-risk.html", "Country risk", "Cyber and physical risk index", "score forecast"],
+      ["countries.html#v=hotsheet", "Country hot sheets", "What is going on and why it matters, per country", "summary brief country dossier"],
+      ["countries.html#v=relations", "Country relations", "How countries treat each other over time", "sentiment tone gdelt diplomacy"],
+      ["countries.html#v=risk", "Country risk", "Cyber and physical risk index", "score forecast"],
       ["news.html#v=country", "News by country", "Headlines for each country", "region"],
       ["news.html#v=cyber", "Cyber news tags", "Recent news headlines sorted into cyber topics by a small local model (machine labels)", "llm tagging incidents ransomware breach gdelt"],
       ["news.html#v=science", "Science news", "Headlines from NASA, Nature, Science, Quanta and more", "research space physics biology"],
@@ -56,18 +62,22 @@
       ["news.html#v=cities", "Cities", "Where a country's news comes from", "map location"],
       ["markets.html", "Markets", "Volatility, yield curve and cross-asset panels", "stocks economy stress trade exports partners"]
     ] },
-    { label: "Dossier", href: "dossier.html", kw: "dossier threat topic actor profile rundown context" },
-    { label: "Link graph", href: "graph.html", kw: "entities links relations network connections who named together" },
+    { label: "Research", items: [
+      ["research.html#v=stories", "Stories", "Sourced write-ups", "reports analysis"],
+      ["research.html#v=candidates", "Story candidates", "Flagged by the hourly detector, not yet written up", "detector unwritten new"],
+      ["research.html#v=dossier", "Dossier", "Everything Argos holds on any threat, actor, CVE or topic", "profile rundown context lookup"]
+    ], kw: "dossier threat topic actor profile rundown context" , kw: "dossier threat topic actor profile rundown context" },
+    { label: "Link graph", href: "analysis.html#v=graph", kw: "entities links relations network connections who named together" },
     { label: "Honeypot", href: "honeypot.html", kw: "honeypot sensor trap attackers ai agents malware canary own data" },
-    { label: "Data Lab", href: "datalab.html", kw: "trends shifts overlays forecast predict correlation analysis statistics search" },
-    { label: "Alerts", href: "alerts.html", badge: 1, kw: "surge burst watchlist notify" },
+    { label: "Data Lab", href: "analysis.html#v=datalab", kw: "trends shifts overlays forecast predict correlation analysis statistics search" },
+    { label: "Alerts", href: "today.html#v=alerts", badge: 1, kw: "surge burst watchlist notify" },
     { label: "System", items: [
-      ["status.html", "Status", "Last update, failures and self-test", "health run"],
-      ["coverage.html", "Source coverage", "What was queried, skipped and how fresh", "sources ledger"],
-      ["datasets.html", "Datasets", "Open threat datasets ingested as summaries", "telemetry honeypot malware phishing pcap kdd"],
-      ["feeds.html", "Feed scorecard", "Every feed scored, with the requirement it answers", "feeds score collection requirements register quality"],
-      ["report.html", "Report an issue", "Tell us about a bug, wrong data or a bad link (opens a GitHub issue)", "bug feedback problem error wrong broken contact github"],
-      ["about.html", "About and sources", "What it is, credits and licenses", "credits license help"]
+      ["system.html#v=status", "Status", "Last update, failures and self-test", "health run"],
+      ["system.html#v=coverage", "Source coverage", "What was queried, skipped and how fresh", "sources ledger"],
+      ["system.html#v=datasets", "Datasets", "Open threat datasets ingested as summaries", "telemetry honeypot malware phishing pcap kdd"],
+      ["system.html#v=feeds", "Feed scorecard", "Every feed scored, with the requirement it answers", "feeds score collection requirements register quality"],
+      ["system.html#v=report", "Report an issue", "Tell us about a bug, wrong data or a bad link (opens a GitHub issue)", "bug feedback problem error wrong broken contact github"],
+      ["system.html#v=about", "About and sources", "What it is, credits and licenses", "credits license help"]
     ] }
   ];
 
