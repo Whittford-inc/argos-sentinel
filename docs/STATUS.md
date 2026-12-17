@@ -22,6 +22,11 @@ no reporting in held data 172/178; no reported country 66/178; KEV adds with no 
 Actors with reporting from held data: 8 of 949 (17 articles); no new web research or indicators yet. Indicators 0.
 Actors done 0 of 178; articles 0; indicators 0; technique links come from ATT&CK only; actors with "none found": all not yet researched.
 
+## Run 6 (2026-12-17 ~12:10Z)
+- Cleared stale git locks and old bundle temp files on the PC (delete permission granted). PC working tree still holds ~262 files of hourly-refresh data changes (plus CRLF noise); origin has a `data` branch from the refresh job. Not committed to main by this run.
+- New: `build_correlations.py` -> `correlations.json` (186 inferred actor-to-actor links across 99 of 178 groups; 11 hub techniques and 5 hub tools excluded; 2 possible duplicates by alias clash). Score breakdown, sources and "inferred, not proof" on every link; build fails on fewer than 2 sources. 7 tests in tests/test_correlations.py pass. Wired into update_all.py as one optional fail-soft step (ci/refresh-data.yml unchanged). Method and limits: docs/CORRELATIONS.md.
+- Skeptic pass: first scoring saturated at 100 for large groups and small tool-only pairs; fixed with an overlap coefficient, an evidence guard and a 70 cap for single-kind evidence. Not yet shown in any page.
+
 ## Problems and decisions
 - PC folder was not connected this run (no connectedFolders), so no PC STATUS/RUNLOG to resume from and no bundle merge on the PC. Worked from the GitHub clone; delivery is a git bundle attached to the session.
 - selftest fails on spaceweather.json (JSONDecodeError): pre-existing on unmodified main; not touched.
@@ -32,5 +37,6 @@ Actors done 0 of 178; articles 0; indicators 0; technique links come from ATT&CK
 ## Skills worth adding
 None vetted this run (no skill search was done; nothing installed).
 
-## Next 10 steps
+## Next 10 steps (run 6 update: step 5 started; UI for correlations is next)
+0. Show correlations.json in the Data Lab (why-linked panel with `parts`, `sources`, `context`) and on the Actors page.
 1. Merge this branch on the PC and push. 2. Show actor_reporting.json on the Actors page. 2b. Work Stream A web research for the most active ATT&CK groups (sourced articles, summaries, indicators with URLs). 3. docs/ONTOLOGY.md and typed links in argos_entities.py. 4. Evidence panel "why are these linked" in the Data Lab graph. 5. Derived correlations builder (shared techniques/tools/CVEs with rarity). 6. Hub down-weight lists. 7. Export (STIX, MISP, Navigator, CSV) with format tests. 8. Case board in URL. 9. Skeptic mode toggle. 10. Back-test of converging signals once history exists.

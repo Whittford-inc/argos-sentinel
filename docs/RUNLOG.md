@@ -6,3 +6,7 @@
 - 2026-12-17T06:11Z run 3: took over stale lock (04:09Z). PC folder connected. Syncing clone via bundle.
 - 2026-12-17T08:11Z run 4: took over stale lock (06:11Z). PC reachable.
 - 2026-12-17T08:30Z run 4: Actors page shows actor_reporting.json (reporting list or none found); tests pass; merged on PC.
+- 2026-12-17T12:10Z run 6: lock was released (10:11Z). Cleared stale .git locks and bundle temps on PC. Built build_correlations.py, tests, docs/CORRELATIONS.md on branch overnight/correlations-1217; wired into update_all.py.
+- 2026-12-17T10:11Z run 5: took over stale lock (08:11Z). PC reachable; clone in sync at 87566c6.
+- 2026-12-17T10:15Z run 5: no new feature work. PC tree has ~264 uncommitted hourly-refresh data changes plus stale .git/HEAD.lock and ORIG_HEAD.lock and two *.bundle.tmp.lock files staged; merging code onto a dirty tree risks conflicts, so nothing was merged. Local origin/main equals HEAD (87566c6), so the earlier push looks done (not re-fetched). Next run: commit or stash the data changes first, clear the stale locks (needs delete permission), then do STATUS next steps 2b and 3.
+- 2026-12-17T12:40Z run 6: merged overnight correlations work on PC main (fast-forward). Push pending (see STATUS).

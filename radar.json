@@ -1,12 +1,10 @@
 {
- "built": "2026-12-15T17:03:28Z",
+ "built": "2026-12-17T12:31:23Z",
  "license": "Cloudflare Radar data, CC BY-NC 4.0, attribution: Cloudflare Radar",
  "series": {
   "l7_attacks_28d": {
    "serie_0": {
     "timestamps": [
-     "2026-11-17T00:00:00Z",
-     "2026-11-18T00:00:00Z",
      "2026-11-19T00:00:00Z",
      "2026-11-20T00:00:00Z",
      "2026-11-21T00:00:00Z",
@@ -32,11 +30,11 @@
      "2026-12-11T00:00:00Z",
      "2026-12-12T00:00:00Z",
      "2026-12-13T00:00:00Z",
-     "2026-12-14T00:00:00Z"
+     "2026-12-14T00:00:00Z",
+     "2026-12-15T00:00:00Z",
+     "2026-12-16T00:00:00Z"
     ],
     "values": [
-     "0.904288",
-     "0.951576",
      "0.912489",
      "0.856535",
      "0.885165",
@@ -62,14 +60,16 @@
      "0.819687",
      "0.787557",
      "0.770719",
-     "0.728687"
+     "0.728687",
+     "0.818873",
+     "0.80715"
     ]
    },
    "meta": {
     "dateRange": [
      {
-      "startTime": "2026-11-17T00:00:00Z",
-      "endTime": "2026-12-15T00:00:00Z"
+      "startTime": "2026-11-19T00:00:00Z",
+      "endTime": "2026-12-17T00:00:00Z"
      }
     ],
     "confidenceInfo": {
@@ -78,7 +78,7 @@
     },
     "normalization": "MIN0_MAX",
     "aggInterval": "ONE_DAY",
-    "lastUpdated": "2026-12-15T15:30:00Z",
+    "lastUpdated": "2026-12-17T10:30:00Z",
     "units": [
      {
       "name": "*",
@@ -90,8 +90,6 @@
   "l3_attacks_28d": {
    "serie_0": {
     "timestamps": [
-     "2026-11-17T00:00:00Z",
-     "2026-11-18T00:00:00Z",
      "2026-11-19T00:00:00Z",
      "2026-11-20T00:00:00Z",
      "2026-11-21T00:00:00Z",
@@ -117,11 +115,11 @@
      "2026-12-11T00:00:00Z",
      "2026-12-12T00:00:00Z",
      "2026-12-13T00:00:00Z",
-     "2026-12-14T00:00:00Z"
+     "2026-12-14T00:00:00Z",
+     "2026-12-15T00:00:00Z",
+     "2026-12-16T00:00:00Z"
     ],
     "values": [
-     "0.261588",
-     "0.195715",
      "0.276687",
      "0.478934",
      "0.638802",
@@ -147,14 +145,16 @@
      "1.0",
      "0.878694",
      "0.559053",
-     "0.33368"
+     "0.33368",
+     "0.594654",
+     "0.783534"
     ]
    },
    "meta": {
     "dateRange": [
      {
-      "startTime": "2026-11-17T00:00:00Z",
-      "endTime": "2026-12-15T00:00:00Z"
+      "startTime": "2026-11-19T00:00:00Z",
+      "endTime": "2026-12-17T00:00:00Z"
      }
     ],
     "confidenceInfo": {
@@ -163,7 +163,7 @@
     },
     "normalization": "MIN0_MAX",
     "aggInterval": "ONE_DAY",
-    "lastUpdated": "2026-12-15T15:15:00Z",
+    "lastUpdated": "2026-12-17T10:15:00Z",
     "units": [
      {
       "name": "*",
@@ -175,8 +175,6 @@
   "http_traffic_28d": {
    "serie_0": {
     "timestamps": [
-     "2026-11-17T00:00:00Z",
-     "2026-11-18T00:00:00Z",
      "2026-11-19T00:00:00Z",
      "2026-11-20T00:00:00Z",
      "2026-11-21T00:00:00Z",
@@ -202,44 +200,46 @@
      "2026-12-11T00:00:00Z",
      "2026-12-12T00:00:00Z",
      "2026-12-13T00:00:00Z",
-     "2026-12-14T00:00:00Z"
+     "2026-12-14T00:00:00Z",
+     "2026-12-15T00:00:00Z",
+     "2026-12-16T00:00:00Z"
     ],
     "values": [
-     "0.956615",
-     "0.949891",
-     "0.945482",
-     "0.925692",
-     "0.864062",
-     "0.865309",
-     "0.950814",
-     "0.959635",
-     "0.956942",
-     "0.939724",
-     "0.947219",
-     "0.891203",
-     "0.894406",
-     "0.98019",
-     "0.984858",
-     "0.977806",
-     "0.982795",
-     "0.975368",
-     "0.910292",
-     "0.905904",
-     "0.991286",
-     "0.995828",
-     "0.99948",
-     "0.999778",
-     "0.978631",
-     "0.905543",
-     "0.911966",
-     "1.0"
+     "0.936225",
+     "0.916629",
+     "0.855602",
+     "0.856837",
+     "0.941505",
+     "0.950239",
+     "0.947573",
+     "0.930523",
+     "0.937945",
+     "0.882477",
+     "0.885649",
+     "0.970593",
+     "0.975215",
+     "0.968233",
+     "0.973173",
+     "0.965818",
+     "0.90138",
+     "0.897035",
+     "0.98158",
+     "0.986078",
+     "0.989694",
+     "0.98999",
+     "0.969049",
+     "0.896677",
+     "0.903037",
+     "0.990209",
+     "1.0",
+     "0.998343"
     ]
    },
    "meta": {
     "dateRange": [
      {
-      "startTime": "2026-11-17T00:00:00Z",
-      "endTime": "2026-12-15T00:00:00Z"
+      "startTime": "2026-11-19T00:00:00Z",
+      "endTime": "2026-12-17T00:00:00Z"
      }
     ],
     "confidenceInfo": {
@@ -248,7 +248,7 @@
     },
     "normalization": "MIN0_MAX",
     "aggInterval": "ONE_DAY",
-    "lastUpdated": "2026-12-15T16:20:00Z",
+    "lastUpdated": "2026-12-17T11:50:00Z",
     "units": [
      {
       "name": "*",
@@ -259,6 +259,47 @@
   },
   "outages_28d": {
    "annotations": [
+    {
+     "id": "1762",
+     "dataSource": "ALL",
+     "description": "Movistar Colombia (Colombia Telecomunicaciones) experienced a major disruption to its fixed and mobile Internet services",
+     "tags": [],
+     "scope": null,
+     "startDate": "2026-12-15T19:30:00Z",
+     "endDate": "2026-12-16T00:15:00Z",
+     "locations": [],
+     "asns": [
+      3816
+     ],
+     "geoIds": [],
+     "origins": [],
+     "entities": [
+      {
+       "entityType": "AS",
+       "entityValue": "3816",
+       "entityName": "COLOMBIA TELECOMUNICACIONES S.A. ESP",
+       "entityLocation": "CO"
+      }
+     ],
+     "eventType": "OUTAGE",
+     "linkedUrl": "https://x.com/CloudflareRadar/status/2132944553426702575",
+     "asnsDetails": [
+      {
+       "asn": "3816",
+       "name": "COLOMBIA TELECOMUNICACIONES S.A. ESP",
+       "location": {
+        "code": "CO",
+        "name": "Colombia"
+       }
+      }
+     ],
+     "locationsDetails": [],
+     "originsDetails": [],
+     "outage": {
+      "outageCause": "UNKNOWN",
+      "outageType": "NETWORK"
+     }
+    },
     {
      "id": "1761",
      "dataSource": "ALL",
@@ -624,47 +665,6 @@
      }
     },
     {
-     "id": "1752",
-     "dataSource": "ALL",
-     "description": "A fixed-line network disruption caused a significant drop in Internet traffic from Salt (AS15796) in Switzerland",
-     "tags": [],
-     "scope": null,
-     "startDate": "2026-11-18T19:15:00Z",
-     "endDate": "2026-11-18T23:00:00Z",
-     "locations": [],
-     "asns": [
-      15796
-     ],
-     "geoIds": [],
-     "origins": [],
-     "entities": [
-      {
-       "entityType": "AS",
-       "entityValue": "15796",
-       "entityName": "SALT-CH",
-       "entityLocation": "CH"
-      }
-     ],
-     "eventType": "OUTAGE",
-     "linkedUrl": "https://x.com/CloudflareRadar/status/2123352509846818853",
-     "asnsDetails": [
-      {
-       "asn": "15796",
-       "name": "SALT-CH",
-       "location": {
-        "code": "CH",
-        "name": "Switzerland"
-       }
-      }
-     ],
-     "locationsDetails": [],
-     "originsDetails": [],
-     "outage": {
-      "outageCause": "UNKNOWN",
-      "outageType": "NETWORK"
-     }
-    },
-    {
      "id": "1751",
      "dataSource": "ALL",
      "description": "A fault on the SEA-ME-WE 5 submarine cable off Pakistan's coast caused a drop in Internet traffic across Pakistan",
@@ -708,134 +708,134 @@
     {
      "targetCountryAlpha2": "US",
      "targetCountryName": "United States",
-     "value": "56.597163",
+     "value": "56.550143",
      "rank": 1
     },
     {
      "targetCountryAlpha2": "CA",
      "targetCountryName": "Canada",
-     "value": "7.126430",
+     "value": "7.001851",
      "rank": 2
     },
     {
      "targetCountryAlpha2": "GB",
      "targetCountryName": "United Kingdom",
-     "value": "3.272656",
+     "value": "3.257271",
      "rank": 3
     },
     {
      "targetCountryAlpha2": "MY",
      "targetCountryName": "Malaysia",
-     "value": "3.008192",
+     "value": "3.028063",
      "rank": 4
     },
     {
      "targetCountryAlpha2": "IL",
      "targetCountryName": "Israel",
-     "value": "2.883694",
+     "value": "2.840696",
      "rank": 5
     },
     {
      "targetCountryAlpha2": "DE",
      "targetCountryName": "Germany",
-     "value": "2.296212",
+     "value": "2.300858",
      "rank": 6
-    },
-    {
-     "targetCountryAlpha2": "CN",
-     "targetCountryName": "China",
-     "value": "2.115939",
-     "rank": 7
     },
     {
      "targetCountryAlpha2": "FR",
      "targetCountryName": "France",
-     "value": "2.058829",
+     "value": "2.097067",
+     "rank": 7
+    },
+    {
+     "targetCountryAlpha2": "CN",
+     "targetCountryName": "China",
+     "value": "2.083123",
      "rank": 8
     },
     {
      "targetCountryAlpha2": "CY",
      "targetCountryName": "Cyprus",
-     "value": "1.641825",
+     "value": "1.749252",
      "rank": 9
     },
     {
      "targetCountryAlpha2": "AU",
      "targetCountryName": "Australia",
-     "value": "1.334285",
+     "value": "1.284323",
      "rank": 10
     },
     {
      "targetCountryAlpha2": "HK",
      "targetCountryName": "Hong Kong",
-     "value": "1.097127",
+     "value": "1.122633",
      "rank": 11
     },
     {
      "targetCountryAlpha2": "IN",
      "targetCountryName": "India",
-     "value": "0.985617",
+     "value": "0.977131",
      "rank": 12
     },
     {
      "targetCountryAlpha2": "SG",
      "targetCountryName": "Singapore",
-     "value": "0.908065",
+     "value": "0.923909",
      "rank": 13
     },
     {
      "targetCountryAlpha2": "SE",
      "targetCountryName": "Sweden",
-     "value": "0.784547",
+     "value": "0.788889",
      "rank": 14
-    },
-    {
-     "targetCountryAlpha2": "UA",
-     "targetCountryName": "Ukraine",
-     "value": "0.710369",
-     "rank": 15
     },
     {
      "targetCountryAlpha2": "TR",
      "targetCountryName": "Turkey",
-     "value": "0.698164",
+     "value": "0.760706",
+     "rank": 15
+    },
+    {
+     "targetCountryAlpha2": "UA",
+     "targetCountryName": "Ukraine",
+     "value": "0.706238",
      "rank": 16
     },
     {
      "targetCountryAlpha2": "CH",
      "targetCountryName": "Switzerland",
-     "value": "0.595976",
+     "value": "0.592519",
      "rank": 17
-    },
-    {
-     "targetCountryAlpha2": "BR",
-     "targetCountryName": "Brazil",
-     "value": "0.587034",
-     "rank": 18
     },
     {
      "targetCountryAlpha2": "AE",
      "targetCountryName": "United Arab Emirates",
-     "value": "0.569617",
-     "rank": 19
+     "value": "0.584598",
+     "rank": 18
     },
     {
      "targetCountryAlpha2": "IT",
      "targetCountryName": "Italy",
-     "value": "0.563492",
+     "value": "0.562248",
+     "rank": 19
+    },
+    {
+     "targetCountryAlpha2": "BR",
+     "targetCountryName": "Brazil",
+     "value": "0.559952",
      "rank": 20
     }
    ],
    "meta": {
     "dateRange": [
      {
-      "startTime": "2026-11-17T17:00:00Z",
-      "endTime": "2026-12-15T17:00:00Z"
+      "startTime": "2026-11-19T12:00:00Z",
+      "endTime": "2026-12-17T12:00:00Z"
      }
     ],
     "confidenceInfo": null,
     "normalization": "PERCENTAGE",
-    "lastUpdated": "2026-12-15T15:30:00Z",
+    "lastUpdated": "2026-12-17T10:30:00Z",
     "units": [
      {
       "name": "*",
@@ -849,134 +849,134 @@
     {
      "originCountryAlpha2": "US",
      "originCountryName": "United States",
-     "value": "21.395319",
+     "value": "21.850173",
      "rank": 1
     },
     {
      "originCountryAlpha2": "CN",
      "originCountryName": "China",
-     "value": "10.796668",
+     "value": "10.454795",
      "rank": 2
     },
     {
      "originCountryAlpha2": "ID",
      "originCountryName": "Indonesia",
-     "value": "5.201366",
+     "value": "5.190975",
      "rank": 3
     },
     {
      "originCountryAlpha2": "SG",
      "originCountryName": "Singapore",
-     "value": "4.779198",
+     "value": "4.72969",
      "rank": 4
-    },
-    {
-     "originCountryAlpha2": "DE",
-     "originCountryName": "Germany",
-     "value": "3.691064",
-     "rank": 5
     },
     {
      "originCountryAlpha2": "BR",
      "originCountryName": "Brazil",
-     "value": "3.674719",
+     "value": "3.762117",
+     "rank": 5
+    },
+    {
+     "originCountryAlpha2": "DE",
+     "originCountryName": "Germany",
+     "value": "3.695214",
      "rank": 6
     },
     {
      "originCountryAlpha2": "IN",
      "originCountryName": "India",
-     "value": "3.269201",
+     "value": "3.274422",
      "rank": 7
     },
     {
      "originCountryAlpha2": "FR",
      "originCountryName": "France",
-     "value": "3.118193",
+     "value": "3.083218",
      "rank": 8
     },
     {
      "originCountryAlpha2": "NL",
      "originCountryName": "Netherlands",
-     "value": "2.96171",
+     "value": "2.992997",
      "rank": 9
     },
     {
      "originCountryAlpha2": "GB",
      "originCountryName": "United Kingdom",
-     "value": "2.285104",
+     "value": "2.307408",
      "rank": 10
     },
     {
      "originCountryAlpha2": "BE",
      "originCountryName": "Belgium",
-     "value": "2.006199",
+     "value": "2.000714",
      "rank": 11
-    },
-    {
-     "originCountryAlpha2": "KR",
-     "originCountryName": "Korea, South",
-     "value": "1.826111",
-     "rank": 12
     },
     {
      "originCountryAlpha2": "JP",
      "originCountryName": "Japan",
-     "value": "1.822168",
-     "rank": 13
+     "value": "1.812919",
+     "rank": 12
     },
     {
-     "originCountryAlpha2": "VN",
-     "originCountryName": "Vietnam",
-     "value": "1.771534",
-     "rank": 14
+     "originCountryAlpha2": "KR",
+     "originCountryName": "Korea, South",
+     "value": "1.806329",
+     "rank": 13
     },
     {
      "originCountryAlpha2": "RU",
      "originCountryName": "Russian Federation",
-     "value": "1.770979",
+     "value": "1.785573",
+     "rank": 14
+    },
+    {
+     "originCountryAlpha2": "VN",
+     "originCountryName": "Vietnam",
+     "value": "1.769776",
      "rank": 15
     },
     {
      "originCountryAlpha2": "HK",
      "originCountryName": "Hong Kong",
-     "value": "1.626859",
+     "value": "1.65167",
      "rank": 16
     },
     {
      "originCountryAlpha2": "PK",
      "originCountryName": "Pakistan",
-     "value": "1.179844",
+     "value": "1.198107",
      "rank": 17
     },
     {
      "originCountryAlpha2": "CA",
      "originCountryName": "Canada",
-     "value": "1.172519",
+     "value": "1.178053",
      "rank": 18
     },
     {
      "originCountryAlpha2": "TR",
      "originCountryName": "Turkey",
-     "value": "1.135837",
+     "value": "1.131437",
      "rank": 19
     },
     {
      "originCountryAlpha2": "PH",
      "originCountryName": "Philippines",
-     "value": "1.130058",
+     "value": "1.119824",
      "rank": 20
     }
    ],
    "meta": {
     "dateRange": [
      {
-      "startTime": "2026-11-17T17:00:00Z",
-      "endTime": "2026-12-15T17:00:00Z"
+      "startTime": "2026-11-19T12:00:00Z",
+      "endTime": "2026-12-17T12:00:00Z"
      }
     ],
     "confidenceInfo": null,
     "normalization": "PERCENTAGE",
-    "lastUpdated": "2026-12-15T15:30:00Z",
+    "lastUpdated": "2026-12-17T10:30:00Z",
     "units": [
      {
       "name": "*",
