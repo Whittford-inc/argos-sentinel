@@ -7,6 +7,7 @@
 var KEY="argos.dl.3d",KM="argos.dl.3dmode",LS=function(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 var $=function(i){return document.getElementById(i)};
+var DOCC="#C6F24E",CLC="#FF9F2E";try{var _cs=getComputedStyle(document.documentElement);DOCC=_cs.getPropertyValue("--a-iris").trim()||DOCC;CLC=_cs.getPropertyValue("--a-orange").trim()||CLC}catch(e){}
 var S={yaw:.6,pitch:-.35,zoom:1,auto:!reduce,mode:LS(KM)==="sphere"?"sphere":"cloud"},scene=null,raf=0,busy=false;
 function on(){return LS(KEY)==="1"}
 function lab(g){var a=g.getAttribute("aria-label")||"",m=/^[^:]*:\s*(.*?),\s*named in/.exec(a);return m?m[1]:a}
@@ -15,8 +16,9 @@ function read(svg){
  gs.forEach(function(g){var c=g.querySelector("circle");if(!c)return;var k=g.getAttribute("data-k"),x=+c.getAttribute("cx"),y=+c.getAttribute("cy"),h=/sx-h(\d)/.exec(g.getAttribute("class")||"");
   var n={k:k,l:lab(g),x:x,y:y,r:+c.getAttribute("r")||6,f:c.getAttribute("fill")||"#8aa",hop:h?+h[1]:1,c:c.getAttribute("stroke")==="#fff",el:g};
   ix[c.getAttribute("cx")+","+c.getAttribute("cy")]=nodes.length;nodes.push(n)});
- var edges=[];svg.querySelectorAll("line.sx-e").forEach(function(l){var a=ix[l.getAttribute("x1")+","+l.getAttribute("y1")],b=ix[l.getAttribute("x2")+","+l.getAttribute("y2")];
-  if(a==null||b==null||a===b)return;var cl=l.getAttribute("class")||"";edges.push({a:a,b:b,w:+l.getAttribute("stroke-width")||1,o:+(l.style.getPropertyValue("--c")||.4),doc:/sx-st/.test(cl),el:l})});
+ var byk={};nodes.forEach(function(n,i){byk[n.k]=i});
+ var edges=[];svg.querySelectorAll("line.sx-e").forEach(function(l){var ka=l.getAttribute("data-a"),kb=l.getAttribute("data-b"),a=ka!=null?byk[ka]:ix[l.getAttribute("x1")+","+l.getAttribute("y1")],b=kb!=null?byk[kb]:ix[l.getAttribute("x2")+","+l.getAttribute("y2")];
+  if(a==null||b==null||a===b)return;var cl=l.getAttribute("class")||"";edges.push({a:a,b:b,w:+l.getAttribute("stroke-width")||1,o:+(l.style.getPropertyValue("--c")||.4),doc:/sx-st/.test(cl),cl:/sx-cl/.test(cl),el:l})});
  return {nodes:nodes,edges:edges}}
 function layout(G){
  var N=G.nodes,n=N.length,mx=0,my=0;N.forEach(function(p){mx+=p.x;my+=p.y});mx/=n;my/=n;var sc=0;N.forEach(function(p){sc=Math.max(sc,Math.hypot(p.x-mx,p.y-my))});sc=100/(sc||1);
@@ -44,7 +46,7 @@ function sphereFit(G){
 function build(svg){
  var G=read(svg);if(G.nodes.length<2)return false;layout(G);sphereFit(G);
  var w=document.createElement("div");w.id="sx3";w.style.cssText="margin:10px 0";
- w.innerHTML='<div class="sx-tools" role="group" aria-label="3D view controls"><button type="button" class="sx-chip" data-m="cloud">Cloud</button><button type="button" class="sx-chip" data-m="sphere">Sphere</button><button type="button" class="sx-chip" id="sx3-auto">Auto-rotate</button><button type="button" class="sx-chip" id="sx3-reset">Reset view</button><button type="button" class="sx-chip" id="sx3-fs">Full screen</button><button type="button" class="sx-chip" id="sx3-off">Back to 2D</button><span class="sx-m">Drag to spin, scroll to zoom. Click an item for its evidence, double-click to make it the centre.</span></div><div style="position:relative"><canvas id="sx3-cv" role="img" aria-label="3D view of the relationship diagram. The same relationships are listed under the diagram." style="width:100%;height:clamp(600px,82vh,1000px);display:block;border-radius:14px;background:radial-gradient(ellipse at center,#10182a,#05070d);cursor:grab;touch-action:none"></canvas><div id="sx3-tip" style="position:absolute;pointer-events:none;display:none;padding:4px 8px;border-radius:8px;background:rgba(10,14,24,.9);color:#fff;font:12px system-ui;border:1px solid rgba(255,255,255,.2);max-width:260px"></div></div>';
+ w.innerHTML='<div class="sx-tools" role="group" aria-label="3D view controls"><button type="button" class="sx-chip" data-m="cloud">Cloud</button><button type="button" class="sx-chip" data-m="sphere">Sphere</button><button type="button" class="sx-chip" id="sx3-auto">Auto-rotate</button><button type="button" class="sx-chip" id="sx3-reset">Reset view</button><button type="button" class="sx-chip" id="sx3-fs">Full screen</button><button type="button" class="sx-chip" id="sx3-off">Back to 2D</button><span class="sx-m">Drag to spin, scroll to zoom. Click an item for its evidence, double-click to make it the centre.</span></div><div style="position:relative"><canvas id="sx3-cv" role="img" aria-label="3D view of the relationship diagram. The same relationships are listed under the diagram." style="width:100%;height:clamp(600px,82vh,1000px);display:block;border-radius:14px;background:var(--a-sunken,#070708);border:1px solid var(--a-line,rgba(255,248,235,.1));cursor:grab;touch-action:none"></canvas><div id="sx3-tip" style="position:absolute;pointer-events:none;display:none;padding:4px 8px;border-radius:8px;background:rgba(10,14,24,.9);color:#fff;font:12px system-ui;border:1px solid rgba(255,255,255,.2);max-width:260px"></div></div>';
  svg.parentNode.insertBefore(w,svg);svg.style.display="none";svg.setAttribute("data-3d","1");
  var cv=$("sx3-cv"),ctx=cv.getContext("2d"),dpr=Math.min(2,devicePixelRatio||1),W=0,H=0,hover=-1,drag=null,moved=0,vel=0;
  function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}size();
@@ -54,7 +56,7 @@ function build(svg){
  w.querySelectorAll("[data-m]").forEach(function(b){b.onclick=function(){S.mode=b.getAttribute("data-m");LS(KM,S.mode);paintBtns()}});
  $("sx3-auto").onclick=function(){S.auto=!S.auto;paintBtns()};$("sx3-reset").onclick=function(){S.yaw=.6;S.pitch=-.35;S.zoom=1};
  $("sx3-off").onclick=function(){LS(KEY,"0");close()};
- var st=document.createElement("style");st.id="sx3-css";st.textContent="#sx3:fullscreen{background:#05070d;padding:12px;overflow:auto;box-sizing:border-box}#sx3:fullscreen #sx3-cv{height:calc(100vh - 96px)!important;border-radius:10px}";if(!$("sx3-css"))document.head.appendChild(st);
+ var st=document.createElement("style");st.id="sx3-css";st.textContent="#sx3:fullscreen{background:#070708;padding:12px;overflow:auto;box-sizing:border-box}#sx3:fullscreen #sx3-cv{height:calc(100vh - 96px)!important;border-radius:10px}";if(!$("sx3-css"))document.head.appendChild(st);
  $("sx3-fs").onclick=function(){if(document.fullscreenElement)document.exitFullscreen();else if(w.requestFullscreen)w.requestFullscreen().catch(function(){})};
  document.addEventListener("fullscreenchange",function(){var b=$("sx3-fs");if(b)b.textContent=document.fullscreenElement?"Exit full screen":"Full screen"});
  function dimState(){return G.nodes.map(function(p){return /\bdim\b/.test(p.el.getAttribute("class")||"")})}
@@ -69,7 +71,7 @@ function build(svg){
   P=G.nodes.map(function(p,i){var x=sph?p.sX:p.cX,y=sph?p.sY:p.cY,z=sph?p.sZ:p.cZ,x1=x*cy+z*sy,z1=-x*sy+z*cy,y2=y*cp-z1*sp,z2=y*sp+z1*cp,q=F/(F+z2+120);
    return {x:W/2+x1*sc*q,y:H/2+y2*sc*q,z:z2,q:q,i:i}});
   if(sph){ctx.beginPath();ctx.arc(W/2,H/2,100*sc*.98,0,6.2832);ctx.strokeStyle="rgba(120,170,255,.16)";ctx.lineWidth=1;ctx.stroke();var g=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,100*sc);g.addColorStop(0,"rgba(80,120,220,.06)");g.addColorStop(1,"rgba(80,120,220,.0)");ctx.fillStyle=g;ctx.fill()}
-  G.edges.forEach(function(e,i){var a=P[e.a],b=P[e.b],al=(.12+.5*e.o)*(dimE[i]?.18:1)*Math.min(1,.35+.65*((a.q+b.q)/2-.5)*2.2+.4);ctx.globalAlpha=Math.max(.04,Math.min(.9,al));ctx.strokeStyle=e.doc?"#B8FF4D":"#9fb4d8";ctx.lineWidth=Math.max(.6,Math.min(3,e.w*.5))*((a.q+b.q)/2+.4);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()});
+  G.edges.forEach(function(e,i){var a=P[e.a],b=P[e.b],al=(.12+.5*e.o)*(dimE[i]?.18:1)*Math.min(1,.35+.65*((a.q+b.q)/2-.5)*2.2+.4);ctx.globalAlpha=Math.max(.04,Math.min(.9,al));ctx.strokeStyle=e.doc?DOCC:e.cl?CLC:"#B4B0A8";ctx.lineWidth=Math.max(.6,Math.min(3,e.w*.5))*((a.q+b.q)/2+.4);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()});
   var ord=P.slice().sort(function(a,b){return b.z-a.z});ctx.globalAlpha=1;
   ord.forEach(function(p){var n=G.nodes[p.i],r=Math.max(3,n.r*.8*sc*p.q*.5),al=(dimN[p.i]?.2:1)*Math.max(.35,Math.min(1,p.q*1.1));ctx.globalAlpha=al;
    var gr=ctx.createRadialGradient(p.x-r*.3,p.y-r*.3,r*.1,p.x,p.y,r);gr.addColorStop(0,"#fff");gr.addColorStop(.25,n.f);gr.addColorStop(1,n.f);ctx.fillStyle=gr;ctx.beginPath();ctx.arc(p.x,p.y,r,0,6.2832);ctx.fill();if(/\bsel\b/.test(n.el.getAttribute("class")||"")){ctx.beginPath();ctx.arc(p.x,p.y,r+4,0,6.2832);ctx.strokeStyle="#FFD60A";ctx.lineWidth=3;ctx.stroke()}

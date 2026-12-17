@@ -1,13 +1,11 @@
-/* Argos Sentinel · Apple design language: clarity, deference, depth.
-   System font, large titles, translucent bars, grouped inset surfaces, one tint, light + dark. */
+/* Argos Sentinel shared stylesheet. Tokens live in argos_tokens.css; this file maps the older
+   variable names onto them and holds every shared component. Pages must not hardcode colour, type or spacing. */
+@import url("argos_tokens.css");
 :root{color-scheme:dark;
---bg:#F2F2F7;--card:#fff;--card2:#F2F2F7;--label:#000;--label2:rgba(60,60,67,.62);--label3:rgba(60,60,67,.6);--sep:rgba(60,60,67,.18);--fill:rgba(120,120,128,.12);--fill2:rgba(120,120,128,.2);
---tint:#007AFF;--red:#FF3B30;--green:#34C759;--orange:#FF9500;--yellow:#FFCC00;--teal:#32ADE6;--purple:#AF52DE;--mint:#00C7BE;--blue:#5856D6;
---map:rgba(60,60,67,.32);--mapbg:#E4E8EF;--bar:rgba(242,242,247,.72);--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);
---font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Inter,system-ui,sans-serif;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;--r:20px;--ease:cubic-bezier(.2,.8,.2,1)}
-@media (min-width:0px){:root{--bg:#000;--card:#1C1C1E;--card2:#2C2C2E;--label:#fff;--label2:rgba(235,235,245,.62);--label3:rgba(235,235,245,.55);--sep:rgba(84,84,88,.65);--fill:rgba(120,120,128,.24);--fill2:rgba(120,120,128,.36);
---tint:#0A84FF;--red:#FF453A;--green:#30D158;--orange:#FF9F0A;--yellow:#FFD60A;--teal:#64D2FF;--purple:#BF5AF2;--mint:#63E6E2;--blue:#5E5CE6;
---map:rgba(235,235,245,.22);--mapbg:#0A0A0C;--bar:rgba(22,22,24,.72);--shadow:none}}
+--bg:var(--a-ground);--card:var(--a-surface);--card2:var(--a-raised);--label:var(--a-ink);--label2:var(--a-ink-2);--label3:var(--a-ink-3);--sep:var(--a-line);--fill:var(--a-wash);--fill2:var(--a-wash-strong);
+--tint:var(--a-link);--red:var(--a-red);--green:var(--a-green);--orange:var(--a-orange);--yellow:var(--a-yellow);--teal:var(--a-teal);--purple:var(--a-purple);--mint:var(--a-mint);--blue:var(--a-indigo);
+--map:rgba(255,248,235,.22);--mapbg:var(--a-sunken);--bar:color-mix(in srgb,var(--a-ground) 78%,transparent);--shadow:none;
+--font:var(--a-sans);--mono:var(--a-mono);--serif:var(--a-serif);--r:var(--a-r-l);--ease:var(--a-ease)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--label);font:17px/1.4 var(--font);letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
@@ -120,3 +118,173 @@ header b::before{display:none!important;content:none!important}
 }
 @media(pointer:coarse),(max-width:760px){main h3>a:only-child,main h4>a:only-child{display:block;padding:11px 0}.lp-pan h3 a{min-width:44px;justify-content:center}}
 @media(max-width:760px){main table.wide td,main .cvs td,main #cov td{min-width:0}main table td,main table th{min-width:96px}main table td:first-child,main table th:first-child{min-width:44px}main table td:nth-child(2){min-width:150px}}
+
+
+/* ===== Redesign layer (2026-12): one system for every page =====
+   Hairlines instead of shadows, three type voices, ivory controls, colour only on data. */
+html{background:var(--a-ground)}
+body{font:var(--a-t-body)/1.5 var(--a-sans);letter-spacing:0;color:var(--a-ink);background:var(--a-ground);font-feature-settings:"ss01","cv11";text-rendering:optimizeLegibility}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2147483000;background:var(--a-grain);opacity:.5}
+@media (prefers-reduced-transparency:reduce),print{body::after{display:none}}
+::selection{background:color-mix(in srgb,var(--a-iris) 34%,transparent);color:var(--a-ink)}
+/* header: a masthead, not a pill bar */
+header{min-height:56px;padding-block:8px;background:var(--bar);-webkit-backdrop-filter:saturate(140%) blur(18px);backdrop-filter:saturate(140%) blur(18px);border-bottom:1px solid var(--a-line);gap:var(--a-5)}
+header b,header .brand b{font:700 15px/1 var(--a-sans);letter-spacing:.16em}
+header b em{font-weight:400;color:var(--a-ink-3)}
+.brand{flex:none;white-space:nowrap}
+.eyeo circle[fill="var(--tint)"],.lg circle[fill="var(--tint)"]{fill:var(--a-iris)}
+main{max-width:1180px;padding-top:var(--a-4)}
+/* type */
+h1{font:650 var(--a-t-display)/1.08 var(--a-sans);letter-spacing:-.022em;margin:var(--a-5) 0 var(--a-2);text-wrap:balance}
+h2{font:650 var(--a-t-title)/1.2 var(--a-sans);letter-spacing:-.012em;margin:0 0 var(--a-3)}
+h3{font:650 var(--a-t-lead)/1.3 var(--a-sans);letter-spacing:-.005em}
+.card h2,.now h2,.kp .l,th{font:500 var(--a-t-micro)/1.3 var(--a-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--a-ink-3)}
+.m{font:400 var(--a-t-small)/1.45 var(--a-sans);color:var(--a-ink-2);letter-spacing:0}
+.m kbd,.m .m,kbd,code,.sc,time{font-family:var(--a-mono);font-feature-settings:"zero"}
+kbd{font-size:11px;padding:1px 5px;border:1px solid var(--a-line-strong);border-radius:4px;color:var(--a-ink-2)}
+a{color:var(--a-link);text-underline-offset:.18em;text-decoration-thickness:1px}
+/* surfaces */
+.card,.kp,.now,#info,details,#sb,#chg{background:var(--a-surface);border:1px solid var(--a-line);border-radius:var(--a-r-l);box-shadow:none;padding:var(--a-4)}
+details{padding:0}
+.kp{padding:var(--a-4) var(--a-4) var(--a-3);border-radius:var(--a-r-m)}
+.kp .n{font:500 38px/1 var(--a-mono);letter-spacing:-.04em;font-feature-settings:"zero","tnum"}
+.kp .l{margin-top:var(--a-2)}
+.row,.v,.ev,td,th{border-bottom:1px solid var(--a-line)}
+table{font-size:var(--a-t-small)}td{font-variant-numeric:tabular-nums}
+tbody tr:hover{background:var(--a-wash)}
+.tag{font:500 11px/1.5 var(--a-mono);letter-spacing:.02em;border-radius:var(--a-r-s);background:var(--a-wash);color:var(--a-ink-2);padding:1px 7px}
+.tag.rw{background:color-mix(in srgb,var(--a-red) 16%,transparent);color:var(--a-red)}
+.bars i{background:var(--a-ink-2);border-radius:2px 2px 0 0;opacity:1}
+.bar{border-radius:2px;height:4px;background:var(--a-ink-2)}
+/* controls: ivory when chosen, quiet otherwise; 44px on touch, 36px with a pointer */
+input,select,button{font:500 var(--a-t-body)/1.2 var(--a-sans);letter-spacing:0;min-height:40px;border-radius:var(--a-r-m);background:var(--a-wash);color:var(--a-ink);border:1px solid transparent;padding:8px 14px;transition:background var(--a-fast) var(--a-ease),border-color var(--a-fast) var(--a-ease),transform var(--a-fast) var(--a-ease)}
+input,select{border-color:var(--a-line)}input:hover,select:hover{border-color:var(--a-line-strong)}
+input::placeholder{color:var(--a-ink-3)}
+button{border-radius:var(--a-r-pill);color:var(--a-ink);cursor:pointer}
+button:hover{background:var(--a-wash-strong)}button:active{transform:scale(.97)}
+button[aria-pressed=true],.chip[aria-pressed=true],.star[aria-pressed=true],[role=tab][aria-selected=true]{background:var(--a-action)!important;color:var(--a-action-ink)!important;border-color:transparent!important}
+button[aria-pressed=true] *,.chip[aria-pressed=true] *{color:inherit!important}
+a[role=button],summary,select,label[for]{cursor:pointer}
+:focus-visible{outline:2px solid var(--a-iris);outline-offset:2px;border-radius:var(--a-r-s);box-shadow:none}
+@media (pointer:coarse){input,select,button{min-height:44px}}
+/* filter rows: views read as tabs, filters as compact chips, so three rows no longer look the same */
+.chips,.f{gap:6px}
+.chips button,.f button,.chip{min-height:32px;padding:5px 12px;font:500 var(--a-t-small)/1.2 var(--a-sans);border-radius:var(--a-r-pill);border:1px solid var(--a-line);background:transparent;color:var(--a-ink-2)}
+.chips button:hover,.f button:hover,.chip:hover{color:var(--a-ink);border-color:var(--a-line-strong);background:var(--a-wash)}
+#vtabs,[role=tablist]{gap:var(--a-5);border-bottom:1px solid var(--a-line);margin:var(--a-3) 0 var(--a-4);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+#vtabs button,[role=tablist]>[role=tab]{flex:none;border:0;border-radius:0;background:none!important;color:var(--a-ink-3)!important;padding:10px 0;min-height:40px;font:600 var(--a-t-body)/1 var(--a-sans);box-shadow:inset 0 -2px 0 transparent;transition:color var(--a-fast),box-shadow var(--a-med) var(--a-ease)}
+#vtabs button:hover,[role=tablist]>[role=tab]:hover{color:var(--a-ink)!important}
+#vtabs button[aria-selected=true],[role=tablist]>[role=tab][aria-selected=true]{color:var(--a-ink)!important;box-shadow:inset 0 -2px 0 var(--a-ink)}
+@media (pointer:coarse),(max-width:760px){.chips button,.f button,.chip{min-height:44px;padding-inline:14px}#vtabs button{min-height:44px}}
+/* severity: a rule on the left edge and a small square, not a row of round dots */
+.lvdot,.t{width:8px;height:8px;border-radius:2px}
+.it:has(.lvdot.lR),.it:has(.lvdot.lA),.it:has(.lvdot.lP){padding-left:12px}
+.att{border-left:2px solid var(--a-red);border-radius:0 var(--a-r-l) var(--a-r-l) 0}
+/* footer sign-off and floating helpers */
+.foot{border-top:1px solid var(--a-line);font:400 var(--a-t-micro)/1.5 var(--a-mono);color:var(--a-ink-3);letter-spacing:.01em}
+.subnav{top:56px;background:var(--bar);border-bottom:1px solid var(--a-line)}
+/* states: skeleton, empty, error. Use these instead of the word Loading. */
+.state{display:grid;justify-items:start;gap:var(--a-2);padding:var(--a-6) var(--a-5);border:1px dashed var(--a-line-strong);border-radius:var(--a-r-l);color:var(--a-ink-2);max-width:var(--a-measure)}
+.state b{font:650 var(--a-t-lead)/1.3 var(--a-sans);color:var(--a-ink)}
+.state .a-eye{font-size:28px}
+.state.err{border-color:color-mix(in srgb,var(--a-red) 50%,transparent)}
+.state button{margin-top:var(--a-2);background:var(--a-action);color:var(--a-action-ink)}
+/* long-form reading: stories and blog. Serif body, calm measure, italic accents. */
+.read,.post,article.story{font:400 var(--a-read)/1.62 var(--a-serif);color:var(--a-ink);max-width:var(--a-measure);font-optical-sizing:auto}
+.read h1,.post h1,article.story h1{font:500 var(--a-t-hero)/1.04 var(--a-serif);letter-spacing:-.02em;margin:var(--a-4) 0 var(--a-4);text-wrap:balance}
+.read h1 em,.post h1 em{font-style:italic;font-weight:400}
+.read h2,.post h2{font:600 28px/1.2 var(--a-serif);letter-spacing:-.01em;margin:var(--a-7) 0 var(--a-3)}
+.read h3,.post h3{font:650 var(--a-t-lead)/1.3 var(--a-sans);margin:var(--a-6) 0 var(--a-2)}
+.read p,.post p{margin:0 0 1.05em}
+.read li,.post li{margin:.35em 0}
+.read table,.post table{font:400 var(--a-t-small)/1.45 var(--a-sans);margin:var(--a-5) 0}
+.read blockquote,.post blockquote{margin:var(--a-6) 0;padding-left:var(--a-5);border-left:2px solid var(--a-iris);font:italic 400 24px/1.4 var(--a-serif);color:var(--a-ink)}
+.read a,.post a{color:var(--a-ink);text-decoration:underline;text-decoration-color:var(--a-link)}
+.read sup a,.post sup a{font:500 11px var(--a-mono);text-decoration:none;color:var(--a-link);padding:6px 3px}
+.dateline{font:500 var(--a-t-micro)/1.4 var(--a-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--a-ink-3)}
+/* motion: one entrance, short; nothing moves for people who ask for less */
+.now,.kp,.g>.card,#w,#info,h1{animation:rise var(--a-med) var(--a-ease) both}
+@media (max-width:640px){h1{font-size:28px}.kp .n{font-size:30px}body{font-size:16px}}
+@media (min-width:2560px){html{font-size:125%}main{max-width:1680px}body{font-size:19px}.m{font-size:16px}h1{font-size:48px}}
+@media print{body::after{display:none}}
+
+/* ===== Page patterns ===== */
+/* Blog: a narrative feature. Serif headline with room around it, sans dateline, serif body at a calm measure. */
+html .post{max-width:var(--a-measure);margin-inline:auto}
+html article.post{padding-top:var(--a-5)}
+html .post h1{font:500 var(--a-t-hero)/1.04 var(--a-serif);letter-spacing:-.022em;margin:var(--a-4) 0 var(--a-4);text-wrap:balance}
+html .post .bby,html .post .bback,html .bcard .m:first-child{font:500 var(--a-t-micro)/1.4 var(--a-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--a-ink-3)}
+html .post .bby{margin:0 0 var(--a-6);padding-bottom:var(--a-4);border-bottom:1px solid var(--a-line)}
+html .post .bback a{color:var(--a-ink-3);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}html .post .bback a:hover{color:var(--a-ink)}
+html .post p,html .post li{font:400 var(--a-read)/1.62 var(--a-serif);color:var(--a-ink)}
+html article.post>p:first-of-type+h2+p::first-letter,html article.post>.bby+p::first-letter{float:left;font:500 3.5em/.84 var(--a-serif);padding:.06em .1em 0 0}
+html .post h2{font:600 30px/1.16 var(--a-serif)!important;letter-spacing:-.012em!important;margin:var(--a-7) 0 var(--a-3)}
+html .post h3{font:650 var(--a-t-lead)/1.3 var(--a-sans)!important;margin:var(--a-6) 0 var(--a-2)}
+html .post table,html .post table td,html .post table th,html .post table li,html .post table p{font:400 var(--a-t-small)/1.45 var(--a-sans)}
+html .post th{font:500 var(--a-t-micro)/1.3 var(--a-mono)}
+html .post code{font:500 .78em var(--a-mono);background:var(--a-wash);padding:1px 5px;border-radius:4px}
+html .post a{color:var(--a-ink);text-decoration:underline;text-decoration-color:var(--a-link);text-underline-offset:.16em}
+html .post b,html .post strong{font-weight:650}
+/* blog index: the lead post is set like a front page, not a card in a stack */
+html .bcard{display:block;padding:var(--a-5) 0;border-top:1px solid var(--a-line);color:inherit;text-decoration:none!important}
+html .bcard .bt{font:500 clamp(26px,3.4vw,40px)/1.08 var(--a-serif)!important;letter-spacing:-.018em!important;margin:var(--a-2) 0 var(--a-3);text-wrap:balance}
+html .bcard:hover .bt{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
+html .bcard p.m{font:400 var(--a-t-lead)/1.55 var(--a-serif);color:var(--a-ink-2)}
+
+/* Threat stories. Index: scannable cards. Story: headline, standfirst, quiet tool line, then the record. */
+#v>p:first-child a{font:500 var(--a-t-micro)/1 var(--a-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--a-ink-3);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+#v>p:first-child a::before{content:"\2190\00a0"}#v>p:first-child a:hover{color:var(--a-ink)}
+#v>p:first-child+h1{font:500 var(--a-t-hero)/1.04 var(--a-serif);letter-spacing:-.022em;max-width:22ch;margin:var(--a-2) 0 var(--a-4)!important;text-wrap:balance}
+#v>p:first-child+h1+p{display:flex;flex-wrap:wrap;gap:var(--a-2);align-items:center;padding-bottom:var(--a-4);border-bottom:1px solid var(--a-line);margin-bottom:var(--a-4)}
+#v>p:first-child+h1+p .m{font:500 var(--a-t-micro)/1.4 var(--a-mono);letter-spacing:.04em;color:var(--a-ink-3)}
+.sv{font:500 11px/1.5 var(--a-mono);letter-spacing:.06em;text-transform:uppercase;border-radius:var(--a-r-s);background:var(--a-wash);color:var(--a-ink-2);padding:2px 8px}
+.sv.hi{background:color-mix(in srgb,var(--a-red) 16%,transparent);color:var(--a-red)}
+#v>h2,#v details.full h2,#rp h2{font:500 var(--a-t-micro)/1.3 var(--a-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--a-ink-3);margin:var(--a-6) 0 var(--a-3);padding-top:var(--a-4);border-top:1px solid var(--a-line)}
+#v>ul,#v>p,#v details.full>ul,#v details.full>p,#v .tl,#v .src{max-width:var(--a-measure)}
+#v>ul li,#v details.full>ul li{font-size:var(--a-t-lead);line-height:1.55;margin:var(--a-2) 0}
+#v>p:not(.m),#v details.full>p{font-size:var(--a-t-lead);line-height:1.6}
+.rush{gap:var(--a-2);margin:var(--a-3) 0;color:var(--a-ink-2)}
+.rush button,.rush select{font:500 var(--a-t-small)/1 var(--a-sans);min-height:36px;padding:0 14px;border-radius:var(--a-r-pill);border:1px solid var(--a-line-strong);background:transparent;color:var(--a-ink)}
+.rush .go{background:transparent;color:var(--a-ink)}.rush .go:before{content:none}
+.rush #rb{background:var(--a-action);color:var(--a-action-ink);border-color:transparent}
+.rush .m{flex:1 1 280px}
+@media (pointer:coarse),(max-width:760px){.rush button,.rush select{min-height:44px}}
+.nv{max-width:var(--a-measure)}
+.nv p{font:400 var(--a-read)/1.62 var(--a-serif)}
+.nv .dek{font:italic 400 24px/1.4 var(--a-serif);color:var(--a-ink-2)}
+.nv h3{font:600 26px/1.2 var(--a-serif);letter-spacing:-.01em}
+.nv .pull{font:italic 400 28px/1.3 var(--a-serif);border-left:2px solid var(--a-iris);padding:2px 0 2px var(--a-5)}
+.nv>p:first-of-type:not(.dek)::first-letter,.nv .dek+p::first-letter{float:left;font:500 3.5em/.84 var(--a-serif);padding:.06em .1em 0 0}
+.sw{font:500 22px/1.35 var(--a-serif)}
+.tl{border-left:1px solid var(--a-line-strong);padding-left:var(--a-5)}
+.tl li::before{left:-28px;top:8px;width:7px;height:7px;border-radius:1px;background:var(--a-ink-2)}
+.tl .d{font:500 var(--a-t-micro)/1.4 var(--a-mono);letter-spacing:.04em;color:var(--a-ink-3)}
+.tl h4{font:650 var(--a-t-lead)/1.3 var(--a-sans)}.tl p{font-size:var(--a-t-body);line-height:1.55}
+.kp b{color:var(--a-ink);font-family:var(--a-mono);font-weight:500;letter-spacing:-.04em}.kp div{border-radius:var(--a-r-m);border:1px solid var(--a-line);background:var(--a-surface)}
+.hb i{background:var(--a-ink-2);border-radius:2px;height:8px}
+.fw span{font:500 var(--a-t-micro)/1.5 var(--a-mono);border-radius:var(--a-r-s);background:var(--a-wash);color:var(--a-ink-2)}
+sup a{font:500 11px/1 var(--a-mono);padding:5px 2px;color:var(--a-link)}
+.sc,.sm{border-radius:var(--a-r-l);background:var(--a-surface);border:1px solid var(--a-line);box-shadow:none;content-visibility:auto;contain-intrinsic-size:auto 150px}
+.sm{content-visibility:visible}
+.sc:hover{transform:none;border-color:var(--a-line-strong)}
+.sc h3{font:500 24px/1.16 var(--a-serif);letter-spacing:-.01em;text-wrap:balance}
+.evl .d{color:var(--a-ink-2);font-family:var(--a-mono);font-size:var(--a-t-small)}
+.ctl input,.ctl select{border:1px solid var(--a-line);border-radius:var(--a-r-m);background:var(--a-wash)}
+#rp{border-radius:var(--a-r-l);background:var(--a-surface);border:1px solid var(--a-line);box-shadow:none}
+#rp pre.cb{font:500 12.5px/1.5 var(--a-mono);background:var(--a-sunken);border:1px solid var(--a-line);border-radius:var(--a-r-m)}
+#rp blockquote{border-left:2px solid var(--a-iris)}
+.bd.FULL{background:color-mix(in srgb,var(--a-green) 18%,transparent);color:var(--a-green)}.bd.PARTIAL{background:color-mix(in srgb,var(--a-yellow) 18%,transparent);color:var(--a-yellow)}.bd.MINIMAL{background:color-mix(in srgb,var(--a-red) 18%,transparent);color:var(--a-red)}
+details.full>summary{border-radius:var(--a-r-m);background:var(--a-wash);font:600 var(--a-t-body) var(--a-sans)}
+
+/* Hubs: the tab row is the page heading's neighbour; the old duplicate title stays hidden but named for screen readers */
+html.hubfs main>h1{display:block!important;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html .rush .go{background:transparent;color:var(--a-ink)}html .rush .go:before{content:none}html .rush #rb{background:var(--a-action);color:var(--a-action-ink);border-color:transparent}
+html article.post>.bby+h2+p::first-letter{float:left;font:500 3.5em/.84 var(--a-serif);padding:.06em .1em 0 0}
+.a-skip{position:absolute;left:8px;top:-80px;z-index:2147483600;background:var(--a-action);color:var(--a-action-ink)!important;padding:10px 14px;border-radius:var(--a-r-s);font:600 var(--a-t-small) var(--a-sans);text-decoration:none!important}.a-skip:focus{top:8px}
+html .sx-f button{background:var(--a-action);color:var(--a-action-ink);border-radius:var(--a-r-m)}
+html .pk,html .pk button{color:var(--a-ink-inverse)}
+html .sx-jump a{border-radius:var(--a-r-pill);border:1px solid var(--a-line);background:transparent;color:var(--a-ink-2)}
+/* targets: free-standing text links get a 24px hit area without moving the text */
+main a:not(.brand):not(.bcard):not(.sc){padding-block:4px}
+sup a{display:inline-flex;min-width:26px;min-height:26px;align-items:center;justify-content:center;padding:0}
+summary{min-height:44px}
