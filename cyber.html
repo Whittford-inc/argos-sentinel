@@ -5,7 +5,7 @@
 <div class="hubtools"><a id="alone" href="#" target="_blank" rel="noopener">Open this view on its own page</a><button id="prn" type="button">Print</button></div>
 <iframe id="pnl" title="Cyber view" style="width:100%;flex:1;min-height:0;border:0;border-radius:14px;background:var(--card)"></iframe></main>
 <script>
-const VIEWS=[["vulns", "Vulnerabilities", "vulns.html"], ["ransomware", "Ransomware", "ransomware.html"], ["lookup", "Indicator lookup", "lookup.html"], ["actors", "Threat actors", "actors.html"], ["honeypot", "Honeypot", "honeypot.html"]];
+const VIEWS=[["vulns", "Vulnerabilities", "vulns.html"], ["ransomware", "Ransomware", "ransomware.html"], ["lookup", "Indicator lookup", "lookup.html"], ["actors", "Threat actors", "actors.html"], ["converge", "Converging signals", "convergence.html"], ["honeypot", "Honeypot", "honeypot.html"]];
 function vp(){const p=new URLSearchParams(location.hash.replace(/^#/,""));return{v:p.get("v")||VIEWS[0][0],h:p.get("h")||""}}
 function show(){document.documentElement.classList.add("hubfs");const o=vp(),cur=VIEWS.find(x=>x[0]===o.v)||VIEWS[0];
  document.getElementById("vtabs").innerHTML=VIEWS.map(x=>`<button role="tab" aria-selected="${x[0]===cur[0]}" aria-pressed="${x[0]===cur[0]}" data-v="${x[0]}">${x[1]}</button>`).join("");

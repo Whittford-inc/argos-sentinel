@@ -130,6 +130,7 @@ step("arXiv cs.CR research papers",["update_arxiv.py"],optional=True,sid="arxiv"
 step("Search index (satellites, news, map layers)",["build_search_index.py"],optional=True,sid="searchindex",timeout=120)
 step("MITRE ATT&CK links (actor aliases, group-software-technique)",["build_attack_links.py"],optional=True,sid="attacklinks",timeout=300)
 step("Pulse summary file (the one small file Pulse loads)",["build_pulse_summary.py"],optional=True,sid="pulsesummary",timeout=60)
+step("Converging signals and intelligence gaps (convergence.json; fail-soft)",["build_convergence.py"],optional=True,sid="convergence",timeout=120)
 step("Self-test: data files and rules",["selftest.py"],sid="selftest")
 try:report()
 except Exception as e:print("report skipped:",e)
