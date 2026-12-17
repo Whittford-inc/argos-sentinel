@@ -1,0 +1,31 @@
+# STATUS (updated 2026-12-17, run 1 of the overnight series)
+
+## Shipped (branch overnight/convergence-1217, committed, NOT pushed)
+- First deliverable: converging signals and gaps. `build_convergence.py` -> `convergence.json` (37 signals: {'actor_cve': 0, 'choke': 16, 'cluster': 20, 'geo': 1}); `convergence.html` (filters by signal type, country, sector, date, documented only; each row opens score breakdown, evidence list and an evidence graph); Cyber hub view "Converging signals"; Data Lab tab "Converging signals".
+- Wired into `update_all.py` as one optional step before the self-test (fail-soft, 120 s timeout, temp file then rename). CI file `ci/refresh-data.yml` NOT changed.
+- `tests/test_convergence.py` (11 tests: rarity and hub weighting, ambiguous-name guard, fixed sample flags, no-source build failure, single-source label, "none found"). All pass. Existing tests unchanged and passing.
+- docs/CONVERGENCE.md (method, weights, limits), docs/IDEAS.md (27 ideas, 5+ bold), docs/RUNLOG.md.
+
+## Hand-check of 10 flags (against the item text held in the repo; live pages not re-opened this run)
+Checked: choke Tor, T1657, T1219, T1110, T1486; cluster US, Healthcare, GB, Financial Services; geo IR. Evidence headlines do name the actors and topics claimed; counts match the ransomware aggregator rows.
+False positives found and fixed: "Cobalt" (Cobalt Group) matched Cobalt Strike; "Play" matched "Universal Plug and Play"; Australian Signals Directorate (a defender) matched as an actor. This removed the only actor+CVE flag (it was the Cobalt one), so actor_cve is now 0 and shown as 0, not padded. Also fixed an unclear tool evidence title.
+Remaining weaknesses: sector keyword match can pick consumer-fraud stories; US cluster is mostly baseline volume; only 8 actors have reporting in the held news window, so choke points lean on ransomware crews.
+
+## Gaps found now (from convergence.json)
+no reporting in held data 172/178; no reported country 66/178; KEV adds with no advisory item 33/69; techniques no story maps 341/515; stale: Legal items: 16 days old (limit 14 days).
+
+## Work Stream A coverage table (actor intelligence): NOT STARTED
+Actors done 0 of 178; articles 0; indicators 0; technique links come from ATT&CK only; actors with "none found": all not yet researched.
+
+## Problems and decisions
+- PC folder was not connected this run (no connectedFolders), so no PC STATUS/RUNLOG to resume from and no bundle merge on the PC. Worked from the GitHub clone; delivery is a git bundle attached to the session.
+- selftest fails on spaceweather.json (JSONDecodeError): pre-existing on unmodified main; not touched.
+- Console 404s for labels_all/index.json and agg.json: pre-existing, absent from the clone.
+- apple.css defines global `.bar`, `.row`, checkbox and details styles; convergence.html uses its own class names and buttons.
+- Decision: stories link to their first cited http source, not a story page, because the story page URL scheme was not verified.
+
+## Skills worth adding
+None vetted this run (no skill search was done; nothing installed).
+
+## Next 10 steps
+1. Merge this branch on the PC and push. 2. Work Stream A for the most active ATT&CK groups (sourced articles, summaries, indicators with URLs). 3. docs/ONTOLOGY.md and typed links in argos_entities.py. 4. Evidence panel "why are these linked" in the Data Lab graph. 5. Derived correlations builder (shared techniques/tools/CVEs with rarity). 6. Hub down-weight lists. 7. Export (STIX, MISP, Navigator, CSV) with format tests. 8. Case board in URL. 9. Skeptic mode toggle. 10. Back-test of converging signals once history exists.
