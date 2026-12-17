@@ -14181,7 +14181,7 @@
   },
   {
    "status": "Developing",
-   "updated": "2026-12-15",
+   "updated": "2026-12-17",
    "id": "kontist-fintech-account-access-2026-12",
    "title": "German business-banking app Kontist went offline after unauthorised account access; transfers restored with limits",
    "severity": "High",
@@ -14190,8 +14190,9 @@
    "takeaways": [
     "Kontist detected unauthorised access on 3 December and took systems, including its app, offline on 4 December [2].",
     "Affected data reportedly includes email addresses, hashed passwords and some account logins; a customer notice lists far more, including IBANs, balances and tax numbers [2].",
-    "Outgoing transfers returned in the app with a cap of 10,000 euros a day; Kontist says it has found no fraudulent transfers so far [1].",
-    "Its banking partner Solaris is reported to say the incident was confined to Kontist and its own core systems were not compromised [3][6]."
+    "Outgoing transfers returned on 11 December, in the mobile app only; by the statement's 14 December update the 10,000-euro daily cap was lifted for customers whose phone was linked before the incident and remains for everyone else [1].",
+    "Its banking partner Solaris is reported to say the incident was confined to Kontist and its own core systems were not compromised [3][6].",
+    "Sources disagree on when the platform went dark: konto.org puts the full shutdown in the early hours of Saturday 5 December, other reports say 4 December [2][3][9]."
    ],
    "frameworks": [
     {
@@ -14221,6 +14222,15 @@
      ]
     },
     {
+     "d": "2026-12-05",
+     "t": "Customer notice and Solaris statement",
+     "x": "Customers reportedly received a data-protection notice and Solaris said its own platform was not affected [9]. konto.org dates the full shutdown to early Saturday 5 December, after logins failed on Friday afternoon [3].",
+     "s": [
+      3,
+      9
+     ]
+    },
+    {
      "d": "2026-12-06",
      "t": "Company statement",
      "x": "Kontist published a statement on the evening of 6 December and offered outgoing payments through a transfer form [4].",
@@ -14234,6 +14244,15 @@
      "x": "The app returned in read-only form, with a new password required through reset [5].",
      "s": [
       5
+     ]
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Statement updated; still offline",
+     "x": "Kontist updated its statement at 12:56. Card payments were capped at 500 euros a day, 3D Secure payments did not work, and no restoration date was given [10][3].",
+     "s": [
+      3,
+      10
      ]
     },
     {
@@ -14253,11 +14272,29 @@
      ]
     },
     {
+     "d": "2026-12-14",
+     "t": "Statement updated",
+     "x": "Kontist lifted the 10,000-euro daily transfer cap and the 24-hour block for customers with a phone linked before the incident, discontinued SMS-TAN in favour of biometric approval, kept the card cap at 500 euros, and added a phishing warning and a data protection contact [1].",
+     "s": [
+      1
+     ]
+    },
+    {
      "d": "2026-12-15",
      "t": "Gap review",
      "x": "Argos rechecked the open gaps in this story against newly opened sources. [7]",
      "s": [
       7
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Argos deepening",
+     "x": "Story updated against Kontist's 14 December statement and two further independent reports; source dates corrected. [1][9][10]",
+     "s": [
+      1,
+      9,
+      10
      ]
     }
    ],
@@ -14273,14 +14310,17 @@
      "h": "Scope of disruption",
      "p": [
       "During the outage incoming SEPA payments and direct debits continued [3]. The app came back read-only around 8 December [5]. As of the statement updated on 11 December, customers can view balances, transactions, cards, statements and documents, receive payments, have direct debits run, and use 3D Secure, Google Pay and Apple Pay [1].",
-      "Outgoing transfers, including standing orders, work only in the mobile app and are capped at 10,000 euros per customer per day; card payments are capped at 500 euros [1]. A rejected transfer blocks outgoing transfers for 24 hours, which Kontist attributes to a security rule of Solaris [1]. Password resets are limited to two in 12 hours and new devices cannot be registered [1]. No date has been given for lifting the remaining limits [1]. The number of affected customers is unpublished [1][2]."
+      "Outgoing transfers, including standing orders, work only in the mobile app and are capped at 10,000 euros per customer per day; card payments are capped at 500 euros [1]. A rejected transfer blocks outgoing transfers for 24 hours, which Kontist attributes to a security rule of Solaris [1]. Password resets are limited to two in 12 hours and new devices cannot be registered [1]. No date has been given for lifting the remaining limits [1]. The number of affected customers is unpublished [1][2].",
+      "Update of 14 December: domestic transfers remain limited to German IBANs, regular SEPA only (no instant), and to the mobile app; registering a new device is still not possible [1]. SMS-TAN has been discontinued and transfers are approved with Face ID or Touch ID [1]. For customers without a previously linked phone, a 10,000-euro limit applies over a rolling 24 hours that counts rejected attempts, and each new attempt during a block restarts the 24 hours [1]. Kontist says some transaction-history discrepancies come from synchronisation delays between Solaris and Kontist, and that it is expanding its customer service team [1]. It names a data protection contact, dpo@shine.fr [1]. Still no binding date for lifting the remaining limits [1].",
+      "In the first week, login, balance display, outgoing transfers and 3D Secure card payments were unavailable, while incoming transfers, direct debits (explicitly including tax-office debits) and Visa debit payments up to 500 euros a day worked [3][9][10]. finanzwissen.de notes that reports at the time conflicted on whether outgoing transfers worked [9]."
      ]
     },
     {
      "h": "Data involved",
      "p": [
       "BornCity reports that email addresses, hashed passwords and some account logins were affected [2].",
-      "It also quotes a data protection notice received by a customer, which lists, varying by case: name, date of birth, address, email, phone number, tax number, password hashes, IBANs, account details, balances, transaction histories, device binding and multi-factor data, and data in systems linked to the Kontist by Shine app [2]. This notice was not published by Kontist and Argos treats its wording as single-source [2]. Kontist's public statement says it is still assessing the impact on personal data [1]."
+      "It also quotes a data protection notice received by a customer, which lists, varying by case: name, date of birth, address, email, phone number, tax number, password hashes, IBANs, account details, balances, transaction histories, device binding and multi-factor data, and data in systems linked to the Kontist by Shine app [2]. This notice was not published by Kontist and Argos treats its wording as single-source [2]. Kontist's public statement says it is still assessing the impact on personal data [1].",
+      "On 7 December Kontist's statement left open whether unauthorised parties accessed customer data or how many people could be affected, saying affected customers would be informed directly if needed [10]. By 14 December the statement still did not confirm which data is affected and said it is still assessing the impact [1]. finanzwissen.de, compiling the statement and a customer mail, says that in some cases attackers obtained logins to customer accounts and that attempts to trigger transfers failed, and lists as possible data, varying by customer, email addresses, encrypted passwords, address, tax number, IBAN and account transactions [9]. Its list is shorter than the customer notice quoted by BornCity [2][9]."
      ]
     },
     {
@@ -14308,7 +14348,8 @@
      "h": "Mitigation and what it does not cover",
      "p": [
       "All customer passwords were reset and active sessions ended, according to BornCity [2]. Limits and the block on new devices constrain what an intruder could move [1].",
-      "Argos notes that these steps do not protect a password reused on other services, and do not stop phishing or invoice fraud built from names, tax numbers, IBANs and transaction histories if those were copied. Customers should change reused passwords and be wary of messages claiming to come from tax authorities or suppliers."
+      "Argos notes that these steps do not protect a password reused on other services, and do not stop phishing or invoice fraud built from names, tax numbers, IBANs and transaction histories if those were copied. Customers should change reused passwords and be wary of messages claiming to come from tax authorities or suppliers.",
+      "The move from SMS-TAN to biometric approval and the exclusion of new devices reduce the value of stolen logins and phone-number takeover, but they do not address phishing built from stolen personal data [1]. Argos's judgement: limiting the lifted restrictions to phones linked before the incident is a sensible way to separate existing customers from an attacker who registered a new device, but it relies on the attacker not having bound a device earlier; Kontist has not said how that was checked."
      ]
     },
     {
@@ -14316,7 +14357,8 @@
      "p": [
       "Kontist says it has informed the competent supervisory authorities and is working with external experts [1]. BornCity reports notification to Solaris's data protection officer, BaFin and the responsible data protection authority [2].",
       "Deposits are protected up to 100,000 euros according to konto.org, which concerns bank insolvency rather than fraud losses [3].",
-      "For banks and banking-as-a-service providers, Argos reads this as a test of third-party oversight: the partner bank's systems may be untouched while the customer-facing firm that handles logins and data is not. DORA-style incident and supplier obligations are likely relevant, which is Argos's judgement."
+      "For banks and banking-as-a-service providers, Argos reads this as a test of third-party oversight: the partner bank's systems may be untouched while the customer-facing firm that handles logins and data is not. DORA-style incident and supplier obligations are likely relevant, which is Argos's judgement.",
+      "Statutory deposit protection of up to 100,000 euros was stressed by several outlets; it covers bank failure and does not apply to fraud losses [3][9]. finanzwissen.de suggests small-business customers open a second account so bills can still be paid during an outage [9]. Argos notes that the lasting effect on a small-business bank is lost operating days, not stolen money, so payment-continuity planning belongs in resilience reviews for firms that rely on a single fintech account."
      ]
     },
     {
@@ -14328,7 +14370,8 @@
     {
      "h": "Competing and conflicting accounts",
      "p": [
-      "The public statement says the effect on personal data is not yet determined, while the customer notice quoted by BornCity lists specific categories [1][2]. Transfer limits also changed quickly: 5,000 euros on 10 December and 10,000 euros in the statement of 11 December [1][2]."
+      "The public statement says the effect on personal data is not yet determined, while the customer notice quoted by BornCity lists specific categories [1][2]. Transfer limits also changed quickly: 5,000 euros on 10 December and 10,000 euros in the statement of 11 December [1][2].",
+      "Timing of the shutdown: BornCity and CyberDelegate say systems were taken offline on 4 December, konto.org says early on 5 December after logins failed on 4 December afternoon, and finanzwissen.de gives 4 to 5 December [2][3][9]. Argos treats the platform as unavailable from 4 to 5 December. Data scope: Kontist's statement does not confirm categories, while third-party compilations list several [1][2][9]. Transfer availability in the first week: finanzwissen.de reports conflicting information, mobiFlip says outgoing payments were possible through a transfer form, and konto.org says outgoing transfers were blocked [3][4][9]."
      ]
     },
     {
@@ -14350,7 +14393,8 @@
      "h": "Argos assessment and outlook",
      "p": [
       "Argos rates this High and Developing: days of outage at a financial service with account-level access reported, and no confirmed losses [1][2]. Confidence in the outage and access is high, in the full data list moderate to low.",
-      "Over the next 7 to 30 days Argos expects limits to be lifted in stages, firmer statements on data, possible supervisory interest and targeted phishing. This is Argos's judgement."
+      "Over the next 7 to 30 days Argos expects limits to be lifted in stages, firmer statements on data, possible supervisory interest and targeted phishing. This is Argos's judgement.",
+      "Argos's update on 17 December: the statement's 14 December changes point to a staged return to service. Confidence that no fraudulent transfers have been found is moderate, because it rests on Kontist's own statement [1]. For the next 7 to 30 days Argos expects the remaining limits to be lifted in steps, the data picture to be confirmed through customer notices, and phishing aimed at customers to continue; a named cause or a regulator comment has not appeared in the sources opened. This is Argos's judgement."
      ]
     }
    ],
@@ -14400,7 +14444,9 @@
    "gaps": [
     "Checked 15 Dec, still not public: entry method. [7]",
     "Checked 15 Dec, still not public: affected customer count. [7]",
-    "Attackers had access to data and attempted transfers; no fraudulent transfer is confirmed and the extent of exfiltration is unpublished. [7]"
+    "Attackers had access to data and attempted transfers; no fraudulent transfer is confirmed and the extent of exfiltration is unpublished. [7]",
+    "Checked 17 Dec: no public statement confirms which data categories were taken; the 14 Dec statement says the impact is still being assessed. [1]",
+    "Checked 17 Dec: sources disagree on whether the shutdown was 4 or 5 December. [3][9]"
    ],
    "related": {
     "q": "Kontist"
@@ -14410,7 +14456,7 @@
      "n": 1,
      "title": "Statement zum aktuellen Kontist-Vorfall",
      "pub": "Kontist",
-     "date": "11 Dec 2026",
+     "date": "14 Dec 2026 (page last updated 14 Dec, 18:26 German time)",
      "url": "https://kontist.com/product/statement-zum-aktuellen-kontist-vorfall/",
      "type": "Company statement (primary)"
     },
@@ -14468,6 +14514,22 @@
      "pub": "IT-Daily",
      "date": "Dec 2026",
      "url": "https://www.it-daily.net/shortnews/angriffswelle-kontist-clark-webgo",
+     "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "Kontist offline nach Sicherheitsvorfall: was Kunden jetzt wissen müssen",
+     "pub": "finanzwissen.de",
+     "date": "8 Dec 2026",
+     "url": "https://finanzwissen.de/news/kontist-offline-sicherheitsvorfall/",
+     "type": "Consumer finance news (compiles Kontist statement and customer mail)"
+    },
+    {
+     "n": 10,
+     "title": "Kontist nimmt Online-Banking vom Netz: Was Kunden jetzt über ihr Geld wissen müssen",
+     "pub": "netzwelt",
+     "date": "7 Dec 2026",
+     "url": "https://www.netzwelt.de/news/261815-kontist-nimmt-online-banking-netz-kunden-ueber-geld-wissen.html",
      "type": "News"
     }
    ],
@@ -20961,21 +21023,73 @@
    "severity": "High",
    "topic": "Vulnerabilities",
    "started": "2026-11-10",
-   "updated": "2026-12-15",
+   "updated": "2026-12-17",
    "takeaways": [
     "Two records describe memory-safety flaws in 7-Zip's handling of CAB archives that use LZX compression, both fixed in version 26.06. [1][2]",
     "CVE-2026-149744, published by the Zero Day Initiative on 11 December, can lead to code execution when a user opens a malicious file or page. [1][8]",
     "CVE-2026-125742, published on 10 November, is a heap out-of-bounds write, and a researcher has published a proof of concept. [2][3]",
     "Neither is listed in CISA's KEV catalogue in the sources opened, and no exploitation is reported. [4][8]",
-    "7-Zip has no automatic update, so old copies stay in place until someone replaces them. [6]"
+    "7-Zip has no automatic update, so old copies stay in place until someone replaces them. [6]",
+    "7-Zip 26.06 shipped on 6 or 7 November with only a generic note that vulnerabilities were fixed; it names no CVEs, so the identifiers came from VulnCheck and ZDI later. [9][10]",
+    "This is the third 7-Zip release this year (26.01, 26.02, 26.06) known to fix memory-safety bugs, so a copy that is only one or two releases old is likely missing several fixes. [10][11][12]"
    ],
    "timeline": [
+    {
+     "d": "2026-04-21",
+     "t": "Earlier batch reported",
+     "x": "GitHub Security Lab sent its findings on eight other 7-Zip format-handler bugs to the project through private issues. [12]",
+     "s": [
+      12
+     ]
+    },
+    {
+     "d": "2026-04-27",
+     "t": "7-Zip 26.01",
+     "x": "Version 26.01 fixed that batch and the NTFS handler overflow CVE-2026-48095. [11][12]",
+     "s": [
+      11,
+      12
+     ]
+    },
+    {
+     "d": "2026-05-22",
+     "t": "GitHub Security Lab advisory",
+     "x": "GHSL-2026-115 to 122 published, with proof-of-concept generators and sanitizer output. [12]",
+     "s": [
+      12
+     ]
+    },
+    {
+     "d": "2026-06-25",
+     "t": "7-Zip 26.02",
+     "x": "Fix for the XZ decoder overflow CVE-2026-14266. [11]",
+     "s": [
+      11
+     ]
+    },
+    {
+     "d": "2026-07-15",
+     "t": "ZDI-26-444",
+     "x": "ZDI published its advisory for CVE-2026-14266; as of 20 July The Hacker News found no public proof of concept and no reported exploitation. [11]",
+     "s": [
+      11
+     ]
+    },
     {
      "d": "2026-10-29",
      "t": "Reported",
      "x": "ZDI's case for CVE-2026-149744 was reported to the vendor. [1]",
      "s": [
       1
+     ]
+    },
+    {
+     "d": "2026-11-07",
+     "t": "7-Zip 26.06 released",
+     "x": "The project's release page is stamped 7 November and says only that some bugs and vulnerabilities were fixed; the Japanese press gives 6 November. [9][10]",
+     "s": [
+      9,
+      10
      ]
     },
     {
@@ -21012,11 +21126,30 @@
      ]
     },
     {
+     "d": "2026-12-14",
+     "t": "Japanese coverage",
+     "x": "Impress Watch reported the ZDI advisory and urged users on older versions to update. [9]",
+     "s": [
+      9
+     ]
+    },
+    {
      "d": "2026-12-15",
      "t": "Gap review",
      "x": "Argos rechecked the open gaps in this story against newly opened sources. [2]",
      "s": [
       2
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Story deepened",
+     "x": "Argos added the earlier 2026 7-Zip fix history, the release-note gap and the conflicting release dates from four newly opened sources. [9][10][11][12]",
+     "s": [
+      9,
+      10,
+      11,
+      12
      ]
     }
    ],
@@ -21070,15 +21203,41 @@
      ]
     },
     {
-     "h": "Related 7-Zip issues this year",
+     "h": "Related 7-Zip issues this year: a pattern of format-handler bugs",
      "p": [
-      "Another code-execution flaw, CVE-2026-14266, was fixed in 26.02 earlier in the year, and in early 2025 a 7-Zip bypass of the Windows Mark-of-the-Web was exploited by Russian hackers as a zero-day. [6] Six further older flaws reported on 8 December were fixed upstream from version 24.05 and mostly affect old p7zip builds. [7] None of these is the subject of this story, but together they argue for keeping archive tools current (Argos view). [6][7]"
+      "Another code-execution flaw, CVE-2026-14266, is a heap overflow in the XZ decoder (function MixCoder_Code in C/XzDec.c) that the decoder triggers by using the full output-buffer length on each pass instead of the space remaining; it was reported on 5 June by Landon Peng of Lunbun LLC, fixed in 26.02 on 25 June and published by ZDI on 15 July with a score of 7.0. [11]",
+      "The Hacker News reports that the same length handling appears unchanged in the source back to at least version 21.07 from 2021, but neither ZDI nor 7-Zip has said which releases are actually exploitable. [11] As of 20 July it found no public proof of concept and no credible exploitation report. [11]",
+      "On 27 April version 26.01 fixed a batch of memory-safety bugs, including CVE-2026-48095, a heap-write overflow in the NTFS handler that The Hacker News says GitHub Security Lab detailed on 22 May with a working proof of concept. [11] GitHub Security Lab's own advisory page, as opened, lists eight issues (GHSL-2026-115 to 122) found in 26.00, with seven CVE numbers, CVSS scores from 3.1 to 6.5, and no entry for CVE-2026-48095; whether that bug sits in a separate advisory is not clear from the sources opened. [11][12]",
+      "Those eight issues are a mix: a path traversal in the 7zDec sample extractor, a SquashFS offset overflow that leaks heap memory only in 32-bit builds, uninitialised-memory reads in UEFI capsule and SquashFS handlers, and several small out-of-bounds reads in UDF, WIM, UEFI and Ar parsing. [12] The page reports no exploitation in the wild, includes generators that reproduce the bugs, and notes that two of them depend on heap or linker layout. [12]",
+      "In early 2025 a 7-Zip bypass of the Windows Mark-of-the-Web was exploited by Russian hackers as a zero-day, and six older flaws reported on 8 December were fixed upstream from version 24.05, mostly affecting old p7zip builds. [6][7] None of these is the subject of this story, but together they argue for keeping archive tools current (Argos view). [6][7][11][12]"
      ]
     },
     {
      "h": "Business and regulatory impact",
      "p": [
       "Archive attachments are a routine delivery route in finance and operations, so endpoints and file-processing services that use 7-Zip should be in the patch cycle (Argos view). [5][6] No regulator or CERT deadline appears in the sources. [4][8]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "7-Zip is open-source archive software, offered mainly under the GNU LGPL and free for commercial use, and its Windows build is listed for versions from Windows 2000 to Windows 11 and Windows Server 2003 to 2022. [9]",
+      "None of the sources opened gives an install count, a count of affected systems or a geography, so the exposure cannot be sized beyond \"very common\" (Argos view). [1][2][9][10] Products that bundle a copy of 7-Zip's decoders are a separate population; The Hacker News says products carrying a vulnerable XZ decoder need their own vendor fixes, and the same logic would apply to the LZX decoder (Argos view). [11]"
+     ]
+    },
+    {
+     "h": "What the 26.06 release notes do and do not say",
+     "p": [
+      "The project's 26.06 page says the release improves support for split files created by the Linux split utility and that some bugs and vulnerabilities were fixed. [10] It names no CVE, component or severity, and links to a single source commit. [10]",
+      "That means the project's own page cannot tell an administrator whether a given flaw is fixed; the mapping from CVE to version rests on VulnCheck's record (before 26.06) and ZDI's advisory (fixed in 26.06). [1][2][10] ZDI reported its case on 29 October and, according to Impress Watch, the fixed version followed about a week later. [1][9]"
+     ]
+    },
+    {
+     "h": "Conflicting and unclear points",
+     "p": [
+      "Release date: the Japanese report puts 26.06 on 6 November and the project's page shows 7 November without a time zone. [9][10] A one-day difference is consistent with time zones but the sources do not say so (Argos view). [9][10]",
+      "Same bug or two: ZDI's CVE-2026-149744 (uninitialised memory in the LZX decoder, scored 7.0) and VulnCheck's CVE-2026-125742 (heap write when a continuation volume shrinks the window, scored 8.5 under CVSS 4.0) are both in the CAB LZX decoder and both fixed in 26.06, but no source says they are the same defect. [1][2][9]",
+      "Proof-of-concept status: the researcher's write-up and an SSVC entry say a proof of concept exists, while one vulnerability database's text says none does; the two ZDI-side sources describe the flaw only as needing a user to open a file. [1][3][4][5][9]"
      ]
     },
     {
@@ -21127,6 +21286,18 @@
      "src": [
       5
      ]
+    },
+    {
+     "priority": "P3",
+     "a": "List products and containers that bundle their own 7-Zip or p7zip code and ask each vendor for its fixed version",
+     "owner": "Application security",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Fixed desktop copy while bundled decoders stay vulnerable",
+     "metric": "Vendor answers recorded for every bundled copy",
+     "src": [
+      11
+     ]
     }
    ],
    "iocs": [],
@@ -21143,7 +21314,9 @@
    "families": [],
    "assets": "Workstations, servers and automated file-processing services that extract archives with 7-Zip.",
    "gaps": [
-    "Checked 15 Dec, still not public: in-the-wild samples or campaign indicators. [2]"
+    "Checked 15 Dec, still not public: in-the-wild samples or campaign indicators. [2]",
+    "Checked 17 Dec: the project's release page names no CVE, so the CVE-to-version mapping rests on VulnCheck and ZDI alone. [1][2][10]",
+    "Checked 17 Dec: no source gives an install base, and none confirms whether CVE-2026-149744 and CVE-2026-125742 are one bug. [1][2][9]"
    ],
    "related": {
     "q": "7-Zip"
@@ -21212,6 +21385,38 @@
      "date": "11 Dec 2026",
      "url": "https://radar.offseq.com/threat/zdi-26-1267-7-zip-cab-lzx-decoder-uninitialized-memory-remote-code-execution-vulnerability-d4dbeadedc272000",
      "type": "Vulnerability database"
+    },
+    {
+     "n": 9,
+     "title": "「7-Zip 26.06」で修正された脆弱性は任意コード実行につながるおそれ ~ZDIが公表",
+     "pub": "Impress Watch (Forest Watch)",
+     "date": "14 Dec 2026",
+     "url": "https://forest.watch.impress.co.jp/docs/news/2164383.html",
+     "type": "News"
+    },
+    {
+     "n": 10,
+     "title": "7-Zip 26.06 release page",
+     "pub": "ip7z / 7-Zip project on GitHub",
+     "date": "Nov 2026",
+     "url": "https://github.com/ip7z/7zip/releases/tag/26.06",
+     "type": "Vendor release notes"
+    },
+    {
+     "n": 11,
+     "title": "New 7-Zip vulnerability could let attackers run code (CVE-2026-14266)",
+     "pub": "The Hacker News",
+     "date": "20 Jul 2026",
+     "url": "https://thehackernews.com/2026/07/new-7-zip-vulnerability-could-let.html",
+     "type": "News"
+    },
+    {
+     "n": 12,
+     "title": "GHSL-2026-115 to GHSL-2026-122: multiple vulnerabilities in 7-Zip",
+     "pub": "GitHub Security Lab",
+     "date": "22 May 2026",
+     "url": "https://securitylab.github.com/advisories/GHSL-2026-115_GHSL-2026-122_7-zip/",
+     "type": "Original research"
     }
    ],
    "frameworks": [
@@ -46897,13 +47102,15 @@
    "severity": "High",
    "topic": "Enterprise software",
    "started": "2026-12-10",
-   "updated": "2026-12-15",
+   "updated": "2026-12-17",
    "takeaways": [
     "PaperCut's 10 December bulletin fixes eight flaws in its self-hosted NG and MF print management products, three rated critical (CVSS 4.0 9.0 to 9.3). [1][3]",
     "The worst, CVE-2026-94182, can give an unauthenticated network attacker a token that exposes user data and print jobs and allows PIN resets. [1][4]",
     "Two configuration changes are required in addition to the update, even at sites with no Release Stations. [1][6]",
     "PaperCut says it knows of no active exploitation of these eight flaws. [1][3]",
-    "A different pair of PaperCut flaws was exploited as a zero-day in late August, so unpatched servers have recent attacker attention. [7][8]"
+    "A different pair of PaperCut flaws was exploited as a zero-day in late August, so unpatched servers have recent attacker attention. [7][8]",
+    "England's NHS cyber alert of 11 December confirms the fixed builds (26.0.7 released 23 November, 25.0.14 on 8 December) and tells organisations to apply the Release Station settings whether or not they use Release Stations. [9]",
+    "The CVE record credits Thanh Bui of Forcepoint X-Labs for CVE-2026-94182 and shows the identifier was reserved on 21 September, about two months before the first fixed release; this is single-source. [13]"
    ],
    "frameworks": [
     {
@@ -46944,11 +47151,28 @@
      ]
     },
     {
+     "d": "2026-08-28",
+     "t": "August emergency patches",
+     "x": "Patches for the 25 and 26 branches shipped, with the 24 branch later that day; CVE numbers were assigned only after the first advisory, and Canada's cyber centre said open-source reporting showed exploitation. [11][12]",
+     "s": [
+      11,
+      12
+     ]
+    },
+    {
      "d": "2026-08-31",
      "t": "CISA lists the August pair",
      "x": "Both August flaws were added to the exploited-vulnerabilities catalog. [7]",
      "s": [
       7
+     ]
+    },
+    {
+     "d": "2026-09-01",
+     "t": "Third emergency patch",
+     "x": "Rapid7's note, last updated 1 September, says a third emergency patch existed and that sites on the first or second were not fully protected. [11]",
+     "s": [
+      11
      ]
     },
     {
@@ -46958,6 +47182,14 @@
      "s": [
       4,
       5
+     ]
+    },
+    {
+     "d": "2026-09-21",
+     "t": "CVE-2026-94182 reserved",
+     "x": "The CVE record shows the identifier reserved on this date, before the 23 November release that carried the fix. [13]",
+     "s": [
+      13
      ]
     },
     {
@@ -46987,11 +47219,31 @@
      ]
     },
     {
+     "d": "2026-12-11",
+     "t": "NHS England alert",
+     "x": "CC-4920 was published listing the three critical flaws, the fixed builds and the configuration changes. [9]",
+     "s": [
+      9
+     ]
+    },
+    {
      "d": "2026-12-15",
      "t": "Gap review",
      "x": "Argos rechecked the open gaps in this story against newly opened sources. [6]",
      "s": [
       6
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Story deepened",
+     "x": "Argos added the government advisory, the August chain mechanism and indicators, and the CVE record credits from five newly opened sources. [9][10][11][12][13]",
+     "s": [
+      9,
+      10,
+      11,
+      12,
+      13
      ]
     }
    ],
@@ -47068,6 +47320,29 @@
      ]
     },
     {
+     "h": "What a Release Station token gives an attacker",
+     "p": [
+      "A remote unauthenticated attacker can obtain a valid Release Station XML-RPC token from the Application Server, and the token opens administrative functions: listing users, resetting card PINs, adding users, controlling print jobs and guessing directory logins. [10] The CVE record classes the weakness as CWE-1390 (weak authentication) with a CVSS 4.0 vector that needs no privileges, no user interaction and high confidentiality and integrity impact, with low availability impact. [13]",
+      "NHS England says exposure needs network access to the Application Server with auth.release-station.allowed-addresses at its default wildcard, and that organisations with no Release Stations are affected as well. [9] The affected ranges in the CVE record are 26.0.0 up to but not including 26.0.7, and anything before 25.0.14. [13]",
+      "Argos view: the ability to add users and reset card PINs matters more than the print-job access, because a new or hijacked account can be used to release documents or to blend into later directory activity; no source reports that anyone has done this. [9][10]"
+     ]
+    },
+    {
+     "h": "How this compares with the August zero-day",
+     "p": [
+      "In August the flaws were CVE-2026-81578, an authentication bypass rated 8.8, and CVE-2026-82078, unsafe dynamic class loading in the database connector rated 9.4; both were assigned numbers on 28 August after PaperCut's first advisory had none. [11] The chain bypasses authentication through the Tapestry framework's request handling, reaches the ConfigEditor and UserList components, then changes the external database lookup to a malicious JDBC connection that leads to code execution, using Apache Derby, H2 and the Nashorn JavaScript engine. [11]",
+      "CISA added both August flaws to its exploited-vulnerabilities catalogue on 31 August and a Metasploit module became available at that point. [11][12] December's flaws differ in kind: the worst gives a token, not code execution, and neither the vendor nor the NHS alert reports exploitation, a KEV listing or public exploit code. [9][10]",
+      "Argos view: the August episode shows how quickly this product's flaws were weaponised once public, which is why the two settings are worth applying before a proof of concept appears. [11][12]"
+     ]
+    },
+    {
+     "h": "August hunting strings that still matter",
+     "p": [
+      "Rapid7's August note lists suspicious activity involving pc-app.exe, missing, truncated or deleted server.log files, and log lines reading \"No suitable driver found for jdbc:no:x\" and \"Database error looking up cardID: VALUES CAST\". [11] PaperCut published no network indicators such as addresses, domains or URLs and warned that their absence does not mean a system is clean. [11]",
+      "These strings belong to the August chain, not to the December flaws, and they are useful only for servers that were reachable and unpatched in late August or early September; each needs validation in your own logs (Argos view). [11]"
+     ]
+    },
+    {
      "h": "Mitigation, and what the fix does not cover",
      "p": [
       "Set auth.release-station.allowed-addresses to the real Release Station addresses, or 127.0.0.1 if there are none. [1][6]",
@@ -47091,7 +47366,11 @@
       "One write-up labels CVE-2026-85099 an authentication bypass while the vendor weakness classes it quotes centre on spoofing and information disclosure; the practical advice is the same. [5]",
       "Some fixes shipped weeks or months before the bulletin, so a server may already be partly protected depending on its build. [4][6]",
       "Two write-ups that each checked the flaw they covered did not find it in CISA's exploited catalog. [4][5]",
-      "Argos view: a public exploit or a first report of abuse would raise the rating to Critical."
+      "Argos view: a public exploit or a first report of abuse would raise the rating to Critical.",
+      "Severity labels: NHS England rates its alert Medium although all three flaws it lists are scored critical (9.0 to 9.3), so the label should not be read as lower urgency. [9]",
+      "Platform scope for CVE-2026-6894: the NHS alert's description says Windows, macOS and Linux while its affected-platforms list names only Windows Print Deploy clients, and Daily Security Review describes older Windows clients; the vendor bulletin governs. [1][9][10]",
+      "Patch threshold in August: Canada's cyber centre says versions before Emergency Patch Release 2 are affected, while Rapid7 says anyone on the first or second patch needs the third. [11][12]",
+      "Count of flaws: Daily Security Review names only six of the eight flaws and does not give affected version ranges, so the vendor bulletin and the CVE record are the authority for scope. [1][10][13]"
      ]
     },
     {
@@ -47207,6 +47486,18 @@
       7,
       8
      ]
+    },
+    {
+     "priority": "P2",
+     "a": "Confirm Windows Print Deploy clients are on build 3104 or later and that strict certificate validation is enabled",
+     "owner": "Endpoint lead",
+     "when": "within 2 weeks",
+     "invest": "low",
+     "risk": "Fake client updates on the local network",
+     "metric": "All clients report 3104 or later",
+     "src": [
+      9
+     ]
     }
    ],
    "detections": [
@@ -47217,13 +47508,23 @@
      "src": [
       8
      ]
+    },
+    {
+     "lang": "pseudo",
+     "title": "August chain log strings in PaperCut server logs (needs validation)",
+     "code": "search server.log for: \"No suitable driver found for jdbc:no:x\" OR \"Database error looking up cardID: VALUES CAST\"\nalso check: server.log missing, truncated or deleted; unusual child processes of pc-app.exe",
+     "src": [
+      11
+     ]
     }
    ],
    "assets": "Self-hosted PaperCut NG and MF application servers, site and secondary servers, print providers, release stations and Print Deploy clients.",
    "gaps": [
     "Checked 15 Dec: no indicators published for the December flaws and PaperCut knows of no exploitation. [6]",
     "Checked 15 Dec: no exposure count found for the December flaws.",
-    "The August exploited chain relates to different CVEs. [6]"
+    "The August exploited chain relates to different CVEs. [6]",
+    "Checked 17 Dec: NHS England and Daily Security Review both say nothing of active exploitation or a public exploit for the December flaws. [9][10]",
+    "Checked 17 Dec: the researcher credit for CVE-2026-94182 appears only in one CVE-record aggregator. [13]"
    ],
    "sources": [
     {
@@ -47289,6 +47590,46 @@
      "date": "31 Aug 2026",
      "url": "https://helpnetsecurity.com/2026/08/31/papercut-attack-remote-access-tools",
      "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "PaperCut Releases Security Updates Addressing Three Critical Vulnerabilities in PaperCut NG/MF (CC-4920)",
+     "pub": "NHS England Digital cyber alerts",
+     "date": "11 Dec 2026",
+     "url": "https://digital.nhs.uk/cyber-alerts/2026/cc-4920",
+     "type": "Government advisory"
+    },
+    {
+     "n": 10,
+     "title": "PaperCut Fixes Eight Flaws Including XML-RPC Bypass CVE-2026-94182",
+     "pub": "Daily Security Review",
+     "date": "10 Dec 2026",
+     "url": "https://dailysecurityreview.com/resources/papercut-fixes-eight-flaws-including-xml-rpc-bypass-cve-2026-94182/",
+     "type": "News"
+    },
+    {
+     "n": 11,
+     "title": "Critical PaperCut NG/MF zero-day exploited in the wild",
+     "pub": "Rapid7",
+     "date": "28 Aug 2026 (updated 1 Sep 2026)",
+     "url": "https://www.rapid7.com/blog/post/etr-papercut-ng-mf-critical-zero-day-exploited-in-the-wild/",
+     "type": "Security vendor research"
+    },
+    {
+     "n": 12,
+     "title": "PaperCut security advisory (AV26-858), Update 2",
+     "pub": "Canadian Centre for Cyber Security",
+     "date": "28 Aug 2026 (updated 31 Aug 2026)",
+     "url": "https://cyber.gc.ca/en/alerts-advisories/papercut-security-advisory-av26-858",
+     "type": "Government advisory"
+    },
+    {
+     "n": 13,
+     "title": "CVE-2026-94182 record",
+     "pub": "threatint CVE database",
+     "date": "Dec 2026",
+     "url": "https://cve.threatint.com/CVE/CVE-2026-94182",
+     "type": "Vulnerability database"
     }
    ],
    "related": {
@@ -58419,12 +58760,14 @@
    "severity": "Medium",
    "topic": "Ransomware",
    "started": "2025-07-24",
-   "updated": "2026-12-15",
+   "updated": "2026-12-17",
    "takeaways": [
     "German authorities announced on 8 December that they and international partners had taken down the technical infrastructure of the Chaos ransomware group. [1][2]",
     "Ukrainian cyber police arrested four suspects aged 24 to 34 and at least three more identified suspects remain at large. [1][2]",
     "Investigators say Chaos is the group that earlier ran as Royal and BlackSuit, linked to more than 670 victims worldwide. [1][2]",
-    "Its entry method, a phone call posing as IT support after flooding a user with spam, is still the part defenders should act on. [5][6]"
+    "Its entry method, a phone call posing as IT support after flooding a user with spam, is still the part defenders should act on. [5][6]",
+    "Ukraine says at least 28 companies paid more than 40.5 million US dollars and that police recovered about 370,000 dollars and 20,000 euros; one US victim reportedly paid 5 million after a 10 million demand. [9][11]",
+    "Two outside experts quoted by Dark Reading say arrests mostly reach lower and middle-level operators and that the lasting fix is to cut the profit and the leverage, which is mainly work inside victim organisations. [9]"
    ],
    "frameworks": [
     {
@@ -58475,6 +58818,15 @@
      ]
     },
     {
+     "d": "2026-11",
+     "t": "Second seizure of onion domains",
+     "x": "German authorities seized more Tor domains used for leak and extortion sites; BleepingComputer dates the takedown to November, Security Affairs calls it a second action after April. [8][11]",
+     "s": [
+      8,
+      11
+     ]
+    },
+    {
      "d": "2026-11-18",
      "t": "Arrests announced in Ukraine",
      "x": "Police and the FBI report four detentions after 66 searches. [5]",
@@ -58492,11 +58844,40 @@
      ]
     },
     {
+     "d": "2026-12-09",
+     "t": "Akira operation the same week",
+     "x": "A separate Europol-announced action seized or disrupted over 300 servers and domains linked to Akira, another ransomware group, which Help Net Security reported next to the Chaos case. [10]",
+     "s": [
+      10
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Wider coverage",
+     "x": "BleepingComputer, Dark Reading and Security Affairs add Ukrainian court-record details, expert comment and financial figures. [8][9][11]",
+     "s": [
+      8,
+      9,
+      11
+     ]
+    },
+    {
      "d": "2026-12-15",
      "t": "Gap review",
      "x": "Argos rechecked the open gaps in this story against newly opened sources. [7]",
      "s": [
       7
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Story deepened",
+     "x": "Argos added four newly opened sources covering the seizure sequence, money, network size and expert views. [8][9][10][11]",
+     "s": [
+      8,
+      9,
+      10,
+      11
      ]
     }
    ],
@@ -58559,6 +58940,38 @@
      ]
     },
     {
+     "h": "The takedown sequence and what visitors see",
+     "p": [
+      "Investigators identified several Tor onion domains used for the leak and extortion sites, and prosecutors obtained a seizure order before the domains were taken. [8][11] The seized sites now show a law enforcement banner with the agencies' logos and a short video of dominoes labelled Royal, BlackSuit and Chaos falling in turn. [8]",
+      "German authorities say the Lower Saxony state police started a new operation against Chaos in April 2026. [8] BleepingComputer says that work led to the November seizure, while Security Affairs says leak sites were already seized in April and that a second action in November targeted more onion domains; the sources do not agree on what happened in April. [8][11]",
+      "Partners named across the sources are Germany's Lower Saxony prosecutors and state police, Europol, the FBI, US Homeland Security Investigations and police in France, Poland and Ukraine. [8][11] The German investigation remains open and Ukrainian investigators are still identifying other members. [11]"
+     ]
+    },
+    {
+     "h": "Money, losses and recovered assets",
+     "p": [
+      "Ukraine's Prosecutor General's Office says at least 28 companies paid more than 40.5 million US dollars in ransom; Dark Reading reports that the group reportedly earned that sum over roughly a year and a half. [9][11] German authorities estimate about 370 million dollars in damage and ransom demands above 500 million across more than 670 victims, and these are different measures from the amount actually paid. [8][11]",
+      "One US company had 1.4 terabytes stolen, was first asked for 10 million dollars and ended up paying 5 million. [11] Ukrainian authorities did not name it; Dark Reading says court documents reportedly identify it, citing BleepingComputer, which is a single reported identification not confirmed by the sources opened. [8][9]",
+      "In Ukraine police recovered computers, phones, bank cards, nearly 370,000 dollars and about 20,000 euros. [9][11] The ransom total and the damage estimate are both small next to the 670-victim count, which shows how few victims paid (Argos view). [8][11]"
+     ]
+    },
+    {
+     "h": "Who was targeted and how the network was organised",
+     "p": [
+      "Ukrainian investigators describe at least 27 core members and a wider network of more than 60 people across eight jurisdictions, including former Conti members; Dark Reading says most are from CIS countries. [9][11] The four detained are in pre-trial detention and face charges of taking part in a criminal organisation and unauthorised interference with information systems, with up to 15 years in prison. [11]",
+      "Targets named are oil and gas, pharmaceuticals, manufacturing, logistics, financial services and critical infrastructure operators. [11] Dark Reading calls Chaos a big game hunter that went after large organisations able to pay large ransoms. [9]",
+      "The method was double extortion, stealing data and encrypting systems, with payment demanded in cryptocurrency. [11] Ukrainian police say the group used a platform that produced AI-generated voice messages to impersonate IT support staff. [8][11]"
+     ]
+    },
+    {
+     "h": "Expert views and a separate takedown the same week",
+     "p": [
+      "Shane Barney of Keeper Security told Dark Reading that arrests mostly reach lower and middle-level operators while leadership stays insulated, and called them a tax on the model, not a cure. [9] Heath Renfrow of Fenix24 said the key is to cut the leverage that makes ransomware pay, supported the UK ban on ransom payments by public bodies but asked that it be paired with recovery readiness, and advised planning for compromised identity systems and backups. [9]",
+      "Help Net Security reports that Europol announced a separate action against Akira on the same news cycle, with over 300 servers and domains seized or disrupted on 9 December and a suspect arrested in Romania. [10] It notes Chaos was disrupted for the second time and that the Lower Saxony police president urged ransomware victims to report to police. [10]",
+      "Argos view: two ransomware actions in one week show law enforcement targeting infrastructure and money flows, but neither source reports a decryption tool or any change in the phone-based intrusion method described by Talos. [6][9][10]"
+     ]
+    },
+    {
      "h": "Mitigation and what the takedown does not cover",
      "p": [
       "Disable Quick Assist and unapproved remote access tools where not needed, and verify any inbound IT support call through a known number. [4][6]",
@@ -58579,7 +58992,10 @@
      "p": [
       "Search counts differ: 66 in the Ukrainian announcement and 70 in the German statement. [1][5]",
       "Reporting on the Ukrainian announcement says police did not confirm that the suspects belonged to BlackSuit or Chaos, while German investigators attribute the operation to that lineage. [1][5]",
-      "Damage of about 370 million and demands above 500 million US dollars measure different things and should not be added or compared. [1][3]"
+      "Damage of about 370 million and demands above 500 million US dollars measure different things and should not be added or compared. [1][3]",
+      "Timing of the seizures: BleepingComputer places the takedown in November and describes April as the start of the operation, while Security Affairs says leak sites were seized in April and more domains in November. [8][11]",
+      "Number of searches: the Ukrainian statement gave 66 searches in Kyiv and 11 regions and the German statement and Help Net Security give 70. [10][11]",
+      "Brand history: Dark Reading ties BlackSuit to the 2022 break-up of Conti, SecurityWeek says Chaos members came from Quantum and Conti, and BleepingComputer says BlackSuit rebranded from Royal in June 2023; the sources describe the same lineage but with different dates and steps, so Argos treats the exact rebrand sequence as unresolved. [7][8][9]"
      ]
     },
     {
@@ -58642,6 +59058,18 @@
      "src": [
       6
      ]
+    },
+    {
+     "priority": "P2",
+     "a": "Test recovery with identity systems and backups assumed compromised, and record the result",
+     "owner": "Resilience lead",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Recovery blocked after attackers take over identity",
+     "metric": "Exercise completed with a documented restore time",
+     "src": [
+      9
+     ]
     }
    ],
    "iocs": [
@@ -58657,7 +59085,9 @@
    ],
    "gaps": [
     "Checked 15 Dec, still not public: the individual roles of the four suspects and any charging documents. [7]",
-    "Indicators on file date from July 2025 and should not be assumed current. [6]"
+    "Indicators on file date from July 2025 and should not be assumed current. [6]",
+    "Checked 17 Dec: no source says whether any decryption keys were recovered, and none lists the three remaining suspects. [8][9][11]",
+    "Checked 17 Dec: the identity of the US victim that paid 5 million dollars rests on one outlet citing another. [8][9]"
    ],
    "sources": [
     {
@@ -58714,6 +59144,38 @@
      "pub": "SecurityWeek",
      "date": "11 Dec 2026",
      "url": "https://securityweek.com/authorities-dismantle-chaos-ransomware-infrastructure",
+     "type": "News"
+    },
+    {
+     "n": 8,
+     "title": "Police seize Chaos ransomware sites, confirm link to BlackSuit",
+     "pub": "BleepingComputer",
+     "date": "11 Dec 2026",
+     "url": "https://bleepingcomputer.com/news/security/police-seize-chaos-ransomware-sites-confirm-link-to-blacksuit",
+     "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "International Police Take Down Chaos Ransomware, Arrest 4",
+     "pub": "Dark Reading",
+     "date": "11 Dec 2026",
+     "url": "https://darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4",
+     "type": "News"
+    },
+    {
+     "n": 10,
+     "title": "Police disrupt over 300 servers and domains used by Akira ransomware",
+     "pub": "Help Net Security",
+     "date": "14 Dec 2026",
+     "url": "https://helpnetsecurity.com/2026/12/14/akira-ransomware-takedown-europol",
+     "type": "News"
+    },
+    {
+     "n": 11,
+     "title": "Operation Checkmate disrupts Chaos ransomware network linked to 670 victims",
+     "pub": "Security Affairs",
+     "date": "11 Dec 2026",
+     "url": "https://securityaffairs.com/205293/cyber-crime/operation-checkmate-disrupts-chaos-ransomware-network-linked-to-670-victims.html",
      "type": "News"
     }
    ],
@@ -59035,12 +59497,13 @@
    "severity": "High",
    "topic": "Software supply chain",
    "started": "2026-11-29",
-   "updated": "2026-12-15",
+   "updated": "2026-12-17",
    "takeaways": [
     "Fortra took the Cobalt Strike download server offline on 30 November and revoked all current licence keys after what it described as an AI-driven cybersecurity event. [1][2][3]",
     "It says it has no evidence that customer information was compromised and believes the download packages were not affected; the investigation is still open. [1][2][5]",
     "Other Fortra services went down in stages: Cloud Email Protection on 29 November and again on 5-6 December, and Suspicious Email Analysis and Brand Protection from 4 December. Email security was declared restored on 9 December and Brand Protection on 10 December. [1][9][11]",
-    "How the intruders got in, what AI did and why every key was revoked are not disclosed. [1][2][6]"
+    "How the intruders got in, what AI did and why every key was revoked are not disclosed. [1][2][6]",
+    "By the vendor's post as modified on 16 December, all licences have been reissued and the download server is back online; the cause, AI's role and the reason for revoking every key are still unpublished. [7]"
    ],
    "frameworks": [
     {
@@ -59143,6 +59606,24 @@
      "s": [
       5
      ]
+    },
+    {
+     "d": "2026-12-16",
+     "t": "Vendor post says all licences reissued",
+     "x": "Cobalt Strike post, last modified 16 December: all licences have been reissued, the download server is online again, and Customer Ops is contacting customers with new keys; the investigation is still described as ongoing. [7]",
+     "s": [
+      7
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Argos deepening",
+     "x": "Story updated with the vendor post's 16 December revision, the status page's hour-by-hour record and SecurityWeek's updated statement. [1][7][8]",
+     "s": [
+      1,
+      7,
+      8
+     ]
     }
    ],
    "sections": [
@@ -59164,7 +59645,8 @@
       "Replacement version 4.13.1 is functionally the same as 4.13 but rejects 4.13 licences, and existing 4.13 installations keep working until their licences expire. [2][4][6]",
       "Fortra aimed to deliver new licence files to all customers by the end of the week of 7 December. [1][2]",
       "A spokesperson later said the event was a cyberattack with an AI-assisted component, and one report says version 4.13.1 includes additional security controls. [5]",
-      "The vendor post words both assurances as beliefs held while the investigation is ongoing: that Cobalt Strike customer information and download packages were not affected. [7]"
+      "The vendor post words both assurances as beliefs held while the investigation is ongoing: that Cobalt Strike customer information and download packages were not affected. [7]",
+      "Update, 17 December: the Cobalt Strike post was last modified on 16 December, and its earlier plans ('by the end of this week', 'restore the download service') now read 'all licenses have been reissued' and 'the download server is now online'. [7] It says there are no self-service steps: Customer Ops contacts customers with new keys, customers should move to 4.13.1 at their earliest convenience, and 4.13 installations used on an engagement can run until their 4.13 licence expires. [7] The status page records that the download server was brought back at 21:03 UTC on 8 December, with new keys being distributed and customers who already held one able to use 4.13.1; at 21:55 UTC the server was back online while key distribution continued. [8] Between 7 December 16:08 UTC and 8 December 20:00 UTC the page logs hourly entries reading no significant change. [8] The outside incident response firm is unnamed. [1][8] SecurityWeek's updated statement says Fortra will keep contacting customers directly as services return and promises further updates; the statement does not name an attacker or confirm malicious use of the tool. [1]"
      ]
     },
     {
@@ -59174,7 +59656,8 @@
       "An account quoting Fortra's status pages gives a more detailed sequence: the Cloud Email Protection web app was down for about two hours on 29 November and again from 5 to 6 December, and Suspicious Email Analysis went offline at 21:32 UTC on 4 December. Single source. [11]",
       "Fortra's status page shows Brand Protection taken offline on 4 December, some credential theft services back early on 8 December, and all services restored at 16:03 UTC on 10 December. [9]",
       "During the restoration Fortra warned that data might be sparse or missing and access intermittent, and it says a detailed update with recommended actions was emailed to affected customers. [9]",
-      "Argos: organisations that use these services for mail filtering, phishing analysis or takedown work should check for messages that bypassed filtering or went unanalysed, and for brand-abuse or credential theft reports that may be missing from the 4 to 10 December window. Customers should ask for the emailed recommended actions if they did not receive them."
+      "Argos: organisations that use these services for mail filtering, phishing analysis or takedown work should check for messages that bypassed filtering or went unanalysed, and for brand-abuse or credential theft reports that may be missing from the 4 to 10 December window. Customers should ask for the emailed recommended actions if they did not receive them.",
+      "The Cobalt Strike incident page lists the four disabled external services but does not say there whether the others were restored; its last entry is on 8 December. [8] Restoration of Brand Protection is recorded on a separate page. [9] SecurityWeek's timeline differs slightly from the status page: it dates the email-security disruption to 29 November and the broader shutdown to 30 November. [1][8]"
      ]
     },
     {
@@ -59192,7 +59675,8 @@
      "p": [
       "One security commentator quoted by Dark Reading said the revocation barely affects criminals who abuse Cobalt Strike, because older cracked or leaked builds will keep running. Single source. [5]",
       "In 2023 a US court authorised Microsoft, Fortra and a health sector group to seize infrastructure hosting cracked copies, and in 2025 Fortra said unauthorised copies had fallen by about 80%. Single source. [6]",
-      "Argos: defenders should not relax Cobalt Strike detections because of this revocation."
+      "Argos: defenders should not relax Cobalt Strike detections because of this revocation.",
+      "SecurityWeek repeats that cracked copies have long been used by ransomware gangs and state-sponsored hackers, and links separately to its reporting on a roughly 80% drop in abuse over two years; the revocation does not appear to change anything for such copies. [1] Argos's judgement: a key revocation only affects licensed builds that check the vendor's licensing, so this event is no reason for defenders to expect fewer Cobalt Strike-based intrusions."
      ]
     },
     {
@@ -59230,7 +59714,8 @@
      "p": [
       "Unknown: entry route, data impact, whether licence generation or distribution systems were touched, and why the other products were affected. [1][2][3]",
       "Argos rates this High: a security supplier took several services down and revoked every licence, with no confirmed customer impact. Status stays Developing because services are back but no cause has been published. Confidence: high on the actions taken, low on cause.",
-      "Outlook for 7 to 30 days, an Argos judgement: licence reissue completes and Fortra may publish more detail. A fuller incident report would lower or raise the rating depending on whether source code, signing material, packages or customer data were reached."
+      "Outlook for 7 to 30 days, an Argos judgement: licence reissue completes and Fortra may publish more detail. A fuller incident report would lower or raise the rating depending on whether source code, signing material, packages or customer data were reached.",
+      "Argos's update on 17 December: the vendor says its licensing and download services are back, which lowers the operational urgency for customers, but the cause is still unpublished 17 days after the 30 November shutdown, so the rating stays High and Developing. Confidence that service has been restored is high (vendor post and status page agree on the download server); confidence on cause remains low. [7][8] An independent report, a named incident response firm's findings or a regulator notice would change the assessment."
      ]
     }
    ],
@@ -59278,7 +59763,9 @@
    "assets": "Cobalt Strike licences and team servers, Fortra email security and brand protection services.",
    "gaps": [
     "Checked 15 Dec, still not public: root cause or indicators. [5]",
-    "Fortra confirms an AI-assisted component but has not explained its role. [5]"
+    "Fortra confirms an AI-assisted component but has not explained its role. [5]",
+    "Checked 17 Dec: vendor post says licences reissued and server online; still no root cause, entry route, indicators or explanation of AI's role. [1][7]",
+    "Checked 17 Dec: the status page's last entry is 8 December and does not state whether the other disabled services were restored; Brand Protection restoration is on a separate page. [8][9]"
    ],
    "related": {
     "q": "Fortra"
@@ -59336,7 +59823,7 @@
      "n": 7,
      "title": "Cobalt Strike 4.13.1 and license reissuance",
      "pub": "Fortra (Cobalt Strike blog)",
-     "date": "7 Dec 2026",
+     "date": "7 Dec 2026 (page last modified 16 Dec 2026)",
      "url": "https://www.cobaltstrike.com/blog/cobalt-strike-4131-and-license-reissuance",
      "type": "Vendor advisory"
     },
@@ -76604,14 +77091,15 @@
    "status": "Ongoing",
    "severity": "Medium",
    "topic": "Ransomware ecosystem",
-   "updated": "2026-12-15",
+   "updated": "2026-12-17",
    "started": "2021-11-03",
    "takeaways": [
     "In the Argos copy of the CISA KEV catalog (version 2026.12.10), 364 of 1,825 entries are flagged as known ransomware use. [1]",
     "Microsoft accounts for 118 of them out of 395 entries; Windows alone has 49 and Exchange Server 13. [1]",
     "The flag often arrives later: GreyNoise counted 59 existing entries changed from Unknown to Known during 2025, with no announcement from CISA. [4][5]",
     "243 of the 364 flagged entries carry CVE numbers from before 2023, so old unpatched flaws remain part of the problem. [1]",
-    "Argos view: watch the field for changes, and treat Unknown as not yet known rather than safe."
+    "Argos view: watch the field for changes, and treat Unknown as not yet known rather than safe.",
+    "Catalog version 2026.12.16 shows 366 of 1,850 entries Known; two older entries appear to have been re-flagged within six days of the earlier copy. [1]"
    ],
    "frameworks": [
     {
@@ -76692,6 +77180,52 @@
      "t": "Gap review",
      "x": "Argos rechecked the open gaps in this story against newly opened sources.",
      "s": []
+    },
+    {
+     "d": "2026-02",
+     "t": "VMware ESXi CVE-2025-22225 flagged ransomware-linked",
+     "x": "Siblings CVE-2025-22224 and CVE-2025-22226 stay Unknown. [9]",
+     "s": [
+      9
+     ]
+    },
+    {
+     "d": "2026-02-06",
+     "t": "CISA statement on the silent updates",
+     "x": "Nick Andersen says the tag aids prioritisation and asks for feedback. [12]",
+     "s": [
+      12
+     ]
+    },
+    {
+     "d": "2026-08-11",
+     "t": "SharePoint and SonicWall flags reported",
+     "x": "SharePoint CVE-2026-45659 flipped about six weeks after its 1 July listing (single outlet). [11]",
+     "s": [
+      11
+     ]
+    },
+    {
+     "d": "2026-09-09",
+     "t": "WatchGuard Firebox CVE-2025-14733 flipped to Known",
+     "x": "Added 19 December 2025 in the Argos copy. [10][1]",
+     "s": [
+      10,
+      1
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Argos deepens this story",
+     "x": "Catalog version 2026.12.16 shows 366 of 1,850 Known; five sources added on the field's origin, 2026 flips and CISA's statement. [1][8][9][10][11][12]",
+     "s": [
+      1,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
     }
    ],
    "sections": [
@@ -76772,10 +77306,52 @@
      ]
     },
     {
+     "h": "Background: how the field came to exist",
+     "p": [
+      "CISA says it added a Known to be Used in Ransomware Campaigns column to the KEV catalog as part of its Ransomware Vulnerability Warning Pilot, to help organizations protect against specific flaws linked to ransomware. [8]",
+      "The CISA page shows only the word Today as its release date, so the October 2023 date used here comes from the page address and is single-source. [8]",
+      "The field has two values in the Argos copy, Known and Unknown. [1]",
+      "Argos view: Known is evidence of past misuse, so it describes what has already happened to other victims and is a lagging signal, not a forecast. [9][12]"
+     ]
+    },
+    {
+     "h": "2026 examples: the flag changes after listing",
+     "p": [
+      "VMware ESXi CVE-2025-22225 was marked ransomware-linked in KEV in early February 2026, although all three Broadcom ESXi flaws from March 2025 were added to the catalog the same day. [9][1]",
+      "Help Net Security reports that the two sibling flaws, CVE-2025-22224 and CVE-2025-22226, remained Unknown despite earlier public reports tying all three to ransomware actors; the Argos copy still shows both as Unknown. [9][1]",
+      "WatchGuard Firebox CVE-2025-14733 was added on 19 December 2025 in the Argos copy and is now Known; SC World reports the flip as confirmed on 9 September 2026, an Argos calculation of about 264 days after listing. [10][1]",
+      "SC World's quoted analysts differ on timing: one says ransomware operators were almost certainly using the bug within days of disclosure, while the article's framing is that the link was only confirmed that week, so the real first use is not established. [10]",
+      "Microsoft SharePoint CVE-2026-45659 was added on 1 July 2026 with the field Unknown and, according to SQ Magazine, flipped to Known on 11 August, about six weeks later; the Argos copy shows Known. [11][1]",
+      "The same outlet reports that SonicWall SMA1000 CVE-2026-15409 (CVSS 10.0) was added on 14 July and flagged about two weeks later, with its companion CVE-2026-15410 (CVSS 7.2) in the attack chain; the Argos copy shows both Known. [11][1]",
+      "SQ Magazine attributes the SonicWall link to Resecurity naming INC Ransomware and Volexity tracking the campaign as UTA0533; that comes from one outlet and was not checked against Resecurity or Volexity here. [11]",
+      "The same article says Microsoft Defender CVE-2026-33825 was tied to ransomware in June but had no exploited tag, whereas the Argos copy lists it as Known, added 22 April 2026; the catalog has apparently changed since that report. [11][1]",
+      "The Argos copy also lists BeyondTrust CVE-2026-1731 (added 13 February 2026) as Known. [1]"
+     ]
+    },
+    {
+     "h": "What CISA has said",
+     "p": [
+      "Dark Reading and The Register reported that CISA had not responded to their requests for comment. [5][6]",
+      "SecurityWeek quotes an emailed statement from CISA Executive Assistant Director for Cybersecurity Nick Andersen saying the tag helps defenders prioritise risk and that CISA welcomes community feedback; the statement as reported does not address the lack of public notification. [12]",
+      "These accounts are not necessarily in conflict, since they may reflect different times of asking, but the public record still contains no CISA explanation of when or why a flag changes. [5][6][12]"
+     ]
+    },
+    {
+     "h": "Counts moved again within a week",
+     "p": [
+      "The Argos catalog file is now version 2026.12.16 with 1,850 entries, of which 366 are Known, compared with 364 of 1,825 in version 2026.12.10 used earlier in this story. [1]",
+      "Between the two versions the additions grew by 25 entries, all from 2026 and none flagged, while the flagged count by year added rose from 43 to 44 for 2023 and from 31 to 32 for 2025. [1]",
+      "Argos view: that pattern fits two older entries being re-flagged during the week, but the catalog file records no change date and the 10 December snapshot was not re-opened for entry-level comparison, so the two entries are not identified here. [1]",
+      "A full 2026 count of flips remains uncomputed; the changes above are the ESXi, WatchGuard and SharePoint flips reported by outlets plus the two Argos observed. [1][9][10][11]"
+     ]
+    },
+    {
      "h": "What is not known",
      "p": [
-      "CISA does not publish the evidence behind the flag or its change date. [5]",
-      "No 2026 count of re-flagged entries was found in this run.",
+      "CISA does not publish the evidence behind the flag or its change date. [5][12]",
+      "No full 2026 count of re-flagged entries exists in any source opened; Argos could only observe two changes between catalog versions, and a proper count needs daily snapshots. [1]",
+      "It is not established which of the 2026 flips came from CISA's own evidence and which from third-party reporting. [12]",
+      "The 11 August SharePoint and SonicWall flag dates, and the INC Ransomware link, rest on a single outlet. [11]",
       "Source 2 (the July 2026 indictment report, kept from the earlier version) could not be reopened on 11 December."
      ]
     },
@@ -76783,8 +77359,9 @@
      "h": "Argos assessment and outlook",
      "p": [
       "Argos assessment: Medium severity and status Ongoing, because this is a standing exposure picture and not a single new threat.",
-      "Confidence is high on the counts, which come directly from the catalog file, and moderate on interpretation, because CISA does not publish its evidence or the date each flag was set. [1][5]",
-      "Outlook for the next 7 to 30 days (Argos): some of the December additions now marked Unknown may later be re-flagged; edge, mail and remote management flaws are the ones to watch."
+      "Confidence is high on the counts, which come directly from the catalog file, and moderate on interpretation, because CISA does not publish its evidence or the date each flag was set. [1][5][12]",
+      "Outlook for the next 7 to 30 days (Argos): some of the December additions now marked Unknown may later be re-flagged; edge, mail and remote management flaws are the ones to watch.",
+      "Argos view: the 2026 examples (ESXi, WatchGuard, SharePoint, SonicWall) show the flag arriving from about two weeks to about nine months after listing, so waiting for it before patching an exposed edge or collaboration server repeats the lag that GreyNoise describes. [9][10][11][4]"
      ]
     }
    ],
@@ -76936,6 +77513,46 @@
      "date": "2026",
      "url": "https://www.verizon.com/business/resources/executivebriefs/2026-dbir-executive-summary.pdf",
      "type": "Industry report"
+    },
+    {
+     "n": 8,
+     "title": "CISA Releases New Resources Identifying Known Exploited Vulnerabilities and Misconfigurations Linked to Ransomware",
+     "pub": "CISA",
+     "date": "12 Oct 2023 (URL date; page shows only 'Today')",
+     "url": "https://cisa.gov/news-events/alerts/2023/10/12/cisa-releases-new-resources-identifying-known-exploited-vulnerabilities-and-misconfigurations-linked",
+     "type": "Primary"
+    },
+    {
+     "n": 9,
+     "title": "CISA confirms exploitation of VMware ESXi flaw by ransomware attackers",
+     "pub": "Help Net Security (Zeljka Zorz)",
+     "date": "5 Feb 2026",
+     "url": "https://www.helpnetsecurity.com/2026/02/05/cisa-cve-2025-22225-ransomware-exploitation/",
+     "type": "Reporting"
+    },
+    {
+     "n": 10,
+     "title": "CISA WatchGuard Firebox bug exploited in ransomware campaigns",
+     "pub": "SC World",
+     "date": "10 Sep 2026",
+     "url": "https://www.scworld.com/news/cisa-watchguard-firebox-bug-exploited-in-ransomware-campaigns",
+     "type": "Reporting"
+    },
+    {
+     "n": 11,
+     "title": "CISA flags SharePoint and SonicWall flaws as ransomware-linked in KEV",
+     "pub": "SQ Magazine (Sofia Ramirez)",
+     "date": "11 Aug 2026",
+     "url": "https://sqmagazine.co.uk/cisa-sharepoint-sonicwall-flaws-ransomware-kev/",
+     "type": "Reporting (single outlet)"
+    },
+    {
+     "n": 12,
+     "title": "Concerns Raised Over CISA's Silent Ransomware Updates in KEV Catalog",
+     "pub": "SecurityWeek (Eduard Kovacs)",
+     "date": "6 Feb 2026",
+     "url": "https://www.securityweek.com/questions-raised-over-cisas-silent-ransomware-updates-in-kev-catalog/",
+     "type": "Reporting"
     }
    ],
    "related": {
@@ -76969,8 +77586,9 @@
    ],
    "assets": "Internet-facing applications, remote access and edge devices, Windows and Exchange estates, storage appliances and remote management tools.",
    "gaps": [
-    "CISA does not publish the evidence behind the ransomware flag or the date it changed. [5]",
-    "Checked 15 Dec: no published 2026 count of re-flagged entries was found; it would need to be computed from catalog snapshots."
+    "CISA does not publish the evidence behind the ransomware flag or the date it changed. [5][12]",
+    "A full 2026 count of flag changes still has to be computed from daily catalog snapshots; Argos observed two changes between versions 2026.12.10 and 2026.12.16. [1]",
+    "SharePoint, SonicWall and INC Ransomware details rest on one outlet (SQ Magazine). [11]"
    ]
   },
   {
@@ -88990,7 +89608,7 @@
    "severity": "High",
    "topic": "Critical infrastructure",
    "started": "2026-12-14",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "takeaways": [
     "Origin said on 16 December that someone accessed customer information through its online customer portal; it believes names, addresses and telephone numbers were reached and has not given a customer count. [1][2][3]",
     "Two days earlier it disclosed unauthorised access to customer systems at 1Bill, a wholly owned bill-management business, and took those systems offline. [4][5][6]",
@@ -89020,6 +89638,15 @@
      "s": [
       7,
       8
+     ]
+    },
+    {
+     "d": "2026-07-22",
+     "t": "Purported extortion actor surfaces",
+     "x": "A self-styled 'John Doe' told media it had reached Origin's customer care systems and held data on more than two million customers, and demanded settlement within 14 days. Origin has not confirmed that method or count. [13][14]",
+     "s": [
+      13,
+      14
      ]
     },
     {
@@ -89058,6 +89685,16 @@
       2,
       3
      ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Argos deepening",
+     "x": "Story updated with July extortion-claim detail and the wider Australian incident calendar. [13][14][15]",
+     "s": [
+      13,
+      14,
+      15
+     ]
     }
    ],
    "sections": [
@@ -89073,21 +89710,24 @@
      "h": "Background and root cause",
      "p": [
       "No technical root cause has been published for either December incident. [1][4][5] On the portal incident Origin says its security team has identified how the system was accessed and has taken steps to secure it, but it has not described the method. [1][2] On 1Bill it says it took immediate containment steps and shut the systems down as a precaution. [1][4]",
-      "The July incident is the relevant background. Origin first assessed a threat in early July as not credible, said on 22 July it was investigating and confirmed unauthorised access and disclosure on 23 July. [7][8] Its initial position that financial details were not affected changed within a day to include partial card or bank digits. [7][8] Origin has not linked the December incidents to the July one, and YourLifeChoices notes no connection has been established. [6][7]"
+      "The July incident is the relevant background. Origin first assessed a threat in early July as not credible, said on 22 July it was investigating and confirmed unauthorised access and disclosure on 23 July. [7][8] Its initial position that financial details were not affected changed within a day to include partial card or bank digits. [7][8] Origin has not linked the December incidents to the July one, and YourLifeChoices notes no connection has been established. [6][7]",
+      "In July an actor calling itself 'John Doe' told media it had accessed Origin's customer care systems and held data on more than two million customers, said it had tried to contact Origin's board, security and customer care without response, and set a 14-day deadline before leaking the data. [13][14] Information Age notes that the plural 'we' may mean a group and that Origin has not confirmed the access route. [13] BleepingComputer reports a threatened leak after two weeks unless Origin negotiated through Signal. [14] Origin's first customer statement said it did not believe credit card or bank details were included; its later update listed the last four digits of a card and the last three digits of a bank account among exposed data, which it called incomplete and not usable to take over accounts or make charges. [13][14] Origin's own count, about 900,000 current and former customers, is well under the actor's claim of more than two million. [7][13]"
      ]
     },
     {
      "h": "Scope and scale",
      "p": [
       "Origin has not said how many customers are affected by either December incident. [2][4][9] The portal data believed accessed so far is names, addresses and telephone numbers, with the full scope still under investigation. [1][2][3] For 1Bill, Origin had not said what data was reached, when the access began or whether payment or identity details were in the affected systems. [5]",
-      "Customer counts for the company differ by source and date: Teiss cites about 4.2 million electricity, gas and LPG customers, while the ABC in July cited more than 4.7 million. [4][8] Neither figure is an affected count."
+      "Customer counts for the company differ by source and date: Teiss cites about 4.2 million electricity, gas and LPG customers, while the ABC in July cited more than 4.7 million. [4][8] Neither figure is an affected count.",
+      "Context for the wider Australian run of incidents, as listed by Insurance Business: Woolworths reported on 4 December that criminals accessed its customer database, with up to 14 million customer records potentially affected; a further Woolworths incident on 8 December shut online services, with food sales down about A$140 million from 8 to 13 December per its ASX filing, while ABC Listen reported A$180 million; Australia Post reportedly exposed data of 5 million customers and over 300,000 current and former team members (per Al Jazeera); and National Australia Bank reportedly suffered a distributed denial-of-service attack on 9 December. [15] These figures come from a trade article summarising other reports and were not checked against the underlying filings. Origin says there is currently no evidence of any specific threat to its systems. [15]"
      ]
     },
     {
      "h": "Attack chain and actor",
      "p": [
       "The disclosed chain has only two points for each incident: unauthorised access to a customer system, and discovery through security testing. [1][4] No ransomware, extortion demand, data publication or claim of responsibility is reported for either December incident in the opened sources, and no actor has been named. [1][2][3][5]",
-      "The disclosures come during a wave of Australian incidents that has hit Woolworths, Bunnings, National Australia Bank, Australia Post, health services and state agencies; Prime Minister Anthony Albanese has called an urgent national cabinet discussion on AI. [10][11] MLQ, summarising a Straits Times report, says authorities are probing criminal links to the attacks. [11] Some officials and experts have suggested AI models are contributing, but no opened source establishes that for either Origin incident. [10][11]"
+      "The disclosures come during a wave of Australian incidents that has hit Woolworths, Bunnings, National Australia Bank, Australia Post, health services and state agencies; Prime Minister Anthony Albanese has called an urgent national cabinet discussion on AI. [10][11] MLQ, summarising a Straits Times report, says authorities are probing criminal links to the attacks. [11] Some officials and experts have suggested AI models are contributing, but no opened source establishes that for either Origin incident. [10][11]",
+      "The July incident is the only one with an actor in the opened sources: the self-described 'John Doe', whose claims about method and volume Origin has not confirmed. [13][14] Argos makes no link between that actor and the December events; Origin itself does not link them. [15] A 50-record sample sent to The Australian reportedly held names, addresses, email, dates of birth, phone numbers and billing history. [13]"
      ]
     },
     {
@@ -89109,21 +89749,24 @@
      "p": [
       "Under Australia's Security of Critical Infrastructure Act, responsible entities for covered assets must report a cyber incident with a significant impact on availability within 12 hours and one with a relevant impact, which includes confidentiality, within 72 hours. [12] Covered energy asset classes include electricity, gas and energy market operator assets; whether these particular retail systems fall inside a covered asset is not established by the opened sources. [12]",
       "For the July incident Origin offered IDCARE support, 12 months of credit monitoring and identity monitoring, which indicates the scale of response cost a repeat can carry. [7] Reuters reported the shares down 0.8% at A$12.20 as of 2341 GMT on the day of the portal disclosure. [1]",
-      "For banks and payment firms the near-term exposure is impersonation of a utility to push customers into paying mule accounts (Argos view)."
+      "For banks and payment firms the near-term exposure is impersonation of a utility to push customers into paying mule accounts (Argos view).",
+      "The insurance trade view is that a run of incidents raises spillover risk, chiefly more convincing phishing and impersonation against organisations with no direct link to the victims; Infosure's Andrew Brett does not expect it alone to change cyber pricing or capacity materially but flags insured claims over 6 to 12 months. [15] MinterEllison's 2026 report, cited there, found 94% of surveyed organisations hold cyber insurance and 57% had an incident through a supplier, while the Insurance Council of Australia puts cyber insurance take-up at about one in five SMEs. [15] The supplier figure is a reminder that a bill-management subsidiary such as 1Bill sits inside the same trust relationship as the parent for customers and banks alike (Argos's view)."
      ]
     },
     {
      "h": "What is not known and conflicting accounts",
      "p": [
       "Unknown: affected counts, dates of first access, access methods, whether data was exfiltrated or only viewed, and why Origin is confident the two incidents are unrelated. [2][5][9] Teiss describes the 1Bill event as an internal network breach exposing confidential data, while Origin's notice as reported by others says access to customer systems was found and the scope of data was still being determined; Argos follows the narrower wording. [4][5][6]",
-      "Coverage also differs on timing for the portal disclosure, with some US-time publications dating it 15 December; the ASX announcement is dated 16 December Australian time. [3][9]"
+      "Coverage also differs on timing for the portal disclosure, with some US-time publications dating it 15 December; the ASX announcement is dated 16 December Australian time. [3][9]",
+      "Timing and counts conflict in places: Insurance Business describes Origin's 1Bill release as coming on Monday 15 December while the other opened reports date the ASX announcement 14 December; Argos uses 14 December. [4][5][6][15] For July, the actor's claim of more than two million customers and Origin's figure of about 900,000 differ, and Origin first said bank and card details were not included before listing partial digits. [7][13][14]"
      ]
     },
     {
      "h": "Argos assessment and outlook",
      "p": [
       "Argos rates this High and Developing. Confidence is high that both accesses occurred, since the company disclosed them itself, and low on scale and cause. [1][4]",
-      "Over the next 7 to 30 days Argos expects customer counts or a revised data list, as happened within days in July, plus regulatory comment and phishing that uses the Origin or 1Bill names. Evidence of identity documents, bank details, an extortion claim with samples or any effect on energy operations would raise the rating. This is Argos's judgement."
+      "Over the next 7 to 30 days Argos expects customer counts or a revised data list, as happened within days in July, plus regulatory comment and phishing that uses the Origin or 1Bill names. Evidence of identity documents, bank details, an extortion claim with samples or any effect on energy operations would raise the rating. This is Argos's judgement.",
+      "Argos's update on 17 December: no new Origin disclosure was found in the sources opened this run. Origin's own web notice could not be retrieved, so the company's wording is still read through reporting. The July extortion claim is the strongest reason to treat the December events as possibly part of a continuing campaign, but no source connects them; this stays Argos's hypothesis, not a finding."
      ]
     }
    ],
@@ -89171,7 +89814,8 @@
    "gaps": [
     "No affected-customer count for either December incident.",
     "No access method, actor or dwell time published.",
-    "ASX documents and Origin's December web notices were read through secondary reporting."
+    "Origin's own web notices for the December incidents and the ASX filings could not be retrieved in this run (the Origin update page returned an error); they are read through press reports. [1][4][15]",
+    "The July 'John Doe' actor's link, if any, to the December events is not reported. [13][15]"
    ],
    "iocs": [],
    "detections": [],
@@ -89272,6 +89916,30 @@
      "date": "Mar 2026",
      "url": "https://www.cisc.gov.au/resources-subsite/Documents/ncsi-guidance.pdf",
      "type": "Primary: regulator guidance"
+    },
+    {
+     "n": 13,
+     "title": "Origin Energy investigating possible data breach",
+     "pub": "Information Age (ACS)",
+     "date": "23 Jul 2026",
+     "url": "https://ia.acs.org.au/article/2026/origin-energy-investigating-possible-data-breach.html",
+     "type": "News"
+    },
+    {
+     "n": 14,
+     "title": "Australian energy provider Origin says data breach exposes client data",
+     "pub": "BleepingComputer",
+     "date": "23 Jul 2026",
+     "url": "https://bleepingcomputer.com/news/security/australian-energy-provider-origin-says-data-breach-exposes-client-data",
+     "type": "Security news"
+    },
+    {
+     "n": 15,
+     "title": "Origin's 1Bill probes customer systems breach",
+     "pub": "Insurance Business Australia",
+     "date": "15 Dec 2026",
+     "url": "https://www.insurancebusinessmag.com/au/news/cyber/origins-1bill-probes-customer-systems-breach-601042.aspx",
+     "type": "News (insurance trade)"
     }
    ]
   },

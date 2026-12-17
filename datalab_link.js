@@ -2,11 +2,11 @@
    satellite...) and a button appears that opens Data Lab with that text searched. Alt+click (Option+click) on
    a card, row or link does the same with its title. Loaded by argos_nav.js. No network use. */
 (function(){
-if(window.__argosLab||/datalab\.html/.test(location.pathname))return;window.__argosLab=1;
+if(window.__argosLab)return;window.__argosLab=1;var HERE=/datalab\.html/.test(location.pathname);
 var b,tm,cur="";
 function clean(s){s=String(s||"").replace(/\s+/g," ").replace(/^[\s"'“”‘’(\[{<.,;:!?-]+|[\s"'“”‘’)\]}>.,;:!?-]+$/g,"");return s.length>=2&&s.length<=80?s:""}
 function url(q){return "datalab.html#q="+encodeURIComponent(q)}
-function open(q){q=clean(q);if(!q)return;window.open(url(q),"_blank","noopener")}
+function open(q){q=clean(q);if(!q)return;if(HERE){if(window.dlTab)dlTab("search");var h="q="+encodeURIComponent(q);if(location.hash.slice(1)===h){location.hash="";}location.hash=h;scrollTo(0,0);return}window.open(url(q),"_blank","noopener")}
 function css(){if(document.getElementById("alab-css"))return;var s=document.createElement("style");s.id="alab-css";
 s.textContent='.alab{position:fixed;z-index:2147483000;display:none;font:600 13px/1 system-ui,-apple-system,Segoe UI,sans-serif;color:#08090C;background:#B8FF4D;border:0;border-radius:99px;padding:0 14px;min-height:36px;align-items:center;gap:7px;box-shadow:0 4px 18px rgba(0,0,0,.45);cursor:pointer;max-width:min(88vw,360px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.alab.on{display:inline-flex}.alab svg{flex:none}.alab:focus-visible{outline:3px solid #5CE1FF;outline-offset:2px}@media(max-width:700px){.alab{left:50%!important;top:auto!important;bottom:18px;transform:translateX(-50%)}}@media(prefers-reduced-motion:no-preference){.alab.on{animation:alabin .15s ease-out}@keyframes alabin{from{opacity:0}to{opacity:1}}}';
 document.head.appendChild(s)}

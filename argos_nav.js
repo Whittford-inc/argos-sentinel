@@ -13,6 +13,7 @@
       _st.textContent = "header,.hd,.anav,#anav,.subnav,.tkw{display:none!important}body{padding-top:0!important}";
       (document.head || document.documentElement).appendChild(_st);
       document.documentElement.classList.add("emb");
+      try { var _l = document.createElement("script"); _l.src = "datalab_link.js"; _l.defer = true; (document.head || document.documentElement).appendChild(_l); } catch (e) {}
       return;
     }
     var _pg = (location.pathname.match(/([^\/]+)\.html$/) || [])[1];
