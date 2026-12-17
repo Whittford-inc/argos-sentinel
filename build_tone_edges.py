@@ -12,12 +12,20 @@ How it scales
     always loads a file of limited size however large the archive gets.
 Inputs: ARGOS_BULK/cyber.csv.gz plus any files named in ARGOS_TONE_SRC (path-separated list or glob). Needs columns
 title, snippet, published_utc, tone. Tone is the news dataset's own score (about -10 to +10); it describes how coverage reads,
-not severity or certainty. Keys match the Data Lab node keys (ac:, mw:, vd:, rg:, cve:)."""
+not severity or certainty. Keys match the Data Lab node keys (ac:, mw:, vd:, rg:, cve:).
+
+Fidelity rules (shared with the Data Lab through argos_entities.py):
+  * One key per thing: every name goes through the same registry as the page, so "LockBit 2.0" and "LockBit 3.0" are one key and a
+    leak-site brand shares a key with its ransomware family. A file built before this change used one key per spelling.
+  * A one-word leak-site brand that is also an everyday word (Pear, Aurora, Everest) counts only when the text has ransomware wording.
+  * Copies of one article count once: a headline already seen in the same input file is skipped before anything is counted.
+ARGOS_TONE_OUT overrides the output file (used by tests/test_build_tone_edges.py)."""
 import csv, glob, gzip, hashlib, itertools, json, math, os, re, sys, datetime
 from multiprocessing import Pool
+import argos_entities as AE
 HERE = os.path.dirname(os.path.abspath(__file__))
 BULK = os.environ.get("ARGOS_BULK", r"C:\Argos\bulk")
-OUT = os.path.join(HERE, "tone_edges.json")
+OUT = os.environ.get("ARGOS_TONE_OUT") or os.path.join(HERE, "tone_edges.json")
 CACHE = os.path.join(BULK, "tone_cache")
 TOK = re.compile(r"[A-Za-z0-9]+")
 CVE = re.compile(r"CVE-\d{4}-\d{4,}", re.I)
@@ -30,7 +38,7 @@ OUTPAIRS = 40_000          # pairs kept in the published file
 OUTENT = 20_000
 def jl(n): return json.load(open(os.path.join(HERE, n), encoding="utf-8"))
 def vocab():
-    AL = jl("actor_links.json"); cs, ci = {}, {}
+    AL = jl("actor_links.json"); cs, ci = {}, {}; REG = AE.Registry.load(HERE)
     def add(d, name, key):
         t = TOK.findall(name)
         if t: d[" ".join(t) if d is cs else " ".join(t).lower()] = key
@@ -39,26 +47,26 @@ def vocab():
             a = str(a).strip()
             if len(a) < 4 or a.lower() in STOP or a in CW: continue
             if not re.search(r"[\d\s-]", a) and len(a) < 6: continue
-            add(cs, a, "ac:" + g["n"].lower())
+            add(cs, a, REG.key("ac", g["n"]))
     for s in AL["soft"]:
         for a in [s["n"]] + s["a"]:
             a = str(a).strip()
             if len(a) < 6 or a.lower() in STOP or a.lower() in DENY or a in CW or not re.match(r"[A-Z0-9]", a) or (s["k"] == "tool" and re.match(r"[a-z]", a)): continue
-            add(cs, a, "mw:" + s["n"].lower())
+            add(cs, a, REG.key("mw", s["n"]))
     for v in jl("kev.json")["vulnerabilities"]:
         n = str(v.get("vendorProject", ""))
-        if len(n) >= 4 and n.lower() not in DENY: add(ci, n, "vd:" + n.lower())
+        if len(n) >= 4 and n.lower() not in DENY: add(ci, n, REG.key("vd", n))
     try:
         for i in jl("threat_feeds.json")["feeds"]["ransomware"]["items"]:
             g = str(i.get("g") or "")
-            if len(g) >= 3 and g.lower() not in STOP: add(ci, g, "rg:" + g.lower())
+            if len(g) >= 3 and g.lower() not in STOP: add(ci, g, REG.key("rg", g))
     except Exception as e: print("ransomware names skipped:", e)
     first = set(); L = 1
     for d in (cs, ci):
         for k in d:
             w = k.split(); first.add(w[0].lower()); L = max(L, len(w))
-    return cs, ci, first, L
-def ents_of(x, cs, ci, first, L):
+    return cs, ci, first, L, REG
+def ents_of(x, cs, ci, first, L, REG=None):
     toks = TOK.findall(x); es = set()
     low = [t.lower() for t in toks]; n = len(toks)
     for i in range(n):
@@ -67,29 +75,33 @@ def ents_of(x, cs, ci, first, L):
             k = cs.get(" ".join(toks[i:i + l]))
             if k: es.add(k)
             k = ci.get(" ".join(low[i:i + l]))
-            if k and (l > 1 or toks[i][0].isupper()): es.add(k)   # a one-word vendor or group must be capitalised, so the plain word "progress" is not a vendor
+            if k and (l > 1 or toks[i][0].isupper()):             # a one-word vendor or group must be capitalised, so the plain word "progress" is not a vendor
+                if l == 1 and k[:3] == "rg:" and not AE.name_ok("rg", toks[i], x, True): continue   # an everyday word needs ransomware wording around it
+                es.add(k)
     for m in CVE.finditer(x): es.add("cve:" + m.group(0).upper())
-    for m in APT.finditer(x): es.add("ac:" + m.group(1).replace(" ", "").lower())
+    for m in APT.finditer(x): es.add(REG.key("ac", m.group(1).replace(" ", "")) if REG else "ac:" + m.group(1).replace(" ", "").lower())
     return es
-def vkey(): return hashlib.sha1(json.dumps([os.path.getmtime(os.path.join(HERE, n)) for n in ("actor_links.json",)] + ["v3"]).encode()).hexdigest()[:8]
+def vkey(): return hashlib.sha1(json.dumps([os.path.getmtime(os.path.join(HERE, n)) for n in ("actor_links.json", "argos_entities.py")] + ["v4"]).encode()).hexdigest()[:8]
 def shard(path):
     st = os.stat(path); name = re.sub(r"[^A-Za-z0-9._-]", "_", os.path.basename(path))
     cp = os.path.join(CACHE, "%s.%d.%d.%s.json" % (name, st.st_size, int(st.st_mtime), vkey()))
     if os.path.exists(cp):
         return path, json.load(open(cp, encoding="utf-8")), True
-    cs, ci, first, L = vocab()
-    base = {}; ent = {}; pairs = {}
+    cs, ci, first, L, REG = vocab()
+    base = {}; ent = {}; pairs = {}; seen = set(); copies = 0
     op = gzip.open if path.endswith(".gz") else open
     csv.field_size_limit(10**7); rows = 0
     with op(path, "rt", encoding="utf-8", errors="replace", newline="") as fh:
         for r in csv.DictReader(fh):
             try: t = float(r["tone"]); mo = r["published_utc"][:7]
             except Exception: continue
-            rows += 1
+            dk = hash(AE.dup_key(r.get("title") or "", r.get("url") or ""))
+            if dk in seen: copies += 1; continue                    # a copy of a headline already counted
+            seen.add(dk); rows += 1
             b = base.get(mo)
             if b is None: b = base[mo] = [0, 0.0, 0.0]
             b[0] += 1; b[1] += t; b[2] += t * t
-            es = ents_of((r.get("title") or "") + " . " + (r.get("snippet") or ""), cs, ci, first, L)
+            es = ents_of((r.get("title") or "") + " . " + (r.get("snippet") or ""), cs, ci, first, L, REG)
             if not es: continue
             es = sorted(es)[:12]
             de = ent.setdefault(mo, {}); dp = pairs.setdefault(mo, {})
@@ -104,7 +116,7 @@ def shard(path):
             if rows % 200000 == 0 and sum(len(x) for x in pairs.values()) > MAXPAIRS:
                 for mm in pairs: pairs[mm] = {k: v for k, v in pairs[mm].items() if v[0] > 1}
     for mm in pairs: pairs[mm] = {k: v for k, v in pairs[mm].items() if v[0] > 1}
-    res = {"rows": rows, "base": base, "ent": ent, "pairs": pairs}
+    res = {"rows": rows, "copies": copies, "base": base, "ent": ent, "pairs": pairs}
     os.makedirs(CACHE, exist_ok=True)
     tmp = cp + ".tmp"; json.dump(res, open(tmp, "w", encoding="utf-8"), separators=(",", ":")); os.replace(tmp, cp)
     return path, res, False
@@ -120,10 +132,10 @@ def main():
     if len(src) > 1 and jobs > 1:
         with Pool(jobs) as p: res = p.map(shard, src)
     else: res = [shard(s) for s in src]
-    base = {}; ent = {}; pairs = {}; rows = 0
+    base = {}; ent = {}; pairs = {}; rows = 0; copies = 0
     for path, r, cached in res:
-        print(("cached " if cached else "built  ") + os.path.basename(path), r["rows"], "rows")
-        rows += r["rows"]
+        print(("cached " if cached else "built  ") + os.path.basename(path), r["rows"], "rows,", r.get("copies", 0), "copies skipped")
+        rows += r["rows"]; copies += r.get("copies", 0)
         for mo, b in r["base"].items():
             x = base.setdefault(mo, [0, 0.0, 0.0])
             for i in range(3): x[i] += b[i]
@@ -148,7 +160,7 @@ def main():
             tot[k][2] = v[0]; tot[k][3] = v[1]
         keep = sorted(((k, v) for k, v in tot.items() if v[0] >= mn), key=lambda kv: -kv[1][0])[:cap]
         return {k: [v[0], round(v[1] / v[0], 2), v[2], round(v[3] / v[2], 2) if v[2] else None, v[4]] for k, v in keep}
-    out = {"built": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ"), "articles": n, "months": [months[0], latest],
+    out = {"built": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ"), "articles": n, "copies_skipped": copies, "keys": "canonical-1", "months": [months[0], latest],
            "base": {"mean": round(bm, 2), "sd": round(bs, 2)},
            "note": "Tone is the news dataset's own score per article (about -10 very negative to +10 very positive). Cyber coverage is mostly negative, so Argos compares each entity or pair with the average for all cyber articles. Fields: [articles, mean tone, articles in the newest month, mean tone in the newest month, newest month]. Only pairs named together in at least 3 articles are kept.",
            "ent": fold(ent, 3, OUTENT), "pairs": fold(pairs, 3, OUTPAIRS)}
