@@ -9,7 +9,13 @@ header,header.hd{background:color-mix(in srgb,var(--a-ground) 78%,transparent)!i
 #globe button:focus-visible,#globe input:focus-visible,#globe select:focus-visible,#argosWire button:focus-visible{outline:2px solid var(--a-iris)!important;outline-offset:2px}
 @media (pointer:coarse){#globe button,#argosWire .aw-b,#argosWire .aw-p,#globe input,#globe select{min-height:44px!important}}
 #argosWire .aw-b,#argosCN .cn-b button{min-height:28px}
-#argosWire .aw-b.on,#argosCN .cn-b button.on,#argosGridBtn button.on{background:var(--a-action)!important;border-color:transparent!important;color:var(--a-action-ink)!important}
+#argosWire .aw-b.on{color:var(--a-ink)!important}
+#argosWire .aw-r,#argosRs{min-height:24px}
+/* the compiled bundle sets some text in a grey that fails contrast and below 12px; lift both */
+#globe [style*="rgb(93, 109, 123)"],#globe [style*="#5d6d7b"]{color:var(--a-ink-3)!important}
+#globe [style*="font-size: 10px"],#globe [style*="font-size: 11px"]{font-size:12px!important}
+#globe button{min-height:24px}
+#argosCN .cn-b button.on,#argosGridBtn button.on{background:var(--a-action)!important;border-color:transparent!important;color:var(--a-action-ink)!important}
 #globe button{border-radius:12px!important;transition:background .15s,transform .1s}
 #globe button:hover{background:var(--a-line)!important}
 #globe button:active{transform:scale(.97)}

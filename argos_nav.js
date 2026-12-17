@@ -585,6 +585,7 @@ function run(){
  if(m&&!document.querySelector(".a-skip,.skip")){if(!m.id)m.id="main";var a=document.createElement("a");a.className="a-skip";a.href="#"+m.id;a.textContent="Skip to content";
   if(!document.getElementById("an-skip-css")){var st=document.createElement("style");st.id="an-skip-css";st.textContent=".a-skip{position:absolute;left:8px;top:-80px;z-index:2147483600;background:var(--a-action,#f3f1ec);color:var(--a-action-ink,#0b0b0c)!important;padding:10px 14px;border-radius:6px;font:600 13px var(--a-sans,system-ui,sans-serif);text-decoration:none!important}.a-skip:focus{top:8px}";document.head.appendChild(st)}
   document.body.insertBefore(a,document.body.firstChild);if(!m.hasAttribute("tabindex"))m.setAttribute("tabindex","-1")}
+ if(m&&!document.querySelector("h1")){var h=document.createElement("h1");h.className="a-sr";h.style.cssText="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap";h.textContent=(document.title.split("\u00b7").pop()||document.title).trim();m.insertBefore(h,m.firstChild)}
  name()}
 function name(){
  [].forEach.call(document.querySelectorAll("input:not([type=hidden]),select,textarea"),function(e){

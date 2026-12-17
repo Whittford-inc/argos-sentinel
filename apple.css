@@ -124,7 +124,7 @@ header b::before{display:none!important;content:none!important}
    Hairlines instead of shadows, three type voices, ivory controls, colour only on data. */
 html{background:var(--a-ground)}
 body{font:var(--a-t-body)/1.5 var(--a-sans);letter-spacing:0;color:var(--a-ink);background:var(--a-ground);font-feature-settings:"ss01","cv11";text-rendering:optimizeLegibility}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2147483000;background:var(--a-grain);mix-blend-mode:overlay;opacity:.55}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2147483000;background:var(--a-grain);opacity:.5}
 @media (prefers-reduced-transparency:reduce),print{body::after{display:none}}
 ::selection{background:color-mix(in srgb,var(--a-iris) 34%,transparent);color:var(--a-ink)}
 /* header: a masthead, not a pill bar */
@@ -284,3 +284,7 @@ html article.post>.bby+h2+p::first-letter{float:left;font:500 3.5em/.84 var(--a-
 html .sx-f button{background:var(--a-action);color:var(--a-action-ink);border-radius:var(--a-r-m)}
 html .pk,html .pk button{color:var(--a-ink-inverse)}
 html .sx-jump a{border-radius:var(--a-r-pill);border:1px solid var(--a-line);background:transparent;color:var(--a-ink-2)}
+/* targets: free-standing text links get a 24px hit area without moving the text */
+main a:not(.brand):not(.bcard):not(.sc){padding-block:4px}
+sup a{display:inline-flex;min-width:26px;min-height:26px;align-items:center;justify-content:center;padding:0}
+summary{min-height:44px}

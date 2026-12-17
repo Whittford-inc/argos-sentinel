@@ -46,7 +46,7 @@
     /* leave the stage up until the first panel has something in it, then go */
     var n = 0, t = setInterval(function () {
       var l = document.getElementById("left");
-      if ((l && l.children.length) || ++n > 40) { clearInterval(t); hide(); }
+      if ((l && l.children.length) || ++n > 40) { clearInterval(t); hide(); /* show the panels now; do not wait for the globe to draw */ if (l && l.children.length) { if (!window._seq) window._seq = []; document.body.classList.remove("pre"); } }
     }, 50);
   }
   if (window.PSP && window.PSP.then) window.PSP.then(settle, function () { settle(null); }); else settle(null);
