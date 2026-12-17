@@ -40,6 +40,11 @@ Lead/lag on the chart tab uses log counts, weekday means removed, and a noise ba
 
 Calibration on the one checkable set (CVE with vendor): High 100% (8 of 8), Medium 92% (113 of 123), Low 93% (51 of 55). The bands do not separate there. The key panel shows these figures; do not read the band as a probability.
 
+## Reported origin and sponsor links
+
+A fifth link kind: an actor linked to the country it is said to operate from, or the state said to sponsor it, from `actor_origin.json`
+(see `ACTOR-ORIGIN.md`). Teal dashed line, confidence capped at Medium, labelled "reported, not proof".
+
 ## Display
 
 Two-pane workbench: graph left, details right (stacks below about 1040 px). Graph height follows the window. Toolbar with a "More tools" panel. Arrowheads show direction. Line weight steps are absolute, so widths mean the same thing across searches. Layout warm-starts so filters move circles little (median 23 px, worst case 73 px in testing).
