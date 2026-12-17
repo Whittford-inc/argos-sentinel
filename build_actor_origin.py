@@ -27,7 +27,7 @@ STOP = {"apt", "group", "team", "unknown", "actor", "threat", "malware", "tool",
 
 # country names as written by ThreatActor.info -> ISO 3166-1 alpha-2
 NAMES = {
- "afghanistan": "AF", "bahamas": "BS", "barbados": "BB", "jamaica": "JM", "guyana": "GY", "trinidad and tobago": "TT", "albania": "AL", "algeria": "DZ", "argentina": "AR", "armenia": "AM", "australia": "AU",
+ "afghanistan": "AF", "iran (islamic republic of)": "IR", "korea (democratic people's republic of)": "KP", "korea (republic of)": "KR", "bahamas": "BS", "barbados": "BB", "jamaica": "JM", "guyana": "GY", "trinidad and tobago": "TT", "albania": "AL", "algeria": "DZ", "argentina": "AR", "armenia": "AM", "australia": "AU",
  "austria": "AT", "azerbaijan": "AZ", "bahrain": "BH", "bangladesh": "BD", "belarus": "BY", "belgium": "BE",
  "bolivia": "BO", "bosnia and herzegovina": "BA", "brazil": "BR", "bulgaria": "BG", "cambodia": "KH", "canada": "CA",
  "chile": "CL", "china": "CN", "colombia": "CO", "costa rica": "CR", "croatia": "HR", "cuba": "CU", "cyprus": "CY",
@@ -96,7 +96,8 @@ def load_misp():
     for v in json.load(open(MISP, encoding="utf-8")).get("values", []):
         cc = (v.get("meta") or {}).get("country")
         if cc and re.fullmatch(r"[A-Z]{2}", cc):
-            out.append({"n": v.get("value", ""), "names": [v.get("value", "")] + list((v.get("meta") or {}).get("synonyms") or []), "cc": cc})
+            sp = iso_from_name((v.get("meta") or {}).get("cfr-suspected-state-sponsor") or "")
+            out.append({"n": v.get("value", ""), "names": [v.get("value", "")] + list((v.get("meta") or {}).get("synonyms") or []), "cc": cc, "sp": sp})
     return out
 
 
@@ -142,6 +143,8 @@ def main(argv):
             byname.setdefault(n, set()).add(gid)
 
     got = {g["id"]: {} for g in groups}          # group id -> {source: set(cc)}
+    spon = {g["id"]: set() for g in groups}      # group id -> states named as sponsor (MISP / CFR)
+    cand = {g["id"]: [] for g in groups}         # group id -> [(shared names, country, sponsor)] from MISP clusters
     other = []                                    # actors that are not ATT&CK groups
     prev = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {}
     stats = {"misp_with_country": 0, "misp_matched": 0, "misp_ambiguous": 0}
@@ -156,12 +159,28 @@ def main(argv):
             for n in names_of(m["names"]):
                 ids |= byname.get(n, set())
         if len(ids) == 1:
-            got[next(iter(ids))].setdefault("misp", set()).add(m["cc"])
+            gid = next(iter(ids))
+            score = len(names_of(m["names"]) & gname[gid])      # how many names the cluster shares with the group
+            cand[gid].append((score, m["cc"], m.get("sp")))
             stats["misp_matched"] += 1
         elif len(ids) > 1:
             stats["misp_ambiguous"] += 1
         else:
-            other.append({"n": m["n"], "a": [x for x in m["names"][1:] if x][:MAXALIAS], "cc": [m["cc"]], "s": ["misp"]})
+            o = {"n": m["n"], "a": [x for x in m["names"][1:] if x][:MAXALIAS], "cc": [m["cc"]], "s": ["misp"]}
+            if m.get("sp"):
+                o["sp"] = [m["sp"]]
+            other.append(o)
+
+    # only the best-matching cluster(s) speak for a group: a cluster that merely shares one alias (a name clash such as
+    # Microsoft's IRIDIUM, which is Sandworm, versus MISP's separate Iranian IRIDIUM cluster) is ignored
+    for gid, lst in cand.items():
+        if lst:
+            top = max(x[0] for x in lst)
+            for sc, cc, sp in lst:
+                if sc == top:
+                    got[gid].setdefault("misp", set()).add(cc)
+                    if sp:
+                        spon[gid].add(sp)
 
     ta_note = None
     skipped = {"nc_sa": None, "unknown": None, "unmapped": {}}
@@ -190,10 +209,16 @@ def main(argv):
             continue
         allc = set().union(*src.values())
         entry = {"n": g["n"], "s": sorted(src)}
+        if spon[g["id"]]:
+            entry["sp"] = sorted(spon[g["id"]])
         if "ta" in src:
             entry["ta_cc"] = sorted(src["ta"])
         agree = all(v == next(iter(src.values())) for v in src.values()) and len(allc) >= 1
-        if agree or len(src) == 1:
+        if len(src.get("misp", ())) > 1:          # the best MISP clusters disagree
+            conflicts.append({"id": g["id"], "n": g["n"], **{k: sorted(v) for k, v in src.items()}})
+            entry["cc"] = []
+            entry.pop("sp", None)
+        elif agree or len(src) == 1:
             entry["cc"] = sorted(allc)
             if len(allc) > 1 and len(src) > 1:
                 pass
@@ -212,15 +237,17 @@ def main(argv):
     dedup.sort(key=lambda o: o["n"].lower())
 
     n_cc = sum(1 for v in out_groups.values() if v["cc"])
+    n_sp = sum(1 for v in out_groups.values() if v.get("sp"))
     result = {
         "asof": time.strftime("%Y-%m-%d"),
         "src": "Reported country of origin. MISP galaxy threat-actor cluster (CC0 1.0); ThreatActor.info records not marked NC-SA (Unlicense). MITRE ATT&CK group ids (c) The MITRE Corporation, reproduced with permission.",
-        "note": "A country here is what public sources attribute to an actor. It is a report, not proof.",
+        "note": "cc = reported country of origin (where the actor is said to operate from). sp = state said to sponsor it (MISP, from CFR data), present only when a source names one: a missing sp means not listed, not 'not state-run'. Both are reports, not proof.",
         "groups": out_groups,
         "other": dedup,
         "conflicts": conflicts,
         "skipped": skipped,
-        "counts": {"attck_groups": len(groups), "groups_with_country": n_cc, "groups_in_conflict": len(conflicts),
+        "counts": {"attck_groups": len(groups), "groups_with_country": n_cc, "groups_with_sponsor": n_sp,
+                   "other_with_sponsor": sum(1 for o in dedup if o.get("sp")), "groups_in_conflict": len(conflicts),
                    "other_actors": len(dedup), **stats},
     }
     if ta_note:

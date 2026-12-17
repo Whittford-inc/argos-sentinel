@@ -38,5 +38,10 @@ ck("iso codes", all(re.fullmatch(r"[A-Z]{2}", c) for e in o["groups"].values() f
    all(re.fullmatch(r"[A-Z]{2}", c) for e in o["other"] for c in e["cc"]))
 ck("no NC-SA source", all(set(e["s"]) <= {"misp", "ta"} for e in o["groups"].values()))
 ck("counts match", o["counts"]["groups_with_country"] == sum(1 for e in o["groups"].values() if e["cc"]))
+ck("sponsor codes", all(re.fullmatch(r"[A-Z]{2}", c) for e in o["groups"].values() for c in e.get("sp", [])))
+ck("sponsor count", o["counts"]["groups_with_sponsor"] == sum(1 for e in o["groups"].values() if e.get("sp")))
+ck("sandworm not iran", o["groups"].get("G0034", {}).get("cc") == ["RU"])     # IRIDIUM name clash must not leak in
+ck("sponsor mapping", B.iso_from_name("Iran (Islamic Republic of)") == "IR" and B.iso_from_name("Korea (Democratic People's Republic of)") == "KP")
+ck("unknown sponsor skipped", B.iso_from_name("Unknown") is None)
 print("%d failures" % len(fails), fails if fails else "")
 sys.exit(1 if fails else 0)
