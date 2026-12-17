@@ -61,8 +61,8 @@ html[data-page=pulse] #anavwrap{display:block;pointer-events:auto}
 html[data-page=pulse] #anavwrap .anav{margin:0}
 html[data-page=pulse] #argos-snd{font:500 11px/1 var(--a-mono)!important;background:var(--glass)!important;border:1px solid var(--a-line)!important;color:var(--a-ink-2)!important;border-radius:var(--a-r-pill)!important;min-height:28px}
 
-/* desktop and wall: a real grid, so nothing can sit on top of anything else */
-@media (min-width:1101px){
+/* tablet, desktop and wall: a real grid, so nothing can sit on top of anything else */
+@media (min-width:701px){
 html[data-page=pulse] .ui{display:grid;zoom:var(--pz);padding:var(--edge);gap:var(--a-3) var(--a-5);
  grid-template-columns:clamp(230px,16vw,300px) minmax(0,1fr) clamp(300px,21vw,380px);
  grid-template-rows:auto 30px auto minmax(0,1fr) auto auto auto;
@@ -90,13 +90,17 @@ html[data-page=pulse] #left2,html[data-page=pulse] #right2{scrollbar-width:thin;
 }
 @media (min-width:1101px) and (max-width:1380px){html[data-page=pulse] .ui{grid-template-areas:"top nav clock" "left lead right" "left lead right" "left2 . right" "left2 focus right" "left2 line right" "help help foot"}html[data-page=pulse] .lay{display:none}html[data-page=pulse] .line{font-size:17px}}
 @media (min-width:1101px) and (max-height:820px){html[data-page=pulse] #left2{display:none}html[data-page=pulse] .left{grid-row:2/7}}
-/* tablet: two rails, no centre column fights */
+/* tablet: two columns; the summary moves into the right rail and the caption line rests */
 @media (min-width:701px) and (max-width:1100px){
-html[data-page=pulse] #anavwrap{position:fixed;right:var(--edge);top:12px;z-index:60}
-html[data-page=pulse] .clock{right:var(--edge);top:64px}
-html[data-page=pulse] .top{left:var(--edge);top:18px}
-html[data-page=pulse] .left{left:var(--edge);top:72px}
-html[data-page=pulse] .help{display:none}
+html[data-page=pulse] .ui{grid-template-columns:minmax(200px,34%) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto auto;
+ grid-template-areas:"top clock" "nav nav" "left right" "left2 right" "focus right" "foot foot"}
+html[data-page=pulse] #anavwrap{justify-self:start}
+html[data-page=pulse] .lay,html[data-page=pulse] .line,html[data-page=pulse] .help,html[data-page=pulse] .lead{display:none!important}
+html[data-page=pulse] .leadbox{display:block!important}
+html[data-page=pulse] .right{display:block!important}
+html[data-page=pulse] .focus{justify-self:stretch;width:auto!important}
+html[data-page=pulse] .foot{text-align:left;padding-left:112px}
+html[data-page=pulse] .left{grid-row:auto}
 }
 /* phone: the menu owns search; panels stack under the globe and never overlap its labels */
 @media (max-width:700px){
@@ -152,3 +156,4 @@ html[data-page=pulse][data-wall] .top::after{content:"WALL";font:500 10px/1 var(
 @media (prefers-reduced-motion:reduce){html[data-page=pulse] .left,html[data-page=pulse] .right,html[data-page=pulse] #left2,html[data-page=pulse] #right2,html[data-page=pulse] #lay,html[data-page=pulse] .legend,html[data-page=pulse] .focus{transition:none!important}}
 html[data-page=pulse] .left,html[data-page=pulse] .right,html[data-page=pulse] #left2,html[data-page=pulse] #right2,html[data-page=pulse] #lay,html[data-page=pulse] .legend,html[data-page=pulse] .focus{transition:opacity var(--a-med) var(--a-ease)}
 html[data-page=pulse] .stl,html[data-page=pulse] .focus a,html[data-page=pulse] .side .more,html[data-page=pulse] .side a.it,html[data-page=pulse] a.legend{padding-block:4px}
+@media (min-width:701px) and (max-width:1100px) and (max-height:820px){html[data-page=pulse] #left2,html[data-page=pulse] a.legend,html[data-page=pulse] .left>*:nth-child(n+5){display:none!important}html[data-page=pulse] .ui{grid-template-rows:auto auto auto minmax(0,1fr) auto auto;overflow:hidden}html[data-page=pulse] .right{grid-row:3/5}html[data-page=pulse] #right2{grid-row:3/6}}
