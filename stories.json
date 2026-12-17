@@ -76670,7 +76670,7 @@
    "severity": "Medium",
    "topic": "Data breach",
    "started": "2026-12-11",
-   "updated": "2026-12-15",
+   "updated": "2026-12-17",
    "takeaways": [
     "Gumtree emailed some users on 11 December saying attackers had temporary unauthorised access to part of its systems and that some data was copied. [1][2]",
     "The copied data is names, email addresses and hashed account passwords, plus phone numbers for some users. Gumtree says no payment card, bank or other financial data was involved. [1][2]",
@@ -76720,6 +76720,16 @@
      "x": "Argos rechecked the open gaps in this story against newly opened sources. [6]",
      "s": [
       6
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Story deepened",
+     "x": "Argos opened Gumtree's help-centre page and two further summaries, recorded what they add and what they leave open, and noted that the ICO notice is reported but not on the page. [7][8][9]",
+     "s": [
+      7,
+      8,
+      9
      ]
     }
    ],
@@ -76789,7 +76799,7 @@
     {
      "h": "What is not known",
      "p": [
-      "Gumtree's own notice was not opened; its content is taken from reporting and summaries of it. [1][2][3][4]",
+      "Gumtree's own help-centre page has now been opened and is thin: it confirms the 11 December notification but carries little detail, so most specifics still come from reporting that restates the company's email. [7][1][2][8]",
       "No user count, entry method or hashing scheme is stated. [3][5]",
       "Any link to the n0n listing is unverified. [3][5]"
      ]
@@ -76798,6 +76808,17 @@
      "h": "Filling the gaps: checked 15 December",
      "p": [
       "Gumtree says it stopped the access, brought in independent investigators and notified the UK Information Commissioner's Office. It has not given the date of the intrusion, the number of people affected or how the passwords were hashed.[6]"
+     ]
+    },
+    {
+     "h": "What Gumtree's own page and two further summaries add (checked 17 December)",
+     "p": [
+      "Gumtree's help-centre page has a section on the December 2026 security incident. It says the incident was identified and users were notified on 11 December, links to guides on managing a password, protecting an account from unauthorised access, phishing and nuisance calls, and contacting Gumtree and regulators, points readers to National Cyber Security Centre practices, and gives incident@gumtree.com for questions. [7]",
+      "That page does not give a count of affected users and, as read by Argos, does not mention the ICO. Neowin, ITV and the other reports say Gumtree told users it had notified the ICO, so the ICO statement rests on Gumtree's email as relayed rather than on this page. [7][1][2]",
+      "OpenClassActions, writing on 12 December, gives the fullest restatement of the company's position. Copied data is names, email addresses, hashed passwords and phone numbers only where a user had added one to the profile. Gumtree says passwords were not copied in readable form and that it keeps no payment or bank details on the affected systems. [8]",
+      "The same report relays Gumtree's advice: change the password through gumtree.com or the official app and not through a link, change it anywhere it was reused, expect that a genuine Gumtree security notice contains no clickable sign-in or reset link, and note that Gumtree will not ask for a password, two-factor code or banking details. [8] It also says users who did not receive the 11 December email are not affected, and that it found no lawsuit or settlement as of 12 December. [8]",
+      "Cyber Management Alliance's briefing says its facts come only from Gumtree's own statement, cites Gumtree's Help Centre page of 11 December without giving a link, and found no further detail on scope, entry route or timing as of 13 December. [9] It is the same publisher as source 4, so Argos does not count the two as independent of each other. [4][9]",
+      "Argos view: every account of the data types traces back to one company statement. Nothing opened so far is an independent forensic finding, the confidence in the statement's accuracy is moderate, and the open questions about scale, cause and the n0n link are unchanged. [1][7][8][9]"
      ]
     },
     {
@@ -76839,9 +76860,10 @@
    "families": [],
    "assets": "Gumtree user accounts, and any account that reuses a Gumtree password.",
    "gaps": [
-    "Gumtree's own notice was not opened; its content is taken from reporting and summaries of it. [1][2][3][4][6]",
-    "Checked 15 Dec, still not public: a user count, the intrusion date, the entry method or the hashing scheme. [3][5][6]",
-    "Checked 15 Dec, still not public: any verification of a link to the n0n listing. [3][5]"
+    "Gumtree's help-centre page was opened on 17 Dec and carries only a short incident section; the full wording of the 11 December email was not seen, so data types are as restated by reporting. [1][2][7][8][9]",
+    "Checked 17 Dec, still not public: a user count, the intrusion date, the entry method or the hashing scheme. [3][5][7][8][9]",
+    "Checked 17 Dec, still not public: any verification of a link to the n0n listing. [3][5]",
+    "The ICO notification is reported by news sources but is not stated on the help-centre page as read. [1][2][7]"
    ],
    "related": [
     "apexx-ryanair-jet2-payment-provider-breach-2026-12"
@@ -76894,6 +76916,30 @@
      "date": "Dec 2026",
      "url": "https://blog.gridinsoft.com/gumtree-data-breach/",
      "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "Gumtree Help Centre: protecting users (section on the December 2026 security incident)",
+     "pub": "Gumtree",
+     "date": "Dec 2026",
+     "url": "https://www.gumtree.com/info/safety/protecting-users/",
+     "type": "Primary: company page"
+    },
+    {
+     "n": 8,
+     "title": "Gumtree Data Breach: Names, Emails, Phone Numbers and Hashed Passwords Copied",
+     "pub": "OpenClassActions",
+     "date": "12 Dec 2026",
+     "url": "https://openclassactions.com/news/data-breaches/gumtree-data-breach-december-2026.php",
+     "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "Gumtree cybersecurity incident: Cyber Resilience Briefing",
+     "pub": "Cyber Management Alliance",
+     "date": "13 Dec 2026",
+     "url": "https://www.cm-alliance.com/gumtree-cybersecurity-incident",
+     "type": "Analysis"
     }
    ]
   },
@@ -78224,7 +78270,7 @@
    "severity": "High",
    "topic": "Data breach",
    "started": "2026-12-15",
-   "updated": "2026-12-15",
+   "updated": "2026-12-17",
    "takeaways": [
     "Trend Micro said on 15 December that attackers exploiting NemesIIS (CVE-2026-142748) obtained partner portal data from one IIS server. [1][2]",
     "The leaked fields are first and last names, company names, email addresses, usernames and portal login passwords. Trend Micro has reset the affected passwords and says it has confirmed no unauthorised logins with them. [1][2][3]",
@@ -78265,6 +78311,24 @@
      ]
     },
     {
+     "d": "2026-12-09",
+     "t": "Scanning and first compromises",
+     "x": "Unit 42 dates tracked exploitation from 9 December; Acronis and BleepingComputer place the first scanner attempts late on 8 December. Sources differ on the exact time. [7][8][9]",
+     "s": [
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Ransomware seen on an Exchange server",
+     "x": "Unit 42 observed a Sorry ransomware deployment through the flaw on 12 December. This is not linked to Trend Micro. [7]",
+     "s": [
+      7
+     ]
+    },
+    {
      "d": "2026-12-14",
      "t": "JPCERT/CC case studies",
      "x": "Japan's coordination centre published AI-agent intrusions against Japanese IIS servers using the flaw. [5]",
@@ -78288,6 +78352,16 @@
      "s": [
       6
      ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Story deepened",
+     "x": "Argos added mechanism, exposure counts, the wider exploitation picture, hunting and cleanup gaps and conflicting accounts from three newly opened sources. [7][8][9]",
+     "s": [
+      7,
+      8,
+      9
+     ]
     }
    ],
    "sections": [
@@ -78304,6 +78378,23 @@
      "p": [
       "NemesIIS affects classic ASP.NET on IIS. BigGo Finance's summary gives CVSS 9.8, affected .NET Framework versions 3.5 and 4.6.2 to 4.8.1, and says .NET Core and .NET 5 and later are not affected. [4] Where ASP.NET is enabled, a remote attacker may run code without authenticating, and Microsoft requires a server restart after the update; an IIS restart or application pool recycle is not enough. [4]",
       "A second ASP.NET-on-IIS flaw, CVE-2026-105519, was patched out of band on 10 December and needs its own update. [4] Trend Micro's notice attributes its incident to NemesIIS. [1]"
+     ]
+    },
+    {
+     "h": "How NemesIIS works and how widely it is exposed (added 17 December)",
+     "p": [
+      "Unit 42 describes three chained quirks in IIS and the .NET Framework. A URL longer than 259 characters padded with dot segments sends ASP.NET's path-safety check into a fallback that does not stop traversal to built-in .aspx files. A cookieless-session token combined with a \"..?\" sequence makes path and query parsing disagree in aspnet_filter.dll. Together they smuggle Unicode quote and line-separator characters into the runtime compiler, which runs injected VB.NET inside the w3wp.exe worker. [7]",
+      "BleepingComputer credits the discovery to Adam Kues of Searchlight Cyber, working with OpenAI's Daybreak models, describes the flaw as logic-based rather than memory corruption, and says code runs with the privileges of the application's account. [9] Unit 42 lists affected .NET Framework 3.5, 4.6.2 to 4.7.2, 4.8 and 4.8.1 on supported Windows 10, Windows 11 and Windows Server 2016 to 2025. [7] BleepingComputer adds that ASP.NET Core and .NET 5 and later are not affected. [9]",
+      "Two related flaws matter for cleanup. Unit 42 describes IIS2Bleed (CVE-2026-145705, CVSS 7.5), an out-of-bounds read in http.sys on crafted multi-range requests over HTTP/2 or HTTP/3 that can leak memory including the machineKey, and CVE-2026-105519 (CVSS 8.1), unauthenticated code execution in IIS applications that use ASP.NET Forms authentication with configuration-based access rules. [7] Microsoft confirmed exploitation of CVE-2026-142748 and CVE-2026-105519, per Unit 42. [7]",
+      "On exposure, Unit 42 reports that Cortex Xpanse saw more than 1.2 million internet-exposed ASP.NET instances on about 869,000 IP addresses in the week of 2 to 8 December, over 90 percent of them also IIS, and calls them potentially vulnerable depending on patch level and configuration. [7] Acronis cites a Censys figure of about 442,000 internet-facing ASP.NET hosts. [8] The two counts measure different things and Argos does not reconcile them."
+     ]
+    },
+    {
+     "h": "Who else was exploiting the flaw: context for the Trend Micro leak (added 17 December)",
+     "p": [
+      "Acronis found not one campaign but a crowd: at least eight operations using the same public exploit within 48 hours, with unrelated tools and goals. They include an EDR-killer and persistence cluster, a Cobalt Strike loader cluster, a cluster after cloud credentials and ASP.NET machine keys (medium confidence), a PowerShell infostealer, XMRig cryptominers and DDoS-botnet recruitment (medium confidence). [8] Victims were in Europe, the Americas and Asia-Pacific, and on one domain controller nine source addresses exploited the server within 14 hours. [8]",
+      "Unit 42 reports mass scanning with a modified public proof-of-concept from 9 December, machineKey harvesting, a hidden administrator account, a Monero miner with ASP.NET cache persistence, a blocked Mallox attempt and a Sorry ransomware deployment on an Exchange server on 12 December. [7] Huntress counted about 400 IIS servers across 200 organisations, according to BleepingComputer, with basic discovery commands and no lateral movement or data theft found at that time. [9]",
+      "Argos view: this fits Trend Micro's own account of one exposed server. A vendor's secondary web server was one of many opportunistic targets. The cluster that goes after credentials and machine keys shows that credential theft was an actual goal of some operators, but none of the three pages as read by Argos mentions the Trend Micro incident, so no link is made. [7][8][9]"
      ]
     },
     {
@@ -78331,6 +78422,14 @@
      ]
     },
     {
+     "h": "Hunting and what patching does not cover (added 17 December)",
+     "p": [
+      "Unit 42's detection guidance is to audit web logs for overlong URIs with \"/.../\" traversal, \"/(X(...))/\" cookieless tokens and encoded Unicode delimiters aimed at WinSxS paths, and notes that exploitation can succeed while IIS logs HTTP 500. On endpoints it recommends alerts on w3wp.exe launching vbc.exe, MSBuild.exe or a shell, and calls w3wp.exe starting MSBuild.exe a high-fidelity compromise indicator. [7] Huntress, via BleepingComputer, observed that each request reaching the compiler makes the worker start vbc.exe twice. [9]",
+      "Indicators from Unit 42's table, which describe the wider campaign and not the Trend Micro incident: source and payload addresses 168.144.137[.]247 and 198.211.104[.]54, the URL hxxp://198.211.104[.]54/data[.]js, an HTTP header named X-ATOUXL (the page warns the name changes each run), .NET module names single_any and FileEncryptor20, a scheduled task under \\Microsoft\\Windows\\DeviceHealth, and the .sorry file extension used by the ransomware. [7] Acronis lists further infrastructure, for example 179.43.175[.]22 as command-and-control for its EDR-killer cluster, and account names beginning svc_iis. [8] Each needs validation before use.",
+      "Unit 42 states what patching leaves behind: stolen machineKeys stay usable until rotated, existing implants and new administrator accounts persist, files encrypted by the Sorry ransomware are not recoverable, and a server that stops answering exploit probes may have been closed by another attacker and not patched. [7] Acronis adds: do not run application pools as local administrators, do not host IIS on domain controllers, keep IIS logs from 8 December, and expect re-exploitation until every server is updated. [8]"
+     ]
+    },
+    {
      "h": "Mitigation and what the response does not cover",
      "p": [
       "Trend Micro has reset affected passwords, is contacting affected partners and asks them to change the password anywhere it was reused and to watch for impersonation emails. [1][2]",
@@ -78350,6 +78449,14 @@
      "p": [
       "Unknown: the number of accounts, whether the passwords were stored hashed or in plain text, the intrusion date and dwell time, and whether any other data was on the server. [2]",
       "The sources agree on the main facts because most restate Trend Micro's notice. [1][2][3][4] There is no independent forensic account yet. The assessment would rise if unauthorised partner logins are confirmed or downstream customers are reached, and would fall if the passwords prove to have been strongly hashed."
+     ]
+    },
+    {
+     "h": "Conflicting accounts between sources (added 17 December)",
+     "p": [
+      "First exploitation time differs. Acronis reports Wiz seeing scanner attempts at 23:22 UTC on 8 December and GreyNoise's first attempt at 07:08 UTC on 9 December, while BleepingComputer reports GreyNoise events starting late on 8 December at 23:24 UTC. Unit 42 says it has tracked exploitation since 9 December. [8][9][7]",
+      "BleepingComputer's page also contains a line saying there is no indication NemesIIS is being exploited, which contradicts its own exploitation figures and the other two sources. Argos treats exploitation as confirmed, because Microsoft's confirmation is reported by Unit 42 and the telemetry in all three pages agrees. [9][7]",
+      "Acronis notes that Bitdefender reported Mallox ransomware deployments tied to a Cobalt Strike campaign but did not confirm encryption, and that the same loader appeared on non-IIS SQL servers. This is Acronis's characterisation of another vendor's report. [8]"
      ]
     },
     {
@@ -78409,7 +78516,9 @@
    "assets": "Organisations in the Trend Micro partner programme, their customers, and any organisation running classic ASP.NET on IIS.",
    "gaps": [
     "Checked 15 Dec, still not public: partner count, intrusion date or how the passwords were stored. [6]",
-    "Checked 15 Dec: no indicators specific to this incident. [6]"
+    "Checked 15 Dec: no indicators specific to this incident. [6]",
+    "Checked 17 Dec: none of the three newly opened NemesIIS pages mentions the Trend Micro incident, so how the partner-portal server was reached and what was done on it remains unpublished. [7][8][9]",
+    "Checked 17 Dec: sources disagree on the first exploitation time (23:22 or 23:24 UTC on 8 December, or 9 December). [7][8][9]"
    ],
    "iocs": [],
    "detections": [],
@@ -78461,6 +78570,30 @@
      "pub": "Cyber Security News",
      "date": "15 Dec 2026",
      "url": "https://cybersecuritynews.com/trend-micro-data-breach/",
+     "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "NemesIIS: Actively Exploited (CVE-2026-142748) threat brief",
+     "pub": "Palo Alto Networks Unit 42",
+     "date": "Dec 2026 (updated)",
+     "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
+     "type": "Vendor research"
+    },
+    {
+     "n": 8,
+     "title": "NemesIIS, 48 hours in: Who is exploiting CVE-2026-142748 and what do they want?",
+     "pub": "Acronis Threat Research Unit",
+     "date": "10 Dec 2026",
+     "url": "https://www.acronis.com/en/tru/posts/nemesiis-48-hours-in-who-is-exploiting-cve-2026-142748-and-what-they-want/",
+     "type": "Vendor research"
+    },
+    {
+     "n": 9,
+     "title": "NemesIIS flaw exposes Microsoft IIS servers to zero-click attacks",
+     "pub": "BleepingComputer",
+     "date": "Dec 2026",
+     "url": "https://bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks",
      "type": "News"
     }
    ],
