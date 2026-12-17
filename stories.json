@@ -11374,7 +11374,7 @@
   },
   {
    "status": "Developing",
-   "updated": "2026-12-15",
+   "updated": "2026-12-17",
    "id": "mobiliar-swiss-cyberattack-wave-2026-12",
    "title": "Swiss insurer Mobiliar says data of more than 10,000 customers was accessed, in a week of attacks on Swiss financial and software firms",
    "severity": "High",
@@ -11433,6 +11433,15 @@
      "x": "Argos rechecked the open gaps in this story against newly opened sources. [1]",
      "s": [
       1
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Story deepened",
+     "x": "Argos re-read the company release in full and added a wire report; no later company statement, restoration date or regulator notice was found. [1][10]",
+     "s": [
+      1,
+      10
      ]
     }
    ],
@@ -11515,10 +11524,25 @@
      ]
     },
     {
+     "h": "Reading the company statement closely",
+     "p": [
+      "The release has three separate claims that are easy to merge. The company says it noticed unusual access early in the week to a system interface used to identify customers; says that on current knowledge attackers gained unauthorised access to data of more than 10,000 insured people; and says it is still investigating whether data was actually taken and which data. [1] The blue News wire report carries the same split and adds that the full extent is being examined by outside experts. [10]",
+      "Neither text gives an exact day for detection, a restoration date for the portal and app, advice to customers about phishing, or any statement about notifying the data protection authority. [1][10] Customers identified so far are being informed directly; the number identified is not given. [1][10]"
+     ]
+    },
+    {
+     "h": "Scale context from the company",
+     "p": [
+      "In the same release Mobiliar describes itself as the oldest private insurer in Switzerland, says every third household and every third company in the country is insured with it, and gives more than 2.4 million customers, premium volume just over CHF 5.173 billion at the end of 2025, 80 general agencies at about 160 locations and about 6,572 staff. [1]",
+      "Argos's view: against more than 2.4 million customers, more than 10,000 insured people is under half of one percent, so the size is limited but not trivial; this compares two different units (insured people and customers) and is only a rough ratio. The more important unknown is the data category, because an identification interface can return fields useful for impersonation. [1]"
+     ]
+    },
+    {
      "h": "Argos assessment and outlook",
      "p": [
       "Argos rates this High and Developing: a large insurer reports access affecting more than 10,000 people and has closed its digital services [1]. Confidence in that fact is high; confidence that the Swiss incidents form one campaign is low.",
-      "Over the next 7 to 30 days Argos expects data category disclosures, restoration of the portal, more detail from Abacus and Avaloq, and impersonation attempts. This is Argos's judgement."
+      "Over the next 7 to 30 days Argos expects data category disclosures, restoration of the portal, more detail from Abacus and Avaloq, and impersonation attempts. This is Argos's judgement.",
+      "Update 17 December: no new company statement was found after 11 December, so confidence stays high on the access and the portal block and low on everything else; nothing yet supports a link to the other Swiss incidents. [1][10] This is Argos's judgement."
      ]
     }
    ],
@@ -11568,7 +11592,8 @@
     "Entry was through a customer-identification interface; the underlying weakness is unpublished. [1]",
     "Checked 15 Dec: data categories and exfiltration still under investigation. [1]",
     "No link between the Swiss incidents has been shown.",
-    "Checked 15 Dec, still not public: indicators. [1]"
+    "Checked 15 Dec, still not public: indicators. [1]",
+    "Checked 17 Dec, still not public: restoration date for the portal and app, number of customers individually notified, and whether the data protection commissioner has been informed. [1][10]"
    ],
    "related": {
     "q": "Mobiliar"
@@ -11645,6 +11670,14 @@
      "date": "2 Dec 2026",
      "url": "https://www.insurancejournal.com/news/international/2026/12/02/894207.htm",
      "type": "News (reporting a regulator publication)"
+    },
+    {
+     "n": 10,
+     "title": "Mobiliar Scales Back Digital Customer Services Following a Cyberattack",
+     "pub": "blue News (Keystone-SDA)",
+     "date": "11 Dec 2026",
+     "url": "https://www.bluewin.ch/en/news/mobiliar-scales-back-digital-customer-services-following-a-cyberattack-li.3707511",
+     "type": "News (wire)"
     }
    ],
    "families": []
@@ -14366,7 +14399,7 @@
   },
   {
    "status": "Developing",
-   "updated": "2026-12-15",
+   "updated": "2026-12-17",
    "detections": [],
    "id": "boots-online-doctor-breach-2026-12",
    "title": "Boots Online Doctor: intruder accessed customer details, and some customers are told prescriptions and consultation history may be included",
@@ -14439,6 +14472,15 @@
      "s": [
       7
      ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Story deepened",
+     "x": "Argos opened two further reports of the notice; they repeat the fuller field list and add no count, cause or regulator statement. [8][9]",
+     "s": [
+      8,
+      9
+     ]
     }
    ],
    "sections": [
@@ -14461,6 +14503,16 @@
      "p": [
       "The fuller list, which includes medicines and consultation outcomes, comes from reporting that quotes the customer email directly. [1][2] The narrower list, with no medical information, appears in another account of the company's notice. [3] A later rewrite of press coverage repeats the fuller list and adds no independent confirmation. [6]",
       "Argos view: for protective decisions use the fuller list, because underestimating exposure of treatment data costs customers more than overestimating it. Do not report either list as settled."
+     ]
+    },
+    {
+     "h": "Two more accounts of the customer notice (checked 17 December)",
+     "p": [
+      "ShopAppy, citing the email to customers on Friday 11 December as reported by The Independent, The National and the Daily Mail, lists the service used, medicines prescribed, consultation history and outcomes, the dispensing pharmacy, home address, security question and answer and Advantage Card number as possibly accessed. [8] Gridinsoft, citing RTÉ's report of the notice, gives the same fields. [9] Both support the fuller list; neither is independent of the others, because all trace back to one customer email. [8][9][1][2]",
+      "Both quote Boots as saying it found no evidence that payment details or account passwords were accessed, and that Boots.com, the app and stores run on separate platforms and were unaffected. [8][9] Boots took the clinic site offline, brought in outside specialists and reopened the site after adding protections, according to Gridinsoft. [9] The company's spokesperson called it an isolated incident affecting a small proportion of customers. [8]",
+      "Neither new source gives a count, a cause or an attacker. [8][9] ShopAppy says Boots has not said whether it reported the incident to the ICO and that the ICO has not commented publicly. [8] The 12-month credit-monitoring offer reported earlier is not repeated in either, so it rests on the earlier sources. [2][3][4][8][9]",
+      "Practical advice they relay: verify the email through a contact you look up yourself, since Gridinsoft notes that the Care Quality Commission lists Boots Online Doctor at 020 3318 3773; do not send medical details or security answers in reply; change the clinic password and any reused security answer; and forward suspicious texts to 7726. [9] ShopAppy adds that Boots will not ask for a password, that a genuine pharmacy will not ask for payment by phone to release a prescription, and that Advantage Card points should be checked only in the Boots app or on boots.com. [8]",
+      "Argos view: the newly opened sources add no new facts about the incident, but they make it less likely that the fuller field list is a press embellishment, because they restate it from different outlets' copies of the email. Boots's own notice has still not been opened, so confidence stays moderate. [8][9]"
      ]
     },
     {
@@ -14565,7 +14617,9 @@
    "assets": "Patient accounts, prescription and consultation records, security answers.",
    "gaps": [
     "Checked 15 Dec, still not public: number of customers beyond a small proportion. [7]",
-    "Checked 15 Dec, still not public: cause or attack method. [7]"
+    "Checked 15 Dec, still not public: cause or attack method. [7]",
+    "Checked 17 Dec: Boots's own customer notice was not opened; all field lists come from press copies of the email. [1][2][8][9]",
+    "Checked 17 Dec, still not public: whether the ICO was notified, how many customers, and how the intruder got in. [8][9]"
    ],
    "sources": [
     {
@@ -14622,6 +14676,22 @@
      "pub": "The Pharmacist",
      "date": "14 Dec 2026",
      "url": "https://www.thepharmacist.co.uk/community/boots-online-doctor-targeted-by-cyber-attack/",
+     "type": "News"
+    },
+    {
+     "n": 8,
+     "title": "Boots Online Doctor and Gumtree hit by breaches: what UK shoppers do now",
+     "pub": "ShopAppy",
+     "date": "11 Dec 2026 (updated 14 Dec)",
+     "url": "https://shopappy.com/news/company-news/boots-online-doctor-gumtree-data-breach",
+     "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "Boots Online Doctor Warns Patients After Data Breach",
+     "pub": "Gridinsoft",
+     "date": "13 Dec 2026",
+     "url": "https://blog.gridinsoft.com/boots-online-doctor-data-breach/",
      "type": "News"
     }
    ],
@@ -18784,12 +18854,12 @@
    "severity": "Medium",
    "topic": "Data breaches",
    "started": "2026-12-11",
-   "updated": "2026-12-15",
+   "updated": "2026-12-17",
    "takeaways": [
     "The ScarlettGroup extortion group listed Cegedim on its leak site on 11 December and threatens to publish data after a deadline around 18 to 19 December. [1][2][3]",
     "Claimed volumes are 911,218 files, about 687,000 structured records and 84 GB; none is independently verified. [2][4]",
     "Samples reportedly include named laboratory results, bank details and a 2023 contract naming Cegedim Global Paiement. [2][4]",
-    "Cegedim had not confirmed the incident by 12 December. [1][3]",
+    "Cegedim confirmed on 12 December an intrusion with data theft in an Ivanti IT-support application used by some clients of its Cegedim Outsourcing subsidiary, and calls it limited; it has not confirmed ScarlettGroup's volumes or contents. [8][9][10]",
     "Argos view: treat bank details and contracts tied to Cegedim as possible fraud material until the company reports. [2]"
    ],
    "frameworks": [
@@ -18824,6 +18894,22 @@
      ]
     },
     {
+     "d": "2026-12-08",
+     "t": "Ivanti ITSM advisory",
+     "x": "Ivanti published fixes for CVE-2026-126124 and three SQL injection flaws; BleepingComputer's article is dated 9 December and calls the advisory a Tuesday publication. [11]",
+     "s": [
+      11
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Probe against Ivanti ITSM honeypot",
+     "x": "Previdian reported an exploitation attempt but could not say which flaw it targeted. [11]",
+     "s": [
+      11
+     ]
+    },
+    {
      "d": "2026-12-11",
      "t": "Cegedim listed",
      "x": "Listing appears on the leak site. [3][5]",
@@ -18851,11 +18937,30 @@
      ]
     },
     {
+     "d": "2026-12-12",
+     "t": "Cegedim confirms intrusion",
+     "x": "Cegedim said an Ivanti ITSM support application used by some Cegedim Outsourcing clients was compromised during patching, and that data was stolen. [9][10]",
+     "s": [
+      9,
+      10
+     ]
+    },
+    {
      "d": "2026-12-15",
      "t": "Gap review",
      "x": "Argos rechecked this story: Cegedim has confirmed data exfiltration from an Ivanti support application. [8]",
      "s": [
       8
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Story deepened",
+     "x": "Argos added Cegedim's account as reported, the Ivanti advisory context, hunting guidance and the open gaps from three newly opened sources. [9][10][11]",
+     "s": [
+      9,
+      10,
+      11
      ]
     },
     {
@@ -18903,7 +19008,26 @@
     {
      "h": "Attack chain",
      "p": [
-      "Unknown. The intrusion date, entry route, affected systems and number of people affected have not been disclosed. [2][4] Argos will not infer a technique from the February account-compromise case."
+      "Cegedim's account, as relayed by two outlets, is that attackers compromised an outsourced Ivanti ITSM application used to log support requests, that clients can attach documents or screenshots to such requests, and that the attack happened while Cegedim was installing newly published Ivanti security updates. [8][9][10] Cegedim has not named the vulnerability. [9][10]",
+      "Ivanti published a critical ITSM advisory the Tuesday before 9 December: CVE-2026-126124 is a deserialization flaw that an unauthenticated attacker can exploit with low complexity to run code. Fixes are 2026.3.1.3 and the November 2026 Security Patch for on-premises 2025.3, 2025.4, 2026.1 and 2026.2. [11] Ivanti said it knew of no exploitation at disclosure, and a day later Previdian reported a probe against its honeypot, but could not say which of three candidate flaws it targeted. [11]",
+      "Argos view: the timing matches an attack on the newly disclosed ITSM flaw, but no source ties Cegedim's incident to a CVE. secnews.gr itself says the idea that attackers aimed at the patch window is its inference and not Cegedim's statement. [9] Nothing is known about what the attacker did after getting in, or how long they had access."
+     ]
+    },
+    {
+     "h": "What Cegedim's own account does and does not say (checked 17 December)",
+     "p": [
+      "Neither newly opened article quotes Cegedim's communiqué; secnews.gr relies on a linked social-media post and LeBigData describes the 12 December communication. Cegedim's own text was not opened, so its wording is taken from reporting. [9][10]",
+      "Both reports agree on the substance: a cyberattack with data theft, limited to an Ivanti ITSM tool used by some Cegedim Outsourcing clients, system isolated, and medical-practice, payroll and insurance software not affected. [9][10] Cegedim calls the incident limited while ScarlettGroup claims 84 GB and 911,218 files, and neither report resolves the gap. [9][10]",
+      "A support tool can still hold sensitive material, because clients can attach documents and screenshots to tickets. [10] That is a mechanism that could explain how a contract or bank document reached an attacker without the core products being touched; it is Argos's reading and is not stated by any source. [10]",
+      "LeBigData says ScarlettGroup threatens to publish from 18 December, matching the date on the listing, and states that no technical link between this intrusion and the Bordeaux hospital case is established. [10][5]"
+     ]
+    },
+    {
+     "h": "Ivanti ITSM context for defenders (added 17 December)",
+     "p": [
+      "Ivanti IT Service Management, formerly Neurons for ITSM, runs as cloud and on-premises. Ivanti says cloud customers need take no action, and on-premises customers need the version-specific patch listed above. [11] Previdian recommends checking for unexpected command execution, suspicious outbound HTTP connections, and deserialization errors or suspicious JSON requests in application logs. [11]",
+      "secnews.gr advises organisations to check whether Ivanti ITSM servers are reachable from the internet and restrict them with a VPN or allowlist, confirm all vendor patches are installed, and, if compromise is suspected, treat the system as compromised and rotate credentials and keys stored on it. [9] This is general guidance, and no indicators of compromise have been published for the Cegedim incident. [9][10]",
+      "For clients of Cegedim Outsourcing: ask in writing whether your tickets and attachments were in scope, and what the attachments contained. Argos suggestion; no source reports such notifications."
      ]
     },
     {
@@ -18994,7 +19118,9 @@
    "assets": "Data shared with Cegedim: patient records, bank details, contracts.",
    "gaps": [
     "Checked 15 Dec, still not public: exact intrusion date, the specific Ivanti flaw, number of affected clients and confirmed data volume. [8]",
-    "Checked 15 Dec: the report does not mention a CNIL notification. [8]"
+    "Checked 15 Dec: the report does not mention a CNIL notification. [8]",
+    "Checked 17 Dec: Cegedim's own communiqué was not opened; its content comes from two reports and a Business Times article. [8][9][10]",
+    "Checked 17 Dec: no source names the Ivanti flaw used, and the ITSM advisory's exploitation status rests on Ivanti's disclosure statement and one honeypot report. [9][10][11]"
    ],
    "sources": [
     {
@@ -19059,6 +19185,30 @@
      "pub": "Business Times France",
      "date": "15 Dec 2026",
      "url": "https://business-times.fr/cyberattaque-cegedim-outil-assistance-ivanti-donnees/",
+     "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "Cegedim: Ivanti ITSM breach threatens healthcare data, what to check",
+     "pub": "secnews.gr",
+     "date": "13 Dec 2026",
+     "url": "https://www.secnews.gr/en/758538/cegedim-ivanti-itsm-paraviasi/",
+     "type": "News"
+    },
+    {
+     "n": 10,
+     "title": "Après le CHU de Bordeaux, les pirates frappent un géant français de la santé",
+     "pub": "LeBigData",
+     "date": "14 Dec 2026",
+     "url": "https://www.lebigdata.fr/apres-le-chu-de-bordeaux-les-pirates-frappent-un-geant-francais-de-la-sante",
+     "type": "News"
+    },
+    {
+     "n": 11,
+     "title": "Ivanti warns of max-severity ITSM remote code execution flaw",
+     "pub": "BleepingComputer",
+     "date": "9 Dec 2026",
+     "url": "https://bleepingcomputer.com/news/security/ivanti-warns-of-max-severity-itsm-remote-code-execution-flaw",
      "type": "News"
     }
    ],
@@ -24319,13 +24469,14 @@
    "severity": "High",
    "topic": "Data breach",
    "started": "2026-09-21",
-   "updated": "2026-12-15",
+   "updated": "2026-12-17",
    "takeaways": [
     "Deloitte confirmed on 11 December that an unauthorized third party accessed internal data tied to US personnel payroll records, including personal information of some employees. [1][3]",
     "The access was on 21 September; the firm says clients and client systems were not affected. [1][3]",
     "Data types reported from the notification letter include Social Security numbers, dates of birth, bank account and routing numbers, corporate card numbers and compensation information. [2][5]",
     "The number of people, the entry method and the responsible party have not been disclosed. [1][3]",
-    "A listing of Deloitte by The Gentlemen group on 9 October is unverified and has not been linked to this incident. [2][4]"
+    "A listing of Deloitte by The Gentlemen group on 9 October is unverified and has not been linked to this incident. [2][4]",
+    "The notification letter itself, opened by Argos on 17 December, confirms the field list, the 12 November finding, 24 months of Experian monitoring with a 31 March 2027 enrolment deadline and the company's own view that harm is unlikely. [10][11]"
    ],
    "frameworks": [
     {
@@ -24394,6 +24545,26 @@
       8,
       9
      ]
+    },
+    {
+     "d": "2026-12-14",
+     "t": "Trade press and spokesperson statements",
+     "x": "SecurityWeek and BleepingComputer published the field list and a Deloitte statement that no clients or client systems were affected and that regulators and law enforcement have been told. [11][12]",
+     "s": [
+      11,
+      12
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Story deepened",
+     "x": "Argos opened the filed notification letter and three further reports; added the letter's wording, a reconciliation of the 80 and 81 day figures, the conflict over The Gentlemen listing and payroll-team checks. [10][11][12][13]",
+     "s": [
+      10,
+      11,
+      12,
+      13
+     ]
     }
    ],
    "sections": [
@@ -24458,8 +24629,9 @@
     {
      "h": "What is not known and conflicting accounts",
      "p": [
-      "Unknown: the number of people, entry route, system, actor and whether any payment was demanded. [1][5] Accounts differ in how firmly they state data types: some cite the notification letter, while others say Deloitte has not disclosed the fields. [2][3][4] Argos treats the letter-based list as reported and not personally verified, since it has not opened the filing itself.",
-      "On the state filing itself the accounts differ: one outlet found no Deloitte entry on the California breach list when it published late on 11 December, while others describe a filed sample letter. [6][7] A posting that appeared later would explain both, which is Argos's inference."
+      "Unknown: the number of people, entry route, system, actor and whether any payment was demanded. [1][5] Accounts differ in how firmly they state data types: some cite the notification letter, while others say Deloitte has not disclosed the fields. [2][3][4] Argos has since opened the filed sample letter and the field list matches it [10]; the earlier caution applies only to articles that listed fields without quoting the letter.",
+      "On the state filing itself the accounts differ: one outlet found no Deloitte entry on the California breach list when it published late on 11 December, while others describe a filed sample letter. [6][7] A posting that appeared later would explain both, which is Argos's inference.",
+      "Extortion claims are reported differently. SecurityWeek notes that The Gentlemen group claimed to have hacked Deloitte in October and says it is unclear whether that relates to this breach, while BleepingComputer says no ransomware or extortion group had claimed this attack before it published. [11][12] The two can both be true if the October listing is a separate event, which is Argos's reading and not something either outlet states."
      ]
     },
     {
@@ -24471,9 +24643,40 @@
      ]
     },
     {
+     "h": "What the notification letter says (opened 17 December)",
+     "p": [
+      "The sample letter is from Deloitte LLP and certain affiliates, dated 11 December 2026. It says Deloitte identified on 21 September that day an incident in which an unauthorized third party accessed internal data about personnel payroll records, blocked the access, investigated with outside experts and told law enforcement. [10]",
+      "On 12 November Deloitte determined that the recipient's personal information may have been in the affected files, so the letter's wording is possible involvement, not confirmed theft of each person's record. [10] The data that may have been involved is name, Social Security number, date of birth, financial account and bank routing numbers, a corporate credit card number without expiry date or security code, and compensation information. [10]",
+      "Deloitte says it believes the risk of harm is unlikely because it has no evidence the information was published or misused. [10] Argos's view: that is an absence-of-evidence statement, and the fields are the ones payroll fraud needs, so staff should not treat it as reassurance.",
+      "Offered support is a complimentary 24-month Experian IdentityWorks membership with credit monitoring, identity restoration help, ExtendCARE and identity theft insurance of up to $1 million, with no credit card needed and an enrolment deadline of 31 March 2027. [10][11] The letter points to free credit reports, bank and card checks, and fraud alerts or security freezes at the three credit bureaus, and carries state-specific notices for several states. [10]"
+     ]
+    },
+    {
+     "h": "Notification timing: 80 or 81 days",
+     "p": [
+      "Reports differ by one day on the gap between discovery and notice. SecurityWeek, citing Bloomberg, says staff were emailed on 10 December, 80 days after discovery, and the sample letter was filed in California on 11 December. [11] Counting from 21 September, 10 December is day 80 and the letter date of 11 December is day 81, which is how an earlier outlet reached 81. [2][10][11]",
+      "The same sources agree the incident was blocked on the day it was found and that the personal-information finding came on 12 November, 29 days before the letter date. [10][11] Argos's view: the interval between that finding and the letter is the one regulators and plaintiffs are most likely to ask about; no regulator action or lawsuit has been found."
+     ]
+    },
+    {
+     "h": "Scope: what the numbers do and do not say",
+     "p": [
+      "BleepingComputer describes Deloitte as having nearly 500,000 employees and serving more than 9,000 US companies and almost 90% of the Fortune 500, and quotes Managing Director Jonathan Gandal saying the breach concerns only the US arm's internal personnel payroll records and no clients or client systems. [12] Those are company-wide figures, not a count of affected staff; Deloitte has not said how many people are affected or how the intruder got in. [11][12][13]",
+      "Bloomberg, as relayed by SecurityWeek, reports that only US employees are affected. [11] The only partial counts remain the state figures already noted in this story, single-source and not opened by Argos. [9]"
+     ]
+    },
+    {
+     "h": "Practical checks for staff and payroll teams",
+     "p": [
+      "eSecurity Planet advises staff to reach payroll through a saved bookmark or intranet, not a link in a message; to compare the last four digits of the direct-deposit account with the pay stub and call payroll on a known number if they differ or a deposit is missing; to review bank activity; to check credit reports and consider freezes; and to confirm enrolment instructions with a known HR contact. [13]",
+      "For payroll teams it suggests sampling recent deposit-account changes against an approval and an employee confirmation through a channel already on file, keeping unconfirmed changes out of the payment file and testing that in a trial run, and reconciling pending changes against the audit log if one gets through. [13] These are one outlet's recommendations, not findings about this incident."
+     ]
+    },
+    {
      "h": "Argos assessment and outlook",
      "p": [
-      "Argos rates this High because the reported fields allow identity and payment fraud; confidence in the intrusion and date is high, in the data list medium and in any link to The Gentlemen low. [1][2][4] Over the next 7 to 30 days expect state breach filings that reveal the number affected, and possibly litigation. A filing showing a large count, or publication of the data, would raise concern; Deloitte evidence that only a small group was involved would lower it."
+      "Argos rates this High because the reported fields allow identity and payment fraud; confidence in the intrusion and date is high, in the data list medium and in any link to The Gentlemen low. [1][2][4] Over the next 7 to 30 days expect state breach filings that reveal the number affected, and possibly litigation. A filing showing a large count, or publication of the data, would raise concern; Deloitte evidence that only a small group was involved would lower it.",
+      "Update 17 December: confidence in the field list is now high because it matches the filed letter [10]; confidence that the intruder obtained a copy of the files is still medium, since the letter says only that information may have been in the affected files. [10] Nothing new points to extortion or publication, and the letter's own risk statement is that harm is unlikely. [10][12] This is Argos's judgement."
      ]
     }
    ],
@@ -24513,6 +24716,18 @@
      "src": [
       1
      ]
+    },
+    {
+     "priority": "P1",
+     "a": "Before the next pay run, match every direct-deposit or payee change made since 21 September to an approval and an employee confirmation through a channel already on file; hold unconfirmed changes out of the payment file",
+     "owner": "Payroll and HR lead",
+     "when": "before the next pay run",
+     "invest": "low",
+     "risk": "Payroll redirection using exposed bank details",
+     "metric": "Zero unconfirmed changes in the payment file",
+     "src": [
+      13
+     ]
     }
    ],
    "iocs": [],
@@ -24521,7 +24736,9 @@
    "assets": "Payroll systems and exports, employee identity and bank data.",
    "gaps": [
     "Checked 15 Dec: national total undisclosed; at least 12,556 Massachusetts and 150 Vermont residents appear in filings as compiled by one aggregator. [9]",
-    "Checked 15 Dec, still not public: how the intruder got in and whether extortion was attempted. [8]"
+    "Checked 15 Dec, still not public: how the intruder got in and whether extortion was attempted. [8]",
+    "Checked 17 Dec, still not public: the number of affected employees nationally, how the intruder got in, which system held the files, and whether any demand was made. [10][11][12][13]",
+    "Checked 17 Dec: reports disagree on whether The Gentlemen's October listing relates to this incident; no source links them. [11][12]"
    ],
    "related": {
     "q": "Deloitte"
@@ -24598,6 +24815,38 @@
      "date": "15 Dec 2026",
      "url": "https://mallory.ai/stories/01a2675c-6f46-7f68-a13c-e69b70f687e2",
      "type": "Aggregator of state filings"
+    },
+    {
+     "n": 10,
+     "title": "Sample consumer notification letter, Deloitte LLP, dated 11 December 2026 (filed with the California Attorney General)",
+     "pub": "Deloitte LLP via California Attorney General's Office",
+     "date": "11 Dec 2026",
+     "url": "https://oag.ca.gov/system/files/Sample%20Consumer%20Notice%201_Redacted.pdf",
+     "type": "Regulator filing (primary)"
+    },
+    {
+     "n": 11,
+     "title": "Deloitte Notifies US Employees of Payroll Data Breach",
+     "pub": "SecurityWeek",
+     "date": "14 Dec 2026 (modified 15 Dec)",
+     "url": "https://www.securityweek.com/deloitte-notifies-us-employees-of-payroll-data-breach/amp/",
+     "type": "News"
+    },
+    {
+     "n": 12,
+     "title": "Deloitte discloses data breach affecting employee payroll info",
+     "pub": "BleepingComputer",
+     "date": "14 Dec 2026",
+     "url": "https://www.bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info/amp/",
+     "type": "News"
+    },
+    {
+     "n": 13,
+     "title": "Deloitte Payroll Breach: What US Staff and Payroll Teams Should Check",
+     "pub": "eSecurity Planet",
+     "date": "14 Dec 2026",
+     "url": "https://www.esecurityplanet.com/threats/news-deloitte-us-payroll-data-breach/",
+     "type": "News"
     }
    ]
   },
