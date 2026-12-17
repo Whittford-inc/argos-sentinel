@@ -57,7 +57,7 @@ Without `--ta` the ThreatActor.info entries from the last run are kept.
 - Some attributions are contested (for example Strider is listed as US). Show the country as "reported", with its source.
 - Several sources copy each other, so agreement between them is weaker evidence than it looks.
 - In the current data the sponsor never differs from the origin, so the two fields agree wherever both exist. The split matters for future data.
-- The Actors page does not show either field yet. The Data Lab does (below).
+- The Actors page shows a country chip on each group that has a reported origin, a "Reported origin / Reported sponsor" line in the open card (each country links to the Data Lab), a country filter, and country names in the search box. It reads `actor_origin.json` in the browser; if that file is missing the page works as before, without tags. The 66 groups with no country carry no chip. The filter also matches reported sponsors. `actors.html?cc=KP` preselects a country when the page is opened directly in the frame. The Data Lab does (below).
 
 ## In the Data Lab
 
