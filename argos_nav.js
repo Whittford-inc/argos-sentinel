@@ -12,10 +12,11 @@
       var _st = document.createElement("style");
       _st.textContent = "header,.hd,.anav,#anav,.subnav,.tkw{display:none!important}body{padding-top:0!important}";
       (document.head || document.documentElement).appendChild(_st);
+      document.documentElement.classList.add("emb");
       return;
     }
     var _pg = (location.pathname.match(/([^\/]+)\.html$/) || [])[1];
-    var _map = { "honeypot": "cyber.html#v=honeypot", "country-news": "news.html#v=country", "regional": "news.html#v=regional", "cities": "news.html#v=cities", "science": "news.html#v=science", "cyber-tags": "news.html#v=cyber", "labeled": "news.html?cat=Labeled", "legal": "news.html?cat=Legal", "status": "system.html#v=status", "coverage": "system.html#v=coverage", "feeds": "system.html#v=feeds", "datasets": "system.html#v=datasets", "report": "system.html#v=report", "about": "system.html#v=about", "brief": "today.html#v=brief", "whatsnew": "today.html#v=whatsnew", "alerts": "today.html#v=alerts", "conflicts": "world.html#v=conflicts", "markets": "world.html#v=markets", "hotsheet": "world.html#v=hotsheet", "country-risk": "world.html#v=risk", "relations": "world.html#v=relations", "vulns": "cyber.html#v=vulns", "ransomware": "cyber.html#v=ransomware", "lookup": "cyber.html#v=lookup", "actors": "cyber.html#v=actors", "shipping": "globe.html", "grid": "globe.html", "cameras": "globe.html", "traffic-cams": "globe.html", "stories": "research.html#v=stories", "blog": "research.html#v=blog", "blog-artex-december-2026": "research.html#v=artex", "dossier": "research.html#v=dossier", "candidates": "research.html#v=candidates" };
+    var _map = { "honeypot": "cyber.html#v=honeypot", "country-news": "news.html#v=country", "regional": "news.html#v=regional", "cities": "news.html#v=cities", "science": "news.html#v=science", "cyber-tags": "news.html#v=cyber", "labeled": "news.html?cat=Labeled", "legal": "news.html?cat=Legal", "status": "system.html#v=status", "coverage": "system.html#v=coverage", "feeds": "system.html#v=feeds", "datasets": "system.html#v=datasets", "report": "system.html#v=report", "about": "system.html#v=about", "brief": "today.html#v=brief", "whatsnew": "today.html#v=whatsnew", "alerts": "today.html#v=alerts", "conflicts": "world.html#v=conflicts", "markets": "world.html#v=markets", "hotsheet": "world.html#v=hotsheet", "country-risk": "world.html#v=risk", "relations": "world.html#v=relations", "vulns": "cyber.html#v=vulns", "ransomware": "cyber.html#v=ransomware", "lookup": "cyber.html#v=lookup", "actors": "cyber.html#v=actors", "shipping": "globe.html", "grid": "globe.html", "cameras": "globe.html", "traffic-cams": "globe.html", "stories": "research.html#v=stories", "blog": "research.html#v=blog", "dossier": "research.html#v=dossier", "candidates": "research.html#v=candidates" };
     if (_pg && _map[_pg]) {
       var _h = location.hash ? location.hash.slice(1) : "";
       location.replace(_map[_pg] + (_h && _map[_pg].indexOf("#v=") > -1 ? "&h=" + encodeURIComponent(_h) : ""));
@@ -27,14 +28,16 @@
   try { var _s = document.createElement("script"); _s.src = "datalab_link.js"; _s.defer = true; (document.head || document.documentElement).appendChild(_s); } catch (e) {}
 
   /* [href, label, one-line description, extra search words] */
+  var IC = {
+    alerts: '<svg class="an-ico" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8.5a5 5 0 0 1 10 0c0 3.6 1.6 4.6 1.6 5.5H3.4c0-.9 1.6-1.9 1.6-5.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.2 16.6a2 2 0 0 0 3.6 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    system: '<svg class="an-ico" width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h9M16 6h1M3 14h1M8 14h9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="14" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="6" cy="14" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>'
+  };
   var GROUPS = [
-    { label: "Home", href: "pulse.html", kw: "start pulse landing situation room" },
+    { label: "Pulse", href: "pulse.html", kw: "home start pulse landing situation room wall display" },
     { label: "Map", href: "globe.html", kw: "globe map satellites flights infrastructure ships shipping power grid plants cameras traffic bases cables nuclear" },
     { label: "News", items: [
       ["news.html", "All news", "One scored feed for every category, including legal and machine-labeled articles", "headlines feed legal regulatory labeled tags tone topic"],
       ["today.html#v=brief", "Daily brief", "One-page executive summary to read or print", "executive summary print"],
-      ["research.html#v=stories", "Threat stories", "In-depth, sourced write-ups", "reports analysis"],
-      ["research.html#v=blog", "Blog", "Longer posts and analysis from Argos Sentinel", "articles writing posts analysis"],
       ["today.html#v=whatsnew", "What's new", "Changes since your last visit", "latest recent"],
       ["news.html#data", "Download data", "CSV or JSON of any view", "export csv json"]
     ] },
@@ -47,14 +50,15 @@
     ] },
     { label: "World", href: "world.html#v=hotsheet", kw: "countries conflicts war strikes drones acled hot sheets country risk score forecast relations sentiment tone diplomacy markets stocks economy stress trade exports" },
     { label: "Research", items: [
-      ["research.html#v=stories", "Stories", "Sourced write-ups", "reports analysis"],
+      ["research.html#v=stories", "Threat stories", "In-depth, sourced write-ups of one threat at a time", "reports analysis stories"],
+      ["research.html#v=blog", "Blog", "Longer posts and analysis from Argos Sentinel", "articles writing posts analysis"],
       ["research.html#v=candidates", "Story candidates", "Flagged by the hourly detector, not yet written up", "detector unwritten new"],
-      ["research.html#v=dossier", "Dossier", "Everything Argos holds on any threat, actor, CVE or topic", "profile rundown context lookup"]
-    ], kw: "dossier threat topic actor profile rundown context" , kw: "dossier threat topic actor profile rundown context" },
-    { label: "Link graph", href: "graph.html", kw: "entities links relations network connections who named together" },
-    { label: "Data Lab", href: "datalab.html", kw: "trends shifts overlays forecast predict correlation analysis statistics search" },
-    { label: "Alerts", href: "today.html#v=alerts", badge: 1, kw: "surge burst watchlist notify" },
-    { label: "System", items: [
+      ["research.html#v=dossier", "Dossier", "Everything Argos holds on any threat, actor, CVE or topic", "profile rundown context lookup"],
+      ["graph.html", "Link graph", "Who and what is named together, and a story builder", "entities links relations network connections who named together"],
+      ["datalab.html", "Data Lab", "Search everything, trends, shifts, overlays and forecasts", "trends shifts overlays forecast predict correlation analysis statistics search"]
+    ], kw: "dossier threat topic actor profile rundown context" },
+    { label: "Alerts", href: "today.html#v=alerts", badge: 1, icon: "alerts", kw: "surge burst watchlist notify" },
+    { label: "System", icon: "system", items: [
       ["system.html#v=status", "Status", "Last update, failures and self-test", "health run"],
       ["system.html#v=coverage", "Source coverage", "What was queried, skipped and how fresh", "sources ledger"],
       ["system.html#v=datasets", "Datasets", "Open threat datasets ingested as summaries", "telemetry honeypot malware phishing pcap kdd"],
@@ -130,6 +134,8 @@
   function build() {
     var root = el("div", "anav");
     root.id = "anav";
+    root.setAttribute("role", "navigation");
+    root.setAttribute("aria-label", "Main");
     var mb = el("button", "an-mb", '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Menu');
     mb.type = "button";
     mb.setAttribute("aria-expanded", "false");
@@ -138,7 +144,8 @@
     list.id = "anav-list";
     GROUPS.forEach(function (g, gi) {
       if (g.href) {
-        var a = el("a", "an-t", esc(g.label));
+        var a = el("a", "an-t" + (g.icon ? " an-ic" : ""), g.icon ? IC[g.icon] + '<span class="an-lb">' + esc(g.label) + "</span>" : esc(g.label));
+        if (g.icon) a.title = g.label;
         a.href = g.href;
         a.setAttribute("data-href", g.href);
         if (g.badge) a.setAttribute("data-badge", "1");
@@ -147,7 +154,8 @@
       }
       var box = el("div", "an-g");
       box.setAttribute("data-g", gi);
-      var b = el("button", "an-t", esc(g.label) + '<i class="an-car" aria-hidden="true"></i>');
+      var b = el("button", "an-t" + (g.icon ? " an-ic" : ""), (g.icon ? IC[g.icon] + '<span class="an-lb">' + esc(g.label) + "</span>" : esc(g.label)) + '<i class="an-car" aria-hidden="true"></i>');
+      if (g.icon) { b.title = g.label; box.className += " an-fl"; }
       b.type = "button";
       b.setAttribute("aria-haspopup", "menu");
       b.setAttribute("aria-expanded", "false");
@@ -485,7 +493,7 @@ window.addEventListener("resize",function(){if(innerWidth>980){var r=document.ge
 (function () {
   try {
     var path = location.pathname, base = path.split("/").pop();
-    if (window.__argosRpt || base === "" || /^(pulse|index|report)\.html$/i.test(base)) return;
+    if (window.__argosRpt || base === "" || /^(pulse|index|report)\.html$/i.test(base) || self !== top || /[?&]embed=1/.test(location.search)) return;
     window.__argosRpt = 1;
     function add() {
       if (document.getElementById("argos-rpt")) return;
@@ -499,10 +507,91 @@ window.addEventListener("resize",function(){if(innerWidth>980){var r=document.ge
       sync(); a.addEventListener("mousedown", sync); a.addEventListener("focus", sync); a.addEventListener("touchstart", sync, { passive: true });
       document.body.appendChild(a);
     }
-    if (document.body) add(); else document.addEventListener("DOMContentLoaded", add);
+    if (document.readyState !== "loading") add(); else document.addEventListener("DOMContentLoaded", add);
+    window.addEventListener("load", function () { var a = document.getElementById("argos-rpt"); if (a && a !== document.body.lastElementChild) document.body.appendChild(a); });
   } catch (e) {}
 })();
 /* Machine-label tags next to headlines that have a label (see build_labels_feed.py). Loads on every page; does nothing when no headline matches. */
-(function(){try{if(window.__argosLabelsLoaded)return;window.__argosLabelsLoaded=1;var x=document.createElement("script");x.src="labels_chips.js?v=1";x.async=true;document.head.appendChild(x)}catch(e){}})();
+(function(){try{if(window.__argosLabelsLoaded)return;window.__argosLabelsLoaded=1;var x=document.createElement("script");x.src="labels_chips.js?v=2";x.async=true;var go=function(){if(/(?:^|\/)(research|today|system|world|cyber|datalab|graph|status|coverage|feeds|datasets|report|about)\.html$/i.test(location.pathname))return;(window.requestIdleCallback||function(f){setTimeout(f,1200)})(function(){document.head.appendChild(x)})};if(document.readyState==="complete")go();else window.addEventListener("load",go)}catch(e){}})();
 /* News page: every machine-labeled article per country, loaded on demand (see build_labels_all.py, labels_all.js). Only runs on country-news.html. */
 (function(){try{if(window.__argosAllLoaded||!/country-news\.html$/i.test(location.pathname))return;window.__argosAllLoaded=1;var x=document.createElement("script");x.src="labels_all.js?v=2";x.async=true;document.head.appendChild(x)}catch(e){}})();
+
+/* ===== Redesign layer (2026-12). One masthead menu on every page, drawn from the design tokens. =====
+   Replaces the glass pill: words sit on the bar, the current page gets a rule under it, Alerts and System are icons. */
+(function(){try{
+var s=document.createElement("style");s.id="an-redesign";s.textContent=
+"header .anav,html .anav{gap:2px;padding:0!important;border:0!important;border-radius:0!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;font:500 14px/1.2 var(--a-sans,system-ui,sans-serif)}"+
+"header .anav .an-t,html .anav .an-t{font:500 14px/1 var(--a-sans,system-ui,sans-serif);letter-spacing:0;color:var(--a-ink-2,#b4b0a8);padding:0 11px;min-height:36px;border-radius:var(--a-r-s,6px);background:none;position:relative}"+
+"header .anav .an-t:hover,header .anav .an-g.an-open>.an-t,html .anav .an-t:hover,html .anav .an-g.an-open>.an-t{color:var(--a-ink,#f3f1ec);background:var(--a-wash,rgba(255,255,255,.06))}"+
+"header .anav .an-t[aria-current],header .anav .an-g.an-cur>.an-t,html .anav .an-t[aria-current],html .anav .an-g.an-cur>.an-t{color:var(--a-ink,#f3f1ec);background:none}"+
+"html .anav .an-ml>.an-t[aria-current]::before,html .anav .an-g.an-cur>.an-t::before{content:'';position:absolute;left:11px;right:11px;bottom:2px;height:2px;border-radius:1px;background:var(--a-ink,#f3f1ec)}"+
+"html .anav .an-t:focus-visible,html .anav .an-i:focus-visible,html .anav .an-qs:focus-visible{outline:2px solid var(--a-iris,#c6f24e);outline-offset:1px}"+
+"html .anav .an-lb{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}"+
+"html .anav .an-ic{padding:0 9px;gap:5px}html .anav .an-ic .an-car{display:none}"+
+"html .anav .an-m{border-radius:var(--a-r-l,14px);background:var(--a-raised,#1b1b1e);border:1px solid var(--a-line-strong,rgba(255,255,255,.2));box-shadow:0 18px 48px rgba(0,0,0,.5);padding:6px;min-width:300px}"+
+"html .anav .an-i{border-radius:var(--a-r-s,6px);padding:9px 12px}html .anav .an-i .an-ti{font:600 14px/1.3 var(--a-sans,system-ui,sans-serif)}html .anav .an-i .an-ds{font:400 12.5px/1.35 var(--a-sans,system-ui,sans-serif);color:var(--a-ink-2,#b4b0a8)}"+
+"html .anav .an-i:hover,html .anav .an-i:focus{background:var(--a-wash-strong,rgba(255,255,255,.12))}html .anav .an-i[aria-current]{background:var(--a-wash,rgba(255,255,255,.06))}html .anav .an-i[aria-current] .an-ti::after{background:var(--a-iris,#c6f24e)}"+
+"html .anav .an-bd{background:var(--a-orange,#ff9f2e);color:var(--a-ink-inverse,#0b0b0c);font:700 10px/16px var(--a-mono,monospace);min-width:16px;height:16px;border-radius:8px;padding:0 4px}html .anav .an-bd.an-hi{background:var(--a-red,#ff5a4f);color:var(--a-ink-inverse,#0b0b0c)}"+
+"html .anav .an-qs svg{width:18px;height:18px;flex:none}html .anav .an-qs{padding:0!important;min-height:0;width:36px;height:36px;border-radius:var(--a-r-s,6px);background:none;color:var(--a-ink-2,#b4b0a8)}html .anav .an-qs:hover{background:var(--a-wash,rgba(255,255,255,.06));color:var(--a-ink,#f3f1ec)}"+
+"html .anav-q{background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:15px/1.3 var(--a-sans,system-ui,sans-serif)}html .anav-q .bx{background:var(--a-raised,#1b1b1e);border:1px solid var(--a-line-strong,rgba(255,255,255,.2));border-radius:var(--a-r-l,14px)}html .anav-q li a{border-radius:var(--a-r-s,6px);min-height:44px;align-items:center}html .anav-q li a.on{background:var(--a-wash-strong,rgba(255,255,255,.12))}html .anav-q li a small,html .anav-q .ft{font-family:var(--a-mono,monospace);font-size:11px;color:var(--a-ink-3,#918d85)}"+
+/* masthead: brand left, menu right of it; they share a grid so they cannot overlap */
+"header .brand b{font-size:15px!important}header .brand .eyeo,header[data-brand] h1 svg{width:1.5em!important;margin:0 .12em!important}header[data-brand] h1{font-size:15px!important}"+
+"html.emb #argos-rpt{display:none!important}@media (min-width:981px){html:not(.emb) header{display:grid!important;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:28px}header>.brand,header[data-brand]>h1{flex:none;min-width:max-content}header>.anav{justify-self:start;margin:0!important;order:0}header::after{content:none!important}header>.anav .an-ml{flex-wrap:nowrap}"+
+"html .anav .an-ml{gap:2px}html .anav .an-ml>.an-ic:first-of-type,html .anav .an-ml>.an-t.an-ic{margin-left:10px}html .anav{width:100%}html .anav .an-ml{flex:1}html .anav .an-ml>a.an-ic{margin-left:auto}}"+
+"@media (min-width:981px) and (max-width:1120px){header .brand b em{display:none}}"+
+/* phone sheet in the same language */
+"@media (max-width:980px){html .anav .an-mb,html .anav .an-qs{background:var(--a-wash-strong,rgba(255,255,255,.12))!important;border-radius:var(--a-r-pill,999px);min-height:44px;font:600 15px var(--a-sans,system-ui,sans-serif)}html .anav .an-qs{width:44px;height:44px;flex:0 0 44px}"+
+"html .anav .an-ml{background:var(--a-ground,#0b0b0c)!important;color:var(--a-ink,#f3f1ec)}html .anav .an-ml>.an-t,html .anav .an-g{background:var(--a-surface,#131315);border:1px solid var(--a-line,rgba(255,255,255,.1));border-radius:var(--a-r-m,10px)!important}"+
+"html .anav .an-ml>.an-t,html .anav .an-g>.an-t{color:var(--a-ink,#f3f1ec)!important;font:600 17px var(--a-sans,system-ui,sans-serif)!important}html .anav .an-lb{position:static;width:auto;height:auto;clip:auto;overflow:visible}html .anav .an-ico{display:none}"+
+"html .anav .an-ml>.an-t[aria-current]::before,html .anav .an-g.an-cur>.an-t::before{content:none}html .anav .an-g.an-cur>.an-t,html .anav .an-ml>.an-t[aria-current]{color:var(--a-ink,#f3f1ec)!important;box-shadow:inset 3px 0 0 var(--a-iris,#c6f24e)}"+
+"html .anav .an-m .an-i{color:var(--a-ink,#f3f1ec)}html .anav .an-m .an-ti{font:500 16px var(--a-sans,system-ui,sans-serif)!important}html .anav .an-m .an-ds{color:var(--a-ink-2,#b4b0a8)!important;font-family:var(--a-sans,system-ui,sans-serif)!important}html .anav .an-m .an-i[aria-current]{background:var(--a-wash,rgba(255,255,255,.06))}html .anav .an-m .an-i[aria-current] .an-ti{color:var(--a-ink,#f3f1ec)}html .anav .an-g>.an-m,html .anav .an-g.an-open>.an-m{border-color:var(--a-line,rgba(255,255,255,.1))}html .anav .an-ml>.an-t::after,html .anav .an-g>.an-t .an-car{border-color:var(--a-ink-3,#918d85)!important}html .anav .an-g>.an-t .an-n{color:var(--a-ink-3,#918d85)}}"+
+/* helpers that used to float over content now sit in the page flow */
+"#argos-rpt{position:static!important;display:flex!important;width:max-content;margin:8px auto 28px max(16px,calc((100vw - 1180px)/2 + 16px))!important;min-height:44px!important;padding:0 2px!important;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:var(--a-ink-3,#918d85)!important;font:500 12px/1 var(--a-mono,monospace)!important;text-decoration:underline!important;text-underline-offset:3px}#argos-rpt:hover{color:var(--a-ink,#f3f1ec)!important}"+
+"@media (min-width:981px){html .anav .an-n{display:none!important}}@media (prefers-reduced-motion:reduce){.brand .eyeo{animation:none!important}}";
+document.head.appendChild(s);
+}catch(_){}})();
+
+/* Hub pages (News views, Cyber, World, Research, Today, System): the embedded view grows to its full height,
+   so the page has one scrollbar; the address bar follows what is open; posts open as their own page. */
+(function(){try{
+if(self!==top)return;
+function boot(){var f=document.getElementById("pnl");if(!f||f.tagName!=="IFRAME"||f.getAttribute("data-fit"))return;f.setAttribute("data-fit","1");
+ var st=document.createElement("style");st.textContent="html.hubfs,html.hubfs body{height:auto!important;overflow:visible!important}html.hubfs body{display:block!important}html.hubfs main{display:block!important}html.hubfs #pnl{display:block;width:100%;min-height:60vh!important;flex:none!important;border-radius:0!important;background:none!important}html.hubfs .foot{display:flex!important}.hubtools{margin-top:-8px!important}.hubtools a{color:var(--a-ink-3,#918d85);font:500 12px var(--a-mono,monospace)!important}";document.head.appendChild(st);
+ var ro=null;
+ function fit(){try{var d=f.contentDocument;if(!d||!d.body)return;var h=Math.ceil(Math.max(d.body.getBoundingClientRect().height,d.body.scrollHeight>d.documentElement.clientHeight+4?d.body.scrollHeight:0))+24;var big=h>24000;d.documentElement.style.overflow=big?"auto":"hidden";var want=big?Math.round(innerHeight-120):Math.max(h,Math.round(innerHeight*.6));if(Math.abs(want-f.clientHeight)>2)f.style.setProperty("height",want+"px","important")}catch(e){}}
+ function into(){try{var w=f.contentWindow,d=f.contentDocument;if(!d||!d.body)return;
+   d.documentElement.style.overflow="hidden";d.documentElement.style.height="auto";d.body.style.height="auto";d.body.style.minHeight="0";
+   if(ro)ro.disconnect();if(window.ResizeObserver){ro=new ResizeObserver(fit);ro.observe(d.body)}
+   new w.MutationObserver(function(){clearTimeout(into.t);into.t=setTimeout(fit,60)}).observe(d.body,{childList:true,subtree:true});
+   fit();setTimeout(fit,300);setTimeout(fit,1200);
+   function jump(){var id=decodeURIComponent((w.location.hash||"").slice(1)),el=id&&d.getElementById(id),y=f.getBoundingClientRect().top+scrollY+(el?el.getBoundingClientRect().top:0)-72;
+     try{var p=new URLSearchParams(location.hash.slice(1));if(id)p.set("h",id);else p.delete("h");history.replaceState(null,"","#"+p.toString())}catch(e){}
+     setTimeout(function(){fit();scrollTo({top:Math.max(0,y),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})},80)}
+   w.addEventListener("hashchange",jump);if(w.location.hash)setTimeout(jump,250);
+   d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.getAttribute("href")||"";
+     if(/^blog-[\w-]+\.html/.test(h)){e.preventDefault();top.location.href=h}},true);
+ }catch(e){}}
+ f.addEventListener("load",into);try{if(f.contentDocument&&f.contentDocument.readyState==="complete")into()}catch(e){}
+ addEventListener("resize",fit)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+}catch(_){}})();
+
+/* Accessibility helpers for every page, including the compiled map: a skip link, a main landmark target,
+   names for unlabelled fields and for the globe canvas. */
+(function(){try{
+if(self!==top||/[?&]embed=1/.test(location.search))return;
+function run(){
+ var m=document.querySelector("main,[role=main]");
+ if(m&&!document.querySelector(".a-skip,.skip")){if(!m.id)m.id="main";var a=document.createElement("a");a.className="a-skip";a.href="#"+m.id;a.textContent="Skip to content";
+  if(!document.getElementById("an-skip-css")){var st=document.createElement("style");st.id="an-skip-css";st.textContent=".a-skip{position:absolute;left:8px;top:-80px;z-index:2147483600;background:var(--a-action,#f3f1ec);color:var(--a-action-ink,#0b0b0c)!important;padding:10px 14px;border-radius:6px;font:600 13px var(--a-sans,system-ui,sans-serif);text-decoration:none!important}.a-skip:focus{top:8px}";document.head.appendChild(st)}
+  document.body.insertBefore(a,document.body.firstChild);if(!m.hasAttribute("tabindex"))m.setAttribute("tabindex","-1")}
+ if(m&&!document.querySelector("h1")){var h=document.createElement("h1");h.className="a-sr";h.style.cssText="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap";h.textContent=(document.title.split("\u00b7").pop()||document.title).trim();m.insertBefore(h,m.firstChild)}
+ name()}
+function name(){
+ [].forEach.call(document.querySelectorAll("input:not([type=hidden]),select,textarea"),function(e){
+  if(e.getAttribute("aria-label")||e.getAttribute("aria-labelledby")||(e.id&&document.querySelector('label[for="'+e.id+'"]'))||e.closest("label"))return;
+  var n=e.getAttribute("placeholder")||e.getAttribute("title")||(e.tagName==="SELECT"&&e.options&&e.options[0]?String(e.options[0].text).replace(/\s*\(\d+\)\s*$/,""):"")||(e.type==="range"?"Slider":"");if(n)e.setAttribute("aria-label",n)});
+ [].forEach.call(document.querySelectorAll("#globe canvas,#w canvas"),function(c){if(c.getAttribute("role"))return;c.setAttribute("role","img");c.setAttribute("aria-label","Interactive globe with the selected threat layers. Country scores, the news wire and layer lists beside it carry the same information as text.")})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+var n=0,t=setInterval(function(){name();if(++n>8)clearInterval(t)},1500);
+}catch(_){}})();

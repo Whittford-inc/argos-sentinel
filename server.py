@@ -104,7 +104,7 @@ class H(BaseHTTPRequestHandler):
     def log_message(self,*a):pass
     def hdrs(self,code,ctype,n):
         self.send_response(code);self.send_header("Content-Type",ctype);self.send_header("Content-Length",str(n))
-        self.send_header("X-Content-Type-Options","nosniff");self.send_header("X-Frame-Options","DENY");self.send_header("Referrer-Policy","no-referrer");self.send_header("Cache-Control","no-store")
+        self.send_header("X-Content-Type-Options","nosniff");self.send_header("X-Frame-Options","SAMEORIGIN");self.send_header("Referrer-Policy","no-referrer");self.send_header("Cache-Control","no-store")
         self.end_headers()
     def js(self,code,obj):
         b=json.dumps(obj).encode();self.hdrs(code,"application/json",len(b));self.wfile.write(b)

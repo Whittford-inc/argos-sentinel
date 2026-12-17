@@ -106,7 +106,7 @@ function set(on){var o=ov(),f=o.querySelector("iframe");o.hidden=!on;if(on&&!f.s
 var b=document.getElementById("argosGridBtn2");if(b){b.setAttribute("aria-pressed",on?"true":"false");b.classList.toggle("on",on)}}
 function ensure(){var p=panel();if(!p||document.getElementById("argosGridBtn"))return;
 var w=document.createElement("div");w.id="argosGridBtn";w.style.order="9999";
-w.innerHTML='<button type="button" aria-pressed="false">⚡ POWER GRID · explorer</button>';
+w.innerHTML='<button type="button" aria-pressed="false">POWER GRID · explorer</button>';
 w.firstChild.onclick=function(){set(document.getElementById("argosGrid")?document.getElementById("argosGrid").hidden:true)};
 w.firstChild.id="argosGridBtn2";p.appendChild(w)}
 function chk(){var p=panel();if(p&&!p.querySelector("#argosGridBtn"))ensure()}
