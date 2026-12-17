@@ -799,6 +799,9 @@
     "cisco-asa-ftd-vpn-rce-131524-2026-12",
     "f5-bigip-apm-vdi-rce",
     "nemesiis-aspnet-rce"
+   ],
+   "covers": [
+    "dl:kev:total"
    ]
   },
   {
@@ -8343,7 +8346,8 @@
    "started": "2026-11-19",
    "updated": "2026-12-15",
    "covers": [
-    "dl:g:ev:US>SA"
+    "dl:g:ev:US>SA",
+    "dl:g:ev:SA>US"
    ],
    "takeaways": [
     "A Houthi projectile hit Riyadh's Kingdom Tower on 9 December, wounding 13 people, three days after a drone hit the Faisaliah Tower; the group had publicly named the building as a target and told people to leave. [1][2][3][4]",
@@ -32662,7 +32666,7 @@
    "severity": "High",
    "topic": "Geopolitics",
    "started": "2026-11-22",
-   "updated": "2026-12-15",
+   "updated": "2026-12-17",
    "covers": [
     "alert:pair-LY-RU-2026-12-08"
    ],
@@ -32700,6 +32704,14 @@
      ]
     },
     {
+     "d": "2026-11-22",
+     "t": "Second Russian ship hit offshore",
+     "x": "Libya-Analysis data cited by The National says the cargo ship Angara was hit by drones that evening and reached port on fire. [9]",
+     "s": [
+      9
+     ]
+    },
+    {
      "d": "2026-11-23",
      "t": "Ukraine claims it",
      "x": "Zelensky says seven Ukrainian-made naval drones were used; the Kremlin warns of painful consequences. [1]",
@@ -32708,11 +32720,27 @@
      ]
     },
     {
+     "d": "2026-11-23",
+     "t": "Eastern parliament launches unification initiative",
+     "x": "It invites Tripoli's High Council of State to form a joint committee within a week; an analyst calls it a rare convergence on sovereignty rather than a real opening. [9]",
+     "s": [
+      9
+     ]
+    },
+    {
      "d": "2026-11-24",
      "t": "Haftar forces vow revenge",
      "x": "The eastern command mourns two naval servicemen who died of wounds. [5]",
      "s": [
       5
+     ]
+    },
+    {
+     "d": "2026-11-24",
+     "t": "Tripoli government asks a court to annul a contract (single source)",
+     "x": "One analysis links the contract to an oil-revenue arrangement and presents it as a response to pressure from Misrata groups. [10]",
+     "s": [
+      10
      ]
     },
     {
@@ -32754,6 +32782,16 @@
      "x": "Argos rechecked the open gaps in this story against newly opened sources. [100]",
      "s": [
       100
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Argos deepening",
+     "x": "Added a casualty and damage conflict, the launch-origin disputes, the oil-revenue and unification context and a note on what the sources do not establish. [8][9][10]",
+     "s": [
+      8,
+      9,
+      10
      ]
     }
    ],
@@ -32814,12 +32852,66 @@
      ]
     },
     {
+     "h": "Political economy: why Benghazi matters to both Libyan governments",
+     "p": [
+      "A UN-mediated agreement signed in August set out elections within 24 months under a single executive authority, and a US adviser, Massad Boulos, has steered talks on unifying political and military institutions. [9]",
+      "An analysis piece says the strike threatens oil-revenue arrangements between the rival camps, including a partnership the UN panel describes as giving two family members control over the National Oil Corporation; this is one author's reading and single-source here. [10]",
+      "The same piece cites UN-panel figures of more than $3 billion diverted through illicit fuel exports between January 2024 and November 2025, and Libya's 2025 oil revenue of $18.78 billion against roughly $27 billion it should have earned; these figures are from one analysis and not confirmed elsewhere in the sources opened. [10]",
+      "Turkey's state oil company is said in the same analysis to hold 40% of an offshore block northwest of Benghazi under the 2019 Turkey-Libya maritime deal; single-source. [10]"
+     ]
+    },
+    {
+     "h": "Casualties, damage and launch origin: where accounts differ",
+     "p": [
+      "Casualties: local authorities told Al Jazeera that at least 10 Libyan and Russian crew died; a Financial Times report in the story's earlier sources speaks of Russian personnel and two Libyan soldiers killed; Saddam Haftar, deputy commander of the eastern forces, confirmed only two Libyan naval deaths. [3][8][9]",
+      "The earlier version of this story records Zelenskyy putting the number injured at 10; that figure and the 'at least 10 died' figure are not consistent with each other and neither is independently confirmed. [8][100]",
+      "Damage: satellite imagery shows the Merkury mostly capsized with only its bow above water and Zelenskyy said it was sunk, but Libyan officials told the Associated Press it was only heavily damaged. [8]",
+      "Libya-Analysis data cited by The National says at least one drone struck beside an anti-ship missile launcher, probably detonating four warheads, and that harbour security precautions were neglected with the port entrance open. [9]",
+      "Launch point, as claimed: Ukraine's security service says a mother ship; unnamed sources told AP a Ukrainian-run base in western Libya; Russia says the Albanian coast with Ukrainians guiding in Libya; one analysis argues Misrata is most likely. [3][4][8][10]",
+      "Against the base claim, analyst Wolfgang Pusztai told The National he would almost rule out a Ukrainian base because the drones' range makes a commercial ship a safer launch platform, and Tripoli denies any understandings with Kyiv. [9]",
+      "None of these launch-origin accounts is proven. [3][4][8][9][10]"
+     ]
+    },
+    {
+     "h": "Attack chain and technique mapping",
+     "p": [
+      "Reported sequence: remote naval drones approached the port in the early hours, struck the corvette at its pier, and later hit a cargo ship offshore. [1][9]",
+      "MITRE ATT&CK describes cyber behaviour and has no technique for this kinetic operation, so Argos has not mapped it; no source reports a cyber component to the strike. [1][9]",
+      "Argos view: the follow-on risk for readers is cyber or influence retaliation against Libyan, Albanian or Italian targets, which no source reports yet."
+     ]
+    },
+    {
+     "h": "Attribution and confidence",
+     "p": [
+      "Responsibility is claimed by Ukraine, with Zelenskyy naming the security service as the operator and seven Ukrainian-made drones as the means. [3][8]",
+      "Argos confidence that Ukraine carried out the strike: high, because the claim is explicit and repeated across independent outlets. Confidence in any account of where the drones were launched: low. [3][4][8][9]"
+     ]
+    },
+    {
+     "h": "Detection, hunting and mitigation as sources give it",
+     "p": [
+      "No indicators of compromise or detection content are given in any source, and none are invented here. [1][8][9]",
+      "The UN mission asked for an immediate, independent and transparent investigation and asked all parties not to publish unverified information. [2]",
+      "Libya-Analysis points to neglected harbour security and an open port entrance as a contributing factor; no source describes a defensive fix. [9]",
+      "Argos view: operators of vessels calling at eastern Libyan ports should treat the port as a contested war-risk location until the launch question is settled."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Italy's state energy company Eni has major operations in western Libya, which is where several accounts place Ukrainian personnel. [3][8]",
+      "Argos view: marine war-risk premiums, sanctions screening of vessels bound for Libya and exposure through Libyan oil trading are the transmission routes for financial-services readers; no source quantifies any premium change."
+     ]
+    },
+    {
      "h": "What is not known",
      "p": [
       "No independent investigation has reported, and the UN has only offered to assist one. [2]",
       "Where the drones started and who guided them remains unproven. [1][4]",
       "Whether Russia will retaliate in the Mediterranean is not known; one Western diplomat told the Financial Times Moscow was trying to find the Ukrainian mother ship. [3]",
-      "Argos: the view would change with physical evidence on the launch point, a Russian military response, a Tripoli decision to expel or openly host Ukrainian personnel, or Haftar restricting or expanding Russian basing."
+      "Argos: the view would change with physical evidence on the launch point, a Russian military response, a Tripoli decision to expel or openly host Ukrainian personnel, or Haftar restricting or expanding Russian basing.",
+      "Whether the eastern government's complaint has produced any Security Council action is not shown in the sources opened. [2][8]",
+      "Whether Tripoli hosts Ukrainian forces is disputed between media claims and Tripoli's denial. [3][8][9]"
      ]
     },
     {
@@ -32883,7 +32975,9 @@
     "Checked 15 Dec: launch point of the drones not established. [100]",
     "Two LNA officers confirmed dead; no complete casualty total including Russian personnel. [100]",
     "Checked 15 Dec: size and role of the Ukrainian presence not independently established.",
-    "Checked 15 Dec: no confirmed Russian military response found."
+    "Checked 15 Dec: no confirmed Russian military response found.",
+    "Casualty counts conflict across sources (at least 10 dead per local authorities; two Libyan deaths confirmed by the eastern command). [8][9]",
+    "The OilPrice piece is analysis and its oil-revenue figures and launch-origin view are single-source. [10]"
    ],
    "related": {
     "q": "Libya"
@@ -32944,6 +33038,30 @@
      "date": "3 Dec 2026",
      "url": "https://www.saratoga-foundation.org/p/moscows-predicament-in-libya",
      "type": "Opinion analysis"
+    },
+    {
+     "n": 8,
+     "title": "Why are Russian warships off Libya, and will Ukraine's attack change that?",
+     "pub": "Al Jazeera",
+     "date": "24 Nov 2026",
+     "url": "https://aljazeera.com/news/2026/11/24/why-are-russian-warships-off-libya-and-will-ukraines-attack-change-that",
+     "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "Benghazi drone strike exposes deep mistrust stalling Libya's unity",
+     "pub": "The National",
+     "date": "26 Nov 2026",
+     "url": "https://thenationalnews.com/news/mena/2026/11/26/benghazi-drone-strike-exposes-deep-mistrust-stalling-libyas-unity/",
+     "type": "News"
+    },
+    {
+     "n": 10,
+     "title": "Ukraine's Strike in Benghazi Threatens the Deal That Keeps Libya at Peace (analysis)",
+     "pub": "OilPrice.com",
+     "date": "Late Nov 2026 (date not shown on page)",
+     "url": "https://oilprice.com/Geopolitics/Africa/Ukraines-Strike-in-Benghazi-Threatens-the-Deal-That-Keeps-Libya-at-Peace.html",
+     "type": "Analysis"
     },
     {
      "n": 99,
@@ -72470,9 +72588,21 @@
      "id": "T1585",
      "label": "Establish Accounts",
      "note": "Argos mapping for the anonymous account that posted the transcript; attribution is not established."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1595",
+     "label": "Active Scanning",
+     "note": "Argos mapping for the router scanning in the NCSC FSB Centre 16 advisory; the advisory page does not give technique IDs. [7]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping for exploitation of known Cisco and web-portal flaws described in the advisory. [7]"
     }
    ],
-   "updated": "2026-12-15",
+   "updated": "2026-12-17",
    "id": "uk-russia-surge-2026-12",
    "title": "UK and Russia: news-event volume jumps as Zelenskyy visits London and a fake-call row escalates",
    "status": "Developing",
@@ -72502,12 +72632,13 @@
      ]
     },
     {
-     "d": "2026-12-03",
+     "d": "2026-12-04",
      "t": "Russia summons British and French ambassadors",
-     "x": "Over the disputed transcript. [3][4]",
+     "x": "Over the disputed transcript; the UK ambassador called it an obvious forgery and France summoned Russia's chargé d'affaires in Paris. One opened source reports the summonses on 4 December (Friday). [3][4][8]",
      "s": [
       3,
-      4
+      4,
+      8
      ]
     },
     {
@@ -72549,6 +72680,61 @@
      "t": "Gap review",
      "x": "Argos rechecked the open gaps in this story against newly opened sources.",
      "s": []
+    },
+    {
+     "d": "2025-12",
+     "t": "Poland energy-grid attack",
+     "x": "Later attributed by the UK and EU to FSB Centre 16; the NCSC says it could have cut power to about 500,000 people had it succeeded. [6][7]",
+     "s": [
+      6,
+      7
+     ]
+    },
+    {
+     "d": "2026-01-19",
+     "t": "NCSC alert on Russian-aligned hacktivists",
+     "x": "Warns of disruptive denial-of-service attacks on UK local government and critical infrastructure operators. [11]",
+     "s": [
+      11
+     ]
+    },
+    {
+     "d": "2026-07-13",
+     "t": "UK and 18 agencies in 12 countries issue FSB Centre 16 advisory",
+     "x": "Router and CNI targeting; the UK also sanctioned 24 individuals and entities. [6][7]",
+     "s": [
+      6,
+      7
+     ]
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Zaluzhny calls the transcript a Kremlin bluff",
+     "x": "Ukraine's ambassador to the UK likens it to the 1939 Gleiwitz incident. [10]",
+     "s": [
+      10
+     ]
+    },
+    {
+     "d": "2026-12-05",
+     "t": "Reuters account of the summonses published",
+     "x": "Blog no longer accessible by the Saturday, per the report. [8]",
+     "s": [
+      8
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Argos deepening",
+     "x": "Added the NCSC threat picture and FSB advisory, a Reuters account of the summonses, a fact-check and a Ukrainian-press account of the transcript's origin; corrected the summons date to 4 December per the Reuters account. [6][7][8][9][10][11]",
+     "s": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
     }
    ],
    "sections": [
@@ -72619,12 +72805,70 @@
      ]
     },
     {
+     "h": "Background: the UK threat picture the warnings sit in",
+     "p": [
+      "The NCSC's 2026 annual review calls Russia the most audacious cyber threat to the UK and says threat can escalate rapidly and without warning in periods of tension or crisis. [6]",
+      "The same review reports that UK-linked malicious cyber activity costs organisations an estimated £14.7 billion a year, and says the 2025 Jaguar Land Rover attack cost about £196 million in direct costs; it gives no count of nationally significant incidents on the page opened. [6]",
+      "The review's financial-sector coverage is general (ransomware, data breaches, supply-chain compromise); it does not single out an attack plan against London's financial markets, which means Zelenskyy's claim is not corroborated by it. [6]",
+      "In July 2026 the NCSC and 18 agencies from 12 countries warned that FSB Centre 16, also tracked as Berserk Bear or Dragonfly, scans for routers with default or weak SNMP passwords and exploits known flaws in Cisco devices and web portals. [7]",
+      "On the same day the UK and EU members attributed the December 2025 attack on Poland's energy grid to Centre 16 and the UK sanctioned 24 individuals and entities tied to destructive operations and proxy networks. [6][7]",
+      "On 19 January 2026 the NCSC alerted UK organisations to disruptive denial-of-service attacks by Russian-aligned hacktivists, naming local government and critical-infrastructure operators as main targets; the alert names no group. [11]"
+     ]
+    },
+    {
+     "h": "Scope and who is exposed",
+     "p": [
+      "The reporting opened covers three different kinds of exposure: reputation and diplomacy (the transcript), intelligence-service warnings about sabotage and cyber attack (the SIS speech), and device-level intrusion into network infrastructure (the NCSC advisory). [3][5][7]",
+      "The advisory is aimed at critical national infrastructure; the January alert is aimed at local government and infrastructure operators; neither opened source names UK banks as victims. [7][11]",
+      "Argos view: financial firms are exposed mainly through shared dependencies such as telecoms, power and managed network devices, plus impersonation of their executives, rather than through a campaign proven to be aimed at them."
+     ]
+    },
+    {
+     "h": "Attack and influence chain with ATT&CK mapping",
+     "p": [
+      "Step 1, resource set-up: an account with no earlier posts and no followers published the text on Medium on 1 December, in Japanese and English. [8][10] ATT&CK T1585 (Establish Accounts) is Argos's mapping; no source applies a framework label.",
+      "Step 2, amplification: pro-Kremlin bloggers and state media picked the text up within days, followed by Lavrov, Peskov and Zakharova. [3][4][10]",
+      "Step 3, official endorsement and diplomatic escalation: Moscow summoned the British and French ambassadors; the British ambassador spent about 30 minutes at the Foreign Ministry and called the text an obvious forgery, and France's foreign minister summoned Russia's chargé d'affaires. [8]",
+      "Step 4, takedown and denial: the blog was no longer accessible by Saturday 5 December, and London pointed to the government's practice of publishing readouts of the prime minister's calls. [8][10]",
+      "For the network-device chain in the NCSC advisory, the sources describe internet scanning for weak SNMP credentials and exploitation of known Cisco and web-portal flaws, which Argos maps to T1595 (Active Scanning) and T1190 (Exploit Public-Facing Application); the advisory page as summarised does not itself list technique IDs. [7]"
+     ]
+    },
+    {
+     "h": "Attribution and confidence",
+     "p": [
+      "The UK and EU attribute the Polish grid attack to FSB Centre 16; this is a formal government attribution. [6][7]",
+      "Nothing opened attributes the Medium post to a named author or unit. [3][8][10]",
+      "One fact-check says the text is attributed to Alexander Kots, a sanctioned Russian war correspondent, and that Sputnik India and RT Hindi shared it; this appears in a single source, conflicts in tone with the reports of an anonymous first publisher, and is not confirmed elsewhere in the sources opened. [9]",
+      "Argos view: low confidence on authorship, high confidence that the text is not an authentic readout, because both governments deny the call and neither gov.uk nor French official sites carry a matching record. [8][9][10]"
+     ]
+    },
+    {
+     "h": "Where sources conflict",
+     "p": [
+      "Date of the alleged call: Reuters and the Ukrainian press give 16 October, and the Interfax-Ukraine account says the Japanese version was dated 16 October 2026, while the French foreign ministry reportedly pointed to an English version dated 2008. [8][10]",
+      "The fact-check page itself gives 2008 in one place and 2026 in its summary of the claim, so that page is internally inconsistent. [9]",
+      "Date of the summonses: one opened source places them on Friday 4 December; the earlier version of this story gave 3 December from reports whose own dating is 4 December. Argos now uses 4 December. [3][8]",
+      "Why Japanese was used is not explained in any source opened. [10]"
+     ]
+    },
+    {
+     "h": "Detection, hunting and mitigation guidance as sources give it",
+     "p": [
+      "The sources contain no indicators of compromise and no detection signatures for the transcript episode, so none are listed here. [3][8][10]",
+      "For the network-device activity the NCSC advisory recommends SNMPv3 with older versions disabled, strong unique passwords on network devices and access controls on management protocols, and encourages Cyber Essentials and the updated Cyber Assessment Framework. [7]",
+      "For denial-of-service the NCSC tells organisations to review defences, prepare to respond and use its free denial-of-service guidance and heightened-threat material. [11]",
+      "What this does not cover: none of these steps prevents a forged transcript from circulating; that needs a verified denial channel and a publication habit like the government's readouts. [10] This limit is Argos's judgement."
+     ]
+    },
+    {
      "h": "What is not known and where accounts differ",
      "p": [
       "The basis for Zelenskyy's claim about financial systems has not been published in the sources opened. [1][2]",
       "London, Paris and Moscow give directly conflicting accounts of the transcript. [3]",
       "The timing and quantity of the missile deliveries are not disclosed beyond a start next month. [2]",
-      "The assessment would rise with an attributed cyber or sabotage incident against UK infrastructure or a Russian measure against British interests."
+      "The assessment would rise with an attributed cyber or sabotage incident against UK infrastructure or a Russian measure against British interests.",
+      "Who wrote the Medium text, and whether it was commissioned, is unknown in every source opened. [3][8][10]",
+      "Whether the financial-systems warning draws on specific intelligence is unknown; the NCSC review opened does not mention it. [1][6]"
      ]
     },
     {
@@ -72679,6 +72923,54 @@
      "type": "Government"
     },
     {
+     "n": 6,
+     "title": "The cyber threat to the UK (NCSC Annual Review 2026)",
+     "pub": "NCSC",
+     "date": "2026 (covers 1 Sep 2025 to 31 Aug 2026)",
+     "url": "https://www.ncsc.gov.uk/collection/annual-review-2026/understanding-threat/cyber-threat-uk",
+     "type": "Government"
+    },
+    {
+     "n": 7,
+     "title": "UK and Allies urge critical sectors to improve defences against Russian intelligence targeting",
+     "pub": "NCSC",
+     "date": "13 Jul 2026",
+     "url": "https://www.ncsc.gov.uk/news/uk-and-allies-urge-critical-sectors-to-improve-defences-against-russian-intelligence-targeting",
+     "type": "Government"
+    },
+    {
+     "n": 8,
+     "title": "Russia summons UK and France ambassadors over fake Macron-Burnham call transcript (Reuters)",
+     "pub": "SBS News",
+     "date": "5 Dec 2026",
+     "url": "https://www.sbs.com.au/news/article/russia-summons-uk-france-ambassadors-fake-macron-burnham-call-transcript/xjlb2tp1y",
+     "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "Viral transcript of conversation between Macron and Burnham is fake (fact-check)",
+     "pub": "The Quint",
+     "date": "Dec 2026 (date not shown on page)",
+     "url": "https://www.thequint.com/news/webqoof/viral-transcript-of-conversation-between-macron-and-burnham-is-fake-fact-check",
+     "type": "News"
+    },
+    {
+     "n": 10,
+     "title": "Burnham's office denies he spoke with Macron on Oct 16; Zaluzhny compares fake transcript to Gleiwitz incident",
+     "pub": "Interfax-Ukraine",
+     "date": "3 Dec 2026",
+     "url": "https://en.interfax.com.ua/news/general/1246935-amp.html",
+     "type": "News"
+    },
+    {
+     "n": 11,
+     "title": "NCSC issues warning over hacktivist groups disrupting UK organisations and online services",
+     "pub": "NCSC",
+     "date": "19 Jan 2026",
+     "url": "https://www.ncsc.gov.uk/news/ncsc-issues-warning-over-hacktivist-groups-disrupting-uk-organisations-online-services",
+     "type": "Government"
+    },
+    {
      "n": 99,
      "title": "Argos Data Lab",
      "pub": "Argos Sentinel",
@@ -72713,13 +73005,27 @@
       1,
       5
      ]
+    },
+    {
+     "priority": "P2",
+     "a": "Audit network devices for default or weak SNMP credentials, move to SNMPv3 and restrict management-protocol access",
+     "owner": "Network security lead",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Router intrusion of the kind described in the FSB Centre 16 advisory",
+     "metric": "Count of devices on SNMPv1/v2c or default credentials reaches zero",
+     "src": [
+      7
+     ]
     }
    ],
    "assets": "UK and European financial market services, executive communications, critical infrastructure.",
    "gaps": [
     "The Daily Telegraph interview was not opened; it is relayed by two outlets. [1][2]",
     "No incident evidence has been published for the financial-systems warning. [1]",
-    "Event counts measure news coverage."
+    "Event counts measure news coverage.",
+    "The NCSC annual review's own link for the Russia advisory points to the China advisory URL, so the advisory was read directly from NCSC news. [6][7]",
+    "The Quint fact-check carries conflicting dates (2008 and 2026) and a Kots attribution seen in no other opened source. [9]"
    ]
   },
   {
@@ -92216,6 +92522,9 @@
      "url": "https://www.cisa.gov/stopransomware",
      "type": "Government guidance"
     }
+   ],
+   "covers": [
+    "dl:rw:g:Orova"
    ]
   },
   {
@@ -92770,6 +93079,9 @@
      "url": "https://time.com/article/2026/12/15/us-vietnam-trade-deal-hanoi-trump-tower-real-estate/",
      "type": "News"
     }
+   ],
+   "covers": [
+    "dl:g:ev:VN>US"
    ]
   },
   {
