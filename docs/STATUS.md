@@ -14,7 +14,12 @@ Remaining weaknesses: sector keyword match can pick consumer-fraud stories; US c
 ## Gaps found now (from convergence.json)
 no reporting in held data 172/178; no reported country 66/178; KEV adds with no advisory item 33/69; techniques no story maps 341/515; stale: Legal items: 16 days old (limit 14 days).
 
-## Work Stream A coverage table (actor intelligence): NOT STARTED
+## Run 2 (2026-12-17 ~04:00Z, still no PC folder)
+- `build_actor_reporting.py` -> `actor_reporting.json`: items already in the repo that name each actor, with URL, date, publisher and the repo summary; "none_found" when empty. Same matching guards as the convergence builder. 3 tests. Wired into update_all.py (optional, fail-soft). Result: 8 actors with reporting, 17 articles. Not yet shown on the Actors page (next step: edit the actors page generator, not generated files).
+- docs/ONTOLOGY.md draft v0.
+
+## Work Stream A coverage table (actor intelligence): STARTED ONLY WITH EXISTING DATA
+Actors with reporting from held data: 8 of 949 (17 articles); no new web research or indicators yet. Indicators 0.
 Actors done 0 of 178; articles 0; indicators 0; technique links come from ATT&CK only; actors with "none found": all not yet researched.
 
 ## Problems and decisions
@@ -28,4 +33,4 @@ Actors done 0 of 178; articles 0; indicators 0; technique links come from ATT&CK
 None vetted this run (no skill search was done; nothing installed).
 
 ## Next 10 steps
-1. Merge this branch on the PC and push. 2. Work Stream A for the most active ATT&CK groups (sourced articles, summaries, indicators with URLs). 3. docs/ONTOLOGY.md and typed links in argos_entities.py. 4. Evidence panel "why are these linked" in the Data Lab graph. 5. Derived correlations builder (shared techniques/tools/CVEs with rarity). 6. Hub down-weight lists. 7. Export (STIX, MISP, Navigator, CSV) with format tests. 8. Case board in URL. 9. Skeptic mode toggle. 10. Back-test of converging signals once history exists.
+1. Merge this branch on the PC and push. 2. Show actor_reporting.json on the Actors page. 2b. Work Stream A web research for the most active ATT&CK groups (sourced articles, summaries, indicators with URLs). 3. docs/ONTOLOGY.md and typed links in argos_entities.py. 4. Evidence panel "why are these linked" in the Data Lab graph. 5. Derived correlations builder (shared techniques/tools/CVEs with rarity). 6. Hub down-weight lists. 7. Export (STIX, MISP, Navigator, CSV) with format tests. 8. Case board in URL. 9. Skeptic mode toggle. 10. Back-test of converging signals once history exists.
