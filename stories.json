@@ -2,6 +2,1165 @@
  "updated": "2026-12-17",
  "stories": [
   {
+   "id": "doj-legacy-alert-system-nemesiis-2026-12",
+   "title": "Justice Department confirms an attack on a legacy system as the NemesIIS wave reaches federal alert tooling",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Cyber attack",
+   "started": "2026-12-16",
+   "updated": "2026-12-17",
+   "takeaways": [
+    "DOJ has said a cyberattack impacted a legacy system that was being decommissioned and that it is offline and under investigation; the statement reaches Argos through a Reuters quote relayed by ShiftDelete. [2]",
+    "Forbes reports, from a source and attacker logs seen by Gambit Security, that the system was the DOJ emergency-alerts platform on AWS GovCloud and that data on federal law enforcement staff was taken; this is single-source and DOJ has not confirmed it. [1]",
+    "The flaw used is not stated; the wider NemesIIS wave abuses CVE-2026-142748 in classic ASP.NET on IIS, which Microsoft fixed on 8 December and CISA lists as exploited. [5][6]",
+    "Microsoft has seen the agentic framework ARTEX in many of these attacks, but no source names an actor for the DOJ incident. [1][5]",
+    "Patching does not clean a compromised server: web shells, in-memory loaders and stolen machine keys survive the fix, so exposed IIS hosts need hunting and key rotation. [3][5][6]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping for the wider NemesIIS wave; the DOJ entry route is not stated."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1595",
+     "label": "Active Scanning",
+     "note": "Argos mapping: SOCRadar reports wide fingerprinting before exploitation."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1505.003",
+     "label": "Web Shell",
+     "note": "Argos mapping: web shells are logged in the wider campaign and one attempt is described by Microsoft."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1552",
+     "label": "Unsecured Credentials",
+     "note": "Argos mapping for ASP.NET machine key theft in the wider campaign; not established for DOJ."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-12-08",
+     "t": "Microsoft ships the NemesIIS fix",
+     "x": "The .NET Framework update for CVE-2026-142748 is released. [5][6]",
+     "s": [
+      5,
+      6
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Exploitation and KEV listing",
+     "x": "CISA adds CVE-2026-142748 to KEV with a 12 December deadline; SOCRadar's first operator log entry is dated the same day. [6][4]",
+     "s": [
+      4,
+      6
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Out-of-band IIS fix",
+     "x": "Microsoft releases the update for CVE-2026-105519. [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Microsoft and SOCRadar reports",
+     "x": "Microsoft reports ARTEX in many attacks; SOCRadar publishes the first operator's logs. [5][4]",
+     "s": [
+      4,
+      5
+     ]
+    },
+    {
+     "d": "2026-12-12",
+     "t": "SOCRadar global operator report",
+     "x": "532 IIS servers in 56 countries; later updated on 15 December. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-12-13",
+     "t": "DOJ alerts system seen offline",
+     "x": "Forbes verified the service was offline as of this date. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-15",
+     "t": "Microsoft worm update",
+     "x": "Microsoft adds a self-spreading worm and indicators to its analysis. [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2026-12-16",
+     "t": "Forbes reports the DOJ system",
+     "x": "DOJ says it continues to assess the impact and is remediating. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "DOJ spokesperson statement relayed",
+     "x": "An attack impacted a legacy system being decommissioned; it is offline and under investigation. [2]",
+     "s": [
+      2
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "A spokesperson for the US Department of Justice told Reuters, as relayed by ShiftDelete, that a cyberattack impacted a legacy system that was being decommissioned. The system is now offline, the matter is under investigation and no significant service disruptions have been reported. [2]",
+      "Forbes reported the incident first, on 16 December. Researchers at Gambit Security said leaked attacker logs showed an attack on a federal crisis communications system that sends emergency alerts to personnel; a source told Forbes it was the DOJ alerts system, run by the Office of the Chief Information Officer and hosted on a DOJ-managed AWS GovCloud server. Gambit declined to name the department. [1] Forbes verified that the service was offline as of 13 December. [1]",
+      "On data, a Forbes source said hackers stole data on federal law enforcement personnel, while Gambit said the logs showed access to databases that appeared to hold government employee phone numbers and text messages; Forbes says the severity is unclear. [1][2] The claim rests on one anonymous source and the attackers' own logs, so Argos treats it as single-source and unconfirmed by DOJ. [1]",
+      "It matters for two reasons. First, an emergency-alert channel for staff is an operational dependency, and phone numbers of law enforcement personnel are useful for targeted phishing or pressure (Argos view). Second, it is a named federal case inside a much wider wave of exploitation of one Microsoft flaw, covered in the related stories below. [1][4]"
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "The wave is built on NemesIIS, CVE-2026-142748, an unauthenticated remote code execution flaw in the ASP.NET runtime compilation pipeline of .NET Framework 3.5 and 4.x. Code runs with the web application's permissions and no user interaction is needed. Microsoft fixed it in its 8 December .NET Framework update. [5] Searchlight Cyber reported it to Microsoft on 2 December, and CISA added it to the Known Exploited Vulnerabilities catalogue on 9 December with a 12 December deadline for federal civilian agencies. [6]",
+      "A second, separate flaw, CVE-2026-105519, lets an unauthenticated attacker bypass access restrictions in IIS and, depending on configuration, can expose machine keys on classic ASP.NET. Microsoft fixed it in an out-of-band update on 10 December and says its exploitation leaves no evidence on disk, so request logs are the main evidence. [5]",
+      "Neither Forbes nor ShiftDelete says which flaw, if either, was used against the DOJ system or how it was reached. Forbes calls the vulnerability NemesIIS; ShiftDelete gives no CVE number. [1][2] Forbes also reports the flaw was found with an OpenAI model; that is single-source in the pages opened. [1]",
+      "Argos view, as a hypothesis only: a system described as being decommissioned and hosted on a cloud server fits the pattern of forgotten internet-facing legacy hosts that a mass scanner reaches first. Nothing opened confirms the system ran IIS or classic ASP.NET."
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "For DOJ, no count of records, people or messages has been published, and DOJ has not said how long access lasted. [1][2]",
+      "For the wider wave, Reuters, as relayed by ShiftDelete, says about 80 government agencies were hit, including NASA, the Department of Energy and the Patent Office. [2] Forbes cites Infrawatch for a Chinese-speaking group that used the flaw against up to 80 government servers in 13 hours. [1]",
+      "SOCRadar read one operator's exposed staging server and counted 150 password-protected web shells on 92 hosts at 78 organisations, with SYSTEM-level execution on 38 hosts; its 12 December update adds code execution on 25 more hosts without a shell, bringing confirmed code execution to 96 organisations. [4] A second operator server showed in-memory loaders on 532 IIS servers in 56 countries, hands-on intrusions at 23 organisations, and, in a 15 December update, deeper access at 52 hosts across 26 organisations. [3] Three US federal civilian agencies, a federal IT and defence contractor and a US city agency are among the victims SOCRadar lists for the global operator. [3][6] All of these counts are what the operators recorded, not independently confirmed by the victims. [3][4]"
+     ]
+    },
+    {
+     "h": "Attack chain and ATT&CK mapping",
+     "p": [
+      "No source describes how the DOJ system was entered or what the attackers did on it. What follows is the chain documented for the wider NemesIIS campaign, and it should not be read as the DOJ chain.",
+      "SOCRadar's first operator fingerprinted 4,944 hosts at 748 organisations before exploiting. [4] Its second operator ran two tracks. Track 1 sent a marker request to 25,405 endpoints and then installed an in-memory .NET loader in w3wp.exe that writes nothing to disk. Track 2 was targeted: footholds, privilege escalation, lateral movement, credential theft (DCSync, LSASS, Kerberoasting), cloud and mailbox access, and archives of up to 1.5 GB. [3]",
+      "Microsoft observed four servers in detail. On one, the first command ran about a second after ASP.NET compiled the injected code; the attacker looked for machineKey settings and database credential data, probed a local Azure Arc identity endpoint and tried privilege tools. On others it searched for HashiCorp Vault references and tokens, tried to reach domain shares, tried to write a web shell, and tried to fetch PrintSpoofer and GodPotato; security controls blocked some of this. [5] Hackread adds that SOCRadar saw attackers read ASP.NET machine keys from memory, which could allow forged ViewState. [7]",
+      "Argos mapping, not stated by the sources for DOJ: Active Scanning (T1595), Exploit Public-Facing Application (T1190), Web Shell (T1505.003, attempted), Unsecured Credentials (T1552, machine keys), OS Credential Dumping (T1003) and Exploitation for Privilege Escalation (T1068). For DOJ specifically, only data access on an alerts system is claimed, and no technique is established."
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "No actor has been named for the DOJ incident. [1][2] Forbes cites Infrawatch for a Chinese-speaking group behind the 80-server activity. [1] SOCRadar says the first operator is unattributed: the server held no framework name, configuration or API key, the link to ARTEX is likely but not certain, and its agentic assessment is low to moderate confidence. [4] For the second operator it rates its assessment moderate, says the notes are in Chinese and that this is not enough to name a group, and treats it as separate from the first operator. [3] Dark Reading reports SOCRadar's view that the US and global campaigns are unrelated, with different goals. [6]",
+      "Microsoft says it directly observed ARTEX, an agentic offensive framework, in many CVE-2026-142748 attacks alongside unidentified frameworks. [5] Microsoft's Ben Hope told Forbes that attackers use publicly available agentic tools such as Artex to find vulnerable systems at scale, and that the techniques are not new but the tools speed them up. [1] Gambit found the DOJ activity from logs on a server running Artex. [1] Whether that server is one of the two SOCRadar studied is not stated.",
+      "Argos view: attribution to a state or any named group is not supported by what is public; the evidence shows tooling and language clues, not an actor. Confidence in any attribution is low."
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "No indicator has been published for the DOJ incident itself. The indicators below come from Microsoft's 15 December update on a self-spreading worm that exploits the same flaw and are listed exactly as Microsoft gives them; they are not tied to DOJ. [5]",
+      "SOCRadar's first report lists, among others, the user agent nemesiis-cve-2026-142748-poc, response strings NEMESIIS-RCE and NEMESIIS-PROBE-OK, the file C:\\ProgramData\\svcnet.exe, a scheduled task named \\Microsoft\\Network\\svcn and a .q7x extension registered in web.config. [4] Its second report lists HTTP headers such as X-K, X-Op and X-Marker, a scheduled task SysSh2 and a SQL Agent job hwmjob, and says the full indicator list, including IP addresses, sits on SOCRadar's platform. [3]",
+      "Microsoft's hunting leads for CVE-2026-142748 are bursts of vbc.exe, loads of App_Web_default.aspx.*.dll and suspicious child processes of w3wp.exe, including discovery commands such as whoami, hostname, ipconfig, tasklist, netstat -ano, net user and route print. For CVE-2026-105519 it points to requests with cookieless (X( markers, traversal sequences or WebResource.axd alongside IIS crashes or authentication anomalies. Microsoft stresses that a suspicious request or child process alone is not proof, because legitimate compilation can look similar. [5] Microsoft also lists Defender detections, among them Exploit:Script/IISNemes.A!gen and Worm:Win32/IISNemes.A. [5]",
+      "No detection rule code is given by the sources, so none is included. Argos has not validated any of the hunting leads."
+     ]
+    },
+    {
+     "h": "Mitigation and what it does not cover",
+     "p": [
+      "Microsoft's guidance is to install both the 8 December .NET Framework update and the 10 December IIS update and to do a full server reboot, because restarting IIS or recycling an application pool is not enough to complete them. [5] Dark Reading separately advises recycling application pools and restarting IIS to clear in-memory implants, capturing a memory image first if forensics are needed, and rotating the ASP.NET machineKey, web server credentials and potentially exposed domain and cloud credentials. [6]",
+      "Patching does not remove web shells or persistence, and does not cancel access gained with stolen machine keys; if a server was compromised, Microsoft says to generate new keys and deploy the same pair to every node in a farm, and that users may need to sign in again. [5] Where patching must wait, Microsoft lists temporary controls such as restricting access, WAF rules and turning off legacy path handling, and says they may not stop every variant. [5]",
+      "For DOJ, the department says it continues to assess the impact and is taking immediate steps to remediate, and the system is offline. [1][2] That does not undo any data already copied, and nothing public shows whether credentials or keys on the host were rotated."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "No regulatory action, congressional inquiry or staff notification is reported in the sources opened. CISA's deadline for federal civilian agencies to fix the flaw was 12 December. [6]",
+      "Argos view for financial-services and critical-infrastructure readers: three points carry over. First, check whether any emergency or mass-notification tool, including a legacy one scheduled for retirement, is internet-facing and whether staff phone numbers sit behind it; a decommissioning date is not a control. Second, the victim lists include a federal IT and defence contractor and a city agency, so suppliers and municipal services in your chain may be exposed. [3] Third, stolen credentials, cloud keys and mailbox access in the wider campaign mean patch records alone do not show a server is clean. [3][5]"
+     ]
+    },
+    {
+     "h": "Conflicting accounts",
+     "p": [
+      "Was it a breach? Forbes, on 16 December, wrote that DOJ said it continues to assess the impact of the vulnerability and is remediating, did not answer questions about a possible breach, and that it was unconfirmed whether the DOJ system was breached; SOCRadar, per Forbes, saw no successful breach of any DOJ system. [1] ShiftDelete, on 17 December, relays a DOJ statement that an attack impacted a legacy system being decommissioned. [2] The later statement is firmer; the two may reflect timing, but the sources do not say. The 17 December wording reaches Argos only through ShiftDelete, because the Reuters page was blocked and could not be opened.",
+      "Where does SOCRadar's DOJ comment come from? Forbes says SOCRadar reported another group listed the DOJ alerts system as a target but had not attacked it, and that the same group tried a DOJ recruitment site for immigration judges with no recorded outcome. [1] Neither SOCRadar page opened mentions DOJ. [3][4] This is single-source until SOCRadar's own wording is found.",
+      "When did it go offline? Forbes saw it offline on 13 December; ShiftDelete says Gambit reports it went offline after Gambit alerted the department. [1][2]",
+      "How many victims? Reuters says about 80 agencies; Infrawatch says up to 80 servers; SOCRadar's operator logs give 78 organisations (96 with code execution) for one operator and 532 servers in 56 countries for another. These measure different things, and none is a confirmed victim count. [1][2][3][4]",
+      "Restart guidance differs in emphasis: Microsoft says a full reboot is needed to complete the updates, while Dark Reading advises pool recycling to clear in-memory implants. The two address different problems and are not necessarily in conflict. [5][6]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "When the DOJ system was attacked and for how long; which flaw was used; whether it was an IIS or classic ASP.NET host; what was copied and how many people it covers; whether the alerting function was disrupted; whether DOJ has notified staff; who is responsible; and whether the immigration-judge recruitment site was touched (Forbes says the outcome is unrecorded and the domain remains online). [1][2]",
+      "What would change the assessment: a DOJ statement of data loss or a count; confirmation that the host ran the flawed software; evidence of stolen keys or credentials used elsewhere; or an attribution backed by more than tooling and language clues."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity High, status Developing. Argos view: a federal department has acknowledged an incident on a system that reaches its staff, and a source says law enforcement staff data was taken, but the scope is unknown and the system was already being retired. The severity of the underlying wave is higher and is tracked in the related stories.",
+      "Confidence: moderate that a DOJ legacy system was attacked, because a department spokesperson is quoted but only through a secondary outlet; moderate that it was the emergency-alerts system, because that rests on one source via Forbes; low on data theft, scale, flaw and actor.",
+      "Outlook for 7 to 30 days: expect a fuller DOJ statement or congressional questions, more federal victims named as notifications finish, and continued exploitation of unpatched or already-compromised IIS servers, including by ransomware crews. [3][6] Watch for staff-targeted phishing or text scams that use the alert system's name or look."
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Install both the 8 Dec .NET Framework update and the 10 Dec IIS update on every internet-facing IIS host running classic ASP.NET, then do a full server reboot",
+     "owner": "Infrastructure lead",
+     "when": "now",
+     "invest": "low to medium",
+     "risk": "Unauthenticated code execution on web servers",
+     "metric": "No exposed host without both updates and a completed reboot",
+     "src": [
+      5,
+      6
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Hunt patched hosts for web shells, suspicious w3wp.exe children and machine-key exposure; rotate exposed machine keys and related credentials, using the same key pair on every farm node",
+     "owner": "SOC lead",
+     "when": "within 24 h",
+     "invest": "medium",
+     "risk": "Persistence and stolen keys that survive the patch",
+     "metric": "Each exposed host marked clean or rebuilt, keys rotated",
+     "src": [
+      3,
+      5,
+      6
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "List legacy or soon-to-retire systems that are internet-facing, including mass-notification and alerting tools, and take them offline or isolate them if they are no longer needed",
+     "owner": "Operational resilience lead",
+     "when": "within 14 days",
+     "invest": "medium",
+     "risk": "Forgotten hosts reached by mass scanners (Argos view)",
+     "metric": "Inventory reviewed and decommission dates enforced",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Warn staff that phone numbers and text messages may be misused for targeted phishing, and confirm an out-of-band way to send urgent alerts if the main tool is down",
+     "owner": "Security awareness lead",
+     "when": "within 14 days",
+     "invest": "low",
+     "risk": "Smishing and loss of alert capability (Argos view)",
+     "metric": "Notice sent and fallback tested once",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "iocs": [
+    {
+     "type": "sha256",
+     "value": "3915ffe2f8f9bf922b3c2932bc36567d3502eb3d4ea39c6227ebb178715e5647",
+     "confidence": "Microsoft, loader (worm update); not tied to DOJ",
+     "source": "Microsoft Security Blog, updated 15 Dec 2026"
+    },
+    {
+     "type": "sha256",
+     "value": "9a58148e4e1c76300bfb963558d0c8a66bee0a7f8a724ec91b6b3b05c0081b83",
+     "confidence": "Microsoft, loader (worm update); not tied to DOJ",
+     "source": "Microsoft Security Blog, updated 15 Dec 2026"
+    },
+    {
+     "type": "sha256",
+     "value": "02c28d2dc4913434607a15947b93dc7c6185f7009f190bac8fc648e2d681fd41",
+     "confidence": "Microsoft, worm (worm update); not tied to DOJ",
+     "source": "Microsoft Security Blog, updated 15 Dec 2026"
+    },
+    {
+     "type": "sha256",
+     "value": "31ded54b265bfca16fcf092de87066e39c57c492a80ad967b5d4cc21998c7ac3",
+     "confidence": "Microsoft, worm (worm update); not tied to DOJ",
+     "source": "Microsoft Security Blog, updated 15 Dec 2026"
+    },
+    {
+     "type": "domain",
+     "value": "i.jiancai008[.]com",
+     "confidence": "Microsoft, worm update; not tied to DOJ",
+     "source": "Microsoft Security Blog, updated 15 Dec 2026"
+    },
+    {
+     "type": "domain",
+     "value": "i.zhzy999[.]net",
+     "confidence": "Microsoft, worm update; not tied to DOJ",
+     "source": "Microsoft Security Blog, updated 15 Dec 2026"
+    },
+    {
+     "type": "domain",
+     "value": "x.trustx[.]cc",
+     "confidence": "Microsoft, worm reporting endpoint (iispost.php); not tied to DOJ",
+     "source": "Microsoft Security Blog, updated 15 Dec 2026"
+    },
+    {
+     "type": "domain",
+     "value": "i.vietnam852[.]com",
+     "confidence": "Microsoft, worm update; not tied to DOJ",
+     "source": "Microsoft Security Blog, updated 15 Dec 2026"
+    },
+    {
+     "type": "domain",
+     "value": "site.jiancai008[.]com",
+     "confidence": "Microsoft, worm update; not tied to DOJ",
+     "source": "Microsoft Security Blog, updated 15 Dec 2026"
+    },
+    {
+     "type": "ip",
+     "value": "103.169.206[.]73",
+     "confidence": "Microsoft, payload hosting; not tied to DOJ",
+     "source": "Microsoft Security Blog, updated 15 Dec 2026"
+    },
+    {
+     "type": "ip",
+     "value": "177.104.169[.]18",
+     "confidence": "Microsoft, reporting; not tied to DOJ",
+     "source": "Microsoft Security Blog, updated 15 Dec 2026"
+    }
+   ],
+   "families": [
+    "ARTEX"
+   ],
+   "assets": "Internet-facing Windows IIS servers running classic ASP.NET on .NET Framework, legacy or soon-to-retire hosts, emergency and mass-notification tools, staff phone and text databases, cloud-hosted federal and contractor web applications.",
+   "gaps": [
+    "DOJ has not published the attack date, the flaw used, the data affected or a count; the department's wording reaches Argos only through a Reuters quote relayed by ShiftDelete, because the Reuters page was blocked. [2]",
+    "Forbes's claims on the DOJ alerts system, the AWS GovCloud host and the data on law enforcement staff rest on one source and attacker logs. [1]",
+    "SOCRadar's comments on DOJ as relayed by Forbes were not found in either SOCRadar page opened. [3][4]",
+    "CISA's alert page and KEV page and Microsoft's MSRC advisory could not be opened (fetch errors or rate limits). An Argos check of its local KEV copy (catalogue 2026.12.16) shows CVE-2026-142748 added 2026-12-09, due 2026-12-12, ransomware use 'Known'; this is not a cited source.",
+    "No detection rule code, and no indicator tied to the DOJ system, is published in the sources opened."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Justice Department hit in massive AI-powered cyberattack wave",
+     "pub": "Forbes",
+     "date": "16 Dec 2026",
+     "url": "https://www.forbes.com/sites/thomasbrewster/2026/12/16/justice-department-hit-in-massive-ai-powered-cyberattack-wave/",
+     "type": "News"
+    },
+    {
+     "n": 2,
+     "title": "US Justice Department confirms breach in AI-powered hacking wave",
+     "pub": "ShiftDelete.Net",
+     "date": "17 Dec 2026",
+     "url": "https://shiftdelete.net/en/us-justice-department-breach-ai-hacking-wave-nemesiis",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Global NemesIIS campaign: AI-aided operator hits 532 IIS servers in 56 countries",
+     "pub": "SOCRadar",
+     "date": "12 Dec 2026 (modified 16 Dec 2026)",
+     "url": "https://socradar.io/blog/global-nemesiis-pandemic/",
+     "type": "Vendor research"
+    },
+    {
+     "n": 4,
+     "title": "US government exploitation of NemesIIS (CVE-2026-142748): exposed attacker server",
+     "pub": "SOCRadar",
+     "date": "11 Dec 2026 (modified 13 Dec 2026)",
+     "url": "https://socradar.io/blog/us-government-exploitation-nemesiis-cve-2026-142748/",
+     "type": "Vendor research"
+    },
+    {
+     "n": 5,
+     "title": "Critical ASP.NET and IIS vulnerabilities: exploitation, mitigation and Microsoft Defender guidance",
+     "pub": "Microsoft Security Blog",
+     "date": "11 Dec 2026 (modified 16 Dec 2026)",
+     "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 6,
+     "title": "US government agencies hit by AI-driven NemesIIS attacks",
+     "pub": "Dark Reading",
+     "date": "14 Dec 2026",
+     "url": "https://darkreading.com/cyberattacks-data-breaches/us-government-agencies-hit-nemesiis-attacks",
+     "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "NemesIIS attacks: logs show 150 web shells on 92 servers, including US government systems",
+     "pub": "Hackread",
+     "date": "15 Dec 2026",
+     "url": "https://hackread.com/nemesiis-logs-web-shells-servers-us-govt-systems/",
+     "type": "News"
+    }
+   ],
+   "related": [
+    "nemesiis-us-government-ai-campaign-2026-12",
+    "nemesiis-aspnet-rce",
+    "iis-forms-auth-bypass-105519",
+    "vapor-panda-artex-agentic-campaign"
+   ]
+  },
+  {
+   "id": "kev-addition-surge-2026-12",
+   "title": "CISA's exploited-flaw list jumps: 40 additions in 14 days, 22 of them in one day",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Vulnerability management",
+   "started": "2026-12-03",
+   "updated": "2026-12-17",
+   "takeaways": [
+    "CISA's catalogue file shows 40 additions dated 3 to 16 December, 22 of them on 16 December. [1]",
+    "Excluding 16 December, the other 13 days hold 18 additions, close to the 17 expected from the prior 90 days (Argos count), so the surge is one batch, not a faster daily pace. [1]",
+    "14 of the 22 entries on 16 December are older flaws (CVE numbers 2022 to 2025); in the prior 90 days older flaws were 13% of additions, against 35% in this window. [1]",
+    "Newly listed flaws include a CVSS 10.0 Cisco firewall bug that Cisco says was exploited from November with no workaround, two F5 zero-days and a .NET flaw flagged for known ransomware use. [3][7][5][1]",
+    "26 of the 40 entries carry the forensic-triage flag, so patching alone is not the whole job. [1][2]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping for the network-facing entries; no source describes post-access actions."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1133",
+     "label": "External Remote Services",
+     "note": "Argos mapping for the Cisco VPN flaw."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-06-10",
+     "t": "BOD 26-04 issued",
+     "x": "CISA issues the directive; 180-day phase-in for full timelines. [2][8]",
+     "s": [
+      2,
+      8
+     ]
+    },
+    {
+     "d": "2026-11-25",
+     "t": "Largest day in the prior 90 days",
+     "x": "10 entries (Argos count from the catalogue file). [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-11",
+     "t": "Cisco learns of exploitation",
+     "x": "Cisco PSIRT becomes aware of exploitation of the ASA and FTD flaw. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Window opens",
+     "x": "First of 40 entries dated 3 to 16 December. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "F5 zero-days and .NET flaw listed",
+     "x": "CISA lists CVE-2026-145717, CVE-2026-144435 and CVE-2026-142748 (known ransomware); 6 additions that day. [1][4][5][7]",
+     "s": [
+      1,
+      4,
+      5,
+      7
+     ]
+    },
+    {
+     "d": "2026-12-16",
+     "t": "22 entries added",
+     "x": "Largest single day since June 2022; Cisco publishes its advisory the same day; catalogue reaches 1,850. [1][3][9]",
+     "s": [
+      1,
+      3,
+      9
+     ]
+    },
+    {
+     "d": "2026-12-19",
+     "t": "Due date for 18 entries",
+     "x": "A Saturday. [1][9]",
+     "s": [
+      1,
+      9
+     ]
+    },
+    {
+     "d": "2026-12-30",
+     "t": "Due date for four entries; flag expected to clear",
+     "x": "Chromium, Adobe Experience Manager, Grafana and a Liferay open redirect are due 30 December; 16 December leaves the 14-day window. [1][9]",
+     "s": [
+      1,
+      9
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Story written",
+     "x": "Counts checked against CISA's catalogue file, version 2026.12.16. [1]",
+     "s": [
+      1
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "CISA's catalogue file, version 2026.12.16 and released on 16 December with 1,850 entries, shows 40 additions dated 3 to 16 December. 22 of them were added on 16 December alone. [1] Argos's Data Lab flagged this as 40 additions in 14 days against about 18 expected from the prior 90 days, 2.2 times the usual pace; that is a statistical flag, not evidence of an attack wave.",
+      "By Argos's own count from the same catalogue file, the prior 90 days (4 September to 2 December) hold 116 additions, which is about 18 per 14 days. [1] Take away 16 December and the other 13 days (3 to 15 December) hold 18 additions against about 17 expected at that rate, so the surge is one batch, not a faster daily run rate. [1] Argos reading: the headline trend is mostly explained by a single day's listings; whether CISA is also adding flaws faster in general is a separate question that the 90-day figures do not support.",
+      "It matters because the listings are not minor: they include a CVSS 10.0 Cisco firewall flaw exploited before its fix, two F5 flaws exploited as zero-days, and a .NET flaw with a known-ransomware flag, alongside older flaws that many estates stopped tracking. [3][7][5][1]"
+     ]
+    },
+    {
+     "h": "Background: what a KEV listing and a due date mean",
+     "p": [
+      "CISA's Binding Operational Directive 26-04 was issued on 10 June 2026 and binds federal civilian agencies; CISA encourages everyone else to adopt it. [2][8] It ranks each flaw by four factors: whether the asset is publicly exposed, whether exploitation can be automated, whether it gives control of the system, and whether exploitation is seen in the wild. A flaw meeting all four must be fixed in three days, with a forensic triage to check for earlier compromise. [8] CyberScoop's report gives the phase-in as policies immediately, common-vulnerability processes within 60 days and the full timelines within 180 days. [8] 180 days from 10 June is 7 December (Argos arithmetic). [8]",
+      "Every catalogue entry carries an added date, a due date, a ransomware-use field and a forensic-triage field. [1] Of the 40 entries from 3 to 16 December, 32 are due three days after listing and 8 are due after 14 days; 26 carry forensic triage 'Yes' and 14 'No'. [1] The directive bulletin says agencies must check for prior compromise in designated cases. [2]"
+     ]
+    },
+    {
+     "h": "Scope and composition of the 40 additions",
+     "p": [
+      "By vendor (Argos count): Microsoft 5, F5 3, Liferay 3, and two each for Apple, Veeam, Apache, Fortinet, Cisco and Ping Identity. [1] By date: 16 December 22, 15 December 2, 11 December 1, 10 December 4, 9 December 6, 7 December 1, 4 December 3 and 3 December 1. [1]",
+      "By CVE year (Argos count): 26 of the 40 carry 2026 CVE numbers and 14 carry numbers from 2022 to 2025. All 14 older ones were added on 16 December, so 14 of that day's 22 entries are older flaws. [1] In the prior 90 days, 15 of 116 additions (13%) had CVE numbers of 2025 or earlier, against 35% in the 3 to 16 December window. [1] Argos reading: the surge is mostly a bulk listing of older flaws, a pattern seen in the separate 16 December batch story.",
+      "Ransomware flags: one of the 40 is marked as known ransomware use, the .NET Framework flaw CVE-2026-142748, which was added on 9 December. The other 39 are 'Unknown', and one of the 116 prior additions was marked Known. [1][5] 'Unknown' means not confirmed, not safe. [1]",
+      "Size in context: 22 is the largest single day since June 2022. Six earlier days were larger, all between November 2021 and June 2022, and the next largest after that was 11 on 8 September 2022. [9] Argos's count from its copy of the catalogue file agrees: since July 2022 the next largest days are 11 (8 September 2022) and 10 (25 November 2026). [1][9] The 2026 total stands at 366 against 245 in 2025 and 186 in 2024. [9]"
+     ]
+    },
+    {
+     "h": "The largest clusters in detail",
+     "p": [
+      "Cisco ASA and FTD, CVE-2026-131524: a heap-based buffer overflow scored 10.0 that an unauthenticated network attacker can use with no user interaction, on devices with IKEv2 remote-access VPN client services or SSL VPN enabled. Cisco says there is no workaround, learned of exploitation in November 2026 while resolving a support case, and published on 16 December. Secure FMC is not affected. [3]",
+      "F5: CVE-2026-145717 is remote code execution in BIG-IP APM when a Virtual Desktop Infrastructure profile is configured, and CVE-2026-144435 is server-side request forgery in the web interface of F5 AI Guardrails and AI Red Team that needs high-level admin access. Both were exploited before patching. [7] The Canadian Cyber Centre repeats that F5 says both were exploited and lists BIG-IP fixed at hotfix 21.1.0.4.0.48.3-EHF and AI Guardrails fixed at 10.160.5.1. [4] Shadowserver tracks more than 14,600 internet-exposed BIG-IP APM instances, though how many are honeypots or already patched is unknown. [7]",
+      "Microsoft .NET Framework, CVE-2026-142748: code injection scored 9.8 that lets an unauthenticated attacker execute code over a network; CISA's entry in the CVE record, dated 7 December, records exploitation as active, automatable and total technical impact. [5] Liferay CVE-2024-25608 is the opposite end: a 6.1 open redirect, fixed in February 2024, that needs user interaction. [6] The same catalogue carries both. [1]"
+     ]
+    },
+    {
+     "h": "Attack chain and ATT&CK mapping",
+     "p": [
+      "No opened source describes a single campaign linking the 40 flaws, and Argos does not assume one. For the network-facing entries the common step is exploitation of an internet-reachable service (T1190, Argos mapping), and for the Cisco VPN flaw also external remote services (T1133, Argos mapping). [3][4][5] After access, none of the opened sources describes attacker actions. [3][7]"
+     ]
+    },
+    {
+     "h": "Actors and attribution",
+     "p": [
+      "No opened source names an actor for any of the 40 entries; CISA's alert text as relayed does not name any, F5 gave no attribution, and the Canadian advisory names none. [4][7][9][10] Listing confirms exploitation but not that all listed flaws share an attacker. [10]"
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "No indicators of compromise are published in the opened sources. [3][4][7] The practical signal is in the catalogue itself: 26 of the 40 entries carry forensic triage 'Yes', meaning federal agencies must check for signs of compromise before the fix, not only patch. [1][2] Argos view for other organisations: treat any internet-facing product among those 26 as potentially compromised before patching, since Cisco and F5 both report exploitation ahead of the fix. [3][7]"
+     ]
+    },
+    {
+     "h": "Mitigation and what the fix does not cover",
+     "p": [
+      "Cisco says only upgrading to a fixed release addresses CVE-2026-131524; there is no workaround. [3] F5's fixes are named above; Liferay's are Portal 7.4.3.19 and DXP 7.4 update 19, 7.3 update 4 and 7.2 fix pack 19. [4][6] Patching does not undo access already gained: Cisco knew of exploitation in November and published on 16 December, and F5's flaws were exploited before patches existed. [3][7] The federal due dates are 19 December for 18 of the 22 entries and 30 December for four. [1][9]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "The due dates bind only federal civilian agencies. [2][8] 19 December is a Saturday. [9] Argos view for financial-services and critical-infrastructure readers: the listings include remote-access VPN firewalls, an access gateway used for virtual desktops and two Veeam Service Provider Console entries, all places where one flaw can expose many accounts or backup data. [1][3][7] A three-day internal target for internet-facing KEV entries that give control, plus a compromise check, is a defensible benchmark even outside the directive. [2][8]"
+     ]
+    },
+    {
+     "h": "Competing and conflicting accounts",
+     "p": [
+      "Whether 22 was a record: one commentary calls it record-breaking, while another source says it is the largest single day since June 2022 but not a record, with six earlier days larger. [11][9] Argos's own count of the catalogue file matches the second. [1]",
+      "Due dates: one report says no due dates are given, while the catalogue file and another report show 19 December for 18 entries and 30 December for four. [10][1][9] For F5, BleepingComputer says federal agencies were told to secure both zero-days within two weeks, but the catalogue file shows CVE-2026-145717 due on 12 December (three days) and CVE-2026-144435 on 23 December (14 days). [7][1]",
+      "Which directives apply: the bulletin describes BOD 26-04 as harmonising and improving BOD 19-02 and BOD 22-01 and does not say in the text opened that either is revoked, and the commentary cites both. [2][11] Not settled by the sources opened here. Single-source caution: the commentary is by an individual author whose account was created on 14 December and cites no CISA page. [11]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "Why CISA listed 22 entries on one day, and whether the older 14 reflect a catch-up or new evidence; the evidence behind each entry; which actors exploit them; and how many systems are compromised. CISA's own alert page could not be opened in this run, so the alert text comes from the catalogue file and relays. [1][9] A CISA statement on the batch, a named victim or a campaign report would change the assessment."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity High, status Developing. Argos view: the 'surge' is real in the data but narrow: one 22-entry day, 14 of them older flaws, on top of a daily rate close to normal. The risk is in the contents, because several newly listed flaws were exploited before a fix and 26 of 40 call for a compromise check. [1][3][7] Confidence: high on the counts, which come from CISA's file; moderate on the reading that this is a one-off batch; low on cause and actors.",
+      "Outlook for 7 to 30 days (Argos view): Argos's Data Lab forecasts about 16 additions in the next 7 days (80% range 11 to 21.8) and its backtest beat a last-week forecast by 28%, but that is a statistical forecast. The 14-day flag should clear around 30 December, when 16 December leaves the window, unless another large batch arrives. Watch the 19 and 30 December due dates, any CISA statement on the 16 December batch, and new ransomware flags on existing entries."
+     ]
+    }
+   ],
+   "table": {
+    "title": "Argos count from CISA catalogue file 2026.12.16 [1]",
+    "head": [
+     "Measure",
+     "Prior 90 days (4 Sep to 2 Dec)",
+     "3 to 16 Dec"
+    ],
+    "rows": [
+     [
+      "Additions",
+      "116 [1]",
+      "40 [1]"
+     ],
+     [
+      "Average per day",
+      "1.3 [1]",
+      "2.9 (1.4 without 16 Dec) [1]"
+     ],
+     [
+      "Largest single day",
+      "10 (25 Nov) [1]",
+      "22 (16 Dec) [1]"
+     ],
+     [
+      "CVE number of 2025 or earlier",
+      "15 (13%) [1]",
+      "14 (35%) [1]"
+     ],
+     [
+      "Due in three days",
+      "91 (78%) [1]",
+      "32 (80%) [1]"
+     ],
+     [
+      "Known ransomware use",
+      "1 [1]",
+      "1 [1]"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Confirm whether any Cisco ASA or FTD with IKEv2 remote-access or SSL VPN, and any BIG-IP APM with a VDI profile, is internet-facing; upgrade and run a compromise check before treating it as clean.",
+     "owner": "Network security lead",
+     "when": "within 24 h",
+     "invest": "medium",
+     "risk": "Exploitation ahead of the fix",
+     "metric": "All exposed devices on fixed releases and triaged",
+     "src": [
+      1,
+      3,
+      4,
+      7
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Check the estate against the 14 older entries added on 16 December and the .NET Framework flaw, including supplier-run and forgotten systems.",
+     "owner": "Vulnerability management",
+     "when": "within 7 days",
+     "invest": "low",
+     "risk": "Unpatched legacy exposure",
+     "metric": "Every listed CVE resolved to patched, mitigated or not present",
+     "src": [
+      1,
+      5,
+      6
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Use KEV listing, exposure and the forensic-triage flag, not CVSS alone, to set patch deadlines for internet-facing products.",
+     "owner": "Vulnerability management",
+     "when": "within 30 days",
+     "invest": "low",
+     "risk": "Late fixes for exploited flaws",
+     "metric": "Median days to remediate internet-facing KEV entries",
+     "src": [
+      1,
+      2,
+      8
+     ]
+    }
+   ],
+   "assets": "Internet-facing firewalls, VPN and access gateways, application and web servers, backup consoles and legacy supplier-run systems.",
+   "gaps": [
+    "CISA's own alert page for 16 December could not be opened; alert content is taken from the catalogue file and relays. [1][9]",
+    "The prior-90-day count of 116 is Argos's count from its copy of the catalogue file; the CISA file opened here was read only for the first 100,000 characters of about 1.98 million. [1]",
+    "No source states why CISA listed 22 entries on one day or names an actor. [9][10]",
+    "No indicators of compromise or detection rules are published in the sources opened. [3][4][7]"
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Known Exploited Vulnerabilities catalog data file, version 2026.12.16 (cisagov/kev-data)",
+     "pub": "CISA (GitHub)",
+     "date": "16 Dec 2026",
+     "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
+     "type": "Primary data"
+    },
+    {
+     "n": 2,
+     "title": "BOD 26-04 announcement bulletin: Prioritizing Security Updates Based on Risk",
+     "pub": "CISA (GovDelivery bulletin)",
+     "date": "10 Jun 2026",
+     "url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/41b445a",
+     "type": "Government bulletin"
+    },
+    {
+     "n": 3,
+     "title": "Cisco Secure Firewall ASA and FTD: remote code execution (CVE-2026-131524)",
+     "pub": "Cisco PSIRT",
+     "date": "16 Dec 2026",
+     "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 4,
+     "title": "F5 security advisory (AV26-1249)",
+     "pub": "Canadian Centre for Cyber Security",
+     "date": "9 Dec 2026",
+     "url": "https://cyber.gc.ca/en/alerts-advisories/f5-security-advisory-av26-1249",
+     "type": "National CERT advisory"
+    },
+    {
+     "n": 5,
+     "title": "CVE-2026-142748 record: .NET Framework remote code execution",
+     "pub": "CVE Program (with CISA SSVC entry)",
+     "date": "8 Dec 2026 (updated 17 Dec)",
+     "url": "https://cveawg.mitre.org/api/cve/CVE-2026-142748",
+     "type": "Primary record"
+    },
+    {
+     "n": 6,
+     "title": "Liferay Portal and DXP: CVE-2024-25608 open redirect",
+     "pub": "Liferay",
+     "date": "20 Feb 2024",
+     "url": "https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/cve-2024-25608",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 7,
+     "title": "F5 patches BIG-IP APM and AI security flaws exploited as zero-days",
+     "pub": "BleepingComputer",
+     "date": "11 Dec 2026",
+     "url": "https://bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days",
+     "type": "News"
+    },
+    {
+     "n": 8,
+     "title": "CISA directs agencies to fix exploited flaws within days (BOD 26-04)",
+     "pub": "CyberScoop",
+     "date": "10 Jun 2026",
+     "url": "https://cyberscoop.com/cisa-vulnerability-remediation-directive-bod-26-04/",
+     "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "CISA adds 22 flaws to its exploited list in one day",
+     "pub": "Sulat AI & Tech News",
+     "date": "17 Dec 2026",
+     "url": "https://news.sulat.com/2026/12/17/cisa-kev-additions/",
+     "type": "News"
+    },
+    {
+     "n": 10,
+     "title": "CISA Warns Hackers Are Actively Exploiting 22 Security Flaws in Cisco, Fortinet, Microsoft and More",
+     "pub": "Cybersecurity News",
+     "date": "17 Dec 2026",
+     "url": "https://cybersecuritynews.com/cisa-warns-exploiting-22-security-flaws/",
+     "type": "News"
+    },
+    {
+     "n": 11,
+     "title": "CISA's Record 22-Flaw KEV Batch: Triage Guide",
+     "pub": "DEV Community (individual author)",
+     "date": "17 Dec 2026",
+     "url": "https://dev.to/muhammad_rauf_94e46dca55a/cisas-record-22-flaw-kev-batch-triage-guide-for-cisco-sap-php-adodb-nextjs-and-windows-36jd",
+     "type": "Commentary (low reliability)"
+    }
+   ],
+   "related": [
+    "cisa-kev-22-batch-old-web-edge-flaws-2026-12-16",
+    "kev-patch-clock-2026-12",
+    "time-to-exploit-2026",
+    "zero-days-listed-fast-2026-12",
+    "poc-to-kev-window-2026-12",
+    "ransomware-in-kev",
+    "cisco-asa-ftd-vpn-rce-131524-2026-12",
+    "f5-bigip-apm-vdi-rce",
+    "nemesiis-aspnet-rce"
+   ]
+  },
+  {
+   "id": "php-december-17-2026-security-release",
+   "title": "PHP: a Critical security release for every supported version lands 17 December, with details not yet public",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Vulnerability",
+   "started": "2026-12-16",
+   "updated": "2026-12-17",
+   "takeaways": [
+    "PHP's security team pre-announced security releases for 17 December 2026, 14:00 to 14:30 UTC, covering all supported versions, with a highest severity of Critical. [1][2]",
+    "PHP says the Critical issues need non-default configuration or uncommon setups; CVEs, details and fixed versions were not public in the pages Argos opened. [1][2][8]",
+    "The two previous monthly rounds were serious: October's pair was mass-exploited and added to CISA KEV, and November fixed 17 advisories, seven rated 9.2. [10][11]",
+    "PHP 8.2 loses security support on 31 December 2026, so this may be its last fix. [8][12]",
+    "Argos view: High until details are out; inventory internet-facing PHP and prepare to patch on 17 to 18 December. [7]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping only, based on the pattern of earlier PHP rounds; the December flaws are not yet public."
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-10-21",
+     "t": "October PHP2Shell fixes",
+     "x": "PHP 8.5.12, 8.4.27, 8.3.36, 8.2.35 fix two Critical unauthenticated RCE flaws. [3][13]",
+     "s": [
+      3,
+      13
+     ]
+    },
+    {
+     "d": "2026-10-26",
+     "t": "October CVEs in CISA KEV",
+     "x": "Rescana reports CISA added CVE-2026-109618 and CVE-2026-109619. [10]",
+     "s": [
+      10
+     ]
+    },
+    {
+     "d": "2026-11-19",
+     "t": "November round and PHP 8.6.0",
+     "x": "17 PHP advisories, seven rated 9.2 by PHP. [3][10][11]",
+     "s": [
+      3,
+      10,
+      11
+     ]
+    },
+    {
+     "d": "2026-12-16",
+     "t": "Advance notice",
+     "x": "PHP announces Critical security releases for 17 December. [1][2][8]",
+     "s": [
+      1,
+      2,
+      8
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Release window",
+     "x": "14:00 to 14:30 UTC; details and versions to be published with the releases. [1][6][9]",
+     "s": [
+      1,
+      6,
+      9
+     ]
+    },
+    {
+     "d": "2026-12-31",
+     "t": "PHP 8.2 end of security support",
+     "x": "This may be the last security release for 8.2. [8][12]",
+     "s": [
+      8,
+      12
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "On 16 December the PHP security team announced security releases for Thursday 17 December 2026 between 14:00 and 14:30 UTC. They will address vulnerabilities in all supported PHP versions, and the highest severity is Critical. [1][2]",
+      "The team says the Critical issues need either non-default configuration or uncommon setups, and that technical details and fixed version numbers will be published alongside the releases. [1][2] The notice is part of PHP's regular four-week cycle. [1][6]",
+      "It matters because this is the third consecutive month with a Critical PHP security release, and the two before it produced mass exploitation and a long list of remote code execution flaws. [7][11] PHP runs a very large share of the web, including hosting panels, content management systems and vendor products that bundle it (Argos view; Triskele also advises inventorying bundled copies). [7]",
+      "As of the pages Argos opened (the newest php.net copy was taken at 01:21 UTC on 17 December, before the window), no release announcement, CVE list, fixed version or advisory for this round was visible. [1][2][3][5] Everything below about the content of this release is therefore unknown; the story rests on the advance notice and the record of the previous two releases."
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "Root cause for this round is not published. [1][2] Argos therefore describes only the pattern of the previous two rounds.",
+      "October: PHP 8.5.12, 8.4.27, 8.3.36 and 8.2.35 fixed two Critical unauthenticated remote code execution flaws, CVE-2026-109618 and CVE-2026-109619. Per Techzine, one is an out-of-memory condition that leaves request data partly initialised and then treated as valid in cleanup, and the other is stale request data that survives a free and is reused by the next request on the same worker. [13] Affected server APIs included PHP-FPM, Apache mod_php, php-cgi, FrankenPHP and LiteSpeed. [13]",
+      "November: on 19 November PHP shipped 8.5.13, 8.4.28, 8.3.37, 8.2.36 and the new major release 8.6.0. Rescana counts 17 PHP advisories (plus one uriparser dependency issue), seven of them scored 9.2 by PHP on CVSS 4.0. [10] Dark Reading lists the seven as a session serializer mismatch (CVE-2026-115560), use-after-free bugs (CVE-2026-129182, -129496, -129481, -129474), PHP-FPM request smuggling (CVE-2026-129289) and a file-based session handler flaw (CVE-2026-126714). [11]",
+      "Network World, citing CSO Online, adds that a PHP 8.5 backtrace flaw became reachable because of a change made in 8.5.12, the October release. [12] That is the kind of follow-on bug that makes a December release plausible, but no source says what December contains (Argos view)."
+     ]
+    },
+    {
+     "h": "Affected versions and support status",
+     "p": [
+      "The December notice covers all supported branches: 8.2, 8.3, 8.4, 8.5 and 8.6. [1][8] The current releases before the update are 8.2.36, 8.3.37, 8.4.28, 8.5.13 and 8.6.0. [3][8]",
+      "PHP's own releases page lists 8.6.0, 8.5.13, 8.4.28, 8.3.37 and 8.2.36 all dated 19 November. [3] A maintainer tracker for the Docker images expects the new versions to be 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1; that is an expectation, not a published list. [9]",
+      "Security support for PHP 8.2 ends on 31 December 2026, so this may be its last release. [8][12] PHP 8.3 has security fixes only until 31 December 2027, 8.4 until 31 December 2028, 8.5 until 31 December 2029 and 8.6 until 31 December 2030. [8][10] PHP 8.1 and older no longer receive regular fixes from the project and stay exposed unless a distributor backports them. [8][10]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "The number of flaws, their components and their CVSS scores are not published for December. [1][2] Mitigations and exposure cannot be sized until the advisories appear.",
+      "For scale, the November round fixed 17 PHP advisories across the core engine, sessions, PHP-FPM and CGI, with branch coverage of 17 on 8.5, 14 on 8.4, 13 on 8.3 and 12 on 8.2. [10] The PHP security advisories page showed 11 advisories published on 19 November in the copy Argos opened (a stored copy from 29 November). [5]"
+     ]
+    },
+    {
+     "h": "Exploitation, kill chain and ATT&CK mapping",
+     "p": [
+      "No exploitation of the December flaws can be reported because they are not yet public. [1][8] Mysites.guru likewise notes that no exploitation is reported for this release. [8]",
+      "For the earlier rounds: Dark Reading says threat actors mass-exploited the October pair. [11] Rescana reports CISA added both October CVEs to the Known Exploited Vulnerabilities catalogue on 26 October. [10] Triskele says honeypots saw exploitation on the day of the October patches, public proof-of-concept code appeared within hours and CISA confirmed active exploitation by 27 October; this detail is single-source. [7]",
+      "For November, Rescana found no exploitation reported, no KEV listing and SSVC entries reading \"exploitation: none\" at the time of its check, while noting that PHP's own advisories describe demonstrated exploits for four of the Critical CVEs and that SSVC status is a point-in-time reading. [10] Triskele says CVE-2026-129289 was reproduced in a lab and has a high EPSS score; EPSS is a probability estimate, not evidence of exploitation, and this is single-source. [7]",
+      "Argos mapping only: unauthenticated code execution in a PHP runtime reachable from the internet maps to T1190 Exploit Public-Facing Application. Nothing in the sources describes a December attack chain."
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "No actor is named for any of the PHP flaws in the sources opened. [6][7][11] Argos makes no attribution."
+     ]
+    },
+    {
+     "h": "Timeline",
+     "p": [
+      "21 October: PHP 8.5.12, 8.4.27, 8.3.36 and 8.2.35 released with the two PHP2Shell fixes. [3][13] Sources give slightly different dates for this release (see Conflicting accounts). [4][10]",
+      "26 October: CISA lists the two October CVEs in KEV, per Rescana. [10]",
+      "18 and 19 November: PHP pre-announces, then releases, the November round and PHP 8.6.0. [3][10][11]",
+      "16 December: PHP posts the advance notice for 17 December. [1][2][8]",
+      "17 December, 14:00 to 14:30 UTC: release window. [1][6][9]",
+      "31 December: end of security support for PHP 8.2. [8][12]"
+     ]
+    },
+    {
+     "h": "Detection and hunting",
+     "p": [
+      "No indicators, detections or hunting guidance exist for December. [1][2] For the earlier rounds Rescana gives no indicators and advises alerting on PHP worker crashes until patched. [10]",
+      "Argos view: confirm what PHP version each internet-facing host actually runs, because distributions often backport fixes without changing the version string. [7][12]"
+     ]
+    },
+    {
+     "h": "Mitigation and what it does not cover",
+     "p": [
+      "PHP urges users to prepare to upgrade promptly once releases appear. [1] Triskele advises inventorying all PHP, including PHP-FPM, containers, base images and vendor products that bundle it, checking that the November baseline is already applied, scheduling changes for Friday 18 December or sooner for internet-facing systems, and tracking distribution and container-vendor advisories. [7]",
+      "For containers, Rescana advises rebuilding rather than restarting and pinning branch tags, because php:latest and php:8 now point to 8.6.0. [10] It also advises restarting workers rather than reloading them, and verifying the version with php -v from the web runtime. [10]",
+      "Interim mitigations from the November round, which may or may not help in December: disable session upload progress, disable FastCGI connection reuse, keep PHP-FPM off untrusted networks, and on PHP 8.5 set zend.exception_ignore_args or fatal_error_backtraces as described. [10] Rescana says a WAF rule is not an effective control for those flaws, and Techzine reports PHP saying the October mitigations do not make an installation secure. [10][13] Updating to a fixed release is the only complete mitigation per the advice relayed in these sources. [10][13]",
+      "Patching does not help hosts on PHP 8.1 or older without a distributor backport, and does not cover bundled copies of PHP inside appliances until the vendor ships an update. [8][10]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "For financial-services and critical-infrastructure readers, the exposure is in customer portals, internal tools, payment front ends and hosting platforms built on PHP, and in suppliers who bundle it (Argos view). Triskele's advice to treat internet-facing PHP as first priority is the practical starting point. [7]",
+      "No regulator statement about this release was found in the sources opened. Firms with patch-deadline obligations may want to log the 17 December release and their time-to-patch from the start (Argos view)."
+     ]
+    },
+    {
+     "h": "Conflicting accounts",
+     "p": [
+      "Release date of the October round: php.net's releases page lists 21 October, the changelog copy opened shows 22 October for 8.5.12, Techzine is dated 21 October, and Rescana's timeline gives 20 October (in US Eastern time). [3][4][10][13] The differences look like time-zone effects but the sources do not say so.",
+      "Severity framing: PHP says the Critical issues need non-default configuration or uncommon setups, while Triskele warns this should not be read as low risk, and Dark Reading and Network World describe the November round as serious but not on the scale of the October emergency. [1][7][11][12]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "Everything about the content: how many flaws, which components, CVE identifiers, CVSS scores, affected version ranges, whether any are exploitable by default, and whether proof-of-concept code exists. [1][2]",
+      "What would change the assessment: details showing unauthenticated remote code execution under common configurations, a public proof of concept, or a KEV listing would support Critical; flaws confined to rarely used extensions would lower it."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Severity High, status Developing. Argos view: PHP itself rates the top issues Critical, the last two rounds led to real exploitation or detailed public exploit material, and PHP is widely internet-facing; against that, the release content is unpublished and PHP says the Critical items need unusual setups. Confidence: high that a Critical-rated security release was announced for 17 December (primary notice, repeated by several publishers [1][2][6][8]); low on impact, since nothing about the flaws is public.",
+      "Outlook for 7 to 30 days: expect the advisories and new versions on 17 December, distribution backports over following days, and public proof-of-concept code within days to weeks if the Critical issues are reachable (Triskele expects scanning within hours to days; single-source [7]). Argos would raise severity to Critical on any exploitation report or KEV addition, and the 8.2 end of support on 31 December adds a deadline for anyone still on that branch. [8]"
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Inventory every PHP runtime (PHP-FPM, mod_php, containers, base images, vendor products that bundle PHP) and confirm the November baseline is installed",
+     "owner": "Platform and vulnerability management leads",
+     "when": "within 24 h",
+     "invest": "medium",
+     "risk": "Unpatched known Critical flaws plus new ones",
+     "metric": "Inventory complete, hosts below 8.2.36/8.3.37/8.4.28/8.5.13 listed",
+     "src": [
+      7,
+      10
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Prepare staged patching for internet-facing PHP and apply the 17 December releases as soon as advisories are readable; restart workers and rebuild containers",
+     "owner": "Platform engineering",
+     "when": "17 to 18 December",
+     "invest": "medium",
+     "risk": "Exploitation of new Critical flaws after public disclosure",
+     "metric": "php -v from the web runtime shows the fixed version",
+     "src": [
+      1,
+      7,
+      10
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Check distribution and vendor advisories for backported fixes where the version string does not change",
+     "owner": "Vulnerability management lead",
+     "when": "within 72 h",
+     "invest": "low",
+     "risk": "False assurance from version numbers",
+     "metric": "Package changelogs reviewed",
+     "src": [
+      7,
+      12
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Plan migration off PHP 8.2 before 31 December 2026",
+     "owner": "Application owners",
+     "when": "before 31 Dec",
+     "invest": "high",
+     "risk": "No security fixes after end of support",
+     "metric": "No 8.2 hosts on the internet edge",
+     "src": [
+      8,
+      12
+     ]
+    }
+   ],
+   "assets": "Internet-facing PHP applications and hosting platforms, PHP-FPM and web server front ends, container base images, content management systems and vendor products that bundle PHP.",
+   "gaps": [
+    "Checked 17 Dec 14:05 UTC: release announcement, CVE list, fixed versions and advisories not yet visible in the pages opened; the php.net copies were stored copies and may lag. [1][2][3][5]",
+    "No information on exploitability, proof of concept, KEV status or EPSS for the December flaws. [1][2]",
+    "The GitHub advisories page copy opened was from 29 November. [5]"
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Upcoming Critical PHP Security Release (php.net front page)",
+     "pub": "PHP security team (php.net)",
+     "date": "16 Dec 2026",
+     "url": "https://www.php.net/index.php",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 2,
+     "title": "PHP News Archive 2026",
+     "pub": "PHP project (php.net)",
+     "date": "16 Dec 2026",
+     "url": "https://www.php.net/archive/2026.php",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 3,
+     "title": "PHP Releases",
+     "pub": "PHP project (php.net)",
+     "date": "16 Dec 2026",
+     "url": "https://www.php.net/releases/",
+     "type": "Vendor release list"
+    },
+    {
+     "n": 4,
+     "title": "PHP 8 ChangeLog",
+     "pub": "PHP project (php.net)",
+     "date": "19 Nov 2026",
+     "url": "https://www.php.net/ChangeLog-8.php",
+     "type": "Vendor changelog"
+    },
+    {
+     "n": 5,
+     "title": "php/php-src security advisories",
+     "pub": "GitHub (PHP project)",
+     "date": "19 Nov 2026",
+     "url": "https://github.com/php/php-src/security/advisories",
+     "type": "Vendor advisory list"
+    },
+    {
+     "n": 6,
+     "title": "To Me, My PHP Admins! Get Ready for a Critical Security Release Coming December 17",
+     "pub": "The Hacker News",
+     "date": "17 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/to-me-my-php-admins-get-ready-for.html",
+     "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "Early Warning: Upcoming Critical PHP Security Release (overnight 17-18 December 2026)",
+     "pub": "Triskele Labs",
+     "date": "17 Dec 2026",
+     "url": "https://www.triskelelabs.com/resources/early-warning-upcoming-critical-php-security-release-overnight-17-18-december-2026",
+     "type": "Vendor analysis"
+    },
+    {
+     "n": 8,
+     "title": "What PHP's 17 December 2026 Security Release Means for Your Joomla and WordPress Sites",
+     "pub": "mySites.guru",
+     "date": "16 Dec 2026",
+     "url": "https://mysites.guru/blog/php-17-december-2026-security-releases-joomla-wordpress/",
+     "type": "Vendor analysis"
+    },
+    {
+     "n": 9,
+     "title": "PHP security releases on 17 December 2026: rebuild all PHP images (issue 686)",
+     "pub": "GitHub (webdevops/Dockerfile)",
+     "date": "17 Dec 2026",
+     "url": "https://github.com/webdevops/Dockerfile/issues/686",
+     "type": "Maintainer tracker"
+    },
+    {
+     "n": 10,
+     "title": "PHP security releases 8.5.13, 8.4.28, 8.3.37, 8.2.36 and PHP 8.6.0: patch now",
+     "pub": "Rescana",
+     "date": "19 Nov 2026",
+     "url": "https://www.rescana.com/post/php-security-releases-8-5-13-8-4-28-8-3-37-8-2-36-and-php-8-6-0-patch-now",
+     "type": "Vendor analysis"
+    },
+    {
+     "n": 11,
+     "title": "Critical PHP Flaws Allow Code Execution, But Don't Panic 'PHP2Shell'-Style",
+     "pub": "Dark Reading",
+     "date": "19 Nov 2026",
+     "url": "https://www.darkreading.com/application-security/critical-php-flaws-code-execution-panic-php2shell",
+     "type": "News"
+    },
+    {
+     "n": 12,
+     "title": "PHP2Shell aftershock: 18 more PHP flaws put enterprise web admins on alert",
+     "pub": "Network World (from CSO Online)",
+     "date": "20 Nov 2026",
+     "url": "https://www.networkworld.com/article/4251718/php2shell-aftershock-18-more-php-flaws-put-enterprise-web-admins-on-alert-2.html",
+     "type": "News"
+    },
+    {
+     "n": 13,
+     "title": "PHP patches critical vulnerabilities: immediate update required",
+     "pub": "Techzine",
+     "date": "21 Oct 2026",
+     "url": "https://www.techzine.eu/news/security/145170/php-patches-critical-vulnerabilities-immediate-update-required/",
+     "type": "News"
+    }
+   ],
+   "related": [
+    "time-to-exploit-2026",
+    "poc-to-kev-window-2026-12",
+    "kev-patch-clock-2026-12"
+   ]
+  },
+  {
    "id": "abbott-cancer-diagnostics-breach-2026-12",
    "title": "Abbott Cancer Diagnostics: vishing breach of the former Exact Sciences, notifications start and trackers count about 14.5 million",
    "status": "Developing",
@@ -2740,13 +3899,13 @@
    "severity": "Medium",
    "topic": "Data breach",
    "started": "2026-12-10",
-   "updated": "2026-12-15",
+   "updated": "2026-12-17",
    "takeaways": [
-    "Yotpo, which runs product reviews and loyalty programmes for online retailers, told merchants on 10 December that a third party claimed access to its data, and confirmed on 13 December that data had been downloaded from an internal system. [1][2][6]",
-    "Retailers that have warned customers or been named as affected include Barnes & Noble, Paper Source, Brown Thomas, Arnotts, Lumene and Filter by Molly-Mae. [2][4][5]",
-    "Exposed fields differ by retailer: names and email addresses in the notices opened, phone numbers for some, and order details at some merchants. Payment card data and passwords are reported not included. [1][3][5]",
-    "Yotpo's external experts said on 14 December that the access was contained. No count of merchants or shoppers, no entry route and no actor have been published. [2][4][5]",
-    "Argos view: the near-term threat is phishing that cites a real merchant and, in some cases, a real order, during the peak of holiday delivery traffic. [1][5]"
+    "Yotpo, which runs product reviews and loyalty programmes for online retailers, told merchants on 10 December that a third party claimed access to its data. Its own notice, posted 11 December and updated 14 December, says an investigation found a third party accessed an internal data system and downloaded data. [1][2][6][9]",
+    "The list of affected retailers has grown from the US, Ireland, the UK and Finland to Australia, New Zealand and France, including Barnes & Noble, Paper Source, Brown Thomas, Arnotts, Lumene, KMD Brands (Rip Curl, Kathmandu), David Jones and TASSIMO. [2][4][5][10][11][13]",
+    "Exposed fields differ by retailer: Yotpo's notice lists names, email addresses, phone numbers, postal addresses and order and product details, depending on the merchant. Retailers say payment cards and passwords were not included. [1][5][9][13]",
+    "Yotpo says external experts confirmed on 14 December that the access was contained, and that it sent each affected merchant a report on 12 December. No count of merchants or shoppers, no entry route and no actor have been published. [9][14]",
+    "Argos view: the near-term threat is phishing that cites a real merchant and, in some cases, a real order, during the peak of holiday delivery traffic. [1][5][13]"
    ],
    "frameworks": [
     {
@@ -2815,6 +3974,57 @@
      "s": [
       5
      ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Yotpo posts its notice",
+     "x": "Yotpo's Notice of Security Incident is dated 11 December; it was updated on 14 December. [9][14]",
+     "s": [
+      9,
+      14
+     ]
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Merchant reports sent",
+     "x": "Yotpo says each affected merchant received a report with a summary of its data and a list of affected shoppers. [9][14]",
+     "s": [
+      9,
+      14
+     ]
+    },
+    {
+     "d": "2026-12-13",
+     "t": "KMD Brands told",
+     "x": "KMD Brands (Rip Curl, Kathmandu) says it was told on Sunday 13 December, according to The Aussie Corporate. [13]",
+     "s": [
+      13
+     ]
+    },
+    {
+     "d": "2026-12-15",
+     "t": "Irish and Australian notices",
+     "x": "Brown Thomas Arnotts emailed customers and told the Data Protection Office, per The Irish Times; Australian brands including David Jones and LSKD began disclosing. [11][12]",
+     "s": [
+      11,
+      12
+     ]
+    },
+    {
+     "d": "2026-12-16",
+     "t": "Shopify listing still unavailable",
+     "x": "Netalico reports the Yotpo Product Reviews app was still unavailable on the Shopify App Store on 16 December while Loyalty Rewards remained listed. [6]",
+     "s": [
+      6
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "French brand notices; deepening review",
+     "x": "TASSIMO (JDE Peet's) published a notice saying Yotpo told it of access and download of data; FrenchBreaches also lists L'OR Espresso and Coucou Suzette. Argos reopened primary and merchant sources. [10]",
+     "s": [
+      10
+     ]
     }
    ],
    "sections": [
@@ -2831,14 +4041,16 @@
      "p": [
       "No root cause has been published. Yotpo's statements, as relayed by merchants and trade press, describe unauthorised access to certain internal data systems and a download of data. [2][5] They do not name a vulnerability, a compromised credential, an employee account or a product component. [4][6]",
       "Yotpo said it engaged external specialists, including the incident response firm Code Blue, added security measures and kept its platform operational. [5] Lumene says Yotpo closed the third party's access. [1]",
-      "The delisting of Yotpo's Product Reviews app from the Shopify App Store on 11 December is a related observation with an unknown cause. Netalico, an agency serving Shopify merchants, noted that neither Yotpo nor Shopify had explained it and that the Loyalty and Rewards app remained listed. [6] Argos does not treat the delisting as evidence about the intrusion route."
+      "The delisting of Yotpo's Product Reviews app from the Shopify App Store on 11 December is a related observation with an unknown cause. Netalico, an agency serving Shopify merchants, noted that neither Yotpo nor Shopify had explained it and that the Loyalty and Rewards app remained listed. [6] Argos does not treat the delisting as evidence about the intrusion route.",
+      "Yotpo's own notice adds that it disabled the affected access, rotated the relevant credentials and API keys, added security measures across its systems, and that its platform stays available. It recommends all customers rotate their Yotpo API secret and Loyalty API key wherever used. [9] It does not say how the third party got in or when access began. [14]"
      ]
     },
     {
      "h": "Scope and scale",
      "p": [
       "Neither Yotpo nor the opened reporting gives a number of affected merchants or individuals. [2][4][8] Retailers named so far span the United States, Ireland, the United Kingdom and Finland: Barnes & Noble and Paper Source; Brown Thomas and Arnotts; Filter by Molly-Mae; and in Finland Lumene, Suomalainen Kirjakauppa, Ruohonjuuri and Novita. [2][5]",
-      "The fields vary. Barnes & Noble lists first and last names, email addresses, phone numbers in some cases and order-related details, and says payment-card data and core account information were not compromised. [2][4] Brown Thomas Arnotts lists names, email addresses, order numbers and product descriptions, and says no payment card details, loyalty information or passwords were accessed. [5] Lumene lists names, email addresses and, for some customers, phone numbers, and relays Yotpo's statement that payment card details, passwords and purchase history were not included. [1]"
+      "The fields vary. Barnes & Noble lists first and last names, email addresses, phone numbers in some cases and order-related details, and says payment-card data and core account information were not compromised. [2][4] Brown Thomas Arnotts lists names, email addresses, order numbers and product descriptions, and says no payment card details, loyalty information or passwords were accessed. [5] Lumene lists names, email addresses and, for some customers, phone numbers, and relays Yotpo's statement that payment card details, passwords and purchase history were not included. [1]",
+      "Yotpo's notice lists, depending on the merchant, shopper names, email addresses, phone numbers, postal addresses and order and product details, and gives no counts of stores or shoppers. [9] SmartCompany lists 16 Australian brands on a non-exhaustive list, five more named by customers on social media, a retailer with historic data, and notes Yotpo has over 35,000 retail users worldwide; that last figure describes Yotpo's customer base, not the number affected. [11]"
      ]
     },
     {
@@ -2871,11 +4083,30 @@
      ]
     },
     {
+     "h": "Primary notice and downstream notices, checked 17 December",
+     "p": [
+      "Yotpo's notice says it told customers on 10 December that it had become aware of third-party claims, and that its investigation, supported by external experts including Code Blue, determined that a third party obtained unauthorised access to an internal data system and downloaded data from it. [9] On 14 December it added that its external experts confirmed the access was contained. [9] The notice names no merchants and no counts. [9][13]",
+      "Australia and New Zealand: SmartCompany reports David Jones saying names, email addresses and product purchases were exposed, and lists brands including Alpha-H, Antler, Decjuba, Kikki.K, KMD Brands, LSKD, Purebaby, Quad Lock, Sportscraft and Volcom. [11] The Aussie Corporate reports that KMD Brands told customers a third party may have taken a copy of full name, phone, email, postal address and order details, that passwords and payment details were not involved, and that KMD had not made an ASX announcement as of 16 December. [13] Neither opened page confirms any notification to the Office of the Australian Information Commissioner. [11][13]",
+      "Ireland and Finland: The Irish Times reports that Brown Thomas Arnotts said it had informed the Data Protection Office and suspended its use of Yotpo; Cork Safety Alerts says it notified the Data Protection Commission. [5][12] SMTPedia reports that Lumene and Suomalainen Kirjakauppa both notified the Finnish Data Protection Ombudsman. [1][17]",
+      "France: TASSIMO, owned by JDE Peet's, says Yotpo told it that an unauthorised third party accessed a Yotpo system and downloaded data including some TASSIMO customers' data. FrenchBreaches reports the data as names, email addresses and IP addresses, with other contact and order details mentioned by the provider but not confirmed by TASSIMO, and says TASSIMO's own store was not compromised. [10] The same page lists L'OR Espresso and Coucou Suzette as Yotpo-linked notices dated 17 December and cites Oh My Cream as an earlier one; these come from a single aggregator and Argos has not opened the brands' own notices (single-source). [10]",
+      "Argos view: the pattern is the same at every brand. Each learns its scope from the supplier, each says its own shop was not breached, and each warns of order-themed phishing; regulators have so far been told by individual merchants, not by Yotpo in any opened source."
+     ]
+    },
+    {
+     "h": "Shopify listing and key rotation",
+     "p": [
+      "Netalico, updating on 16 December, says the Product Reviews app was still unavailable on the Shopify App Store, existing installs keep working, new installs are blocked, and neither Yotpo nor Shopify has said whether the removal is connected. [6] Shopifreaks notes Shopify has published no timeline or criteria for relisting apps after security incidents. [7]",
+      "SecNews.gr reports that the old Reviews secret key keeps working for 30 more days unless revoked; Yotpo's own notice page, as opened, does not mention a 30-day period, so that detail is single-source. [9][16] Merchants that rotate only the new key while the old one stays valid keep an exposure window open (Argos view)."
+     ]
+    },
+    {
      "h": "Conflicting accounts and what is not known",
      "p": [
-      "The clearest difference is order data. Barnes & Noble and Brown Thomas Arnotts say order-related information was involved, while Lumene relays Yotpo's statement that purchase history was not included for its customers. [1][4][5] These can both be true if merchants shared different fields, but they mean no single description of the breach should be applied to all retailers.",
+      "The clearest difference is order data. Barnes & Noble and Brown Thomas Arnotts say order-related information was involved, and Yotpo's own notice lists order and product details depending on the merchant, while Lumene relays Yotpo's statement that purchase history was not included for its customers. [1][4][5][9] These can both be true if merchants shared different fields, but they mean no single description of the breach should be applied to all retailers.",
       "A second open point is Barnes & Noble Press. SC World reports that the company disabled the Press website to prevent further unauthorised access, while WindowsForum notes that the Press outage banner dates from at least 8 December and that a connection to the Yotpo breach is not confirmed. [3][8]",
-      "Also unknown: merchant and shopper counts, the intrusion dates, the actor, any ransom demand, and whether the data has been published. TechRadar reported that it had not seen the data on the dark web. [4]"
+      "Also unknown: merchant and shopper counts, the intrusion dates, the actor, any ransom demand, and whether the data has been published. TechRadar reported that it had not seen the data on the dark web. [4]",
+      "Timing of the confirmation also differs. Lumene says Yotpo confirmed on 13 December that data was downloaded, while Yotpo's notice is dated 11 December and was updated on 14 December and the opened copy does not show when the wording about downloaded data was added. [1][9] Argos cannot tell which date is correct. Brown Thomas Arnotts says Yotpo told it on Saturday 12 December and KMD Brands says it was told on Sunday 13 December, so Yotpo's merchant notifications were spread over several days. [12][13]",
+      "Regulator wording differs too: The Irish Times quotes the retailer as informing the Data Protection Office, while Cork Safety Alerts says the Data Protection Commission was notified. [5][12] Neither gives a reference number. TechRadar reported on 15 December that the data had not appeared on the dark web and that no group had claimed it; Argos has not found a later claim in the sources opened. [4][15]"
      ]
     },
     {
@@ -2889,7 +4120,7 @@
    "actions": [
     {
      "priority": "P1",
-     "a": "Determine whether the organisation or its brands use Yotpo, rotate Yotpo-linked API keys and review integration logs",
+     "a": "Determine whether the organisation or its brands use Yotpo, rotate the Yotpo API secret and Loyalty API key (and revoke the old secret) and review integration logs",
      "owner": "E-commerce security owner",
      "when": "within 24 h",
      "invest": "4-16 hours",
@@ -2897,7 +4128,8 @@
      "metric": "All keys rotated and logs reviewed",
      "src": [
       1,
-      6
+      6,
+      9
      ]
     },
     {
@@ -2929,9 +4161,11 @@
    ],
    "assets": "Online retailers and any organisation sharing customer or order data with review, ratings or loyalty platforms.",
    "gaps": [
-    "No count of affected merchants or shoppers.",
-    "Entry route and intrusion dates unpublished.",
-    "Yotpo's own statement page was not opened; its wording is taken from merchant notices and reporting."
+    "No count of affected merchants or shoppers; Yotpo's notice gives none. [9]",
+    "Entry route, intrusion start date and actor unpublished; no extortion demand or leak claim in sources opened. [9][14][15]",
+    "Primary notices from L'OR Espresso, Coucou Suzette and Oh My Cream were not opened, and FrenchBreaches is the only source for them. [10]",
+    "Regulator filings (OAIC, ICO, CNIL, Irish DPC) were not opened; only merchants' statements that they notified regulators. [1][12][17]",
+    "Checked 17 Dec: Yotpo's notice, merchant notices and press accounts disagree on whether purchase history was included and on the date of confirmation. [1][9]"
    ],
    "iocs": [],
    "detections": [],
@@ -2981,7 +4215,7 @@
      "n": 6,
      "title": "Yotpo security incident, December 2026",
      "pub": "Netalico",
-     "date": "11 Dec 2026",
+     "date": "Updated 16 Dec 2026",
      "url": "https://netalico.com/blogs/netalico-digest/yotpo-security-incident-december-2026",
      "type": "Trade analysis"
     },
@@ -3000,8 +4234,83 @@
      "date": "15 Dec 2026",
      "url": "https://windowsforum.com/news/yotpo-breach-exposes-barnes-noble-and-paper-source-customer-data-raising-phishing-risks.456980/",
      "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "Notice of Security Incident",
+     "pub": "Yotpo",
+     "date": "11 Dec 2026 (updated 14 Dec 2026)",
+     "url": "https://www.yotpo.com/blog/notice-of-security-incident.md",
+     "type": "Company notice (primary)"
+    },
+    {
+     "n": 10,
+     "title": "Data breach at TASSIMO after Yotpo hack",
+     "pub": "FrenchBreaches",
+     "date": "17 Dec 2026",
+     "url": "https://frenchbreaches.com/en/alertes/tassimo-cyberattack-data-leak-yotpo-mxrdycsij6hbuxs3l9d",
+     "type": "News (relays company notice)"
+    },
+    {
+     "n": 11,
+     "title": "Yotpo data breach expands as David Jones, LSKD, Quad Lock and more reveal leaks",
+     "pub": "SmartCompany",
+     "date": "15 Dec 2026 (updated 17 Dec 2026)",
+     "url": "https://www.smartcompany.com.au/information-technology/yotpo-breach-exposes-customer-data-for-rip-curl-purebaby-antler-and-more/",
+     "type": "News"
+    },
+    {
+     "n": 12,
+     "title": "Brown Thomas and Arnotts customer details potentially stolen in data breach",
+     "pub": "The Irish Times",
+     "date": "15 Dec 2026",
+     "url": "https://irishtimes.com/ireland/2026/12/15/brown-thomas-and-arnotts-customer-details-potentially-stolen-in-data-breach/",
+     "type": "News"
+    },
+    {
+     "n": 13,
+     "title": "Kathmandu and Rip Curl data breach at Yotpo may have involved customers' names, addresses and order details",
+     "pub": "The Aussie Corporate",
+     "date": "16 Dec 2026",
+     "url": "https://theaussiecorporate.com/blogs/pickandscrollnews/kathmandu-rip-curl-data-breach-yotpo-kmd-brands-customers",
+     "type": "News"
+    },
+    {
+     "n": 14,
+     "title": "Yotpo Security Incident Exposed Shopper Names, Emails and Order Details at Some Online Stores",
+     "pub": "OpenClassActions",
+     "date": "15 Dec 2026",
+     "url": "https://openclassactions.com/news/data-breaches/yotpo-security-incident-2026.php",
+     "type": "News (relays company notice)"
+    },
+    {
+     "n": 15,
+     "title": "Yotpo Data Breach Exposes Customer Information Across U.S. and European Retailers",
+     "pub": "OODAloop",
+     "date": "15 Dec 2026",
+     "url": "https://oodaloop.com/briefs/cyber/yotpo-data-breach-exposes-customer-information-across-u-s-and-european-retailers/",
+     "type": "News brief"
+    },
+    {
+     "n": 16,
+     "title": "Yotpo: Data Breach at Barnes & Noble and Lumene, what to do",
+     "pub": "SecNews.gr",
+     "date": "15 Dec 2026",
+     "url": "https://www.secnews.gr/en/759020/yotpo-paraviasi-dedomenon-barnes-noble/",
+     "type": "News"
+    },
+    {
+     "n": 17,
+     "title": "Yotpo breach: Barnes & Noble, Paper Source shopper emails",
+     "pub": "SMTPedia",
+     "date": "15 Dec 2026",
+     "url": "https://smtpedia.com/yotpo-breach-barnes-noble-paper-source-shopper-emails/",
+     "type": "News"
     }
-   ]
+   ],
+   "related": {
+    "q": "Yotpo"
+   }
   },
   {
    "id": "kryptos-logic-intellexa-zero-day-supply-2026-12",
@@ -27753,13 +29062,13 @@
    "severity": "High",
    "topic": "Enterprise software",
    "started": "2026-12-10",
-   "updated": "2026-12-15",
+   "updated": "2026-12-17",
    "takeaways": [
-    "The pgAdmin team released 9.20 on 10 December with fixes for 14 vulnerabilities, CVE-2026-145782 to CVE-2026-145795. [1]",
-    "In Kerberos deployments an Authorization header that was not a Kerberos ticket was accepted as a successful login (rated 9.1). [1][3]",
-    "Several routes and live handlers did not enforce the second factor, so a password alone reached saved database connections. [1][3]",
+    "The pgAdmin team released 9.20 on 10 December with fixes for 14 vulnerabilities, CVE-2026-145782 to CVE-2026-145795, and published all 14 advisories on its security page the same day. [1][7][8]",
+    "The one Critical flaw, CVE-2026-145783, let a login with no Kerberos ticket succeed when the Authorization header used a scheme other than Negotiate. The project page scores it 9.1 and says it is unauthenticated but needs server mode, Kerberos enabled and a known username; two news sites quote 9.3. [3][7][9][10]",
+    "Several routes and live handlers did not enforce the second factor, so a password alone reached saved database connections, and a password-only session could change a user's second-factor methods. [1][3][7]",
     "Thirteen of the 14 affect only server mode; the Import/Export command injection also affects desktop installs. [3]",
-    "No exploitation has been reported. [5]"
+    "No exploitation or public exploit code has been reported in the sources opened, but the advisory page lists at least 31 pgAdmin CVEs for 2026 across releases 9.12 to 9.20, several of them completing earlier incomplete fixes. [7][9][10] Argos view: treat pgAdmin server mode as a high-value, frequently patched target."
    ],
    "frameworks": [
     {
@@ -27772,7 +29081,13 @@
      "name": "MITRE ATT&CK",
      "id": "T1556.006",
      "label": "Modify Authentication Process: Multi-Factor Authentication",
-     "note": "Argos mapping of the second-factor method change flaw."
+     "note": "Argos mapping of the second-factor method change flaw (CVE-2026-145793). [7]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1110",
+     "label": "Brute Force",
+     "note": "Argos mapping of the missing limit on failed second-factor code attempts (CVE-2026-145792), which the advisory page calls an online guessing attack needing many requests. [7]"
     },
     {
      "name": "MITRE ATT&CK",
@@ -27784,16 +29099,26 @@
      "name": "MITRE ATT&CK",
      "id": "T1552.001",
      "label": "Credentials In Files",
-     "note": "Argos mapping of the shared-server secret exposure."
+     "note": "Argos mapping of the shared-server secret exposure (CVE-2026-145794). [7]"
     }
    ],
    "timeline": [
     {
+     "d": "2026-05-11",
+     "t": "Earlier batch: pgAdmin 9.15",
+     "x": "Release 9.15 fixed eight CVEs, including an Import/Export command injection, unsafe session deserialisation and cross-user access flaws in server mode. [11]",
+     "s": [
+      11
+     ]
+    },
+    {
      "d": "2026-12-10",
      "t": "Release",
-     "x": "pgAdmin 4 version 9.20 was announced with 14 security fixes. [1]",
+     "x": "pgAdmin 4 version 9.20 was announced with 14 security fixes among 129 changes; the project's advisory page lists all 14 advisories as published on the same day. [1][7][8]",
      "s": [
-      1
+      1,
+      7,
+      8
      ]
     },
     {
@@ -27813,11 +29138,27 @@
      ]
     },
     {
+     "d": "2026-12-11",
+     "t": "Trade coverage and CVSS 4.0 scores",
+     "x": "SecurityOnline published a table of eight scored flaws labelled CVSS 4.0 (9.3 for the Kerberos bypass) and marked all as not exploited. [10]",
+     "s": [
+      10
+     ]
+    },
+    {
      "d": "2026-12-15",
      "t": "Gap review",
      "x": "Argos rechecked the open gaps in this story against newly opened sources. [3]",
      "s": [
       3
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Advisory page re-read",
+     "x": "The project's security page showed a last-updated date of 17 December 2026; its 14 entries give CVSS scores, affected ranges and preconditions, and credit no reporters. [7]",
+     "s": [
+      7
      ]
     }
    ],
@@ -27826,7 +29167,8 @@
      "h": "What happened and why it matters",
      "p": [
       "pgAdmin is the widely used web and desktop administration tool for PostgreSQL databases, and version 9.20 closes 14 security flaws in it alongside many ordinary bug fixes. [1][4] A pgAdmin server holds saved connections to databases, so a login bypass or a second-factor gap is a route to the data behind it and not only to the tool. [3]",
-      "The flaws fall into four groups: authentication and multi-factor gaps, command execution, weak separation between users' files and secrets, and authorisation or availability problems. [1][4] Canada's cyber centre published a notice telling administrators to apply the update. [2]"
+      "The flaws fall into four groups: authentication and multi-factor gaps, command execution, weak separation between users' files and secrets, and authorisation or availability problems. [1][4] Canada's cyber centre published a notice telling administrators to apply the update. [2]",
+      "Who found it is only partly documented: the project's advisory page credits no reporters, while one news site names Joseph Harrison of The Hunter's Ledger as the finder of the Kerberos flaw. [7][9] That attribution is single-source."
      ]
     },
     {
@@ -27834,7 +29176,9 @@
      "p": [
       "The Kerberos bypass (CVE-2026-145783) arose because the check on the Authorization header treated a scheme other than Negotiate as a successful login, with no ticket involved. [1] A request with no password and a Basic or Bearer header logged in the account named in the email field; before 9.19 any username worked, and from 9.19 only accounts created through Kerberos were exposed. [3] The affected range is 4.30 up to 9.20, and it needs Kerberos in the configured authentication sources. [3][5]",
       "The second-factor gap (CVE-2026-145785) is a leftover from the 2024 fix for CVE-2024-4215: the check was missing on the object browser, user management and master password routes and on the PSQL, ERD and Schema Diff Socket.IO handlers. [1][3] With only a password, an attacker could use saved server connections, and with an administrator password could create another administrator. [3]",
-      "Related multi-factor flaws allowed unlimited code guesses (CVE-2026-145792), let a password-only session remove or add factors (CVE-2026-145793) and left an open redirect on the MFA pages (CVE-2026-145788). [1][3]"
+      "Related multi-factor flaws allowed unlimited code guesses (CVE-2026-145792), let a password-only session remove or add factors (CVE-2026-145793) and left an open redirect on the MFA pages (CVE-2026-145788). [1][3]",
+      "The Kerberos advisory describes the flaw as unauthenticated, limited to server mode with Kerberos listed as an authentication source, and dependent on knowing the target username; it lists the affected range as 4.30 to before 9.20 and says that from 9.19 only accounts created through Kerberos can be taken over. [7]",
+      "Two behaviour changes in 9.20 narrow related exposure: database passwords kept for OAuth2 and Kerberos sessions are now encrypted with a random key created at each login, and copied text, including passwords, is no longer kept in the browser's localStorage. [8]"
      ]
     },
     {
@@ -27852,34 +29196,58 @@
      ]
     },
     {
+     "h": "All 14 advisories: severity and preconditions",
+     "p": [
+      "The project's advisory page rates one flaw Critical and five High. [7] CVE-2026-145783 (Critical, 9.1) is the Kerberos bypass. [7] The High ones are CVE-2026-145791 (8.8), command execution on a plain-format restore, which needs a user allowed to restore in server mode and depends on the psql binary used; CVE-2026-145785 (8.8), the second factor not enforced on Socket.IO handlers and many HTTP routes, which needs the user's password and MFA enabled in server mode; CVE-2026-145793 (8.1), second-factor methods changeable with only the first factor, which lets an attacker leave a backdoor method registered; CVE-2026-145782 (7.5), a username of '.' or '..' that gives a storage directory outside the storage root, which needs an LDAP, web-server or OAuth2 account with that name and automatic account creation, the default; and CVE-2026-145795 (7.1), the Import/Export command injection. [7]",
+      "Seven are Medium: CVE-2026-145792 (6.8, no limit on failed second-factor attempts), CVE-2026-145789 (6.5, SQL autocomplete with unterminated dollar quotes can stall the server), CVE-2026-145786 (6.4, one user's storage directory moved into another user's account), CVE-2026-145784 (5.4, Query Tool permission not enforced on routes that run SQL, though SQL still runs under the user's own database role), CVE-2026-145790 (5.3, a shared server's password command run through another user's SSH tunnel), CVE-2026-145794 (4.3, a shared-server user reading the owner's connection secrets) and CVE-2026-145788 (4.3, open redirect on the second-factor pages, an incomplete fix of CVE-2026-12049). [7] One is Low: CVE-2026-145787 (3.1, an LLM API key file read from another user's storage). [7]",
+      "Counts differ between sources. The advisory page gives 1 Critical, 5 High, 7 Medium and 1 Low, while Daily Security Review reports 1 Critical, 7 High, 5 Medium and 1 Low. [7][9] Argos reading: the second count uses the higher CVSS 4.0 style scores, under which the missing attempt limit (7.6) and the autocomplete stall (7.1) rise into High; that is an inference, not stated by either source. [9][10]"
+     ]
+    },
+    {
      "h": "Scope and scale",
      "p": [
       "The affected ranges differ by flaw: for example 6.3 to before 9.20 for the second-factor gap, 9.11 to before 9.20 for the restore flaw, and 9.4 to before 9.20 for the import/export injection. [5] Treat every release before 9.20 as affected. [2] None of the sources gives a number of exposed pgAdmin servers."
      ]
     },
     {
+     "h": "A repeat pattern: earlier 2026 advisories",
+     "p": [
+      "The advisory page lists at least 17 earlier 2026 advisories, fixed in 9.12 (one), 9.15 (eight), 9.16 (seven) and 9.17 (one). [7] The 9.15 announcement of 11 May independently lists the eight 9.15 CVEs. [11]",
+      "Four earlier flaws carry Critical scores on the page: CVE-2026-7813 (9.9, authorisation flaws across shared servers in server mode), CVE-2026-12048 (9.3, stored cross-site scripting), CVE-2026-12046 (9.0, unauthenticated pickle deserialisation on two SQL Editor routes) and CVE-2026-12045 (9.0, an AI Assistant read-only transaction bypass). [7] For the deserialisation flaw the page says code execution needs more than the defect itself: the attacker must hold pgAdmin's secret key and have write access to its sessions directory. [7]",
+      "Several fixes revisit earlier ones. CVE-2026-17346 (9.17) is described as an incomplete fix of CVE-2026-12044, and CVE-2026-145788 as an incomplete fix of CVE-2026-12049. [7] Import/Export command injection appears in both batches: CVE-2026-7816 in 9.15 and CVE-2026-145795 in 9.20. [7][11]",
+      "Argos view: repeated fixes in the same areas (shared-server isolation, restore, import/export, second factor) suggest those designs have not yet had a root-cause fix, so further advisories in the next releases are plausible. This is judgement, not a claim from the sources."
+     ]
+    },
+    {
      "h": "Attack chain and ATT&CK mapping",
      "p": [
-      "A plausible chain, built by Argos from the published flaws and not observed in any incident: find a reachable server-mode instance; log in through the Kerberos bypass or with a stolen password that skips the second factor; use saved database connections; then, where the preconditions hold, run commands on the pgAdmin host through restore or import/export. The individual steps are described in the sources. [1][3] The ATT&CK identifiers are Argos's mapping."
+      "A plausible chain, built by Argos from the published flaws and not observed in any incident: (1) find a reachable server-mode instance (T1190); (2) log in through the Kerberos bypass using a known username, or with a stolen password that skips the second factor (T1078, T1556.006); (3) use saved database connections, or on shared servers read the owner's connection secrets (T1552.001); (4) where the preconditions hold, run commands on the pgAdmin host through a restore with an unfixed psql or through Import/Export on a multibyte client encoding (T1059.004). The individual steps and preconditions are described in the project advisories. [1][3][7]",
+      "Which steps are open depends on configuration: the Kerberos route needs Kerberos enabled, the second-factor routes need a valid password and MFA in use, and the restore route needs a user allowed to restore and an unfixed psql. [7] The ATT&CK identifiers are Argos's mapping."
      ]
     },
     {
      "h": "Actor and attribution",
      "p": [
-      "No actor is involved: the sources describe vulnerabilities and report no attacks, proof of concept or attacker infrastructure. [5]"
+      "No actor is involved: the sources describe vulnerabilities and report no attacks, proof of concept or attacker infrastructure. [5]",
+      "No attacker has been named for any of the 14 flaws. [7][9][10] One outlet credits a researcher with finding the Kerberos flaw; the project page does not credit anyone, so that credit is single-source. [7][9]"
      ]
     },
     {
      "h": "Indicators, detection and hunting",
      "p": [
       "No indicators of compromise are publicly listed; one research page says it tracks some behind a paywall, and Argos has not seen them. [5] The one detection idea visible there is to alert when psql on Linux spawns a shell, interpreter or download tool. [5]",
-      "After upgrading, review authentication logs and shared-server activity and rotate passwords, SSL key passwords and OAuth secrets stored on shared servers. [3] Argos also suggests searching web logs for successful Kerberos-type logins that carried a Basic or Bearer header, if your proxy records that; this is untested."
+      "After upgrading, review authentication logs and shared-server activity and rotate passwords, SSL key passwords and OAuth secrets stored on shared servers. [3] Argos also suggests searching web logs for successful Kerberos-type logins that carried a Basic or Bearer header, if your proxy records that; this is untested.",
+      "The project's advisory for the Kerberos flaw gives no log signature. Argos's untested idea is to look for logins that succeeded with an Authorization header whose scheme was not Negotiate, and for new second-factor methods registered shortly before a sensitive action. [7]"
      ]
     },
     {
      "h": "Mitigation and remediation, and what the fix does not cover",
      "p": [
-      "Upgrade to 9.20, available for Windows, macOS, containers, Python wheels and RPM and DEB packages. [3][4] Update psql clients as well, because the restore flaw originates in the client tool. [3][5] The upgrade does not invalidate secrets that another user may already have read, or undo database changes made through a bypassed login. [3]",
+      "Upgrade to 9.20, available for Windows, macOS, containers, Python wheels and RPM and DEB packages. [3][4][8] Update psql clients as well, because the restore flaw originates in the client tool; the advisory says to use a psql package from a fixed release and 9.20 refuses restores with an unfixed one. [3][5][7]",
+      "The project states one interim workaround: for CVE-2026-145790 (SSH tunnel and password commands on shared servers), turn off SSH tunnel support or do not configure password commands on shared servers until upgraded. [7] For the other flaws the advisory page states no interim mitigation. [7]",
+      "Plan for side effects. The PostgreSQL 13 utilities are removed from the container image, SSH tunnels can no longer use a DSA identity file, and a saved password that cannot be decrypted now prompts for re-entry instead of failing. [8] Two news sites advise clearing old PostgreSQL 13 paths and rotating DSA keys before upgrading. [9][10]",
+      "9.20 also tightens behaviour: Restore, Maintenance, Import/Export and materialized view refresh now connect as the user's own role on shared servers, utilities over an SSH tunnel verify the server certificate against the host name, and the Manage Server permission is enforced on ad hoc connections. [8]",
+      "The upgrade does not invalidate secrets another user may already have read, or undo database changes made through a bypassed login. [3]",
       "Where the upgrade must wait, Argos suggests removing Kerberos from the authentication sources if it is not needed, restricting network access to the pgAdmin server and pausing restores and imports from untrusted sources. These are Argos suggestions, not vendor workarounds.",
       "Teams that use the separate PostgreSQL Anonymizer extension should also move to 3.4, which addresses policy bypass and privilege escalation issues. [6]"
      ]
@@ -27887,26 +29255,32 @@
     {
      "h": "Business and regulatory impact",
      "p": [
-      "Argos's view: in banks and utilities a shared pgAdmin server is often a convenience tool run outside the privileged access system, yet it may hold connections to production data. A confirmed misuse would be a database access incident, to be assessed under the usual personal data and operational resilience notification rules. None of the sources reports a regulatory action."
+      "Argos's view: in banks and utilities a shared pgAdmin server is often a convenience tool run outside the privileged access system, yet it may hold connections to production data. A confirmed misuse would be a database access incident, to be assessed under the usual personal data and operational resilience notification rules. None of the sources reports a regulatory action.",
+      "The advisory page also records design limits that matter for risk acceptance: several flaws run SQL only under the user's own database role, so they do not cross a database privilege boundary, and the Kerberos and second-factor flaws are limited to server mode. [7] The page says desktop mode is not affected by several of them, including the Kerberos bypass and the second-factor route flaw. [7]"
      ]
     },
     {
      "h": "What is not yet known, and conflicting accounts",
      "p": [
-      "Whether any flaw has been used is unknown; the release announcement does not indicate exploitation. [1][5] Sources differ on scoring for the import/export injection: one says it is unscored on the advisory page, another gives 7.1. [3][5] CVSS figures quoted here come from secondary coverage rather than the release announcement. [1][3]"
+      "Whether any flaw has been used is unknown; the opened sources report no exploitation and no public exploit code. [9][10]",
+      "Scores conflict. The project page gives 9.1 for the Kerberos bypass, 8.8 for the restore and second-factor flaws and 7.1 for Import/Export, while SecurityOnline, which labels its table CVSS 4.0, gives 9.3, 8.7 and 7.3, and Daily Security Review also quotes 9.3. [7][9][10] Earlier coverage quoted 9.1 and 7.1 as well. [3][5] Argos reading: the two sets are most likely different CVSS versions of the same flaws; neither source confirms this.",
+      "Severity counts conflict (see above): 1/5/7/1 on the advisory page against 1/7/5/1 at Daily Security Review. [7][9]",
+      "Not found in any source: a count of internet-exposed pgAdmin servers, the share of them using Kerberos, and proof-of-concept code. The project's release-notes page could not be opened on 17 December, so the notes were read through the PostgreSQL announcement instead. [8]"
      ]
     },
     {
-     "h": "Filling the gaps: checked 15 December",
+     "h": "Update, 17 December: re-check against the project advisories",
      "p": [
-      "How bad the Kerberos bypass is depends on the version: before 9.19 a username alone was enough to take any account, including the setup administrator, while on 9.19 only accounts created through Kerberos are exposed. After upgrading, review authentication logs and rotate passwords, key passwords and OAuth secrets stored on shared servers. [3]"
+      "Re-reading the project's advisory page changes three points. First, per-flaw scores are now available for all 14 (see the table), and the earlier note that the import/export injection was unscored is out of date: the page gives it 7.1. [7] Second, the severity split is 1 Critical, 5 High, 7 Medium and 1 Low on the page, not the 1/7/5/1 split quoted elsewhere. [7][9] Third, the page records a vendor workaround for one flaw (CVE-2026-145790) but none for the rest. [7]",
+      "How bad the Kerberos bypass is depends on the version: before 9.19 a username alone was enough to take any account, including the setup administrator, while on 9.19 only accounts created through Kerberos are exposed. After upgrading, review authentication logs and rotate passwords, key passwords and OAuth secrets stored on shared servers. [3][7]"
      ]
     },
     {
      "h": "Argos assessment and outlook",
      "p": [
-      "Argos rates this High with good confidence in the flaw descriptions, which come from the project, and lower confidence in per-flaw scores and ranges. It is not rated Critical because the most serious login bypass needs Kerberos to be enabled, the command routes need an authenticated user or particular conditions, and no exploitation is reported. [3][5]",
-      "Over the next 7 to 30 days, expect public proof-of-concept work, since the fixes are visible in public code. [5] The rating would rise on exploitation reports, a KEV listing or evidence of many internet-facing Kerberos-enabled instances."
+      "Argos rates this High with good confidence in the flaw descriptions and fixes, which come from the project, and moderate confidence in the severity labels, because the project page and two news sites use different score sets. [7][9][10] It is not rated Critical, although the project scores the Kerberos bypass 9.1, because that flaw needs Kerberos to be enabled and a known username, the command routes need an authenticated user or particular conditions, and no exploitation is reported. [7][9][10]",
+      "What would raise the rating: exploitation reports, a CISA KEV listing (Argos's copy of the catalogue, dated 16 December, does not list any of the 14), or evidence of many internet-facing Kerberos-enabled instances. What would lower it: confirmation that deployments are almost all desktop mode or behind a gateway.",
+      "Over the next 7 to 30 days, expect public proof-of-concept work, since the fixes are visible in public code, and expect the project to publish further advisories given the pace seen in 2026. [7] Argos judgement, not a forecast from any source."
      ]
     }
    ],
@@ -27947,6 +29321,32 @@
      "src": [
       3
      ]
+    },
+    {
+     "priority": "P2",
+     "a": "Before upgrading, clear old PostgreSQL 13 paths in containers and rotate any DSA SSH keys, because 9.20 drops both; test one instance first",
+     "owner": "Database platform lead",
+     "when": "before the upgrade, within 72 h",
+     "invest": "low",
+     "risk": "A failed upgrade that leaves the vulnerable version running",
+     "metric": "Pilot instance runs 9.20 with working tunnels",
+     "src": [
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Where the upgrade cannot happen within a week, turn off SSH tunnel support or remove password commands on shared servers (the project's workaround for CVE-2026-145790 only)",
+     "owner": "Database platform lead",
+     "when": "within 1 week",
+     "invest": "low",
+     "risk": "Password command run through another user's tunnel",
+     "metric": "Setting verified on each shared server",
+     "src": [
+      7
+     ]
     }
    ],
    "iocs": [],
@@ -27954,7 +29354,11 @@
    "families": [],
    "assets": "pgAdmin 4 servers and desktop installs, saved database connections and credentials, PostgreSQL client utilities.",
    "gaps": [
-    "Checked 15 Dec: no exploitation report, indicators or count of exposed servers was found. [3]"
+    "No exploitation report, indicators or count of exposed servers was found (checked 15 and 17 December). [7][9][10]",
+    "Scores come in two sets (advisory page and a CVSS 4.0-labelled table); which CVSS version each uses is not stated by either source. [7][10]",
+    "The Kerberos finder's credit appears in one outlet only; the project page credits nobody. [7][9]",
+    "The project's release-notes page could not be opened on 17 December. [8]",
+    "Argos's copy of the CISA KEV catalogue (16 December) does not list any of the 14 CVEs; that is a local check, not a source."
    ],
    "related": {
     "q": "pgAdmin"
@@ -28007,8 +29411,107 @@
      "date": "11 Dec 2026",
      "url": "https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1728/",
      "type": "National CERT advisory"
+    },
+    {
+     "n": 7,
+     "title": "pgAdmin Security Advisories",
+     "pub": "pgAdmin Development Team (pgadmin.org)",
+     "date": "17 Dec 2026",
+     "url": "https://pgadmin.org/security/",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 8,
+     "title": "pgAdmin 4 v9.20 Released",
+     "pub": "PostgreSQL.org news",
+     "date": "10 Dec 2026",
+     "url": "https://www.postgresql.org/about/news/pgadmin-4-v920-released-3481/",
+     "type": "Vendor announcement"
+    },
+    {
+     "n": 9,
+     "title": "pgAdmin 4 9.20 Fixes 14 Flaws Including CVSS 9.3 Kerberos Bypass",
+     "pub": "Daily Security Review",
+     "date": "Dec 2026",
+     "url": "https://dailysecurityreview.com/resources/pgadmin-4-9-20-fixes-14-flaws-including-cvss-9-3-kerberos-bypass/",
+     "type": "News"
+    },
+    {
+     "n": 10,
+     "title": "pgAdmin 4 security update (CVE-2026-145783)",
+     "pub": "SecurityOnline",
+     "date": "11 Dec 2026",
+     "url": "https://securityonline.info/pgadmin-4-security-update-cve-2026-145783/",
+     "type": "News"
+    },
+    {
+     "n": 11,
+     "title": "pgAdmin 4 v9.15 Released",
+     "pub": "PostgreSQL.org news",
+     "date": "11 May 2026",
+     "url": "https://postgresql.org/about/news/pgadmin-4-v915-released-3295/",
+     "type": "Vendor announcement"
     }
-   ]
+   ],
+   "table": {
+    "title": "CVSS scores for the eight flaws that both sources score",
+    "head": [
+     "CVE",
+     "Flaw",
+     "Advisory page",
+     "SecurityOnline (labelled CVSS 4.0)"
+    ],
+    "rows": [
+     [
+      "CVE-2026-145783",
+      "Kerberos login without a ticket",
+      "9.1 [7]",
+      "9.3 [10]"
+     ],
+     [
+      "CVE-2026-145785",
+      "Second factor not enforced on routes and handlers",
+      "8.8 [7]",
+      "8.7 [10]"
+     ],
+     [
+      "CVE-2026-145791",
+      "Restore runs shell commands with an older psql",
+      "8.8 [7]",
+      "8.7 [10]"
+     ],
+     [
+      "CVE-2026-145793",
+      "Second-factor methods changed with first factor only",
+      "8.1 [7]",
+      "8.6 [10]"
+     ],
+     [
+      "CVE-2026-145782",
+      "Username '.' or '..' escapes storage root",
+      "7.5 [7]",
+      "7.7 [10]"
+     ],
+     [
+      "CVE-2026-145792",
+      "No limit on failed second-factor attempts",
+      "6.8 [7]",
+      "7.6 [10]"
+     ],
+     [
+      "CVE-2026-145795",
+      "Import/Export command via multibyte encoding",
+      "7.1 [7]",
+      "7.3 [10]"
+     ],
+     [
+      "CVE-2026-145789",
+      "SQL autocomplete stall",
+      "6.5 [7]",
+      "7.1 [10]"
+     ]
+    ]
+   }
   },
   {
    "id": "samba-december-2026-domain-takeover-smb-hijack",
@@ -39190,14 +40693,14 @@
    "status": "Developing",
    "severity": "High",
    "topic": "Web applications",
-   "updated": "2026-12-15",
+   "updated": "2026-12-17",
    "started": "2026-12-02",
    "takeaways": [
-    "Django released 6.1.4, 6.0.11 and 5.2.20 on 2 December to fix seven flaws, two rated high by the project. [1][2]",
-    "CVE-2026-124827, nicknamed Django4Shell, lets a user who can submit data to a GeoDjango RasterField write files on the server, which can lead to code execution. [1][3]",
-    "CVE-2026-132092 is a SQL injection in the range and in lookups that does not need GeoDjango but does need particular query shapes. [1][5]",
-    "Public proof-of-concept details exist for Django4Shell; the sources opened report no confirmed exploitation. [3][4]",
-    "Argos view: patch both together, then check GeoDjango hosts for planted Python startup files."
+    "Django released 6.1.4, 6.0.11 and 5.2.20 on 2 December to fix seven flaws, two rated high by the project. [1][2][7]",
+    "CVE-2026-124827, nicknamed Django4Shell, lets a user who can submit data to a GeoDjango RasterField write files on the server, which can lead to code execution; it is the third fix in the same raster code in four months. [1][3][7][8][9]",
+    "CVE-2026-132092 is a SQL injection in the range and in lookups that does not need GeoDjango but does need particular query shapes; Django rates it high, Snyk scores it 9.3 and Corgea 9.8. [1][5][7][10]",
+    "Public proof-of-concept details exist for Django4Shell in vendor write-ups; the sources opened report no confirmed exploitation. [3][4][10]",
+    "Argos view: patch both together, then check GeoDjango hosts for planted Python startup files and test any form that collects raster data, because the fix changes the field's default behaviour. [7][10]"
    ],
    "frameworks": [
     {
@@ -39223,26 +40726,45 @@
     {
      "d": "2026-08-04",
      "t": "First raster file-write fix",
-     "x": "CVE-2026-15307 covered raster values in spatial lookups. [4]",
+     "x": "CVE-2026-15307, rated high, fixed spatial lookups that accepted str and dict values and passed them to GDALRaster; depending on the driver this could write a file or send a network request, and staff with view permission could reach it through admin changelist filtering. Fixed in 6.0.8 and 5.2.17. [4][8]",
      "s": [
-      4
+      4,
+      8
      ]
     },
     {
      "d": "2026-10-06",
      "t": "Second raster fix",
-     "x": "CVE-2026-87890 covered byte values the August fix missed; neither guarded the model field. [4]",
+     "x": "CVE-2026-87890, rated moderate, covered raster values given as bytes, which GDAL could open with a VRT document pointing at an external source and so send network requests; Django says it was overlooked in the fix for CVE-2026-15307. Neither fix guarded the model field. [4][9]",
      "s": [
-      4
+      4,
+      9
+     ]
+    },
+    {
+     "d": "2026-11-27",
+     "t": "Distributor tracker opened",
+     "x": "Red Hat's Bugzilla entry for CVE-2026-124827 was created on 27 November with a 2 December deadline field, five days before public release. Argos reading: advance notice to distributors, which the entry does not state. [12]",
+     "s": [
+      12
      ]
     },
     {
      "d": "2026-12-02",
      "t": "Security releases",
-     "x": "Seven CVEs fixed in 6.1.4, 6.0.11, 5.2.20 and the main branch. [1][2]",
+     "x": "Seven CVEs fixed in 6.1.4, 6.0.11, 5.2.20 and the main branch; the Django announcement credits six separate reporters. [1][2][7]",
      "s": [
       1,
-      2
+      2,
+      7
+     ]
+    },
+    {
+     "d": "2026-12-03",
+     "t": "Trade coverage",
+     "x": "CSO Online reported the releases and Snyk's statement that it knew of no exploitation of the file-write flaw. [10]",
+     "s": [
+      10
      ]
     },
     {
@@ -39252,6 +40774,19 @@
      "s": [
       6
      ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Sources re-read",
+     "x": "Django's announcement, the August and October release notes and four further write-ups were opened; none reports exploitation. [7][8][9][10][11][12]",
+     "s": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
     }
    ],
    "sections": [
@@ -39260,7 +40795,8 @@
      "p": [
       "Django is a widely used open-source Python web framework. On 2 December its team issued security releases for all supported series. [1][3]",
       "Django rates two of the seven high: the RasterField file write and the lookup SQL injection. One is moderate (cross-site scripting in truncatechars_html) and four are low. [1][2]",
-      "The name Django4Shell comes from the reporter of the file-write flaw, Mohammed Fathy. [1][4] Argos view: the name invites comparison with far broader internet emergencies, but the preconditions here are specific."
+      "The name Django4Shell comes from the reporter of the file-write flaw, Mohammed Fathy. [1][4] Argos view: the name invites comparison with far broader internet emergencies, but the preconditions here are specific.",
+      "The Django announcement credits a different reporter for each of the seven issues: Mohammed Fathy for the file write, Cristian Panaro for the SQL injection, JoeCyberTech for the cross-site scripting and one admin leak, 4drez for the cache poisoning, OpenAI for the second admin leak and Zhixi 'Jace' Sun for the heap overflow. [7] Daily Security Review gives the file-write reporter's name as Mohamed Fathy of Robusta Technology Group; the spelling and the employer appear only there. [6][7]"
      ]
     },
     {
@@ -39269,7 +40805,9 @@
       "A RasterField can be given a raster definition as a dictionary or JSON string. Django passed the name value in that definition to the GDAL library without restricting which GDAL driver was used. [4][5]",
       "With a file-backed driver such as EHdr, GDAL writes a file at the named path, so the attacker controls where it lands and what it holds. The write happens on assignment, including during form validation, so nothing needs to be saved to the database. [4][5]",
       "Code execution follows if the attacker can plant a sitecustomize.py or .pth file where Python loads code, which runs when an interpreter next starts. [4][5]",
-      "This is the third fix in the same area in four months: August covered lookups, October covered byte values, and December covers model-field assignment. Installations that stopped at the August releases remain exposed. [3][4]"
+      "This is the third fix in the same area in four months: August covered lookups, October covered byte values, and December covers model-field assignment. Installations that stopped at the August releases remain exposed. [3][4]",
+      "The August flaw, CVE-2026-15307, was rated high and fixed in 6.0.8 and 5.2.17: spatial lookups accepted str and dict values and handed them to GDALRaster, and the fix made lookups reject dict values and strings that are not valid geometry input. [8] The October flaw, CVE-2026-87890, was rated moderate and covered bytes values that could carry a VRT document referencing an external raster source; the fix required bytes to be wrapped in GDALRaster. [9]",
+      "Argos reading: each fix hardened one input path (lookup strings, then lookup bytes) and left the separate path that assigns a value to the model field, which December closes. That description is Argos's synthesis of three advisories. [7][8][9]"
      ]
     },
     {
@@ -39279,7 +40817,10 @@
       "The field was reachable by default through the admin, ModelForms and writable serializers. [1] In the admin case the attacker usually needs a staff account. [4][5]",
       "SecurityWeek and Corgea describe the exposed population as GeoDjango applications on PostGIS that define a RasterField. [3][5]",
       "Unsupported series such as 4.2 were not stated as fixed; Snyk says to presume older series vulnerable. [4]",
-      "No count of exposed sites has been published in the sources opened."
+      "No count of exposed sites has been published in the sources opened.",
+      "Django's announcement says RasterField is implemented only on PostGIS, that geometry fields are not affected and that the field fell back to a plain form field, which is why it was reachable by default in the admin, ModelForms and writable serializers. [7] HeroDevs describes the issue as narrow rather than a problem for all Django applications. [11]",
+      "The announcement does not give per-CVE version ranges and covers only the supported series main, 6.1, 6.0 and 5.2. [7] HeroDevs notes that older lines such as 4.2 and 3.2 are not listed upstream and sells extended support for them, so its view of those lines carries a commercial interest. [11] Snyk's advice remains to treat unsupported series as potentially vulnerable. [10]",
+      "Snyk says exploitation usually needs a staff or admin account and that code execution also depends on filesystem permissions. [10]"
      ]
     },
     {
@@ -39288,16 +40829,17 @@
       "CVE-2026-132092 arises when placeholders and parameters fall out of balance. The range lookup ignored extra values, and a bilateral transform on an in lookup could drop one. [5]",
       "Injection requires a column alias or JSON key transform containing a percent sign, combined with a range lookup given more than two values or an in lookup with a bilateral transform. [1][5]",
       "Any Django application can be affected, but only code that builds those shapes is reachable; Corgea considers client-chosen JSON keys or aliases the realistic case. [5]",
-      "The fix requires range to take exactly two values. Percent signs in column aliases and key transforms were already deprecated in Django 6.0. [1]"
+      "The fix requires range to take exactly two values. Percent signs in column aliases and key transforms were already deprecated in Django 6.0. [1]",
+      "Django's wording is that queries using aliases or key transforms containing percent signs were vulnerable; the range flaw needs more than two right-hand values and the in flaw needs a bilateral transform. [7] Snyk scores it 9.3 (critical) under CVSS 4.0 and says no prior privileges are needed in susceptible applications, while the project rates it high. [7][10]"
      ]
     },
     {
      "h": "The other five",
      "p": [
-      "CVE-2026-115868: cross-site scripting when truncatechars_html output with a particular length is rendered inside an HTML attribute. [1]",
-      "CVE-2026-125673: cache poisoning through dot segments in request paths. Upgrading does not remove poisoned cache entries, so clear potentially affected caches. [1]",
-      "CVE-2026-119642 and CVE-2026-127929: staff with view permission could enumerate data through the admin change list. [1]",
-      "CVE-2026-132809: a heap overflow when serialising geometries larger than 4 GB. [1]"
+      "CVE-2026-115868 (moderate): the truncatechars_html filter and Truncator.chars() with html=True could allow cross-site scripting when input whose length matched the truncation length was rendered inside an HTML attribute. [7]",
+      "CVE-2026-125673 (low): build_absolute_uri() normalised paths containing dot segments, so under some deployments an unauthenticated visitor could get cached responses served for unintended URLs, through UpdateCacheMiddleware and cache_page(). Upgrading does not remove poisoned cache entries, so clear potentially affected caches. [7]",
+      "CVE-2026-119642 and CVE-2026-127929 (low): staff with view permission could enumerate data through the admin change list, the first via the pk alias on a OneToOneField primary key (multi-table inheritance models were affected by default) and the second via reverse relations, which the announcement says regressed in 5.0.3. [7]",
+      "CVE-2026-132809 (low): on 64-bit platforms OGRGeometry.wkb allocated an undersized buffer for geometries over 4 GB, risking crashes or undefined behaviour, and the hex and geos properties and pickling were also affected. [7]"
      ]
     },
     {
@@ -39322,40 +40864,44 @@
     {
      "h": "Fix, interim measures and residual risk",
      "p": [
-      "Upgrade to 6.1.4, 6.0.11 or 5.2.20, rebuild images and redeploy; changing a requirements file does not change what is running. [1][4]",
-      "Behaviour changes: RasterField now defaults to editable=False and rejects dictionary or JSON input naming a non-default driver. Code that needs another driver must wrap a trusted definition in GDALRaster. [1][2]",
-      "The fix does not close everything. Django says server-side request forgery remains possible if untrusted input is assigned to a RasterField, so validate input. [1][2]",
-      "If you cannot upgrade yet, restrict the admin and any raster form to trusted users and set editable=False on the field. [4][5] The advisory states no workaround for the SQL injection. [1]"
+      "Upgrade to 6.1.4, 6.0.11 or 5.2.20, rebuild images and redeploy; changing a requirements file does not change what is running. [1][4][7]",
+      "Behaviour changes: RasterField now defaults to editable=False and raises GDALException for a dict or JSON string naming a non-default driver. Code that needs another driver must wrap a trusted definition in GDALRaster. [2][7] CSO Online notes that applications which collect raster data through forms may need code changes. [10]",
+      "The fix does not close everything. Django says server-side request forgery remains possible if untrusted input is assigned to a RasterField, so validate input. [2][7][11]",
+      "The SQL injection fix makes range take exactly two values; percent signs in column aliases and key transforms were deprecated in Django 6.0 and are scheduled for removal. [7] The advisory states no workaround for the SQL injection. [1]",
+      "If you cannot upgrade yet, restrict the admin and any raster form to trusted users and set editable=False on the field. [4][5][11] After upgrading, clear caches that use cache_page() or UpdateCacheMiddleware. [7]"
      ]
     },
     {
      "h": "Conflicting severity numbers",
      "p": [
-      "Django's own rating is high for both. [1] SecurityWeek and Corgea give CVSS 8.8 for the file write, Snyk gives 8.7 on CVSS 4.0, and Corgea reports 9.8 for the SQL injection. [3][4][5]",
-      "Argos reading: the 9.8 assumes no privileges, while its practical reach depends on unusual query construction. Prioritise by whether your code exposes the path, not by the score alone."
+      "Django's own rating is high for both. [7] For the file write, HeroDevs quotes an NVD score of 8.7, Snyk 8.7 on CVSS 4.0, and SecurityWeek and Corgea 8.8. [3][4][5][11] For the SQL injection, Snyk gives 9.3 under CVSS 4.0 and Corgea 9.8. [5][10]",
+      "Argos reading: the 9.3 and 9.8 assume no privileges and straightforward reach, while the practical reach depends on unusual query construction; the gap between them likely reflects different CVSS versions, which neither source states. Prioritise by whether your code exposes the path, not by the score alone."
      ]
     },
     {
      "h": "What is not known",
      "p": [
-      "No confirmed exploitation reported in sources opened. [4]",
-      "Exposed population is not quantified. [3]",
-      "Scores differ between sources. [3][4][5]"
+      "No confirmed exploitation is reported in the sources opened, including Snyk's statement to CSO Online. [4][10] Argos's copy of the CISA KEV catalogue dated 16 December does not list either high-rated CVE; that is a local check, not a source.",
+      "The exposed population is not quantified in any source. [3][11]",
+      "Scores differ between sources and none states which CVSS version it uses. [3][4][5][10]",
+      "Red Hat's tracker entry showed no CVSS, no fixed-in version and status NEW on 8 December, so distribution package status for RHEL-family systems was unclear at that date. [12]",
+      "Whether older, unsupported Django lines are exploitable is not established by Django; only vendors with their own advisories say so. [10][11]"
      ]
     },
     {
-     "h": "Filling the gaps: checked 15 December",
+     "h": "Update, 17 December: re-check against the project announcement",
      "p": [
-      "The exposed population is narrower than the name suggests. CVE-2026-124827 needs GeoDjango, a RasterField exposed through the admin or a generated form and a staff user able to submit it; sites without that feature are not affected by it. Django reports no known attacks and no weaponised public exploit. [6]"
+      "Django's own announcement confirms the narrower exposure: the file write needs GeoDjango on PostGIS with a RasterField reachable through the admin, a form or a writable serializer, and geometry fields are not affected. [7] Django reports no known attacks; Daily Security Review adds that no weaponised public exploit exists, while HeroDevs gives no exploit details. [6][7][11]"
      ]
     },
     {
      "h": "Business impact and Argos assessment",
      "p": [
-      "For financial and infrastructure readers, GeoDjango tends to appear in mapping-heavy internal tools such as asset, field-service or risk-location systems. That is Argos's inference; the sources give no sector breakdown. Internal does not mean safe where staff accounts can be phished.",
-      "Argos rates this High: arbitrary file write in a popular framework with public details, offset by the login and configuration preconditions and no reported exploitation. [3][4] It becomes Critical if unauthenticated paths are shown to be common or exploitation is reported.",
-      "Confidence: high on the flaw and fix; moderate on how many deployments are exposed.",
-      "Outlook, 7 to 30 days (Argos): expect opportunistic probing of admin and upload forms given public details. Not known: any exploitation, and whether unsupported series will get third-party backports."
+      "For financial and infrastructure readers, GeoDjango tends to appear in mapping-heavy internal tools such as asset, field-service or risk-location systems. That is Argos's inference; the sources give no sector breakdown. Internal does not mean safe where staff accounts can be phished; one security executive quoted by CSO Online called a staff account a low bar. [10]",
+      "The SQL injection is the wider-reaching business risk for ordinary Django applications that let clients choose JSON keys or aliases; the project rates it high and the file write is limited to PostGIS raster deployments. [7][10]",
+      "Argos rates this High: arbitrary file write in a popular framework with public details, offset by the login and configuration preconditions and no reported exploitation. [3][4][10] It becomes Critical if unauthenticated paths are shown to be common or exploitation is reported.",
+      "Confidence: high on the flaws and fixes, which come from Django's announcement and three release notes; moderate on how many deployments are exposed; low on the two sets of scores.",
+      "Outlook, 7 to 30 days (Argos): expect opportunistic probing of admin and upload forms given public details, and follow-up findings in the same raster code, since three fixes in four months suggest the area is still under review. Not known: any exploitation, and whether unsupported series will get third-party backports."
      ]
     }
    ],
@@ -39364,43 +40910,51 @@
     "head": [
      "CVE",
      "Issue",
-     "Django severity"
+     "Django severity",
+     "Credited reporter"
     ],
     "rows": [
      [
       "CVE-2026-124827",
       "File write via RasterField",
-      "High [1]"
+      "High [7]",
+      "Mohammed Fathy [7]"
      ],
      [
       "CVE-2026-132092",
       "SQL injection in range and in lookups",
-      "High [1]"
+      "High [7]",
+      "Cristian Panaro [7]"
      ],
      [
       "CVE-2026-115868",
       "XSS in truncatechars_html",
-      "Moderate [1]"
+      "Moderate [7]",
+      "JoeCyberTech [7]"
      ],
      [
       "CVE-2026-125673",
       "Cache poisoning via dot segments",
-      "Low [1]"
+      "Low [7]",
+      "4drez [7]"
      ],
      [
       "CVE-2026-119642",
       "Admin leak via pk alias",
-      "Low [1]"
+      "Low [7]",
+      "JoeCyberTech [7]"
      ],
      [
       "CVE-2026-127929",
       "Admin leak via reverse relations",
-      "Low [1]"
+      "Low [7]",
+      "OpenAI [7]"
      ],
      [
       "CVE-2026-132809",
       "Heap overflow in OGRGeometry.wkb",
-      "Low [1]"
+      "Low [7]",
+      "Zhixi 'Jace' Sun [7]"
      ]
     ]
    },
@@ -39443,6 +40997,32 @@
       4,
       5
      ]
+    },
+    {
+     "priority": "P2",
+     "a": "Test every form or serializer that collects raster data after the editable=False change, and wrap only trusted raster definitions in GDALRaster",
+     "owner": "Application owners",
+     "when": "within 1 week",
+     "invest": "medium",
+     "risk": "Broken forms or an unsafe workaround that re-opens the file write",
+     "metric": "Raster forms pass tests and no untrusted dict reaches a RasterField",
+     "src": [
+      2,
+      7,
+      10
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Clear caches that use cache_page() or UpdateCacheMiddleware after the upgrade",
+     "owner": "Application owners",
+     "when": "at upgrade",
+     "invest": "low",
+     "risk": "Poisoned cache entries survive the upgrade",
+     "metric": "Cache purge recorded",
+     "src": [
+      7
+     ]
     }
    ],
    "iocs": [],
@@ -39459,9 +41039,11 @@
    ],
    "assets": "Django applications, especially GeoDjango on PostGIS with raster fields, and their admin sites.",
    "gaps": [
-    "Checked 15 Dec: no confirmed exploitation was found. [6]",
-    "Checked 15 Dec, still not public: a count of exposed applications.",
-    "Scores differ between sources. [3][4][5]"
+    "No confirmed exploitation was found (checked 15 and 17 December). [6][10]",
+    "Still not public: a count of exposed applications. [3][11]",
+    "Scores differ between sources and none states its CVSS version. [3][4][5][10]",
+    "The reporter's name is spelled differently in two sources, and the employer appears in one only. [6][7]",
+    "Distribution package status (Red Hat, Debian, Ubuntu) was not confirmed; Red Hat's tracker showed status NEW on 8 December. [12]"
    ],
    "sources": [
     {
@@ -39511,6 +41093,54 @@
      "date": "3 Dec 2026",
      "url": "https://dailysecurityreview.com/resources/django4shell-django-fixes-geodjango-rce-flaw-cve-2026-124827/",
      "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "Django security releases issued: 6.1.4, 6.0.11 and 5.2.20",
+     "pub": "Django project",
+     "date": "2 Dec 2026",
+     "url": "https://www.djangoproject.com/weblog/2026/dec/02/security-releases/",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 8,
+     "title": "Django security releases issued: 6.0.8 and 5.2.17",
+     "pub": "Django project",
+     "date": "4 Aug 2026",
+     "url": "https://www.djangoproject.com/weblog/2026/aug/04/security-releases/",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 9,
+     "title": "Django 6.1.2 release notes",
+     "pub": "Django project",
+     "date": "6 Oct 2026",
+     "url": "https://docs.djangoproject.com/en/6.1/releases/6.1.2/",
+     "type": "Release notes"
+    },
+    {
+     "n": 10,
+     "title": "Django urges immediate upgrades after discovery of high-severity RCE flaw",
+     "pub": "CSO Online",
+     "date": "3 Dec 2026",
+     "url": "https://www.csoonline.com/article/4256252/django-urges-immediate-upgrades-after-discovery-of-high-severity-rce-flaw.html",
+     "type": "News"
+    },
+    {
+     "n": 11,
+     "title": "CVE-2026-124827: Django4Shell in GeoDjango RasterField",
+     "pub": "HeroDevs",
+     "date": "Dec 2026",
+     "url": "https://www.herodevs.com/blog-posts/cve-2026-124827-django-django4shell-rasterfield-file-write",
+     "type": "Vendor research (commercial interest)"
+    },
+    {
+     "n": 12,
+     "title": "Bug 2585394: CVE-2026-124827 django: server-side file-write via RasterField assignment",
+     "pub": "Red Hat Bugzilla",
+     "date": "8 Dec 2026 (last modified)",
+     "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2585394",
+     "type": "Distributor tracker"
     }
    ],
    "related": {
