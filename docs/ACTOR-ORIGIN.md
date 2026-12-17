@@ -57,4 +57,15 @@ Without `--ta` the ThreatActor.info entries from the last run are kept.
 - Some attributions are contested (for example Strider is listed as US). Show the country as "reported", with its source.
 - Several sources copy each other, so agreement between them is weaker evidence than it looks.
 - In the current data the sponsor never differs from the origin, so the two fields agree wherever both exist. The split matters for future data.
-- Nothing displays either field yet.
+- The Actors page does not show either field yet. The Data Lab does (below).
+
+## In the Data Lab
+
+`datalab_search.js` loads `actor_origin.json` and draws a **reported origin / reported sponsor** link from an actor to a country.
+
+- Searching a country (for example Iran) adds the actors reported for it, ATT&CK groups first, up to 24.
+- Searching an actor (for example APT28) adds its country, and links it to any country already in the graph.
+- The line is teal and dashed, with its own legend entry. It is counted separately from documented ATT&CK and CISA links.
+- Confidence is capped at Medium: one source is 0.5, two sources 0.6. Sources copy each other, so it is never High.
+- The panel and the briefing export say "reported by public sources, not proof", and the label notes when no sponsor is listed.
+- These links are not chance-tested; they come from a data file, not from co-mention counts.
