@@ -1,6 +1,6 @@
 # STATUS (updated 2026-12-17, run 1 of the overnight series)
 
-## Shipped (branch overnight/convergence-1217, committed, NOT pushed)
+## Shipped (merged into PC main, push pending)
 - First deliverable: converging signals and gaps. `build_convergence.py` -> `convergence.json` (37 signals: {'actor_cve': 0, 'choke': 16, 'cluster': 20, 'geo': 1}); `convergence.html` (filters by signal type, country, sector, date, documented only; each row opens score breakdown, evidence list and an evidence graph); Cyber hub view "Converging signals"; Data Lab tab "Converging signals".
 - Wired into `update_all.py` as one optional step before the self-test (fail-soft, 120 s timeout, temp file then rename). CI file `ci/refresh-data.yml` NOT changed.
 - `tests/test_convergence.py` (11 tests: rarity and hub weighting, ambiguous-name guard, fixed sample flags, no-source build failure, single-source label, "none found"). All pass. Existing tests unchanged and passing.
