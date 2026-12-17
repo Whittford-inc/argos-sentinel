@@ -1,6 +1,14 @@
-# Actor country of origin
+# Actor country of origin and state sponsor
 
-`actor_origin.json` tags threat actors with a **reported** country of origin. It is what public sources attribute, not proof.
+`actor_origin.json` carries two separate, **reported** fields per actor. Both are what public sources attribute, not proof.
+
+| Field | Meaning |
+|---|---|
+| `cc` | Country the actor is said to operate from |
+| `sp` | State said to sponsor the actor (MISP, from Council on Foreign Relations data) |
+
+`sp` is present only when a source names a state. A missing `sp` means "not listed", never "not state-run". The two can differ
+(a crew based in one country, backed by another), so the Actors page should label them separately.
 Built by `build_actor_origin.py` (stdlib only). It does not change `actor_links.json` or any page, and it is not wired into
 `update_all.py` yet.
 
@@ -20,13 +28,16 @@ project's Apache-2.0 rule, so those records are skipped and never copied.
 | Measure | Count |
 |---|---|
 | ATT&CK groups | 178 |
-| Groups with a country | 112 |
+| Groups with a country (`cc`) | 112 |
+| Groups with a named state sponsor (`sp`) | 54 |
 | Groups where sources disagree | 0 |
 | Other actors with a country (not in ATT&CK) | 771 |
+| Other actors with a named sponsor | 29 |
 
 ## Rules
 
 - A MISP cluster goes to an ATT&CK group by its own name first, then by a synonym that points at exactly one group.
+- When several clusters match one group, only the one sharing the most names speaks for it. This stops name clashes, such as Microsoft's IRIDIUM (Sandworm) versus MISP's separate Iranian IRIDIUM cluster. If the best clusters still disagree, the group gets no country and is listed under `conflicts`.
 - ThreatActor.info records join by MITRE group id (exact).
 - Sources that disagree leave the group without a country and list it under `conflicts`.
 - `Unknown`, `Various` and names with no ISO 3166 code are skipped and counted under `skipped`.
@@ -45,4 +56,5 @@ Without `--ta` the ThreatActor.info entries from the last run are kept.
 - 66 of 178 ATT&CK groups have no country because no usable source gives one. They stay blank rather than guessed.
 - Some attributions are contested (for example Strider is listed as US). Show the country as "reported", with its source.
 - Several sources copy each other, so agreement between them is weaker evidence than it looks.
-- Nothing displays the country yet.
+- In the current data the sponsor never differs from the origin, so the two fields agree wherever both exist. The split matters for future data.
+- Nothing displays either field yet.
