@@ -30349,14 +30349,17 @@
    "severity": "Medium",
    "topic": "Operating systems",
    "started": "2026-12-03",
-   "updated": "2026-12-15",
+   "updated": "2026-12-17",
    "takeaways": [
     "The Xen Project published advisories XSA-544 to XSA-548 on 9 December; CERT-FR lists confidentiality, denial-of-service and privilege-escalation risks. [1]",
     "Several are in Linux paravirtual drivers, so Linux kernels in hosts or guests need patching, not only the hypervisor. [2][3][4][5]",
     "XSA-543, published on 3 December, may allow privilege escalation from an HVM or PVH guest on x86 and has no known mitigation. [7]",
     "No exploitation is reported in the pages opened. [1][2][6][7]",
     "Argos: multi-tenant Xen operators should treat XSA-543 and XSA-544 as the priority pair.",
-    "XSA-542, published on 3 December alongside XSA-543, lets a guest crash an x86 host through VCVTPS2PH emulation (Xen 4.11 and later) and has no known mitigation. [8]"
+    "XSA-542, published on 3 December alongside XSA-543, lets a guest crash an x86 host through VCVTPS2PH emulation (Xen 4.11 and later) and has no known mitigation. [8]",
+    "XSA-549, published on 11 December, lets a malicious x86 HVM guest crash the host by an emulated IO-APIC MMIO access that runs past the end of its window (CVE-2026-142566, Xen 4.9 and later); no mitigation is known. [10]",
+    "Of the advisories opened for this update, none was embargoed: each states the issue was also reported publicly, so details were public from the first day. [10][11][12][14][15]",
+    "Debian's tracker listed xen as vulnerable to CVE-2026-142566 in bookworm, bookworm-security, trixie and unstable when retrieved, with no fixed version; distribution fixes for the rest of the set were not checked. [13]"
    ],
    "frameworks": [
     {
@@ -30399,6 +30402,23 @@
      ]
     },
     {
+     "d": "2026-12-10",
+     "t": "XSA-544 and XSA-547 revised to version 2",
+     "x": "The only change is that CVEs were assigned: CVE-2026-145923 and CVE-2026-145927 for XSA-544 and CVE-2026-145926 for XSA-547. [11][12]",
+     "s": [
+      11,
+      12
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "XSA-549 published",
+     "x": "A guest MMIO access crossing the end of the emulated IO-APIC window can crash Xen; patch for xen-unstable and 4.17.x. [10]",
+     "s": [
+      10
+     ]
+    },
+    {
      "d": "2026-12-12",
      "t": "Argos deepens the story",
      "x": "Added XSA-542, which the earlier version of this story did not cover. [8]",
@@ -30413,6 +30433,19 @@
      "s": [
       9
      ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Argos deepens the story",
+     "x": "Added XSA-549, the root-cause detail for XSA-543, XSA-547 and XSA-548, a comparison table, distribution status for XSA-549 and the disclosure pattern. [10][11][12][13][14][15]",
+     "s": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ]
     }
    ],
    "sections": [
@@ -30421,7 +30454,9 @@
      "p": [
       "The Xen hypervisor underpins virtualisation in parts of the hosting and appliance world, and its project released a group of security advisories in early December. [1][7]",
       "CERT-FR's notice says all Xen versions without the latest fixes are affected and lists breach of confidentiality, remote denial of service and privilege escalation as risks. [1]",
-      "Argos: the common thread is that a guest, the party the platform is meant to contain, can harm the host or other guests."
+      "Argos: the common thread is that a guest, the party the platform is meant to contain, can harm the host or other guests.",
+      "The round is larger than the headline: it also includes XSA-549 of 11 December, so the set now runs XSA-542 to XSA-549 across three dates (3, 9 and 11 December). [8][10] CERT-FR's notice of 10 December predates XSA-549 and covers XSA-544 to XSA-548 only. [1]",
+      "Argos: for most defenders the practical risk is availability. Most items let a guest crash the host or a driver, and the host-wide crashes (XSA-542, XSA-548, XSA-549) need only a guest, which in a hosting setting means any paying tenant. [6][8][10]"
      ]
     },
     {
@@ -30430,7 +30465,9 @@
       "When an HVM or PVH guest unmaps a grant, Xen does not check whether the mapping at that address is the read-only or writable one, so a domain can keep an unaccounted writable mapping to a page. [7]",
       "The consequences listed are privilege escalation, host-wide denial of service or information leaks. [7]",
       "It affects Xen 4.0 and later on x86; Arm and 3.4 or older are not affected; no mitigation is known and a patch is provided. [7]",
-      "It was found by an automated scan run by AMD. [7]"
+      "It was found by an automated scan run by AMD. [7]",
+      "Root cause, from the advisory: Xen checks that the address a guest unmaps holds a grant mapping of the right page, but not whether that mapping is the read-only or the writable one, so a guest that has the same page mapped both ways can have Xen remove its writable mapping while naming the read-only one. Xen then stops accounting for a writable mapping that the guest still has. The advisory says this is the same problem XSA-234 fixed for PV guests. [14]",
+      "Only HVM and PVH domains on x86 can exploit it; the patch targets xen-unstable and 4.17.x and may not apply to release tarballs, so the advisory advises updating to the stable branch tip first. [14]"
      ]
     },
     {
@@ -30448,7 +30485,8 @@
      "p": [
       "Linux paravirtual frontends and backends can trigger a use-after-free in each other, crashing the driver on the guest or host side, and data leaks or privilege escalation cannot be ruled out (CVE-2026-145923 and CVE-2026-145927). [2]",
       "Linux 5.10 or newer, or any kernel carrying the earlier XSA-332 fix, is affected; some older kernels are exposed only through xen-blkback. [2]",
-      "No mitigation is known; two patches are provided. [2]"
+      "No mitigation is known; two patches are provided. [2]",
+      "Version 2 of the advisory, dated 10 December, only assigns the CVEs: CVE-2026-145923 covers a use-after-free from delayed event handling after a device is removed, and CVE-2026-145927 covers delayed teardown in the xen-blkback driver. [11] Kernels 3.15 and older are not affected, and guests on 5.9 or older without the XSA-332 fix are not affected. [11]"
      ]
     },
     {
@@ -30463,7 +30501,8 @@
      "p": [
       "A guest can crash the xen-netback driver and so deny service to the host through multicast filter handling (CVE-2026-145925, Linux 4.3 and newer, with memory corruption effects not ruled out) or through a second path (CVE-2026-145926, Linux 4.7 and newer). [4][5]",
       "Both can be worked around by using another network backend such as qemu's, using a per-guest driver domain or limiting guest interfaces to a single queue. [4][5]",
-      "XSA-547 was reported publicly and so was not embargoed. [5]"
+      "XSA-547 was reported publicly and so was not embargoed. [5]",
+      "Root cause of XSA-547, from version 2: when a frontend disconnects, the hash cache used for queue selection is destroyed but its configuration is not cleared, so a guest that reconnects without a control ring but with multiple queues makes xen-netback use the missing cache and hit a BUG(). Linux 4.6 and older, and systems not using xen-netback, are not affected. The advisory credits Jiwoo Kim. [12]"
      ]
     },
     {
@@ -30472,7 +30511,17 @@
       "A malicious or buggy HVM or PVH guest kernel can crash the whole host through a reference underflow when the toolstack performs a soft reset. [6]",
       "Xen 4.7 and later on x86 is affected; the xl toolstack soft-resets HVM guests by default. [6]",
       "Setting on_soft_reset to another action such as restart avoids it, at the cost that guests relying on soft reset, for example for kexec, restart instead. [6]",
-      "The issue was found by an automated AMD scan and later also reported by Anthropic's OSS-Scanner service. [6]"
+      "The issue was found by an automated AMD scan and later also reported by Anthropic's OSS-Scanner service. [6]",
+      "Mechanism: the domain's shared info page is owned by Xen and meant to be freed only at domain destruction, but an HVM or PVH guest can map it into its physical address space and release it with XENMEM_decrease_reservation, dropping the only reference while Xen still uses it. A later soft reset makes Xen take a temporary reference without checking it succeeded and then drop one anyway, the count underflows, and Xen hits a BUG() check when the page is freed during destruction. [15]"
+     ]
+    },
+    {
+     "h": "XSA-549: emulated MMIO crash (CVE-2026-142566)",
+     "p": [
+      "A guest access that starts inside the emulated virtual IO-APIC MMIO window but extends past its end causes a NULL dereference that crashes Xen; the advisory adds that userspace accesses that cross any emulated MMIO boundary may crash the VM. [10]",
+      "A malicious HVM guest can therefore deny service to the whole host. Xen 4.9 and later on x86 is affected; 4.8 and older are not known to be vulnerable; Arm is not affected, and PV and PVH guests cannot exploit it. No mitigation is known. [10]",
+      "The patch is xsa549.patch for xen-unstable and 4.17.x, with the usual advice to update to the stable branch tip first. The advisory credits an automated AMD scan and then Anthropic's OSS-Scanner service, and notes there was no embargo. [10]",
+      "Debian's tracker, when retrieved, marked xen as vulnerable for this CVE in bookworm (4.17.5 and the 4.17.7 security build), trixie (4.20.4 build) and forky/sid, with the unstable entry unfixed; the page carried no dates. [13]"
      ]
     },
     {
@@ -30480,21 +30529,26 @@
      "p": [
       "Argos: in each case the starting point is control of a guest, obtained by renting one or compromising a workload, followed by crafted grant, driver or reset operations against the host (T1611, T1499.004).",
       "No counts of affected deployments are published. [1]",
-      "Argos: operators of virtualisation products built on Xen should wait for their vendor's bulletin rather than assume these apply unchanged."
+      "Argos: operators of virtualisation products built on Xen should wait for their vendor's bulletin rather than assume these apply unchanged.",
+      "Step by step, for the host-crash class (Argos synthesis of the advisories, not a reported intrusion): 1. the attacker controls a guest kernel, by renting one or by compromising a tenant (precondition); 2. the guest issues the specific operation, an emulated instruction (XSA-542), a grant unmap naming the wrong mapping (XSA-543), a release of the shared info page followed by a soft reset (XSA-548) or an MMIO access across the window end (XSA-549); 3. Xen hits an unhandled exception, a NULL dereference or a BUG() and the whole host goes down, taking every other guest with it. [8][10][14][15] Only XSA-543 is described as possibly leading beyond denial of service. [14]",
+      "Disclosure pattern: the advisories opened here, and the AMD scan and OSS-Scanner credits on several, show these bugs came from automated scanning and were reported publicly without embargo. [10][14][15] Argos: that means anyone can read the trigger conditions, and further advisories of this kind are likely while scanning continues."
      ]
     },
     {
      "h": "Actor, indicators and detection",
      "p": [
       "No actor or exploitation is reported and no indicators are published. [1][2][6]",
-      "Argos hunting suggestions: alert on host or driver-domain crashes that follow activity from one guest, review dom0 kernel logs for xen-netback or xen-blkback faults, and note unexpected guest soft resets."
+      "Argos hunting suggestions: alert on host or driver-domain crashes that follow activity from one guest, review dom0 kernel logs for xen-netback or xen-blkback faults, and note unexpected guest soft resets.",
+      "From the advisories, crashes caused by these bugs surface as BUG() or unhandled-exception faults: Xen's BUG() check at domain destruction for XSA-548, a BUG() in xen-netback for XSA-547 and a Xen crash for XSA-549. Review hypervisor consoles, dom0 and driver-domain logs for those after any host reboot with no cause. [10][12][15] No indicators of attack are published. [1][10]"
      ]
     },
     {
      "h": "Mitigation, and what the fix does not cover",
      "p": [
       "Apply the patches attached to each advisory, to Linux kernels where the flaw is in a Linux driver; for the hypervisor patches the project advises moving to the tip of the stable branch if the patch does not apply to a release tarball. [2][3][4][6][7]",
-      "Argos: workarounds cover only XSA-546, 547 and 548. Patching dom0 does not patch guest kernels affected by XSA-544."
+      "Argos: workarounds cover only XSA-546, 547 and 548. Patching dom0 does not patch guest kernels affected by XSA-544.",
+      "Patches for XSA-543, XSA-548 and XSA-549 target xen-unstable and 4.17.x and may not apply cleanly to release tarballs, so update to the stable branch tip first. [10][14][15] Mitigations: XSA-548 can be avoided by setting on_soft_reset to another value, at the cost that guests relying on soft reset, for example for kexec, restart instead; XSA-547 by a non-netback backend, a per-guest driver domain or one queue. [12][15]",
+      "As of the Debian tracker page retrieved for this update, XSA-549's CVE was unfixed in every Debian release listed; vendors of appliances built on Xen may lag further. [13]"
      ]
     },
     {
@@ -30507,7 +30561,9 @@
      "h": "What is not known",
      "p": [
       "Unknown: whether XSA-543 or XSA-544 can be turned into a reliable escape, and when distributions and product vendors will ship fixed builds. [2][7]",
-      "The CERT-FR notice lists one CVE number while the individual advisories carry several. [1][2][4]"
+      "The CERT-FR notice lists one CVE number while the individual advisories carry several. [1][2][4]",
+      "Also unknown: the status of distribution and appliance fixes for XSA-542 to XSA-548, which were not checked beyond Debian's page for XSA-549. [13] CERT-FR lists only CVE-2026-142565 for its five-advisory notice while the advisories carry several CVEs, so tools that key on the CERT-FR list miss most of them. [1][11][12]",
+      "What would change the assessment: a working guest-to-host escape from XSA-543, public proof-of-concept code for any item, or evidence of use against a hosting provider. (Argos.)"
      ]
     },
     {
@@ -30552,12 +30608,27 @@
       5,
       6
      ]
+    },
+    {
+     "priority": "P2",
+     "a": "Check hypervisor consoles and dom0 or driver-domain logs for BUG() or unhandled-exception faults after unexplained host reboots, and match them to XSA-542, 548 and 549",
+     "owner": "Virtualisation lead",
+     "when": "within 72 h",
+     "invest": "low",
+     "risk": "Guest-triggered host crash",
+     "metric": "Review recorded",
+     "src": [
+      10,
+      12,
+      15
+     ]
     }
    ],
    "assets": "Xen hosts, dom0 and driver-domain kernels, Linux guests, hosting providers built on Xen.",
    "gaps": [
     "Checked 15 Dec, still not public: any report of exploitation or indicators. [9]",
-    "Checked 15 Dec: a search found XenServer bulletins for earlier Xen advisories but none tied to this batch; check your appliance vendor directly."
+    "Checked 15 Dec: a search found XenServer bulletins for earlier Xen advisories but none tied to this batch; check your appliance vendor directly.",
+    "Not checked: distribution and appliance fixes for XSA-542 to XSA-548; only the Debian tracker page for XSA-549 was opened. [13]"
    ],
    "related": {
     "q": "Xen"
@@ -30634,8 +30705,124 @@
      "date": "10 Dec 2026",
      "url": "https://www.defconlevel.com/alert/2026-12-10-multiple-vulnerabilities-in-xen-december-10-2026",
      "type": "Advisory"
+    },
+    {
+     "n": 10,
+     "title": "Xen Security Advisory 549 v1 (CVE-2026-142566): x86: HVM guest emulated MMIO access may crash Xen",
+     "pub": "Xen.org security team (via Openwall oss-security)",
+     "date": "11 Dec 2026",
+     "url": "https://www.openwall.com/lists/oss-security/2026/12/11/38",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 11,
+     "title": "Xen Security Advisory 544 v2 (CVE-2026-145923, CVE-2026-145927): Linux: frontends and backends can trigger UAF in each other",
+     "pub": "Xen.org security team (via Openwall oss-security)",
+     "date": "10 Dec 2026",
+     "url": "https://www.openwall.com/lists/oss-security/2026/12/10/8",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 12,
+     "title": "Xen Security Advisory 547 v2 (CVE-2026-145926): Linux: guest can trigger DoS via xen-netback",
+     "pub": "Xen.org security team (via Openwall oss-security)",
+     "date": "10 Dec 2026",
+     "url": "https://openwall.com/lists/oss-security/2026/12/10/11",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 13,
+     "title": "CVE-2026-142566 security tracker entry",
+     "pub": "Debian Security Tracker",
+     "date": "Retrieved Dec 2026 (undated)",
+     "url": "https://security-tracker.debian.org/tracker/CVE-2026-142566",
+     "type": "Distribution tracker"
+    },
+    {
+     "n": 14,
+     "title": "Xen Security Advisory 543 v1 (CVE-2026-142564): x86: insufficient grant unmapping checks for HVM domains",
+     "pub": "Xen.org security team (via Openwall oss-security)",
+     "date": "3 Dec 2026",
+     "url": "https://openwall.com/lists/oss-security/2026/12/03/21",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 15,
+     "title": "Xen Security Advisory 548 v1 (CVE-2026-142565): x86: shared info page reference underflow on soft reset",
+     "pub": "Xen.org security team (via Openwall oss-security)",
+     "date": "9 Dec 2026",
+     "url": "https://www.openwall.com/lists/oss-security/2026/12/09/26",
+     "type": "Vendor advisory"
     }
-   ]
+   ],
+   "table": {
+    "title": "December Xen advisories at a glance (as listed in the advisories opened)",
+    "head": [
+     "XSA",
+     "Published",
+     "Class",
+     "Affected",
+     "Known mitigation"
+    ],
+    "rows": [
+     [
+      "542 (CVE-2026-142563)",
+      "3 Dec",
+      "Guest crashes host (VCVTPS2PH emulation)",
+      "Xen 4.11 and later, x86 [8]",
+      "None [8]"
+     ],
+     [
+      "543 (CVE-2026-142564)",
+      "3 Dec",
+      "Grant unmap check: privilege escalation, DoS, leaks",
+      "Xen 4.0 and later, x86 HVM/PVH [14]",
+      "None [14]"
+     ],
+     [
+      "544 (CVE-2026-145923, -145927)",
+      "9 Dec",
+      "Linux PV driver use-after-free",
+      "Linux 5.10 or newer or with XSA-332 fix; older via blkback only [11]",
+      "None [11]"
+     ],
+     [
+      "545 (CVE-2026-145924)",
+      "9 Dec",
+      "PCI passthrough config-space reads",
+      "PV guests with passthrough outside PCI domain 0 [3]",
+      "None [3]"
+     ],
+     [
+      "546 (CVE-2026-145925)",
+      "9 Dec",
+      "xen-netback crash (multicast filter)",
+      "Linux 4.3 and newer [4]",
+      "Other backend, driver domain or single queue [4]"
+     ],
+     [
+      "547 (CVE-2026-145926)",
+      "9 Dec",
+      "xen-netback crash (hash cache)",
+      "Linux 4.7 and newer [12]",
+      "Other backend, driver domain or single queue [12]"
+     ],
+     [
+      "548 (CVE-2026-142565)",
+      "9 Dec",
+      "Soft reset: guest crashes host",
+      "Xen 4.7 and later, x86 HVM/PVH [15]",
+      "Set on_soft_reset to another action [15]"
+     ],
+     [
+      "549 (CVE-2026-142566)",
+      "11 Dec",
+      "Emulated MMIO: guest crashes host",
+      "Xen 4.9 and later, x86 HVM [10]",
+      "None [10]"
+     ]
+    ]
+   }
   },
   {
    "id": "gitlab-hidden-ai-agent-context-2026-12",
@@ -67589,13 +67776,17 @@
    "status": "Developing",
    "severity": "Critical",
    "topic": "Edge and collaboration software",
-   "updated": "2026-12-15",
+   "updated": "2026-12-17",
    "started": "2026-11-16",
    "takeaways": [
     "On 2 December Mitel said further vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) are being actively exploited, with no security update yet, only service-affecting hardening. [9][10]",
     "MiCollab 10.3 (10.3.0.18) and earlier and MiVB SVI R2.1.0.9-2 and earlier are affected, so a server patched for the November flaws can still be exposed. [9][10]",
     "The five November AWV flaws were added to CISA KEV on 25 November; two allow unauthenticated command execution and one is scored 10.0. [1][3][11]",
-    "Mitel has published no CVE identifiers, technical detail or indicators for the December advisory. [9][10]"
+    "Mitel has published no CVE identifiers, technical detail or indicators for the December advisory. [9][10]",
+    "Accenture APEX Labs assesses with high confidence that the five November flaws were exploited before Mitel's patch: web-shell activity at one victim before 23:00 UTC on 15 November, a day before MISA-2026-0012. Field Effect and SecurityWeek report the same findings. [14][15][16]",
+    "At that victim the first command ran 12 minutes after the first request, root came by about 30 minutes, the stored LDAP connector credentials were used against a domain controller at 32 minutes, and databases were taken about 20 hours in. No group is named. [14][15][16]",
+    "Mitel revised MISA-2026-0015 to revision 2.0 on 10 December; the only stated change is added compatibility for the MiCollab hardening script. It still lists no CVEs and no fixed build. [9][17]",
+    "The Hacker News relays a Lupovis update describing a second, separate actor attacking MiCollab's conference-scheduling upload to reach domain credentials and Veeam backups. Single source for the detail; Argos has not seen Lupovis's own write-up. [17][18]"
    ],
    "frameworks": [
     {
@@ -67609,9 +67800,71 @@
      "id": "T1059",
      "label": "Command and Scripting Interpreter",
      "note": "Argos mapping; applies to the command-injection flaws."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1505.003",
+     "label": "Web Shell",
+     "note": "Accenture maps the shell.asp web shell under /pictures/. [14]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1068",
+     "label": "Exploitation for Privilege Escalation",
+     "note": "Accenture maps escalation to root about 30 minutes in. [14]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1070.002",
+     "label": "Clear Linux or Mac System Logs",
+     "note": "Accenture: system logs reset and web-shell requests filtered from local logs. [14]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1558.003",
+     "label": "Kerberoasting",
+     "note": "Accenture: service-account tickets requested for offline cracking. [14][15]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1552.001",
+     "label": "Credentials in Files",
+     "note": "Accenture: plaintext credentials gathered from internal file shares. [14]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1041",
+     "label": "Exfiltration Over C2 Channel",
+     "note": "Accenture: stolen data uploaded over HTTPS to the actor server. [14]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1572",
+     "label": "Protocol Tunneling",
+     "note": "Accenture maps the Cloudflare tunnel and callback channel. [14]"
     }
    ],
    "timeline": [
+    {
+     "d": "2026-11-09",
+     "t": "Second victim begins talking to the same actor infrastructure",
+     "x": "A MiCollab server shows a persistent HTTPS channel to it. Accenture could not determine how it was entered and says older flaws may be involved. [14][15][16]",
+     "s": [
+      14,
+      15,
+      16
+     ]
+    },
+    {
+     "d": "2026-11-15",
+     "t": "Web-shell activity at the confirmed victim",
+     "x": "Seen before 23:00 UTC, a day before Mitel published the advisory and patch; assessed with high confidence as pre-patch exploitation. [14][15][16]",
+     "s": [
+      14,
+      15,
+      16
+     ]
+    },
     {
      "d": "2026-11-16",
      "t": "Mitel publishes MISA-2026-0012 and a patch",
@@ -67648,6 +67901,30 @@
      ]
     },
     {
+     "d": "2026-11-26",
+     "t": "Accenture findings reported",
+     "x": "SecurityWeek publishes the APEX Labs findings the day after the KEV addition. [16]",
+     "s": [
+      16
+     ]
+    },
+    {
+     "d": "2026-11-27",
+     "t": "Lupovis first sees a second actor toolkit",
+     "x": "As relayed by The Hacker News; single source for the date. [17]",
+     "s": [
+      17
+     ]
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Field Effect publishes its incident guidance",
+     "x": "Records the victim timeline, hunting paths and credential-reset advice. [15]",
+     "s": [
+      15
+     ]
+    },
+    {
      "d": "2026-12-02",
      "t": "Mitel reports new active exploitation, no fix",
      "x": "MISA-2026-0015, critical, hardening guidance in KB000129466. [9]",
@@ -67661,6 +67938,14 @@
      "x": "Bulletin AV26-1227, as reported. [12]",
      "s": [
       12
+     ]
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Lupovis sensor sees an upload probe",
+     "x": "As relayed by The Hacker News. [17]",
+     "s": [
+      17
      ]
     },
     {
@@ -67684,11 +67969,49 @@
      ]
     },
     {
+     "d": "2026-12-10",
+     "t": "MISA-2026-0015 revised to 2.0",
+     "x": "Stated change: added compatibility for the MiCollab hardening script. Still no CVEs, no fixed build. [9][17]",
+     "s": [
+      9,
+      17
+     ]
+    },
+    {
+     "d": "2026-12-13",
+     "t": "Lupovis sensors receive PHP web-shell upload attempts",
+     "x": "As relayed by The Hacker News. [17]",
+     "s": [
+      17
+     ]
+    },
+    {
+     "d": "2026-12-14",
+     "t": "The Hacker News reports the revised script and the Lupovis update",
+     "x": "Mitel still has no security update released. [17]",
+     "s": [
+      17
+     ]
+    },
+    {
      "d": "2026-12-15",
      "t": "Gap review",
      "x": "Argos rechecked the open gaps in this story against newly opened sources. [12]",
      "s": [
       12
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Argos deepens the story",
+     "x": "Added the Accenture and Field Effect intrusion detail, the published indicators, the Lupovis report, revision 2.0 of the December advisory and where sources differ. [9][14][15][16][17][18]",
+     "s": [
+      9,
+      14,
+      15,
+      16,
+      17,
+      18
      ]
     }
    ],
@@ -67699,7 +68022,9 @@
       "There are now two exploited Mitel advisories affecting MiCollab, a unified communications server. [9][11]",
       "The first, MISA-2026-0012 of 16 November, fixed five flaws in the Audio, Web and Video Conferencing (AWV) component that can be attacked without logging in, and CISA added all five to its exploited list on 25 November. [1][2][11]",
       "The second, MISA-2026-0015 of 2 December, says vulnerabilities in MiCollab and MiVB SVI are being actively exploited, rates them critical and says security updates are still in development. [9]",
-      "Argos: this is the more urgent of the two now, because defenders cannot patch their way out of it."
+      "Argos: this is the more urgent of the two now, because defenders cannot patch their way out of it.",
+      "Two facts have changed since the last version of this story. First, Accenture APEX Labs published original research showing an actor was already inside a victim's MiCollab server on 15 November, before Mitel's patch existed, and moved from the phone system to the victim's domain controller in 32 minutes. [14][15][16] Second, Mitel revised the December advisory on 10 December, but only to add compatibility for its hardening script; no fixed build or CVE has appeared. [9][17]",
+      "Argos: the practical meaning is that applying the November patch closes the door but does not tell you who was already inside, and the stolen asset is not the phone system but the directory credentials it holds. Financial and critical-infrastructure firms should treat any internet-reachable MiCollab on 10.3.0.18 or earlier in early November as a possible Active Directory incident, not only a patching task. [14][15]"
      ]
     },
     {
@@ -67721,26 +68046,50 @@
       "Mitel says chaining them can significantly increase the impact, and its advisory does not itself state that any are exploited. [11]",
       "The fix is the patch for 10.3 (10.3.0.18) described in KB000129195, or a later release; if patching must wait, restrict external access to AWV. [11]",
       "Reporting differs on publication dates: one outlet says disclosure was 19 November with the patch on 16 November, while the vendor advisory is dated 16 November. [4][6]",
-      "One research blog assessed that an actor exploited the flaws before the patch was published; this is unconfirmed and single-source. [5]"
+      "An earlier research blog had suggested exploitation before the patch; that is now supported by the original report. Accenture APEX Labs assesses with high confidence that a threat actor exploited the MISA-2026-0012 flaws before Mitel published the advisory and patch on 16 November, and Field Effect and SecurityWeek report the same. [5][14][15][16] Mitel's own advisory, last revised 24 November, did not mention exploitation. [16]",
+      "Accenture lists the five flaws as unauthenticated, needing no user interaction, all in the AWV component of MiCollab 10.3.0.18 and earlier; Mitel's tracking numbers run from MTLVULN-1861 to MTLVULN-1877. [14][15] Field Effect adds that AWV may be exposed directly or through a MiVoice Border Gateway reverse proxy, which matters because patching or blocking only the MiCollab host can miss the published path. [15]",
+      "Scores differ between Mitel and NVD. Field Effect reports Mitel scoring CVE-2026-133303 at 9.0 and CVE-2026-133323 at 10.0, with NVD scoring both 9.8; the other three are 5.3 to 5.9. [15] Argos reads the 5.3 to 5.9 scores as understating the chain, since Mitel itself says combining the flaws can significantly amplify impact. [11]"
      ]
     },
     {
-     "h": "Attack chain and attribution",
+     "h": "Attack chain, step by step, and attribution",
      "p": [
-      "For the November set the published path is to reach the AWV component from the network and abuse the injection or authentication flaws without credentials; a multi-state advisory maps this to MITRE ATT&CK T1190, exploitation of a public-facing application. [11][13]",
-      "The same advisory notes that impact depends on the privileges of the compromised account and could include installing software, altering data or creating accounts. [13]",
-      "For the December flaws the component, method and post-exploitation behaviour are not public. [9][12]",
-      "No source names an actor or gives a count of compromised systems for either set, and CISA lists ransomware use as unknown for the November flaws. [3][10][12]"
+      "The chain below is the one Accenture observed at a single confirmed victim; Field Effect repeats the same timings. Times are minutes or hours from the first observed request. It is one intrusion, so it shows what is possible, not what every victim saw. [14][15]",
+      "1. T+0 to T+9 min, initial access (T1190): the actor checks the MiCollab version, bypasses AWV authentication with one request at T+1, and has two file uploads accepted at T+9. [14][15]",
+      "2. T+12 min, execution and persistence (T1505.003): the first command runs through a web shell at /pictures/*/shell.asp as the web service account. A shell.jsp was also tried. [14]",
+      "3. T+15 to T+36 min, privilege escalation and cover (T1068, T1070.002): root is reached by about T+30, system logs are reset as a side effect, and from T+36 the actor's requests are filtered out of web, error and admin logs. Local MiCollab logs are therefore not a reliable record. [14][15]",
+      "4. T+32 min, move to the directory: the actor recovers the LDAP connector credentials MiCollab stores and uses them to bind to a domain controller over LDAPS. Identity-protection alerts on that account fired within about three hours. [14][15]",
+      "5. T+40 min onward, exfiltration (T1041, T1572): hundreds of short HTTPS uploads begin and last about seven hours, through a Cloudflare quick tunnel and a callback channel. [14]",
+      "6. T+1.5 h to T+4.5 h, credential access and discovery (T1558.003, T1087.002, T1552.001, T1021.002): a Kerberoasting script is fetched and run several times, the actor authenticates to several domain controllers within about two minutes, exports user records, harvests database credentials and plaintext credential files from file shares and tests service accounts in bulk. [14]",
+      "7. T+20 to T+23 h, objective (T1560.001, T1105, T1041): the actor pivots to a backup server and a line-of-business database server, dumps databases with custom Java tooling and uploads the archives in loops. [14][15]",
+      "Attribution: no source names a group. Accenture assesses with high confidence that one actor controls both infrastructure servers, through a shared TLS certificate, and as probable a broader campaign consistent with data-theft extortion; Field Effect also describes a prepared multi-victim campaign aimed at extortion rather than disruption. [14][15] Both are inferences from tradecraft, not attribution. [14][15]",
+      "The AI angle is contested in strength, not in the facts. Accenture saw sampled traffic from the actor's server to two unnamed commercial AI API services over 155 hours between 7 and 17 November, with traffic restarting in the same second as the authentication-bypass request after more than eight hours of silence, and says it cannot determine how the services were used. [14][16] It assesses with moderate confidence that AI-assisted tooling drove parts of the intrusion. [14] Argos: treat the AI role as a hypothesis; the defensible operational facts are the speed and the pivot to the directory.",
+      "For the November set the published path is to reach the AWV component from the network and abuse the injection or authentication flaws without credentials; a multi-state advisory maps this to MITRE ATT&CK T1190, exploitation of a public-facing application. [11][13] The same advisory notes that impact depends on the privileges of the compromised account and could include installing software, altering data or creating accounts. [13]",
+      "For the December flaws the component, method and post-exploitation behaviour are not public, and no source says whether they are the same flaws as the November set. [9][12]"
+     ]
+    },
+    {
+     "h": "A second actor reported by Lupovis (single source)",
+     "p": [
+      "The Hacker News added an update from Lupovis describing a second actor, separate from the November intrusions Accenture detailed, that is attacking MiCollab to harvest domain credentials and data. [17] Lupovis's own blog index lists a post described as covering a second crew exploiting MiCollab AWV, with web-shell attempts on its sensors, but Argos opened only that teaser, not the post. [18] Everything below is therefore single-source, relayed by The Hacker News. [17]",
+      "Per that account: the actor finds servers with a Shodan search for MiCollab limited to Canada and Germany; it gets code execution through the AWV conference-scheduling upload at /awcuser/cgi-bin/vcs_conf_schedule with the command hidden in the uploaded file's name; it then pulls a second-stage script and sends results back over plain HTTP; and it reads the host's secrets to gain domain access. [17]",
+      "Its toolkit is described as scripts for Zerologon, EternalBlue, PetitPotam, DFSCoerce, ShadowCoerce and PrinterBug, PwnKit for root, a Chisel reverse tunnel and three tools for reading Veeam .vbk backup files. [17] Dates given: toolkit first detected 27 November, an upload probe against a Lupovis sensor on 4 December, and PHP web-shell upload attempts on 13 December. [17] A third operator was seen testing parameter handling, guessing session cookie values against vcs_admin and attempting command injection through a NuPoint call. [17] The actor's server also held a cryptominer, a remote access agent and Windows privilege escalation tools, which Lupovis takes to suggest an opportunistic crew. [17]",
+      "Not stated in the pages opened: which CVE this upload path corresponds to, and whether it relates to MISA-2026-0015. Argos: the endpoint sits in the same AWV component as the November flaws, so unpatched servers face at least two independent actors; that is a judgement, not a finding of the source."
      ]
     },
     {
      "h": "Detection and hunting",
      "p": [
-      "No indicators have been published. [9][10]",
+      "For the December advisory (MISA-2026-0015) no indicators have been published. [9][10] For the November exploitation Accenture and Field Effect do publish indicators and behaviours, below. [14][15]",
       "Suggested checks from analysts are to inventory every MiCollab and MiVB SVI server including test, recovery and provider-run copies, confirm from outside which interfaces answer, and review firewall, proxy, web and system logs for unfamiliar sources and unexpected administrative actions. [10][12]",
       "Also look for unattributed accounts, scheduled jobs, configuration changes and files, and outbound connections the server has never made, particularly to directory, voice or database servers. [10][12]",
       "One analyst source suggests reviewing logs for weeks before 2 December, since the start of exploitation is not known. [10]",
-      "If compromise is suspected, preserve logs, isolate the server, contact Mitel through a partner and plan to rotate credentials it held. [10][12]"
+      "If compromise is suspected, preserve logs, isolate the server, contact Mitel through a partner and plan to rotate credentials it held. [10][12]",
+      "Indicators as Accenture publishes them, defanged: IP addresses 204.76.203[.]204 (hunt from 6 November) and 204.76.203[.]216 (hunt from 12 November); domains 204-76-203-204.sslip[.]io (DNS hunt from 8 November) and freeware-peter-desktop-parker.trycloudflare[.]com (short-lived); URL paths hxxps://204[.]76[.]203[.]204/bkup/ (HTTP PUT archive uploads returning 201) and /bkdl/ (tool downloads); certificate SHA-256 df2184dda5ca97d0c8589640ac1eb9392dfab8cc990f51949099ce757f47397f. [14]",
+      "Accenture says activity on the first address before 6 November belongs to earlier tenants, not this actor, so earlier hits are not evidence of this intrusion. It lists the JARM and JA3S fingerprints as supporting only, calls commercial VPN exits and the AI API endpoints unsuitable as indicators because they are shared and legitimate, and offers an authentik client ID only as an internet-scan pivot. [14]",
+      "Host and web artefacts: requests to /awcuser/cgi-bin/ from unfamiliar sources, especially POSTs, followed by new files under /pictures/; /pictures/*/shell.asp?c= requests; curl/8.14.1 as a user agent (supporting only); scripts and .tgz archives in /tmp including roast*.py, mkccache.py, testcreds.py, relay.py and *_batch_*.tgz; a t.cgi on the database server's web root; and Java working directories inside web-accessible picture folders. [14]",
+      "Behaviours to alert on, from Accenture and Field Effect: around-the-clock HTTPS from MiCollab or Border Gateway servers to unfamiliar hosts; bursts of hundreds of short HTTPS uploads; requests from the server to ipify, ifconfig.me or trycloudflare.com; JDBC driver downloads from Maven; the LDAP connector account authenticating to many domain controllers or requesting bursts of RC4 Kerberos service tickets; and system logs that suddenly shrink. [14][15] Search upstream proxy, WAF and gateway logs and disk images, not just local logs, and focus the historical review on November. [14][15]",
+      "Lupovis's guidance as relayed: new .php, .sh, .log or .out files under /home/e-smith/awc/slides/, a Chisel process, /tmp/r2.sh and /tmp/h/tmpimp/, any psql or ldapsearch run on the MiCollab host, and on domain controllers Kerberos AS requests without pre-authentication and bursts of LDAP binds from the MiCollab server's address. Single source. [17]"
      ]
     },
     {
@@ -67749,29 +68098,46 @@
       "Apply the November patch and the December hardening; they address different advisories. [9][11]",
       "Hardening restricts access to affected services and is not a fix, and it does not tell you whether the server was already entered. [9][12]",
       "It is not clear which build Mitel means by updating to 10.3 when 10.3.0.18 and earlier are listed as affected; ask Mitel or a partner to confirm. Single source. [12]",
-      "Argos: if a function lost to hardening is not essential for external users, take the server off untrusted networks until fixed builds ship."
+      "Argos: if a function lost to hardening is not essential for external users, take the server off untrusted networks until fixed builds ship.",
+      "Revision 2.0 of MISA-2026-0015 says the MiCollab hardening script is provided for v10.3 and is also supported on v10.2 SP1 FP2 and v9.8 SP3 FP2; for MiVB SVI it offers guidance for R2.1.0.9 and mentions no script. Mitel says security updates are in development and will come through future advisories. [9] Script contents and version are not public and sit behind a partner login. [9]",
+      "Version strings differ: Mitel's page as retrieved lists MiVB SVI R2.1.0.9 and earlier, while Rescana's analysis gives R2.1.0.9-2; check the advisory before concluding a build is outside scope. [9][10]",
+      "What the patch and script do not cover: patching does not remove an existing compromise, so servers that were internet-exposed on 10.3.0.18 or earlier before 16 November should be treated as potentially compromised and imaged before patching or rebuilding, because those steps can overwrite evidence. [14][15] Restrict external access to AWV, including paths published through a MiVoice Border Gateway proxy, until patched. [14][15]",
+      "After a suspected compromise treat the incident as a possible Active Directory compromise: reset the LDAP connector account and Kerberoastable service accounts, review its authentications on every domain controller, and rotate admin, SIP trunk and file-share credentials reachable from the server. [14][15] Accenture also asks defenders to patch MISA-2026-0006 and the older KEV flaws CVE-2024-41713 and CVE-2024-55550 on any server that has fallen behind. [14] Field Effect warns SIP trunk credentials can enable toll fraud. [15]"
      ]
     },
     {
      "h": "Business and regulatory impact",
      "p": [
       "The hardening can stop features, so staff need warning and fallbacks for conferencing and telephony. [9][12]",
-      "Argos: for banks, utilities and health providers a communications server holds directory credentials and call data. Where personal data may be involved, privacy reporting duties should be assessed early, and third-party-managed phone systems should be asked in writing whether the hardening is applied."
+      "Argos: for banks, utilities and health providers a communications server holds directory credentials and call data. Where personal data may be involved, privacy reporting duties should be assessed early, and third-party-managed phone systems should be asked in writing whether the hardening is applied.",
+      "Argos: the loss event in the observed intrusion was theft of databases from a backup server and a line-of-business server, found through directory credentials; regulators and customers will ask about those systems, not the phone system. Accenture and Field Effect describe the aim as data-theft extortion, so firms with MiCollab exposure should prepare for an extortion contact (Argos suggestion). [14][15]",
+      "Scope for incident reporting should follow the credentials: the LDAP connector account's privileges, network segmentation and what was stored on the server determine impact. [15] Third-party-managed phone systems should be asked in writing whether the November patch, the December hardening and a compromise review were done. (Argos view.)"
      ]
     },
     {
      "h": "Filling the gaps: checked 15 December",
      "p": [
       "As of 6 December Mitel's advisory was still at revision 1.0, with no fixed build, no CVEs and no indicators; the Canadian Centre for Cyber Security had echoed it on 3 December in bulletin AV26-1227. [12]",
-      "Two points affect remediation. Products past end of support are not covered by the advisory, so an unsupported install is not cleared by being absent from it, and Mitel's guidance to update to 10.3 sits awkwardly with 10.3.0.18 itself being listed as affected, so customers should confirm the target build with Mitel. The interim hardening scripts in KB000129466 are service-impacting. [12]"
+      "Two points affect remediation. Products past end of support are not covered by the advisory, so an unsupported install is not cleared by being absent from it, and Mitel's guidance to update to 10.3 sits awkwardly with 10.3.0.18 itself being listed as affected, so customers should confirm the target build with Mitel. The interim hardening scripts in KB000129466 are service-impacting. [12]",
+      "Update on 17 December: the statement above that the advisory was at revision 1.0 as of 6 December is superseded; it reached revision 2.0 on 10 December with added script compatibility only. [9][17]"
+     ]
+    },
+    {
+     "h": "Where sources differ",
+     "p": [
+      "Exploitation timing: Mitel's MISA-2026-0012 did not state exploitation, while Accenture assesses with high confidence that the flaws were exploited from at least 15 November. [14][16] The two are not contradictory, since the vendor text predates Accenture's findings, but defenders who read only the advisory would have missed it. [16]",
+      "Severity: Mitel's scores for the November flaws (10.0 and 9.0 for the two command-execution flaws) differ from NVD's 9.8 for both, and three flaws score only 5.3 to 5.9, even though the chain was exploited end to end. [15]",
+      "AI involvement: Accenture assesses AI-assisted tooling at moderate confidence from sampled telemetry; SecurityWeek reports the same assessment with the caveat that the use of the services cannot be established. [14][16]",
+      "Second victim: Accenture says the initial access is undetermined and may involve MISA-2026-0006 or MISA-2026-0012, so not every sign of the actor's infrastructure proves the November flaws were used. [14]"
      ]
     },
     {
      "h": "What is unknown and Argos assessment",
      "p": [
-      "Unknown: the December vulnerabilities themselves, their CVE identifiers, when fixes arrive, who is exploiting them and whether they relate to the November set. [9][10][12]",
-      "Argos rates this Critical: vendor-confirmed exploitation, no patch, internet-facing communications servers. Status is Developing. Confidence: high that exploitation is happening, low on method and scale.",
-      "Outlook for 7 to 30 days, an Argos judgement: fixed builds and CVE assignments, then a likely KEV addition and wider scanning once details appear."
+      "Unknown: the December vulnerabilities themselves, their CVE identifiers, when fixes arrive, whether they relate to the November set or to the Lupovis activity, how many servers were compromised, and who is behind either campaign. [9][10][12][14][17] Also unknown: how many MiCollab servers are internet-reachable, since none of the sources opened gives a count. [15][17]",
+      "What would change the assessment: a CVE or KEV entry naming the December flaws, a fixed build, a named group or leak-site claims tied to MiCollab intrusions, or evidence that the Lupovis upload path is a flaw not covered by the November patch. (Argos.)",
+      "Argos rates this Critical: vendor-confirmed exploitation, no patch for the December advisory, internet-facing communications servers, and published evidence that the November flaws were used for data theft before any patch existed. Status is Developing. Confidence: high that the November flaws were exploited before the patch (primary research plus two other publishers), moderate that exploitation continues under the December advisory (vendor statement only), low on method and scale for December.",
+      "Outlook for 7 to 30 days, an Argos judgement: fixed builds and CVE assignments, then a likely KEV addition and wider scanning once details appear; more victims named by researchers; extortion contacts for firms compromised in November."
      ]
     }
    ],
@@ -67797,37 +68163,47 @@
     }
    ],
    "table": {
-    "title": "Deadlines set by CISA",
+    "title": "Observed intrusion timeline at one victim (minutes or hours from first request, Accenture APEX Labs)",
     "head": [
-     "CVE",
-     "Added",
-     "Federal due"
+     "Time",
+     "Event"
     ],
     "rows": [
      [
-      "CVE-2026-133323",
-      "2026-11-25",
-      "2026-11-28"
+      "T+0",
+      "Actor checks the MiCollab version [14]"
      ],
      [
-      "CVE-2026-133303",
-      "2026-11-25",
-      "2026-11-28"
+      "T+1 min",
+      "Unauthenticated request bypasses AWV authentication [14][15]"
      ],
      [
-      "CVE-2026-133275",
-      "2026-11-25",
-      "2026-11-28"
+      "T+9 min",
+      "Two file uploads accepted [14][15]"
      ],
      [
-      "CVE-2026-133324",
-      "2026-11-25",
-      "2026-11-28"
+      "T+12 min",
+      "First web-shell command [14][15]"
      ],
      [
-      "CVE-2026-133311",
-      "2026-11-25",
-      "2026-12-09"
+      "T+30 min",
+      "Root reached [14][15]"
+     ],
+     [
+      "T+32 min",
+      "LDAP connector credentials used against a domain controller [14][15]"
+     ],
+     [
+      "T+36 min",
+      "Web-shell requests filtered from local logs [14]"
+     ],
+     [
+      "T+1.5 h",
+      "Kerberoasting script run [14]"
+     ],
+     [
+      "T+20 to T+23 h",
+      "Backup and line-of-business database servers reached; databases dumped and uploaded [14][15]"
      ]
     ]
    },
@@ -67935,6 +68311,46 @@
      "date": "20 Nov 2026",
      "url": "https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-mitel-micollab-could-allow-for-arbitrary-code-execution_2026-139",
      "type": "Advisory"
+    },
+    {
+     "n": 14,
+     "title": "When patch day comes too late: MiCollab flaws exploited before disclosure",
+     "pub": "Accenture APEX Labs",
+     "date": "Nov 2026",
+     "url": "https://accenture.github.io/cyber-intelligence/micollab-exploitation/",
+     "type": "Original research"
+    },
+    {
+     "n": 15,
+     "title": "Active exploitation of MiCollab",
+     "pub": "Field Effect",
+     "date": "1 Dec 2026",
+     "url": "https://fieldeffect.com/blog/active-exploitation-micollab",
+     "type": "Vendor research"
+    },
+    {
+     "n": 16,
+     "title": "Mitel MiCollab Zero-Days Exploited in Suspected AI-Assisted Attacks",
+     "pub": "SecurityWeek",
+     "date": "26 Nov 2026 (updated 4 Dec)",
+     "url": "https://securityweek.com/mitel-micollab-zero-days-exploited-in-suspected-ai-assisted-attacks",
+     "type": "News"
+    },
+    {
+     "n": 17,
+     "title": "Mitel Issues Revised MiCollab Hardening Script for Actively Exploited Flaws Ahead of Patches",
+     "pub": "The Hacker News",
+     "date": "14 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html",
+     "type": "News"
+    },
+    {
+     "n": 18,
+     "title": "The \"authorised pentest\" nobody authorised (blog index teaser for a MiCollab AWV post)",
+     "pub": "Lupovis",
+     "date": "16 Dec 2026",
+     "url": "https://www.lupovis.io/blog/ai-agent-authorised-pentest-retail-shops",
+     "type": "Vendor blog, teaser only"
     }
    ],
    "related": {
@@ -67990,12 +68406,96 @@
       9,
       12
      ]
+    },
+    {
+     "priority": "P1",
+     "a": "Hunt proxy, WAF, DNS and firewall logs from 6 November for the Accenture-published addresses, domains, /bkup/ and /bkdl/ paths and /awcuser/cgi-bin/ POSTs followed by new files under /pictures/",
+     "owner": "SOC lead",
+     "when": "within 24 h",
+     "invest": "hours",
+     "risk": "Existing intrusion through the November flaws",
+     "metric": "Hunt documented, hits triaged",
+     "src": [
+      14,
+      15
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Image MiCollab and Border Gateway servers that were internet-reachable on 10.3.0.18 or earlier before 16 November, then rotate the LDAP connector account and Kerberoastable service accounts and review its domain controller logons",
+     "owner": "Identity and unified communications leads",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Directory credential theft and Active Directory compromise",
+     "metric": "Credentials rotated, DC logon review documented",
+     "src": [
+      14,
+      15
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Block external access to AWV, including through any MiVoice Border Gateway proxy, until the host is patched and reviewed",
+     "owner": "Network security lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Unauthenticated exploitation of the conferencing component",
+     "metric": "External scan shows AWV paths closed",
+     "src": [
+      14,
+      15
+     ]
     }
    ],
    "assets": "Mitel MiCollab and MiVoice Business virtual instances, conferencing portal, directory connector accounts.",
    "gaps": [
     "Checked 15 Dec, still not public: CVEs, attack method or indicators for MISA-2026-0015. [12]",
-    "Checked 15 Dec, still not public: actor or number of systems hit. [12]"
+    "Checked 15 Dec, still not public: actor or number of systems hit. [12]",
+    "Still not public (17 Dec): CVEs or technical detail for MISA-2026-0015, and whether it relates to the November flaws or the Lupovis activity. [9][17]",
+    "Not verified by Argos: the Lupovis claims, because only a blog-index teaser was opened and the detail comes through The Hacker News. [17][18]"
+   ],
+   "iocs": [
+    {
+     "type": "ip",
+     "value": "204.76.203[.]204",
+     "confidence": "vendor-published; hunt from 2026-11-06, earlier activity belongs to previous tenants",
+     "source": "Accenture APEX Labs"
+    },
+    {
+     "type": "ip",
+     "value": "204.76.203[.]216",
+     "confidence": "vendor-published; hunt from 2026-11-12",
+     "source": "Accenture APEX Labs"
+    },
+    {
+     "type": "domain",
+     "value": "204-76-203-204.sslip[.]io",
+     "confidence": "vendor-published; DNS hunt from 2026-11-08",
+     "source": "Accenture APEX Labs"
+    },
+    {
+     "type": "domain",
+     "value": "freeware-peter-desktop-parker.trycloudflare[.]com",
+     "confidence": "vendor-published; short-lived",
+     "source": "Accenture APEX Labs"
+    },
+    {
+     "type": "sha256",
+     "value": "df2184dda5ca97d0c8589640ac1eb9392dfab8cc990f51949099ce757f47397f",
+     "confidence": "vendor-published TLS certificate SHA-256; hunt from 2026-11-08",
+     "source": "Accenture APEX Labs"
+    }
+   ],
+   "detections": [
+    {
+     "lang": "text",
+     "title": "MiCollab AWV web-shell and egress behaviours from Accenture and Field Effect (needs validation)",
+     "code": "Web/proxy logs: POST to /awcuser/cgi-bin/ from a source outside the allowlist, then creation of files under /pictures/ or requests matching /pictures/*/shell.asp?c=\nEgress from MiCollab or MBG: ipify, ifconfig.me, *.trycloudflare.com, Maven JDBC driver downloads, hundreds of short HTTPS uploads, round-the-clock HTTPS to unfamiliar hosts\nIdentity: LDAP connector account authenticating to several domain controllers within minutes, or bursts of RC4 Kerberos service ticket requests\nHost: sudden shrinkage of system logs",
+     "src": [
+      14,
+      15
+     ]
+    }
    ]
   },
   {
@@ -80260,13 +80760,16 @@
    "severity": "Medium",
    "topic": "Policy and sanctions",
    "started": "2026-10-11",
-   "updated": "2026-12-15",
+   "updated": "2026-12-17",
    "takeaways": [
     "On 14 December the Council of the EU listed Shahid Kaveh, an offensive cyber unit of the IRGC's Electronic and Cyber Centre, and three individuals under its cyber sanctions regime. [1][4]",
     "The Council cites attacks in France including the disruption of refrigeration at 700 supermarkets and attacks on small hydroelectric installations, with substantial losses and at least 15 fires. [1]",
     "The measures are asset freezes, a ban on making funds available and, for the three men, an EU entry and transit ban. [1]",
     "France had attributed the 11 to 12 October attack on 9 November and also named a second unit, Shahid Shoostari, which is not on the EU list. [2][5]",
-    "Argos view: sanctions do not change the exposure. Internet-reachable building and refrigeration controllers with weak passwords remain the thing to fix. [2][3]"
+    "Argos view: sanctions do not change the exposure. Internet-reachable building and refrigeration controllers with weak passwords remain the thing to fix. [2][3]",
+    "Danfoss says most of the controllers hit were older AK-SM 800 and AK-SC 355 units that no longer receive patches: support for the AK-SM 800 ended in May 2021 and the AK-SC 355 was discontinued in 2016. Some current AK-SM 800A units on outdated firmware were also affected. [8]",
+    "CERT-FR's advice is to take controllers off the internet and allow remote access only through a secure VPN; for compromised end-of-life devices a factory reset is not enough. [8] Neither CERT-FR nor Danfoss ties the compromises to a specific vulnerability. [8][9]",
+    "SOCRadar rates it high confidence that initial access was mainly through default credentials, but that is one vendor's assessment; France's attribution covers only the October wave in France, not the later waves or the US commissary failures. [11]"
    ],
    "frameworks": [
     {
@@ -80284,11 +80787,36 @@
    ],
    "timeline": [
     {
+     "d": "2025-05-20",
+     "t": "CISA publishes ICSA-25-140-03 for CVE-2025-41450",
+     "x": "Authentication bypass in Danfoss AK-SM 8xxA before R4.2; fix is R4.2. [10]",
+     "s": [
+      10
+     ]
+    },
+    {
+     "d": "2026-08-09",
+     "t": "Claroty Team82 publishes full research",
+     "x": "On Danfoss AK-SM 800A and Copeland XWEB Pro, noting thousands of reachable interfaces, as summarised by SOCRadar. [11]",
+     "s": [
+      11
+     ]
+    },
+    {
      "d": "2026-10-11",
      "t": "Refrigeration sabotage",
      "x": "Overnight on 11 to 12 October, refrigeration controllers at about 700 French retail sites were compromised. [2]",
      "s": [
       2
+     ]
+    },
+    {
+     "d": "2026-10-12",
+     "t": "CERT-FR first alert and press reports",
+     "x": "CERT-FR warns of compromised Danfoss AK-SM and AK-SC controllers; BleepingComputer reports the defrost hijack and counts 2,752 exposed Danfoss systems, 1,590 in France. [8][9]",
+     "s": [
+      8,
+      9
      ]
     },
     {
@@ -80300,11 +80828,44 @@
      ]
     },
     {
+     "d": "2026-10-13",
+     "t": "CERT-FR widens the alert",
+     "x": "CERTFR-2026-ALE-012 adds Copeland XWEB and Dixell XWEB systems. [8]",
+     "s": [
+      8
+     ]
+    },
+    {
+     "d": "2026-10-14",
+     "t": "Copeland acknowledges an XWEB vulnerability",
+     "x": "Reported by SOCRadar; SecurityWeek says Copeland first declined to confirm and then acknowledged a vulnerability. [8][11]",
+     "s": [
+      8,
+      11
+     ]
+    },
+    {
      "d": "2026-11-01",
      "t": "Second wave reported",
      "x": "TechTimes, citing BleepingComputer, says freezer attacks on 1 and 2 November hit more than 115 stores in six countries. [3]",
      "s": [
       3
+     ]
+    },
+    {
+     "d": "2026-11-02",
+     "t": "Second wave hits food businesses",
+     "x": "SOCRadar counts 13 countries; other sources count differently (see below). [11]",
+     "s": [
+      11
+     ]
+    },
+    {
+     "d": "2026-11-05",
+     "t": "US joint fact sheet on refrigeration attacks",
+     "x": "CISA, FBI, HHS, USDA and DOT publish a fact sheet that names no actor, per SOCRadar. [11]",
+     "s": [
+      11
      ]
     },
     {
@@ -80338,6 +80899,18 @@
      "s": [
       7
      ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Argos deepens the story",
+     "x": "Added vendor and CERT-FR remediation detail, exposure counts, the vulnerability background, role discrepancies among sources and the limits of the attribution. [8][9][10][11][12]",
+     "s": [
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
     }
    ],
    "sections": [
@@ -80353,14 +80926,20 @@
      "h": "Background and root cause",
      "p": [
       "A French interministerial threat note dated 9 November, drawing on ANSSI, COMCYBER, DGA, DGSE and DGSI, describes the October operation: industrial refrigeration controllers at about 700 retail sites were compromised overnight on 11 to 12 October and defrost settings were changed to high temperatures. [2] Victims were mainly retailers, including Casino, Leclerc, Coopérative U, Metro, Carrefour and Intermarché, plus butchers, a slaughterhouse and cooperative food plants. [2]",
-      "TechTimes reports that the French findings name Danfoss AK-SM and AK-SC controllers and Dixell and Copeland XWEB units, and that ANSSI's director told the French Senate on 21 October that the attacks exploited missing basics: systems reachable from the internet, no firewall or segmentation and weak administrator passwords. [3]"
+      "TechTimes reports that the French findings name Danfoss AK-SM and AK-SC controllers and Dixell and Copeland XWEB units, and that ANSSI's director told the French Senate on 21 October that the attacks exploited missing basics: systems reachable from the internet, no firewall or segmentation and weak administrator passwords. [3]",
+      "Danfoss says most affected devices were end-of-life AK-SM 800 and AK-SC 355 controllers, which receive no patches. [8] Argos reads this as the core of the exposure: for those units the fix is replacement or removal from the internet, not a firmware update.",
+      "Earlier flaws exist in the current AK-SM 8xxA family. CISA's advisory ICSA-25-140-03 of 20 May 2025 describes CVE-2025-41450, an improper-authentication flaw in which date-and-time-based password generation can let a remote attacker bypass authentication; it affects versions before R4.2, which is the fix. [10] BleepingComputer adds CVE-2025-41451, a command injection flaw that Claroty's Team82 found and wrote up in August 2025. [9] Neither SecurityWeek nor BleepingComputer confirms these CVEs were used in October, and SecurityWeek says CERT-FR does not tie the compromises to a specific vulnerability. [8][9]",
+      "SOCRadar's reading, which is single-source, is that initial access was mainly through default credentials, matching ANSSI's remark to the French Senate about weak administrator passwords as reported by TechTimes. [3][11] SOCRadar also records that Copeland acknowledged an XWEB EVO vulnerability on 14 October. [11]"
      ]
     },
     {
      "h": "Scope and scale",
      "p": [
       "The Council cites 700 supermarkets, small hydroelectric installations, substantial stock losses, financial damage and at least 15 fires. [1] Security Affairs notes that the Council does not tie the fires to a specific individual attack. [6] Al Jazeera reports temperatures raised as high as 50 degrees Celsius and millions of euros of food spoiled. [4] TechTimes cites Intermarché as putting its losses in the tens of millions of euros. [3]",
-      "The French note says Schneider Electric equipment at small hydroelectric plants was hit with moderate effects. [2] A second wave on 1 and 2 November reportedly hit more than 115 stores in Belgium, the Netherlands, Sweden, Luxembourg, Ireland and Estonia; the Council's release does not mention it. [3] Al Jazeera describes a November wave across 11 countries, so the counts for that wave are not aligned. [4]"
+      "The French note says Schneider Electric equipment at small hydroelectric plants was hit with moderate effects. [2] A second wave on 1 and 2 November reportedly hit more than 115 stores in Belgium, the Netherlands, Sweden, Luxembourg, Ireland and Estonia; the Council's release does not mention it. [3] Al Jazeera describes a November wave across 11 countries, so the counts for that wave are not aligned. [4]",
+      "Counts of French stores moved: earlier reports put it at 300 to 350, and Finance Minister Roland Lescure told lawmakers about 700 of roughly 10,000 French supermarkets were affected. [8] Intermarché had about 150 stores affected, Carrefour 80, and Coopérative U 80 targeted with only a minority discarding product; two Alsace supermarkets reported about €270,000 in combined losses. [8] Le Monde, as cited by SecurityWeek, says defrost cycles were lengthened from one hour to as many as eight, which delayed alarms. [8]",
+      "Sekoia reportedly said stores in Spain, Portugal, Poland, Germany and Belgium were also affected, without details. [8] For the later wave the counts do not agree: TechTimes says more than 115 stores in six countries on 1 and 2 November, Al Jazeera says 11 countries, and SOCRadar says food businesses in 13 countries on 2 November. [3][4][11]",
+      "Exposed devices, from scans with different methods and dates, so the figures are not additive: BleepingComputer cites Predicta Lab at 2,752 Danfoss systems online on 12 October, 1,590 of them in France, and Shodan tracking more than 4,500; SecurityWeek cites Censys at about 3,000 StoreView panels on 11 October, over 1,800 in France, falling to 537 in France by 14 October, which Censys reads as operators disconnecting rather than patching. [8][9] SOCRadar says an independent tracker found 1,917 of 4,754 exposed StoreView devices still on pre-4.2 firmware on 4 November, and that about 29% of StoreView results worldwide are honeypots. [11]"
      ]
     },
     {
@@ -80368,20 +80947,26 @@
      "p": [
       "French services attribute the October refrigeration attack to Shahid Kaveh, with the IRGC as sponsor. The published reasons are infrastructure also used for Modbus reconnaissance against Schneider systems, use of the FOFA scanning service, promotion by the CyberbanNews outlet on 13 October and Farsi traces in the infrastructure. [2]",
       "The unit operates behind personas including CyberAv3ngers, Soldiers of Solomon and Mr Soul, and the French note says it has held scripts for Schneider, Siemens and Rockwell equipment since at least June 2024. [2][5]",
-      "France also named a second IRGC unit, Shahid Shoostari, linked to earlier operations including the January 2023 Charlie Hebdo breach. The EU listing does not include it. [2][5] Sources differ on individual roles: The Defense Post says Salarvand commands a target-identification group called Intelligence Group 13, which the Council release does not mention. [1][3][5]"
+      "France also named a second IRGC unit, Shahid Shoostari, linked to earlier operations including the January 2023 Charlie Hebdo breach. The EU listing does not include it. [2][5] Sources differ on individual roles: The Defense Post says Salarvand commands a target-identification group called Intelligence Group 13, which the Council release does not mention. [1][3][5]",
+      "SOCRadar scopes the evidence carefully: it rates France's attribution of the October wave to Shahid Kaveh as high confidence because it is an official French attribution backed by the CERT-FR report, but says that attribution covers only the October wave in France, not the 2 November wave, a blood-service contractor incident or the US commissary failures. [11] It adds that claims by NoName057(16) and Z-Pentest are unproven, the US fact sheet names no actor, and the Pentagon's Iran suspicion rests on one anonymous source. [11] Its decoy controllers logged 256 login attempts from 91 sources between 20 and 30 October, which it calls a lead, not attribution. [11]",
+      "Roles of the named men differ between sources. The Associated Press, relaying the EU's statement, calls Mahdi Lashgarian head of the Shahid Kaveh unit and Reza Salarvand head of a tactical unit called Intelligence Group 13, which it says identifies cyberattack targets. [12] The Council's press release describes the two as leading officers of Shahid Kaveh and, as opened, does not mention Intelligence Group 13. [1][5] Argos has not opened the Council decision text, so it cannot say which description the legal act uses.",
+      "No source in this list links the October wave to the hacktivist groups, and SecurityWeek notes no group had claimed it and no ransom demand was reported. [8][11]"
      ]
     },
     {
      "h": "Attack chain",
      "p": [
-      "From the public material the chain is: discover exposed controllers with internet scanning services, log in to or otherwise control devices that were reachable and weakly protected, change operating parameters such as defrost temperature, and publicise the effect through a linked propaganda outlet. [2][3] The exact compromise path at each site has not been published."
+      "From the public material the chain is: discover exposed controllers with internet scanning services, log in to or otherwise control devices that were reachable and weakly protected, change operating parameters such as defrost temperature, and publicise the effect through a linked propaganda outlet. [2][3] The exact compromise path at each site has not been published.",
+      "Step by step, as far as sources support: 1. discovery of exposed management interfaces by scanning (T0883); 2. access, by default credentials according to SOCRadar and by an unconfirmed route according to SecurityWeek and BleepingComputer (single-source on credentials); 3. use of the controllers' built-in forced-defrost function and higher setpoints so that stored food warms (T0836), with alarm delays from longer defrost cycles; 4. promotion of the result through the linked CyberbanNews outlet on 13 October. [2][8][9][11] The sources describe sabotage of food and stock, with at least 15 fires cited by the Council but not tied to an individual attack. [1][6]"
      ]
     },
     {
      "h": "Indicators, detection and hunting",
      "p": [
       "The French threat note as opened lists no hashes, domains or IP addresses of attacking infrastructure for defenders to block. [2]",
-      "Argos suggests that operators of retail, warehouse and building estates inventory refrigeration, HVAC and building-management controllers, test from outside whether any web or Modbus interface (TCP 502) answers, and alert on out-of-hours changes to defrost schedules or temperature setpoints. The reference to port 502 comes from the French note; the monitoring advice is Argos's. [2]"
+      "Argos suggests that operators of retail, warehouse and building estates inventory refrigeration, HVAC and building-management controllers, test from outside whether any web or Modbus interface (TCP 502) answers, and alert on out-of-hours changes to defrost schedules or temperature setpoints. The reference to port 502 comes from the French note; the monitoring advice is Argos's. [2]",
+      "SOCRadar's detections, which Argos has not validated: alert on off-schedule defrost, abnormal setpoints, disabled alarms and logins between 01:00 and 04:00; block VNC, BACnet/IP and Niagara Fox at the internet edge; and add hardware high-limit cutoffs and off-controller alarms so a controller compromise cannot silently warm a cold room. [11] It lists firmware targets of AK-SM 4.3.1 or later, XWEB Pro 1.13 or later and E3 2.31F01 or later, and says to retire XWEB EVO and end-of-life units. [11]",
+      "CISA's 2025 advisory adds that control systems should stay off the internet behind firewalls, with remote access over current VPNs. [10] No indicator of compromise for the sabotage has been published in the sources opened. [2][8][9]"
      ]
     },
     {
@@ -80389,7 +80974,9 @@
      "p": [
       "TechTimes reports the French remedy as disconnecting the controllers from the internet or applying very restrictive filtering. [3] Sanctions do nothing to close an exposed controller.",
       "For EU firms, including banks and payment providers, the direct obligation is sanctions compliance: the listed parties' assets must be frozen and no funds or economic resources may be made available to them. [1] Screening lists should be updated for the entity and the three names, allowing for transliteration variants (Argos advice). Two of the three names already appeared on a US Treasury list from February 2024, according to TechTimes. [3]",
-      "For critical-infrastructure and food-retail operators, cold-chain controllers belong in NIS2 risk assessments and in business-continuity plans, including fire response. This is Argos's view."
+      "For critical-infrastructure and food-retail operators, cold-chain controllers belong in NIS2 risk assessments and in business-continuity plans, including fire response. This is Argos's view.",
+      "CERT-FR's recommendations as reported: take controllers off the internet, restore remote access only through a secure VPN or protected network, use IP filtering only as a temporary emergency measure, and do not rely on a factory reset for compromised end-of-life devices, which stay vulnerable if exposed. [8] Versions differ by source: CISA gives R4.2 as the fix for CVE-2025-41450, while SOCRadar says Danfoss firmware 4.3.1 fixed the AK-SM 800A flaws in August 2025; treat 4.3.1 or later as the safer target. [10][11]",
+      "Who owns the risk was disputed in public: Les Mousquetaires, as reported through Bloomberg, said Danfoss manages the systems and should file the complaint. [8] Argos: for financial and critical-infrastructure firms the lesson is to write patching, exposure scans and incident duties into every contract with a party that manages building or refrigeration controllers."
      ]
     },
     {
@@ -80403,7 +80990,9 @@
      "p": [
       "Not public: the full victim list, the per-site entry method, who conducted the November wave and the outcome of the Paris judicial investigation. [2][3][5] Iran rejected the French accusations. [3]",
       "Argos rates this Medium and Developing: an important policy step concerning a High-impact campaign, with no new technical threat disclosed on 14 December. Confidence that the listings occurred is high. Confidence in the underlying attribution is medium to high: it is made by French services and adopted by the Council, but much of the evidence is described and not published.",
-      "Over the next 7 to 30 days Argos expects possible retaliatory claims by the unit's personas, further national or allied measures and continued scanning for exposed controllers. A new physical-effect incident would raise the rating. This is Argos's judgement."
+      "Over the next 7 to 30 days Argos expects possible retaliatory claims by the unit's personas, further national or allied measures and continued scanning for exposed controllers. A new physical-effect incident would raise the rating. This is Argos's judgement.",
+      "Also not known: which flaw or credential route was used at each site, whether the later waves share an actor with the October wave, and how the figure of 700 sites was assembled, since earlier reports said 300 to 350. [8][9][11]",
+      "What would change the assessment: a published exploit route tied to a CVE, evidence that the 2 November wave is the same unit's work, or a physical-effect incident at an EU critical-infrastructure site. (Argos.)"
      ]
     }
    ],
@@ -80432,15 +81021,51 @@
       2,
       3
      ]
+    },
+    {
+     "priority": "P1",
+     "a": "Find and replace or isolate any end-of-life Danfoss AK-SM 800 or AK-SC 355 and any XWEB EVO controller; confirm remote access is VPN-only and default credentials are changed",
+     "owner": "Facilities and OT security lead",
+     "when": "within 7 days",
+     "invest": "medium",
+     "risk": "Remote sabotage of cold-chain and building controllers",
+     "metric": "Asset list shows no EOL controller reachable from the internet",
+     "src": [
+      8,
+      11
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Add alerts for off-schedule defrost, abnormal setpoints, disabled alarms and 01:00 to 04:00 logins, and fit independent high-temperature alarms",
+     "owner": "OT security lead",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Silent warming of stored goods",
+     "metric": "Alert fires in a test; independent alarm tested",
+     "src": [
+      11
+     ]
     }
    ],
    "assets": "EU financial institutions with screening duties; food retail, cold chain and any estate with internet-connected building controllers.",
    "gaps": [
     "Checked 15 Dec: the Official Journal texts for these listings did not surface in search and were not opened.",
-    "Store and wave counts still differ between sources; Reuters says only hundreds. [7]"
+    "Store and wave counts still differ between sources; Reuters says only hundreds. [7]",
+    "Not opened: the Council decision text and the Official Journal listing reasons, so the legal description of the three men could not be checked. [1][12]",
+    "Not verified: whether CVE-2025-41450 or CVE-2025-41451 were used in any French site. [8][9][10]"
    ],
    "iocs": [],
-   "detections": [],
+   "detections": [
+    {
+     "lang": "text",
+     "title": "Refrigeration controller tampering indicators per SOCRadar (needs validation)",
+     "code": "Alert: defrost cycle outside schedule; setpoint above normal range; alarm disabled; interactive login between 01:00 and 04:00\nEdge: block inbound VNC, BACnet/IP, Niagara Fox from the internet; management interfaces reachable only via VPN",
+     "src": [
+      11
+     ]
+    }
+   ],
    "families": [],
    "sources": [
     {
@@ -80498,11 +81123,86 @@
      "date": "11 Dec 2026",
      "url": "https://www.daily-sun.com/world/914272",
      "type": "News"
+    },
+    {
+     "n": 8,
+     "title": "Supermarket Refrigeration Attack Widens to Copeland, Dixell Controllers",
+     "pub": "SecurityWeek",
+     "date": "15 Oct 2026",
+     "url": "https://www.securityweek.com/supermarket-refrigeration-attack-widens-to-copeland-dixell-controllers/amp/",
+     "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "Cyberattack shuts down refrigerators at French supermarkets",
+     "pub": "BleepingComputer",
+     "date": "12 Oct 2026",
+     "url": "https://www.bleepingcomputer.com/news/security/cyberattack-shuts-down-refrigerators-at-french-supermarkets/?facet=app&mode=dark",
+     "type": "News"
+    },
+    {
+     "n": 10,
+     "title": "Danfoss AK-SM 8xxA Series (ICSA-25-140-03)",
+     "pub": "CISA",
+     "date": "20 May 2025",
+     "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-25-140-03",
+     "type": "Primary: government ICS advisory"
+    },
+    {
+     "n": 11,
+     "title": "Critical infrastructure under siege: from freezers to wider OT",
+     "pub": "SOCRadar",
+     "date": "9 Nov 2026 (modified 23 Nov)",
+     "url": "https://socradar.io/blog/critical-infrastructure-under-siege-from-freezers-to-wider-ot/",
+     "type": "Vendor research"
+    },
+    {
+     "n": 12,
+     "title": "EU slaps sanctions on Iranian state actors linked to cyberattacks on supermarkets",
+     "pub": "Associated Press via Anchorage Daily News",
+     "date": "14 Dec 2026",
+     "url": "https://www.adn.com/nation-world/2026/12/14/eu-slaps-sanctions-on-iranian-state-actors-linked-to-cyberattacks-on-supermarkets/",
+     "type": "News"
     }
    ],
    "related": [
     "mgmt-plane-ot-juniper-danfoss"
-   ]
+   ],
+   "table": {
+    "title": "Exposed refrigeration controller counts as reported (different scanners and dates; not additive)",
+    "head": [
+     "Count",
+     "Date",
+     "Counted by"
+    ],
+    "rows": [
+     [
+      "About 3,000 StoreView panels, over 1,800 in France",
+      "11 Oct",
+      "Censys, via SecurityWeek [8]"
+     ],
+     [
+      "2,752 Danfoss systems, 1,590 in France",
+      "12 Oct",
+      "Predicta Lab, via BleepingComputer [9]"
+     ],
+     [
+      "More than 4,500 Danfoss devices",
+      "12 Oct",
+      "Shodan, via BleepingComputer [9]"
+     ],
+     [
+      "537 StoreView panels in France",
+      "14 Oct",
+      "Censys, via SecurityWeek [8]"
+     ],
+     [
+      "4,754 StoreView exposed, 1,917 on pre-4.2 firmware",
+      "4 Nov",
+      "Independent tracker, via SOCRadar [11]"
+     ]
+    ]
+   }
   },
   {
    "id": "apache-tomcat-11-0-30-december-2026-cluster-http2",
