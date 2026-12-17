@@ -102,3 +102,7 @@ Press **W**, or open `pulse.html?wall=1`. It hides the menu, hints, layer toggle
 - `build_*.py` templates were left alone as instructed, so generated pages still carry small inline style blocks. `apple.css` overrides them; the inline colour literals remain in those files.
 - Story pages keep the report tools above the body, restyled as a quiet tool line.
 - The stories index still lists every story on one page.
+
+## Data Lab fidelity
+
+Matching, naming, chance-tested links and the new workbench layout are written up in `DATALAB-FIDELITY.md`.
