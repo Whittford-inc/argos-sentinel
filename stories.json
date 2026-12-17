@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "stories": [
   {
    "id": "cisco-asa-ftd-vpn-rce-131524-2026-12",
@@ -1296,12 +1296,13 @@
    "severity": "Medium",
    "topic": "Spyware",
    "started": "2026-12-14",
-   "updated": "2026-12-15",
+   "updated": "2026-12-17",
    "takeaways": [
     "Amnesty International's Security Lab and Lighthouse Reports published findings on 14 December that Kryptos Logic supplied iOS and Android zero-day exploits to Intellexa, the Predator spyware maker, from at least 2021 to 2024. [1][2]",
     "The case combines 2020 Israeli court filings describing a supply and revenue-sharing agreement with code and codename analysis; Amnesty grades individual findings from likely to high confidence. [1][2][6]",
     "Kryptos Logic confirms a past relationship with Intellexa, says it stopped after the US Treasury designation and denies selling hacking tools or malware. No court or regulator has made a finding against it in the opened sources. [5][6][7]",
     "The timing is disputed: Amnesty says the company's own responses point both to stopping after the Treasury designation and to ceasing supply in 2023, and Intellexa was on the Commerce Entity List from 18 July 2023. [1][3]",
+    "Two older Apple flaws that Amnesty lists in iOS chains used in the wild by Intellexa, CVE-2022-26771 and CVE-2022-32793, were added to CISA's Known Exploited Vulnerabilities catalogue on 16 December, two days after the report; both CVE records cite it. Amnesty's supplier attribution for those chains is presumptive. [1][8][9]",
     "Argos view: the operational lesson for defenders is that one exploit supplier's code can surface in commercial spyware, other exploit kits and state campaigns, so patching and high-risk-user protection matter beyond any one vendor's customers."
    ],
    "frameworks": [
@@ -1342,6 +1343,24 @@
      "s": [
       1,
       5
+     ]
+    },
+    {
+     "d": "2022-05-16",
+     "t": "Apple fixes IOSurfaceAccelerator flaw",
+     "x": "iOS and iPadOS 15.5 fix CVE-2022-26771, later listed by Amnesty in the Molly chain. [1][10]",
+     "s": [
+      1,
+      10
+     ]
+    },
+    {
+     "d": "2022-07-20",
+     "t": "Apple fixes GPU Drivers flaw",
+     "x": "macOS Monterey 12.5 fixes CVE-2022-32793, later listed by Amnesty in the Shabu chain. [1][11]",
+     "s": [
+      1,
+      11
      ]
     },
     {
@@ -1392,6 +1411,15 @@
       1,
       2
      ]
+    },
+    {
+     "d": "2026-12-16",
+     "t": "Apple flaws added to CISA KEV",
+     "x": "CVE-2022-26771 and CVE-2022-32793 carry CISA enrichment dated 16 December with exploitation marked active, and both records cite the Amnesty report. [8][9]",
+     "s": [
+      8,
+      9
+     ]
     }
    ],
    "sections": [
@@ -1416,7 +1444,8 @@
      "p": [
       "The best-documented chain is the one used in Egypt in 2023: CVE-2023-41993, a WebKit remote code execution flaw; CVE-2023-41992, a kernel flaw; and CVE-2023-41991, a code-signing bypass. [4] Amnesty says with high confidence that Kryptos supplied this chain. [1]",
       "Amnesty rates it highly likely that Kryptos developed an Intellexa exploit for Chrome CVE-2023-4762, and likely that it supplied a mid-2024 Android chain involving CVE-2024-4671 and CVE-2024-3157, after the Treasury sanctions. [1][6] It notes that code does not show who maintained or updated an exploit after delivery. [6][7]",
-      "The report also covers a Snapchat exploit allegedly marketed by UK firm Claritas Insight Services and fixed as CVE-2024-5436 on 31 May 2024. Snapchat said none of its users were targeted, and Claritas denies knowingly supplying Intellexa. [1][5][6] All of the vulnerabilities discussed were patched between 2021 and 2025. [7]"
+      "The report also covers a Snapchat exploit allegedly marketed by UK firm Claritas Insight Services and fixed as CVE-2024-5436 on 31 May 2024. Snapchat said none of its users were targeted, and Claritas denies knowingly supplying Intellexa. [1][5][6] All of the vulnerabilities discussed were patched between 2021 and 2025. [7]",
+      "Amnesty's Figure 3 of iOS chains used in the wild by Intellexa between 2020 and 2024 also lists two older chains: Molly (iOS 15.3 to 15.4, CVE-2022-26771) and Shabu (iOS 15.0 to 15.1.1, CVE-2022-32793 and CVE-2021-30983), each labelled as reported anonymously as an in-the-wild exploit. [1] Amnesty's link to Kryptos Logic for chains like these rests on drug-slang code names it says recur in Kryptos-linked code, which it describes as presumptive, and the report gives no year or zero-day status for either chain. [1] Apple fixed CVE-2022-26771 in iOS and iPadOS 15.5 on 16 May 2022 and CVE-2022-32793 in macOS Monterey 12.5 on 20 July 2022; Apple's pages credit an anonymous researcher for each and do not mention exploitation. [10][11] The CVE records for both were updated on 16 December, cite Amnesty's report and carry CISA enrichment marking exploitation as active. [8][9]"
      ]
     },
     {
@@ -1457,6 +1486,7 @@
     {
      "h": "Conflicting accounts and what is not known",
      "p": [
+      "The iOS range Amnesty gives for the Shabu chain, 15.0 to 15.1.1, predates the July 2022 releases in which Apple fixed CVE-2022-32793, and the opened sources do not explain how the two fit together. [1][9][11]",
       "The sharpest conflict is on dates. Kryptos told reporters it stopped working with Intellexa after the Treasury designation, which began in March 2024, while Amnesty says material annexed to its report has the company stating it ceased providing products in 2023, and notes the inconsistency. [1][5][6] Amnesty also says the reply did not dispute a relationship after the July 2023 Entity List action. [1]",
       "Not known: payment amounts, the full list of exploits supplied, who updated exploits after sanctions, how Kryptos-linked code reached other actors, and whether any US agency is investigating. [1][5][7]"
      ]
@@ -1465,7 +1495,8 @@
      "h": "Argos assessment and outlook",
      "p": [
       "Argos rates this Medium and Developing: a well-evidenced investigation with named-company denials, concerning historical and patched exploits, with no new mass exploitation reported. [1][6] Confidence that a business relationship existed is high, since the company confirms it. Confidence in attribution of specific chains follows Amnesty's own grades.",
-      "Over the next 7 to 30 days Argos expects further responses, possible congressional or agency questions and more technical work tying samples to the supplier. A sanctions or export-control action, or evidence of a live unpatched chain from the same source, would raise the rating. This is Argos's judgement."
+      "Over the next 7 to 30 days Argos expects further responses, possible congressional or agency questions and more technical work tying samples to the supplier. A sanctions or export-control action, or evidence of a live unpatched chain from the same source, would raise the rating. This is Argos's judgement.",
+      "Argos view: CISA's 16 December listing of the two Apple flaws, two days after the report, is consistent with the findings prompting the catalogue entries, but CISA's own reasoning was not opened. [1][8][9]"
      ]
     }
    ],
@@ -1500,7 +1531,8 @@
    "gaps": [
     "Payment terms and amounts are unpublished.",
     "Who maintained the exploits after delivery is unknown.",
-    "No court or regulatory finding against Kryptos Logic was found."
+    "No court or regulatory finding against Kryptos Logic was found.",
+    "Years and zero-day status of the Molly and Shabu chains are not stated. [1]"
    ],
    "iocs": [],
    "detections": [],
@@ -1563,6 +1595,38 @@
      "date": "14 Dec 2026",
      "url": "https://cyberinsider.com/kryptos-logic-intellexa-predator-spyware-exploits",
      "type": "News"
+    },
+    {
+     "n": 8,
+     "title": "CVE-2022-26771 record",
+     "pub": "CVE Program (CVE.org)",
+     "date": "16 Dec 2026",
+     "url": "https://cveawg.mitre.org/api/cve/CVE-2022-26771",
+     "type": "Vulnerability record"
+    },
+    {
+     "n": 9,
+     "title": "CVE-2022-32793 record",
+     "pub": "CVE Program (CVE.org)",
+     "date": "16 Dec 2026",
+     "url": "https://cveawg.mitre.org/api/cve/CVE-2022-32793",
+     "type": "Vulnerability record"
+    },
+    {
+     "n": 10,
+     "title": "About the security content of iOS 15.5 and iPadOS 15.5 (HT213258)",
+     "pub": "Apple",
+     "date": "16 May 2022",
+     "url": "https://support.apple.com/en-us/HT213258",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 11,
+     "title": "About the security content of macOS Monterey 12.5 (HT213345)",
+     "pub": "Apple",
+     "date": "20 Jul 2022",
+     "url": "https://support.apple.com/en-us/HT213345",
+     "type": "Vendor advisory"
     }
    ]
   },
@@ -90207,12 +90271,14 @@
    "severity": "High",
    "topic": "Edge devices and vulnerabilities",
    "started": "2026-12-16",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "takeaways": [
     "CISA added 22 entries to its Known Exploited Vulnerabilities catalogue on 16 December, and 14 of them carry CVE numbers from 2022 to 2025, among them Next.js CVE-2025-29927, Zyxel CVE-2022-0342, Grafana CVE-2025-4123, Argo CD CVE-2024-37152, Tomcat CVE-2023-45648 and Adobe Experience Manager CVE-2025-54249. [12][13]",
     "The CISA enrichment in the CVE records for Argo CD, Tomcat and Experience Manager now shows exploitation as active, and each record lists an Italian advisory on AI-agent compromise campaigns as a reference; none of the opened sources says who exploited which flaw. [1][2][3]",
     "Some exploitation signals predate CISA by months: GreyNoise saw Next.js CVE-2025-29927 attacked from hundreds of sources in late August, and an EU list carried several of these flaws from 23 November. [11][15]",
-    "Single-source caution: the Grafana advisory and the CVE record disagree on which builds are fixed, so check the vendor page before relying on a version number. [5][6]"
+    "Single-source caution: the Grafana advisory and the CVE record disagree on which builds are fixed, so check the vendor page before relying on a version number. [5][6]",
+    "Liferay CVE-2024-25608, an open redirect scored 6.1 and fixed in February 2024, is among the listings. Cofense reported in January 2025 that .gov open redirects carrying the noSuchEntryRedirect path, which it calls likely related to this flaw, were used to slip phishing links past email gateways. [19][20][21]",
+    "The two Apple listings, CVE-2022-26771 and CVE-2022-32793, were fixed in 2022 and appear in Amnesty's December 2026 report as iOS chains used in the wild by the spyware vendor Intellexa; both CVE records cite that report. Amnesty's link to a supplier is presumptive. [23][24][27]"
    ],
    "frameworks": [
     {
@@ -90232,6 +90298,18 @@
      "id": "T1189",
      "label": "Drive-by Compromise",
      "note": "Argos mapping for the Grafana flaw, which needs a user to follow a crafted link. [5]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1566.002",
+     "label": "Phishing: Spearphishing Link",
+     "note": "Argos mapping for open-redirect links on trusted domains in credential-phishing emails, as Cofense describes. [21]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1068",
+     "label": "Exploitation for Privilege Escalation",
+     "note": "Argos mapping for the Apple kernel-privilege flaw CVE-2022-26771. [23][25]"
     }
    ],
    "timeline": [
@@ -90244,11 +90322,35 @@
      ]
     },
     {
+     "d": "2022-05-16",
+     "t": "Apple fixes IOSurfaceAccelerator flaw",
+     "x": "Apple releases iOS and iPadOS 15.5 with the fix for CVE-2022-26771, crediting an anonymous researcher. [25]",
+     "s": [
+      25
+     ]
+    },
+    {
+     "d": "2022-07-20",
+     "t": "Apple fixes GPU Drivers flaw",
+     "x": "Apple releases macOS Monterey 12.5 with the fix for CVE-2022-32793, crediting an anonymous researcher. [26]",
+     "s": [
+      26
+     ]
+    },
+    {
      "d": "2023-10-10",
      "t": "Tomcat flaw published",
      "x": "CVE-2023-45648, a trailer-header parsing flaw that can turn one request into several behind a reverse proxy, is published. [2]",
      "s": [
       2
+     ]
+    },
+    {
+     "d": "2024-02-20",
+     "t": "Liferay flaw published",
+     "x": "Liferay publishes its advisory for CVE-2024-25608 with fixes in Portal 7.4.3.19 and DXP 7.4 update 19, 7.3 update 4 and 7.2 fix pack 19. [19]",
+     "s": [
+      19
      ]
     },
     {
@@ -90265,6 +90367,14 @@
      "x": "CVE-2024-38474 is published with 2.4.60 as the fixed release. [9]",
      "s": [
       9
+     ]
+    },
+    {
+     "d": "2025-01-29",
+     "t": "Cofense reports .gov redirect abuse",
+     "x": "Cofense Intelligence reports phishing abuse of .gov domains from November 2022 to November 2024 and calls the noSuchEntryRedirect path likely related to CVE-2024-25608. [21]",
+     "s": [
+      21
      ]
     },
     {
@@ -90341,12 +90451,30 @@
      ]
     },
     {
+     "d": "2026-12-14",
+     "t": "Amnesty report",
+     "x": "Amnesty's Security Lab publishes the report whose Figure 3 lists the Molly and Shabu iOS chains, tied to CVE-2022-26771 and CVE-2022-32793. [27]",
+     "s": [
+      27
+     ]
+    },
+    {
      "d": "2026-12-16",
      "t": "CISA adds 22 entries",
      "x": "The alert lists 22 additions; a third-party tracker shows 19 December as the date for most and 30 December for Chromium. [12][13]",
      "s": [
       12,
       13
+     ]
+    },
+    {
+     "d": "2026-12-16",
+     "t": "Liferay and Apple CVE records updated",
+     "x": "The CVE records for CVE-2024-25608, CVE-2022-26771 and CVE-2022-32793 carry CISA enrichment dated 16 December with exploitation marked active. [20][23][24]",
+     "s": [
+      20,
+      23,
+      24
      ]
     }
    ],
@@ -90365,6 +90493,18 @@
       "Argo CD CVE-2024-37152 lets an unauthenticated caller read the settings endpoint; the record says all sensitive settings are hidden except passwordPattern, scores it 5.3, and lists 2.9.3 to before 2.9.17, 2.10.0 to before 2.10.12 and 2.11.0 to before 2.11.3 as affected. [1] Tomcat CVE-2023-45648 mis-parses invalid HTTP trailer headers, which can make one request count as several and enable request smuggling behind a reverse proxy; the record scores it 5.3. [2] Adobe Experience Manager CVE-2025-54249 is a server-side request forgery in versions up to 6.5.23.0 that lets a low-privileged user read data they should not, scored 6.5. [3]",
       "Grafana CVE-2025-4123 combines a client-side path traversal with an open redirect to run attacker JavaScript from a plugin on another site; it needs no editor permission and works with anonymous access, and the default content security policy connect-src setting blocks the XSS. [5][6] Apache httpd CVE-2024-38474 is an encoding weakness in mod_rewrite fixed in 2.4.60, and ADOdb CVE-2025-46337 is a SQL injection in the PostgreSQL pg_insert_id() method fixed in 5.22.9. [9][10]",
       "F5 CVE-2026-41225 differs: it needs an authenticated attacker with at least the Manager role, who can create configuration objects that run commands. The record scores it 7.2 on CVSS 3.1, 8.6 on version 4.0 and 9.1 in an Appliance Mode scenario, and lists 21.0.0 before 21.0.0.2, 17.5.0 before 17.5.1.6 and 17.1.0 before 17.1.3.2 as fixed, with all 16.1.0 releases affected and no fix listed. [8]"
+     ]
+    },
+    {
+     "h": "Liferay and Apple listings in detail",
+     "p": [
+      "Three listings were not covered above. Liferay CVE-2024-25608 is an open redirect: the HtmlUtil.escapeRedirect check can be bypassed with the Unicode replacement character U+FFFD, so parameters such as redirect, FORWARD_URL and noSuchEntryRedirect can send a visitor to any external address. Liferay scores it 6.1 (CVSS 3.1, user interaction needed). [19][20]",
+      "Liferay's advisory of 20 February 2024 lists Portal 7.4.0 to 7.4.3.18, 7.3.0 to 7.3.7, 7.2.0 and 7.2.1, plus older unsupported releases, and DXP 7.4 before update 19, 7.3 before update 4 and 7.2 before fix pack 19, as affected. Fixed releases are Portal 7.4.3.19 and DXP 7.4 update 19, 7.3 update 4 and 7.2 fix pack 19. [19] The CVE record words the ranges differently (Portal 7.2.0 through 7.4.3.18, and DXP 7.4.13 through update 18, 7.3.10 through 7.3.10-dxp-3 and 7.2.10 through 7.2.10-dxp-18) and names no fixed Portal version, so the vendor advisory is the better guide. [19][20]",
+      "CISA's enrichment in the CVE record, stamped 16 December, marks exploitation as active, automatable as no and technical impact as partial. [20] No opened source says who exploited the flaw in a way that led to the listing or when CISA's evidence was gathered. The documented abuse is older. Cofense Intelligence reported on 29 January 2025, covering November 2022 to November 2024, that actors in more than 20 countries abused .gov domains, mostly as open redirects that carried victims from a trusted address to credential-phishing pages, and that gateways likely let the links through because such domains are trusted by default. [21] Cofense says almost 60 percent of the abused .gov domains had noSuchEntryRedirect in the path and that this is likely related to CVE-2024-25608, but it does not confirm the link. It separately says more than 77 percent of the U.S. open redirects used the string. [21] GBHackers, reporting on 30 January 2025, repeats the 60 percent figure, ties it to Liferay and does not mention the 77 percent. [22]",
+      "Cofense says U.S.-themed Microsoft phishing campaigns got past most major gateways, naming Microsoft ATP, Proofpoint, Cisco IronPort, Symantec MessageLabs and Mimecast. U.S. .gov domains were 9 percent of the abused .gov domains and ranked third, and Brazil led by a wide margin. [21] Argos view: the Cofense data ends in November 2024, so it shows how this flaw family was abused and not what CISA saw in 2026. The listing says a flaw that looks minor on a CVSS score can still be a useful phishing tool, because the attacker borrows the reputation of the victim's own domain.",
+      "CVE-2022-26771 and CVE-2022-32793 are Apple memory flaws, both out-of-bounds writes (CWE-787). [23][24] The first, in IOSurfaceAccelerator, lets a malicious application execute code with kernel privileges. Apple fixed it in iOS and iPadOS 15.5 on 16 May 2022 and credits an anonymous researcher. [23][25] The second, in GPU Drivers, lets an app disclose kernel memory. Apple fixed it in macOS Monterey 12.5 on 20 July 2022, again crediting an anonymous researcher, and the record lists macOS before 12.5, tvOS before 15.6 and watchOS before 8.7 as affected. [24][26] Neither Apple page mentions exploitation. [25][26]",
+      "Both CVE records were updated on 16 December and cite Amnesty International Security Lab's December 2026 report on Intellexa's exploit supply chain. [23][24] Amnesty's Figure 3 lists CVE-2022-26771 in a chain it calls Molly (iOS 15.3 to 15.4) and CVE-2022-32793, with CVE-2021-30983, in a chain it calls Shabu (iOS 15.0 to 15.1.1), among iOS exploit chains used in the wild by Intellexa between 2020 and 2024, each labelled as reported anonymously as an in-the-wild exploit. [27] Amnesty ties such chains to the supplier Kryptos Logic only presumptively, through code names and code reuse, and gives no calendar year for either chain. [27] CISA's enrichment marks exploitation active for both: automatable no and technical impact total for CVE-2022-26771, and automatable yes and technical impact partial for CVE-2022-32793. [23][24]",
+      "Argos view: the two Apple entries are best read as the catalogue catching up with the Amnesty findings two days after publication, not as news of fresh attacks. CISA's own alert text could not be opened, so this is inference. Because both flaws were fixed in 2022, the exposure is devices still on iOS 15 or older macOS, tvOS and watchOS builds. The Chromium flaw CVE-2024-3157 in the same batch is also named in the Amnesty report and is covered in a separate Argos story. [27]"
      ]
     },
     {
@@ -90402,7 +90542,8 @@
      "p": [
       "Upgrade to the fixed releases named in the records: Next.js 12.3.5, 13.5.9, 14.2.25 or 15.2.3; Argo CD 2.9.17, 2.10.12 or 2.11.3; Apache httpd 2.4.60; ADOdb 5.22.9; and the F5 releases 21.0.0.2, 17.5.1.6 or 17.1.3.2. [1][4][8][9][10] For Zyxel, the CVE record lists no fixed version and its advisory page could not be opened, so use Zyxel's advisory. [7] For Tomcat, the record's affected and fixed ranges overlap at 9.0.81, so take the version from Apache's own advisory. [2] Adobe's record does not state a fixed version and points to bulletin APSB25-90. [3]",
       "On Grafana, the CVE record maps builds with the +security-01 suffix to affected and 10.4.19 to 12.0.1 as fixed, while Grafana's advisory lists the +security-01 builds as the fixed versions. [5][6] Argos view: install the newest release of the same minor line and do not rely on either list alone.",
-      "The upgrade removes the flaw but not any foothold taken before it. Devices that were exposed, particularly Zyxel firewalls, need credential rotation and a configuration review, which Argos recommends as judgement."
+      "The upgrade removes the flaw but not any foothold taken before it. Devices that were exposed, particularly Zyxel firewalls, need credential rotation and a configuration review, which Argos recommends as judgement.",
+      "Liferay: upgrade to Portal 7.4.3.19 or to DXP 7.4 update 19, 7.3 update 4 or 7.2 fix pack 19 or later; the advisory lists no workaround. [19] The upgrade does not recall phishing links that already carry your domain; Argos suggests, as its own judgement, searching web logs for off-site targets in redirect, FORWARD_URL and noSuchEntryRedirect parameters, and noting that many default logs record only the path. Apple: iOS and iPadOS 15.5 and macOS Monterey 12.5 contain the fixes, so any device that cannot run those or newer releases is the exposure. [25][26] Updating does not reveal whether a device was already compromised."
      ]
     },
     {
@@ -90414,13 +90555,15 @@
     {
      "h": "Competing and conflicting accounts",
      "p": [
-      "Counts differ: the CISA alert and two relays say 22 entries, while Mallory reports the catalogue rising from 1,828 to 1,849, which is 21. [12][13][14] CVSS for Grafana is 7.6 in the CVE record and advisory but 6.1 in one aggregator table. [5][6][12] One tracker says Next.js was in the EU list from 23 November; another source shows it absent from CISA's catalogue in early September despite the attacks. [15][11]"
+      "Counts differ: the CISA alert and two relays say 22 entries, while Mallory reports the catalogue rising from 1,828 to 1,849, which is 21. [12][13][14] CVSS for Grafana is 7.6 in the CVE record and advisory but 6.1 in one aggregator table. [5][6][12] One tracker says Next.js was in the EU list from 23 November; another source shows it absent from CISA's catalogue in early September despite the attacks. [15][11]",
+      "Cofense's two percentages describe different groups, almost 60 percent of abused .gov domains and more than 77 percent of the U.S. open redirects, and GBHackers carries only the first, so the figures should not be quoted as one number. [21][22] Cofense calls the link to CVE-2024-25608 likely and does not confirm it. [21] The CVE record for CVE-2022-32793 carries a network-vector score of 7.5 although Apple describes an app disclosing kernel memory, while CVE-2022-26771 is scored 8.4 with a local vector. [23][24][25][26]"
      ]
     },
     {
      "h": "What is not yet known",
      "p": [
-      "Unknown: the evidence CISA relied on for each entry, which actors are exploiting them, how many systems were compromised, and whether the Italian advisory is the source for the Argo CD, Tomcat and Experience Manager listings. CISA's own alert and catalogue pages could not be opened in this run, so dates and flags come from relays. A named victim, a CISA or vendor statement, or a published indicator set would change the assessment."
+      "Unknown: the evidence CISA relied on for each entry, which actors are exploiting them, how many systems were compromised, and whether the Italian advisory is the source for the Argo CD, Tomcat and Experience Manager listings. CISA's own alert and catalogue pages could not be opened in this run, so dates and flags come from relays. A named victim, a CISA or vendor statement, or a published indicator set would change the assessment.",
+      "For the Liferay and Apple listings, not known: what evidence CISA relied on, who was exploiting CVE-2024-25608 in 2026, whether the redirect abuse Cofense saw used this flaw, how many Liferay sites remain unpatched, and when and against whom the two Apple chains were used, since Amnesty gives no year. [20][21][27]"
      ]
     },
     {
@@ -90473,6 +90616,43 @@
       1,
       4
      ]
+    },
+    {
+     "priority": "P2",
+     "a": "Find every Liferay Portal and DXP instance, including supplier-run sites, and upgrade to Portal 7.4.3.19 or DXP 7.4 update 19, 7.3 update 4 or 7.2 fix pack 19 or later",
+     "owner": "Web platform owners",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Open redirect used to lend your domain's reputation to phishing",
+     "metric": "No Liferay instance below the fixed releases",
+     "src": [
+      19
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Confirm managed iPhones, iPads and Macs run releases newer than iOS and iPadOS 15.5 and macOS Monterey 12.5, and retire or isolate devices that cannot update",
+     "owner": "Endpoint security lead",
+     "when": "within 14 days",
+     "invest": "low",
+     "risk": "Known-exploited 2022 Apple kernel flaws on unpatched devices",
+     "metric": "No managed device below the fixed releases",
+     "src": [
+      25,
+      26
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Test whether email gateways deliver links to open redirects on trusted government or partner domains, and review rules that allow-list those domains",
+     "owner": "Email security lead",
+     "when": "within 30 days",
+     "invest": "low",
+     "risk": "Phishing links that ride on trusted domains",
+     "metric": "Test links to known redirect paths are flagged",
+     "src": [
+      21
+     ]
     }
    ],
    "assets": "Internet-facing web applications, firewalls, Grafana dashboards, Argo CD and Tomcat or httpd servers, including those run by suppliers.",
@@ -90480,7 +90660,9 @@
     "CISA alert and catalogue pages could not be opened; dates and counts come from relays. [12][13]",
     "No actor, victim or indicator published for any entry.",
     "Italian advisory linked in CVE records could not be opened.",
-    "Apple, Liferay and Experience Manager fix details not independently opened."
+    "Experience Manager fix details were not independently opened.",
+    "CISA's own alert page still could not be opened on 17 December; evidence behind the Liferay and Apple listings is unknown. [20][23][24]",
+    "Amnesty gives no year or zero-day status for the Molly and Shabu chains. [27]"
    ],
    "iocs": [],
    "detections": [
@@ -90638,6 +90820,78 @@
      "date": "26 Nov 2026",
      "url": "https://www.punto-informatico.it/cyberattacchi-agenti-ai-avvertimento-acn/",
      "type": "Reporting"
+    },
+    {
+     "n": 19,
+     "title": "Liferay Portal and DXP: CVE-2024-25608 open redirect using Replacement Character",
+     "pub": "Liferay",
+     "date": "20 Feb 2024",
+     "url": "https://liferay.dev/portal/security/known-vulnerabilities/-/asset_publisher/jekt/content/cve-2024-25608",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 20,
+     "title": "CVE-2024-25608 record",
+     "pub": "CVE Program (CVE.org)",
+     "date": "16 Dec 2026",
+     "url": "https://cveawg.mitre.org/api/cve/CVE-2024-25608",
+     "type": "Vulnerability record"
+    },
+    {
+     "n": 21,
+     "title": "Threat Actors Exploit Government Website Vulnerabilities for Phishing Campaigns",
+     "pub": "Cofense",
+     "date": "29 Jan 2025",
+     "url": "https://cofense.com/blog/threat-actors-exploit-government-website-vulnerabilities-for-phishing-campaigns",
+     "type": "Original research"
+    },
+    {
+     "n": 22,
+     "title": "Cybercriminals hijack government sites",
+     "pub": "GBHackers",
+     "date": "30 Jan 2025",
+     "url": "https://gbhackers.com/cybercriminals-hijack-government-sites/",
+     "type": "Reporting"
+    },
+    {
+     "n": 23,
+     "title": "CVE-2022-26771 record",
+     "pub": "CVE Program (CVE.org)",
+     "date": "16 Dec 2026",
+     "url": "https://cveawg.mitre.org/api/cve/CVE-2022-26771",
+     "type": "Vulnerability record"
+    },
+    {
+     "n": 24,
+     "title": "CVE-2022-32793 record",
+     "pub": "CVE Program (CVE.org)",
+     "date": "16 Dec 2026",
+     "url": "https://cveawg.mitre.org/api/cve/CVE-2022-32793",
+     "type": "Vulnerability record"
+    },
+    {
+     "n": 25,
+     "title": "About the security content of iOS 15.5 and iPadOS 15.5 (HT213258)",
+     "pub": "Apple",
+     "date": "16 May 2022",
+     "url": "https://support.apple.com/en-us/HT213258",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 26,
+     "title": "About the security content of macOS Monterey 12.5 (HT213345)",
+     "pub": "Apple",
+     "date": "20 Jul 2022",
+     "url": "https://support.apple.com/en-us/HT213345",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 27,
+     "title": "The spyware supply chain behind Intellexa's zero-day arsenal",
+     "pub": "Amnesty International Security Lab",
+     "date": "14 Dec 2026",
+     "url": "https://securitylab.amnesty.org/latest/2026/12/the-spyware-supply-chain-behind-intellexas-zero-day-arsenal/",
+     "type": "Original research"
     }
    ]
   },
