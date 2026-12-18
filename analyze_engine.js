@@ -252,7 +252,7 @@
     function cstr(o) { if (o < 0 || o >= n) return ""; var e = o; while (e < n && u8[e] !== 0 && e - o < 256) e++; var s = latin1(u8, o, e); return /^[\x20-\x7e]+$/.test(s) ? s : ""; }
     var es = null; for (i = 0; i < secs.length; i++) if (r.entryRva >= secs[i].vaddr && r.entryRva < secs[i].vaddr + Math.max(secs[i].vsize, secs[i].rawSize)) es = i;
     r.entrySection = es == null ? "" : secs[es].name; r.entryIndex = es;
-    if (dirs[14] && dirs[14].rva) r.dotnet = true;
+    if (dirs[14] && dirs[14].rva) { r.dotnet = true; r.clrRva = dirs[14].rva; r.clrSize = dirs[14].size; }
     if (dirs[4] && dirs[4].size) { r.signature = true; r.signatureSize = dirs[4].size; r.signatureOffset = dirs[4].rva; } else r.signature = false;
     if (dirs[0] && dirs[0].rva) { var eo = rva2off(dirs[0].rva); if (eo > 0 && eo + 40 <= n) r.exports = dv.getUint32(eo + 24, true); }
     var ipo = dirs[1] && dirs[1].rva ? rva2off(dirs[1].rva) : -1, total = 0, ih = [];
@@ -442,7 +442,7 @@
   function compileRules(cfg) {
     if (cfg._compiled) return cfg._compiled; var out = [];
     (cfg.rules || []).forEach(function (r) {
-      try { out.push({ r: r, re: new RegExp(r.re, (r.flags == null ? "i" : r.flags).replace(/[gy]/g, "") + "g") }); } catch (e) { out.push({ r: r, re: null, err: String(e) }); }
+      try { out.push({ r: r, re: new RegExp(r.re, (r.flags == null ? "i" : r.flags).replace(/[gy]/g, "") + "g"), not: r.not ? new RegExp(r.not, (r.flags == null ? "i" : r.flags).replace(/[gy]/g, "")) : null }); } catch (e) { out.push({ r: r, re: null, err: String(e) }); }
     });
     Object.defineProperty(cfg, "_compiled", { value: out, enumerable: false }); return out;
   }
@@ -466,6 +466,8 @@
     return { lang: best, scores: scores };
   }
   function ruleApplies(r, lang) { return !r.lang || r.lang.indexOf("any") > -1 || lang === "unknown" || r.lang.indexOf(lang) > -1; }
+  /* true when a run of hex bytes is mostly counting upwards (a lookup table, not a payload) */
+  function ascendingRun(s) { var b = (s.match(/[0-9a-f]{2}/gi) || []).map(function (x) { return parseInt(x, 16); }); if (b.length < 8) return false; var up = 0; for (var i = 1; i < b.length; i++) if (b[i] === b[i - 1] + 1) up++; return up / (b.length - 1) >= 0.6; }
   function scanRules(text, cfg, o) {
     o = o || {}; var comp = compileRules(cfg), idx = lineIndex(text), found = [], skip = {}; if (o.binary) (cfg.binary_skip || []).forEach(function (s) { skip[s] = 1; });
     var t0 = Date.now(), budget = o.budgetMs || 8000;
@@ -475,6 +477,7 @@
       if (Date.now() - t0 > budget) { found.timedOut = true; break; }
       c.re.lastIndex = 0; var m, matches = [], n = 0, total = 0;
       while ((m = c.re.exec(text)) && n < 400) {
+        if ((c.not && c.not.test(m[0])) || (r.reject === "ascending" && ascendingRun(m[0]))) { n++; if (m[0].length === 0) c.re.lastIndex++; continue; }
         total++; if (matches.length < 25) matches.push({ line: lineOf(idx, m.index), text: snippet(text, m.index, m[0].length), layer: o.layer || "L0", start: m.index, len: m[0].length });
         n++; if (m[0].length === 0) c.re.lastIndex++;
       }
@@ -574,7 +577,7 @@
     if (!opts.noDecode) {
       var layers = decodeLayers(text, cfg), byId = { L0: { path: [] } }, hidden = [];
       layers.forEach(function (L) {
-        var lf = scanRules(L.text, cfg, { lang: "unknown", layer: L.id, binary: !!opts.binary }); L.findings = lf.length; L.matched = lf.map(function (f) { return f.id; });
+        var lf = scanRules(L.text, cfg, { lang: /^(?:String concatenation|Reversed|PowerShell backticks)/.test(L.kind) ? res.lang : "unknown", layer: L.id, binary: !!opts.binary }); L.findings = lf.length; L.matched = lf.map(function (f) { return f.id; });
         L.iocs = extractIOCs(L.text, cfg); lf.forEach(function (f) {
           f.matches.forEach(function (m) { m.via = L.path.join(" → "); });
           var ex = findings.filter(function (g) { return g.id === f.id; })[0];
@@ -588,6 +591,12 @@
       }
       res.decodedIocs = layers.reduce(function (a, L) { return mergeIocs(a, L.iocs); }, { urls: [], ips: [], domains: [], emails: [], cves: [], hashes: [] });
     }
+    (function () { /* minified or bundled libraries are long on purpose: relax only when nothing else is suspicious */
+      var lo = findings.filter(function (f) { return f.id === "long_one_liner"; })[0]; if (!lo) return;
+      var other = findings.some(function (f) { return f.id !== "long_one_liner" && SEV.indexOf(f.sev) >= 2; });
+      var min = /\.(?:min|bundle|packed)\.(?:js|css)$|\.min$/i.test(opts.name || "") || /^\s*\/[*!]/.test(text) || /sourceMappingURL=/.test(text.slice(-400)) || /^\s*!function\(|^\s*\(function\(|^\s*"use strict";/.test(text.slice(0, 200));
+      if (min && !other) { lo.sev = "info"; lo.title = "Very long line (looks like a minified or bundled library)"; lo.why = "The name or the first characters match a minified or bundled script, and no other rule fired. Minified code is hard to read but normal. A real obfuscated script would normally trip other rules."; lo.minified = true; }
+    })();
     res.findings = sortFindings(findings); res.iocs = extractIOCs(text, cfg);
     if (res.decodedIocs) res.iocs = mergeIocs(res.iocs, res.decodedIocs);
     res.hashes = { md5: md5(new TextEncoder().encode(text)) }; res.text = text;
