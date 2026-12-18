@@ -18401,7 +18401,7 @@
   },
   {
    "status": "Developing",
-   "updated": "2026-12-15",
+   "updated": "2026-12-18",
    "detections": [
     {
      "lang": "pseudo",
@@ -18516,6 +18516,14 @@
      "s": [
       1
      ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Story deepened",
+     "x": "Argos re-opened Elastic's December report and added command, loader, resolver and back-off detail and the limits of the evidence. [1]",
+     "s": [
+      1
+     ]
     }
    ],
    "sections": [
@@ -18562,6 +18570,18 @@
      ]
     },
     {
+     "h": "Loader and resolver detail from Elastic (re-opened 18 Dec)",
+     "p": [
+      "Elastic names the three new commands ps_start, ps_exec and ps_stop. ps_start starts a CLR-hosted bridge and opens a PowerShell runspace, ps_exec runs a script and posts captured output, and ps_stop closes the runspace and tries to delete the helper DLL. [1]",
+      "The helper is written to the temp folder as psb_ plus hexadecimal characters and loaded through the CLR; the runspace stays open between commands, and output goes to a matching .out file that is read, posted and deleted. Elastic calls the DLL and output files useful host artifacts. [1]",
+      "The loader requires at least two processors, scores virtualisation and analysis indicators (driver files, BIOS registry strings, MAC prefixes, the CPUID hypervisor flag) and stops above a score of three. It also looks for analysis DLLs such as sandbox monitors. The payload sits in PE resource 100, decoded through custom Base64, a repeating XOR and AES-256-CBC. [1]",
+      "Resolver: Elastic says the implant now queries Blockscout v2 address-transaction endpoints rather than the older account/txlist interface, derives a key with HMAC-SHA256 from an embedded 32-byte secret and the wallet string, and reads a 16-byte nonce from the transaction input. Wallet capitalisation matters, and there is no authentication tag on the ciphertext. [1]",
+      "Sender check: the implant compares the transaction's from address, ignoring case, with the configured wallet and skips mismatches, which closes the redirect method described in May. [1][4]",
+      "Retry back-off: Elastic reports waits of 5 minutes after 50 failures, 15 after 100 and 60 after 200, reset when a different server address is resolved. [1]",
+      "The post lists no MITRE technique IDs and names no detection rules or YARA signatures; the ATT&CK mappings above are Argos's. [1]"
+     ]
+    },
+    {
      "h": "Actor and attribution",
      "p": [
       "No actor or state is named in the opened sources. [1][2] Elastic tracked the April intrusion set as a named cluster and noted signs of AI-assisted development in the implant. [2] Researchers saw management dashboards appear briefly but did not confirm they were operator panels. [3]"
@@ -18604,6 +18624,14 @@
      "p": [
       "Elastic's own post publishes three SHA-256 hashes: 2ba84f218b65b2f15a8514c0b2ac530f490576d3f083139bf4267c150facf002 for PHANTOMPULSE v2, 1d9f89f590f68f12126c1196ed5520c1bf40eb2631392497a55d109e3cec32ed for the embedded PSBridge helper, and 6dcf6401113111e7b4991efbcbb1735f5abe84a7ea2b866ccda10daf80f86820 for the loader [1].",
       "The persistence Elastic describes for this build is a PowerShell runspace that stays open inside the implant's process; the post does not describe autostart persistence [1]."
+     ]
+    },
+    {
+     "h": "Limits of the evidence (added 18 Dec)",
+     "p": [
+      "Everything technical in this story traces to Elastic, directly or through two news write-ups; no second independent analyst has been found. The earlier CSA note covers the April campaign only. [1][3][5][6]",
+      "Elastic's December post does not restate delivery and makes no attribution claim. It says suspected management portals went up and down and their role is unconfirmed. [1]",
+      "Elastic's first domain, fddddee32[.]com, is described as an embedded fallback and downloader host, and sergifdhs[.]com as decoded from a 28 July transaction, not the embedded downloader. Blocking one does not cover the other. [1]"
      ]
     },
     {
@@ -51595,7 +51623,7 @@
    "severity": "High",
    "topic": "Malware",
    "started": "2026-09",
-   "updated": "2026-12-15",
+   "updated": "2026-12-18",
    "takeaways": [
     "QuartzLine, which Expel says Mandiant tracks as CLOUDHAZE, is a Windows PDF viewer that really works and carries a hidden backdoor that can run any command. [1][2]",
     "Expel confirmed 38 incidents across 32 customers as of 20 October, with Google ads among the routes to the installer. [1]",
@@ -51698,6 +51726,14 @@
      ]
     },
     {
+     "d": "2026-10-20",
+     "t": "Broadcom protection bulletin",
+     "x": "Broadcom published detections and web categorisation for QuartzLine. [7]",
+     "s": [
+      7
+     ]
+    },
+    {
      "d": "2026-12-07",
      "t": "TrendAI publishes",
      "x": "TrendAI described sector spread and a three-generation chain. [3]",
@@ -51720,6 +51756,15 @@
      "x": "Argos rechecked the open gaps in this story against newly opened sources. [6]",
      "s": [
       6
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Story deepened",
+     "x": "Argos added vendor protections and tested an attribution tag that no report supports. [7][8]",
+     "s": [
+      7,
+      8
      ]
     }
    ],
@@ -51812,6 +51857,23 @@
      "h": "Filling the gaps: checked 15 December",
      "p": [
       "TrendAI's indicators are partly reproduced by Cyber Security News and can be hunted now: the domains westbeavers[.]com, motherotters[.]com and topsmagnificentgrade[.]com, the files %LOCALAPPDATA%\\QuartzLine\\quartzline.exe and %LOCALAPPDATA%\\Caira\\caira.exe, and the scheduled tasks QuartzlineUpdateCheck and CairaServiceCheck. The full table is longer. [6]"
+     ]
+    },
+    {
+     "h": "Vendor protections and independent confirmation (added 18 Dec)",
+     "p": [
+      "Broadcom's bulletin of 20 October describes QuartzLine as a Windows program posing as a fully working PDF reader, credits Expel with reporting it, and says the Zenith backdoor can run system commands, manipulate Chromium browser data and deploy more malware. [7]",
+      "It adds that attackers harvested Chrome information within days of infection, pushed updated builds and installed secondary remote access trojans that fetch further threats including IronBark. This matches Expel's account but is derived from it, so it is not independent evidence. [7][1]",
+      "Broadcom lists detections by name (a Trojan.Gen.MBT file signature and several Heur.AdvML machine-learning detections), web categorisation of observed domains and IPs, and a Carbon Black policy that blocks known, suspect and potentially unwanted software and delays execution for a cloud scan. The bulletin gives no hashes or domains. [7]",
+      "Argos judgement: the existence of vendor signatures confirms the family is now known to endpoint products, but older installs persisted by scheduled tasks may still beacon, as the earlier sections describe."
+     ]
+    },
+    {
+     "h": "A claim Argos could not support (added 18 Dec)",
+     "p": [
+      "SOCRadar's IOC Radar entry for the Rogue Authority report lists nine indicators, including three file hashes and domains that match this story's list (westbeavers[.]com, motherotters[.]com, healskills[.]com), and tags two named threat actors in a relationship graph. [8]",
+      "The page contains no sentence attributing QuartzLine to either actor, and does not say whether the tags came from an analyst or an automated process. Neither Expel, Rogue Authority, TrendAI nor Broadcom names an actor, so Argos does not treat the tags as attribution. [8][1][2][3][7]",
+      "The same page lists source-code file names as if they were domains, which shows its extraction is automated and imperfect. [8]"
      ]
     },
     {
@@ -51981,7 +52043,8 @@
    "assets": "Windows endpoints where users can install software; Chrome and other Chromium browsers; unmanaged or non-EDR devices.",
    "gaps": [
     "Checked 15 Dec: no attribution to a known actor or total victim count has been published. [6]",
-    "Sector shares come from one vendor's customer visibility (single-source). [6]"
+    "Sector shares come from one vendor's customer visibility (single-source). [6]",
+    "An aggregator tags two named actors against the report; no source states attribution. [8]"
    ],
    "sources": [
     {
@@ -52031,6 +52094,22 @@
      "date": "8 Dec 2026",
      "url": "https://cybersecuritynews.com/fake-pdf-reader/amp/",
      "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "QuartzLine Zenith Backdoor (protection bulletin)",
+     "pub": "Broadcom (Symantec) Security Center",
+     "date": "20 Oct 2026",
+     "url": "https://www.broadcom.com/support/security-center/protection-bulletin/quartzline-zenith-backdoor",
+     "type": "Vendor bulletin"
+    },
+    {
+     "n": 8,
+     "title": "IOC Radar entry for Rogue Authority's QuartzLine report",
+     "pub": "SOCRadar",
+     "date": "16 Oct 2026 (first seen)",
+     "url": "https://socradar.io/free-tools/ioc-radar/reports/a-signed-pdf-viewer-that-quietly-takes-orders-the-quartzline-zenith-backdoor-rogueauthority-org-d7a37c526a13",
+     "type": "Threat-intelligence aggregator"
     }
    ],
    "families": [
@@ -96500,7 +96579,7 @@
    "severity": "High",
    "topic": "Healthcare and critical infrastructure",
    "started": "2026-09-12",
-   "updated": "2026-12-16",
+   "updated": "2026-12-18",
    "takeaways": [
     "CVE-2026-149353 (CVSS 10.0) lets an attacker who can reach the management port of a secunet konnektor PTV6 delete all management accounts without logging in, after which a default SUPER_ADMIN account that is identical on every device applies. [1][2]",
     "A second flaw, CVE-2026-149352 (CVSS 9.9), lets an enrolled client system read the management key store through an XPath injection and sign itself a SUPER_ADMIN token. [1]",
@@ -96577,6 +96656,17 @@
      "s": [
       1,
       2
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Story deepened",
+     "x": "Argos added the finder advisories' root-cause detail, the limits of the public proof of concept and version and credit discrepancies. [7][8][9][10]",
+     "s": [
+      7,
+      8,
+      9,
+      10
      ]
     }
    ],
@@ -96655,6 +96745,34 @@
      ]
     },
     {
+     "h": "Technical detail from the finder's advisories (added 18 Dec)",
+     "p": [
+      "turingpoint's advisory for CVE-2026-149353 says the alternative-login endpoint used for the factory reset needs no authentication, and that the token filter exempts its path. The backend compares the supplied response with a fixed value and does not check whether a reset is in progress or validate any challenge. [7]",
+      "On a match the application connector deletes all management accounts, and default configuration then restores a SUPER_ADMIN account with the same credentials on every device. The attacker needs network access to the management port, but no credentials and no physical access, which bypasses the intended button-press requirement. [7]",
+      "The advisory also mentions an option to trigger a full factory reset and reboot. Its CVSS 3.1 vector is AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H, score 10.0. [7][9]",
+      "The second advisory, for CVE-2026-149352, scores 9.9 (PR:L, so a valid enrolled client certificate is needed) and lists CWE-643 (XPath injection), CWE-918 (server-side request forgery) and CWE-321, because the TLS key under the alias valid also signs management tokens. [8]",
+      "Per the advisory, the EventService subscription filter is syntax-checked only when stored and is then evaluated on every event with document access enabled, so it can fetch internal resources. An internal REST service answers without authentication and returns the management keystore and its passwords. The session-value check in the token is skipped when no user is logged in. [8]",
+      "Both advisories were issued by the finder and say secunet confirmed the issues and fixed them in 6.1.4; neither independently verifies the fix. [7][8]"
+     ]
+    },
+    {
+     "h": "How strong is the proof? (added 18 Dec)",
+     "p": [
+      "turingpoint says it did not run the full reset against its lab device, because that deletes the accounts, so its demonstration of CVE-2026-149353 is partly inferred from code analysis. [7]",
+      "For CVE-2026-149352 the advisory describes a lab demonstration on firmware 6.0.8: the keystore was retrieved and a token signed with it passed the management TLS certificate check. The advisory says no code execution follows. [8]",
+      "Neither advisory reports exploitation in the wild. SecurityOnline's tracker also says no exploitation is confirmed for CVE-2026-149352 and gives a 30-day EPSS of 0.71%, which is a probability estimate, not evidence of exploitation. [10]",
+      "Argos judgement: treat CVE-2026-149353 as credible and severe, but note the headline reset has not been shown end to end on a device in the public material."
+     ]
+    },
+    {
+     "h": "Conflicting or differing details (added 18 Dec)",
+     "p": [
+      "Affected versions differ in wording. The CVE record view says any version before 6.1.4 is affected. [9] The advisories say firmware up to and including 6.0.8, the version tested, and name 6.1.4 as the fix. [7][8] The earlier-cited Ostorlab post advises treating 6.1.0 to 6.1.3 as affected until confirmed. [1] These are consistent only if 6.1.0 to 6.1.3 were not individually tested, which no source states.",
+      "Credit: the CVE record view names Jan Kahmen of turingpoint as the finder. [9] The advisory pages name only the turingpoint team. [7][8]",
+      "The advisories give only the 12 September report date; vendor contact, disclosure and patch dates are not stated in them. [7][8] The 15 December publication date comes from the CVE record view. [9]"
+     ]
+    },
+    {
      "h": "Argos assessment",
      "p": [
       "Severity High, status Developing: the technical impact is maximal and the sector is critical, but a fix is available and exploitation is not reported. Confidence is high on the existence of the flaws and moderate on real-world exposure. [1][2][4]",
@@ -96717,7 +96835,9 @@
    "gaps": [
     "No count of deployed or vulnerable units. [1]",
     "Fix confirmed by vendor statement only; no public patch diff. [1]",
-    "Argos could not open the CVE.org record pages directly; record contents are taken from pages that mirror them. [2][4]"
+    "Argos could not open the CVE.org record pages directly; record contents are taken from pages that mirror them. [2][4]",
+    "Reset flaw not shown end to end by the finder, partly code analysis. [7]",
+    "Fix confirmed by vendor statement in both finder advisories; no independent verification. [7][8]"
    ],
    "iocs": [],
    "detections": [],
@@ -96770,6 +96890,38 @@
      "date": "Oct-Nov 2026",
      "url": "https://www.drweb.de/ti-stoerung-dns-schluessel-konnektoren-update/",
      "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "TP-2026-179: secunet konnektor, unauthenticated admin reset (CVE-2026-149353)",
+     "pub": "turingpoint GmbH",
+     "date": "Dec 2026 (report date 12 Sep 2026)",
+     "url": "https://turingpoint.de/en/advisories/tp-2026-179/",
+     "type": "Primary (finder advisory)"
+    },
+    {
+     "n": 8,
+     "title": "TP-2026-178: secunet konnektor, management takeover via XPath filter (CVE-2026-149352)",
+     "pub": "turingpoint GmbH",
+     "date": "Dec 2026 (report date 12 Sep 2026)",
+     "url": "https://turingpoint.de/advisories/tp-2026-178/",
+     "type": "Primary (finder advisory)"
+    },
+    {
+     "n": 9,
+     "title": "CVE-2026-149353 record view (ENISA-assigned)",
+     "pub": "threatint CVE viewer",
+     "date": "15 Dec 2026",
+     "url": "https://cve.threatint.com/CVE/CVE-2026-149353",
+     "type": "CVE record mirror"
+    },
+    {
+     "n": 10,
+     "title": "CVE-2026-149352: management takeover via XPath filter in EventService Subscribe",
+     "pub": "SecurityOnline CVE Watchtower",
+     "date": "15 Dec 2026",
+     "url": "https://securityonline.info/cve-watchtower/cve-2026-149352/",
+     "type": "Vulnerability tracker"
     }
    ]
   },

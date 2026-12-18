@@ -87,6 +87,7 @@ step("Natural hazards (USGS earthquakes, GDACS)",["update_hazards.py"],optional=
 step("Alerts (surges, regional bursts, pair tone drops)",["build_alerts.py"],optional=True,sid="alerts",timeout=120)
 step("MITRE ATT&CK technique table",["update_attack.py"],sid="attack")
 step("Definitions (CISA KEV, MITRE ATT&CK, NVD at its limit, glossary)",["build_definitions.py"],optional=True,sid="definitions",timeout=420)
+step("Tags (typed, canonical names, every feed)",["build_tags.py"],optional=True,sid="tags",timeout=240)
 if "--cams" in sys.argv:step("US traffic cameras",["update_traffic_cams.py"],sid="cams")
 step("Open threat feeds (abuse.ch, IPsum, OpenPhish)",["update_intel.py"],sid="intel")
 step("Open security datasets (cached, summaries only)",["update_datasets.py"],optional=True,sid="datasets",timeout=600)

@@ -25,6 +25,17 @@ for p in ["candidates.html","news.html","reports.html","countries.html","datalab
 nav = open(os.path.join(H, "argos_nav.js"), encoding="utf-8").read()
 for t in sorted(set(re.findall(r'"([a-z0-9_-]+\.html)(?:[#?][^"]*)?"', nav))): ok(t, 100)
 for j in ["story_candidates.json","actor_links.json","country_risk.json","search_index.json","stories.json"]: ok(j, 20, js=True)
+for j in ["data/tags.json","data/definitions.json","data/glossary.json"]: ok(j, 20, js=True)
+for j in ["argos_tags.js","datalab_link.js","datalab_search.js","datalab_3d.js"]: ok(j, 500)
+cy = ok("cyber.html")
+if cy and b"honeypot" not in cy: bad.append("cyber.html: no honeypot tab")
+if cy and b"lookup" not in cy: bad.append("cyber.html: no lookup tab")
+r = os.path.join(H, "test_tags.py")
+if os.path.exists(r):
+    import subprocess
+    n += 1
+    x = subprocess.run([sys.executable, r], capture_output=True, text=True, cwd=H)
+    if x.returncode: bad.append("test_tags.py: " + (x.stdout.strip().splitlines() or ["failed"])[-1][:200])
 print(f"{n} checks, {len(bad)} problem(s)")
 for b in bad: print("  FAIL", b)
 print("PASS" if not bad else "FAIL")
