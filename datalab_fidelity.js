@@ -113,6 +113,26 @@
   /* leak-site names that ATT&CK tracks as a group of the same name */
   var RANSOM_OPS = { play: 1, inc: 1, medusa: 1, bianlian: 1, blackbasta: 1, rhysida: 1, akira: 1, qilin: 1, royal: 1, blacksuit: 1, lockbit: 1, ragnarlocker: 1, cuba: 1, avoslocker: 1, vicesociety: 1, daixin: 1, moneymessage: 1, embargo: 1, ransomhub: 1, hive: 1, conti: 1 };
   var KEYED = { ac: 1, mw: 1, rg: 1, vd: 1, lm: 1 };
+  /* BLOCK LIST: names that are also everyday words, so a match in free text is almost always a false name.
+     Each entry is a typed key (type:canonical name) and a note. Matches for these keys are dropped when entities are read out of text
+     (AF.resolve) and no tagged-indicator card is built for them from a search word (AF.blocked). A direct search for the name still works.
+     A value of "Ransomware claims" means the key is still accepted from records of that data group, where the name is a real leak-site brand.
+     To add or remove one: edit this table, nothing else. Added 2026-12-18 after the 30-query duplicate QA. */
+  var BLOCK = {
+    "rg:inc": "Ransomware claims",   // "Inc" is the end of every company name; INC Ransom is only trusted inside the claims feed
+    "rg:azur": 0,                    // short for Azure / French "azur"
+    "rg:eclipse": 0,                 // IDE, solar eclipse
+    "rg:tempest": 0,                 // storm, TEMPEST emissions standard
+    "mw:net": 0,                     // ATT&CK software "Net" (net.exe) vs the word "net"
+    "mw:tor": 0,                     // the Tor network, "Tor" as a name
+    "ac:cobalt": 0,                  // the element, Cobalt Strike is a different thing (tool)
+    "ac:silence": 0,                 // the common word
+    "lm:chaos": 0,                   // model-tagged "chaos"
+    "vd:android": 0,                 // an operating system, not a company
+    "vd:linux": 0                    // an operating system, not a company
+  };
+  AF.BLOCK = BLOCK;
+  AF.blocked = function (name) { var c = AF.canon(name); return ["rg", "mw", "ac", "lm", "vd"].some(function (t) { return Object.prototype.hasOwnProperty.call(BLOCK, t + ":" + c) && !BLOCK[t + ":" + c]; }); };
   AF.cur = null;                                                              // the registry in use
   AF.key = function (t, name) { var k = t + ":" + (KEYED[t] ? AF.canon(name, t) : String(name).toLowerCase()); return (AF.cur && AF.cur.same[k]) || k; };
   function dispBase(n) { return String(n).replace(/[\s_-]+v?\d{1,2}(?:\.\d+)+$/, "").replace(/\s+\d(?:\.\d)?$/, ""); }
@@ -216,6 +236,7 @@
       /* a one-word leak-site brand needs cyber wording around it; one that is also an everyday word (Pear, Aurora, Everest) needs ransomware wording */
       if (t === "rg" && o.m && !/[\d\s]/.test(o.m) && !(EVERYDAY.test(o.m) ? ransomCtx : ctx)) return;
       var c = AF.canon(o.l, t), k = t + ":" + c;
+      if (Object.prototype.hasOwnProperty.call(BLOCK, k) && !(BLOCK[k] && grp === BLOCK[k])) return;   // block list (see BLOCK)
       if (reg.amb[c] && (t === "ac" || t === "rg")) {                             // same name, two different things: let the context decide
         var want = grp === "Threat actors (MITRE ATT&CK)" ? "ac" : ransomCtx ? "rg" : "ac";
         if (t !== want) return;

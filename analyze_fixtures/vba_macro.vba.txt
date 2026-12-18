@@ -1,0 +1,8 @@
+' HARMLESS TEXT FIXTURE for Argos analyzer tests. These strings do nothing; do not execute.
+Attribute VB_Name = "Module1"
+Sub AutoOpen()
+  Dim h As Object
+  Set h = CreateObject("MSXML2.XMLHTTP")
+  Shell "cmd.exe /c echo hello"
+  x = Chr(104) & Chr(116) & Chr(116) & Chr(112) & Chr(58)
+End Sub

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T14:03:00+00:00",
+ "at": "2026-12-18T14:50:38+00:00",
  "checks": [
   {
    "id": "json",
@@ -17,7 +17,7 @@
    "id": "news_ids",
    "label": "News row ids are unique",
    "status": "ok",
-   "detail": "4976 rows"
+   "detail": "28181 rows"
   },
   {
    "id": "news_shape",
@@ -35,7 +35,7 @@
    "id": "markets",
    "label": "Markets series fresh",
    "status": "ok",
-   "detail": "37 series, 1 hours old"
+   "detail": "37 series, 0 hours old"
   },
   {
    "id": "symbols",
@@ -47,13 +47,13 @@
    "id": "symbols_src",
    "label": "All stock-list sources refreshed",
    "status": "warn",
-   "detail": "failed, showing earlier copy: moex, szse, sse"
+   "detail": "failed, showing earlier copy: us, moex, szse, sse, moexwd"
   },
   {
    "id": "pulse",
    "label": "Pulse summary small, fresh, every headline linked",
    "status": "ok",
-   "detail": "63 KB, 0 hours old, 6 headlines, 0 without a link, stale: feed: NVD newly published CVEs (3 days); rss: GitHub security advisories; rss: ACSC advisories (Australia); rss: ACSC alerts (Australia)"
+   "detail": "106 KB, 0 hours old, 6 headlines, 0 without a link, stale: feed: Federal Register: cybersecurity documents; feed: NVD newly published CVEs (3 days); feed: IODA internet outage signals (24 h); feed: NOAA/NWS severe and extreme alerts"
   },
   {
    "id": "links",
@@ -65,7 +65,7 @@
    "id": "steps",
    "label": "Last update: every step succeeded",
    "status": "warn",
-   "detail": "failed: labelingest, cyberrss"
+   "detail": "failed: kev, conflicts, hazards, labelingest, spaceweather, astronews, scinews"
   },
   {
    "id": "llm",

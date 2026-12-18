@@ -13,7 +13,7 @@ HUBS = {
  "world": ("World", "Country and region views: hot sheets, conflicts, risk index, relations and markets.",
    [("hotsheet","Hot sheets","hotsheet.html"),("conflicts","Conflicts","conflicts.html"),("risk","Country risk","country-risk.html"),("relations","Relations","relations.html"),("markets","Markets","markets.html")]),
  "cyber": ("Cyber", "Exploited vulnerabilities, ransomware claims, indicator lookup, threat actors and our honeypot.",
-   [("vulns","Vulnerabilities","vulns.html"),("ransomware","Ransomware","ransomware.html"),("lookup","Indicator lookup","lookup.html"),("actors","Threat actors","actors.html"),("honeypot","Honeypot","honeypot.html")]),
+   [("vulns","Vulnerabilities","vulns.html"),("ransomware","Ransomware","ransomware.html"),("lookup","Indicator lookup","lookup.html"),("analyze","Malware analyzer","analyze.html"),("actors","Threat actors","actors.html"),("honeypot","Honeypot","honeypot.html")]),
  "research": ("Research", "Threat stories, unwritten story candidates, topic dossiers and long-form posts.",
    [("stories","Stories","stories.html"),("candidates","Candidates","candidates.html"),("dossier","Dossier","dossier.html"),("blog","Blog","blog.html")]),
 }

@@ -1,0 +1,5 @@
+# HARMLESS TEXT FIXTURE for Argos analyzer tests. These strings do nothing; do not execute.
+import base64, os, socket, pty
+exec(base64.b64decode('cHJpbnQoMSk='))
+os.system('echo hello')
+s = socket.socket(); os.dup2(s.fileno(), 0); pty.spawn('/bin/sh')

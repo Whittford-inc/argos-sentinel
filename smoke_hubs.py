@@ -30,6 +30,21 @@ for j in ["argos_tags.js","datalab_link.js","datalab_search.js","datalab_3d.js"]
 cy = ok("cyber.html")
 if cy and b"honeypot" not in cy: bad.append("cyber.html: no honeypot tab")
 if cy and b"lookup" not in cy: bad.append("cyber.html: no lookup tab")
+# analyzer: page, engine, rules file (parses, 100+ rules), fixtures, tab in the cyber hub
+ok("analyze.html", 2000); ok("analyze_engine.js", 5000)
+ar = ok("analyze_rules.json", 1000, js=True)
+if ar and len(json.loads(ar).get("rules", [])) < 100: bad.append("analyze_rules.json: fewer than 100 rules")
+ok("analyze_fixtures/expected.json", 50, js=True)
+if cy and b"analyze.html" not in cy: bad.append("cyber.html: no malware analyzer tab")
+if b"analyze.html" not in nav.encode() and "v=analyze" not in nav: bad.append("argos_nav.js: no analyzer link")
+import shutil
+if shutil.which("node"):
+    import subprocess
+    for tf in ["tests/analyze.test.js"]:
+        if os.path.exists(os.path.join(H, tf)):
+            n += 1
+            x = subprocess.run(["node", tf], capture_output=True, text=True, cwd=H)
+            if x.returncode: bad.append(tf + ": " + (x.stdout.strip().splitlines() or ["failed"])[-1][:200])
 r = os.path.join(H, "test_tags.py")
 if os.path.exists(r):
     import subprocess

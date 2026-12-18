@@ -1,0 +1,13 @@
+# HARMLESS TEXT FIXTURE for Argos analyzer tests. These strings do nothing; do not execute.
+import argparse
+import json
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('path')
+    a = p.parse_args()
+    with open(a.path) as f:
+        print(len(json.load(f)))
+
+if __name__ == '__main__':
+    main()

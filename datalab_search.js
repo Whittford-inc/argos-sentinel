@@ -67,6 +67,56 @@ function countryCard(c,HS,AL){var h=HS&&HS.sheets&&HS.sheets[c.iso],go=(h&&h.go)
  '<div class="sx-m" style="margin-top:6px">Top signals: '+H((c.signals||[]).slice(0,5).map(function(s){return s.name+" ("+s.count+")"}).join("; ")||"none")+"</div>"+
  (alerts.length?'<div class="sx-m" style="margin-top:6px">Alerts: '+alerts.map(function(a){return H(a.title)}).join(" · ")+"</div>":"")+
  '<div class="sx-lk"><a href="hotsheet.html?c='+encodeURIComponent(c.iso)+'">Country hot sheet</a><a href="country-risk.html">Country risk table</a><a href="conflicts.html">Conflicts map</a><a href="news.html">News</a><a href="relations.html">Relations</a></div></div>'}
+/* ---- ARGOS-Data tagged indicators: data/ioc_tag_index.json, data/ioc_tags/XX.json (shard = FNV-1a 32-bit of the lowercase value, &0xFF), data/ioc_tags_meta.json ---- */
+var LASTD_IO=null;
+function ioShard(v){var b=new TextEncoder().encode(String(v)),h=0x811C9DC5;for(var i=0;i<b.length;i++){h^=b[i];h=Math.imul(h,0x01000193)>>>0}return("0"+(h&255).toString(16)).slice(-2)}
+function ioL(s){return String(s||"").split(";").filter(Boolean)}
+/* names: strings to look up (search text, actor name, aliases, ATT&CK id such as G0007). Returns {a:actorEntry,f:familyEntry} or null. Block-listed everyday words are skipped. */
+function ioName(D,names){var I=D&&D.ioct;if(!I||!I.actors)return null;var seen={},out={a:null,f:null};
+ (names||[]).forEach(function(x){if(!x)return;var l=String(x).trim().toLowerCase();if(!l||seen[l])return;seen[l]=1;
+  var gid=I.gid&&I.gid[l];if(gid)l=gid;else if(AF.blocked&&AF.blocked(x))return;
+  if(!out.a&&Object.prototype.hasOwnProperty.call(I.actors,l))out.a=I.actors[l];
+  if(!out.f&&Object.prototype.hasOwnProperty.call(I.families,l))out.f=I.families[l]});
+ return out.a||out.f?out:null}
+function ioSrc(D,id){var m=D&&D.iocm&&D.iocm.sources&&D.iocm.sources[id];return m?'<a href="'+H(m.u)+'" target="_blank" rel="noopener">'+H(m.n)+"</a> ("+H(m.l)+")":H(id)}
+function ioAtk(id){var s=/^S/i.test(id);return'<a class="sx-ioc-t" href="https://attack.mitre.org/'+(s?"software/":"groups/")+H(id)+'/" target="_blank" rel="noopener">'+H(id)+"</a>"}
+function ioTq(id){return'<a class="sx-ioc-t" href="https://attack.mitre.org/techniques/'+H(id).replace(".","/")+'/" target="_blank" rel="noopener">'+H(id)+"</a>"}
+function ioChip(n){return'<a class="sx-ioc-t" href="#q='+encodeURIComponent(n)+'">'+H(n)+"</a>"}
+function ioTagCard(cl,D){var r=D&&D.ioctRow;if(!r)return"";var a=ioL(r.a),f=ioL(r.f);
+ var h='<div class="sx-card"><div class="sx-h"><b>Tagged in ARGOS-Data</b> <span class="sx-m">'+H(r.t||"")+" · "+H(cl.v)+'</span></div><div class="sx-v"><span class="sx-bad">Named by published threat-intelligence lists</span></div><div style="margin:6px 0">'+a.map(ioChip).join("")+f.map(ioChip).join("")+ioL(r.g).concat(ioL(r.s)).map(ioAtk).join("")+ioL(r.q).slice(0,8).map(ioTq).join("")+(ioL(r.q).length>8?' <span class="sx-m">+'+(ioL(r.q).length-8)+" more techniques</span>":"")+ioL(r.v).map(ioChip).join("")+"</div>";
+ if(r.fp)h+='<div class="sx-bad">Possible false positive: '+H(r.fp)+"</div>";
+ h+='<div class="sx-row"><b>Confidence</b><div class="sx-m">'+H(r.cf)+" · "+H(r.n)+" source"+(r.n==1?"":"s")+(r.c?" · "+H(r.c):"")+(r.st?" · "+H(r.st):"")+(r.fs||r.ls?" · seen "+H(r.fs||"?")+" to "+H(r.ls||"?"):"")+(r.k?" · CISA KEV "+H(r.k):"")+'</div></div><div class="sx-row"><b>Sources</b><div class="sx-m">'+ioL(r.so).map(function(x){return ioSrc(D,x)}).join(", ")+"</div></div>";
+ if(r.nt)h+='<div class="sx-row"><b>Notes</b><div class="sx-m">'+H(r.nt)+"</div></div>";
+ return h+'<div class="sx-lk">'+(/^https?:\/\//.test(r.rf||"")?'<a href="'+H(r.rf)+'" target="_blank" rel="noopener">Reference</a>':"")+'<a href="lookup.html?q='+encodeURIComponent(cl.v)+'">Indicator lookup</a></div></div>'}
+function ioNameOne(D,e,kind){var tt=Object.keys(e.t||{}).map(function(k){return H(k)+" "+Number(e.t[k]).toLocaleString()}).join(" · ");
+ return'<div class="sx-card"><div class="sx-h"><b>'+H(e.name)+'</b> <span class="sx-m">'+(kind==="a"?"threat actor":"malware family")+" · tagged indicators in ARGOS-Data</span></div>"+
+  '<div class="sx-row"><b>Indicators</b><div class="sx-m">'+Number(e.n).toLocaleString()+" tagged ("+tt+")"+(e.first?" · seen "+H(e.first)+" to "+H(e.last||"now"):"")+"</div></div>"+
+  ((e.g&&e.g.length)?'<div class="sx-row"><b>ATT&amp;CK</b><div>'+e.g.map(ioAtk).join("")+"</div></div>":"")+
+  ((e.x&&e.x.length)?'<div class="sx-row"><b>'+(kind==="a"?"Families":"Actors")+"</b><div>"+e.x.slice(0,16).map(ioChip).join("")+"</div></div>":"")+
+  ((e.src&&e.src.length)?'<div class="sx-row"><b>Top sources</b><div class="sx-m">'+e.src.map(function(x){return ioSrc(D,x)}).join(", ")+"</div></div>":"")+
+  ((e.top&&e.top.length)?'<div class="sx-row"><b>Sample indicators</b><div class="sx-m">'+e.top.slice(0,6).map(function(p){return'<a href="#q='+encodeURIComponent(p[1])+'">'+H(p[1])+"</a> ("+H(p[0])+")"}).join(" · ")+"</div></div>":"")+
+  '<div class="sx-lk"><a href="lookup.html?q='+encodeURIComponent(e.name)+'">Indicator lookup</a></div></div>'}
+function ioNameCard(o){if(!o)return"";var D=LASTD0();return(o.a?ioNameOne(D,o.a,"a"):"")+(o.f?ioNameOne(D,o.f,"f"):"")}
+function LASTD0(){return LASTD_IO}
+/* Marks actor and malware nodes with their tagged-indicator count, joins actor and family nodes that share tagged indicators,
+   and for an indicator search adds the tagged actor, family and CVE nodes (4 of each at most). */
+function iocLinks(G,D){var I=D&&D.ioct;if(!I||!I.actors)return;var byk={};G.nodes.forEach(function(n){byk[n.k]=n});
+ var SRC="https://github.com/Whittford-inc/argos-sentinel-data",found=[];
+ function ent(n){if(n.t==="ac"){var g=AF.cur&&AF.cur.g&&AF.cur.g[n.k],gid=g&&g.id&&I.gid&&I.gid[String(g.id).toLowerCase()];if(gid&&I.actors[gid])return I.actors[gid]}
+  var l=String(n.l||"").toLowerCase();if(AF.blocked&&AF.blocked(n.l))return null;
+  if(n.t==="ac")return Object.prototype.hasOwnProperty.call(I.actors,l)?I.actors[l]:null;
+  if(n.t==="mw"||n.t==="rg")return Object.prototype.hasOwnProperty.call(I.families,l)?I.families[l]:(Object.prototype.hasOwnProperty.call(I.actors,l)?I.actors[l]:null);return null}
+ G.nodes.forEach(function(n){var e=ent(n);if(e){n.ioc={n:e.n,name:e.name};found.push({n:n,e:e})}});
+ function has(list,name){var l=String(name||"").toLowerCase();return(list||[]).some(function(x){return String(x).toLowerCase()===l})}
+ var added=0;
+ found.forEach(function(A){if(A.n.t!=="ac")return;found.forEach(function(F){if(F===A||F.n.t==="ac"||added>=40)return;
+  if(has(A.e.x,F.e.name)||has(F.e.x,A.e.name)){var lo=A.n.k<F.n.k?A.n.k:F.n.k,hi=A.n.k<F.n.k?F.n.k:A.n.k,ex=G.emap[lo+"|"+hi];if(ex&&ex.s)return;
+   sedge(G,A.n.k,F.n.k,"shares indicators","ARGOS-Data tags indicators with both "+A.n.l+" and "+F.n.l,SRC);added++}})});
+ var r=D.ioctRow,q=G.qk&&byk[G.qk];
+ if(r&&q){function nn(k,l,t){if(!byk[k]){var n={k:k,t:t,l:l,n:1,rec:[],hop:1,doc:1};G.nodes.push(n);byk[k]=n}return byk[k]}
+  ioL(r.a).slice(0,4).forEach(function(nm){if(AF.blocked(nm))return;var k=AF.key("ac",nm),n=nn(k,(AF.cur&&AF.cur.label[k])||nm,"ac"),e=I.actors[nm.toLowerCase()];if(e)n.ioc={n:e.n,name:e.name};sedge(G,q.k,k,"tagged as","ARGOS-Data tags "+(r.t||"this indicator")+" as actor "+nm,SRC)});
+  ioL(r.f).slice(0,4).forEach(function(nm){if(AF.blocked(nm))return;var k=AF.key("mw",nm),n=nn(k,(AF.cur&&AF.cur.label[k])||nm,"mw"),e=I.families[nm.toLowerCase()];if(e)n.ioc={n:e.n,name:e.name};sedge(G,q.k,k,"tagged as","ARGOS-Data tags "+(r.t||"this indicator")+" as malware family "+nm,SRC)});
+  ioL(r.v).filter(function(x){return/^cve-\d{4}-\d{4,}$/i.test(x)}).slice(0,4).forEach(function(c){c=c.toUpperCase();var k="cve:"+c;nn(k,c,"cve");sedge(G,q.k,k,"tagged as","ARGOS-Data tags "+(r.t||"this indicator")+" with "+c,SRC)})}}
 function iocCard(cl,IO,api,HITS){var rows=[];
  if(IO&&IO.corroborated)IO.corroborated.forEach(function(r){if(r[0]===cl.v)rows.push({f:"Corroborated IP index",d:"Named by "+r[1].length+" independent lists: "+r[1].join(", ")})});
  (api&&api.hits||[]).forEach(function(x){rows.push({f:x.feed,d:x.detail})});
@@ -301,7 +351,7 @@ function kevLinks(G,D){var K=D.kev&&D.kev.vulnerabilities;if(!K)return;if(!K._ix
  pairs(cwe,"same weakness",function(k,a,b){return"CISA KEV tags "+a.l+" and "+b.l+" with the same weakness, "+k});
  var rows=D.news&&D.news.rows;if(rows){if(!D._cvt){var m={};rows.forEach(function(r){if(r[1]!=="Cyber"||!r[8]||!r[8].length)return;var c=(String(r[4]).match(/CVE-\d{4}-\d{4,}/i)||[])[0];if(c)m[c.toUpperCase()]=r[8].filter(function(x){return/^T\d/.test(x)})});try{Object.defineProperty(D,"_cvt",{value:m,enumerable:false,configurable:true})}catch(e){D._cvt=m}}
   cv.forEach(function(n){(D._cvt[String(n.l).toUpperCase()]||[]).forEach(function(t){var tk="tq:"+t;if(byk[tk])sedge(G,n.k,tk,"reported mapping","Argos maps "+n.l+" to ATT&CK "+t+" by a keyword rule (a pointer, not an official mapping)","https://attack.mitre.org/techniques/"+t.replace(".","/")+"/").from=""})})}}
-async function structLinks(G,D){try{await structLinks0(G,D)}catch(e){}try{originLinks(G,D)}catch(e){}try{await defLinks(G)}catch(e){}try{kevLinks(G,D)}catch(e){}G.edges=Object.keys(G.emap).map(function(k){return G.emap[k]});scoreEdges(G,D)}
+async function structLinks(G,D){try{await structLinks0(G,D)}catch(e){}try{originLinks(G,D)}catch(e){}try{await defLinks(G)}catch(e){}try{kevLinks(G,D)}catch(e){}try{iocLinks(G,D)}catch(e){}G.edges=Object.keys(G.emap).map(function(k){return G.emap[k]});scoreEdges(G,D)}
 /* Reported origin and sponsor. actor_origin.json (MISP galaxy, CC0; ThreatActor.info records not marked NC-SA) says which country an actor is
    said to operate from (cc) and which state is said to sponsor it (sp). A link says public sources report it. It is not proof, and an actor
    with no sp is "not listed", not "not state-run". */
@@ -487,7 +537,7 @@ function drawGraph(G0,host,D2,depth){
    lab=ee?(e.s?H(e.ty||""):(rl?H(rl)+" · ":"")+e.w):"",xy=' x1="'+p[0]+'" y1="'+p[1]+'" x2="'+p[2]+'" y2="'+p[3]+'"';
   svg+='<g class="sx-eg"><line class="'+cls+'" data-i="'+i+'" data-a="'+H(e.a)+'" data-b="'+H(e.b)+'" style="--c:'+c.toFixed(2)+'"'+xy+' stroke-width="'+sw.toFixed(1)+'"'+(fk?' marker-end="url(#sx-ar'+(cl?"c":og?"o":e.s?"d":"")+')"':"")+'/><line class="sx-eh" data-i="'+i+'"'+xy+'><title>'+H(tip)+'</title></line>'+(lab?'<text class="sx-ew" data-i="'+i+'" x="'+((+p[0]+ +p[2])/2).toFixed(1)+'" y="'+((+p[1]+ +p[3])/2-4).toFixed(1)+'" text-anchor="middle">'+lab+'</text>':"")+'</g>'});
  (LS("argos.dl.links")||[]).forEach(function(p){var A=byk[mig(p[0])],B=byk[mig(p[1])];if(A&&B)svg+='<line class="sx-usl" x1="'+A.x.toFixed(1)+'" y1="'+A.y.toFixed(1)+'" x2="'+B.x.toFixed(1)+'" y2="'+B.y.toFixed(1)+'"><title>Linked by you: '+H(A.l+" — "+B.l)+'</title></line>'});
- N.forEach(function(n,i){var T=TYPES[n.k===G.qk&&n.t==="q"?"q":n.t]||TYPES.q,lab=n.l.length>(W<520?15:26)?n.l.slice(0,(W<520?14:25))+"…":n.l,ci=ui.clus?CL.cid[n.k]:null,fill=ci!=null?CPAL[ci%8]:T.c,cls="sx-n sx-h"+(n.hop||1)+(ui.pins[n.k]?" pin":"")+(ui.msel&&ui.msel[n.k]?" sel":"")+(ui.hlnew&&prevSet&&newN.indexOf(n)>=0?" nw":"")+(ui.thin&&n.t!=="q"&&n.t!=="hub"&&n.t!=="it"&&!n.doc&&n.rec.length&&srcCount(G,n)<=1?" thin":"")+(ui.clus&&brk[n.k]?" br":"");svg+='<g class="'+cls+'" data-k="'+H(n.k)+'" tabindex="0" role="button" aria-label="'+H(T.n+": "+n.l+", named in "+n.n+" items")+'"><circle cx="'+n.x.toFixed(1)+'" cy="'+n.y.toFixed(1)+'" r="'+n.r.toFixed(1)+'" fill="'+fill+'" fill-opacity="'+(n.k===G.qk?.95:n.t==="it"?.5:.9)+'" stroke="'+(n.k===G.qk?"#fff":"rgba(0,0,0,.45)")+'" stroke-width="'+(n.k===G.qk?3:1)+'"/><text class="sx-tl" x="'+n.x.toFixed(1)+'" y="'+(n.y+4).toFixed(1)+'" text-anchor="middle">'+T.l+'</text><text class="sx-lb'+(n.lh?" lh":"")+'" x="'+n.lp[3].toFixed(1)+'" y="'+n.lp[4].toFixed(1)+'" text-anchor="'+n.lp[2]+'">'+(n.t==="it"?"":H(lab))+'</text><title>'+H(n.l)+'</title></g>'});
+ N.forEach(function(n,i){var T=TYPES[n.k===G.qk&&n.t==="q"?"q":n.t]||TYPES.q,lab=n.l.length>(W<520?15:26)?n.l.slice(0,(W<520?14:25))+"…":n.l,ci=ui.clus?CL.cid[n.k]:null,fill=ci!=null?CPAL[ci%8]:T.c,cls="sx-n sx-h"+(n.hop||1)+(ui.pins[n.k]?" pin":"")+(ui.msel&&ui.msel[n.k]?" sel":"")+(ui.hlnew&&prevSet&&newN.indexOf(n)>=0?" nw":"")+(ui.thin&&n.t!=="q"&&n.t!=="hub"&&n.t!=="it"&&!n.doc&&n.rec.length&&srcCount(G,n)<=1?" thin":"")+(ui.clus&&brk[n.k]?" br":"");svg+='<g class="'+cls+'" data-k="'+H(n.k)+'" tabindex="0" role="button" aria-label="'+H(T.n+": "+n.l+", named in "+n.n+" items")+'"><circle cx="'+n.x.toFixed(1)+'" cy="'+n.y.toFixed(1)+'" r="'+n.r.toFixed(1)+'" fill="'+fill+'" fill-opacity="'+(n.k===G.qk?.95:n.t==="it"?.5:.9)+'" stroke="'+(n.k===G.qk?"#fff":"rgba(0,0,0,.45)")+'" stroke-width="'+(n.k===G.qk?3:1)+'"/><text class="sx-tl" x="'+n.x.toFixed(1)+'" y="'+(n.y+4).toFixed(1)+'" text-anchor="middle">'+T.l+'</text><text class="sx-lb'+(n.lh?" lh":"")+'" x="'+n.lp[3].toFixed(1)+'" y="'+n.lp[4].toFixed(1)+'" text-anchor="'+n.lp[2]+'">'+(n.t==="it"?"":H(lab))+'</text><title>'+H(n.l+(n.ioc?" · "+Number(n.ioc.n).toLocaleString()+" tagged indicators in ARGOS-Data":""))+'</title></g>'});
  svg+="</svg>";
  var present={};N.forEach(function(n){present[n.t==="q"?"q":n.t]=1});
  var ln=function(c,arrow){return'<svg class="sx-ln" viewBox="0 0 34 10" width="34" height="10" aria-hidden="true"><line class="sx-e '+c+'" style="--c:.9" x1="1" y1="5" x2="'+(arrow?31:33)+'" y2="5" stroke-width="2.2"'+(arrow?' marker-end="url(#sx-kr'+(c==="sx-st"?"d":c==="sx-cl"?"c":c==="sx-og"?"o":"")+')"':"")+'/></svg>'};
@@ -738,14 +788,15 @@ async function run(q){q=q.trim();if(!q)return;var my=++busy;if(viaNode===1){if(C
  var cl=classify(q),toks=tokens(q);if(cl.kind==="domain"||cl.kind==="ip"||cl.kind==="hash"||cl.kind==="cve")toks=[cl.v.toLowerCase()];
  var need={news:"news_data.json",stories:"stories.json",alerts:"alerts.json",rss:"cyber_rss.json",legal:"legal_items.json",feeds:"threat_feeds.json",pre:"precursors.json",cnews:"conflict_news.json"};
  need.kev="kev.json";need.tone="tone_edges.json";if(cl.kind==="ip"||cl.kind==="domain"||cl.kind==="hash")need.ioc="ioc_index.json";
- need.al="actor_links.json";need.og="actor_origin.json";need.cr="country_risk.json";need.idx="search_index.json";need.llm="llm_news.json";need.stat="search_static.json";if(cl.kind==="text"){need.hs="hotsheets.json";if(toks.join(" ").length<=40)need.sym="symbols.json"}
+ need.al="actor_links.json";need.ioct="data/ioc_tag_index.json";need.iocm="data/ioc_tags_meta.json";need.og="actor_origin.json";need.cr="country_risk.json";need.idx="search_index.json";need.llm="llm_news.json";need.stat="search_static.json";if(cl.kind==="text"){need.hs="hotsheets.json";if(toks.join(" ").length<=40)need.sym="symbols.json"}
  var keys=Object.keys(need),vals=await Promise.all(keys.map(function(k){return J(need[k])}));var D={};keys.forEach(function(k,i){D[k]=vals[i]});if(cl.kind==="text")D.lab=await labRows(q);
  var api=null;if(cl.kind==="ip"||cl.kind==="domain"||cl.kind==="hash"){try{var r=await fetch("/api/ioc?q="+encodeURIComponent(cl.v),{cache:"no-store"});if(r.ok){var d=await r.json();if(d&&Array.isArray(d.hits))api=d}}catch(e){}}
+ if(cl.kind==="ip"||cl.kind==="domain"||cl.kind==="hash"){try{var ish=await J("data/ioc_tags/"+ioShard(cl.v)+".json");D.ioctRow=(ish&&Object.prototype.hasOwnProperty.call(ish,cl.v)&&ish[cl.v])||null}catch(e){D.ioctRow=null}}
  if(my!==busy)return;D._llm=D.llm;alIdx(D.al);AF.registry(D);
  var cards="",c=cl.kind==="text"?countryHit(q,D.cr):null;
  if(c)cards+=countryCard(c,D.hs,D.alerts);
  if(cl.kind==="cve")cards+=cveCard(cl,D.kev);
- if(cl.kind==="ip"||cl.kind==="domain"||cl.kind==="hash")cards+=iocCard(cl,D.ioc,api);
+ if(cl.kind==="ip"||cl.kind==="domain"||cl.kind==="hash")cards+=iocCard(cl,D.ioc,api);if(cl.kind==="ip"||cl.kind==="domain"||cl.kind==="hash")cards+=ioTagCard(cl,D);
  var or=false,res=finders(D,toks,false);
  if(c){var extra=finders(D,[c.name.toLowerCase()],false);var seen={};res.concat(extra).forEach(function(x){seen[x.g+"|"+x.t+"|"+x.u]=x});res=Object.keys(seen).map(function(k){return seen[k]});
   (D.feeds&&D.feeds.feeds&&D.feeds.feeds.ransomware&&D.feeds.feeds.ransomware.items||[]).forEach(function(i){if(i.country===c.iso)res.push({g:"Ransomware claims",t:(i.g||"Unknown group")+" · "+(i.n||"")+" claims · "+(i.sector||""),m:(i.d||"")+" · leak-site claims against victims in "+c.name+", unverified",u:"ransomware.html",s:3,d:i.d||""})})}
@@ -753,6 +804,7 @@ async function run(q){q=q.trim();if(!q)return;var my=++busy;if(viaNode===1){if(C
  if(ag){var sa={};res.forEach(function(x){sa[x.g+"|"+x.t+"|"+x.u]=x});var al2=[ag.n].concat(ag.a).filter(function(a){return a.length>=4&&a.toLowerCase()!==q.toLowerCase()}).slice(0,8);al2.forEach(function(a){finders(D,tokens(a),false).forEach(function(x){sa[x.g+"|"+x.t+"|"+x.u]=x})});res=Object.keys(sa).map(function(k){return sa[k]});aliasNote="This is the threat actor "+ag.n+" (ATT&CK "+ag.id+"). Argos also searched its other names: "+al2.join(", ")+"."}
  var tcx=null;if(cl.kind==="text"&&!c&&!ag&&D.al&&D.al.tac){var ql0=q.trim().toLowerCase();D.al.tac.forEach(function(t){if(t.n.toLowerCase()===ql0||t.id.toLowerCase()===ql0||t.s===ql0.replace(/\s+/g,"-"))tcx=t})}
  if(tcx){aliasNote="This is the ATT&CK tactic "+tcx.n+" ("+tcx.id+"), the goal behind a group of techniques. Actors linked to it are ranked by how many of their documented techniques fall in this tactic, counting techniques that few actors use more heavily.";var gid={};D.al.groups.forEach(function(g){gid[g.id]=g});((D.al.ta||{})[tcx.s]||[]).slice(0,12).forEach(function(r){var g=gid[r.g];if(g)res.push({g:"Threat actors (MITRE ATT&CK)",t:g.n,m:g.id+" · "+r.n+" documented technique"+(r.n>1?"s":"")+" in "+tcx.n+" ("+r.t.join(", ")+")",u:"actors.html?q="+encodeURIComponent(g.n),x:g.n,d:"",s:6})})}
+ if(cl.kind==="text"&&!c){LASTD_IO=D;cards+=ioNameCard(ioName(D,[q,ag&&ag.n].concat((ag&&ag.a)||[])))}
  var note="";if(!res.length&&toks.length>1){res=finders(D,toks,true);or=true;note="No item contained every word, so these match at least one."}
  if(aliasNote)note=(note?note+" ":"")+aliasNote;
  var g={};res.forEach(function(x){(g[x.g]=g[x.g]||[]).push(x)});
@@ -799,5 +851,5 @@ function init(){var f=$("sx-f");if(!f)return;var rt;addEventListener("resize",fu
  var wl=document.createElement("div");wl.id="sx-wl";f.parentNode.insertBefore(wl,f.nextSibling);var iv=document.createElement("div");iv.id="sx-inv";f.parentNode.insertBefore(iv,wl.nextSibling);var cs=document.createElement("div");cs.id="sx-cases";f.parentNode.insertBefore(cs,iv.nextSibling);renderCases();renderWatch();renderInv();checkWatch();
  var P=parseHash(location.hash);if(P.q){PEND=P;$("sx-q").value=P.q;run(P.q)}
  addEventListener("hashchange",function(){var P=parseHash(location.hash);if(P.q&&P.q!==CURQ){PEND=P;$("sx-q").value=P.q;run(P.q)}})}
-window.__sx={finders:finders,entsOf:entsOf,extractors:extractors,tokens:tokens,last:function(){return LAST},data:function(){return LASTD},corpus:function(){return AF.corp}};
+window.__sx={iocLinks:iocLinks,ioName:ioName,ioShard:ioShard,ioTagCard:ioTagCard,ioNameCard:ioNameCard,sedge:sedge,finders:finders,entsOf:entsOf,extractors:extractors,tokens:tokens,last:function(){return LAST},data:function(){return LASTD},corpus:function(){return AF.corp}};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init()})();
