@@ -2,6 +2,1721 @@
  "updated": "2026-12-18",
  "stories": [
   {
+   "id": "booking-com-id-verification-provider-breach-2026-12",
+   "title": "Booking.com: an unnamed ID-verification provider was breached, and passport-type data and selfies may be exposed",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Breach",
+   "started": "2026-12-17",
+   "updated": "2026-12-18",
+   "covers": [
+    "Booking.com",
+    "identity verification",
+    "third-party breach"
+   ],
+   "takeaways": [
+    "Booking.com has told some users that unauthorised parties may have accessed personal information from identity documents, images submitted for verification and the verification results, held at an independent third-party provider. [1][2][5]",
+    "Booking.com says its own systems were not affected and that the provider has investigated, remediated and contained the incident; it has not named the provider, said when access happened, or said how many people are affected. [1][2][4]",
+    "A Booking.com spokesperson told the Dutch news agency ANP that passports and national ID cards may be affected, according to Bitdefender's summary of that exchange (single-source). [3]",
+    "This is separate from Booking.com's April 2026 notice about reservation data, which Malwarebytes says involved names, contact details and booking details; Help Net Security calls the new one the second this year. [2][3][6]",
+    "Every account rests on Booking.com's own customer notice or spokesperson, so treat the facts as one company statement reported many times, not independently confirmed. [1][2][4][5]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1199",
+     "label": "Trusted Relationship",
+     "note": "Argos mapping: the exposure sits at a supplier that holds customer ID data, not at Booking.com. [1][2]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1530",
+     "label": "Data from Cloud Storage",
+     "note": "Argos mapping, low confidence: neither source says where the provider kept the data or how it was accessed. [1][2]"
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-04-13",
+     "t": "Earlier Booking.com notice (reservation data)",
+     "x": "Malwarebytes says Booking.com began notifying customers that unauthorised third parties had accessed reservation data: booking details, names, email and physical addresses and phone numbers. It did not say how many customers were affected. [6]",
+     "s": [
+      6
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Hostelworld intrusion (different company)",
+     "x": "TechRadar, citing BleepingComputer, says unidentified attackers exploited a vulnerability in Hostelworld's infrastructure on or around this date. Nothing links it to Booking.com's provider; BleepingComputer does not say whether the incidents are related. [1][7]",
+     "s": [
+      1,
+      7
+     ]
+    },
+    {
+     "d": "2026-12-16",
+     "t": "Hostelworld disclosure",
+     "x": "BleepingComputer says Hostelworld disclosed its breach the day before its Booking.com article. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Booking.com customer notices reported",
+     "x": "BleepingComputer reported notifications in which Booking.com warned of the third-party incident, and NL Times reported the same day, quoting a spokesperson that an unauthorised third party may have accessed information people gave the service provider. [1][4]",
+     "s": [
+      1,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Further reporting",
+     "x": "Help Net Security said a Reddit user shared the notice; BetaNews and Bitdefender also reported it. Bitdefender cites a spokesperson telling ANP that passports and national ID cards may be affected. [2][3][5]",
+     "s": [
+      2,
+      3,
+      5
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "Booking.com has warned customers of a data breach at an independent identity-verification service provider it uses. [1][2] In notifications seen by BleepingComputer, it said unauthorised third parties may have accessed personal information submitted during identity verification. [1] The quoted wording from the email, as relayed by BetaNews from HackRead, is personal information from identity documents, images customers submitted during verification, and the results of those checks. [5]",
+      "It matters because identity documents and face images cannot be changed the way a password can. Help Net Security quotes Michael Centrella of SecurityScorecard that identity-verification data is hard to change and that criminals can combine reservation details from one breach with identity data from another to build a fuller profile. [2] That combination is plausible here because Booking.com also disclosed a reservation-data exposure in April. [2][6]"
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "No source says how the provider was breached, which product or vulnerability was involved, or which provider it is. [1][2][3] Booking.com's position is that its own systems and platforms were not affected. [1][4] The provider is said to have investigated, remediated, contained the incident and added security measures. [1][2][4]",
+      "The April 2026 incident is described differently. Malwarebytes says criminals appear to have compromised Booking.com's hotel partners, attributing the method to ClickFix phishing against hotel staff, but it links a March 2025 Microsoft report on Storm-1865 only as background and not as a confirmed source for this breach. [6] Bitdefender states the December event is separate from the April one. [3] Argos does not treat the April method as evidence about the December provider."
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "No source gives a count, a country breakdown or the dates of access. [1][2][3][4][5] BleepingComputer says it is not known whether travellers, accommodation partners or both are affected, and Booking.com had not replied to its questions on the provider's name and the number affected when it published. [1]",
+      "On data types the accounts differ in precision. BleepingComputer and Help Net Security give categories (document information, images, results). [1][2] Bitdefender and NL Times add that a spokesperson told ANP passports and national ID cards may be affected; NL Times summarises the data as copies of identity documents and details on ID cards and passports. [3][4] Bitdefender notes that passwords and payment card details are not listed among the exposed items. [3] That is absence of a listing, not a confirmed negative.",
+      "Hostelworld is a different company with a different cause. TechRadar, citing BleepingComputer, says attackers exploited a vulnerability around 10 December and reached names, email addresses, phone numbers, booking dates and property details, and that phishing using real booking details followed. It also says Hostelworld notified the Irish data protection authority. [7] BleepingComputer does not say the two incidents are related. [1]"
+     ]
+    },
+    {
+     "h": "Attack chain and actor",
+     "p": [
+      "No source describes how the provider was breached, and no threat actor is named. [1][2][3] Argos cannot map a kill chain from what is published. The ATT&CK entries above are placeholders for the supplier-trust relationship (Argos mapping), and they should be replaced if the provider or a regulator publishes the method.",
+      "For context only: the downstream risk described by sources is fraud and impersonation using exposed details. Malwarebytes describes scammers using reservation details in the April case to target guests, and TechRadar reports phishing and WhatsApp messages citing real booking details after the Hostelworld breach. [6][7] Neither is evidence that the same actor is involved here."
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "No indicators have been published. [1][2][3] Booking.com says it never asks for card details, usernames, passwords, two-factor PINs or personal data by email, phone, text or WhatsApp, and tells people to hang up if a caller asks for personal information or login credentials. [2] Bitdefender adds that people should be wary of messages asking them to repeat identity checks, pay unexpected fees or share security codes, and should confirm any breach notice through Booking.com's own website or app. [3]",
+      "For organisations, the practical hunt is on your side of the supplier line, not for malware: which of your own suppliers hold ID images (Argos judgement), and whether staff or customers have received messages that cite Booking.com. Argos has no sourced detection rule to offer."
+     ]
+    },
+    {
+     "h": "Mitigation and what is not covered",
+     "p": [
+      "Booking.com's advice to people is to watch for phishing and fraud, especially unsolicited emails, calls or texts asking for personal information or bank transfers, to use unique passwords, and to review bank and card statements, emails, rewards accounts and tax documents. [1][2] Bitdefender advises monitoring bank accounts and credit reports where available, and contacting the issuing authority if document misuse is suspected. [3]",
+      "None of that reverses the exposure. A copied identity document stays valid for years, and Argos judges that affected people should expect impersonation attempts that use document details. That is Argos's judgement and not stated by the sources. Document re-issue is the only way to retire a leaked document number, and no source says Booking.com offers any remedy beyond advice."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "For financial-services readers this is the third-party concentration pattern for know-your-customer data: a firm outsources verification and the supplier holds copies of passports and selfies. Help Net Security's expert suggests reviewing how sensitive data is collected, stored and shared, including whether providers need to keep copies of passports and selfies. [2]",
+      "On regulation, none of the Booking.com sources says a data-protection authority was notified; NL Times does not mention one. [1][2][4] The only regulator notification in the coverage is Hostelworld's to the Irish authority. [7] Malwarebytes recalls a 2021 Dutch fine of 475,000 euros against Booking.com for a late breach report, as background that regulators have acted on Booking.com before. [6] That relates to a past case and says nothing about this one."
+     ]
+    },
+    {
+     "h": "What is not known, and conflicting accounts",
+     "p": [
+      "Not known: the provider, the date and method of access, the number of people, the exact document types and fields, whether travellers, partners or both are affected, and whether any regulator was told. [1][2][4] The notice itself was not opened by Argos; all accounts are second-hand reports of it. [1][2][5]",
+      "Conflicts are small. BetaNews notes that its headline says data was exposed while the text says it may have been, and the company's own wording is 'may have accessed'. [5] Only Bitdefender and NL Times name passports and ID cards, via the ANP exchange; BleepingComputer says the specific ID types are undisclosed. [1][3][4] The sources share one origin, so agreement between them adds little."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos assessment: High, Developing, low-to-moderate confidence. The data types are sensitive and permanent, but scope is unknown and the facts rest on one company statement reported repeatedly. What would raise the rating: a count in the millions, a named provider that serves many firms, or evidence the data was posted or sold. What would lower it: confirmation that only verification results or a small number of records were touched.",
+      "Outlook, 7 days: Argos expects the provider to be named by Booking.com, a regulator or researchers, and for phishing that cites Booking.com to rise; this is a judgement. Outlook, 30 days: a count and regulator notices are the items to watch, and if the provider also serves banks or other travel firms, further disclosures are plausible; no source says so."
+     ]
+    }
+   ],
+   "iocs": [],
+   "detections": [],
+   "families": [],
+   "actions": [
+    {
+     "priority": "P2",
+     "a": "Ask your identity-verification suppliers whether they were affected, what ID images and results they retain, and for how long",
+     "owner": "Vendor-risk lead",
+     "when": "within 7 days",
+     "invest": "low",
+     "risk": "Supplier holding copies of passports and selfies",
+     "metric": "Written answer from each KYC supplier",
+     "src": [
+      2
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Brief fraud and contact-centre teams that customers of Booking.com may receive impersonation attempts using ID details",
+     "owner": "Fraud operations lead",
+     "when": "within 7 days",
+     "invest": "low",
+     "risk": "Social engineering using exposed identity data",
+     "metric": "Briefing issued",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "If staff or customers use Booking.com, remind them it will not ask for card details, passwords or 2FA codes by email, phone, text or WhatsApp",
+     "owner": "Security awareness lead",
+     "when": "within 7 days",
+     "invest": "low",
+     "risk": "Phishing referencing the breach",
+     "metric": "Notice sent",
+     "src": [
+      2
+     ]
+    }
+   ],
+   "assets": "Identity-verification suppliers, stored ID document images and selfies, customer and partner accounts on travel platforms.",
+   "gaps": [
+    "The provider, date, method, scale and actor are unknown. [1][2][4]",
+    "All sources rest on Booking.com's customer notice or spokesperson; I did not see the notice itself. [1][2][5]",
+    "Passport and ID-card detail comes from a spokesperson's comment to ANP as summarised by Bitdefender and NL Times; I did not open ANP. [3][4]",
+    "The Register's April article redirected to a paid-access page and was not opened; the April facts rest on Malwarebytes alone. [6]",
+    "No regulator filing or Booking.com press statement was found in this run."
+   ],
+   "related": {
+    "q": "Booking.com"
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "Booking.com warns of third-party breach exposing ID verification data",
+     "pub": "BleepingComputer",
+     "date": "17 Dec 2026",
+     "url": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
+     "type": "News"
+    },
+    {
+     "n": 2,
+     "title": "Booking.com discloses second breach this year, customers' ID verification data exposed",
+     "pub": "Help Net Security",
+     "date": "18 Dec 2026",
+     "url": "https://www.helpnetsecurity.com/2026/12/18/booking-com-identity-verification-data-breach/",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Booking.com data breach puts passport and ID data at risk",
+     "pub": "Bitdefender HotForSecurity",
+     "date": "18 Dec 2026",
+     "url": "https://www.bitdefender.com/en-us/blog/hotforsecurity/booking-com-data-breach-december-2026",
+     "type": "Vendor blog"
+    },
+    {
+     "n": 4,
+     "title": "Booking.com customers' passport and ID details may have been exposed in data breach",
+     "pub": "NL Times",
+     "date": "17 Dec 2026",
+     "url": "https://nltimes.nl/2026/12/17/bookingcom-customers-passport-details-may-exposed-data-breach",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "Booking.com contacts customers after third-party data breach exposes data",
+     "pub": "BetaNews",
+     "date": "18 Dec 2026",
+     "url": "https://betanews.com/article/booking-com-warns-third-party-data-breach/",
+     "type": "News"
+    },
+    {
+     "n": 6,
+     "title": "Booking.com breach gives scammers what they need to target guests",
+     "pub": "Malwarebytes",
+     "date": "Apr 2026",
+     "url": "https://www.malwarebytes.com/blog/data-breaches/2026/04/booking-com-breach-gives-scammers-what-they-need-to-target-guests",
+     "type": "Vendor blog"
+    },
+    {
+     "n": 7,
+     "title": "Hostelworld warns users a data breach may have exposed guest booking details",
+     "pub": "TechRadar",
+     "date": "17 Dec 2026",
+     "url": "https://www.techradar.com/pro/security/hostelworld-warns-users-a-data-breach-may-have-exposed-guest-booking-details",
+     "type": "News"
+    }
+   ]
+  },
+  {
+   "id": "1password-fake-interview-root-cause-2026-12",
+   "title": "1Password's root-cause report: a fake job interview led from a developer's personal computer to unreviewed code in production and a copy of customer account records",
+   "status": "Stable",
+   "severity": "High",
+   "topic": "Breach",
+   "started": "2026-11-14",
+   "updated": "2026-12-18",
+   "covers": [
+    "1Password",
+    "GitHub",
+    "CI/CD",
+    "fake recruiter",
+    "developer endpoint"
+   ],
+   "takeaways": [
+    "1Password's root-cause analysis, published 17 December, says the November breach began with a fake recruiter's coding challenge run on a developer's personal computer on 14 November, and ended with malicious code deployed to production on 19 November that copied rows from two database tables. [1][3][4]",
+    "1Password says no encrypted vault data, account passwords, Secret Keys or Device Keys were involved, and only the US environment (1Password.com) was affected; it has not published how many customers were affected. [1][2]",
+    "The company names three root causes: a path from a personal computer to a corporate Linux device lacking full security tooling, code that could be tagged for deployment without pull-request approval, and workflows on an unreviewed branch that could read repository secrets. [1]",
+    "Sources disagree on one point of attribution: The Hacker News says the attacker's speed and tooling make AI assistance plausible but unproven, while the 1Password post I opened names no group and does not mention AI. [1][4]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1566.003",
+     "label": "Phishing: Spearphishing via Service",
+     "note": "Argos mapping: a fake recruiter approached a developer on LinkedIn. [3][4]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1204.002",
+     "label": "User Execution: Malicious File",
+     "note": "Argos mapping: the developer ran the coding challenge, which contained the attacker's code. [1][3]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1021.004",
+     "label": "Remote Services: SSH",
+     "note": "Argos mapping: the attacker pivoted over SSH from the personal computer to the corporate Linux device. [1][3]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1528",
+     "label": "Steal Application Access Token",
+     "note": "Argos mapping: a GitHub command-line OAuth token was stolen. [1][3]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1213.003",
+     "label": "Data from Information Repositories: Code Repositories",
+     "note": "Argos mapping: private repositories were downloaded on 17 November. [1][4]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1552.001",
+     "label": "Unsecured Credentials: Credentials In Files",
+     "note": "Argos mapping, from The Hacker News: rewritten workflows made CI logs record repository secrets. [4]"
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-11-14",
+     "t": "Fake recruiter lure",
+     "x": "A person posing as a recruiter had a 1Password developer complete a live coding challenge on a personal computer; it contained the attacker's malicious code. [1] Press says the approach came via LinkedIn about a backend job at a large European fintech. [3][4]",
+     "s": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "d": "2026-11-17",
+     "t": "Repositories downloaded",
+     "x": "Using the stolen token, the attacker downloaded 1Password's repositories. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-11-19",
+     "t": "Malicious release deployed, then rolled back",
+     "x": "The attacker tagged malicious code as a release, automation deployed it to production, and the service downloaded a subset of rows from two database tables; responders rolled back after 24 minutes. [1] 1Password began investigating the same day. [2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-11-25",
+     "t": "Public disclosure",
+     "x": "1Password published its incident update saying customer vault contents were not accessed. [2] Help Net Security dated the disclosure 26 November. [6]",
+     "s": [
+      2,
+      6
+     ]
+    },
+    {
+     "d": "2026-11-26",
+     "t": "Last attacker activity",
+     "x": "The root-cause analysis records 26 November as the last evidence of an unauthorised access attempt. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-01",
+     "t": "Customer notifications complete",
+     "x": "1Password says all affected customers had been notified by this date. [2][4]",
+     "s": [
+      2,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Class action filed",
+     "x": "The Hacker News reports a proposed class action against AgileBits Inc. in federal court in Texas alleging negligence; single-source. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Root-cause analysis published",
+     "x": "1Password completed its investigation and published the analysis. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "1Password says an attacker reached its backend through a compromised employee GitHub account, used it to push malicious code to backend services, and copied source code and CI/CD access. [2] The 17 December root-cause analysis explains the first step: the employee was a developer who ran a fake recruiter's coding challenge on a personal computer on 14 November. [1]",
+      "It matters beyond one vendor because the route is generic: a social-engineering lure sent to an individual developer, a personal device with a path into a corporate machine, a stolen token, and a release pipeline that deployed whatever was tagged. [1] Every software firm and bank with in-house developers has the same ingredients.",
+      "The data copied is account metadata, not vault contents, and the company says it can't be used to open an account or vault by itself. [1][2] The harm is expected to come as targeted phishing, which 1Password's customer guidance anticipates. [2][3]"
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "The analysis lists three root causes. First, a path existed from a developer's personal computer to a corporate Linux device that lacked the full mandated security tooling. Second, code could be tagged for deployment without pull-request review and approval. Third, workflows on the unreviewed branch could access repository-level secrets. [1]",
+      "The Hacker News adds details from the technical analysis, which I did not open: merging required a second reviewer but shipping did not, tag and release rules were set per repository with gaps, the pipeline assumed any release tag pointed to approved code, and inbound remote access to corporate Linux devices existed despite company policy. [4] That is single-source and consistent with the vendor's summary of root causes. [1][4]",
+      "BleepingComputer adds that misconfigured tag-protection rules let the tag bypass approval, and that the malicious code added a database export, changed an API path, removed steps such as tests from the release workflow, wrote rows as files into the customer file-attachments bucket, and took over a route that returned 24-hour download links signed with the service's own CDN key. [3] These details are single-source. [3]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "Rows from two database tables were taken, and 1Password says not all user records were downloaded. [1][4] Only the US environment (1Password.com) was affected; the Canadian, European and other regions run on separate infrastructure and were not. [1][3]",
+      "Data taken, per the root-cause analysis: names, emails and language setting; account and user IDs and timestamps such as account creation; user status, type, permissions and preferences; SRP verifiers and parameters, public keys and the non-secret format of the Secret Key; verification tokens in some invitation and recovery emails; file references that map files to items by internal ID; and private source code. [1] Not accessed, per 1Password: vault data, items and the keys protecting them; account passwords, Secret Keys and Device Keys are never on its servers; no apps or extensions were altered. [1][2]",
+      "1Password has not published the number of customers affected; no source I opened gives it. [1][2][3][4] Notices went to all customers whose data was included. [1]"
+     ]
+    },
+    {
+     "h": "Attack chain and MITRE ATT&CK mapping",
+     "p": [
+      "Step 1, lure (T1566.003, T1204.002): on 14 November a fake recruiter had the developer run a coding challenge containing malicious code on a personal computer. [1][3][4] Step 2, pivot (T1021.004): between 14 and 17 November the attacker used an SSH connection to reach the developer's 1Password Linux device and stole a command-line OAuth token. [1] Step 3, collection (T1528, T1213.003): on 17 November the attacker used the token to download 1Password's repositories. [1] Step 4, deploy: on 19 November the attacker pushed malicious code, tagged it as a release and automation deployed it to production. [1]",
+      "Step 5, data theft: the compromised service downloaded a subset of rows from two tables, and responders rolled back after 24 minutes. [1] According to The Hacker News the malicious version went live at 13:46:49 UTC and the first CDN downloads occurred around 13:53; this is single-source. [4]",
+      "After the stolen token was revoked, The Hacker News says the attacker's rewritten workflows had already logged repository secrets and exposed three GitHub App private keys with write access, so revocation alone did not end the intrusion; SecNews.gr gives the same story. [4][5] The two outlets disagree on whether the attacker tried to suspend or unsuspend a GitHub App in 11 attempts over two minutes, and the vendor post does not mention it. [4][5]"
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "1Password refers only to 'a threat actor' and does not name a group. [1] BleepingComputer and SecNews.gr name none. [3][5]",
+      "The Hacker News says the speed, detailed commit messages and user agents tied to the coding tool OpenCode make AI assistance plausible but not proven; the root-cause analysis I opened does not mention AI tools. [1][4] That claim rests on a technical analysis I did not open.",
+      "SecNews.gr places the incident in a broader trend and cites an FBI warning about North Korean operators using a shell company named CITA Lab and fake interviews against DevOps staff, and an alert on a campaign called WaterPlum or Contagious Interview, but presents these as context rather than a link to this incident. [5] Argos has not opened those FBI items and does not attribute this incident."
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "No indicators are listed in the root-cause analysis, and none appear in BleepingComputer or The Hacker News. [1][3][4] The behaviours worth hunting are the ones the company describes: unreviewed commits tagged as releases, new or rewritten workflows on unprotected branches, repository secrets appearing in CI logs, unexpected CLI OAuth token use from new locations, and inbound SSH to developer or Linux devices. [1][4]",
+      "1Password says it improved detections for rule changes, environment changes and secrets found in repositories. [1] Argos has not written detection rules because the sources give no log strings."
+     ]
+    },
+    {
+     "h": "Mitigation and what the fix does not cover",
+     "p": [
+      "1Password's remediation: inbound remote access to corporate devices is technically blocked; Linux devices can reach sensitive resources only with the full tooling stack, and internal use of Linux corporate devices is being deprecated; credentials the attacker could reach were rotated or revoked; only approved release automation can create release tags and every change needs maintainer approval via pull request; publishing credentials are issued per job, scoped to reviewed code and one repository; old broad CI roles were deleted; and recovery and provisioning codes moved from six digits to ten alphanumeric characters. [1][2]",
+      "What this does not cover: data already copied cannot be recalled, and the company's own guidance expects phishing that uses it. [2][3] 1Password also says the exposed tokens work only with an SSO sign-in or an emailed code, and that it found no internal evidence of account takeover using them; that is the vendor's own finding. [2] CrowdStrike was engaged to validate the investigation and, as of the post, had found nothing contradicting its conclusions; that validation is ongoing. [1]",
+      "Customer guidance conflicts: 1Password and BleepingComputer say no account action is needed, but SecNews.gr tells affected users to change their password and enable multi-factor authentication. [1][2][3][5] Argos follows the vendor on necessity and regards changing a password as harmless."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "For financial-services readers: the lesson is the developer-to-production path, which touches change-management and third-party-risk controls. An unreviewed tag reaching production is a segregation-of-duties failure of the sort that audit and operational-resilience regimes ask about. Argos's reading, not a regulatory statement.",
+      "The Hacker News reports a proposed class action filed on 2 December in Texas alleging negligence, with no count of affected people in the complaint; this is single-source. [4] I did not open the filing."
+     ]
+    },
+    {
+     "h": "What is not known, and conflicting accounts",
+     "p": [
+      "Not known: the number of affected customers, how the attacker was first identified as a fake recruiter, whether other developers were approached, and who the actor is. [1][2][3][4]",
+      "Conflicts: Help Net Security dates the disclosure 26 November and calls it a Wednesday, while 1Password's post is dated 25 November. [2][6] The November post says account creation and last sign-in times were taken, while The Hacker News says last-sign-in timestamps in the stolen rows stopped updating in early 2023 and the root-cause table lists timestamps such as account creation. [1][2][4] The Hacker News attributes AI plausibility to the technical analysis, but the root-cause analysis I opened does not mention it. [1][4]",
+      "What would change the assessment: published indicators, attribution, a count of affected customers, or CrowdStrike's validation contradicting 1Password."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos assessment: High, Stable, moderate-to-high confidence in the vendor's account because two 1Password primary documents agree with three independent outlets on dates, data and root causes; low confidence on actor and on AI involvement. [1][2][3][4]",
+      "Outlook, 7 days: expect phishing that uses the leaked names and emails, and a possible rise in lookalike invitation and recovery messages. [2][3] Outlook, 30 days: watch for the class-action docket, the CrowdStrike validation update and a published count; Argos judges that the developer-lure-to-pipeline route will keep appearing against other software firms, based on SecNews.gr's description of the wider trend. [1][5]"
+     ]
+    }
+   ],
+   "iocs": [],
+   "detections": [],
+   "families": [],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Require approval before release tags can be created: restrict tagging to approved release automation and enforce pull-request approval before merge and tag",
+     "owner": "Head of engineering / DevSecOps lead",
+     "when": "within 7 days",
+     "invest": "medium",
+     "risk": "Unreviewed code reaching production",
+     "metric": "No release tag can be created without approved review",
+     "src": [
+      1
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Block inbound remote access to corporate devices and ban personal devices from holding corporate OAuth or GitHub tokens",
+     "owner": "Endpoint security lead",
+     "when": "within 14 days",
+     "invest": "medium",
+     "risk": "Pivot from a personal computer to a corporate machine",
+     "metric": "Inbound SSH to corporate devices blocked by control",
+     "src": [
+      1
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Scope CI publishing credentials per job and per repository, remove broad old CI roles, and stop repository secrets being readable from unreviewed branches",
+     "owner": "DevSecOps lead",
+     "when": "within 30 days",
+     "invest": "high",
+     "risk": "Secrets exposed through rewritten workflows",
+     "metric": "Secrets unavailable to unreviewed workflows",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Warn developers about fake recruiter coding challenges and give them a way to run unknown code only in disposable environments",
+     "owner": "Security awareness lead",
+     "when": "within 14 days",
+     "invest": "low",
+     "risk": "Lure-based initial access",
+     "metric": "Awareness note sent; sandbox option documented",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "If you use 1Password, warn staff to ignore unexpected invitation or recovery messages and open the official app instead",
+     "owner": "Security awareness lead",
+     "when": "within 7 days",
+     "invest": "low",
+     "risk": "Phishing using the leaked names and emails",
+     "metric": "Notice sent to staff",
+     "src": [
+      2,
+      3
+     ]
+    }
+   ],
+   "assets": "Developer personal and corporate devices, GitHub accounts and CLI tokens, CI/CD pipelines and secrets, release tagging rules, and any 1Password US-environment accounts.",
+   "gaps": [
+    "1Password's separate technical analysis was not opened; timestamps, deployment counts, the GitHub App key exposure and the OpenCode user-agent point rest on The Hacker News. [4]",
+    "The number of affected customers has not been published. [1][2]",
+    "The class action, the FBI items and the unrelated autofill research mentioned by The Hacker News were not opened. [4][5]",
+    "The Hacker News and SecNews.gr may share a source and are not fully independent. [4][5]",
+    "The Help Net Security date for disclosure conflicts with the vendor's. [2][6]"
+   ],
+   "related": {
+    "q": "1Password"
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "Root cause and remediation of the November 2026 security incident",
+     "pub": "1Password",
+     "date": "17 Dec 2026",
+     "url": "https://1password.com/blog/security-incident-root-cause-remediation-nov-2026",
+     "type": "Vendor report"
+    },
+    {
+     "n": 2,
+     "title": "Update on a security incident involving 1Password's backend systems",
+     "pub": "1Password",
+     "date": "25 Nov 2026",
+     "url": "https://1password.com/blog/update-on-nov-2026-security-incident",
+     "type": "Vendor report"
+    },
+    {
+     "n": 3,
+     "title": "1Password links November security breach to fake job interview",
+     "pub": "BleepingComputer",
+     "date": "18 Dec 2026",
+     "url": "https://www.bleepingcomputer.com/news/security/1password-links-november-security-breach-to-fake-job-interview/",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "1Password Hack Began With a Fake Job Interview and Led to Customer Account Data Theft",
+     "pub": "The Hacker News",
+     "date": "18 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "1Password hack: It started with a fake interview and stole data",
+     "pub": "SecNews.gr",
+     "date": "18 Dec 2026",
+     "url": "https://www.secnews.gr/en/760194/1password-hack-password-recovery/",
+     "type": "News"
+    },
+    {
+     "n": 6,
+     "title": "1Password breached through hijacked employee GitHub account, customer names and emails stolen",
+     "pub": "Help Net Security",
+     "date": "26 Nov 2026",
+     "url": "https://helpnetsecurity.com/2026/11/26/1password-breach-github-customer-records/",
+     "type": "News"
+    }
+   ]
+  },
+  {
+   "id": "vmware-vmsa-2026-0012-esx-vcenter-workstation-vm-escape-2026-12",
+   "title": "VMware VMSA-2026-0012: 13 flaws across ESX, vCenter and Workstation, including three guest-to-host escapes rated 9.3, with no workarounds and no reported exploitation",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Vulnerability disclosed",
+   "started": "2026-12-17",
+   "updated": "2026-12-18",
+   "covers": [
+    "VMware",
+    "Broadcom",
+    "ESX",
+    "vCenter",
+    "Workstation",
+    "Fusion",
+    "VMSA-2026-0012"
+   ],
+   "takeaways": [
+    "Broadcom's advisory VMSA-2026-0012, issued 17 December and updated 18 December, fixes 13 CVEs (CVSS 4.4 to 9.3) in ESX, vCenter, Workstation, Fusion and Remote Console, and lists no workarounds for any of them. [1]",
+    "Three flaws are rated Critical at 9.3: heap or write memory errors in the SVGA graphics adapter, 9PFS shared folders and the VMXNET3 network adapter. Each needs administrator rights inside a guest and can run code on the host. [1]",
+    "The advisory does not say any CVE is exploited, and press coverage reports no known exploitation. [1][3][4]",
+    "Press and vendor disagree: two outlets call CVE-2026-149568 critical at 9.3, while Broadcom rates it 8.8 Important. [1][3][4]",
+    "Three further write-ups agree there is no known exploitation, public proof of concept or CISA KEV listing as of 17 to 18 December; one adds that CISA's SSVC lists exploitation as none, and that Broadcom's FAQ says ESX hosts already on the VMSA-2026-0011 builds need no new ESX update (single-source). [5][6][7]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1611",
+     "label": "Escape to Host",
+     "note": "Argos mapping: the SVGA, 9PFS and VMXNET3 flaws let a guest administrator run code on the host. [1]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1203",
+     "label": "Exploitation for Client Execution",
+     "note": "Argos mapping: CVE-2026-149568 needs a user to open a crafted link. [1]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1068",
+     "label": "Exploitation for Privilege Escalation",
+     "note": "Argos mapping: two Workstation for Windows flaws escalate a local user to SYSTEM. [1]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping, low confidence: an unauthenticated SSRF in the vCenter API Gateway, reachable by anyone with network access to vCenter. [1]"
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-12-17",
+     "t": "Advisory VMSA-2026-0012 issued",
+     "x": "Broadcom issued the advisory covering 13 CVEs, with severity Critical and CVSS 4.4 to 9.3. [1] Canada's Cyber Centre issued alert AV26-1279 the same day. [2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Advisory updated; coverage",
+     "x": "Broadcom's revision added vCenter 9.0.2.0400 as a fixed version, replacing a pending state that press coverage still described. [1][3][4] The Hacker News and SecNews.gr published summaries. [3][4]",
+     "s": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Independent checks for exploitation",
+     "x": "HOL checked CISA's KEV additions for 15 and 16 December and found none of the 13 CVEs; Rescana and Daily CyberSecurity likewise report no KEV listing, public proof of concept or in-the-wild use. Rescana adds that CISA SSVC shows exploitation as none, NVD shows awaiting analysis and EPSS returned no score. [5][6][7]",
+     "s": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Cross-source comparison",
+     "x": "HOL and Daily CyberSecurity say a vCenter 9.0.x fix is pending, whereas Broadcom's 18 December revision lists vCenter 9.0.2.0400. The pending wording reflects earlier copies and is not a second view of the same revision. [1][6][7]",
+     "s": [
+      1,
+      6,
+      7
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "On 17 December Broadcom published VMSA-2026-0012, which addresses 13 vulnerabilities in VMware ESX, vCenter, Workstation, Fusion and Remote Console. [1] The advisory is rated Critical, with CVSS scores from 4.4 to 9.3, and it states that there are no workarounds for any of the CVEs. [1] It does not say whether any of them is actively exploited, and the two press summaries opened also report none. [1][3][4]",
+      "It matters because the most severe flaws are guest-to-host escapes: a person or malware with administrator rights inside one virtual machine could run code on the host that serves other machines. [1] SecNews.gr, citing The Hacker News, says risk is highest where several tenants or applications share an ESX host and that a host compromise could lead to lateral movement to other VMs or vCenter. [4]"
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "The three Critical flaws are memory-safety bugs in virtual hardware that a guest can reach. CVE-2026-149556 is a heap out-of-bounds access in the SVGA virtual graphics adapter, affecting ESX, Workstation and Fusion, and needs a local administrator on a VM with 3D acceleration. [1] CVE-2026-149557 is a heap overflow in 9PFS shared folders in Workstation and Fusion, a feature that is off by default. [1] CVE-2026-149558 is an out-of-bounds write in the VMXNET3 network adapter in Workstation and Fusion, and other adapter types are not affected. [1]",
+      "The rest of the set covers other trust boundaries. CVE-2026-149568 (an out-of-bounds write reachable when a user opens a crafted link) affects Workstation, Fusion and Remote Console. [1] CVE-2026-149559, 149560 and 149561 affect Workstation for Windows only: a shared-folder reparse-point abuse (CVSS 8.1) that lets a local non-admin read, write or delete host files outside the share, and two Authorization Service escalations to SYSTEM (7.8 each). [1] CVE-2026-149565 is a command injection in vCenter's file-based backup over SMB (8.8), exploitable by someone with write access to the backup repository. [1]",
+      "Broadcom also credits researchers for the reports, including two vCenter flaws reported by Vlad Stolyarov and Benoît Sevens of Anthropic, and a link-based flaw reported by an analyst at NATO's NCSC. [1]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "Affected products are ESX 9.1.x, 9.0.x and 8.0, VMware Cloud Foundation and vSphere Foundation, Cloud Foundation 5.x, Telco Cloud Platform and Infrastructure, vCenter 9.1.x, 9.0.x and 8.0, Workstation and Fusion 26H1 and 26H1u1, and Remote Console 13.x. [1][2] Fixed builds are ESXi-9.1.2.0-25946735, ESXi-9.0.2.0200-25953133 and ESXi80U3m-25926933 for ESX; vCenter 9.1.2.0100, 9.0.2.0400 and 8.0 U3n; Workstation and Fusion 26H2; Remote Console 13.1.2; and Cloud Foundation 5.2.5 with an async patch for its vCenter component. [1] Telco Cloud Platform and Infrastructure customers are directed to KB467817, which needs a login. [1][3]",
+      "No count of exposed systems has been published. Several of the flaws need an already-privileged guest account or a shared-folder or 3D feature, so the real exposure depends on configuration, which the sources do not quantify. [1]",
+      "Rescana, citing Broadcom's FAQ, says the ESX fixed builds are the same as those in VMSA-2026-0011, so hosts already on those builds need no new ESX update; I did not open the FAQ, so this is single-source. [5] Rescana also says vSphere 7.0 and older are presumed affected and that extended-support customers are told to contact Broadcom. [5] Neither point appears in the advisory text read for this story. [1]"
+     ]
+    },
+    {
+     "h": "Attack chain and MITRE ATT&CK mapping",
+     "p": [
+      "No exploitation has been reported, so the chain below is Argos's reading of Broadcom's prerequisites, not an observed campaign. [1]",
+      "Step 1: the attacker obtains administrator rights inside a guest through malware, a vulnerable application, stolen credentials or an exposed service; SecNews.gr describes this typical route. [4] Step 2: the attacker sends crafted input to the virtual SVGA, 9PFS or VMXNET3 device to corrupt host memory and run code on the host (T1611). [1] Step 3: from the host, the attacker moves to other VMs or toward vCenter. [4]",
+      "A second path needs no guest foothold: a user who opens a crafted link in Workstation, Fusion or Remote Console (T1203), or a local non-admin on a Workstation for Windows machine (T1068). [1] On vCenter, the unauthenticated SSRF in the API Gateway (CVE-2026-149567, 7.2) lets a party with network access reach certain internal services. [1]"
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "No threat actor is associated with these flaws in any source opened. [1][2][3][4] They were privately reported by named researchers and vendor teams, which is the reason the advisory credits them. [1]"
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "Broadcom publishes no indicators and no detection guidance in the advisory sections I opened, and the press summaries add none. [1][3][4] Argos has not written detection rules.",
+      "Practical hunting lead, Argos's own: guest crashes or VMX process crashes on hosts running VMs with 3D acceleration, shared folders or VMXNET3 adapters could be a sign of attempted memory corruption, though crashes have many ordinary causes and no source links them to these CVEs. For CVE-2026-149563, Broadcom itself notes a guest admin can crash the VMX process as a denial of service. [1]"
+     ]
+    },
+    {
+     "h": "Mitigation and what the fix does not cover",
+     "p": [
+      "Update ESX and vCenter first. The Hacker News and SecNews.gr put them first; Broadcom lists fixed builds for all products. [1][3][4] There are no workarounds in the advisory. [1] The Hacker News nonetheless suggests disabling 3D graphics on VMs that do not need it, which needs a guest reboot and maps to a VCF Security Configuration Guide control, and restricting write access to the vCenter backup repository; treat these as risk reduction, since the vendor lists no workaround. [1][3]",
+      "What the fix does not cover: an attacker who already has administrator rights in a guest is not prevented from doing damage inside that guest, and the patch does not address the foothold. [1][4] Where the host was already compromised before patching, updating the hypervisor does not remove anything left on it.",
+      "One date matters: press summaries published on 18 December said the vCenter 9.0 fix was pending, but Broadcom's revision of the same day lists vCenter 9.0.2.0400 as fixed. [1][3][4]",
+      "Interim measures differ by source. HOL suggests disabling 3D acceleration or shared folders as a stopgap for the two desktop escapes, notes it does not cover CVE-2026-149558 (VMXNET3), and names access control on the vCenter API Gateway as the main interim measure for vCenter 9.0.x. [6] Rescana says Broadcom's FAQ offers partial exposure reduction such as disabling 3D graphics but that the official guidance is to patch. [5] Daily CyberSecurity's own action plan (restrict vCenter access, lock down SMB shares, patch within 72 hours) is the author's recommendation, not Broadcom's. [7] These are partial risk reduction, not workarounds."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos assessment, for financial-services and critical-infrastructure readers: a hypervisor escape is a concentration risk because one compromised host can affect many workloads, including ones in different business lines or tenants. Segmentation of vSphere clusters by data classification and exposure limits that blast radius; this is a general design judgement and not stated by the sources. Whether an incident would be reportable depends on regime and on what is reached, and no source addresses it."
+     ]
+    },
+    {
+     "h": "What is not known, and conflicting accounts",
+     "p": [
+      "Not known: whether any flaw is exploited, whether public proof-of-concept code exists, and how many production hosts run the affected 3D, shared-folder or VMXNET3 configurations. [1][3][4]",
+      "Conflict 1, CVE-2026-149568: The Hacker News lists it at CVSS 9.3 Critical, SecNews.gr counts four critical flaws including it, and Broadcom rates it 8.8 Important. [1][3][4] Argos follows the vendor figure. Conflict 2, scope: SecNews.gr says four critical vulnerabilities allow VM escape, whereas Broadcom's own table shows three Critical issues plus 149568 as Important, and says 149568 is triggered by a crafted link rather than from a guest. [1][4] Conflict 3, workarounds: Broadcom lists none, while The Hacker News lists mitigations. [1][3]",
+      "Canada's Cyber Centre page lists all 13 CVEs but gives no severity or vulnerability types. [2]",
+      "What would change the assessment: a report of exploitation, or a public exploit. The advisory text I opened does not say whether ESX exploitation of these CVEs is contained by any sandbox.",
+      "Further conflicts found in this run. Credits: Broadcom's advisory credits named reporters in the version read for this story, whereas Rescana and Daily CyberSecurity say no researchers are named; Argos follows the advisory. [1][5][7] Vector: Rescana notes the published CVSS vector for CVE-2026-149556 shows no privileges required (PR:N) while Broadcom's text says local administrator rights on a 3D-enabled VM are needed, and the page does not resolve it. [5] Argos has not checked the vector against the advisory and treats the prose prerequisite as the working assumption. Rescana adds that 3D graphics must be enabled on a powered-off VM by someone with vCenter privileges, which narrows who can create the condition. [5]",
+      "Daily CyberSecurity says its text contradicts itself on whether ESX VMs without 3D graphics are affected by CVE-2026-149556; the advisory prerequisite (3D acceleration on) is the clearer statement. [1][7] HOL notes an inconsistency in the advisory about whether VCF 5.x goes to 8.0 U3n or 5.2.5, which Argos did not resolve; the advisory read for this story lists 5.2.5 with an async vCenter patch. [1][6]"
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos assessment: High, Developing, moderate-to-high confidence in the facts because the primary advisory was read, low confidence in the exploitation outlook. The severity is capped at High because the Critical flaws need guest administrator rights or a disabled-by-default feature and no exploitation is reported. [1][3][4]",
+      "Outlook, 7 days: patch ESX and vCenter in production on the normal emergency track and fix Workstation and Fusion on developer and analyst desktops. Outlook, 30 days: Argos expects researchers to publish technical write-ups of the memory-corruption flaws; this is a judgement from how such disclosures usually go, not a prediction with a measured probability."
+     ]
+    }
+   ],
+   "table": {
+    "title": "VMSA-2026-0012: the 13 CVEs, as listed by Broadcom",
+    "head": [
+     "CVE",
+     "Component",
+     "CVSS",
+     "Prerequisite"
+    ],
+    "rows": [
+     [
+      "CVE-2026-149556",
+      "SVGA graphics adapter (ESX, Workstation, Fusion)",
+      "9.3 [1]",
+      "Guest admin, 3D acceleration on [1]"
+     ],
+     [
+      "CVE-2026-149557",
+      "9PFS shared folders (Workstation, Fusion)",
+      "9.3 [1]",
+      "Guest admin, shared folders on [1]"
+     ],
+     [
+      "CVE-2026-149558",
+      "VMXNET3 adapter (Workstation, Fusion)",
+      "9.3 [1]",
+      "Guest admin, VMXNET3 adapter [1]"
+     ],
+     [
+      "CVE-2026-149568",
+      "Out-of-bounds write (Workstation, Fusion, Remote Console)",
+      "8.8 [1]",
+      "User opens crafted link [1]"
+     ],
+     [
+      "CVE-2026-149565",
+      "vCenter SMB backup command injection",
+      "8.8 [1]",
+      "Write access to backup repository [1]"
+     ],
+     [
+      "CVE-2026-149559",
+      "HGFS reparse point (Workstation for Windows)",
+      "8.1 [1]",
+      "Local non-admin, writable share [1]"
+     ],
+     [
+      "CVE-2026-149560 and 149561",
+      "Authorization Service escalation (Workstation for Windows)",
+      "7.8 each [1]",
+      "Local non-admin [1]"
+     ],
+     [
+      "CVE-2026-149562",
+      "VMX log directory traversal (Workstation)",
+      "7.3 [1]",
+      "User opens crafted VMX file [1]"
+     ],
+     [
+      "CVE-2026-149566 and 149567",
+      "vCenter sendmail injection; API Gateway SSRF",
+      "7.2 each [1]",
+      "Admin rights; network access [1]"
+     ],
+     [
+      "CVE-2026-149563",
+      "9PFS NULL dereference (Workstation)",
+      "6.0 [1]",
+      "Guest admin [1]"
+     ],
+     [
+      "CVE-2026-149564",
+      "hcmon driver out-of-bounds read (Workstation)",
+      "4.4 [1]",
+      "Actor with a driver handle [1]"
+     ]
+    ]
+   },
+   "iocs": [],
+   "detections": [],
+   "families": [],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Patch ESX hosts to the fixed build for your line (ESXi-9.1.2.0-25946735, ESXi-9.0.2.0200-25953133, ESXi80U3m-25926933 or Cloud Foundation 5.2.5), starting with hosts that share tenants or sensitive workloads",
+     "owner": "Virtualisation platform lead",
+     "when": "within 7 days, sooner for shared hosts",
+     "invest": "high",
+     "risk": "Guest-to-host escape",
+     "metric": "All ESX hosts at a fixed build",
+     "src": [
+      1
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Update vCenter to 9.1.2.0100, 9.0.2.0400 or 8.0 U3n and confirm Cloud Foundation 5.x vCenter gets the async patch",
+     "owner": "Virtualisation platform lead",
+     "when": "within 7 days",
+     "invest": "medium",
+     "risk": "Command injection, SSRF and backup-repository abuse on the management plane",
+     "metric": "vCenter at fixed build",
+     "src": [
+      1
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Upgrade Workstation and Fusion to 26H2 and Remote Console to 13.1.2 on endpoints",
+     "owner": "Endpoint engineering lead",
+     "when": "within 14 days",
+     "invest": "medium",
+     "risk": "Local escalation and link-triggered host code execution",
+     "metric": "No Workstation or Fusion below 26H2",
+     "src": [
+      1
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Disable 3D acceleration, shared folders and 9PFS on VMs that do not need them, and restrict write access to the vCenter backup repository, as interim risk reduction",
+     "owner": "Virtualisation platform lead",
+     "when": "within 7 days",
+     "invest": "low",
+     "risk": "Reachability of the vulnerable virtual devices",
+     "metric": "Configuration review shows features off where unneeded",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Review cluster segmentation so VMs of different data classes or exposure do not share hosts",
+     "owner": "Infrastructure architect",
+     "when": "within 30 days",
+     "invest": "high",
+     "risk": "Blast radius of a host compromise",
+     "metric": "Documented cluster design by class",
+     "src": [
+      4
+     ]
+    }
+   ],
+   "assets": "VMware ESX hosts, vCenter Servers, Workstation and Fusion on staff endpoints, Remote Console clients, vCenter backup repositories, Cloud Foundation and Telco Cloud deployments.",
+   "gaps": [
+    "No source reports exploitation or public exploit code; this is absence of reporting, not proof. [1][3][4]",
+    "Broadcom's FAQ page (brcm.tech/vmsa-2026-0012-qna) and KB467817 were not opened. [1][3]",
+    "I did not open the Broadcom advisory's per-CVE ESX impact notes beyond the table; whether ESX exploitation is contained inside a sandbox for these CVEs is not stated. [1]",
+    "The advisory page was read as a stored copy; later revisions would not appear. [1]",
+    "Seven sources were opened: the vendor advisory, the Canadian Cyber Centre alert, and five press or commercial write-ups, of which Rescana is a vendor blog with sales prompts. None adds independent technical analysis of the bugs themselves. [1][2][3][4][5][6][7]",
+    "EPSS had no score for these CVEs at the time Rescana checked; EPSS is only a probability estimate in any case. [5]"
+   ],
+   "related": {
+    "q": "VMware"
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "VMSA-2026-0012.1: VMware ESX, vCenter, Workstation, Fusion and Remote Console updates address multiple vulnerabilities",
+     "pub": "Broadcom",
+     "date": "17 Dec 2026, updated 18 Dec 2026",
+     "url": "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 2,
+     "title": "VMware security advisory (AV26-1279)",
+     "pub": "Canadian Centre for Cyber Security",
+     "date": "17 Dec 2026",
+     "url": "https://cyber.gc.ca/en/alerts-advisories/vmware-security-advisory-av26-1279",
+     "type": "National CERT alert"
+    },
+    {
+     "n": 3,
+     "title": "Four Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts",
+     "pub": "The Hacker News",
+     "date": "18 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "VMware: 4 critical vulnerabilities allow VM Escape and code execution",
+     "pub": "SecNews.gr",
+     "date": "18 Dec 2026",
+     "url": "https://www.secnews.gr/en/760190/vmware-esx-eypatheies-vm-escape/",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "Broadcom VMware ESX Flaw Lets a Guest Run Code on the Host: Update Now",
+     "pub": "Rescana",
+     "date": "18 Dec 2026",
+     "url": "https://www.rescana.com/post/vmware-esx-cve-2026-149556-svga-flaw-lets-a-guest-run-code-on-the-host-update-now",
+     "type": "Vendor blog"
+    },
+    {
+     "n": 6,
+     "title": "VMSA-2026-0012 fixes VMware escape CVE-2026-149556, vCenter 9.0 waits",
+     "pub": "HOL",
+     "date": "17 Dec 2026",
+     "url": "https://hol.org/blog/vmware-vmsa-2026-0012-guest-to-host",
+     "type": "Blog"
+    },
+    {
+     "n": 7,
+     "title": "VMware VMSA-2026-0012 Fixes 13 Flaws, RCE CVE-2026-149556",
+     "pub": "Daily CyberSecurity (securityonline.info)",
+     "date": "17 Dec 2026",
+     "url": "https://securityonline.info/vmware-vmsa-2026-0012-cve-2026-149556-rce/",
+     "type": "News"
+    }
+   ]
+  },
+  {
+   "id": "servicenow-ai-platform-sandbox-escape-138442-2026-12",
+   "title": "ServiceNow CVE-2026-138442: a CVSS 9.3 sandbox escape lets an unauthenticated user run code; the CVE record says limited exploitation preceded the fix, but the vendor advisory says none was found",
+   "status": "Developing",
+   "severity": "Critical",
+   "topic": "Vulnerability exploited",
+   "started": "2026-12-17",
+   "updated": "2026-12-18",
+   "covers": [
+    "ServiceNow",
+    "AI Platform",
+    "CVE-2026-138442",
+    "CVE-2026-133518",
+    "CVE-2026-129922"
+   ],
+   "takeaways": [
+    "ServiceNow fixed CVE-2026-138442, a CVSS 9.3 sandbox escape in the ServiceNow AI Platform that lets an unauthenticated user run arbitrary code, alongside two lesser flaws, CVE-2026-133518 (6.9) and CVE-2026-129922 (8.7). [1][2]",
+    "The CVE description says ServiceNow detected limited exploitation of the critical flaw before remediation and notified affected customers; but Rescana, CyberSecGuru and Computing.net all report that ServiceNow's own advisory KB3241765 says it found no evidence of malicious exploitation related to these issues. The sources do not reconcile the two statements. [1][6][8][9]",
+    "Hosted instances were updated by ServiceNow; self-hosted customers and partners must apply the patch themselves, listed per release family in advisory KB3241765. [1][2]",
+    "The same product had an unauthenticated sandbox-escape flaw, CVE-2026-6875, exploited in July; sources opened do not say the two are related. [3][4][5]",
+    "The CVE record, as relayed by Rescana and OffSeq, gives the affected range as releases before Yokohama Patch 13 Hot Fix 5a, Zurich Patch 10 Hot Fix 4b and Patches 12 to 13, Australia Patches 5 to 8 and Brazil Patches 1 and 2, with a CVSS 4.0 vector of network, low complexity, no privileges or user interaction. The lists of fixed builds differ between sources, so confirm against KB3241765. [6][7][8]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping: unauthenticated input reaches the platform script runtime. [1][2]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1059.007",
+     "label": "Command and Scripting Interpreter: JavaScript",
+     "note": "Argos mapping: the flaw is a script-sandbox escape. [1][2]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1552",
+     "label": "Unsecured Credentials",
+     "note": "Argos mapping, low confidence: one outlet advises rotating integration credentials if compromise is suspected; no source says credentials were taken. [2]"
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-04-01",
+     "t": "Earlier flaw CVE-2026-6875 reported",
+     "x": "Searchlight Cyber reported a pre-authentication sandbox escape in the ServiceNow AI Platform to ServiceNow. [3][5]",
+     "s": [
+      3,
+      5
+     ]
+    },
+    {
+     "d": "2026-07-13",
+     "t": "Earlier flaw disclosed",
+     "x": "Patches for CVE-2026-6875 reached self-hosted customers by 13 July according to BleepingComputer, and Searchlight published its research on 14 July. [3][5] Help Net Security says patches went out through June and the flaw was disclosed on 13 July. [4]",
+     "s": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "d": "2026-07-17",
+     "t": "CVE-2026-6875 exploitation seen",
+     "x": "Defused reported first attempts on a Friday and confirmed exploitation over the weekend, using the same pre-authentication endpoint as Searchlight's research. [3][4]",
+     "s": [
+      3,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "CVE-2026-138442 disclosed",
+     "x": "ServiceNow disclosed three flaws fixed in the same updates, including a CVSS 9.3 sandbox escape. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Press coverage",
+     "x": "The Hacker News and SecNews.gr report the flaw and ServiceNow's statement of limited exploitation before remediation. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-11-29",
+     "t": "CVE ID reserved",
+     "x": "OffSeq's record page shows the CVE as reserved on 29 November and published on 17 December (single-source). [7]",
+     "s": [
+      7
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "CVE record and NVD entry published",
+     "x": "Rescana says ServiceNow published the CVE record at 2:46 p.m. EST and NVD followed at 3:18 p.m. EST with status Received. Computing.net says the fixes were published the same day. [6][9]",
+     "s": [
+      6,
+      9
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Exploitation statements found to conflict",
+     "x": "Rescana, CyberSecGuru and Computing.net note that the CVE record mentions limited exploitation before remediation while the vendor advisory says no evidence of malicious exploitation was identified. Rescana reports no CISA KEV listing and no EPSS score as of about 1:18 a.m. EST on 18 December. [6][8][9]",
+     "s": [
+      6,
+      8,
+      9
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "ServiceNow has fixed three vulnerabilities in its AI Platform, led by CVE-2026-138442, a sandbox escape rated CVSS 9.3 that lets an unauthenticated user bypass script sandbox restrictions and run arbitrary code. [1] The other two are CVE-2026-133518, an access-control flaw (CVSS 6.9) that in certain circumstances lets an unauthenticated user create, modify or delete instance data, and CVE-2026-129922, a cross-site scripting flaw (CVSS 8.7) that lets an unauthenticated user run script in another user's browser. [1]",
+      "Per the CVE description, ServiceNow detected limited exploitation of the critical flaw before remediation, and affected customers were notified directly. [1] ServiceNow did not say when attacks began, how many organisations were affected or whether the attacks succeeded. [1]",
+      "It matters because a ServiceNow instance sits at the centre of IT service management and workflow automation, so code execution there can expose records, change business logic and reach connected systems. [2] That last point is the outlet's reading of likely impact, not a documented incident.",
+      "The statement on exploitation is contested between two ServiceNow documents. Per the CVE record, ServiceNow detected limited exploitation of this vulnerability before remediation; per the vendor customer advisory KB3241765, as reported by three outlets, ServiceNow did not identify evidence of malicious exploitation related to the issues. [6][8][9] Computing.net says the advisory sentence covers all three issues while the CVE sentence refers to the sandbox escape only. [9] Argos could not open either document, so I cannot say which is current. [6][8][9]"
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "SecNews.gr classifies CVE-2026-138442 as CWE-470, use of externally controlled input to select classes or code, in the AI Platform script runtime, and says the attacker needs no account and submits crafted input that escapes the sandbox. [2] This CWE label comes from one outlet, and the page does not state the vulnerable endpoint, request format or payload. [2]",
+      "Searchlight Cyber's research on the earlier CVE-2026-6875 shows how this kind of flaw works in this product: pre-authentication input reaching a GlideRecord query was evaluated in a restricted script sandbox, and the researchers escaped it by abusing a function that loads script includes in an unsandboxed context. [5] Argos does not claim CVE-2026-138442 shares that mechanism; none of the sources opened says so. [1][2][5]",
+      "ServiceNow found the three December issues through internal security audits, customer reviews and its bug-bounty programme, according to SecNews.gr. [2]",
+      "Two further outlets describe the mechanism more concretely. CyberSecGuru says the platform runs server-side JavaScript on the Rhino engine in a script sandbox and that attacker-controlled input selects which class or code path the runtime resolves outside the sandbox's lexical checks; it says no input filter closes the flaw and a platform update is the fix. [8] This detail is not in the other sources and the page's basis for it is not stated, so treat it as single-source. [8] OffSeq and Rescana confirm the CWE-470 classification and the CVSS 4.0 vector AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N, which means no login, privileges or user interaction. [6][7][8] OffSeq notes the score comes from one scorer. [7] Computing.net gives the internal ticket numbers PRB2090664 for the critical flaw and PRB2132192 shared by the other two. [9] CyberSecGuru lists the other two as CWE-306 (6.9) and CWE-79 (8.7, passive user interaction). [8]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "The CVE record, as relayed by Rescana, OffSeq and CyberSecGuru, lists affected releases as those before Yokohama Patch 13 Hot Fix 5a; Zurich Patch 10 Hot Fix 4b, Patch 12, Patch 12a and Patch 13; Australia Patch 5, 5a, 6, 7 and 8; and Brazil Patch 1 and 2. [6][7][8] Fixed builds per KB3241765, as relayed: Zurich Patch 12a W48, or Patch 12, 12m, 12a or 13 at W46 and later; Australia Patch 5b W48, Patch 5a, 5b, 6, 6m, 7 and 8 at W46 and later, Patch 5c and Patch 9; Brazil Patch 2 at W46 and later and Patch 2m. [1][6][9] Customers in ServiceNow's November Patching Program already received the W48 updates. [6][9] The vendor advisory is KB3241765, with FAQs KB3241763 and KB3241764 behind a Now Support login. [1][2][6]",
+      "Hosted instances were updated by ServiceNow, and the update was provided to partners and self-hosted customers. [1] No customer count, geography or sector has been published. [1][2]",
+      "The version lists do not line up. Rescana says KB3241765 does not mention Yokohama Patch 13 Hot Fix 5a, Zurich Patch 10 Hot Fix 4b, Australia Patch 5 or Brazil Patch 1, which appear only in the CVE record, and advises confirming with ServiceNow support whether instances on those releases carry the fix. [6] OffSeq's page shows a fixed-in list identical to its affected list, which cannot be right as written, and Argos does not rely on it. [7] ServiceNow's support route for customers is a case titled December 2026 Batched CVE Release. [9]"
+     ]
+    },
+    {
+     "h": "Attack chain and MITRE ATT&CK mapping",
+     "p": [
+      "No source describes an observed attack chain for CVE-2026-138442. [1][2] The mapping below is Argos's reading of the vulnerability class, labelled as such.",
+      "Argos mapping: initial access through an unauthenticated request to the platform (T1190); code execution inside the platform by escaping the script sandbox (T1059.007); then whatever the instance can reach, including records, workflows, integrations and, on self-hosted setups, the host. SecNews.gr lists possible follow-on impact as data access, workflow and record changes, persistence and pivots into connected systems, and warns about integration credentials and MID Server credentials. [2]"
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "No actor is named, and neither source says who observed the exploitation beyond ServiceNow's own statement. [1][2] Argos has no basis for attribution.",
+      "For context, in July Defused, a threat-intelligence firm, reported exploitation of the earlier flaw CVE-2026-6875, and ServiceNow said it had seen no evidence the activity related to instances it hosts. [3][4] That history shows self-hosted instances being targeted quickly after disclosure, but it does not link the July activity to the December flaw."
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "No indicators have been published: the public advisories do not disclose the endpoint, request format or exploit payload, and the pages list no hashes, IPs or domains. [1][2]",
+      "SecNews.gr suggests collecting logs before patching for unauthenticated requests, unexpected script or template evaluation, unusual AI Platform activity, new administrators, modified business-logic rules, suspicious integrations and outbound connections, and preserving request, authentication, audit and system logs before changes overwrite them. [2] These are the outlet's recommendations, not ServiceNow's. [2]",
+      "For the July flaw, the exploited endpoint was /assessment_thanks.do. [3][4][5] Argos does not know whether the December flaw uses the same path, so that endpoint is a lead to check in logs, not an indicator for this CVE.",
+      "Rescana and CyberSecGuru add that no workaround or indicator appears in the CVE record or KB3241765; CyberSecGuru's suggested checks are new admin users, unexpected table reads or exports, changed scripts and unusual MID Server or proxy activity, and Rescana recommends reviewing logs from before the update and rotating credentials if misuse cannot be ruled out. [6][8] These are the outlets' recommendations, not ServiceNow's. CyberSecGuru adds that Guarded Script, the July mitigation for CVE-2026-6875, has not been confirmed by ServiceNow for this flaw. [8] OffSeq records no public detection template, no public exploit and no attack traffic as of its check. [7]"
+     ]
+    },
+    {
+     "h": "Mitigation and what the fix does not cover",
+     "p": [
+      "Self-hosted customers should apply the updates or upgrade to a patched release as soon as possible; hosted instances are already updated. [1] SecNews.gr adds that every deployment should be checked, including development and test instances and those where AI Platform features are not in use, and that unused AI Platform components and script paths could be disabled until reviewed. [2] The latter is the outlet's suggestion. [2]",
+      "The patch stops new exploitation but does not remove anything an attacker left behind. If compromise is suspected, SecNews.gr advises rotating API keys, OAuth credentials, integration codes, tokens and MID Server credentials, and restricting administrative interfaces by network policy. [2] Searchlight's July research also describes ServiceNow's Guarded Script restriction on sandbox scripts as part of the vendor's response to the earlier flaw, which sources do not tie to the December fix. [5]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos assessment, for financial-services and critical-infrastructure readers: ServiceNow often holds change records, asset inventories, incident data and approvals, so an unauthenticated code-execution flaw is a confidentiality and integrity risk for operational records and a third-party concentration risk. Reportability depends on the firm's regime and on what the attacker reached, which no source addresses. The vendor's statement of limited exploitation before remediation means firms on self-hosted builds should treat the patch window as already closed. [1]"
+     ]
+    },
+    {
+     "h": "What is not known, and conflicting accounts",
+     "p": [
+      "Not known: when exploitation started, how many customers, whether hosted instances were touched, whether attackers achieved code execution, the vulnerable versions, the endpoint, and any actor. [1][2]",
+      "Conflicts: SecNews.gr's lead calls all three issues critical, but its own scores are 9.3, 6.9 and 8.7. [2] For the earlier July flaw, BleepingComputer says hosted instances were fixed in April and self-hosted patches arrived 13 July, while Help Net Security says patches reached self-hosted customers through June. [3][4] Those conflicts concern the July flaw, not CVE-2026-138442.",
+      "Single-source items: the CWE-470 label and the discovery channels (SecNews.gr). [2] The CVSS scores and the exploitation statement come from the CVE description as quoted by The Hacker News and are echoed by SecNews.gr, but I could not open CVE.org, NVD or the ServiceNow KB myself. [1][2]",
+      "What would change the assessment: published exploitation details, a CISA catalogue listing, a public proof of concept, or ServiceNow naming the vulnerable version range.",
+      "Reconciled this run: the vulnerable range is now stated in the CVE record, as relayed by three outlets; it was previously unknown. [6][7][8] Still unknown: when exploitation began, if it happened at all given the conflict, how many customers, whether hosted instances were touched, the vulnerable endpoint and any actor. [1][6][8][9] Computing.net, CyberSecGuru and Rescana all rely on the same two vendor documents, so their agreement is not independent evidence. [6][8][9]"
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos assessment: Critical, Developing, moderate confidence in severity (unauthenticated, network, code execution, no user interaction) but low confidence on exploitation, because ServiceNow's own two statements conflict. [1][6][8][9] Patching self-hosted instances is urgent either way. If the CVE-record statement is right, some customers were attacked before the fix; if the advisory is right, none was identified. Argos treats the cautious reading as the working assumption. That is a judgement.",
+      "Outlook, 7 days: Argos expects researchers to attempt to reverse the patches and publish technical detail, as happened after the July disclosure, which would raise the risk for unpatched self-hosted instances; this is a judgement from that precedent. [3][4][5] Outlook, 30 days: watch for a CISA catalogue entry, vendor updates to KB3241765 and a revised affected-version list. Argos's local copy of the CISA catalogue, released 17 December at 20:04 UTC, has no entry for this CVE."
+     ]
+    }
+   ],
+   "table": {
+    "title": "The three ServiceNow AI Platform flaws fixed in December",
+    "head": [
+     "CVE",
+     "CVSS",
+     "What it allows",
+     "Source"
+    ],
+    "rows": [
+     [
+      "CVE-2026-138442",
+      "9.3 (critical)",
+      "Unauthenticated sandbox escape and arbitrary code execution; limited exploitation seen before the fix",
+      "[1]"
+     ],
+     [
+      "CVE-2026-133518",
+      "6.9",
+      "Unauthenticated create, modify or delete of instance data in some circumstances",
+      "[1]"
+     ],
+     [
+      "CVE-2026-129922",
+      "8.7",
+      "Unauthenticated script execution in another user's browser in some circumstances",
+      "[1]"
+     ]
+    ]
+   },
+   "iocs": [],
+   "detections": [],
+   "families": [],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "List every self-hosted or partner-managed ServiceNow instance (production, development, test) and confirm each runs a patched build from KB3241765",
+     "owner": "ServiceNow platform owner",
+     "when": "within 24 h",
+     "invest": "medium",
+     "risk": "Unauthenticated code execution with vendor-stated limited exploitation",
+     "metric": "All instances on a listed fixed patch",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Confirm in writing with ServiceNow that hosted instances have the update",
+     "owner": "Vendor-risk lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Assuming hosted coverage without confirmation",
+     "metric": "Vendor confirmation on file",
+     "src": [
+      1
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Before and after patching, preserve and review logs for unauthenticated requests, unexpected script evaluation, new administrators, changed business rules and unusual outbound connections",
+     "owner": "SOC lead",
+     "when": "within 48 h",
+     "invest": "medium",
+     "risk": "Existing compromise that the patch does not remove",
+     "metric": "Review recorded per instance",
+     "src": [
+      2
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "If compromise is suspected, rotate API keys, OAuth credentials, integration and MID Server credentials, and restrict administrative interfaces by network policy",
+     "owner": "Incident response lead",
+     "when": "on detection",
+     "invest": "high",
+     "risk": "Reuse of secrets reachable from the instance",
+     "metric": "Secrets rotated; admin access limited",
+     "src": [
+      2
+     ]
+    }
+   ],
+   "assets": "ServiceNow AI Platform instances (hosted and self-hosted), their integrations, MID Servers, API keys and OAuth credentials, and the records held in them.",
+   "gaps": [
+    "CVE.org, NVD and ServiceNow's KB3241765 could not be opened; the CVE text, scores and patch list rest on The Hacker News and SecNews.gr. [1][2]",
+    "The CWE label and discovery channels are single-source. [2]",
+    "Whether CVE-2026-138442 relates to the July flaw CVE-2026-6875 is not stated in any source opened. [3][4][5]",
+    "The two December outlets are both secondary; SecNews.gr may derive from the same advisory text as The Hacker News, so they are not fully independent. [1][2]",
+    "The vendor advisory KB3241765, the CVE.org record and the NVD entry were not opened; all affected and fixed lists, and the conflict on exploitation, come from secondary pages quoting them. [1][6][7][8][9]",
+    "The fixed-build lists differ between sources, and one source's list repeats its affected list; confirm in KB3241765. [6][7]",
+    "No endpoint, exploit detail, victim count, start date or actor has been published. [1][2][6]"
+   ],
+   "related": {
+    "q": "ServiceNow"
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
+     "pub": "The Hacker News",
+     "date": "18 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
+     "type": "News"
+    },
+    {
+     "n": 2,
+     "title": "CVE-2026-138442: Critical vulnerability in ServiceNow AI Platform",
+     "pub": "SecNews.gr",
+     "date": "18 Dec 2026",
+     "url": "https://www.secnews.gr/en/760184/servicenow-ai-platform-eupatheia/",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Critical ServiceNow code execution flaw now exploited in attacks",
+     "pub": "BleepingComputer",
+     "date": "20 Jul 2026",
+     "url": "https://www.bleepingcomputer.com/news/security/critical-servicenow-code-execution-flaw-now-exploited-in-attacks/",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "ServiceNow pre-auth RCE exploited in the wild (CVE-2026-6875)",
+     "pub": "Help Net Security",
+     "date": "20 Jul 2026",
+     "url": "https://www.helpnetsecurity.com/2026/07/20/servicenow-cve-2026-6875/",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "Smashing the ServiceNow sandbox: pre-authentication RCE",
+     "pub": "Searchlight Cyber",
+     "date": "14 Jul 2026",
+     "url": "https://slcyber.io/research-center/smashing-the-servicenow-sandbox-pre-authentication-rce/",
+     "type": "Original research"
+    },
+    {
+     "n": 6,
+     "title": "ServiceNow AI Platform Unauthenticated Sandbox Escape Can Let Attackers Run Code: Apply Updates Now",
+     "pub": "Rescana",
+     "date": "18 Dec 2026",
+     "url": "https://www.rescana.com/post/servicenow-ai-platform-cve-2026-138442-unauthenticated-sandbox-escape-can-let-attackers-run-code-apply-updates-now",
+     "type": "Vendor blog"
+    },
+    {
+     "n": 7,
+     "title": "CVE-2026-138442: ServiceNow AI Platform, Reflection Injection",
+     "pub": "OffSeq Threat Radar",
+     "date": "17 Dec 2026",
+     "url": "https://radar.offseq.com/threat/cve-2026-138442-cwe-470-reflection-injection-in-servicenow-servicenow-ai-platform-888f96cb3bdccfb3",
+     "type": "CVE record mirror"
+    },
+    {
+     "n": 8,
+     "title": "ServiceNow CVE-2026-138442: Exploited Before the Patch (9.3)",
+     "pub": "CyberSecGuru",
+     "date": "18 Dec 2026",
+     "url": "https://thecybersecguru.com/exploits/servicenow-cve-2026-138442-sandbox-escape/",
+     "type": "Blog"
+    },
+    {
+     "n": 9,
+     "title": "ServiceNow Fixes Critical AI Platform Flaw That Attackers Used Before Patch",
+     "pub": "Computing.net",
+     "date": "18 Dec 2026",
+     "url": "https://computing.net/servicenow-fixes-critical-ai-platform-flaw-that-attackers-used-before-patch/",
+     "type": "News"
+    }
+   ]
+  },
+  {
+   "id": "sonicwall-sma1000-mgmt-api-auth-bypass-152654-2026-12",
+   "title": "SonicWall SMA 1000 CVE-2026-152654: a CVSS 9.8 management-API login bypass with suspected attacks, on a product line hit by repeated exploited flaws",
+   "status": "Developing",
+   "severity": "Critical",
+   "topic": "Vulnerability exploited",
+   "started": "2026-12-17",
+   "updated": "2026-12-18",
+   "covers": [
+    "SonicWall",
+    "SMA 1000",
+    "CVE-2026-152654",
+    "VPN gateway"
+   ],
+   "takeaways": [
+    "SonicWall disclosed CVE-2026-152654 on 17 December: a CVSS 9.8 authentication bypass in the management REST API of SMA 1000 appliances on 12.4.x firmware, fixed in platform-hotfix 12.4.3-04052. [1][3][4]",
+    "SonicWall says it is aware of suspected exploitation but calls exploitation of customer systems unconfirmed, so this is a probable-not-proven in-the-wild flaw. [1][3]",
+    "Firmware 12.5.0 and the SMA 100 line are not affected; the exposure is the management interface (TCP 8443) and SSH (TCP 22), and SonicWall's workarounds reduce risk without fixing the flaw. [1][4]",
+    "This is the latest of several SMA 1000 flaws SonicWall has had to patch since July, some confirmed exploited, and no actor, victim count or indicator list has been published for this one. [2][3][7]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping: unauthenticated request to the management API. [1]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1005",
+     "label": "Data from Local System",
+     "note": "Argos mapping: the flaw lets an attacker read the appliance configuration, and SonicWall lists unexpected configuration exports as an indicator. [1]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1098.004",
+     "label": "Account Manipulation: SSH Authorized Keys",
+     "note": "Argos mapping: SonicWall lists unknown authorized_keys entries and changed SSH settings as signs of compromise. [1][4]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1021.004",
+     "label": "Remote Services: SSH",
+     "note": "Argos mapping: SonicWall lists SSH logins from unfamiliar addresses, especially as root. [1]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1053",
+     "label": "Scheduled Task/Job",
+     "note": "Argos mapping, low confidence: new scheduled tasks and startup scripts are listed as indicators, not as a confirmed technique. [1][3]"
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-07-14",
+     "t": "Earlier SMA 1000 zero-days confirmed exploited",
+     "x": "SonicWall published a notice for CVE-2026-15409 (CVSS 10.0) and CVE-2026-15410 (7.2), saying both were confirmed exploited; fixes were 12.4.3-03453 and 12.5.0-02835. [2] BleepingComputer says they were used for weeks to install custom malware and that CISA listed them days later. [3]",
+     "s": [
+      2,
+      3
+     ]
+    },
+    {
+     "d": "2026-09-01",
+     "t": "Second exploited pair",
+     "x": "CyberScoop reports SonicWall disclosed CVE-2026-83548 and CVE-2026-83549, both already exploited, and that CISA listed them the next day. [7] BleepingComputer lists them as the September zero-days. [3]",
+     "s": [
+      3,
+      7
+     ]
+    },
+    {
+     "d": "2026-10-08",
+     "t": "CVSS 10.0 flaw CVE-2026-102255",
+     "x": "Singapore's CSA issued an alert for CVE-2026-102255 (CVSS 10.0) on SMA 1000 builds 12.4.3-03526 and older and 12.5.0-02952 and older. [8] BleepingComputer says several security firms flagged it as exploited, while SonicWall's advisory had not been updated to confirm that. [3]",
+     "s": [
+      3,
+      8
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "CVE-2026-152654 disclosed and fixed",
+     "x": "SonicWall published its product notice and advisory SNWLID-2026-0024 for the management-API authentication bypass; the fix is 12.4.3-04052. [1][3]",
+     "s": [
+      1,
+      3
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Press coverage; exposure estimate",
+     "x": "BleepingComputer, SecurityWeek and The Hacker News report the flaw; BleepingComputer cites Shadowserver tracking nearly 400 internet-exposed SMA 1000 appliances, some possibly patched. [3][4][5]",
+     "s": [
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "On 17 December SonicWall published a notice for CVE-2026-152654, a management API authentication bypass in SMA 1000 Series appliances running 12.4.x firmware, rated CVSS 9.8 (Critical). [1] A remote, unauthenticated attacker who can reach the management interface can read the appliance configuration and change security-relevant settings, and where SSH is reachable may be able to take control of the underlying operating system. [1]",
+      "SonicWall says it has been made aware of suspected exploitation, but describes exploitation of customer systems as unconfirmed. [1] Press coverage repeats that wording and adds that SonicWall has not shared details of the attempts it saw. [3][4]",
+      "It matters because an SMA 1000 is an access gateway: the appliance holds the configuration of remote access to internal systems, and the same product line has had repeated exploited flaws this year. [2][3][7] For a bank or an operator of critical infrastructure, a compromised gateway can be a quiet entry point rather than a loud outage."
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "SonicWall classifies the bug as a management-console REST API authentication bypass on SMA 1000 models 6210, 7210 and 8200v, affecting platform-hotfix 12.4.3-03670 and older. [1] One secondary source assigns it CWE-288, authentication bypass using an alternate path or channel, and gives the vector AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H; this appears only in that source and in a reader comment on BleepingComputer, and the vendor notice I opened lists no CWE. [3][6]",
+      "The preconditions are network reach to the management interface (SonicWall's mitigation text names TCP 8443) and, for operating-system takeover, reach to SSH on TCP 22. [1][4] SonicWall has not published the request path or the flaw's internal cause, and Argos does not infer them.",
+      "Three secondary outlets credit the discovery to Vlad Stolyarov, described as a member of technical staff at Anthropic. [4][5][6] The vendor notice I opened does not name a finder, so treat the credit as reported by the press, not confirmed by the vendor. [1]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "Affected: SMA 1000 models 6210, 7210 and 8200v on platform-hotfix 12.4.3-03670 and older 12.4.x builds. [1][4] Not affected, per SonicWall: firmware 12.5.0 and the SMA 100 Series; SecurityWeek adds that SSL-VPN on SonicWall firewalls is not affected. [1][4]",
+      "BleepingComputer cites Shadowserver for nearly 400 internet-exposed SMA 1000 appliances, with the caveat that some may already be patched; this is a single-source figure, and it counts SMA 1000 devices in general, not only ones on 12.4.x or with the management interface exposed. [3]",
+      "No victim count, sector or geography has been published. [3][4]"
+     ]
+    },
+    {
+     "h": "Attack chain and MITRE ATT&CK mapping",
+     "p": [
+      "Sources describe the capability, not an observed intrusion. The chain below is Argos's reading of the vendor's description and its list of warning signs, not a documented campaign.",
+      "Step 1, initial access: an unauthenticated request to the management API from outside the administrative network succeeds without an administrator login (T1190). [1] Step 2, collection: the attacker reads the appliance configuration; SonicWall lists unexpected configuration exports as an indicator (T1005). [1] Step 3, change settings: the attacker alters security-relevant settings, including SSH settings and the allowed-host list, which is why SonicWall tells customers not to rely on the appliance's own SSH settings. [1] Step 4, persistence and access: unknown authorized_keys entries, SSH logins as root from unfamiliar addresses, and new or changed accounts, scheduled tasks or startup scripts are the listed signs (T1098.004, T1021.004, T1053). [1][3]",
+      "Argos assessment: the configuration read is the part with the longest tail, because a gateway configuration can contain secrets and network layout that stay useful to an attacker after the appliance is patched. This is a judgement; no source says secrets were taken."
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "No source names an actor, a campaign or a motive for CVE-2026-152654. [3][4][5] SonicWall says only that it is aware of suspected exploitation. [1]",
+      "Context, not attribution: CISA has listed 20 SonicWall flaws in its catalogue over five years, 13 of them tagged as used in ransomware, according to BleepingComputer. [3] CyberScoop's September count was 19 and 10, measured at an earlier date and starting in late 2021, so the two figures are not a conflict but cannot be compared directly. [3][7] Argos does not infer from this history that the same operators are behind the new flaw."
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "No hashes, IP addresses or domains have been published for this flaw. [3][4] SonicWall's list is behavioural: management API requests from outside the administrative networks, especially successful ones with no matching administrator login; unexpected configuration exports; SSH setting or allowed-host changes nobody made; unknown authorized_keys entries; SSH logins from unfamiliar addresses, especially as root; and new or modified accounts, scheduled tasks or startup scripts. [1][4]",
+      "Do not reuse the July indicators for this flaw. The log paths and file markers in SonicWall's July notice (such as requests to /__api__/login in extraweb_access.log) belong to CVE-2026-15409 and CVE-2026-15410, and SonicWall's December notice does not repeat them. [1][2]",
+      "Hunting priority is the management-interface logs and the SSH configuration state on every 12.4.x appliance, starting with any whose TCP 8443 or 22 was reachable from outside an admin network. [1][4] Argos has not written detection rules because no source gives a request path or log string for this flaw."
+     ]
+    },
+    {
+     "h": "Mitigation and what the fix does not cover",
+     "p": [
+      "The fix is platform-hotfix 12.4.3-04052 or later. [1][3][4] SonicWall's risk-reduction steps are to limit TCP 8443 to trusted admin networks with an upstream firewall or ACL and never expose it to the internet, to block inbound TCP 22 upstream or allow it only from named admin addresses, and to check for the indicators above. [1] SonicWall labels these as workarounds, not a fix. [1]",
+      "The patch does not undo anything an attacker did before it was installed. If the configuration was read or SSH keys or accounts were added, those remain. A secondary source advises saving logs before and after the update, rotating exposed administrator credentials, API tokens, certificates and private keys, and, on suspicious findings, isolating the device and calling SonicWall or an incident-response provider; that advice is the outlet's, not the vendor notice's. [6]",
+      "For the earlier July flaws SonicWall told customers with indicators to re-image or redeploy the appliance, change passwords and reset TOTP tokens; the December notice I opened does not say this, and Argos treats it as a sensible precedent if compromise is found. [1][2]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "Argos assessment, for financial-services and critical-infrastructure readers: an exposed SMA 1000 management plane is a third-party-gateway risk that falls under operational-resilience expectations for ICT risk and incident reporting; whether a given appliance compromise is reportable depends on the firm's regime and on what the attacker reached, which no source here addresses.",
+      "Practical effect: patch windows for this appliance class are measured in hours, because the vendor already reports suspected attacks and the product line has a record of exploited flaws. [1][3][7] Security teams should also check whether remote-access policy depends on a single SMA 1000, since an emergency rebuild would take access offline."
+     ]
+    },
+    {
+     "h": "What is not known, and conflicting accounts",
+     "p": [
+      "Not known: whether exploitation has actually succeeded anywhere, when it began, how many appliances were touched, who is behind it, the request path and the root cause. [1][3][4]",
+      "Conflicts and gaps in the sources: SonicWall says exploitation of customers is unconfirmed, while SecNews.gr headlines the flaw as being exploited and BleepingComputer says it is targeted in attacks. [1][3][6] The SecNews.gr text elsewhere says it is unclear whether customer systems were compromised, so the headline overstates the body. [6] SecNews.gr also describes the scope as the whole 'SMA 1000 Series' on 12.4.x in one passage and as models 6210, 7210 and 8200v in another. [6]",
+      "BleepingComputer says SonicWall's advisory for the October flaw CVE-2026-102255 had not confirmed exploitation even though several firms said it was exploited. [3] I did not open the October SonicWall advisory, so I cannot check that claim.",
+      "What would change the assessment: a vendor confirmation of exploitation, a CISA catalogue entry, a public proof of concept, or published indicators. Argos's local copy of the CISA catalogue, released 17 December at 20:04 UTC, has no entry for this CVE; later changes would not show there."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos assessment: Critical, Developing, moderate confidence. The flaw is vendor-confirmed and rated CVSS 9.8 on a gateway product with a history of exploitation; the suspected exploitation is vendor-stated but unconfirmed, and the actor, scale and mechanism are unknown. [1][3]",
+      "Outlook, 7 days: Argos expects a catalogue listing or a vendor confirmation to be more likely than not if exploitation is real, because SonicWall's earlier SMA 1000 exploited flaws reached the CISA catalogue within days; this is a judgement from the July and September pattern, not a forecast with a measured probability. [2][7] Outlook, 30 days: expect researchers to publish technical detail, and watch for further SMA 1000 advisories, since this product line has produced one roughly every one to two months since July. [2][3][7][8]",
+      "Sources are mostly secondary press for the December events, and only the vendor notice is primary. Treat every claim not in the vendor notice as single-source unless two outlets agree."
+     ]
+    }
+   ],
+   "table": {
+    "title": "SMA 1000 flaws patched since July, as reported",
+    "head": [
+     "Date",
+     "CVE",
+     "Severity as reported",
+     "Exploitation as stated"
+    ],
+    "rows": [
+     [
+      "14 Jul 2026",
+      "CVE-2026-15409 and CVE-2026-15410",
+      "CVSS 10.0 and 7.2 [2]",
+      "Confirmed exploited by SonicWall [2]"
+     ],
+     [
+      "1 Sep 2026",
+      "CVE-2026-83548 and CVE-2026-83549",
+      "Maximum-severity pre-auth flaw and a high-severity one [7]",
+      "Already exploited when disclosed [7]"
+     ],
+     [
+      "8 Oct 2026",
+      "CVE-2026-102255",
+      "CVSS 10.0 [8]",
+      "Flagged as exploited by several firms; vendor advisory not updated, per one source [3]"
+     ],
+     [
+      "17 Dec 2026",
+      "CVE-2026-152654",
+      "CVSS 9.8 [1]",
+      "Suspected attempts; customer exploitation unconfirmed [1]"
+     ]
+    ]
+   },
+   "iocs": [],
+   "detections": [],
+   "families": [],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Inventory every SMA 1000 (6210, 7210, 8200v) and its firmware; upgrade 12.4.x appliances to platform-hotfix 12.4.3-04052 or later",
+     "owner": "Network security lead",
+     "when": "within 24 h",
+     "invest": "medium",
+     "risk": "Unauthenticated management-API bypass with suspected exploitation",
+     "metric": "All 12.4.x appliances at 12.4.3-04052 or later, or confirmed on 12.5.0",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Block TCP 8443 and TCP 22 to the appliances from anywhere except named administrator addresses, at an upstream firewall",
+     "owner": "Network security lead",
+     "when": "within 4 h",
+     "invest": "low",
+     "risk": "Reachability of the vulnerable management interface and SSH",
+     "metric": "External scan shows neither port reachable",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Hunt for the vendor-listed signs: management API calls from outside admin networks, configuration exports, SSH setting changes, unknown authorized_keys, root SSH logins, new accounts, tasks or startup scripts",
+     "owner": "SOC lead",
+     "when": "within 24 h",
+     "invest": "medium",
+     "risk": "Existing compromise the patch does not remove",
+     "metric": "Hunt completed and results recorded per appliance",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "If any sign is found, isolate the appliance, preserve logs, rebuild it, and rotate administrator credentials, tokens, certificates and keys held on it",
+     "owner": "Incident response lead",
+     "when": "on detection",
+     "invest": "high",
+     "risk": "Attacker retaining access or stolen configuration secrets",
+     "metric": "Rebuilt appliance, rotated secrets, incident record opened",
+     "src": [
+      2,
+      6
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Confirm whether remote-access continuity depends on a single SMA 1000 and plan for an emergency rebuild",
+     "owner": "IT resilience owner",
+     "when": "within 7 days",
+     "invest": "medium",
+     "risk": "Access outage during emergency replacement",
+     "metric": "Documented failover or rebuild plan",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "assets": "SMA 1000 Series appliances (6210, 7210, 8200v), their management interface and SSH, administrator credentials and configuration backups, and remote-access users who depend on them.",
+   "gaps": [
+    "SonicWall's PSIRT advisory page (SNWLID-2026-0024) returned no content when opened, and NVD and the CVE.org API also failed, so CVSS, CWE and dates rest on the SonicWall product notice and press. [1]",
+    "No actor, victim count, start date, request path or indicator list has been published. [1][3][4]",
+    "The CWE-288 label and the CVSS vector appear in one secondary source and a reader comment only. [3][6]",
+    "The Anthropic researcher credit appears in three press outlets but not in the vendor notice I opened. [1][4][5][6]",
+    "The Shadowserver count of nearly 400 exposed appliances is single-source and not limited to vulnerable builds. [3]",
+    "The October SonicWall advisory (CVE-2026-102255) and the September and July advisories' CISA entries were not opened directly; they are cited through press and CSA. [3][7][8]"
+   ],
+   "related": {
+    "q": "SonicWall"
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "Product Notice: SMA 1000 Series 12.4.3 Firmware affected by Vulnerability",
+     "pub": "SonicWall",
+     "date": "17 Dec 2026",
+     "url": "https://www.sonicwall.com/support/notices/product-notice-sma-1000-series-12-4-3-firmware-affected-by-vulnerability/kA1VN000002vTyb0AE",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 2,
+     "title": "Product Notice: SMA 1000 Series affected by Multiple Vulnerabilities (July 2026)",
+     "pub": "SonicWall",
+     "date": "14 Jul 2026",
+     "url": "https://www.sonicwall.com/support/notices/product-notice-sma-1000-series-affected-by-multiple-vulnerabilities/kA1VN000001nv6D0AQ",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 3,
+     "title": "SonicWall warns of critical SMA1000 flaw targeted in attacks",
+     "pub": "BleepingComputer",
+     "date": "18 Dec 2026",
+     "url": "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/",
+     "type": "News"
+    },
+    {
+     "n": 4,
+     "title": "SonicWall Fixes SMA 1000 Flaw After Suspected Attacks",
+     "pub": "SecurityWeek",
+     "date": "18 Dec 2026",
+     "url": "https://www.securityweek.com/sonicwall-fixes-sma-1000-flaw-after-suspected-attacks/",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
+     "pub": "The Hacker News",
+     "date": "18 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
+     "type": "News"
+    },
+    {
+     "n": 6,
+     "title": "Critical SonicWall SMA 1000 Series vulnerability being exploited",
+     "pub": "SecNews.gr",
+     "date": "18 Dec 2026",
+     "url": "https://www.secnews.gr/en/760187/cve-2026-152654-sonicwall-sma-1000-efpatheia/",
+     "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "Attackers exploit zero-days in consistently besieged SonicWall product",
+     "pub": "CyberScoop",
+     "date": "3 Sep 2026",
+     "url": "https://cyberscoop.com/?p=90553",
+     "type": "News"
+    },
+    {
+     "n": 8,
+     "title": "Critical Vulnerability in SonicWall SMA1000 Series",
+     "pub": "Cyber Security Agency of Singapore",
+     "date": "8 Oct 2026",
+     "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-137/",
+     "type": "National CERT alert"
+    }
+   ]
+  },
+  {
    "id": "undof-golan-peacekeepers-israeli-shell-2026-12",
    "title": "UNDOF: an Israeli artillery shell kills four UN peacekeepers in the Golan, a day before the Security Council renews the mission",
    "status": "Developing",
