@@ -255,7 +255,24 @@ async function structLinks0(G,D){var byk={};G.nodes.forEach(function(n){byk[n.k]
  var cl={};G.evid.forEach(function(r,i){if(r.g!=="Ransomware claims")return;var p=String(r.t).split(" · ");if(!p[0]||p[0]==="Unknown group")return;var rk=AF.key("rg",p[0]);if(!byk[rk])return;if(p[2]&&/^[A-Z]{2}$/.test(p[2])&&byk["co:"+p[2]])(cl[rk+"|co:"+p[2]]=cl[rk+"|co:"+p[2]]||[]).push(i);if(p[3]&&byk["sc:"+p[3].toLowerCase()])(cl[rk+"|sc:"+p[3].toLowerCase()]=cl[rk+"|sc:"+p[3].toLowerCase()]||[]).push(i)});
  Object.keys(cl).forEach(function(k){var a=k.split("|"),e=sedge(G,a[0],a[1],"claims","Leak-site claims by "+byk[a[0]].l+" against "+(a[1].slice(0,2)==="co"?"victims in ":"the sector ")+byk[a[1]].l+" (unverified)","ransomware.html");cl[k].forEach(function(i){if(e.rec.indexOf(i)<0)e.rec.push(i)});e.w=Math.max(1,e.rec.length)});
  G.edges=Object.keys(G.emap).map(function(k){return G.emap[k]})}
-async function structLinks(G,D){try{await structLinks0(G,D)}catch(e){}try{originLinks(G,D)}catch(e){}G.edges=Object.keys(G.emap).map(function(k){return G.emap[k]});scoreEdges(G,D)}
+function dslug(x){return String(x||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+/* Definition links: objects are related when a sourced definition (data/definitions.json: MITRE ATT&CK, CISA KEV, NVD) names another object in the graph,
+   for example a group's definition naming a malware family, a tool, another group or a country. Read from the definition text, so it is documented
+   by the source, but it is a mention, not proof of a campaign. */
+var DEFS=null;
+function loadDefs(){if(DEFS)return DEFS;DEFS=fetch("data/definitions.json").then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.entries)return null;var al={};Object.keys(j.alias||{}).forEach(function(k){if(k.indexOf("a:")!==0)return;var id=j.alias[k];(al[id]=al[id]||[]).push(k.slice(2))});var tx={};return{E:j.entries,A:j.alias,al:al,tx:tx}}).catch(function(){return null});return DEFS}
+var DGEN={software:1,tools:1,group:1,threat:1,windows:1,linux:1,network:1,system:1,research:1,security:1,average:1,control:1,remote:1,access:1,cloak:1,hunters:1,lynx:1,mind:1,play:1,safe:1,pass:1,boot:1,lock:1,ace:1,net:1,cmd:1,tor:1,port:1,data:1,file:1,time:1,sample:1,agent:1,shell:1,proxy:1,bot:1,trojan:1,worm:1,spyware:1,ransom:1,china:1,
+ "net-tools":1,"cobalt":1};
+async function defLinks(G){var DB=await loadDefs();if(!DB)return;var byk={},ent={};G.nodes.forEach(function(n){byk[n.k]=n});
+ G.nodes.forEach(function(n){if(n.t==="ac"||n.t==="mw"||n.t==="rg"){var id=DB.A["a:"+dslug(n.l)];var e=id&&DB.E[id];if(e)ent[n.k]={e:e,id:id}}});
+ var keys=Object.keys(ent),added=0;if(!keys.length)return;
+ function txt(id){return DB.tx[id]||(DB.tx[id]="-"+dslug(DB.E[id].definition)+"-")}
+ function has(t,a){return a.length>=4&&!DGEN[a]&&t.indexOf("-"+a+"-")>=0}
+ keys.forEach(function(k1){var A=ent[k1],t=txt(A.id);
+  keys.forEach(function(k2){if(k1===k2||A.id===ent[k2].id||added>=80)return;var B=ent[k2],names=(DB.al[B.id]||[]).concat([dslug(byk[k2].l)]),hit=names.filter(function(a){return has(t,a)})[0];
+   if(hit){(function(e){e.from=""})(sedge(G,k1,k2,"defined as related","The "+A.e.source_name+" definition of "+byk[k1].l+" names "+byk[k2].l,A.e.source_url));added++}});
+  G.nodes.forEach(function(n){if(n.t!=="co"||added>=80)return;var a=dslug(n.l);if(has(t,a)){(function(e){e.from=""})(sedge(G,k1,n.k,"defined as related","The "+A.e.source_name+" definition of "+byk[k1].l+" names "+n.l,A.e.source_url));added++}})})}
+async function structLinks(G,D){try{await structLinks0(G,D)}catch(e){}try{originLinks(G,D)}catch(e){}try{await defLinks(G)}catch(e){}G.edges=Object.keys(G.emap).map(function(k){return G.emap[k]});scoreEdges(G,D)}
 /* Reported origin and sponsor. actor_origin.json (MISP galaxy, CC0; ThreatActor.info records not marked NC-SA) says which country an actor is
    said to operate from (cc) and which state is said to sponsor it (sp). A link says public sources report it. It is not proof, and an actor
    with no sp is "not listed", not "not state-run". */
@@ -331,7 +348,7 @@ function alIdx(AL){if(!AL||!AL.groups||AL._i)return AL&&AL._i;var i={g:{},s:{},s
 function sedge(G,a,b,ty,lab,src){var lo=a<b?a:b,hi=a<b?b:a,id=lo+"|"+hi,e=G.emap[id]||(G.emap[id]={a:lo,b:hi,w:1,rec:[]});e.s=1;e.ty=ty;e.lab=lab;e.src=src||e.src||"";e.from=ty==="tracked pair"?"":a;if(!e.w)e.w=1;return e}
 /* How much to trust a link. Documented links score high. A text link rises with more separate items, more separate publishers
    and fresher dates, and is capped below High unless it passes the test against the whole corpus (datalab_fidelity.js). */
-function confOf(G,e){if(e.s&&/^reported/.test(e.ty||""))return e.ns>1?.6:.5;if(e.s)return e.ty==="claims"?.62:e.ty==="tactic use"?.78:.92;var ds=e.ds,pubs=e.pubs;if(ds==null||pubs==null){var ag=aggOf(G,e.rec);ds=ag.ds;pubs=ag.pubs}var newest=ds&&ds.length?Date.parse(ds[ds.length-1]):0,age=newest?(Date.now()-newest)/864e5:null;return AF.conf({w:Math.max(1,e.w),pubs:pubs,age:age,q:e.q,lift:e.lift,cg:e.cg})}
+function confOf(G,e){if(e.s&&/^reported/.test(e.ty||""))return e.ns>1?.6:.5;if(e.s&&e.ty==="defined as related")return .7;if(e.s)return e.ty==="claims"?.62:e.ty==="tactic use"?.78:.92;var ds=e.ds,pubs=e.pubs;if(ds==null||pubs==null){var ag=aggOf(G,e.rec);ds=ag.ds;pubs=ag.pubs}var newest=ds&&ds.length?Date.parse(ds[ds.length-1]):0,age=newest?(Date.now()-newest)/864e5:null;return AF.conf({w:Math.max(1,e.w),pubs:pubs,age:age,q:e.q,lift:e.lift,cg:e.cg})}
 function pubName(r){return AF.pub(r).replace(/^feed:(.*)$/,"$1 (Argos feed)")}
 function emeta(G,e){var fs="",ls="",sr={};if(e.s){var h="";try{h=new URL(e.src).hostname.replace(/^www\./,"")}catch(x){}sr[h||"documented reference"]=1}else{(e.rec||[]).forEach(function(i){var r=G.evid[i];if(!r)return;sr[pubName(r)]=1;var t=Date.parse(r.d);if(!isNaN(t)){var d=new Date(t).toISOString().slice(0,10);if(!fs||d<fs)fs=d;if(!ls||d>ls)ls=d}})}return{fs:fs,ls:ls,sr:Object.keys(sr)}}
 function band(c){return c<.35?"Low":c<.65?"Medium":"High"}

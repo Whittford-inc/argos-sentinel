@@ -12543,7 +12543,7 @@
    "severity": "High",
    "topic": "Web applications",
    "started": "2026-11-25",
-   "updated": "2026-12-15",
+   "updated": "2026-12-17",
    "takeaways": [
     "CVE-2026-125812 (CVSS 9.8) lets a visitor with no login make WP Rocket save attacker content as a PHP file and run it. [1][5]",
     "It is exploitable only when LazyLoad for CSS background images or self-hosted (Host Fonts Locally) Google Fonts is on; both are off by default. [1][2]",
@@ -12631,6 +12631,15 @@
      "s": [
       7
      ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Second gap review",
+     "x": "Argos opened SecurityWeek and Rescana and rechecked its copy of the KEV catalogue; no change to the facts above, but two discrepancies and a probability score are now recorded. [8][9]",
+     "s": [
+      8,
+      9
+     ]
     }
    ],
    "sections": [
@@ -12712,6 +12721,16 @@
      "h": "Filling the gaps: checked 15 December",
      "p": [
       "The vendor's own advisory gives the affected range as 3.15 through 3.24.1, fixed in 3.24.2 (19 November), while the CVE record and Patchstack describe everything before 3.24.2, so treating all older versions as suspect is the safe reading. For sites that cannot update, the vendor says to turn off LazyLoad for CSS background images and Self-host Google Fonts and offers a helper plugin for bulk deployment. [7]"
+     ]
+    },
+    {
+     "h": "Further checks: 17 December",
+     "p": [
+      "SecurityWeek, published 1 December, gives the affected range as 3.15 through 3.24.1, matching the vendor advisory, and says the ten most active source addresses account for roughly half of all blocked attempts since 25 November. [8] That concentration suggests the address list in this story covers a large share of the traffic Patchstack saw, though it describes blocked requests only (Argos inference from [8]).",
+      "SecurityWeek puts the plugin's footprint at more than 5.6 million sites, while earlier sources in this story say more than 5.5 million; the sources do not explain the difference and both are vendor-derived figures. [8][2]",
+      "Rescana, dated 27 November, reports an EPSS score of 0.01012 (62nd percentile) taken that day. [9] EPSS is a probability estimate, not evidence of exploitation, and it was computed after exploitation had already been observed by Patchstack. [9][1]",
+      "The CVE record carried a CISA Vulnrichment entry, dated 25 November, that lists exploitation as none; Rescana notes this predates Patchstack's first observed attempt and is out of date. [9] Rescana also points to an unexplained gap between the CVE record's 23 November public date and a 25 November publication date. [9] This matches the story's timeline, which already shows both dates. [3][5]",
+      "Rescana says the CISA KEV release of 25 November did not list the flaw, and Argos's copy of kev.json shows no entry for CVE-2026-125812 on 17 December (Argos check). WP Rocket 3.24.3 was released on 26 November, but Rescana does not say what it changed. [9]"
      ]
     },
     {
@@ -12856,7 +12875,9 @@
    "gaps": [
     "Checked 15 Dec, still not public: compromise count. [7]",
     "Lower bound of affected versions: vendor says 3.15, CVE record says all before 3.24.2. [7]",
-    "IP indicators rotate; the vendor points to Patchstack for detection guidance. [7]"
+    "IP indicators rotate; the vendor points to Patchstack for detection guidance. [7]",
+    "What WP Rocket 3.24.3 (26 Nov) changed is not stated in the sources opened. [9]",
+    "Plugin footprint: 5.5 million versus 5.6 million sites between sources. [2][8]"
    ],
    "related": {
     "q": "WP Rocket"
@@ -12917,6 +12938,22 @@
      "date": "Nov 2026",
      "url": "https://wp-rocket.me/docs/wp-rocket-security-advisory-and-mitigation-steps-for-cve-2026-125812/",
      "type": "Primary: vendor advisory"
+    },
+    {
+     "n": 8,
+     "title": "Critical WordPress WP Rocket vulnerability exploited days after patching",
+     "pub": "SecurityWeek",
+     "date": "1 Dec 2026",
+     "url": "https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching/amp/",
+     "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "WP Rocket CVE-2026-125812: unauthenticated RCE under active attack, update to 3.24.2 now",
+     "pub": "Rescana",
+     "date": "27 Nov 2026",
+     "url": "https://www.rescana.com/post/wp-rocket-cve-2026-125812-unauthenticated-rce-under-active-attack-update-to-3-24-2-now",
+     "type": "Vendor research"
     }
    ]
   },
