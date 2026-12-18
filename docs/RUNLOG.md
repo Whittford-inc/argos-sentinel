@@ -10,3 +10,6 @@
 - 2026-12-17T10:11Z run 5: took over stale lock (08:11Z). PC reachable; clone in sync at 87566c6.
 - 2026-12-17T10:15Z run 5: no new feature work. PC tree has ~264 uncommitted hourly-refresh data changes plus stale .git/HEAD.lock and ORIG_HEAD.lock and two *.bundle.tmp.lock files staged; merging code onto a dirty tree risks conflicts, so nothing was merged. Local origin/main equals HEAD (87566c6), so the earlier push looks done (not re-fetched). Next run: commit or stash the data changes first, clear the stale locks (needs delete permission), then do STATUS next steps 2b and 3.
 - 2026-12-17T12:40Z run 6: merged overnight correlations work on PC main (fast-forward). Push pending (see STATUS).
+- 2026-12-18T06:12Z run 7: lock was released; PC reachable, clone in sync at 988d376. Built correlations.html (filters, why-linked evidence table, sources, possible duplicates, hubs excluded) and a Data Lab "Correlations" tab; browser check: 150 rows, expand, filter, no new console errors (two pre-existing 404s).
+- 2026-12-18T10:12Z run 18b: took over stale lock (08:11Z run-18a). PC reachable; stale .git locks (06:13Z) and argos-corr.bundle.tmp present; branch overnight/corr-ui-1218 (1e1c203) not yet merged.
+- 2026-12-18T12:12Z run 18c: took over stale lock (10:12Z run-18b). PC reachable.
