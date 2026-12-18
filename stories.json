@@ -2,6 +2,515 @@
  "updated": "2026-12-18",
  "stories": [
   {
+   "id": "orova-ransomware-extortion-esxi-locker-2026-12",
+   "covers": [
+    "dl:rw:g:Orova"
+   ],
+   "title": "Orova: leak-site claims rise to 15 in a week as a 'new' extortion group nears 85 named victims; one vendor documents a Linux/ESXi locker, but no victim has confirmed a breach",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Ransomware",
+   "started": "2026-12-18",
+   "updated": "2026-12-18",
+   "takeaways": [
+    "Argos Data Lab counts 15 Orova leak-site claims in seven days against about 1.2 expected, 12 times the recent rate, and forecasts about 5 more in the next seven days. [8]",
+    "A tracker shows 85 organisations named by Orova since it entered the tracker's collection in August, 21 of them in the last 30 days and the latest on 14 December, with the United States, India, Taiwan, Singapore and Malaysia the most frequent countries. [5]",
+    "SonicWall analysed a Linux/ESXi locker that appends .orova to files and can force-kill running ESXi virtual machines before encrypting; this is one vendor's analysis of one sample, and the report publishes no file hashes. [1]",
+    "All victim listings are the group's own claims; none of the named organisations that sources checked had publicly confirmed a breach, and sources disagree on how many victims exist and how many had stolen credentials. [2][3][4][5][6]",
+    "Argos view: Orova is a real, active extortion operation by the evidence of several independent trackers, but the December spike is partly batch posting, and who it is, how it gets in and whether the ESXi locker is used on every victim are not established."
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1486",
+     "label": "Data Encrypted for Impact",
+     "note": "The analysed locker encrypts files in place and appends .orova. [1]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1489",
+     "label": "Service Stop",
+     "note": "Argos mapping: the -killvm option force-kills running ESXi virtual machines through esxcli before encryption. Single source. [1]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1078",
+     "label": "Valid Accounts",
+     "note": "Hypothesis only: two sources suggest purchased or stolen credentials as a possible entry route; neither shows it for any named victim. [2][3][5]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1657",
+     "label": "Financial Theft (extortion)",
+     "note": "Argos mapping: the group publishes names and threatens to leak data; no source shows what data was taken. [2][3][6]"
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-05-03",
+     "t": "Earliest extortion date in one tracker",
+     "x": "WatchGuard's tracker lists 24 known victims with extortion dates from 3 May to 3 August 2026. [6]",
+     "s": [
+      6
+     ]
+    },
+    {
+     "d": "2026-07-03",
+     "t": "Estimated attack date for one US clinic",
+     "x": "Ransomware.live gives 3 July as an estimated attack date for the listing of a New Jersey oral-surgery clinic, posted 4 August, a 32-day gap the page calls unusually long; the date is an estimate. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
+     "d": "2026-08-04",
+     "t": "Leak site goes public with a batch",
+     "x": "FalconFeeds flagged the group on 4 August with a bulk alert of 24 victims; SOCRadar describes the same day as the leak-site launch, with 23 victims claimed in the preceding 60 days. [2][3]",
+     "s": [
+      2,
+      3
+     ]
+    },
+    {
+     "d": "2026-08-05",
+     "t": "Ransomware.live country counts",
+     "x": "As of 5 August the tracker counted US 13, Hong Kong 5, Taiwan 4 and one each in Brazil, Egypt and Japan, which adds to 25, not the 24 the article states. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2026-08-28",
+     "t": "SonicWall publishes analysis of the Orova locker",
+     "x": "The vendor describes a Linux x86-64 ELF aimed at Linux servers and ESXi, says the leak blog then listed 39 victims, and reports zero VirusTotal detections for its sample. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-09-30",
+     "t": "Cyble regional figures reported",
+     "x": "A press report of Cyble's brief says orova claimed 12 Asia-Pacific victims in August, more with Krybit than Qilin's 16 in the region. [7]",
+     "s": [
+      7
+     ]
+    },
+    {
+     "d": "2026-11-27",
+     "t": "Five victims posted",
+     "x": "The tracker's list of the 20 most recent victims shows five posted on 27 November. [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Five victims posted over 10 and 11 December",
+     "x": "Five more appear on 10 and 11 December. [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2026-12-14",
+     "t": "Ten victims posted in one day",
+     "x": "Ten victims are posted on 14 December, the most recent date the tracker shows. [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Tracker totals",
+     "x": "Breachsense shows 85 named victims, 21 in the last 30 days; Argos Data Lab flags 15 claims in seven days. [5][8]",
+     "s": [
+      5,
+      8
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Argos story opened",
+     "x": "Written from the sources listed; no victim confirmation found.",
+     "s": []
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "Argos Data Lab recorded 15 ransomware leak-site claims by the group Orova in the last seven days, against about 1.2 expected from the prior 28 days, and forecasts about 5 in the next seven days with an 80% range of 1.8 to 9.8; in its backtest the forecast beat a simple last-week forecast by 27% over 14 tests. [8]",
+      "Breachsense, a separate tracker, shows 85 victims named on the group's leak site, 21 in the last 30 days, and the most recent posted on 14 December, when ten appeared on one day. [5]",
+      "Argos view: ten postings in one day point to batch releases, so the twelve-fold ratio says the group posted a lot at once, not necessarily that it breached twelve times as many companies this week.",
+      "It matters to financial-services and critical-infrastructure readers for three reasons the sources support: the tracker lists healthcare (11) and financial services (8) among identified sectors, one vendor documents a locker built for VMware ESXi hosts, and the group describes itself as extorting by publication. [1][5][6]",
+      "Every victim named here is a claim made by a criminal group. Ransomware.live says it does not verify listings, and a Tech Times report found that none of the Hong Kong organisations named had publicly confirmed a breach. [2][4]"
+     ]
+    },
+    {
+     "h": "Background: what the tooling does (single source)",
+     "p": [
+      "SonicWall's Capture Labs analysed a stripped, statically linked 64-bit Linux ELF of about 90 KB aimed at Linux servers and ESXi, and published the report on 28 August 2026. [1]",
+      "It uses Curve25519 key exchange, ChaCha20 for file encryption and SHA-256, and the author notes it does not use AES-256 or RSA-2048, so it needs no OpenSSL dependency. [1]",
+      "Command-line options include --paths, --threads, --percent (encrypt only the first N% of each file), --delay, -killvm, -logs, -recent (only recently modified files) and -winenv (use Windows exclusion lists, for NFS or SMB shares); the report gives the sample call --paths=/vmfs/volumes --threads=8 --percent=50 -killvm. [1]",
+      "With -killvm the sample loops over the output of esxcli vm process list and runs esxcli vm process kill --type=force on each World ID. [1]",
+      "For each file it draws 32 random bytes from /dev/urandom, combines them with a hardcoded operator public key, encrypts in place, appends a trailer holding the ephemeral public key, the marker OROVAENCRYPTEDL. and a flags byte, and renames the file with .orova appended. [1]",
+      "After each directory it drops 000___How_to_Recover_Encrypted_Files___000.txt, and it skips system paths and extensions including .orova, .exe, .dll and the VMware boot-bank types. [1]",
+      "The note leads victims to a Tor payment portal that needs a hardcoded per-build login code, plus a public leak blog; the author reads the per-victim code and configurable options as signs of a ransomware-as-a-service affiliate panel and calls targeting opportunistic. [1]",
+      "The sample had zero VirusTotal detections when written, and SonicWall names its own detection Orova.RSM (Trojan). [1]",
+      "Argos view: this is one vendor's analysis of one sample, and the link between that sample and every leak-site victim rests on the shared name and note, not on matched hashes or victim forensics."
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "Breachsense counts 85 named victims, with country identified for 75 and sector for 63; the countries shown are the United States 34, India 9, Taiwan 8, Singapore 7, Malaysia 5, the United Arab Emirates 3, the United Kingdom 2 and Vietnam 2. [5]",
+      "Its sectors are manufacturing 18, healthcare 11, financial services 8, retail 6, real estate 5, technology 4, legal 3 and hospitality 2; the page's listed rows do not add to the totals it states, and it calls the figures the shape of the targeting, not a census. [5]",
+      "At launch the picture was different: WatchGuard listed 24 victims (US 12, China 5, Taiwan 3, and one each in Canada, Egypt, Brazil and Japan), and Tech Times, using Ransomware.live, counted five in Hong Kong where WatchGuard shows China. [2][6]",
+      "SonicWall said the leak blog listed 39 victims on 28 August, mostly in the US, Hong Kong and Taiwan with some in Japan and Egypt, and Cyble's count was 12 Asia-Pacific claims in August. [1][7]",
+      "Argos view: from the partial counts, Singapore, Malaysia and India appear far more in later listings than in the launch batch, which suggests the group moved toward South and South-East Asia, but the tracker coverage is incomplete and this should be read as a lead."
+     ]
+    },
+    {
+     "h": "Attack chain: what is known and what is not",
+     "p": [
+      "No opened source documents how Orova gains access to any named victim, so the first stage is unknown. [1][2][3][5]",
+      "Two sources raise credentials as a possibility: Tech Times says some intrusions may have started with purchased credentials and states that about 24% of victims had domain credentials detectable in infostealer markets, while SOCRadar says shared Taiwanese victims may point to an access broker or a common exposed technology. [2][3]",
+      "Breachsense counts 6 of 85 victims (7.1%) with employee credentials leaked in the prior 12 months and says this shows correlation only, not how access was gained. [5]",
+      "On the host, the sample documented by SonicWall detaches from the terminal with a double fork, optionally kills ESXi virtual machines, encrypts files in place with the chosen options, and leaves the ransom note in each directory. [1]",
+      "Extortion follows through a Tor negotiation portal, a Tox contact ID and a public leak site, and WatchGuard classes the group as a data broker using direct and double extortion. [1][6]",
+      "The sources do not say how data is exfiltrated, what tools are used for lateral movement, or how long attackers stay inside before the lock; Argos does not fill these gaps from other groups' playbooks."
+     ]
+    },
+    {
+     "h": "The actor and what is disputed",
+     "p": [
+      "None of the opened sources states where Orova is based; Ransomware.live's country field refers to the victim, not the group. [4]",
+      "WatchGuard lists an alias, OROVA Blog, and calls the group emerging and active, first seen May 2026. [6]",
+      "First-seen dates differ by source: WatchGuard and Tech Times point to May 2026 activity, while Breachsense records its first victim on 5 August and says that reflects when it began collecting, not when the group began. [2][5][6]",
+      "The model is also contested: SonicWall infers a ransomware-as-a-service affiliate panel from the sample, while WatchGuard labels the group a data broker. [1][6]",
+      "Argos view: low confidence that Orova runs an affiliate programme; moderate confidence that it is one coordinated brand, because trackers agree on its leak-site address."
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "Sources list these indicators: the leak-site address mll5ddmdzgiq2siv3qnocmmqyiigfpajtc663xtf32qtp6weycyx2hyd.onion (Breachsense and WatchGuard agree), a second Tor address and a Tox ID in WatchGuard's tracker, the .orova extension, the note name 000___How_to_Recover_Encrypted_Files___000.txt and the file marker OROVAENCRYPTEDL. [1][5][6]",
+      "SonicWall published no file hashes and no network indicators beyond the note name and one per-build login code, so there are no hash indicators to load. [1]",
+      "Hunting leads from the sample's behaviour: forced esxcli vm process kill calls in a loop, mass renaming to .orova on datastores and shares, and a burst of a single note file across directories; legitimate administrators also use esxcli, so each lead needs local validation. [1]",
+      "SonicWall's customers are covered by Orova.RSM (Trojan), Capture ATP with RTDMI, Endpoint Security and Capture Client; other products' coverage is not reported. [1]"
+     ]
+    },
+    {
+     "h": "Mitigation and what it does not cover",
+     "p": [
+      "No source ties Orova to a specific vulnerability or patch, so there is no fix to apply for it. [1][2][3][5]",
+      "Tech Times cites HKCERT's general description of double extortion (access, reconnaissance, data theft, backup destruction, encryption) and does not confirm each step for Orova. [2]",
+      "Argos view: because the group's leverage is publication, restoring from backups ends the outage but not the leak risk, and the sample's ESXi focus makes hypervisor management access, ESXi shell and datastore backups the places to check first."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "A Hong Kong asset manager licensed by the SFC, JK Capital Management, is among the claimed victims, and Hong Kong's securities regulator announced its first ransomware-related fine, HKD 2.1 million against Luk Fook Securities, on 5 August, citing weak firewalls, monitoring, privileged-account control, passwords and backups. [2]",
+      "The fine relates to a 2022 attack on a different firm and is not connected to Orova in any source; Argos cites it only because it shows how a regulator judged control failures after a ransomware event. [2]",
+      "Healthcare (11) and manufacturing (18) are the largest identified sectors, so operational outages at clinics and plants, and the exposure of patient or customer data, are the most direct harms the listings imply, though no source describes an actual outage. [5]"
+     ]
+    },
+    {
+     "h": "What is not yet known, and conflicting accounts",
+     "p": [
+      "Not public in any opened source: confirmation of any intrusion by a named victim, the initial-access method, what data was stolen, the group's origin, and hashes for the locker. [1][2][3][5]",
+      "Counts conflict: 24 victims at launch (Tech Times, SOCRadar, WatchGuard), 25 in the same article's own country list, 39 by 28 August (SonicWall) and 85 by 18 December (Breachsense). [1][2][3][5][6]",
+      "Credential exposure also conflicts: about 24% of victims in Tech Times against 7.1% in Breachsense, and the methods and dates differ. [2][5]",
+      "SOCRadar's Ultra Fame page labels the victim's sector financial services in one field but unconfirmed in another, and lists November entries on an August page, so Argos treats its detail as low reliability. [3]",
+      "Ransomware.live's page for one listing shows a first removal check on 5 December and a page that is not verified; the listing may have been taken down earlier, and a removal could mean payment, error or a leak, which no source explains. [4]"
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos view: severity High, status Developing. Confidence is moderate that Orova is an active extortion operation posting new victims in batches, because Breachsense, WatchGuard, Ransomware.live and Argos Data Lab all show it; confidence is low on the affiliate model, entry method, and whether any given victim was encrypted rather than only robbed.",
+      "Outlook for 7 to 30 days: the Data Lab forecast of about 5 claims in the next week (80% range 1.8 to 9.8) is a statistical estimate from past counts, not intelligence about the group's plans, and batch posting means the weekly count can swing widely. [8]",
+      "What would raise the rating to Critical: a victim or regulator confirming an Orova intrusion at a financial or infrastructure operator, hashes or a decryptor disclosed, or a vulnerability tied to initial access. What would lower it: listings shown to be recycled or fabricated."
+     ]
+    }
+   ],
+   "table": {
+    "title": "Orova victims by country: three snapshots that are not directly comparable (claims, not confirmed breaches)",
+    "head": [
+     "Country",
+     "Breachsense, 18 Dec (listed rows)",
+     "WatchGuard, to 3 Aug",
+     "Ransomware.live via Tech Times, 5 Aug",
+     "Source"
+    ],
+    "rows": [
+     [
+      "United States",
+      "34",
+      "12",
+      "13",
+      "[2][5][6]"
+     ],
+     [
+      "India",
+      "9",
+      "not listed",
+      "not listed",
+      "[5]"
+     ],
+     [
+      "Taiwan",
+      "8",
+      "3",
+      "4",
+      "[2][5][6]"
+     ],
+     [
+      "Singapore",
+      "7",
+      "not listed",
+      "not listed",
+      "[5]"
+     ],
+     [
+      "Malaysia",
+      "5",
+      "not listed",
+      "not listed",
+      "[5]"
+     ],
+     [
+      "United Arab Emirates",
+      "3",
+      "not listed",
+      "not listed",
+      "[5]"
+     ],
+     [
+      "United Kingdom",
+      "2",
+      "not listed",
+      "not listed",
+      "[5]"
+     ],
+     [
+      "Vietnam",
+      "2",
+      "not listed",
+      "not listed",
+      "[5]"
+     ],
+     [
+      "Hong Kong",
+      "not listed",
+      "not listed",
+      "5",
+      "[2]"
+     ],
+     [
+      "China",
+      "not listed",
+      "5",
+      "not listed",
+      "[6]"
+     ],
+     [
+      "Brazil, Egypt, Japan",
+      "not listed",
+      "1 each",
+      "1 each",
+      "[2][6]"
+     ],
+     [
+      "Canada",
+      "not listed",
+      "1",
+      "not listed",
+      "[6]"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P2",
+     "a": "Check whether any Orova-listed name is a supplier, adviser, insurer, landlord or payment partner and ask for a statement",
+     "owner": "Third-party risk lead",
+     "when": "within 48 h",
+     "invest": "hours",
+     "risk": "Unnoticed exposure through a counterparty",
+     "metric": "Each match contacted and the answer recorded",
+     "src": [
+      5
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Review who can reach ESXi management interfaces and the ESXi shell; remove internet and flat-network access, require MFA on the management path",
+     "owner": "Infrastructure lead",
+     "when": "within 1 week",
+     "invest": "medium",
+     "risk": "A locker that force-kills VMs on ESXi hosts",
+     "metric": "No ESXi management interface reachable from user networks or the internet",
+     "src": [
+      1
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Alert on repeated esxcli vm process kill --type=force and on mass renames to .orova on datastores and shares",
+     "owner": "SOC lead",
+     "when": "within 1 week",
+     "invest": "hours",
+     "risk": "Late detection of encryption in progress",
+     "metric": "Detection tested and fires in a lab",
+     "src": [
+      1
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Search infostealer and leaked-credential exposure for corporate domains and rotate credentials found",
+     "owner": "SOC lead",
+     "when": "within 2 weeks",
+     "invest": "medium",
+     "risk": "Credentials as a possible, unproven entry route",
+     "metric": "No live exposed credential or session for corporate domains",
+     "src": [
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Test restoring ESXi datastores from offline or immutable backups and brief the legal and communications leads on a publication-only extortion case",
+     "owner": "Backup owner and CISO",
+     "when": "within 2 weeks",
+     "invest": "medium",
+     "risk": "Recovery that works while data is still published",
+     "metric": "Restore test passed; extortion playbook reviewed",
+     "src": [
+      1,
+      6
+     ]
+    }
+   ],
+   "detections": [
+    {
+     "lang": "sigma",
+     "title": "Forced ESXi VM kill via esxcli (behaviour in the analysed locker; admins also use it, validate before use)",
+     "code": "title: Forced esxcli vm process kill\nlogsource:\n  product: linux\n  category: process_creation\ndetection:\n  selection:\n    CommandLine|contains|all:\n      - 'esxcli'\n      - 'vm process kill'\n      - '--type=force'\n  condition: selection\nlevel: high",
+     "src": [
+      1
+     ]
+    },
+    {
+     "lang": "sigma",
+     "title": "Orova ransom note or .orova file created (names from the vendor report; validate before use)",
+     "code": "title: Orova ransom note or encrypted extension\nlogsource:\n  category: file_event\n  product: linux\ndetection:\n  selection:\n    TargetFilename|endswith:\n      - '.orova'\n      - '000___How_to_Recover_Encrypted_Files___000.txt'\n  condition: selection\nlevel: high",
+     "src": [
+      1
+     ]
+    }
+   ],
+   "iocs": [
+    {
+     "type": "domain",
+     "value": "mll5ddmdzgiq2siv3qnocmmqyiigfpajtc663xtf32qtp6weycyx2hyd.onion",
+     "confidence": "Listed as the leak site by two trackers; it is a Tor address, not a host to block on a corporate network",
+     "source": "Breachsense, WatchGuard [5][6]"
+    },
+    {
+     "type": "domain",
+     "value": "ns7y6bxawualjj5rpo5num6syejd7hgaowrndk3r4duxu2iyinzv6hid.onion",
+     "confidence": "Listed as a communication address by one tracker; single source",
+     "source": "WatchGuard [6]"
+    }
+   ],
+   "families": [
+    "Orova"
+   ],
+   "assets": "ESXi and Linux servers and datastores, VM management networks, backups, UAE, Hong Kong, Taiwan, Singapore, Malaysia, India and US counterparties in manufacturing, healthcare and financial services, and domain credentials that may appear in infostealer logs.",
+   "gaps": [
+    "Checked 18 Dec, not public: confirmation of any intrusion by a named victim.",
+    "Checked 18 Dec, not public: how Orova gains initial access.",
+    "Checked 18 Dec, not public: file hashes for the locker; SonicWall lists none.",
+    "Checked 18 Dec, not public: the group's origin or links to other groups.",
+    "The ESXi locker is analysed from one sample by one vendor; a Windows build was not found in opened sources.",
+    "Victim counts, credential-exposure shares and first-seen dates conflict across sources."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Orova: A New Linux Ransomware Targeting ESXi Hypervisors",
+     "pub": "SonicWall Capture Labs",
+     "date": "2026-08-28",
+     "url": "https://www.sonicwall.com/blog/orova-a-new-linux-ransomware-targeting-esxi-hypervisors",
+     "type": "Vendor analysis"
+    },
+    {
+     "n": 2,
+     "title": "Orova ransomware breaches five Hong Kong firms as SFC's first cyber fine lands same day",
+     "pub": "Tech Times",
+     "date": "2026-08-06",
+     "url": "https://www.techtimes.com/articles/323271/20260806/orova-ransomware-breaches-five-hong-kong-firms-sfcs-first-cyber-fine-lands-same-day.htm",
+     "type": "News report"
+    },
+    {
+     "n": 3,
+     "title": "Ultra Fame Data Breach (Orova ransomware claim)",
+     "pub": "SOCRadar",
+     "date": "2026-08-04 (modified 5 Aug)",
+     "url": "https://socradar.io/blog/data-breach/ultra-fame-orova-ransomware-2026/",
+     "type": "Monitoring site (vendor)"
+    },
+    {
+     "n": 4,
+     "title": "Victim listing: Wisdom Oral Surgery (group Orova)",
+     "pub": "Ransomware.live",
+     "date": "accessed 18 Dec 2026",
+     "url": "https://www.ransomware.live/id/V2lzZG9tIE9yYWwgU3VyZ2VyeUBPcm92YQ",
+     "type": "Leak-site tracker"
+    },
+    {
+     "n": 5,
+     "title": "OROVA ransomware group",
+     "pub": "Breachsense",
+     "date": "data as of 18 Dec 2026",
+     "url": "https://www.breachsense.com/ransomware-groups/orova/",
+     "type": "Leak-site tracker"
+    },
+    {
+     "n": 6,
+     "title": "OROVA ransomware tracker",
+     "pub": "WatchGuard",
+     "date": "stored copy retrieved 18 Dec 2026",
+     "url": "https://www.watchguard.com/wgrd-security-hub/ransomware-tracker/orova",
+     "type": "Vendor tracker"
+    },
+    {
+     "n": 7,
+     "title": "India Tops Asia-Pacific Ransomware Claims in August 2026, Cyble Report Finds",
+     "pub": "CXO Digitalpulse (reporting Cyble CRIL)",
+     "date": "2026-09-30",
+     "url": "https://www.cxodigitalpulse.com/?p=62875",
+     "type": "News report"
+    },
+    {
+     "n": 8,
+     "title": "Argos Data Lab: ransomware claims, group Orova",
+     "pub": "Argos Sentinel",
+     "date": "2026-12-18",
+     "url": "datalab.html",
+     "type": "Argos data"
+    }
+   ],
+   "related": {
+    "q": "Orova"
+   }
+  },
+  {
    "id": "litellm-gateway-advisories-6g5v-w3rf-pr9m-2026-12",
    "title": "LiteLLM: five advisories published on 18 December let any valid virtual key read the proxy's provider keys and master key (CVSS 9.9) or become admin and run commands; no CVEs were assigned and no exploitation is reported",
    "status": "Developing",
@@ -24007,7 +24516,7 @@
   },
   {
    "status": "Developing",
-   "updated": "2026-12-15",
+   "updated": "2026-12-18",
    "detections": [
     {
      "lang": "kql",
@@ -24089,6 +24598,23 @@
      ]
     },
     {
+     "d": "2026-10-28",
+     "t": "Press briefing, FBI review",
+     "x": "A UNM Health spokesperson repeated that no concessions were made and declined to say whether UNM had interacted with BYOD or knew of messages BYOD sent to patients, students or staff; he said it was not yet determined whether patient data was compromised and that some employees were still asked not to turn computers on. [12]",
+     "s": [
+      12
+     ]
+    },
+    {
+     "d": "2026-11-01",
+     "t": "Michigan State listed",
+     "x": "BYOD listed Michigan State University on 1 November, and a Vanderbilt advisory followed on 9 November, according to Cyber Security News (single-source for these dates; TrendAI [7] gives the 9 November end point of its count). [13][7]",
+     "s": [
+      13,
+      7
+     ]
+    },
+    {
      "d": "2026-12-12",
      "t": "Argos story added",
      "x": "No confirmation of data theft found in the opened sources. [1]",
@@ -24111,6 +24637,17 @@
      "x": "Argos rechecked the open gaps in this story against newly opened sources. [9]",
      "s": [
       9
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Story deepened",
+     "x": "Added BleepingComputer's account of the group's claims (domain, Group Policy, Entra and two Oracle databases), HIPAA Journal's check for notices, the Albuquerque Journal briefing, a reported ransom-note filename and a comparison of leak-site victim counts across sources. No UNM statement later than 29 October and no breach notification was found. [10][11][12][13]",
+     "s": [
+      10,
+      11,
+      12,
+      13
      ]
     }
    ],
@@ -24138,13 +24675,15 @@
      "h": "Attack chain",
      "p": [
       "Reported: compromise of devices, then a synthetic-voice message played on hospital computers claiming theft of student and staff data including Social Security numbers and urging contact over an encrypted messaging service. [3][6] Claimed only: 36,000 machines compromised and access to databases and record system rosters. [3][6] The initial access step is unknown.",
-      "TrendAI's mapping for UNM lists Group Policy control (T1484.001), persistence in a cloud identity tenant (T1078.004) and encryption (T1486), and marks the first two as claims by the group and the third as implied [7]. For the campaign more broadly it lists valid accounts (T1078), domain accounts (T1078.002), data from information repositories (T1213) and, possibly, MFA request generation (T1621) at Vanderbilt [7]. It published no indicators of compromise [7]."
+      "TrendAI's mapping for UNM lists Group Policy control (T1484.001), persistence in a cloud identity tenant (T1078.004) and encryption (T1486), and marks the first two as claims by the group and the third as implied [7]. For the campaign more broadly it lists valid accounts (T1078), domain accounts (T1078.002), data from information repositories (T1213) and, possibly, MFA request generation (T1621) at Vanderbilt [7]. It published no indicators of compromise [7].",
+      "BleepingComputer reports that BYOD's own claim names Active Directory, Group Policy, the Microsoft Entra tenant and two Oracle databases among what it controlled, along with 36,000 systems across campus and hospital environments. [10] These are claims, not findings, and UNM says core systems and servers were not penetrated. [1][10] The claim list matters because it matches the identity-first pattern TrendAI describes: if true, the directory, not an individual endpoint, was the pivot. [7][10] The initial access step is still not public in any opened source. [7][10][13]"
      ]
     },
     {
      "h": "Actor and attribution",
      "p": [
-      "BYOD claimed the attack on its Tor leak site. [3][6] It appeared about a month before late October and, per a report citing BleepingComputer, had six listed victims; T-Mobile disputed being one. [5] Attribution rests on the group's claim and the message on UNM devices, and no government or vendor attribution was found, so Argos rates it low."
+      "BYOD claimed the attack on its Tor leak site. [3][6] It appeared about a month before late October and, per a report citing BleepingComputer, had six listed victims; T-Mobile disputed being one. [5] Attribution rests on the group's claim and the message on UNM devices, and no government or vendor attribution was found, so Argos rates it low.",
+      "BYOD's FAQ, as summarised by BleepingComputer, describes its work as penetration testing meant to hold data controllers accountable and says it picks targets after an initial assessment. [10] HIPAA Journal reports that after the hospital attack BYOD said it had not known UNM Health ran patient-related machines and offered free keys for the hospital sector. [11] Cyber Security News reports a ransom audio message played on affected computers beginning 'You have been compromised by BYOD'. [13] The self-description does not change what the group did: it listed a hospital and a university and kept the data it says it took. [10][11] Argos view: the stated ethics are a pressure and public-relations tactic, and attribution is still only the group's own claim plus the on-device message, so confidence stays low."
      ]
     },
     {
@@ -24166,7 +24705,8 @@
      "p": [
       "No indicators were published in the opened sources. Argos suggestions for hospitals: alert on mass script or process execution across workstations, unexpected audio or ransom messages, and large outbound transfers from HR, payroll and record systems; keep the ability to isolate end-user networks from clinical systems.",
       "TrendAI's behaviour-based hunting advice covers privileged group changes (Windows events 4728, 4732 and 4756), new accounts (4720), directory object changes (5136), Group Policy and SYSVOL changes such as new scheduled tasks or startup scripts, administrator logons to domain controllers from workstations and mass remote execution [7].",
-      "It also advises watching for new privileged cloud roles, new application credentials, conditional access changes, bursts of MFA prompts, mass sharing changes in OneDrive, SharePoint or Box, unfamiliar remote access software, audio played across many machines, shadow copy deletion and large database exports [7]."
+      "It also advises watching for new privileged cloud roles, new application credentials, conditional access changes, bursts of MFA prompts, mass sharing changes in OneDrive, SharePoint or Box, unfamiliar remote access software, audio played across many machines, shadow copy deletion and large database exports [7].",
+      "One indicator-like detail is published: Cyber Security News reports a ransom-note file named README_BYOD_31.txt at Vanderbilt. [13] It is a filename seen at one victim, not a hash or infrastructure indicator, and the page says no hashes, IP addresses or domains have been published as BYOD indicators. [13] Argos suggests, subject to validation: search file-creation events for a filename beginning README_BYOD, and alert on audio playback or text-to-speech activity started by a non-interactive process on many hosts in a short window. Neither is confirmed as a reliable detection."
      ]
     },
     {
@@ -24186,13 +24726,15 @@
     {
      "h": "Competing and conflicting accounts",
      "p": [
-      "UNM says the event did not penetrate core systems or servers; BYOD claims database, payroll and record data and 36,000 machines. [1][3] The claims have not been verified. [5]"
+      "UNM says the event did not penetrate core systems or servers; BYOD claims database, payroll and record data and 36,000 machines. [1][3] The claims have not been verified. [5]",
+      "Leak-site victim counts differ by source and date: BleepingComputer reported six listed victims on 27 October, HIPAA Journal reported ten on 28 October, and TrendAI counted at least nine claimed organisations between 5 October and 9 November. [7][10][11] The counts may reflect different listing dates or different counting rules; no source explains the gap. The 'ransomware' label also comes from the group's claim, because UNM has not named the attack type. [10][12] BleepingComputer says UNM did not answer questions about the data claims, while the Albuquerque Journal reports a spokesperson saying it was not yet determined whether patient data was compromised and declining to say whether UNM had contacted BYOD. [10][12]"
      ]
     },
     {
      "h": "What is not known",
      "p": [
-      "Entry route, whether data was taken, the true number of devices affected, and whether notifications will follow [1][5]. Argos opened no official UNM update later than late October, including in this revision [1][8]. A forensic finding of data theft would raise the assessment."
+      "Entry route, whether data was taken, the true number of devices affected, and whether notifications will follow [1][5]. Argos opened no official UNM update later than late October, including in this revision [1][8]. A forensic finding of data theft would raise the assessment.",
+      "Checked 18 December: HIPAA Journal, the Albuquerque Journal and BleepingComputer carry nothing later than 29 October, and HIPAA Journal reports no breach notification or HHS filing. [10][11][12] Still unknown: whether UNM spoke to BYOD, whether keys were used, the FBI's findings, and whether the leak-site listing was removed or data was published. [11][12]"
      ]
     },
     {
@@ -24251,7 +24793,8 @@
    "iocs": [],
    "assets": "Hospital workstations, clinical scheduling, HR and payroll data.",
    "gaps": [
-    "Checked 15 Dec, still not public: the entry route and whether patient data was taken. [9]"
+    "Checked 15 Dec, still not public: the entry route and whether patient data was taken. [9]",
+    "Checked 18 Dec: no UNM statement after 29 Oct and no breach notification in the opened sources. [11][12]"
    ],
    "sources": [
     {
@@ -24325,6 +24868,38 @@
      "date": "2026",
      "url": "https://openclassactions.com/news/data-breaches/unm-health-cyberattack-data-breach-2026.php",
      "type": "News"
+    },
+    {
+     "n": 10,
+     "title": "UNM Health ransomware attack disrupts patient care, surgeries",
+     "pub": "BleepingComputer",
+     "date": "27 Oct 2026",
+     "url": "https://bleepingcomputer.com/news/security/unm-health-ransomware-attack-disrupts-patient-care-surgeries",
+     "type": "Trade press"
+    },
+    {
+     "n": 11,
+     "title": "University of New Mexico Health System cyberattack",
+     "pub": "HIPAA Journal",
+     "date": "28 Oct 2026",
+     "url": "https://hipaajournal.com/university-new-mexico-health-system-cyberattack",
+     "type": "Trade press"
+    },
+    {
+     "n": 12,
+     "title": "UNM Health has not made concessions to hackers after cyberattack, officials say",
+     "pub": "Albuquerque Journal",
+     "date": "28 to 29 Oct 2026",
+     "url": "https://www.abqjournal.com/news/unm-health-has-not-made-concessions-to-hackers-after-cyberattack-officials-say/3151088",
+     "type": "News"
+    },
+    {
+     "n": 13,
+     "title": "BYOD ransomware",
+     "pub": "Cyber Security News",
+     "date": "20 Nov 2026",
+     "url": "https://cybersecuritynews.com/byod-ransomware/amp/",
+     "type": "Trade press"
     }
    ],
    "related": {
@@ -26229,7 +26804,7 @@
    "severity": "High",
    "topic": "Financial services",
    "started": "2026-11-01",
-   "updated": "2026-12-15",
+   "updated": "2026-12-18",
    "takeaways": [
     "Osaic Wealth, a US broker-dealer and investment adviser, says an unauthorised party was in affected systems from 1 to 9 November 2026 and accessed client data including names, Social Security numbers and account numbers. [1]",
     "A notification filed in Oregon lists 3,336,120 people. The letter to clients gives no total. [3][7]",
@@ -26332,6 +26907,15 @@
      ]
     },
     {
+     "d": "2026-12-18",
+     "t": "Story deepened",
+     "x": "Added WealthManagement.com and Beinsure accounts, the credentials-statement conflict and the vigilance versus 12-month-monitoring gap; rechecked for a cause, actor or regulator action and found none. [11][12]",
+     "s": [
+      11,
+      12
+     ]
+    },
+    {
      "d": "2027-02-23",
      "t": "Monitoring enrolment deadline",
      "x": "About 90 days from the letter date. [1][7]",
@@ -26386,7 +26970,8 @@
      "h": "Mitigation and what it does not cover",
      "p": [
       "Osaic says it remediated the systems, strengthened safeguards and is offering 12 months of credit monitoring and identity-theft help through Cyberscout, with enrolment within 90 days of the letter. [1] It advises reviewing statements and credit reports for 12 to 24 months and considering a fraud alert or a security freeze. [1]",
-      "Credit monitoring reports new credit activity; it does not stop phishing, a call that quotes a real account number, or misuse after the 12 months end (Argos view). A freeze has to be placed separately with each of the three bureaus. [1]"
+      "Credit monitoring reports new credit activity; it does not stop phishing, a call that quotes a real account number, or misuse after the 12 months end (Argos view). A freeze has to be placed separately with each of the three bureaus. [1]",
+      "WealthManagement.com reports that Osaic brought in unnamed third-party cybersecurity professionals and told clients to stay vigilant for several years, while the monitoring offer itself runs 12 months. [1][11] Argos view: that mismatch between the stated risk period and the paid protection period is the practical gap for clients, and it is largest for people whose Social Security number and account number were exposed together."
      ]
     },
     {
@@ -26394,19 +26979,22 @@
      "p": [
       "A proposed class action, White v. Osaic Wealth, No. 2:26-cv-11221 in the District of Arizona, alleges negligent failure to restrict, test and monitor the APIs. These are allegations, no class is certified, and the account comes from a firm that filed it. [8]",
       "The SEC's 2024 amendments to Regulation S-P require broker-dealers and registered advisers to run an incident response programme and to notify affected individuals as soon as practicable and no later than 30 days after becoming aware of unauthorised access. Larger entities had 18 months and smaller ones 24 months from publication to comply. [10] Argos notes that 16 days separate 9 November from the letter date; it does not judge compliance. [1]",
-      "This is not the firm's first disclosed incident: InvestmentNews reports that as Advisor Group it told Massachusetts in May 2023 about a 2021 intrusion at a third-party vendor that exposed client data including Social Security numbers. [9] No link between the two is reported. For financial firms generally, the lesson is that API inventories and record-level authorisation belong in regulatory readiness, not only in development (Argos view)."
+      "This is not the firm's first disclosed incident: InvestmentNews reports that as Advisor Group it told Massachusetts in May 2023 about a 2021 intrusion at a third-party vendor that exposed client data including Social Security numbers. [9] No link between the two is reported. For financial firms generally, the lesson is that API inventories and record-level authorisation belong in regulatory readiness, not only in development (Argos view).",
+      "WealthManagement.com places the incident alongside other 2026 disclosures at US wealth and advisory firms (it names LPL Financial and lists alleged incidents at Cetera, Ameriprise, Mercer Advisors, Hightower, Edelman Financial Engines, Beacon Pointe and Pathstone); it says some of the alleged cases surfaced through class actions. [11] Only the LPL case is described there with a method (phishing and malware via advisor devices), and none is linked to this one. [11] Argos view: for firms that depend on a common API or partner pattern, the sector context raises the chance of regulator and plaintiff attention, not proof of a shared cause."
      ]
     },
     {
      "h": "Competing and conflicting accounts",
      "p": [
-      "Payment card data: the California letter lists account numbers but does not mention cards, while PLANSPONSOR reports that Vermont's attorney general says credit and debit card account information was accessed, and CyberGuy says the Texas listing identifies financial information. [1][5][6] Early coverage counted roughly 270,000 from three state filings; the Oregon total is far higher. [6][7] The attacker's 9 November email is reported by CyberGuy from the Iowa filing and was not confirmed in a second opened source. [4][5]"
+      "Payment card data: the California letter lists account numbers but does not mention cards, while PLANSPONSOR reports that Vermont's attorney general says credit and debit card account information was accessed, and CyberGuy says the Texas listing identifies financial information. [1][5][6] Early coverage counted roughly 270,000 from three state filings; the Oregon total is far higher. [6][7] The attacker's 9 November email is reported by CyberGuy from the Iowa filing and was not confirmed in a second opened source. [4][5]",
+      "Credentials: Beinsure reports that Osaic says no passwords, login credentials or financial account numbers that would allow direct access to Osaic accounts were compromised. [12] The client letter does not contain that statement; it says an account number was involved and is silent on whether the number gives access. [1] Argos treats the Beinsure wording as single-source and as a narrow claim about direct account access, not about the exposure of account numbers. Detection date: the letter says unauthorised access was confirmed on 11 November, while CyberGuy's account of the Iowa filing says investigators confirmed an exploited API vulnerability on that date. [1][5] The two are compatible but come from different documents."
      ]
     },
     {
      "h": "What is not known",
      "p": [
-      "The specific API weakness, whether authentication was bypassed, who was responsible, whether data has been sold or published, whether an extortion demand followed, and whether the total will be revised. [3][4][7] A leak-site listing, a published root cause or a regulator action would change this assessment."
+      "The specific API weakness, whether authentication was bypassed, who was responsible, whether data has been sold or published, whether an extortion demand followed, and whether the total will be revised. [3][4][7] A leak-site listing, a published root cause or a regulator action would change this assessment.",
+      "Checked 18 December: the opened sources still give no CVE, product, version, actor, leak-site listing, or proof of misuse, and no regulator action. [3][11][12] Beinsure adds that how the attackers got in, including whether they used a software flaw or stolen credentials, remains undisclosed, which is in tension with the reported Iowa filing describing an exploited API vulnerability; the difference is probably editorial summarising rather than a real conflict, but only the filing itself would settle it. [4][5][12]"
      ]
     },
     {
@@ -26494,7 +27082,8 @@
    "assets": "Client identity and account data; internet-facing APIs; adviser and client communication channels.",
    "gaps": [
     "Checked 15 Dec, still not public: a CVE or technical flaw type, indicators or an actor. [4]",
-    "Card data exposure differs between accounts; the Iowa filing as reported does not list card data. [4]"
+    "Card data exposure differs between accounts; the Iowa filing as reported does not list card data. [4]",
+    "Checked 18 Dec: no root cause, actor or regulator action published; the 'no credentials compromised' statement appears in one source only. [12]"
    ],
    "sources": [
     {
@@ -26576,6 +27165,22 @@
      "date": "May 2024",
      "url": "https://www.sec.gov/newsroom/press-releases/2024-58",
      "type": "Regulator statement"
+    },
+    {
+     "n": 11,
+     "title": "Osaic Hit With Cyber Breach Targeting Client Data",
+     "pub": "WealthManagement.com",
+     "date": "2 Dec 2026",
+     "url": "https://www.wealthmanagement.com/financial-cybersecurity/osaic-data-breach-hits-over-3-million-clients",
+     "type": "Trade press"
+    },
+    {
+     "n": 12,
+     "title": "Osaic Wealth data breach exposes financial data of 3.34 mn people",
+     "pub": "Beinsure",
+     "date": "3 Dec 2026",
+     "url": "https://beinsure.com/news/osaic-wealth-data-breach-exposes-financial-data-3mn-people/",
+     "type": "Trade press"
     }
    ],
    "related": {
@@ -42503,13 +43108,14 @@
    "severity": "High",
    "topic": "Web servers",
    "started": "2026-12-09",
-   "updated": "2026-12-15",
+   "updated": "2026-12-18",
    "takeaways": [
     "Traefik Labs released 2.11.65, 3.7.21 and 3.8.1 to fix four advisories it rates High. [1]",
     "Two can let a client with no certificate reach a backend that should require mutual TLS: one through name clashes between providers, one when a CA file cannot be read. [2][4]",
     "A third lets a mounted WASM plugin escape to the host filesystem, and a fourth turns a documented deny-all setting for Kubernetes cross-provider references into allow-all. [3][5]",
     "No CVE numbers are assigned and none of the pages opened reports exploitation. [2][3][4][5][6]",
-    "Argos: scanners keyed on CVE numbers may miss these, so check versions directly."
+    "Argos: scanners keyed on CVE numbers may miss these, so check versions directly.",
+    "18 December update: a lab test by ComputingForGeeks reproduced the CA-file fail-open on unfixed Traefik in Docker and k3s, and reports newer builds 3.8.2, 3.7.22 and 2.11.66 from 10 December; Traefik's 3.8.2 notes list no security fixes. [9][10]"
    ],
    "frameworks": [
     {
@@ -42573,6 +43179,42 @@
      "x": "Argos rechecked the open gaps in this story against newly opened sources. [8]",
      "s": [
       8
+     ]
+    },
+    {
+     "d": "2026-06-16",
+     "t": "Earlier mutual-TLS bypass published",
+     "x": "CVE-2026-53622, an HTTP/3 server-name matching flaw scored 10.0, was published and later fixed in 3.6.18 and 3.7.3. [11]",
+     "s": [
+      11
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Newer builds",
+     "x": "Traefik released v3.8.2; a third party reports 3.7.22 and 2.11.66 the same day. [9][10]",
+     "s": [
+      9,
+      10
+     ]
+    },
+    {
+     "d": "2026-12-15",
+     "t": "Third-party lab test",
+     "x": "ComputingForGeeks reproduced the fail-open on unfixed builds and confirmed fail-closed behaviour on patched ones. [9]",
+     "s": [
+      9
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Story deepened",
+     "x": "Argos reopened the CA-file advisory and added the lab test, the newer builds, the repeat mutual-TLS pattern and the end-of-life guidance. [4][9][10][11]",
+     "s": [
+      4,
+      9,
+      10,
+      11
      ]
     }
    ],
@@ -42674,6 +43316,19 @@
      ]
     },
     {
+     "h": "Update, 18 December: how the CA-file flaw is triggered in practice, newer builds, and a repeat pattern",
+     "p": [
+      "The maintainers' advisory for the CA-file flaw is classed CWE-636, 'not failing securely', and scored 7.0 under CVSS 4.0, with no CVE ('No known CVE') and no credits listed. [4] Its stated workaround is to set clientAuthType to RequireAndVerifyClientCert on the TLS option; the advisory does not say whether that also covers the rootCAs case. [4]",
+      "ComputingForGeeks, an independent tutorial site, published a lab write-up on 15 December that explains how the condition arises without an attacker. In Docker, a short-form bind mount whose host source does not exist when the container starts is created by Docker as an empty, root-owned directory, which Traefik then cannot read as a CA file. In Kubernetes, mounting a Secret and listing the mount directory in caFiles, instead of the ca.crt key inside it, hands Traefik a directory. [9] This is single-source and Argos did not run the lab; it shows that an ordinary deployment mistake, not only a permissions fault, can trigger the flaw.",
+      "Its results: Traefik 3.8.0 in Docker answered HTTP 200 to a request with no client certificate; the Traefik 3.7.19 bundled with k3s did the same, as did Helm chart 43.1.0; patched builds failed closed, marking the router disabled with an 'Unable to read CA' log line, and the certificate-less request failed at the handshake. [9] For serversTransports, the same code path drops an unreadable rootCAs entry, so backends are checked against the system trust store instead of the pinned private CA, and a backend presenting any publicly trusted certificate for the right name would be accepted; after the fix, such a transport rejects every backend certificate. [9] The author notes the advisory text does not cover routers from the Kubernetes CRD or Ingress providers. [9]",
+      "Newer builds: the same article lists patched releases dated 7 December (3.8.1, 3.7.21, 2.11.65) and 10 December (3.8.2, 3.7.22, 2.11.66), and warns that the 10 December builds change some servers-transport TLS behaviour, so the migration notes should be read first. [9] Traefik's own 3.8.2 release page, dated 10 December, lists TLS options added to the HTTP and TCP servers transports, dependency bumps and a pointer to the migration guide, and lists no security fixes; it does not say whether defaults changed. [10] Only the 3.8.2 build is confirmed by a vendor page Argos opened; 3.7.22 and 2.11.66 rest on the third-party article. The 7 December date for the first fixed builds also conflicts with the community announcement dated 9 December. [1][9]",
+      "The article reports, as of 14 December, no CVE, no EPSS score, no CISA KEV listing and no public exploit that its author could find. [9] A search by Argos on 18 December found nothing newer. It also says no stable k3s release yet bundles a fixed Traefik, that Helm chart 43.2.0 is the first to ship 3.8.1, and that users of chart 42.x would need a major chart bump, with an image tag override as the smaller change. [9]",
+      "Detection ideas from that source, to be validated: check the running version inside the container, test every caFiles and rootCAs path for readability from inside the container, search the dynamic configuration for both keys, search logs for 'is a directory' or 'permission denied' together with the file provider name, and confirm that a request with no client certificate fails and one with a certificate succeeds on every mutual-TLS host. [9]",
+      "A repeat pattern: earlier in 2026 Traefik fixed CVE-2026-53622, a Critical (CVSS 3.1 score 10.0) mutual-TLS bypass over HTTP/3. Matching used an exact, case-sensitive server name, so wildcard and mixed-case hosts fell back to a default TLS configuration that may not require client certificates, while routing still reached the protected backend; it was fixed in 3.6.18 and 3.7.3. [11] That is a different mechanism from the December flaws, and no source opened ties the two together. Argos judgement: Traefik has now had at least two separate fail-open mutual-TLS defects this year, so rely on an external no-certificate test after every upgrade and configuration reload, not on the router showing as enabled.",
+      "Argos judgement on end of life: the maintainers say 3.6 and earlier 3.x and 2.4 to 2.10 will not be patched, and the third-party article treats 2.11 as past its published security end date even though 2.11.65 and 2.11.66 shipped. [4][9] Plan the move to a supported 3.x line now; do not count on further 2.11 fixes."
+     ]
+    },
+    {
      "h": "Argos assessment and outlook",
      "p": [
       "Severity High: unauthenticated access to protected backends is possible in specific configurations, with no exploitation reported and preconditions that limit reach. Status Developing.",
@@ -42721,11 +43376,26 @@
       3,
       5
      ]
+    },
+    {
+     "priority": "P2",
+     "a": "After the first upgrade, move to the newest build on your line (3.8.2, 3.7.22 or 2.11.66 per a third party) once the migration guide is read, and plan a move off 2.11 and 3.6 or earlier",
+     "owner": "Platform engineering lead",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Unsupported lines with no security fixes",
+     "metric": "All instances on a supported line",
+     "src": [
+      4,
+      9,
+      10
+     ]
     }
    ],
    "assets": "Traefik ingress and edge proxies, mutual-TLS routes, Kubernetes route objects, WASM plugins.",
    "gaps": [
-    "Checked 15 Dec: no CVE assigned to GHSA-m3gr-xf9r-m4pm as of 13 December, and no exploitation reported. [8]"
+    "Checked 15 Dec: no CVE assigned to GHSA-m3gr-xf9r-m4pm as of 13 December, and no exploitation reported. [8]",
+    "Checked 18 Dec, still not public: a CVE for GHSA-m3gr-xf9r-m4pm, any exploitation, and vendor confirmation of the 3.7.22 and 2.11.66 builds. [4][9][10]"
    ],
    "related": {
     "q": "Traefik"
@@ -42794,8 +43464,73 @@
      "date": "13 Dec 2026",
      "url": "https://hol.org/blog/traefik-mtls-ca-file-drop",
      "type": "Research"
+    },
+    {
+     "n": 9,
+     "title": "Traefik GHSA-m3gr-xf9r-m4pm: Check and Patch the mTLS Bypass",
+     "pub": "ComputingForGeeks",
+     "date": "15 Dec 2026",
+     "url": "https://computingforgeeks.com/traefik-ghsa-m3gr-xf9r-m4pm-check-patch/",
+     "type": "Research"
+    },
+    {
+     "n": 10,
+     "title": "Traefik v3.8.2 release notes",
+     "pub": "Traefik (GitHub)",
+     "date": "10 Dec 2026",
+     "url": "https://github.com/traefik/traefik/releases/tag/v3.8.2",
+     "type": "Vendor release notes"
+    },
+    {
+     "n": 11,
+     "title": "CVE-2026-53622: Traefik HTTP/3 mTLS bypass via exact SNI TLSOptions lookup",
+     "pub": "GitLab Advisory Database",
+     "date": "16 Jun 2026 (updated 2 Sep 2026)",
+     "url": "https://advisories.gitlab.com/golang/github.com/traefik/traefik/v3/CVE-2026-53622/",
+     "type": "Advisory database"
     }
-   ]
+   ],
+   "table": {
+    "title": "Traefik lines and first fixed builds for the CA-file flaw (third-party table, single source)",
+    "head": [
+     "Line",
+     "Vulnerable",
+     "First fixed",
+     "Latest reported on 14 Dec"
+    ],
+    "rows": [
+     [
+      "3.8",
+      "v3.8.0-rc.1 to v3.8.0",
+      "v3.8.1",
+      "v3.8.2 [9][10]"
+     ],
+     [
+      "3.7",
+      "v3.7.0 to v3.7.20",
+      "v3.7.21",
+      "v3.7.22 [9]"
+     ],
+     [
+      "3.0 to 3.6",
+      "All",
+      "None (end of life)",
+      "None [4][9]"
+     ],
+     [
+      "2.11",
+      "v2.11.0 to v2.11.64",
+      "v2.11.65",
+      "v2.11.66 [9]"
+     ],
+     [
+      "2.4.10 to 2.10",
+      "All from v2.4.10",
+      "None (end of life)",
+      "None [4][9]"
+     ]
+    ]
+   }
   },
   {
    "id": "intel-etherscape-sriov-vm-escape-2026-12",
@@ -66271,11 +67006,11 @@
    "severity": "High",
    "topic": "Operating systems",
    "started": "2026-12-09",
-   "updated": "2026-12-15",
+   "updated": "2026-12-18",
    "takeaways": [
     "Researcher Hyunwoo Kim published details and exploits for CVE-2026-143204 and CVE-2026-143466, which let an ordinary local user become root on affected Linux systems. [1][2]",
     "Neither needs a user namespace, so the common step of restricting namespaces is not a full workaround. [1][6]",
-    "Upstream stable kernels and Debian 12 and 13 had fixes on 10 December; Ubuntu and Red Hat did not. [3][7]",
+    "Upstream stable kernels and Debian 12 and 13 had fixes by 10 December. In vendor pages Argos opened on 18 December, Ubuntu's tracker (updated 9 December) lists every supported release as vulnerable, and SUSE's page (modified 18 December) shows a fix only for openSUSE Tumbleweed, with its enterprise products affected. Red Hat's CVE page gives no product status and says no mitigation is available. [3][4][5][11][12]",
     "Severity is disputed: both are scored 7.8, but Red Hat rates CVE-2026-143204 Moderate and describes only denial of service. [5][6]"
    ],
    "frameworks": [
@@ -66326,6 +67061,40 @@
      "s": [
       9
      ]
+    },
+    {
+     "d": "2026-12-03",
+     "t": "CVE records dated",
+     "x": "Ubuntu lists this as the publication date and SUSE created its page that day; Corgea says Red Hat lists the same public date. [10][11][12]",
+     "s": [
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Third-party status summary",
+     "x": "Corgea reported Ubuntu and RHEL still unfixed and listed fixed upstream branches. [10]",
+     "s": [
+      10
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Vendor pages rechecked",
+     "x": "SUSE modified its page, still showing only openSUSE Tumbleweed fixed; Ubuntu still showed supported releases vulnerable in the copy Argos read; Debian listed newer builds. [4][11][12]",
+     "s": [
+      4,
+      11,
+      12
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Story deepened",
+     "x": "Argos added Ubuntu, SUSE and Corgea, root-cause detail, branch-by-branch fixes and the severity and date disagreements.",
+     "s": []
     }
    ],
    "sections": [
@@ -66439,6 +67208,20 @@
      ]
     },
     {
+     "h": "Update, 18 December: vendor status, root-cause detail and disagreements",
+     "p": [
+      "Ubuntu's tracker, last updated on 9 December and read in a copy retrieved on 18 December, rates CVE-2026-143204 Medium priority with a CVSS 3 score of 7.8. It lists 26.04 LTS, 24.04 LTS, 22.04 LTS, 20.04 LTS, 18.04 LTS and 16.04 LTS as vulnerable with no fixed package, and 26.10 as 'work in progress in 7.3.0-23.23'. The page text was truncated, so rows beyond those, including other kernel flavours, were not read. [11]",
+      "SUSE's page was created on 3 December and last modified on 18 December. It rates the flaw Important, repeats the 7.8 score, shows the overall state as Pending, and lists only openSUSE Tumbleweed as fixed (kernel-source at 7.3.9-1.1 or later). SUSE Linux Enterprise Server 15 SP7, 16.0 and 16.1, SLE Micro 5.4 and 5.5, SUSE Linux Micro 6.0 to 6.2 and the SAP and high-availability variants are all marked affected, with no fixed package versions. [12]",
+      "Red Hat's CVE page carries a 7.8 vector (local, low privileges, high impact on confidentiality, integrity and availability), the weakness CWE-841, and a statement that no mitigation is available or that the options do not meet Red Hat's criteria. The copy Argos read has no product table and no modified date, so it cannot confirm fix status. [5] Corgea reported on 11 December that RHEL 7, 8, 9 and 10 (kernel and kernel-rt) and OpenShift RHCOS were affected with no fix, and that RHEL 6 is not affected (single source). [10]",
+      "Debian's tracker now lists newer builds than the advisories the story first cited: 6.1.195-1 for bookworm, 6.12.122-1 for trixie and 7.3.9-1 for forky and sid, while the DLA-4974-1 and DSA-6688-1 data still show 6.1.194-1 and 6.12.121-1. The page does not explain the difference; Argos suspects later rebuilds but has not confirmed it. It also lists a DLA-4989-1 advisory without describing it. [4] The upstream fix for CVE-2026-143204 is commit 8cc3aef0cb19, in Linux 7.4-rc1. [4][10]",
+      "Why the patch removes behaviour: the Debian tracker says the fix blocks two socket sequences (listen, shutdown, then connect; and connect with AF_UNSPEC, then listen), because patching each edge case would add cost to the TCP fast path. [4] Corgea describes the mechanism for CVE-2026-143204 as a connected socket that still owns packets in its out-of-order tree while it is turned into a listener; the child created on the request path gets a shallow copy of that tree, the child is discarded, and the shared packet is freed while the parent keeps a pointer to it (single source). [10] For CVE-2026-143466, an accepted child of an IPv6 listener keeps its IPv6 pointer and destructor after conversion to IPv4, and later children inherit that state (single source). [10]",
+      "Upstream fixes by branch, per Corgea: mainline 7.4-rc1; 7.3.8, 6.18.67, 6.12.121, 6.6.164 and 6.1.194 fix both flaws, while 7.3.7, 6.18.66 and 6.12.120 fixed only CVE-2026-143204; no upstream fix is listed for 5.10, 5.15 or 7.0. [10] The public exploit's tested target is Ubuntu 26.04 on kernel 7.0.0-30-generic. [2][6] Argos inference: with no upstream 7.0 stable fix listed, that Ubuntu kernel can only be fixed by a backport from Canonical, which fits the 'vulnerable' status above.",
+      "Where sources disagree: severity is rated Medium by Ubuntu, Important by SUSE, and Moderate denial of service in Red Hat's statements as reported by Corgea, while all publish a 7.8 score and the researcher shows root. [5][10][11][12] Dates also differ: Ubuntu lists publication on 3 December and SUSE created its page that day, and Corgea says Red Hat gives 3 December as the public date, yet the researcher's exploits and the end of the embargo are dated 9 December. [1][10][11][12] Argos reads this as the CVE record preceding the exploit by about six days; no source says what detail the early record held.",
+      "Other points: Corgea reports an EPSS value of 0.00164 on 10 December (a probability estimate, not evidence of exploitation) and says no in-the-wild use had been reported. [10] It tested a seccomp filter that blocks IPV6_ADDRFORM, which returned an error on kernel 6.12.115 while IPV6_V6ONLY still worked; this addresses CVE-2026-143466 only and is single-source and untested by Argos. [10] It warns that uname output cannot show vendor backports, and that software that reuses a socket between server and client roles, or uses IPV6_ADDRFORM, may break after patching. [10] The researcher says the patches fix most of the bug class but some paths remain. [2][10]",
+      "Argos judgement: for a bank or critical-infrastructure operator, the practical position on 18 December is that Debian-based hosts can be fixed, Ubuntu LTS, RHEL and SLES hosts cannot yet, and the exposure that matters is who can run code on those hosts. Restrict that population, keep untrusted CI jobs and tenants off unfixed nodes, and record a dated exception per vendor until packages ship."
+     ]
+    },
+    {
      "h": "Argos assessment and outlook",
      "p": [
       "Severity is High and status Developing: public root exploits and missing vendor fixes, limited by the need for local access and no reported attacks. [2][6]",
@@ -66533,6 +67316,20 @@
       1,
       6
      ]
+    },
+    {
+     "priority": "P2",
+     "a": "Check Ubuntu, Red Hat and SUSE trackers daily until packages ship; on unfixed untrusted-workload hosts test the seccomp filter for IPV6_ADDRFORM (covers CVE-2026-143466 only)",
+     "owner": "Infrastructure lead",
+     "when": "daily until fixed",
+     "invest": "low",
+     "risk": "Unfixed distribution kernels",
+     "metric": "Dated exception per distribution, closed when the package is installed and rebooted",
+     "src": [
+      10,
+      11,
+      12
+     ]
     }
    ],
    "detections": [
@@ -66547,7 +67344,8 @@
    ],
    "gaps": [
     "Checked 15 Dec, still not public: any confirmed in-the-wild use, and the runtime and settings needed for the claimed container escape. [9]",
-    "Distribution status is as of 10 December and will move; check your vendor tracker. [9]"
+    "Distribution status is as of 10 December and will move; check your vendor tracker. [9]",
+    "Checked 18 Dec, still not public: fixed Ubuntu 26.04 and Red Hat kernel package versions; what the early 3 December CVE records disclosed; and what remains of the bug class after the two patches. [2][10][11]"
    ],
    "sources": [
     {
@@ -66621,6 +67419,30 @@
      "date": "10 Dec 2026",
      "url": "https://kernelscan.io/blog/use-after-rebirth-cve-2026-143204-am-i-vulnerable",
      "type": "Research"
+    },
+    {
+     "n": 10,
+     "title": "Use-After-Rebirth: CVE-2026-143204 and CVE-2026-143466 Linux TCP socket reuse LPE",
+     "pub": "Corgea",
+     "date": "11 Dec 2026",
+     "url": "https://corgea.com/research/use-after-rebirth-cve-2026-143204-143466-linux-tcp-socket-reuse-lpe-december-2026/",
+     "type": "Research"
+    },
+    {
+     "n": 11,
+     "title": "CVE-2026-143204",
+     "pub": "Ubuntu (Canonical)",
+     "date": "Page updated 9 Dec 2026",
+     "url": "https://ubuntu.com/security/CVE-2026-143204",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 12,
+     "title": "CVE-2026-143204",
+     "pub": "SUSE",
+     "date": "Page modified 18 Dec 2026",
+     "url": "https://www.suse.com/security/cve/CVE-2026-143204.html",
+     "type": "Vendor advisory"
     }
    ],
    "related": {
@@ -75683,7 +76505,7 @@
    "status": "Developing",
    "severity": "High",
    "topic": "Ransomware",
-   "updated": "2026-12-15",
+   "updated": "2026-12-18",
    "started": "2026-11-30",
    "covers": [
     "dl:rw:country:GB",
@@ -75695,6 +76517,7 @@
     "Argos data shows 76 UK ransomware claims in seven days against about 10 expected, and 74 retail claims against about 28. [9]",
     "A single batch matters here: two trackers show about two dozen UK-tagged n0n listings dated 9 December, many of them retailers. [1][5]",
     "These are claims. n0n has a record of inflating its numbers, and one security vendor judged its public image as a major threat to be false. [3][4]",
+    "Since the first version of this story, one retailer has confirmed an incident: Travis Perkins said it was alerted on 9 December and was among organisations named by a criminal group; B&Q and Wickes had websites offline for days but had not confirmed an attack or any link to n0n. [12][13][14]",
     "A separate rise comes from Brain Cipher, which Argos counts at 23 claims in a week against about 1.5 expected, with listings clustered on 8 and 9 December. [7][8][9]",
     "Retailers named by n0n should check third-party search and marketing platforms and their dashboard accounts without waiting for proof. [2]"
    ],
@@ -75777,11 +76600,48 @@
      ]
     },
     {
+     "d": "2026-12-09",
+     "t": "Travis Perkins alerted",
+     "x": "Travis Perkins says it was alerted to a cyber security incident and later restricted website access; n0n listed claims against it and others the same day, per trackers. [13][14]",
+     "s": [
+      13,
+      14
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "DIY retailer sites offline",
+     "x": "B&Q, Wickes and Travis Perkins websites were offline or on maintenance pages; no link to n0n confirmed. [12][13]",
+     "s": [
+      12,
+      13
+     ]
+    },
+    {
+     "d": "2026-12-14",
+     "t": "New Look halts online sales",
+     "x": "New Look paused website and app transactions; stores stayed open. [14]",
+     "s": [
+      14
+     ]
+    },
+    {
      "d": "2026-12-15",
      "t": "Gap review",
      "x": "Argos rechecked the open gaps in this story against newly opened sources. [11]",
      "s": [
       11
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Story deepened",
+     "x": "Added the 9 to 14 December outage and confirmation picture, the shared-supplier suggestion attributed to Sophos, a TK Maxx claim and a source-conflict section. [12][13][14][15]",
+     "s": [
+      12,
+      13,
+      14,
+      15
      ]
     }
    ],
@@ -75811,6 +76671,17 @@
       "Ransomnews found that 8 of the 12 retail sites it could load run code from the search vendor Bloomreach. Bloomreach has reported no breach. [2]",
       "Ransomnews offers two possible routes, a vendor compromise or dashboard logins stolen by infostealer malware; neither is established. [2]",
       "The overlap is from one outlet's homepage checks and is single-source. [2]"
+     ]
+    },
+    {
+     "h": "Outages and confirmations, 9 to 14 December",
+     "p": [
+      "Travis Perkins, the UK builders' merchant, confirmed it was alerted to a cyber security incident on Wednesday 9 December, restricted access to its website as a precaution and brought in independent specialists; it said it was still trading and was 'among the organisations' named in a criminal group's claims. [13][14]",
+      "B&Q (through diy.com), Wickes and Travis Perkins, which have separate owners, all had websites offline or showing maintenance messages on Friday 11 December; B&Q said only that its sites were temporarily offline and Wickes called it maintenance. [12][13] Neither B&Q nor Wickes had confirmed an attack in the opened reports. [12][13]",
+      "Ransomware.live and Ransomnews credit n0n; the claimed material is 86 named Travis Perkins staff records and shopper search sessions or queries from B&Q and Wickes, listed as unpaid and exposed. [12][13][14] SecNews.gr, citing Ransomware.live, notes the claims were posted before the stores went offline and that no confirmed connection to the outage had been shown. [14] Computing likewise says it is unclear whether the claims are linked to the outages. [13]",
+      "Sophos, as relayed by TechRadar and Computing, suggests the claims could trace to a compromise at a shared supplier rather than separate attacks; both outlets present this as a suggestion, and neither names a supplier. [12][13] This sits alongside Ransomnews's Bloomreach observation in the section above, which is likewise a hypothesis. [2] Argos view: a shared search or analytics supplier would explain why the claimed data is search sessions rather than payroll or finance records, and why unrelated owners appear together, but a supplier compromise would not by itself explain a retailer taking its whole site offline. Both remain open.",
+      "UpGuard's tracker records a 9 December n0n claim against TK Maxx's European storefront: search-session analytics said to cover 249,506 daily sessions and a storefront access map, with no ransom amount or deadline and no public statement from the retailer; UpGuard labels it informational and unverified. [15] SecNews.gr, citing The Register, says the group claimed about 40 other large organisations and set a leak deadline of 16:30 UTC; that figure and deadline are single-source because The Register's page was not opened. [14]",
+      "New Look halted online transactions on its website and app while it investigated an incident, according to its help page as relayed by SecNews.gr; stores stayed open. [14] No opened source ties New Look to n0n. [14]"
      ]
     },
     {
@@ -75864,14 +76735,24 @@
      "p": [
       "The UK government announced on 3 December plans to ban ransom payments by public bodies and critical national infrastructure providers and to require medium and large private firms to report attacks. These are plans, not law in force. [6]",
       "Ransomnews notes that a confirmed export containing personal data may trigger GDPR or US state notification duties. [2]",
-      "Argos view for financial services: some listings are finance or data firms; treat a supplier's appearance as a prompt to ask for facts, not as proof of compromise, and expect customer phishing that quotes order details. [1][2]"
+      "Argos view for financial services: some listings are finance or data firms; treat a supplier's appearance as a prompt to ask for facts, not as proof of compromise, and expect customer phishing that quotes order details. [1][2]",
+      "The timing is the exposure for retailers: the reported outages at B&Q, Wickes, Travis Perkins and New Look fall in the Christmas trading period, when a website closure costs most; none of the opened sources gives a revenue figure, so no loss is estimated here. [12][13][14] Travis Perkins staff records would bring UK GDPR duties if confirmed; Argos has not seen a notification. [13]"
+     ]
+    },
+    {
+     "h": "Competing and conflicting accounts",
+     "p": [
+      "Start date and scale of n0n: ProvenData and Ransomnews-based counts in this story date the first listings to 18 September, while TechRadar puts the earliest reports in mid-November 2026 and says the group claimed Visa, JPMorgan Chase and Mastercard; the first-listing date is from trackers and the TechRadar statement is not supported by a second opened source, so Argos does not rely on either the later start or the bank claims. [4][12]",
+      "Capability: TechRadar relays Sophos as saying n0n uses stolen credentials, remote-access tools and custom encryption, while Bitdefender found a server suggesting about 20 targeted victims and ProvenData saw no published encryptor sample; Fortra records the encryption dispute. [3][4][11][12] The accounts differ on method and no source reconciles them.",
+      "Outages: companies describe maintenance and precaution, the trackers describe data theft by n0n, and Sophos raises a shared supplier. [12][13][14] No opened source shows that any outage was caused by n0n."
      ]
     },
     {
      "h": "What is not known",
      "p": [
       "Whether the named organisations were breached, where the data came from, whether any single supplier links them, and how many listings duplicate older claims. [2][3]",
-      "Victim statements or a supplier disclosure would change the assessment in either direction."
+      "Victim statements or a supplier disclosure would change the assessment in either direction.",
+      "Checked 18 December: only Travis Perkins has confirmed an incident, and no opened source confirms a data theft, a ransom demand or what caused the B&Q and Wickes outages. [12][13][14] Whether the 86 staff records are genuine, whether any shared supplier exists, and whether the 16:30 UTC deadline led to publication are not established in opened sources. [13][14] A supplier statement, a victim confirmation of stolen data or a leak-site publication would change this assessment."
      ]
     },
     {
@@ -75970,7 +76851,8 @@
    "gaps": [
     "Checked 15 Dec, still not public: a victim-confirmed list for the retail listings; the leak site anonymises many as numbered companies. [11]",
     "Unresolved between sources: whether n0n encrypts or only steals data. [11]",
-    "Checked 15 Dec, still not public: causes behind the Swiss rise and the Brain Cipher cases."
+    "Checked 15 Dec, still not public: causes behind the Swiss rise and the Brain Cipher cases.",
+    "Checked 18 Dec: only Travis Perkins has confirmed an incident; no victim has confirmed n0n stole data or that the outages were caused by n0n. [12][13][14]"
    ],
    "sources": [
     {
@@ -76060,6 +76942,38 @@
      "date": "2 Oct 2026",
      "url": "https://fortra.com/blog/n0n-ransomware-what-you-need-know",
      "type": "Research"
+    },
+    {
+     "n": 12,
+     "title": "UK DIY giants B&Q, Wickes and Travis Perkins hit by suspected ransomware attack",
+     "pub": "TechRadar",
+     "date": "11 Dec 2026",
+     "url": "https://techradar.com/pro/security/uk-diy-giants-b-and-q-wickes-and-travis-perkins-hit-by-suspected-ransomware-attack",
+     "type": "Trade press"
+    },
+    {
+     "n": 13,
+     "title": "Cyber incident spree hits UK airlines, retailers and nuclear fusion agency",
+     "pub": "Computing",
+     "date": "Dec 2026",
+     "url": "https://www.computing.co.uk/news/2026/security/cyber-incident-spree-uk-airlines-retailers-nuclear-ahency",
+     "type": "Trade press"
+    },
+    {
+     "n": 14,
+     "title": "Cyberattack on B&Q, New Look: online stores closed before Christmas",
+     "pub": "SecNews.gr",
+     "date": "14 Dec 2026",
+     "url": "https://www.secnews.gr/en/758956/kyvernoepithesi-new-look-retailers/",
+     "type": "News"
+    },
+    {
+     "n": 15,
+     "title": "N0n Claims Ransomware Attack on TK Maxx",
+     "pub": "UpGuard",
+     "date": "10 Dec 2026",
+     "url": "https://www.upguard.com/news/tk-maxx-data-breach-2026-12-09",
+     "type": "Vendor tracker"
     }
    ],
    "related": {
@@ -87887,14 +88801,15 @@
    "status": "Developing",
    "severity": "High",
    "topic": "Edge and remote access",
-   "updated": "2026-12-15",
+   "updated": "2026-12-18",
    "started": "2026-12-09",
    "takeaways": [
     "Palo Alto Networks says CVE-2026-0342 (CVSS 8.3, CWE-347) is an improper SAML signature validation flaw, rates its response urgency as highest and reports exploit attempts on unpatched devices without mitigations. [1][3]",
     "Only devices with a SAML authentication profile in active use are exposed; a crafted response can cause denial of service or unauthorized requests to internal services, and repeated attempts reboot the firewall into maintenance mode. [1][3][4]",
-    "Several fixed builds are available now and more are due on 16 December; CISA's KEV listing sets a federal deadline of 24 December. [1][4][5]",
+    "Fixed builds are listed for every supported branch. The advisory's revision history shows its estimated-date markers were removed in stages from 10 to 14 December, which Argos reads as the 16 December builds having shipped; the page does not label each build, so confirm on the portal. CISA's KEV listing sets a federal deadline of 24 December. [1][4][5]",
     "The same releases fix CVE-2026-0343, which lets an authenticated administrator run code as root; the vendor knows of no exploitation of it. [8][3]",
-    "No source reports an attacker, a successful compromise or indicators of compromise. [2][4][5]"
+    "No source reports an attacker, a successful compromise or indicators of compromise. [2][4][5]",
+    "18 December update: NHS England's CSOC says Palo Alto has confirmed exploitation in the wild and assesses further exploitation as likely; the vendor's own wording is 'exploit attempts'. The Threat IDs do not protect Captive Portal, so that path needs a patch or a non-SAML profile. [1][11]"
    ],
    "frameworks": [
     {
@@ -87965,6 +88880,35 @@
      "s": [
       1,
       5
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "NHS England and BleepingComputer",
+     "x": "NHS England issued CC-4916, saying exploitation is confirmed and further exploitation is likely; BleepingComputer reported the low-complexity, no-privilege attack. [11][12]",
+     "s": [
+      11,
+      12
+     ]
+    },
+    {
+     "d": "2026-12-14",
+     "t": "Vendor page last updated",
+     "x": "The advisory removed its remaining estimated fix dates. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Story deepened",
+     "x": "Argos reopened the vendor advisory, added NHS England and BleepingComputer, the Captive Portal gap in the Threat IDs, the full workaround list, and 2026 PAN-OS exploitation context from two earlier advisories. [1][11][12][13][14]",
+     "s": [
+      1,
+      11,
+      12,
+      13,
+      14
      ]
     }
    ],
@@ -88053,6 +88997,17 @@
      ]
     },
     {
+     "h": "Update, 18 December: what changed and what the vendor page now says",
+     "p": [
+      "The advisory page was last updated on 14 December. Its revision history records the initial publication on 9 December, a 10 December clarification of the SSL decryption requirement for the Threat IDs, removal of the estimated date for 11.1.6-h43 (marked released) on 10 December, removal of estimates for some 12.1 and 11.1 builds and for 12.1.4 and 11.2.10 on 11 December, and removal of all remaining estimates on 14 December. [1] The page does not mark each build as released, so Argos treats 'no ETA left' as a strong hint, not proof, that the 16 December builds are out. BleepingComputer on 10 December still reported that patches for older maintenance releases were due 16 December. [12]",
+      "The vendor's list of workarounds is wider than the interim options above: switch to a non-SAML authentication profile, or remove SAML from GlobalProtect portals and gateways, from firewall and Panorama management authentication, and from Captive Portal settings and Authentication Policy rules. [1] Prisma Access is fixed at 12.1.10-h7, 11.2.7-h26 and 10.2.10-h46 or later, with threat-signature protection by default. [1] Frontier Virtual Patching customers on PAN-OS 12.2.4 or later were given coverage on 5 December, and the vendor recommends PAN-OS Shield on 12.2.4 and later. [1]",
+      "One correction to the detection advice: the vendor says SSL decryption is needed only to inspect SAML traffic to a management interface, not for GlobalProtect or Clientless VPN, and that Threat IDs 510056, 510059 and 510060 do not protect Captive Portal. [1] An organisation relying on the signatures alone and exposing Captive Portal with a SAML profile is therefore unprotected on that path until it patches or removes SAML there (Argos reading of the advisory).",
+      "On exploitation, the sources use different words. The vendor says it is aware of exploit attempts on unpatched devices without mitigations and marks exploit maturity as attacked. [1] NHS England's CSOC says the vendor has confirmed exploitation in the wild and assesses further exploitation as likely, and its alert lists no indicators. [11] BleepingComputer adds that no privileges or user interaction are needed, that the vendor rates the attack low complexity, and that no exposed-device count or attribution is given. [12] Argos reads these as the same fact reported with different confidence: attempts are confirmed by the vendor, success is not.",
+      "Context from earlier this year: Palo Alto's advisory for CVE-2026-0257, published on 13 May and updated on 3 June, covers a GlobalProtect authentication bypass rated High with exploit maturity attacked, after 'limited exploit attempts' on unpatched devices. [13] Singapore's Cyber Security Agency issued an alert on 6 May for CVE-2026-0300, a Captive Portal buffer overflow rated 9.3 that runs code as root, reporting limited exploitation in the wild. [14] These are different flaws and no source opened links them to each other or to CVE-2026-0342 or to one actor. Argos judgement: PAN-OS authentication and portal features have drawn repeated attacker attention in 2026, so a device that is only exposed to a denial-of-service flaw today should still be treated as a priority target for the next one. This is inference, not a reported campaign.",
+      "Still not public after this check: how many attempts the vendor saw, whether any succeeded, which internal services a forged request can reach, and any indicator or log string. [1][11][12] No exposed-device count was found in the sources opened. [12]"
+     ]
+    },
+    {
      "h": "Argos assessment",
      "p": [
       "High, not Critical: the stated impact is denial of service and unauthorized internal requests, and exposure needs an active SAML profile. Confidence: high that attempts are occurring, low on any success. [1][9]",
@@ -88064,7 +89019,7 @@
     "title": "Fixed PAN-OS builds in the vendor advisory",
     "head": [
      "Branch",
-     "Fixed builds (some due 16 Dec)"
+     "Fixed builds (the advisory dropped its ETA markers by 14 Dec)"
     ],
     "rows": [
      [
@@ -88073,7 +89028,7 @@
      ],
      [
       "12.1",
-      "12.1.4-h16, 12.1.7-h16 (due 16 Dec), 12.1.10-h7, 12.1.11-h1 [1][5]"
+      "12.1.4-h16, 12.1.7-h16, 12.1.10-h7, 12.1.11-h1 [1]"
      ],
      [
       "11.2",
@@ -88141,12 +89096,25 @@
       2,
       5
      ]
+    },
+    {
+     "priority": "P1",
+     "a": "Do not rely on the Threat IDs for Captive Portal: patch, or remove SAML from Captive Portal and authentication policy rules",
+     "owner": "Network security lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Unprotected Captive Portal path",
+     "metric": "Captive Portal uses a non-SAML profile or a fixed build",
+     "src": [
+      1
+     ]
     }
    ],
    "iocs": [],
    "gaps": [
     "Checked 15 Dec, still not public: number of attempts, any successful compromise, indicators or log strings. [10]",
-    "Checked 15 Dec, still not public: which internal services the forged requests can reach. [4]"
+    "Checked 15 Dec, still not public: which internal services the forged requests can reach. [4]",
+    "Checked 18 Dec, still not public: an exposed-device count, any named actor, and any indicator; NHS England and BleepingComputer list none. [11][12]"
    ],
    "sources": [
     {
@@ -88228,6 +89196,38 @@
      "date": "11 Dec 2026",
      "url": "https://securityweek.com/palo-alto-firewalls-targeted-via-newly-patched-saml-vulnerability",
      "type": "News"
+    },
+    {
+     "n": 11,
+     "title": "Active Exploitation of Vulnerability CVE-2026-0342 in Palo Alto Network's PAN-OS (CC-4916)",
+     "pub": "NHS England Digital",
+     "date": "10 Dec 2026",
+     "url": "https://digital.nhs.uk/cyber-alerts/2026/cc-4916",
+     "type": "Government advisory"
+    },
+    {
+     "n": 12,
+     "title": "New Palo Alto Networks PAN-OS flaw actively targeted in attacks",
+     "pub": "BleepingComputer",
+     "date": "10 Dec 2026",
+     "url": "https://bleepingcomputer.com/news/security/new-palo-alto-networks-pan-os-flaw-actively-targeted-in-attacks",
+     "type": "News"
+    },
+    {
+     "n": 13,
+     "title": "CVE-2026-0257 PAN-OS: GlobalProtect Authentication Bypass Vulnerabilities",
+     "pub": "Palo Alto Networks",
+     "date": "13 May 2026 (updated 3 Jun 2026)",
+     "url": "https://security.paloaltonetworks.com/CVE-2026-0257",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 14,
+     "title": "Active Exploitation of Palo Alto Networks PAN-OS software (AL-2026-048)",
+     "pub": "Cyber Security Agency of Singapore",
+     "date": "6 May 2026",
+     "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-048/",
+     "type": "Government advisory"
     }
    ],
    "related": {

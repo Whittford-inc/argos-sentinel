@@ -100,3 +100,23 @@ Still static, in the browser and dependency-free. Nothing committed or pushed.
 **Limits.** I ran the phone checks in an emulated 375 px Chromium, not on a real phone. The pack download only reaches hosts that allow cross-site requests; otherwise save the file and use "Load a .yar file" with the same hash.
 
 Say push when you are happy.
+
+---
+
+## Addendum 3: Data Lab forecasts retrained
+
+**What changed.** `build_datalab.py` no longer picks one of four simple methods per series from that series' own short history (most series have only 54 days). It now learns one blend of the 7, 14 and 28 day averages and the longer average per source and series type, and per recent state (surge, slump, normal), from every past week on every series whose outcome is known (about 33,000 forecast-and-outcome pairs). The 80% range comes from how large those misses were relative to each series' own recent noise. A forecast is shown only if its kind of series passed a check on dates the learning never saw (at least 100 cases, range held between 65% and 92% of the time); otherwise the page says why.
+
+**Held-out results** (learned only from outcomes before a cut-off, scored on the 5, 8 and 12 days after; `python3 tools/forecast_eval.py` repeats this):
+
+| | Range held (target 80%) | Typical miss vs "same as last week" |
+|---|---|---|
+| Old method, same cases | 62 to 64% | 1 to 4% smaller |
+| New method, same cases | 77 to 79% | 0 to 8% smaller |
+| New method, all series | 79 to 80% | 6 to 9% smaller |
+
+The range is now honest. The accuracy gain is real but modest (3 to 13% by source; gdelt averages gain most, counts least). The old track record (27% inside, 47% beat naive, 15 forecasts) belongs to the earlier method; `record.by_method` now keeps it apart from the new one, which starts at zero settled forecasts.
+
+**Limits.** Histories are short (gdelt 54 days), so the learning is repeated on every build and the numbers will move. The test period is about two weeks. The upper end of the range is missed a little more than the lower (about 12 to 15% against 10%). One source (a single ransomware average series) has too few cases and shows no forecast. "Forecasts with skill" counts forecasts whose check beat last-week by at least 3%, which is now nearly all of them, so read it with the table above.
+
+**Files.** `build_datalab.py` (backup in `_backup_nav/build_datalab.py.pre-fc.bak`), regenerated `datalab.json` and `datalab_log.json` (backups beside it), new `tools/forecast_eval.py` and `tests/test_datalab_forecast.py` (9 tests). Nothing pushed.

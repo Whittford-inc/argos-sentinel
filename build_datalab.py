@@ -7,7 +7,7 @@
   * country convergence (cyber and diplomatic signals moving together),
   * a plain-language findings list, and a forecast track record (datalab_log.json) that settles old forecasts against what happened.
 Nothing is invented: a series with too little data is marked, not forecast. Statistics describe data, not causes."""
-import json, os, math, glob, random, zlib, datetime as dt, collections, statistics, sys
+import json, os, math, glob, random, zlib, itertools, datetime as dt, collections, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__)); P = lambda *f: os.path.join(H, *f)
 NOW = dt.datetime.now(dt.timezone.utc); TODAY = NOW.date()
 def load(f, d=None):
@@ -204,37 +204,85 @@ for i, r in results.items():  # change point only where something is already hin
         c = cusum(v, zlib.crc32(i.encode()))
         if c and c["p"] <= .02:
             st = D(s["s"]) + dt.timedelta(days=len(s["v"]) - len(v) + c["k"]); r["cp"] = {"d": ds(st), "a": round(c["before"], 2), "b": round(c["after"], 2), "p": round(c["p"], 3)}
-# ---------- forecasts (7-day horizon) with backtest skill ----------
+# ---------- forecasts (7-day horizon) ----------
+# One blend of recent averages per kind of series, learned across ALL series from outcomes that are already known, with the
+# 80% range taken from how big those misses were (in units of each series' own recent noise). Checked on dates the learning never saw.
 HZ = 7
-def f_methods(v, kind):
-    def last_n(n): return v[-n:]
-    M = {}
-    if kind == "count":
-        M["last7"] = lambda x: sum(x[-7:]); M["mean14"] = lambda x: mean(x[-14:]) * 7; M["mean28"] = lambda x: mean(x[-28:]) * 7
-        def ew(x, al=.25):
-            e = mean(x[:7]) if len(x) >= 7 else mean(x)
-            for a in x: e = al * a + (1 - al) * e
-            return e * 7
-        M["ewma"] = ew
-    else:
-        M["last7"] = lambda x: mean(x[-7:]); M["mean14"] = lambda x: mean(x[-14:]); M["mean28"] = lambda x: mean(x[-28:])
-    return M
+FC_GRID = [w for w in itertools.product([i / 5 for i in range(6)], repeat=4) if abs(sum(w) - 1) < 1e-9]
+FC_MIN_PAIRS = 150; FC_CAP = 2000; FC_VALID_DAYS = 8; FC_VALID_LONG = 120; FC_SKILL_MIN = 0.03; FC_MIN_CHECK = 100
+def fc_vals(s):
+    if s["kind"] == "count": return [x or 0 for x in s["v"]], 0
+    lead = 0
+    for x in s["v"]:
+        if x is not None: break
+        lead += 1
+    return [x for x in clean(s["v"]) if x is not None], lead
+def fc_feats(x, kind):
+    m7, m14, m28, ml = mean(x[-7:]), mean(x[-14:]), mean(x[-28:]), mean(x[-90:])
+    d28 = x[-28:]; mu = mean(d28); sd = math.sqrt(sum((a - mu) ** 2 for a in d28) / max(1, len(d28) - 1))
+    eps = 0.3 if kind == "count" else 0.01 * abs(m28) + 1e-6
+    z = (m7 - m28) / (sd / math.sqrt(7) + eps); k = 7 if kind == "count" else 1
+    sc = (sd * math.sqrt(7) if kind == "count" else sd / math.sqrt(7)) + eps * k
+    return {"comp": (m7 * k, m14 * k, m28 * k, ml * k), "state": "surge" if z > 1.5 else "slump" if z < -1.5 else "norm", "sc": sc, "prev": m7 * 7 if kind == "count" else m7}
+def fc_pairs():
+    out = []
+    for i, s in S.items():
+        if results.get(i, {}).get("sparse"): continue
+        v, lead = fc_vals(s); n = len(v)
+        if n < 28 + HZ: continue
+        d0 = D(s["s"]) + dt.timedelta(days=lead)
+        for t in range(28, n - HZ + 1):
+            f = fc_feats(v[:t], s["kind"])
+            if f["sc"] <= 1e-9: continue
+            w = v[t:t + HZ]; out.append((i, s["dom"], s["kind"], d0 + dt.timedelta(days=t - 1), f, sum(w) if s["kind"] == "count" else mean(w)))
+    return out
+def fc_learn(pairs):
+    g = collections.defaultdict(list)
+    for p in pairs:
+        g[(p[1], p[2], p[4]["state"])].append(p); g[("*", p[2], p[4]["state"])].append(p)   # "*" = all sources, used when one source has too few past outcomes
+    par = {}
+    for key, ps in g.items():
+        if len(ps) < FC_MIN_PAIRS: continue
+        ps.sort(key=lambda p: (p[3], p[0])); ps = ps[::max(1, len(ps) // FC_CAP)]
+        rows = [(p[5], p[4]["comp"], p[4]["sc"]) for p in ps]; best, bw = None, None
+        for w in FC_GRID:
+            e = sum(abs(a - (w[0] * c[0] + w[1] * c[1] + w[2] * c[2] + w[3] * c[3])) / sc for a, c, sc in rows)
+            if best is None or e < best: best, bw = e, w
+        zs = sorted((a - sum(x * y for x, y in zip(bw, c))) / sc for a, c, sc in rows)
+        q = lambda r: zs[min(len(zs) - 1, max(0, int(round(r * (len(zs) - 1)))))]
+        par[key] = {"w": list(bw), "q10": q(.10), "q90": q(.90), "n": len(ps)}
+    return par
+def fc_par(par, dom, kind, state): return par.get((dom, kind, state)) or par.get(("*", kind, state))
+def fc_apply(par, kind, f):
+    pt = sum(x * y for x, y in zip(par["w"], f["comp"])); lo, hi = pt + par["q10"] * f["sc"], pt + par["q90"] * f["sc"]
+    return (max(0, pt), max(0, lo), max(0, hi)) if kind == "count" else (pt, lo, hi)
+def fc_validate(pairs, days):
+    """Learn on outcomes known before the last `days` days, score on forecasts made in those days."""
+    chk = {}
+    if not pairs: return chk
+    t0 = max(p[3] for p in pairs) + dt.timedelta(days=HZ) - dt.timedelta(days=HZ + days - 1)
+    par = fc_learn([p for p in pairs if p[3] + dt.timedelta(days=HZ) < t0]); acc = collections.defaultdict(list)
+    for sid, dom, kind, day, f, act in pairs:
+        pr = fc_par(par, dom, kind, f["state"])
+        if day < t0 or not pr: continue
+        pt, lo, hi = fc_apply(pr, kind, f); row = (1.0 if lo <= act <= hi else 0.0, abs(act - pt) / f["sc"], abs(act - f["prev"]) / f["sc"])
+        acc[dom + ":" + kind].append(row); acc["all"].append(row)
+    for key, rs in acc.items():
+        nv = mean([x[2] for x in rs])
+        chk[key] = {"days": days, "n": len(rs), "cover": round(mean([x[0] for x in rs]), 2), "skill": round(1 - mean([x[1] for x in rs]) / nv, 3) if nv > 0 else 0.0, "nae": round(mean([x[1] for x in rs]), 3)}
+    return chk
+FC_PAIRS = fc_pairs(); FC_PAR = fc_learn(FC_PAIRS); FC_CHECK = fc_validate(FC_PAIRS, FC_VALID_DAYS)
+for _k, _v in fc_validate(FC_PAIRS, FC_VALID_LONG).items():   # a source with few cases in the last week is checked over a longer span instead
+    if FC_CHECK.get(_k, {"n": 0})["n"] < FC_MIN_CHECK and _v["n"] >= FC_MIN_CHECK: FC_CHECK[_k] = _v
 def forecast(i, s):
-    v = clean(s["v"]) if s["kind"] == "mean" else [x or 0 for x in s["v"]]; n = len(v)
-    if n < 42: return {"status": "insufficient history (%d days)" % n}
-    M = f_methods(v, s["kind"]); agg = (lambda x: sum(x)) if s["kind"] == "count" else (lambda x: mean(x))
-    lo = max(28, n - 120); origins = list(range(lo, n - HZ + 1, 3)); err = {k: [] for k in M}; sgn = {k: [] for k in M}
-    for t in origins:
-        act = agg(v[t:t + HZ]); naive = M["last7"](v[:t])
-        for k, f in M.items():
-            e = act - f(v[:t]); err[k].append(e); sgn[k].append(((act - naive) > 0) == ((f(v[:t]) - naive) > 0) if k != "last7" else None)
-    if len(origins) < 6: return {"status": "insufficient backtest (%d origins)" % len(origins)}
-    mae = {k: mean([abs(e) for e in err[k]]) for k in M}; best = min(mae, key=lambda k: mae[k]); nv = mae["last7"] or 1e-9
-    skill = 1 - mae[best] / nv if nv > 0 else 0.0; pt = M[best](v); es = sorted(err[best]); q = lambda p: es[min(len(es) - 1, max(0, int(round(p * (len(es) - 1)))))]
-    lo10, hi90 = pt + q(.10), pt + q(.90)
-    if s["kind"] == "count": pt, lo10, hi90 = max(0, pt), max(0, lo10), max(0, hi90)
-    prev = agg(v[-HZ:]); sg = statistics.pstdev(err[best]) or 1e-9; pup = 1 - ncdf((prev - pt) / sg)
-    return {"status": "ok", "method": best, "point": round(pt, 2), "lo": round(lo10, 2), "hi": round(hi90, 2), "prev": round(prev, 2), "pup": round(pup, 2), "skill": round(skill, 2), "mae": round(mae[best], 2), "n_bt": len(origins), "cover": round(sum(1 for e in err[best] if q(.10) <= e <= q(.90)) / len(err[best]), 2),
+    v, lead = fc_vals(s); n = len(v)
+    if n < 28 + HZ: return {"status": "insufficient history (%d days)" % n}
+    f = fc_feats(v, s["kind"]); par = fc_par(FC_PAR, s["dom"], s["kind"], f["state"]); chk = FC_CHECK.get(s["dom"] + ":" + s["kind"])
+    if not par or not chk or chk["n"] < FC_MIN_CHECK: return {"status": "not calibrated yet: too few past outcomes for this kind of series"}
+    if not .65 <= chk["cover"] <= .92: return {"status": "not shown: the 80% range did not hold up in the check for this kind of series (%d%%)" % round(chk["cover"] * 100)}
+    pt, lo, hi = fc_apply(par, s["kind"], f); prev = f["prev"]; sg = max((par["q90"] - par["q10"]) * f["sc"] / 2.563, 1e-9)
+    return {"status": "ok", "method": "pooled blend", "point": round(pt, 2), "lo": round(lo, 2), "hi": round(hi, 2), "prev": round(prev, 2), "pup": round(1 - ncdf((prev - pt) / sg), 2),
+            "skill": chk["skill"], "mae": round(chk["nae"] * f["sc"], 2), "n_bt": chk["n"], "cover": chk["cover"],
             "asof": ds(D(s["s"]) + dt.timedelta(days=len(s["v"]) - 1)), "agg": "sum" if s["kind"] == "count" else "mean"}
 for i, r in results.items():
     if r.get("sparse"): continue
@@ -260,7 +308,7 @@ for i, r in sig:
     if r.get("cp"): parts.append("A shift is detected around %s: average moved from %s to %s per day (permutation p=%.3f)." % (r["cp"]["d"], fmt(r["cp"]["a"], 2), fmt(r["cp"]["b"], 2), r["cp"]["p"]))
     f = r.get("fc"); pred = None
     if f and f.get("status") == "ok":
-        pred = "Next 7 days: about %s %s (80%% range %s to %s). Backtest: %s than a simple last-week forecast by %d%% over %d tests." % (fmt(f["point"], 1), "in total" if f["agg"] == "sum" else "on average", fmt(f["lo"], 1), fmt(f["hi"], 1), "better" if f["skill"] > 0 else "no better", abs(round(f["skill"] * 100)), f["n_bt"]) if f["skill"] > 0 else "Next 7 days: about %s (80%% range %s to %s). No forecast skill over a simple last-week forecast in the backtest, so treat this as persistence only." % (fmt(f["point"], 1), fmt(f["lo"], 1), fmt(f["hi"], 1))
+        pred = ("Next 7 days: about %s %s (80%% range %s to %s). Checked on past weeks the method had not seen: its typical miss was %d%% smaller than a simple last-week forecast, and the range held %d%% of the time (%s checks)." % (fmt(f["point"], 1), "in total" if f["agg"] == "sum" else "on average", fmt(f["lo"], 1), fmt(f["hi"], 1), round(f["skill"] * 100), round(f["cover"] * 100), format(f["n_bt"], ","))) if f["skill"] >= FC_SKILL_MIN else ("Next 7 days: about %s (80%% range %s to %s). On past weeks the method beat a simple last-week forecast by only %d%%, so treat this as persistence; the range held %d%% of the time." % (fmt(f["point"], 1), fmt(f["lo"], 1), fmt(f["hi"], 1), round(f["skill"] * 100), round(f["cover"] * 100)))
     finds.append({"id": i, "label": s["l"], "dom": s["dom"], "text": " ".join(parts), "pred": pred, "adverse": adverse, "score": round(score(r), 2)})
     if len(finds) >= 18: break
 # ---------- convergence ----------
@@ -302,11 +350,15 @@ items = items[-600:]; json.dump({"items": items}, open(logf, "w"), separators=("
 done = [x for x in items if x["actual"] is not None]
 rec = {"n": len(done), "inside": round(mean([1.0 if x["lo"] <= x["actual"] <= x["hi"] else 0.0 for x in done]), 2) if done else None,
        "beat_naive": round(mean([1.0 if abs(x["actual"] - x["point"]) < abs(x["actual"] - x["prev"]) else 0.0 for x in done]), 2) if done else None, "open": len([x for x in items if x["actual"] is None])}
+rec["by_method"] = {}
+for _g, _m in (("pooled", lambda x: x["method"] == "pooled blend"), ("earlier method", lambda x: x["method"] != "pooled blend")):   # the pooled blend replaced the earlier per-series methods
+    _d = [x for x in done if _m(x)]
+    rec["by_method"][_g] = {"n": len(_d), "inside": round(mean([1.0 if x["lo"] <= x["actual"] <= x["hi"] else 0.0 for x in _d]), 2) if _d else None}
 # ---------- output ----------
 keep = {i: S[i] for i in S}
 out = {"built": NOW.strftime("%Y-%m-%dT%H:%MZ"), "series": keep, "res": {i: {k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items()} for i, r in results.items()},
        "findings": finds, "convergence": convl[:25], "record": rec,
-       "summary": {"series": len(S), "tested": len(results), "sig_level": sum(1 for r in results.values() if r.get("q", 1) < .05 and not r.get("sparse")), "sig_trend": sum(1 for r in results.values() if r.get("tq", 1) < .05 and not r.get("sparse")), "forecasts": sum(1 for r in results.values() if r.get("fc", {}).get("status") == "ok"), "skilled": sum(1 for r in results.values() if r.get("fc", {}).get("status") == "ok" and r["fc"]["skill"] > 0)},
-       "method": {"level": "Recent window vs the preceding baseline. Counts: overdispersion-adjusted normal test (exact Poisson when fewer than 4 expected). Means: Welch t-test.", "trend": "Mann-Kendall test with Sen slope on weekly sums (counts) or daily values (means).", "shift": "CUSUM change-point with a 150-draw permutation p-value, run only on series already showing a signal.", "fdr": "Benjamini-Hochberg q-values within each source and series type, so q<0.05 means about 5% of such flags are expected to be false alarms.", "forecast": "7-day horizon. Candidate methods compared by rolling-origin backtest; the best is shown with its skill against a last-7-days forecast. Intervals come from backtest errors.", "windows": WIN, "limits": "Counts of claims and events reflect reporting, not ground truth. GDELT tone is media-derived. Short histories give weak tests. Correlation is not cause."}}
+       "summary": {"series": len(S), "tested": len(results), "sig_level": sum(1 for r in results.values() if r.get("q", 1) < .05 and not r.get("sparse")), "sig_trend": sum(1 for r in results.values() if r.get("tq", 1) < .05 and not r.get("sparse")), "forecasts": sum(1 for r in results.values() if r.get("fc", {}).get("status") == "ok"), "fc_check": FC_CHECK, "skilled": sum(1 for r in results.values() if r.get("fc", {}).get("status") == "ok" and r["fc"]["skill"] >= FC_SKILL_MIN)},
+       "method": {"level": "Recent window vs the preceding baseline. Counts: overdispersion-adjusted normal test (exact Poisson when fewer than 4 expected). Means: Welch t-test.", "trend": "Mann-Kendall test with Sen slope on weekly sums (counts) or daily values (means).", "shift": "CUSUM change-point with a 150-draw permutation p-value, run only on series already showing a signal.", "fdr": "Benjamini-Hochberg q-values within each source and series type, so q<0.05 means about 5% of such flags are expected to be false alarms.", "forecast": "7-day horizon. One blend of the last 7, 14 and 28 day averages and the longer average, learned per source and series type (and per recent surge, slump or normal state) from every past week on every series whose outcome is known. The 80% range comes from how large those misses were relative to each series own recent noise. Skill and coverage are measured on the most recent " + str(FC_VALID_DAYS) + " days of forecasts (" + str(FC_VALID_LONG) + " for sources with too few cases in that span), using only what was known before them.", "windows": WIN, "limits": "Counts of claims and events reflect reporting, not ground truth. GDELT tone is media-derived. Short histories give weak tests. Correlation is not cause."}}
 tmp = P("datalab.json.tmp"); json.dump(out, open(tmp, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); os.replace(tmp, P("datalab.json"))
 print("datalab: %d series, %d tested, %d level-significant, %d trend-significant, %d forecasts (%d skilled), %d findings, %d convergence, settled %d, %.0f KB" % (len(S), len(results), out["summary"]["sig_level"], out["summary"]["sig_trend"], out["summary"]["forecasts"], out["summary"]["skilled"], len(finds), len(convl), settled, os.path.getsize(P("datalab.json")) / 1024))
