@@ -2,6 +2,1167 @@
  "updated": "2026-12-18",
  "stories": [
   {
+   "id": "litellm-gateway-advisories-6g5v-w3rf-pr9m-2026-12",
+   "title": "LiteLLM: five advisories published on 18 December let any valid virtual key read the proxy's provider keys and master key (CVSS 9.9) or become admin and run commands; no CVEs were assigned and no exploitation is reported",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "AI agent security",
+   "started": "2026-12-18",
+   "updated": "2026-12-18",
+   "takeaways": [
+    "On 18 December 2026 the LiteLLM maintainers published five security advisories for the open-source AI gateway after a two-week embargo; during the embargo the fixes were available only in private-registry images. None of the three advisories Argos opened carries a CVE, and The Hacker News says none of the five does. [1][2][3][4]",
+    "The worst, GHSA-6g5v-v6mm-qqfv (CVSS 9.9), lets any valid virtual key, even one limited to one model, make the proxy send provider requests to an address the caller chooses and read the proxy's environment, including the master key, database URL and cloud credentials. The cause is a conflict between how authentication and the route handler read the same request body. [1]",
+    "A second chain (8.8) lets a virtual-key holder create a proxy_admin user and then run commands in the LiteLLM container, and a third advisory (9.8) covers an unauthenticated route to the same first step on older versions. [2][3]",
+    "Fixed versions are 1.108.33, 1.112.9, 1.113.7 and 1.114.1; versions 1.108.21 and 1.111.1 close only the no-key route. The advisories do not say whether anyone has exploited these flaws. [1][2][3][4]",
+    "Argos view: High, Developing. A LiteLLM gateway holds every provider key behind it, and four earlier LiteLLM flaws are in CISA's exploited-vulnerability catalogue, so Argos expects probing. No source shows these specific flaws being used. [4][8]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping: the flaws are reached through the proxy's HTTP API. [1][2][3]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1078",
+     "label": "Valid Accounts",
+     "note": "Argos mapping: the authenticated chain starts from any valid virtual key. [1][2]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1552",
+     "label": "Unsecured Credentials",
+     "note": "Argos mapping, low confidence: provider keys and the master key are read from the proxy's environment. [1]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1136",
+     "label": "Create Account",
+     "note": "Argos mapping, low confidence: the escalation chain creates a proxy_admin user. [2]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1059",
+     "label": "Command and Scripting Interpreter",
+     "note": "Argos mapping, low confidence: a custom_code guardrail escapes its sandbox and runs commands as the proxy process. [2]"
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-05-08",
+     "t": "LiteLLM SQL injection added to CISA's catalogue",
+     "x": "CVE-2026-42208 appears in Argos's local copy of the exploited-vulnerability catalogue with a May 8 addition date; The Hacker News says it was exploited within about 36 hours of disclosure. [4][8]",
+     "s": [
+      4,
+      8
+     ]
+    },
+    {
+     "d": "2026-06-02",
+     "t": "ZDI report to LiteLLM",
+     "x": "A Pwn2Own security-feature bypass, ZDI-26-1275, was reported to the vendor on 2 June and publicly released on 17 December. [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2026-06-15",
+     "t": "Three-flaw chain to admin disclosed",
+     "x": "Obsidian Security's chain, scored 9.9, let a low-privilege account become admin and run code; the full fix set was in v1.83.14-stable. [6]",
+     "s": [
+      6
+     ]
+    },
+    {
+     "d": "2026-10-15",
+     "t": "Check Point flaws reported by ITPro",
+     "x": "Two critical flaws, CVE-2026-35029 and CVE-2026-59823, were fixed in version 1.83.9. [7]",
+     "s": [
+      7
+     ]
+    },
+    {
+     "d": "2026-11-18",
+     "t": "Custom-code guardrail flaw added to CISA's catalogue",
+     "x": "CVE-2026-40217, a remote code execution flaw at the /guardrails/test_custom_code URI, was added on 18 November with a due date of 2 December. [8]",
+     "s": [
+      8
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "ZDI-26-1275 released",
+     "x": "Coordinated release of a separate, low-scored bypass; the advisories say fixes for the new set were under a two-week embargo in private-registry images. [1][2][3][5]",
+     "s": [
+      1,
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Five advisories published",
+     "x": "Three advisories Argos opened were published by the maintainers on 18 December; The Hacker News reported all five the same day. [1][2][3][4]",
+     "s": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "On 18 December 2026 the LiteLLM maintainers published security advisories for the LiteLLM proxy, an open-source gateway that sits between applications and AI model providers. [1][4] The Hacker News counts five. [4] Three were opened by Argos: a Critical (9.9) credential exposure, a High (8.8) privilege-escalation and command-execution chain, and a Critical (9.8) route to that chain without any key on older versions. [1][2][3]",
+      "It matters because the gateway stores the provider API keys for the models an organisation uses, and the advisories show those keys, the master key and the database URL being readable from a single valid virtual key. [1][2] Argos view: for a bank or operator that routes prompts and customer data through such a gateway, the gateway is a credential vault and a data path, and it should be handled like identity infrastructure."
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "GHSA-6g5v-v6mm-qqfv is an interpretation conflict (CWE-436). The proxy reads the request body twice: authentication treats a form Content-Type written in mixed case as an empty body, while the route handler parses the same body as JSON, so the body checks never see the fields the handler uses. [1] Any valid virtual key, even one limited to a single model, can then make the proxy send a provider request to an address the caller chooses, using the configured provider API key, reach internal hosts and read the proxy's environment variables, including the master key, database URL and cloud credentials. [1] Only routes that re-read the body in the handler are affected. [1]",
+      "GHSA-w3rf-r5cc-8jcg chains two steps on proxies with a database. The proxy wrote some request fields to spend logs without checking their types, so a crafted value changes a database query and lets the caller create a proxy_admin user and a key for it (CWE-943). [2] A proxy_admin can then create a custom_code guardrail whose code escapes its sandbox and runs commands as the proxy process (CWE-502 is listed). [2] The maintainers say access stays within the container, but the container's environment holds the master key, salt key, database URL and provider credentials. [2][4]",
+      "GHSA-pr9m-xfj5-j534 says it is not a separate vulnerability: it is the unauthenticated path to the same first step, reachable by a request that failed authentication, on versions below 1.108.21 and from 1.109.0 up to but not including 1.111.1. [3] The Hacker News adds two more advisories, which Argos did not open: spend forgery (8.2, GHSA-9wxp-g93x-vmcv), where a request rejected at authentication can carry a caller-chosen guardrail cost that is still recorded and, if a proxy-wide max_budget is set, can block all keys until the budget resets, and MCP OAuth discovery (7.5, GHSA-p8hg-wgxh-3m7x), where the proxy trusts endpoints in an OAuth MCP server's discovery document. [4] These two are single-source."
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "Affected versions for the first two advisories are below 1.108.33, 1.109.0 to below 1.112.9, 1.113.0 to below 1.113.7 and 1.114.0 to below 1.114.1; patched versions are 1.108.33, 1.112.9, 1.113.7 and 1.114.1. [1][2] Versions 1.108.21 and 1.111.1 fix only the no-key route, so those proxies remain affected by the other advisories. [3][4] The Hacker News says 1.114.0, fixed by an earlier advisory that week, falls inside the new affected range. [4]",
+      "The preconditions differ: the credential exposure needs only a valid virtual key; the escalation needs a valid key and a database with default logging; spend forgery needs a database; the MCP issue needs an OAuth MCP server controlled or compromised by the attacker. [1][2][4] No source gives a number of exposed gateways, victims, sectors or countries."
+     ]
+    },
+    {
+     "h": "Attack chain and ATT&CK mapping",
+     "p": [
+      "No source describes an attack in the wild; this chain is Argos's reconstruction from the advisories. Step 1: an attacker obtains any valid virtual key, for example one issued to a contractor, an application or a leaked configuration. [1][2] Step 2: a request with a mixed-case form Content-Type reaches a route that re-reads the body, and the proxy calls an address of the attacker's choice with the provider key attached. [1] Step 3: the same primitive reaches internal hosts and the environment, where the master key, database URL and cloud credentials sit. [1] Step 4, on proxies with a database: crafted request fields reach the spend log, create a proxy_admin user, and a custom_code guardrail runs commands. [2] On older versions, step 4 can start from a request that failed authentication. [3]",
+      "Argos's mapping, with low confidence because no incident is described, is T1190 for the entry, T1078 for the valid key, T1552 for the credential reads, T1136 for the new admin and T1059 for the command execution. [1][2][3]"
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "No opened source names an actor or reports exploitation of these advisories. [1][2][3][4] Credits: jakored1 for the credential exposure; Paul with Claude, Anthropic, for the escalation chain and the no-key route; and, per The Hacker News, shino-337 and ongteckwu for spend forgery and allenxdNZ for the MCP issue. [1][2][3][4]"
+     ]
+    },
+    {
+     "h": "Timeline summary",
+     "p": [
+      "LiteLLM has had a heavy year. Argos's copy of CISA's catalogue lists four LiteLLM flaws: an SQL injection added on 8 May, a command injection on 8 June, an MCP authentication flaw on 2 September and a custom-code guardrail flaw on 18 November. [8] The Hacker News adds a March supply-chain compromise that backdoored two releases and an April SQL injection exploited within about 36 hours; it describes both as unrelated to the December advisories. [4][6] Obsidian's June chain reached admin from a default low-privilege account, and Check Point's October findings covered a broken access control and a server-side request forgery. [6][7]"
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "No opened source publishes indicators of compromise or exploit code, and none reports exploitation of these advisories. [1][2][3][4] Argos lists no indicators.",
+      "The advisories name behaviours that can be searched for, each needing validation in your own environment: requests to the proxy with a form Content-Type that is not lowercase [1]; outbound requests from the proxy to unfamiliar addresses or internal hosts [1]; new proxy_admin users or keys not created by an administrator, and new custom_code guardrails [2]; and spend-log entries with unexpected or unusually typed values. [2] The Hacker News says the articles do not say whether upgrading removes access an attacker already gained, such as an administrator created through the chain. [4]"
+     ]
+    },
+    {
+     "h": "Mitigation and what it does not cover",
+     "p": [
+      "Upgrade to 1.108.33, 1.112.9, 1.113.7 or 1.114.1, the line that matches your deployment. [1][2][4] The fix makes authentication read the body the same way the handler does; setting general_settings.parse_request_body_like_route to false restores the old behaviour and reintroduces the flaw. [1] For the escalation chain, the fix keeps spend-log values to their declared column types and passes only plain values to custom_code guardrail code. [2]",
+      "Interim measures, each with a cost: reject requests whose Content-Type media type is not lowercase at a reverse proxy or load balancer; set disable_spend_logs and disable_error_logs to true and avoid custom_code guardrails, which switches off that logging; for the MCP issue, set each OAuth MCP server's endpoints explicitly and remove servers you do not run or trust. [1][2][4] The no-key advisory lists no workaround. [3]",
+      "What the fix does not cover: it does not remove credentials already read. Argos view: if a proxy ran an affected version and was reachable by any non-trusted key holder, treat the master key, salt key, database credentials and provider keys as exposed and rotate them, then review administrator users and keys. [1][2] Proxies on 1.108.21 or 1.111.1 are not fully fixed. [3][4]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "No source discusses regulatory consequences or any victim. Argos view: a gateway that holds provider keys, prompts and responses concentrates risk. A financial-services firm that routes customer or transaction data through it would want to know which teams hold virtual keys, whether the gateway can reach internal networks and cloud metadata, and how fast provider keys can be rotated. Spend forgery and budget exhaustion, if exploited, would also be a cost and availability issue for AI-backed services. [4] This is Argos's judgement."
+     ]
+    },
+    {
+     "h": "Conflicting accounts",
+     "p": [
+      "The sources are mostly consistent, with a few gaps. The unauthenticated advisory is rated 9.8 and Critical while the authenticated chain it leads to is rated 8.8 and High, and Argos found no source that explains the gap. [2][3] The Hacker News article does not clearly tie the 9.8 score to the no-key advisory, whose page shows it. [3][4] The Hacker News dates the SQL injection exploited within about 36 hours to April, while Argos's catalogue copy shows an 8 May addition date; Argos does not resolve this. [4][8] ZDI-26-1275 is a separate low-scored bypass, 2.7, reported in June, released on 17 December and tied to a different advisory, GHSA-g5ff-637f-6q2m, which Argos did not open. [5] The earlier fix versions, such as 1.83.9 in October, and the December versions come from different release lines, so Argos cannot say how the numbering relates. [4][7]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "Not established by any opened source: whether any of the five advisories has been exploited; how many gateways are internet-exposed and unpatched; whether upgrading removes access gained before the fix; how long the flaws existed before the earliest affected versions (the advisories give version ranges only); and the details of the spend-forgery and MCP advisories, which only The Hacker News describes. [1][2][3][4] What would change Argos's assessment: a public proof of concept for the Content-Type bypass, a report of exploitation, or a CISA catalogue addition."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos rates this High, Developing, with moderate confidence. Reasons for High: a 9.9 score reached with any valid virtual key, a primitive that reads the master key and cloud credentials, a command-execution chain, and a product with four earlier catalogue listings. [1][2][8] Reasons it is not Critical: no CVEs, no reported exploitation of these advisories, and conditions that vary by advisory. [1][2][3][4]",
+      "Outlook, 7 to 30 days (Argos judgement): the advisories publish the root cause and fixed versions, so a public proof of concept and scanning are plausible within days. LiteLLM's earlier SQL injection was reported exploited within about 36 hours of disclosure, which is the most relevant precedent. [4] Upgrade and rotate secrets first; re-rate this story to Critical if exploitation is reported or CISA lists any of these flaws."
+     ]
+    }
+   ],
+   "table": {
+    "title": "The five LiteLLM advisories of 18 December 2026",
+    "head": [
+     "Advisory",
+     "Issue",
+     "CVSS 3.1",
+     "Needs",
+     "Source"
+    ],
+    "rows": [
+     [
+      "GHSA-6g5v-v6mm-qqfv",
+      "Mixed-case Content-Type bypasses body checks; provider key, master key and cloud credentials readable",
+      "9.9 Critical",
+      "Any valid virtual key",
+      "[1]"
+     ],
+     [
+      "GHSA-pr9m-xfj5-j534",
+      "Unauthenticated route to the spend-log injection (older versions)",
+      "9.8 Critical",
+      "No key",
+      "[3]"
+     ],
+     [
+      "GHSA-w3rf-r5cc-8jcg",
+      "Spend-log query injection to proxy_admin, then custom_code sandbox escape",
+      "8.8 High",
+      "Valid key and a database with default logging",
+      "[2]"
+     ],
+     [
+      "GHSA-9wxp-g93x-vmcv",
+      "Spend forgery; can block all keys if max_budget is set (single-source)",
+      "8.2",
+      "A database",
+      "[4]"
+     ],
+     [
+      "GHSA-p8hg-wgxh-3m7x",
+      "MCP OAuth discovery trusts attacker-chosen endpoints (single-source)",
+      "7.5",
+      "A hostile or compromised OAuth MCP server",
+      "[4]"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Find every LiteLLM proxy, including development and contractor-run ones, and record version, whether it has a database, whether custom_code guardrails or OAuth MCP servers are used, and who holds virtual keys.",
+     "owner": "AI platform lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Unknown exposure of a credential-holding gateway",
+     "metric": "Inventory lists each proxy, version and the four settings",
+     "src": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Upgrade to 1.108.33, 1.112.9, 1.113.7 or 1.114.1, and do not stop at 1.108.21 or 1.111.1; where that is not possible today, apply the Content-Type rejection and logging changes the advisories describe.",
+     "owner": "AI platform lead",
+     "when": "within 24 h",
+     "invest": "medium",
+     "risk": "Provider-key theft and admin takeover",
+     "metric": "No proxy below a fixed version; interim controls recorded for any exception",
+     "src": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "On any proxy that ran an affected version and was reachable by untrusted key holders, review proxy_admin users, virtual keys and guardrails created since early December, and rotate the master key, salt key, database credentials and provider keys as a precaution.",
+     "owner": "SOC lead",
+     "when": "within 72 h",
+     "invest": "high",
+     "risk": "Credentials already read or admin already created",
+     "metric": "Review recorded; secrets rotated and old ones revoked at providers",
+     "src": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Restrict the proxy's outbound network and block access to internal hosts and cloud metadata addresses it does not need.",
+     "owner": "Cloud security lead",
+     "when": "within 7 days",
+     "invest": "medium",
+     "risk": "Server-side request abuse reaching internal services",
+     "metric": "Egress allowlist in place and tested",
+     "src": [
+      1,
+      4
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Watch LiteLLM's advisories and CISA's catalogue for exploitation of these flaws and re-rate when it appears.",
+     "owner": "Vulnerability management lead",
+     "when": "daily for 30 days",
+     "invest": "low",
+     "risk": "Late reaction to exploitation",
+     "metric": "Daily check logged",
+     "src": [
+      1,
+      8
+     ]
+    }
+   ],
+   "detections": [
+    {
+     "lang": "text",
+     "title": "LiteLLM proxy behaviours named in the December advisories (needs validation)",
+     "code": "Proxy and reverse-proxy logs: requests to LiteLLM routes with a form Content-Type whose media type is not lowercase.\nProxy host: outbound connections to unfamiliar addresses, internal hosts or cloud metadata endpoints.\nAdmin audit: new proxy_admin users or keys not created by an administrator; new custom_code guardrails.\nSpend logs: entries with values that do not match their column types.",
+     "src": [
+      1,
+      2
+     ]
+    }
+   ],
+   "assets": "LiteLLM proxy servers and their master and salt keys, database credentials, provider API keys, virtual keys issued to teams and applications, custom_code guardrails, OAuth MCP server settings and the networks the proxy can reach.",
+   "gaps": [
+    "No CVE identifiers exist for the opened advisories, so CVE-based scanners and catalogues will not match them. [1][2][3][4]",
+    "Only three of the five advisories were opened; the spend-forgery and MCP details come from The Hacker News alone. [4]",
+    "No opened source says whether any advisory has been exploited, and none lists indicators or exploit code. [1][2][3][4]",
+    "The advisory GHSA-g5ff-637f-6q2m behind ZDI-26-1275 was not opened. [5]",
+    "The CISA catalogue entries were read from Argos's local copy (version 2026.12.17), not the CISA web page. [8]",
+    "The start date of the embargo is inferred from a stated length of two weeks, not published."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Mixed-case form Content-Type header lets any virtual key bypass request body checks and read the proxy's credentials (GHSA-6g5v-v6mm-qqfv)",
+     "pub": "BerriAI (LiteLLM) on GitHub",
+     "date": "18 Dec 2026",
+     "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv",
+     "type": "Vendor advisory (primary)"
+    },
+    {
+     "n": 2,
+     "title": "Authenticated spend-log query injection yields proxy_admin, and a custom_code guardrail escapes its sandbox to the container (GHSA-w3rf-r5cc-8jcg)",
+     "pub": "BerriAI (LiteLLM) on GitHub",
+     "date": "18 Dec 2026",
+     "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-w3rf-r5cc-8jcg",
+     "type": "Vendor advisory (primary)"
+    },
+    {
+     "n": 3,
+     "title": "Unauthenticated proxy_admin takeover via failed-authentication spend-log query injection (GHSA-pr9m-xfj5-j534)",
+     "pub": "BerriAI (LiteLLM) on GitHub",
+     "date": "18 Dec 2026",
+     "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-pr9m-xfj5-j534",
+     "type": "Vendor advisory (primary)"
+    },
+    {
+     "n": 4,
+     "title": "Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft",
+     "pub": "The Hacker News (Swati Khandelwal)",
+     "date": "18 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html",
+     "type": "News report"
+    },
+    {
+     "n": 5,
+     "title": "ZDI-26-1275: (Pwn2Own) LiteLLM GOOGLE_EXTERNAL_ACCOUNT_ALLOW_EXECUTABLES Security Feature Bypass Vulnerability",
+     "pub": "Zero Day Initiative",
+     "date": "17 Dec 2026",
+     "url": "http://www.zerodayinitiative.com/advisories/ZDI-26-1275/",
+     "type": "Vulnerability research advisory"
+    },
+    {
+     "n": 6,
+     "title": "LiteLLM Vulnerability Chain Lets Low-Privilege Users Take Over AI Gateway Servers",
+     "pub": "The Hacker News (Swati Khandelwal)",
+     "date": "15 Jun 2026",
+     "url": "https://thehackernews.com/2026/06/litellm-vulnerability-chain-lets-low.html",
+     "type": "News report (background)"
+    },
+    {
+     "n": 7,
+     "title": "LiteLLM flaws allow full admin control and API-key theft",
+     "pub": "ITPro (Emma Woollacott)",
+     "date": "15 Oct 2026",
+     "url": "https://www.itpro.com/security/cyber-attacks/litellm-flaws-allow-full-admin-control-and-api-key-theft",
+     "type": "News report (background)"
+    },
+    {
+     "n": 8,
+     "title": "CISA Known Exploited Vulnerabilities catalogue entries for BerriAI LiteLLM (CVE-2026-42208, CVE-2026-42271, CVE-2026-59822, CVE-2026-40217), read from Argos's local copy of the catalogue (released 2026-12-17 20:04 UTC)",
+     "pub": "CISA",
+     "date": "17 Dec 2026 (catalogue release)",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+     "type": "Government catalogue"
+    }
+   ],
+   "related": {
+    "q": "LiteLLM"
+   }
+  },
+  {
+   "id": "nodejs-26-15-1-json-parse-memory-corruption-143945-2026-12",
+   "title": "Node.js 26.15.1 fixes CVE-2026-143945: a caught JSON.parse error leaves memory corrupted, with a crash for any exposed 26.x server and a reproduced but narrow code-execution path; Node.js 22 and 24 are not affected",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Vulnerabilities",
+   "started": "2026-12-17",
+   "updated": "2026-12-18",
+   "takeaways": [
+    "On 17 December 2026 the Node.js project published a notice that 26.15.1 fixes a critical memory-corruption flaw, CVE-2026-143945, in JSON.parse(). Node.js 26.x up to 26.15.0 and 27 alpha builds up to 27.0.0-alpha.0.3.0 are affected; Node.js 22 and 24 are not. [1][5]",
+    "When certain deeply nested, malformed JSON is rejected, the parser throws the normal SyntaxError but the process keeps running with corrupted memory, and catching the error does not help. The result is a crash, and in one reproduced exploit, code execution. [1]",
+    "The code-execution exploit needs an endpoint that returns the parsed JSON, the exact Node.js binary it targets and a direct connection with no HTTP reverse proxy; the project says nginx in front stopped it, but other applications behind nginx can still be crashed. [1]",
+    "There is no workaround, and no opened source reports attacks or a public exploit. The 26.15.1 release page lists the fix only as a V8 cherry-pick with no security label, so teams that triage by changelog could miss it. [1][2][5]",
+    "Argos view: High, Developing. Vendor severity is Critical, but the version range is narrow and the code-execution conditions are strict. The rating rises if a public exploit or exploitation appears. [1][5]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping: an unauthenticated request carrying crafted JSON to an exposed Node.js 26 service. [1][5]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1499",
+     "label": "Endpoint Denial of Service",
+     "note": "Argos mapping: the confirmed impact in every affected deployment is a process crash. [1][5]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1203",
+     "label": "Exploitation for Client Execution",
+     "note": "Argos mapping, low confidence: the reproduced exploit turns the memory corruption into code execution on a server, which fits server-side exploitation only loosely. [1]"
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-10-01",
+     "t": "V8 team commits the upstream fix",
+     "x": "The Hacker News says the V8 team committed the fix on 1 October. Single-source. [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2026-11-06",
+     "t": "Public bug report #67287 opened",
+     "x": "A user reported that after a caught JSON.parse failure on input nested about 10,000 levels deep, a later split returned a non-array and the process aborted with a FATAL 'Not a native context' error on v26. The copy Argos read, retrieved on 11 November, showed it open with no replies. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
+     "d": "2026-12-09",
+     "t": "Node.js 26.15.0 and a security release for 17 flaws",
+     "x": "The scheduled security release fixed 17 issues, the highest rated High; 26.15.0 is the version the new flaw affects and the one the exploit was reproduced against. [1][6]",
+     "s": [
+      1,
+      6
+     ]
+    },
+    {
+     "d": "2026-12-16",
+     "t": "Backport pull request opened",
+     "x": "PR #68338 cherry-picked V8 commit c00d450dc609, 'Encapsulate continuation stack in JsonContinuations', onto the v26.x staging branch. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Backport lands, 26.15.1 released, notice published",
+     "x": "The PR was closed as landed on 17 December, version 26.15.1 was released at 15:17 (time zone not shown) and the project posted its notice for CVE-2026-143945. [1][2][3]",
+     "s": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "The Hacker News reports the flaw",
+     "x": "The report gives a 9.8 score attributed to the OpenJS Foundation, which assigned the CVE, and says there was no public sign of attacks. [5]",
+     "s": [
+      5
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "On 17 December 2026 the Node.js project announced that version 26.15.1 fixes CVE-2026-143945, a critical memory-corruption flaw in JSON.parse(), the built-in function that turns JSON text into objects. [1] The project says a rejected, deeply nested and malformed document leaves the engine in an inconsistent state, so the process carries on with corrupted memory after the error is caught. [1] The impact is a crash for any exposed server, and code execution in one reproduced case. [1]",
+      "It matters because JSON.parse() runs on untrusted input in almost every Node.js web service, and a catch block does not contain this failure. [1][5] The scope is much narrower than the function's reach, since only Node.js 26 and 27 alpha builds are affected. [1]"
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "The flaw sits in the JSON parser of V8 14.6, the JavaScript engine bundled with Node.js 26, and not in npm packages or application code. [1][5] The upstream fix, V8 commit c00d450dc609, restructures how the parser keeps its continuation stack by moving it into a JsonContinuations helper. [3] Argos view: that description suggests the error path mishandles the parser's own bookkeeping data, which would fit the project's statement that internal state is left inconsistent; the sources do not give a more exact cause.",
+      "Node.js 22 and 24 are not affected because they ship older V8 versions without the affected code. [1] The Hacker News says the flaw is a use-after-free, meaning memory is released while still in use. [5] The Node.js notice calls it memory corruption and does not use that term. [1]",
+      "A symptom was public weeks earlier. Issue #67287, opened on 6 November, described a caught JSON.parse failure on input nested about 10,000 levels deep, after which a split on the same string returned a non-array and the process aborted. [4] The reporter said Node 20, 22 and 24 behaved correctly and used a depth check before parsing as a workaround. [4] The issue does not mention a security impact. [4]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "Affected: every Node.js 26.x release before 26.15.1, including 26.15.0, and Node.js 27 alpha builds up to and including 27.0.0-alpha.0.3.0; fixed in 26.15.1 and 27.0.0-alpha.0.4.0. [1][5] The GitHub release title labels 26.15.1 as an LTS version. [2] Node.js 22 and 24 are not affected. [1][5]",
+      "No source gives a count of exposed servers, victims, sectors or countries, or how widely Node.js 26 is deployed. Any service that parses JSON from the network on Node.js 26 can be crashed, including behind a reverse proxy. [1] The Hacker News says a framework's standard JSON body parser does not block the input. [5]"
+     ]
+    },
+    {
+     "h": "Attack chain and ATT&CK mapping",
+     "p": [
+      "No source describes an attack in the wild. The sequence below is the project's description of the reproduced exploit, with Argos's mapping added. The attacker sends crafted, deeply nested malformed JSON to a service that parses it; JSON.parse() throws SyntaxError as normal; memory is left corrupted; the process then crashes or, under the exploit's conditions, runs attacker code. [1]",
+      "The project lists the conditions for the code-execution exploit: an endpoint that returns the parsed JSON, as is or wrapped, so the attacker controls response size; the exact Node.js binary the exploit was written for, with adaptation needed for other builds; and a direct connection to Node.js with no HTTP reverse proxy, because the exploit did not work behind nginx. [1] The exploit was reproduced by the project against the official 26.15.0 binary running a minimal HTTP application. [1] The Hacker News describes it as privately reported and says the article does not say whether it is public. [5]",
+      "Argos's mapping, with low confidence because no incident exists: T1190 for the exposed service, T1499 for the confirmed crash impact and T1203 for the code-execution case. [1][5]"
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "No actor is linked to the flaw and no exploitation is reported. [1][5] The advisory credits Tyler Nighswander, working with Claude and Anthropic Research, and says the V8 team made the upstream fix. [1] The Hacker News notes that the advisory does not say which parts the researcher did and which the AI did. [5]"
+     ]
+    },
+    {
+     "h": "Timeline summary",
+     "p": [
+      "A V8 fix reportedly existed from 1 October, a public bug report described the symptom on 6 November, and the Node.js 26 backport was opened on 16 December and shipped on 17 December. [3][4][5] The Hacker News says the project published its notice after the release because the full security impact was confirmed only after 26.15.1 was prepared. [5] The notice itself says the critical rating meant it skipped the normal security release schedule. [1]"
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "No opened source publishes indicators of compromise, exploit code or detection rules. [1][5] Argos therefore lists no indicators and no vendor detection rules.",
+      "One behaviour is named in a public issue: after a caught JSON.parse failure on deeply nested input, the process aborted with a FATAL 'Not a native context' error. [4] Argos view, not validated: search service logs for that message and for unexplained process aborts or restart loops on Node.js 26 hosts, and compare them with large or deeply nested request bodies. Treat it as a lead for triage and test it against your own logging, because the exploit's crash signature may differ."
+     ]
+    },
+    {
+     "h": "Mitigation and what it does not cover",
+     "p": [
+      "The only fix is to upgrade: run node --version, move any v26.x below v26.15.1 to 26.15.1 or later, and restart every Node.js process, including long-running services and containers built on older base images. [1] The project offers no workaround. [1] The Hacker News reports that one developer avoided the bug by checking nesting depth before calling JSON.parse(), but the check covers only the known trigger and the project has not approved it. [5]",
+      "What the fix does not cover: a reverse proxy is not a mitigation, since the project says applications behind nginx can still be crashed and other exploitation routes may exist. [1] Node.js 26.15.0, which carried the 17 fixes from the 9 December security release, is itself vulnerable, so a team that patched that week is still exposed. [1][6] The release page lists the fix only as 'deps: V8: cherry-pick c00d450dc609 (pthier) #68338', has no security note, and its prose release notes failed to load when Argos opened it, so changelog-based triage would not flag it. [2]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "No source describes a victim or regulatory consequence. Argos view: the practical risk for a bank or operator is an availability one, a crash of an internet-facing Node.js 26 service from a single request, and a code-execution risk limited to unproxied services running the exact vulnerable binary. Many financial-services front ends sit behind a proxy, which helps against the exploit as described but not against the crash. [1] Teams that cannot show which services run Node.js 26 should treat that as the first gap. This is Argos's judgement, not a source claim."
+     ]
+    },
+    {
+     "h": "Conflicting accounts",
+     "p": [
+      "The sources disagree or are inconsistent in four places. First, The Hacker News says the advisory states 26.15.1 shipped on 12 December, while the notice Argos opened says it shipped on 17 December and the GitHub release page shows 17 December. [1][2][5] Second, the article dated 17 December says the project disclosed the flaw 'yesterday' and that it was not in CISA's catalogue 'as of Friday'; Argos checked its local copy of the catalogue (version 2026.12.17) and found no Node.js entry. [5] Third, The Hacker News says a maintainer closed issue #67287 pointing to the fixed releases, while the stored copy Argos read, from 11 November, shows it open, so the closure may postdate that copy. [4][5] Fourth, the notice gives no CVSS score and calls the flaw Critical, while The Hacker News gives 9.8 and attributes it to the OpenJS Foundation, which assigned the CVE. [1][5]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "Not established by any opened source: whether anyone has exploited the flaw; whether the code-execution exploit is public; how many deployments run Node.js 26; the exact V8 mechanism; why the bug was first public as an unlabelled issue and whether the 1 October upstream fix was identified as a security fix at the time; and whether other V8 versions or embedders such as Electron or Chromium-based tools are affected. [1][4][5] What would change Argos's assessment: a public exploit that works behind a proxy or on other builds, a report of exploitation, or confirmation that the flaw reaches further V8 users."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos rates this High, Developing, with moderate confidence. Reasons for High: a vendor-rated Critical flaw in a core function, reachable without authentication, with a crash that a catch block cannot stop and a reproduced code-execution path. [1] Reasons it is not Critical: only Node.js 26 and 27 alpha are affected, the exploit needs specific conditions, and no attack is reported. [1][5]",
+      "Outlook, 7 to 30 days (Argos judgement): the public pull request, V8 commit and issue give researchers enough to build a reproducer, so a public proof of concept is plausible within weeks, and crash attempts against exposed services are easier than code execution. The project's own note that other routes may exist argues against assuming a proxy protects you. [1][3][4] The October Brotli flaw offers a comparison: its public proof of concept reached code execution only on a deliberately weakened test build. [7] Patch Node.js 26 now and restart, and re-rate this story if a public exploit appears."
+     ]
+    }
+   ],
+   "table": {
+    "title": "Node.js releases around CVE-2026-143945",
+    "head": [
+     "Release or event",
+     "Date",
+     "Relevance",
+     "Source"
+    ],
+    "rows": [
+     [
+      "Node.js 26.15.0 with 17 security fixes",
+      "9 Dec 2026",
+      "Highest rating High; this version is affected by the JSON.parse flaw",
+      "[1][6]"
+     ],
+     [
+      "PR #68338 opened (V8 backport)",
+      "16 Dec 2026",
+      "Cherry-pick of V8 commit c00d450dc609 onto v26.x",
+      "[3]"
+     ],
+     [
+      "Node.js 26.15.1 released",
+      "17 Dec 2026",
+      "Fixed version; release page lists the fix without a security label",
+      "[2]"
+     ],
+     [
+      "Node.js 27.0.0-alpha.0.4.0",
+      "Not stated in the notice",
+      "Fixed alpha build; alpha builds up to 27.0.0-alpha.0.3.0 are affected",
+      "[1]"
+     ],
+     [
+      "Node.js 22.x and 24.x",
+      "n/a",
+      "Not affected",
+      "[1][5]"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Find every service, container image, CI runner and developer tool that runs Node.js 26 or a 27 alpha build, including base images, and record the exact version.",
+     "owner": "Platform engineering lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Unknown exposure to a critical runtime flaw",
+     "metric": "Inventory lists each Node.js 26 or 27 alpha instance and version",
+     "src": [
+      1,
+      5
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Upgrade Node.js 26 to 26.15.1 or later (27 alpha to 27.0.0-alpha.0.4.0) and restart every process, rebuilding containers that carry older base images.",
+     "owner": "Platform engineering lead",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Remote crash or code execution through JSON.parse",
+     "metric": "No instance reports a version below 26.15.1 after restart",
+     "src": [
+      1
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Do not treat a reverse proxy or a pre-parse depth check as the fix; keep them only as a temporary layer until the upgrade is done.",
+     "owner": "Application security lead",
+     "when": "within 7 days",
+     "invest": "low",
+     "risk": "False confidence from partial mitigations",
+     "metric": "Upgrade tracked to completion regardless of proxy",
+     "src": [
+      1,
+      5
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Search service logs on Node.js 26 hosts for FATAL aborts, including the 'Not a native context' message, and for restart loops since early December; treat as a lead and validate.",
+     "owner": "SOC lead",
+     "when": "within 7 days",
+     "invest": "low",
+     "risk": "Past crash attempts or tests that went unnoticed",
+     "metric": "Log review recorded with any hits explained",
+     "src": [
+      4
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Add a check that flags V8 cherry-picks and dependency bumps in runtime release notes for security review, since this fix carried no security label.",
+     "owner": "Vulnerability management lead",
+     "when": "within 30 days",
+     "invest": "low",
+     "risk": "Unlabelled security fixes missed by changelog triage",
+     "metric": "Triage rule in place and tested",
+     "src": [
+      2
+     ]
+    }
+   ],
+   "detections": [
+    {
+     "lang": "text",
+     "title": "Node.js 26 abort after JSON.parse failure on nested input (from a public issue; needs validation)",
+     "code": "Application or process logs on Node.js 26.x below 26.15.1: FATAL error containing 'Not a native context', or unexplained process aborts and restarts shortly after requests with very deeply nested JSON bodies (the public report used about 10,000 nested arrays). Review for crash loops from the same client address. The exploit's own crash signature has not been published.",
+     "src": [
+      4
+     ]
+    }
+   ],
+   "assets": "Internet-facing and internal services, APIs, containers and tools that run Node.js 26 or 27 alpha, their base images, reverse proxies in front of them and the service logs that record process aborts.",
+   "gaps": [
+    "No opened source reports exploitation, a public exploit or indicators, so Argos lists no indicators. [1][5]",
+    "The notice gives no CVSS score; the 9.8 figure comes from The Hacker News alone and was not confirmed on a CVE record or NVD page. [1][5]",
+    "The GitHub release notes for 26.15.1 failed to render when opened; only the commit list was read. [2]",
+    "The copy of issue #67287 was retrieved on 11 November and may predate later activity, so its current status is not confirmed. [4]",
+    "The 1 October date for the upstream V8 fix comes from The Hacker News alone; the V8 commit page itself was not opened. [3][5]",
+    "Argos checked its local copy of the CISA catalogue (version 2026.12.17) and found no Node.js entry; that copy was not re-checked against the CISA web page."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Node.js 26.15.1 fixes a critical memory-corruption vulnerability in JSON.parse()",
+     "pub": "Node.js project",
+     "date": "17 Dec 2026",
+     "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+     "type": "Vendor advisory (primary)"
+    },
+    {
+     "n": 2,
+     "title": "Node.js v26.15.1 release (GitHub)",
+     "pub": "Node.js project on GitHub",
+     "date": "17 Dec 2026",
+     "url": "https://github.com/nodejs/node/releases/tag/v26.15.1",
+     "type": "Vendor release page (primary)"
+    },
+    {
+     "n": 3,
+     "title": "[v26.x backport] deps: V8: cherry-pick c00d450dc609 (PR #68338)",
+     "pub": "Node.js project on GitHub",
+     "date": "16 to 17 Dec 2026",
+     "url": "https://github.com/nodejs/node/pull/68338",
+     "type": "Code change record (primary)"
+    },
+    {
+     "n": 4,
+     "title": "JSON.parse failure on deeply nested input corrupts the string; later split() returns non-array, then FATAL 'Not a native context' (v26) (issue #67287)",
+     "pub": "Node.js project on GitHub (reporter: sam-cingulum)",
+     "date": "6 Nov 2026 (copy retrieved 11 Nov 2026)",
+     "url": "https://github.com/nodejs/node/issues/67287",
+     "type": "Public bug report"
+    },
+    {
+     "n": 5,
+     "title": "Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution",
+     "pub": "The Hacker News (Swati Khandelwal)",
+     "date": "17 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html",
+     "type": "News report"
+    },
+    {
+     "n": 6,
+     "title": "December 2026 Security Releases",
+     "pub": "Node.js project",
+     "date": "9 Dec 2026",
+     "url": "https://nodejs.org/blog/vulnerability/december-2026-security-releases",
+     "type": "Vendor advisory (primary)"
+    },
+    {
+     "n": 7,
+     "title": "Node.js Brotli decoder bug could allow remote code execution",
+     "pub": "The Hacker News (Swati Khandelwal)",
+     "date": "22 Oct 2026",
+     "url": "https://thehackernews.com/2026/10/nodejs-brotli-decoder-bug-could-allow.html",
+     "type": "News report (background)"
+    }
+   ],
+   "related": {
+    "q": "Node.js"
+   }
+  },
+  {
+   "id": "keycloak-26-8-3-brokering-takeover-127227-2026-12",
+   "title": "Keycloak 26.8.3: a critical identity-brokering flaw (CVE-2026-127227) lets a brokered login become any local user, realm admins included, and two more login bypasses ship in the same release; no exploitation is reported",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Identity and cloud",
+   "started": "2026-12-15",
+   "updated": "2026-12-18",
+   "takeaways": [
+    "Keycloak 26.8.3 was released on 15 December 2026 with security fixes for 23 Keycloak-specific flaws by Argos's count of the release notes, and Red Hat published matching records and a Critical advisory for its Keycloak build 26.4.19 the same day. [1][3]",
+    "The worst, CVE-2026-127227, scores 9.6 (CVSS 3.1). A remote attacker who holds any valid brokered account can change which user the login session belongs to and sign in as another local user, including a realm administrator, without that user's password or multi-factor authentication. [2][6]",
+    "Two further login bypasses were fixed alongside it: CVE-2026-133222 (7.4, link-only identity providers through the legacy token exchange) and CVE-2026-114461 (8.1, the passwordless WebAuthn authenticator). [4][5][6]",
+    "Red Hat says no workaround exists for the first two, so upgrading is the fix, and a single analyst source adds that upgrading does not end sessions created before the fix. No opened source reports exploitation, and one aggregator gives an EPSS estimate of 1.32%, which is a probability, not evidence of attacks. [2][4][6][7]",
+    "Argos view: High, Developing. The scores are critical and the target is an identity server, but the flaw needs a brokered account and a realm that trusts external providers, and nothing shows it being used. The rating moves up if a public exploit or exploitation report appears. [2][6]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping: the attacker abuses the login endpoints of an internet-facing Keycloak server. [2][6]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1078",
+     "label": "Valid Accounts",
+     "note": "Argos mapping, low confidence: the attacker starts with a valid brokered account and ends with a session as a different local user. [2][6]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1550",
+     "label": "Use Alternate Authentication Material",
+     "note": "Argos mapping, low confidence: CVE-2026-133222 turns an external identity-provider token into access tokens for a linked account. [4][6]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1556",
+     "label": "Modify Authentication Process",
+     "note": "Argos mapping, low confidence: the flaws let a login skip steps that policy requires, including multi-factor authentication. [2][4][5]"
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-08-05",
+     "t": "Keycloak 26.7.1 fixes twelve CVEs",
+     "x": "An earlier release already carried a SAML identity-provider-initiated broker login bypass and a role forgery through a default dynamic client registration policy. [8]",
+     "s": [
+      8
+     ]
+    },
+    {
+     "d": "2026-08-19",
+     "t": "Keycloak 26.7.2 fixes a critical password-reset flaw",
+     "x": "CVE-2026-18963, scored 9.1 by Red Hat, let an unauthenticated attacker skip the emailed reset token; The Hacker News reported no evidence of exploitation on 24 August. [8]",
+     "s": [
+      8
+     ]
+    },
+    {
+     "d": "2026-10-21",
+     "t": "CVE-2026-114461 reported to Red Hat",
+     "x": "The WebAuthn passwordless authenticator flaw was reported by Joohyuk Ham. Single-source date. [5][6]",
+     "s": [
+      5,
+      6
+     ]
+    },
+    {
+     "d": "2026-11-12",
+     "t": "CVE-2026-127227 reported to Red Hat",
+     "x": "Reported by Eldar Zeynalli of GMO Flatt Security and Gokulnath Rajendran. Single-source date. [2][6]",
+     "s": [
+      2,
+      6
+     ]
+    },
+    {
+     "d": "2026-11-19",
+     "t": "CVE-2026-133222 reported to Red Hat",
+     "x": "Reported by Jay Vadayath. Single-source date. [4][6]",
+     "s": [
+      4,
+      6
+     ]
+    },
+    {
+     "d": "2026-12-15",
+     "t": "Keycloak 26.8.3 released",
+     "x": "The release notes list the three login flaws among their security fixes. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-15",
+     "t": "Red Hat advisory RHSA-2026:115617",
+     "x": "Red Hat rated the Keycloak 26.4.19 update Critical and listed ten security issues. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-12-15",
+     "t": "Red Hat CVE records go public",
+     "x": "Security Boulevard says the records for the three flaws were published on 15 December; the Red Hat page for CVE-2026-127227 shows no public date. [2][6]",
+     "s": [
+      2,
+      6
+     ]
+    },
+    {
+     "d": "2026-12-16",
+     "t": "Aggregator shows no confirmed exploitation",
+     "x": "SecurityOnline's page for CVE-2026-127227 lists no confirmed exploitation and a 30-day EPSS score of 1.32%; its search excerpt shows data last checked on 16 December. [7]",
+     "s": [
+      7
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "On 15 December 2026 the Keycloak project released version 26.8.3, and the notes list security fixes for flaws in login, token and registration handling. [1] Red Hat, which builds a supported Keycloak product, issued a Critical advisory for its Keycloak 26.4.19 build that day covering ten of the same issues. [3] Three of them let an attacker obtain a session or tokens for an account that is not theirs. [2][4][5]",
+      "It matters because Red Hat describes its Keycloak build as an authentication and single sign-on server, the component that other applications rely on to decide who may log in. [3] A takeover of an account in that server, above all a realm administrator, is a takeover of the trust other applications place in it. [2][6] Argos view: this is a privileged-access event for any bank or operator that fronts customer or staff logins with Keycloak, even though nothing shows it being used yet."
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "CVE-2026-127227 sits in identity brokering, the feature that lets people sign in to Keycloak through an outside provider such as a corporate identity provider or a social login. [6] Red Hat says that when a broker login finishes, Keycloak records the flow as finished in the authentication session without recording which user finished it. [2] An attacker with a valid brokered account can therefore change the active user in the session and log in as any local user, including a realm administrator, with no password or multi-factor authentication needed. [2][7] The weakness is classed CWE-841, improper enforcement of behavioural workflow. [2][7] The release notes summarise it as the post-broker login flag not being bound to its user. [1]",
+      "CVE-2026-133222 concerns link-only identity providers, which are meant to be used only to link an existing account and not to start a login. [4][6] Keycloak did not enforce that restriction during token exchange and authorisation requests, so a client holding a valid external token could obtain access tokens for the linked account and skip login steps, including multi-factor authentication. [4][6] Security Boulevard says exposure depends on the deprecated legacy external-to-internal token exchange being enabled, which is not the default. [6] Red Hat adds that the provider must be link-only, an OIDC or OAuth2 one, and the attacker must hold a valid upstream token for a previously linked account. [4]",
+      "CVE-2026-114461 is in the WebAuthn passwordless authenticator, where Red Hat says the server does not check whether a user identity is already set before it accepts a new username, so an attacker can swap their identity for the victim's and take the account without the victim's credentials. [5] Security Boulevard stresses that the passkey cryptography is not the flaw. [6]",
+      "Red Hat's own wording differs on the last one. Its statement calls it Critical because it allows a zero-click account takeover by a low-privileged attacker, while the score it publishes is 8.1, which falls in the High band of CVSS. [5] The three flaws have different preconditions, so a realm may be exposed to one and not the others. [2][4][5][6]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "The release notes list 23 Keycloak-specific security fixes by Argos's count, besides dependency updates; Security Boulevard puts the total at 37 fixes, 14 of them dependency updates. [1][6] Red Hat lists ten in its 26.4.19 advisory. [3]",
+      "Affected versions are only partly stated: Security Boulevard names 26.8.2 as affected by CVE-2026-127227 and says other upstream ranges are not given. [6] It also lists Red Hat build of Keycloak 26.4 (fixed in 26.4.19) and Red Hat Single Sign-On 7.6 on RHEL 7, 8 and 9 as affected. [6] SecurityOnline lists patched Red Hat builds for the 26.4 and 26.6 lines and for RH-SSO 7.6 (18.0.22-1). [7] Red Hat's own CVE page lists no affected package states or fixed releases. [2] For CVE-2026-133222, Red Hat Single Sign-On 7 is shown as unknown. [6]",
+      "No source gives a count of exposed servers, victims, sectors or countries. Whether a realm is exposed depends on its settings: external identity brokering for 127227, a link-only provider with legacy token exchange for 133222, and passwordless WebAuthn for 114461. [2][4][5][6] Security Boulevard adds that self-registration on some realms lets anyone create the brokered account that the first flaw needs. [6]"
+     ]
+    },
+    {
+     "h": "Attack chain and ATT&CK mapping",
+     "p": [
+      "No source describes an attack in the wild, so this chain is Argos's reconstruction from the vendor descriptions and is not observed behaviour. For CVE-2026-127227: the attacker obtains a valid brokered account, either their own at an accepted external provider or one created through self-registration; they start a login and complete the broker step; they change the user in the authentication session to a chosen local username; and the server finishes the login as that user. [2][6] Red Hat says the attacker needs the target's username. [2]",
+      "Argos's mapping, with low confidence because no incident is described: T1190 for the use of the exposed login endpoints, T1078 for the valid starting account, T1550 for the token exchange variant and T1556 for the skipped authentication steps. [2][4][5][6] What an attacker would do as a realm administrator is not described in any source."
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "No opened source names an actor, a campaign or a motive, and none reports exploitation. [6][7] The reporters are credited as researchers: Eldar Zeynalli of GMO Flatt Security and Gokulnath Rajendran for CVE-2026-127227, Jay Vadayath for CVE-2026-133222 and Joohyuk Ham for CVE-2026-114461. [2][4][5]"
+     ]
+    },
+    {
+     "h": "Timeline summary",
+     "p": [
+      "Keycloak has shipped a run of authentication fixes this year, including twelve CVEs on 5 August and a critical password-reset flaw fixed on 19 August. [8] The three December flaws were reported to Red Hat between 21 October and 19 November, according to one source, and went public on 15 December with the release. [1][6]"
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "No opened source publishes indicators of compromise, detection rules or exploit code, and none says exploitation has been seen. [1][2][3][6][7] Argos therefore lists no indicators and no detection rules.",
+      "Security Boulevard recommends reviewing admin sessions and admin logins since November, and checking that link-only providers cannot start logins and that account linking requires a prior authentication. [6] That is a single analyst's advice. Argos view, not validated: compare admin-console logins and administrative events against the usual administrator accounts and source addresses, and look for sessions in which a brokered login is followed by activity under a different local user. Test this against your own audit-event schema before relying on it."
+     ]
+    },
+    {
+     "h": "Mitigation and what it does not cover",
+     "p": [
+      "The fix is to upgrade: upstream deployments to Keycloak 26.8.3, Red Hat build of Keycloak to 26.4.19, and Red Hat Single Sign-On 7.6 to the fixed packages. [1][3][6] Red Hat says no mitigation is available for CVE-2026-127227 or CVE-2026-133222, or that the options do not meet its criteria for ease of use and stability. [2][4] Its advisory tells customers to back up the installation, configuration and database before updating. [3]",
+      "What the upgrade does not cover, according to one source: it does not end sessions created before the fix, so Security Boulevard says to revoke them. [6] The same source says to disable legacy token exchange if unused and to keep realm administrators in a realm with no external or self-service providers. [6] Argos could not confirm these steps in a vendor page. The Red Hat advisory page names 26.4.19 but its fixes section is empty, so package versions come from the aggregator listing and need checking against the customer portal. [3][7]",
+      "The August flaw had a workaround, which was to switch off the forgot-password flow until upgrading, but no such stopgap is stated for these flaws. [2][4][8]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "No source discusses regulatory consequences or any victim. Argos view: where Keycloak fronts customer logins at a bank, insurer or payments firm, or staff access to operational systems, a realm-administrator takeover would be a privileged-access incident for any control framework that requires administrator activity to be logged and reviewed. Organisations should therefore be able to show when they upgraded and what they reviewed afterwards. This is Argos's judgement, not something a source states.",
+      "Argos view: the cost of the upgrade is small next to the cost of an unexplained administrator login. The costly part is the review of administrative activity since the flaws were introduced, because no source says since when they were present."
+     ]
+    },
+    {
+     "h": "Conflicting accounts",
+     "p": [
+      "Sources differ in several places. Red Hat's page for CVE-2026-114461 states a Critical rating in its statement but a score of 8.1. [5] Security Boulevard opens by calling two of the flaws identity-brokering bugs, then lists three, one of which is in the WebAuthn authenticator. [6] Red Hat's CVE page for CVE-2026-127227 shows no public date and no fixed releases, while Security Boulevard says the records went public on 15 December and SecurityOnline lists patched builds. [2][6][7] Upstream affected ranges are given by one source only. [6]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "Not established by any opened source: whether any of the three flaws has been exploited; since which version each flaw has existed; the full upstream affected ranges; whether a GitHub security advisory or technical write-up from the reporters will follow; and the CVSS vectors for two of the three, which Security Boulevard did not give. [1][6] Security Boulevard says Keycloak's repository had no advisory for these CVEs on 15 December. [6] What would change Argos's assessment: a public proof of concept, a report of exploitation, or a vendor statement that the flaw reaches default configurations."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos rates this High, Developing, with moderate confidence. The reasons for High: a 9.6 score on an identity server, a low-privilege starting point, no password or MFA needed, and no workaround. [2] The reasons it is not Critical: the flaw needs a brokered account and a realm that accepts external providers, and no source reports exploitation. [2][6][7]",
+      "Outlook, 7 to 30 days (Argos judgement): public analysis from the reporters is likely, because the release notes name the flaws and the fix is in a public project, and a proof of concept could follow. The 1.32% EPSS estimate is a probability and not evidence of exploitation; it can move quickly after a public exploit appears. [7] Teams should treat the upgrade and the session review as due now, and watch Keycloak's repository and Red Hat's records for corrections to the affected-version lists. [3][6]"
+     ]
+    }
+   ],
+   "table": {
+    "title": "The three login flaws fixed in Keycloak 26.8.3 and Red Hat's ratings",
+    "head": [
+     "CVE",
+     "Where",
+     "Red Hat CVSS 3.1",
+     "Condition that must hold",
+     "Source"
+    ],
+    "rows": [
+     [
+      "CVE-2026-127227",
+      "Identity brokering, post-broker login",
+      "9.6 (Critical)",
+      "Valid brokered account; target username known",
+      "[2][7]"
+     ],
+     [
+      "CVE-2026-133222",
+      "Link-only identity providers, legacy token exchange",
+      "7.4 (Important)",
+      "Legacy token exchange on; link-only OIDC or OAuth2 provider; valid upstream token",
+      "[4][6]"
+     ],
+     [
+      "CVE-2026-114461",
+      "WebAuthn passwordless authenticator",
+      "8.1 (statement says Critical)",
+      "Passwordless WebAuthn path in use; low-privileged attacker",
+      "[5][6]"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Find every Keycloak and Red Hat Single Sign-On server, including test and disaster-recovery copies, and record version and whether realms use external identity brokering, self-registration, link-only providers, legacy token exchange or passwordless WebAuthn.",
+     "owner": "Identity and access management lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Unknown exposure of the login server",
+     "metric": "Inventory lists each server, version and the three settings",
+     "src": [
+      1,
+      2,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Upgrade to Keycloak 26.8.3, Red Hat build of Keycloak 26.4.19, or the fixed RH-SSO 7.6 packages after taking the backup Red Hat advises, and confirm the version afterwards.",
+     "owner": "Platform owner",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Account takeover through the three flaws",
+     "metric": "All servers report a fixed version",
+     "src": [
+      1,
+      3,
+      6
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Review administrator logins, administrative events and new or changed admin roles since early November, and revoke sessions created before the upgrade.",
+     "owner": "SOC lead",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Existing takeover that the upgrade does not undo",
+     "metric": "Review recorded; pre-fix sessions revoked",
+     "src": [
+      6
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Disable the legacy external-to-internal token exchange if nothing uses it, and test that link-only providers cannot start a login.",
+     "owner": "Identity and access management lead",
+     "when": "within 7 days",
+     "invest": "low",
+     "risk": "CVE-2026-133222 style bypass of login policy",
+     "metric": "Token exchange off or justified; test fails as intended",
+     "src": [
+      4,
+      6
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Keep realm administrators in a realm with no external or self-service identity providers.",
+     "owner": "Identity and access management lead",
+     "when": "within 14 days",
+     "invest": "medium",
+     "risk": "Low-privilege brokered account reaching an administrator",
+     "metric": "Admin realm has no brokering or self-registration",
+     "src": [
+      6
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Watch Keycloak's repository and Red Hat's CVE records for corrected version ranges, a GitHub advisory or reporter write-ups.",
+     "owner": "Vulnerability management lead",
+     "when": "weekly",
+     "invest": "low",
+     "risk": "Stale affected-version information",
+     "metric": "Version table updated when sources change",
+     "src": [
+      1,
+      2,
+      3,
+      6
+     ]
+    }
+   ],
+   "assets": "Keycloak and Red Hat Single Sign-On servers that front customer or staff logins, their realm settings (identity brokering, self-registration, token exchange, WebAuthn), administrator accounts, and the applications that trust those realms.",
+   "gaps": [
+    "No opened source reports exploitation, a proof of concept or indicators, so Argos lists no indicators or detection rules. [2][6][7]",
+    "Full upstream affected-version ranges are not stated; Security Boulevard names 26.8.2 only for CVE-2026-127227. [6]",
+    "Red Hat's CVE pages for 127227, 133222 and 114461 list no fixed releases, and the RHSA page has an empty fixes section, so patched package versions come from the SecurityOnline listing and need checking on the Red Hat portal. [2][3][4][5][7]",
+    "The NVD entry could not be read (the page returned no content when opened), so NVD's own scoring is not used. Scores are Red Hat's.",
+    "Reporting dates (21 October, 12 and 19 November) come from Security Boulevard alone. [6]",
+    "A CERT-EU advisory on a critical Keycloak flaw appeared in a feed listing on 17 December but could not be found and opened, so it is not used."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Keycloak 26.8.3 released (release notes)",
+     "pub": "Keycloak project",
+     "date": "15 Dec 2026",
+     "url": "https://www.keycloak.org/2026/12/keycloak-2683-released",
+     "type": "Vendor release notes (primary)"
+    },
+    {
+     "n": 2,
+     "title": "CVE-2026-127227 (Red Hat CVE record: account takeover through the post-broker login state)",
+     "pub": "Red Hat",
+     "date": "15 Dec 2026 (no public date shown on the page)",
+     "url": "https://access.redhat.com/security/cve/CVE-2026-127227",
+     "type": "Vendor CVE record (primary, CNA)"
+    },
+    {
+     "n": 3,
+     "title": "RHSA-2026:115617: Critical: Red Hat build of Keycloak 26.4.19 Security Update",
+     "pub": "Red Hat",
+     "date": "15 Dec 2026",
+     "url": "https://access.redhat.com/errata/RHSA-2026:115617",
+     "type": "Vendor advisory (primary)"
+    },
+    {
+     "n": 4,
+     "title": "CVE-2026-133222 (Red Hat CVE record: link-only identity provider bypass through token exchange)",
+     "pub": "Red Hat",
+     "date": "Dec 2026 (no date shown)",
+     "url": "https://access.redhat.com/security/cve/CVE-2026-133222",
+     "type": "Vendor CVE record (primary, CNA)"
+    },
+    {
+     "n": 5,
+     "title": "CVE-2026-114461 (Red Hat CVE record: WebAuthn passwordless authenticator bypass)",
+     "pub": "Red Hat",
+     "date": "Dec 2026 (no date shown)",
+     "url": "https://access.redhat.com/security/cve/CVE-2026-114461",
+     "type": "Vendor CVE record (primary, CNA)"
+    },
+    {
+     "n": 6,
+     "title": "Keycloak Flaws Let a Brokered Login Become a Realm Admin",
+     "pub": "Security Boulevard (Deepak Gupta)",
+     "date": "15 Dec 2026",
+     "url": "https://securityboulevard.com/2026/12/keycloak-flaws-let-a-brokered-login-become-a-realm-admin/",
+     "type": "Analyst article"
+    },
+    {
+     "n": 7,
+     "title": "CVE-2026-127227: New Red Hat build of Keycloak Auth Bypass",
+     "pub": "SecurityOnline (CVE Watchtower)",
+     "date": "Dec 2026 (data checked 16 Dec per its excerpt)",
+     "url": "https://securityonline.info/cve-watchtower/cve-2026-127227/",
+     "type": "Vulnerability aggregator"
+    },
+    {
+     "n": 8,
+     "title": "Critical Keycloak password reset flaw",
+     "pub": "The Hacker News",
+     "date": "24 Aug 2026",
+     "url": "https://thehackernews.com/2026/08/critical-keycloak-password-reset-flaw.html",
+     "type": "News report (background)"
+    }
+   ],
+   "related": {
+    "q": "Keycloak"
+   }
+  },
+  {
    "id": "hmrc-weblogic-cve-2017-10271-8-5m-contact-records-2026-12",
    "title": "HMRC: an Oracle WebLogic flaw from 2017 was left unpatched after a 2023 warning, and attackers took 8.5 million customer contact records; the regulator's reprimand became public on 18 December and HMRC will not write to those affected",
    "status": "Developing",
@@ -61516,7 +62677,7 @@
    "severity": "High",
    "topic": "Banking fraud",
    "started": "2026-08",
-   "updated": "2026-12-15",
+   "updated": "2026-12-18",
    "takeaways": [
     "Cleafy reported on 10 December a fraud kit, WalletLink, built around a malicious Chrome extension that can change the beneficiary and sometimes the amount of a bank transfer while showing the victim what they typed. [1][2]",
     "Modules are hand-built for 14 banking applications; Cleafy places them in Italy and Germany and does not name the banks. [1][2]",
@@ -61599,6 +62760,22 @@
      "x": "Argos rechecked the open gaps in this story against newly opened sources. [6]",
      "s": [
       6
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "The Hacker News coverage",
+     "x": "The Hacker News summarises the campaign, repeating Cleafy's mechanism and bank count.",
+     "s": [
+      7
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Deepened by Argos",
+     "x": "Compared THN coverage with Cleafy; found no new victims, losses or attribution.",
+     "s": [
+      7
      ]
     }
    ],
@@ -61714,6 +62891,17 @@
       "Over the next 7 to 30 days Argos expects possible domain rotation after publication, so the listed domains will age quickly and behaviour-based checks matter more. This is a judgement.",
       "Questions to ask: do our customer-facing fraud rules see a changed beneficiary inside an authenticated session, can staff browsers install unapproved extensions, and does the payment approval screen show the full destination account?"
      ]
+    },
+    {
+     "h": "Update 18 December: The Hacker News coverage compared with Cleafy",
+     "p": [
+      "The Hacker News reports the extension targets Chrome and Edge on Windows and is force-installed by changing Chrome enterprise policy, matching Cleafy's mechanism. [7][1]",
+      "It repeats that D3Lab described the invoice-email route in June and that the modules cover 14 banking applications in Italy and Germany. [7]",
+      "Its description of the fraud is fake overlays that relay one-time codes to the operator, a live operator channel, and blocking of receipts and PDFs. [7]",
+      "Its advice is to look for an unfamiliar extension named Cloud followed by a random string, verify the payee through a separate channel and wipe the device. [7]",
+      "Argos view: this is a second publisher but not an independent analysis; it adds no victim, loss or actor information, so the technical claims remain largely single-source (Cleafy). [7]",
+      "The Hacker News does not mention ClickFix and gives no activity start date, so Cleafy's late August dating and its 'potential' rating of the ClickFix route stay single-source. [7][1]"
+     ]
     }
    ],
    "actions": [
@@ -61816,7 +63004,8 @@
    "gaps": [
     "Checked 15 Dec, still not public: victim numbers or losses [6].",
     "Checked 15 Dec, still not public: registry paths or the native host name [6].",
-    "Checked 15 Dec, still not public: an analysis independent of Cleafy's; Malwarebytes relays it [6]."
+    "Checked 15 Dec, still not public: an analysis independent of Cleafy's; Malwarebytes relays it [6].",
+    "Checked 18 Dec, still not public: losses, victim counts or an independent technical analysis; The Hacker News repeats Cleafy [7]."
    ],
    "sources": [
     {
@@ -61866,6 +63055,14 @@
      "date": "10 December 2026",
      "url": "https://malwarebytes.com/blog/threat-intel/2026/12/malicious-chrome-extension-secretly-redirects-your-bank-transfer-to-attackers",
      "type": "Research"
+    },
+    {
+     "n": 7,
+     "title": "Hackers use malicious Chrome extension to manipulate online banking payments",
+     "pub": "The Hacker News",
+     "date": "2026-12-11",
+     "url": "https://thehackernews.com/2026/12/hackers-use-malicious-chrome-extension.html",
+     "type": "news"
     }
    ],
    "families": [
@@ -66921,7 +68118,7 @@
    "severity": "High",
    "topic": "State-linked espionage",
    "started": "2026-10-17",
-   "updated": "2026-12-15",
+   "updated": "2026-12-18",
    "takeaways": [
     "CrowdStrike reported on 10 December that the China-nexus actor it calls VAPOR PANDA has run the open-source ARTEX agent framework against about 290 organisations in almost 60 countries and territories, likely with a single operator. Single source for the campaign. [1]",
     "Its first report on 29 October put the figure above 200 organisations in at least 14 countries and confirmed post-exploitation at nine. [5][6]",
@@ -67033,6 +68230,47 @@
      "s": [
       1
      ]
+    },
+    {
+     "d": "2026-10-16",
+     "t": "ConnectWise advisory",
+     "x": "ConnectWise publishes an advisory on the cloud backup compromise, as relayed by CSO Online (single-source).",
+     "s": [
+      8
+     ]
+    },
+    {
+     "d": "2026-10-17",
+     "t": "CrowdStrike-observed activity begins",
+     "x": "CrowdStrike dates the start of the campaign window to 17 October, lasting 11 days.",
+     "s": [
+      7
+     ]
+    },
+    {
+     "d": "2026-10-22",
+     "t": "Microsoft Storm-0940 reporting",
+     "x": "CSO Online reports Microsoft's findings on ARTEX use against 2,250-plus tenants.",
+     "s": [
+      8
+     ]
+    },
+    {
+     "d": "2026-10-29",
+     "t": "CrowdStrike primary report",
+     "x": "CrowdStrike publishes its ARTEX report with indicators and hunt markers.",
+     "s": [
+      7
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Deepened by Argos",
+     "x": "Added CrowdStrike primary-report detail and Microsoft's parallel account; no new victims found.",
+     "s": [
+      7,
+      8
+     ]
     }
    ],
    "sections": [
@@ -67129,6 +68367,44 @@
       "Unknown: how many of the 290 targets were actually compromised, what data left, and how the actor was tied to a sponsor. [1][6]",
       "Argos rates this High: broad targeting and confirmed intrusions, without a public count of compromises or a single flaw to patch. Status is Developing. Confidence: high that agent-driven intrusion is happening, since a responder, an MDR firm and two agencies describe it; medium on CrowdStrike's actor-specific figures.",
       "Outlook for 7 to 30 days, an Argos judgement: more agency advisories, more actors using forks of the framework, and more victims reporting very fast, noisy intrusions, especially over the holiday period."
+     ]
+    },
+    {
+     "h": "Update 18 December: primary-source detail from CrowdStrike's original report",
+     "p": [
+      "CrowdStrike's original report says the activity began on 17 October and ran over an 11-day window, touching more than 200 organisations. [7]",
+      "It says one controller operated against victims in at least 14 countries, using DeepSeek and an unnamed commercial large language model; in one intrusion the framework consumed about 1.4 billion input tokens. [7]",
+      "Operator instructions were written in Chinese and timestamped in China Standard Time, which CrowdStrike cites as part of its attribution reasoning. [7]",
+      "Two intrusion chains are described. At a US pharmaceutical company, an unsigned SAML assertion plus an XML external entity flaw reached the cloud instance metadata service. At a Greek government entity, the actor used a 2022 directory export, a forged administrator token and a VPN key leaked in May 2024. [7]",
+      "CrowdStrike confirms post-exploitation at 9 organisations and says at least 12 more faced password spraying; the 200-plus figure is therefore a targeting count, not a breach count. [7]",
+      "The BLOODALCHEMY backdoor was delivered through a GameHook binary renamed svchost.exe that loads graphics-hook-filter64.dll. [7]",
+      "CrowdStrike treats this activity as separate from Microsoft's Storm-0940 tracking, although both involve ARTEX. [7]"
+     ]
+    },
+    {
+     "h": "Microsoft's parallel account (Storm-0940) and how the counts differ",
+     "p": [
+      "CSO Online, relaying Microsoft Threat Intelligence, reports a China-state-aligned actor Microsoft tracks as Storm-0940, active since 2021 and using ARTEX since as early as September 2026. [8]",
+      "Microsoft's account says the actor compromised a ConnectWise cloud backup application and used the identities of ConnectWise cloud apps that already had access to sign in to Microsoft 365 without interactive user sign-ins. ConnectWise published an advisory on 16 October. [8]",
+      "Sign-in attempts reached more than 2,250 tenants at 2,900 attempts per minute, and in some cases privileged cloud access came less than three hours after first targeting a victim. The 2,250 figure counts tenants targeted, not breached; most targeting failed, but persistence was achieved at 'many organizations' with no number given. [8]",
+      "Sectors named are aerospace and defence, energy, financial services, government and semiconductor and technology. [8]",
+      "Microsoft's advice, as relayed, is to keep affected ConnectWise connections disabled until ConnectWise issues restoration instructions, not to delete enterprise applications first, to search tenants by the four affected application IDs rather than display names, to preserve Entra, Purview and SIEM records, and to review activity from at least 15 October back to 1 October where records allow. [8]",
+      "Single-source caution: this account rests on CSO Online's summary; Microsoft's own post was not opened in this review. [8]"
+     ]
+    },
+    {
+     "h": "Indicators and hunt markers from CrowdStrike",
+     "p": [
+      "Command-and-control domains listed: nginxmysql[.]com, sqlserver-sqlite[.]com and www[.]ddduuuppp[.]com; IP addresses 45.153.126[.]223, 89.46.234[.]50 and 192.121.47[.]20. Treat these as vendor-published and likely to age quickly. [7]",
+      "Hunt markers: command lines containing 'artx' or 'artex', the directory C:\\ProgramData\\artx5v\\, and administrator account comments beginning 'art18-'. [7]",
+      "File hashes are not reproduced here because the page copy read was truncated; take them from CrowdStrike's report directly (Argos note)."
+     ]
+    },
+    {
+     "h": "Conflicting accounts, 18 December review",
+     "p": [
+      "Count definitions differ: CrowdStrike gives 200-plus organisations targeted with 9 confirmed post-exploitation, while Microsoft's figure is 2,250-plus tenants targeted. These measure different actors and different things and should not be added together. [7][8]",
+      "CrowdStrike separates its VAPOR PANDA tracking from Microsoft's Storm-0940, so the two vendors have not publicly said they describe the same operators. [7][8]"
      ]
     }
    ],
@@ -67256,6 +68532,60 @@
      "date": "Nov 2026",
      "url": "https://theincidentboard.com/incidents/vapor-panda-artex/",
      "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "VAPOR PANDA uses ARTEX to scale global campaign",
+     "pub": "CrowdStrike",
+     "date": "2026-10-29",
+     "url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/",
+     "type": "primary"
+    },
+    {
+     "n": 8,
+     "title": "China-linked hackers used agentic AI in attack on 2,250 Microsoft 365 tenants",
+     "pub": "CSO Online",
+     "date": "2026-10-22",
+     "url": "https://www.csoonline.com/article/4239028/china-linked-hackers-used-agentic-ai-in-attack-on-2250-microsoft-365-tenants.html",
+     "type": "news"
+    }
+   ],
+   "iocs": [
+    {
+     "type": "domain",
+     "value": "nginxmysql[.]com",
+     "confidence": "vendor-published",
+     "source": "CrowdStrike, 29 Oct 2026"
+    },
+    {
+     "type": "domain",
+     "value": "sqlserver-sqlite[.]com",
+     "confidence": "vendor-published",
+     "source": "CrowdStrike, 29 Oct 2026"
+    },
+    {
+     "type": "domain",
+     "value": "www[.]ddduuuppp[.]com",
+     "confidence": "vendor-published",
+     "source": "CrowdStrike, 29 Oct 2026"
+    },
+    {
+     "type": "ip",
+     "value": "45.153.126[.]223",
+     "confidence": "vendor-published",
+     "source": "CrowdStrike, 29 Oct 2026"
+    },
+    {
+     "type": "ip",
+     "value": "89.46.234[.]50",
+     "confidence": "vendor-published",
+     "source": "CrowdStrike, 29 Oct 2026"
+    },
+    {
+     "type": "ip",
+     "value": "192.121.47[.]20",
+     "confidence": "vendor-published",
+     "source": "CrowdStrike, 29 Oct 2026"
     }
    ]
   },
