@@ -141,6 +141,31 @@
         if (selfNamed) { reg.same[ka] = kr; reg.g[kr] = g; lab(kr, g.n, true); } else reg.amb[c] = 1;   // same name, no documented tie: keep apart
       }
     });
+    /* One name, one object. The same name held under two types (a vendor and its tool, an actor and a leak-site brand of the same name)
+       becomes one node: vendor first, then tool, actor, leak-site brand. A vendor whose name is the first words of a longer vendor name
+       ("Meta" and "Meta Platforms") joins the longer one. */
+    (function () {
+      var PREC = { vd: 0, mw: 1, ac: 2, rg: 3 };
+      function root(k) { var n = 0; while (reg.same[k] && n++ < 8) k = reg.same[k]; return k; }
+      function toks(x) { return String(x).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean); }
+      var vds = Object.keys(reg.label).filter(function (k) { return k.indexOf("vd:") === 0; });
+      vds.forEach(function (a) {
+        var ta = toks(reg.label[a]); if (!ta.length || ta.join("").length < 4) return;
+        vds.forEach(function (b) { if (a === b || reg.same[a]) return; var tb = toks(reg.label[b]); if (tb.length > ta.length && ta.every(function (x, i) { return tb[i] === x; })) reg.same[a] = b; });
+      });
+      var all = {}; Object.keys(reg.label).forEach(function (k) { all[k] = 1; }); Object.keys(reg.same).forEach(function (k) { all[k] = 1; });
+      var groups = {};
+      Object.keys(all).forEach(function (k) { var t = k.split(":")[0]; if (!(t in PREC)) return; var r = root(k), c = r.slice(r.indexOf(":") + 1); (groups[c] = groups[c] || {})[r] = 1; });
+      Object.keys(groups).forEach(function (c) {
+        var rs = Object.keys(groups[c]); if (rs.length < 2) return;
+        rs.sort(function (x, y) { return PREC[x.split(":")[0]] - PREC[y.split(":")[0]]; });
+        var W = rs[0]; delete reg.amb[c];
+        rs.slice(1).forEach(function (L) {
+          Object.keys(all).forEach(function (x) { if (x !== W && root(x) === L) reg.same[x] = W; });
+          reg.same[L] = W; if (!reg.g[W] && reg.g[L]) reg.g[W] = reg.g[L]; if (!reg.s[W] && reg.s[L]) reg.s[W] = reg.s[L];
+        });
+      });
+    })();
     reg.n = Object.keys(reg.label).length;
     if (key) key._afReg = reg;
     AF.cur = reg; return reg;
@@ -166,7 +191,15 @@
   /* A search that is exactly the name of one known thing ("microsoft", "lockbit 3.0", "akira") is that thing, not a loose word. */
   AF.entityOf = function (q) {
     var reg = AF.cur; q = String(q || "").trim(); if (!reg || q.length < 3 || /["]/.test(q) || AF.everyday(q)) return null;
-    for (var i = 0, T = ["rg", "mw", "vd"]; i < T.length; i++) { var k = AF.key(T[i], q); if (reg.label[k] && k.split(":")[1].length >= 3) return { k: k, l: reg.label[k] }; }
+    for (var i = 0, T = ["rg", "mw", "vd", "ac"]; i < T.length; i++) { var k = AF.key(T[i], q); if (reg.label[k] && k.split(":")[1].length >= 3) return { k: k, l: reg.label[k] }; }
+    /* the search is the first words of exactly one known name ("Palo Alto" for Palo Alto Networks) */
+    var qt = q.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean), hit = {}, nh = 0;
+    if (qt.length && (qt.length > 1 || qt[0].length >= 5)) Object.keys(reg.label).forEach(function (k) {
+      var t = k.split(":")[0]; if (!/^(vd|ac|mw|rg)$/.test(t)) return;
+      var tk = String(reg.label[k]).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+      if (tk.length > qt.length && qt.every(function (x, j) { return tk[j] === x; })) { var r = reg.same[k] || k; if (!hit[r]) { hit[r] = 1; nh++; } }
+    });
+    if (nh === 1) { var rk = Object.keys(hit)[0]; return { k: rk, l: reg.label[rk] || q }; }
     return null;
   };
   AF.oneWord = function (s) { return /^[A-Z][a-z]{2,11}$/.test(s); };

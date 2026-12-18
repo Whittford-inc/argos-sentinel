@@ -114,7 +114,7 @@ function extractors(D){if(D._ex)return D._ex;var ex={},nm={};AF.registry(D);
   ex.mw2={re:mkRe(Object.keys(swm),true),map:function(m){var c=swm[m]||m;return{k:"mw:"+c.toLowerCase(),l:c}}}}
  try{Object.defineProperty(D,"_ex",{value:ex,enumerable:false,configurable:true})}catch(e){}
  return ex}
-function tgSlug(x){return String(x).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+function tgSlug(x){var v=String(x).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");return v==="ai-use"?"ai":v}
 function tgKey(rec){var AT=window.ArgosTags;if(!AT||!AT.ready())return null;var u=rec.u||"",m;if(rec.g==="Threat stories"&&(m=/#(.+)$/.exec(u)))return AT.rec("story:"+m[1])?"story:"+m[1]:null;var c=[rec.id?"news:"+rec.id:"",rec.id?"alert:"+rec.id:"",u?"rss:"+u:"",u?"legal:"+u:""];for(var i=0;i<c.length;i++)if(c[i]&&AT.rec(c[i]))return c[i];return null}
 function entsOf(rec,ex,D){var set={},x=rec.x||"",m,words=null;
  function may(re){var fw=re.fw;if(!fw||fw.all)return true;if(!words)words=x.toLowerCase().split(/[^a-z0-9]+/);for(var i=0;i<words.length;i++)if(fw.has(words[i]))return true;return false}
@@ -126,10 +126,19 @@ function entsOf(rec,ex,D){var set={},x=rec.x||"",m,words=null;
  if(ex.cocs){ex.cocs.lastIndex=0;var cm;while((cm=ex.cocs.exec(x))){var iso=COCS[cm[1]];if(iso)set["co:"+iso]={k:"co:"+iso,l:ex.cname[iso]||iso}}}
  if(rec.g==="Ransomware claims"){var p=String(rec.t).split(" · ");if(p[2]&&/^[A-Z]{2}$/.test(p[2])){set["co:"+p[2]]={k:"co:"+p[2],l:ex.cname[p[2]]||p[2]}}if(p[3]&&p[3].length>2)set["sc:"+p[3].toLowerCase()]={k:"sc:"+p[3].toLowerCase(),l:p[3]};if(p[0]&&p[0]!=="Unknown group")set["rg:"+p[0].toLowerCase()]={k:"rg:"+p[0].toLowerCase(),l:p[0]}}
  var L=D._llm&&((D._llm.rows&&rec.id&&D._llm.rows[rec.id])||(D._llm.byurl&&rec.u&&D._llm.byurl[rec.u]));
- if(L&&!L.noise){var xl=x.toLowerCase();(L.ent||[]).forEach(function(e){var nm=String(e.name||"").trim();if(nm.length<3||e.type==="country"||!/^[A-Z0-9]/.test(nm)||/(ian|ish|ese|eli)$/.test(nm))return;D._llmSeen=(D._llmSeen||0)+1;if(!AF.tokRe(nm.toLowerCase()).test(xl)){D._llmDrop=(D._llmDrop||0)+1;return}var k="lm:"+nm.toLowerCase();if(set[k]||Object.keys(set).some(function(o){return set[o].l.toLowerCase()===nm.toLowerCase()}))return;set[k]={k:k,l:nm,lm:1}})}
+ if(L&&!L.noise){var xl=x.toLowerCase();(L.ent||[]).forEach(function(e){var nm=String(e.name||"").trim();if(nm.length<3||e.type==="country"||!/^[A-Z0-9]/.test(nm)||/(ian|ish|ese|eli)$/.test(nm))return;var nm0=nm;nm=lmCanon(D,nm);D._llmSeen=(D._llmSeen||0)+1;if(!AF.tokRe(nm0.toLowerCase()).test(xl)){D._llmDrop=(D._llmDrop||0)+1;return}var k="lm:"+nm.toLowerCase();if(set[k]||Object.keys(set).some(function(o){return set[o].l.toLowerCase()===nm.toLowerCase()}))return;set[k]={k:k,l:nm,lm:1}})}
  if(rec.g==="Threat stories")set["st:"+rec.t]={k:"st:"+rec.t,l:rec.t};
  var tk=tgKey(rec);if(tk){var AT2=window.ArgosTags,tr=AT2.rec(tk);if(tr){[tr.c].concat(tr.c2||[]).forEach(function(c){if(c!=="Cyber security")set["tg:"+tgSlug(c)]={k:"tg:"+tgSlug(c),l:c}});AT2.tags(tk).forEach(function(x){if(x.t==="tech"||x.t==="mine")set["tg:"+tgSlug(x.n)]={k:"tg:"+tgSlug(x.n),l:x.n};else if(x.t==="sector")set["sc:"+x.n.toLowerCase()]={k:"sc:"+x.n.toLowerCase(),l:x.n}})}}
+ /* one name, one node: sector spellings, the AI tag, and loose model-tagged names that repeat a typed name or a generic word */
+ var SCAL={"sc:retail":"Retail & E-commerce","sc:e-commerce":"Retail & E-commerce","sc:ecommerce":"Retail & E-commerce"};
+ Object.keys(SCAL).forEach(function(k){if(set[k]){delete set[k];set["sc:retail & e-commerce"]={k:"sc:retail & e-commerce",l:SCAL[k]}}});
+ if(set["tg:ai"])set["tg:ai"].l="AI";
+ var lbl={};Object.keys(set).forEach(function(k){if(k.indexOf("lm:")!==0)lbl[String(set[k].l).toLowerCase()]=1});
+ Object.keys(set).forEach(function(k){if(k.indexOf("lm:")===0&&(lbl[String(set[k].l).toLowerCase()]||LMGEN.test(String(set[k].l).trim())))delete set[k]});
  return AF.resolve(set,rec,D)}
+var LMGEN=/^(government|the government|big tech|russians|americans|chinese|iranians|israelis|ukrainians|police|law enforcement|ransomware|hackers|cybercriminals)$/i;
+/* A short model-tagged name that is the last words of a longer one in the same data ("ASA" and "Cisco ASA") is the longer one. */
+function lmCanon(D,nm){if(!D||!D._llm)return nm;if(!D._lmAl){var names={},al={},toks=function(x){return String(x).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean)};[D._llm.rows,D._llm.byurl].forEach(function(P){if(!P)return;Object.keys(P).forEach(function(k){var r=P[k];if(!r||r.noise)return;(r.ent||[]).forEach(function(e){var n=String(e.name||"").trim();if(n.length>=3&&/^[A-Z0-9]/.test(n)&&e.type!=="country")names[n]=toks(n)})})});var ns=Object.keys(names);ns.forEach(function(a){var ta=names[a];if(ta.length>1||a.length<3||LMGEN.test(a))return;ns.forEach(function(b){var tb=names[b];if(tb.length>1&&tb.length<=3&&tb[tb.length-1]===ta[0]&&ta[0].length>=3&&!al[a])al[a]=b})});D._lmAl=al}return D._lmAl[nm]||nm}
 /* ---------- identity, corpus and scoring helpers (rules in datalab_fidelity.js) ---------- */
 /* Old saved keys ("mw:lockbit 3.0") map to the one identity now used ("rg:lockbit"). */
 function mig(k){k=String(k||"");var i=k.indexOf(":");if(i<1)return k;var t=k.slice(0,i);return /^(ac|mw|rg|vd|lm)$/.test(t)?AF.key(t,k.slice(i+1)):k}
@@ -182,7 +191,7 @@ function buildGraph(recs,qk,ql,D,counts){var ex=extractors(D),nodes={},edges={},
     Argos's data as a whole, so names that are everywhere (a big country, a big vendor) no longer crowd out the specific ones.
     Names seen in two or more separate items come first. Before the corpus is ready, the rank is by count. */
  var QUOTA={co:10,ac:6,rg:6,mw:5,cve:6,tq:4,ip:4,vd:4,sc:4,st:4,lm:4,tg:4},used={},BAN=/^(not found|ceo|payload|unknown|other|n\/a|none|null)$/i;
- var cand=Object.keys(ent).filter(function(k){var l=String(ent[k].o.l).trim();return!BAN.test(l)&&!/^20\d\d\b/.test(l)});
+ var qlc=String(ql||"").trim().toLowerCase(),qdup=function(k,l){return qk.indexOf("q:")===0&&k!==qk&&String(l).trim().toLowerCase()===qlc};var cand=Object.keys(ent).filter(function(k){var l=String(ent[k].o.l).trim();return!BAN.test(l)&&!/^20\d\d\b/.test(l)&&!qdup(k,l)});
  cand.forEach(function(k){var e=ent[k];e.a=Object.keys(e.dk).length;if(C){var df=Math.max(C.df(k),e.a);e.st=AF.g2(e.a,NQ,df,Math.max(C.N,NQ));e.st.df=df;e.score=(e.a>=2?1e6:0)+e.st.g2+e.a*1e-3}else e.score=e.rec.length+2*Object.keys(e.grp).length});
  var ks=cand.slice().sort(function(a,b){return ent[b].score-ent[a].score}).filter(function(k){var t=k.split(":")[0];used[t]=(used[t]||0)+1;return used[t]<=(QUOTA[t]||3)}).slice(0,40);
  var keep={};ks.forEach(function(k){keep[k]=1;var e=ent[k],n=node(k,k.split(":")[0],e.o.l);n.n=e.rec.length;n.rec=e.rec.slice();n.names=Object.keys(e.names);n.a=e.a;if(e.st)n.st=e.st;
@@ -215,9 +224,11 @@ async function expandGraph(G,D,hop,only){
   var rs=Object.keys(uq).map(function(k){return uq[k]}).filter(function(r){return!r.ref});rs.sort(function(a,b){return b.s-a.s});rs=rs.slice(0,sd.t==="co"?60:120);
   rs.forEach(function(r){var idx=G.evid.length;G.evid.push(r);var es=entsOf(r,G.ex,D);Object.keys(es).forEach(function(k){if(k===sd.k||k===G.qk)return;var ex0=byk[k];if(ex0){if(ex0.t!=="hub"&&ex0.t!=="it")gedge(G,sd.k,k,[idx]);return}var c=cand[k]||(cand[k]={o:es[k],rec:[],sd:{}});c.rec.push(idx);(c.sd[sd.k]=c.sd[sd.k]||[]).push(idx)})})}
  var QUOTA={co:5,ac:5,rg:4,mw:4,cve:5,tq:2,ip:3,vd:4,sc:2,lm:3,st:2,tg:2},used={};
- Object.keys(cand).sort(function(a,b){var A=cand[a],B=cand[b];return(B.rec.length+3*Object.keys(B.sd).length)-(A.rec.length+3*Object.keys(A.sd).length)}).filter(function(k){return!/^(not found|ceo|payload|unknown|other|n\/a|none|null)$/i.test(String(cand[k].o.l).trim())&&!/^20\d\d\b/.test(String(cand[k].o.l))}).filter(function(k){var t=k.split(":")[0];used[t]=(used[t]||0)+1;return used[t]<=(QUOTA[t]||2)}).slice(0,22).forEach(function(k){if(byk[k])return;var c=cand[k],n={k:k,t:k.split(":")[0],l:c.o.l,n:c.rec.length,rec:c.rec.slice(),hop:hop,names:(c.o.names||[]).slice()};G.nodes.push(n);byk[k]=n;Object.keys(c.sd).forEach(function(s2){gedge(G,s2,k,c.sd[s2])})});
+ Object.keys(cand).sort(function(a,b){var A=cand[a],B=cand[b];return(B.rec.length+3*Object.keys(B.sd).length)-(A.rec.length+3*Object.keys(A.sd).length)}).filter(function(k){var qn=byk[G.qk],qd=G.qk.indexOf("q:")===0&&k!==G.qk&&qn&&String(cand[k].o.l).trim().toLowerCase()===String(qn.l).trim().toLowerCase();return!qd&&!/^(not found|ceo|payload|unknown|other|n\/a|none|null)$/i.test(String(cand[k].o.l).trim())&&!/^20\d\d\b/.test(String(cand[k].o.l))}).filter(function(k){var t=k.split(":")[0];used[t]=(used[t]||0)+1;return used[t]<=(QUOTA[t]||2)}).slice(0,22).forEach(function(k){if(byk[k])return;var c=cand[k],n={k:k,t:k.split(":")[0],l:c.o.l,n:c.rec.length,rec:c.rec.slice(),hop:hop,names:(c.o.names||[]).slice()};G.nodes.push(n);byk[k]=n;Object.keys(c.sd).forEach(function(s2){gedge(G,s2,k,c.sd[s2])})});
  seeds.forEach(function(sd){docNeighbors(G,D,sd,hop,byk)});
  G.edges=Object.keys(G.emap).map(function(k){return G.emap[k]});if(!only)G.autoHop=hop;G.maxHop=Math.max(G.maxHop||1,hop);try{await structLinks(G,D)}catch(e){}}
+/* A search that is exactly a model-tagged name (for example Claude) becomes that node, so the search and the name are one object. */
+function lmEntity(D,q){var nm=String(q||"").trim(),L=D&&D._llm;if(nm.length<3||!/^[A-Z0-9]/.test(nm)&&!/^[a-z]/.test(nm)||!L)return null;var lc=nm.toLowerCase(),hit=null,pools=[L.rows,L.byurl];pools.forEach(function(P){if(hit||!P)return;Object.keys(P).some(function(k){var r=P[k];if(!r||r.noise)return false;return(r.ent||[]).some(function(e){var en=String(e.name||"").trim();if(en.toLowerCase()===lc&&en.length>=3&&/^[A-Z0-9]/.test(en)&&e.type!=="country"){var cn=lmCanon(D,en);hit={k:AF.key("lm",cn),l:cn};return true}return false})})});return hit}
 function blockSet(){var o={};(LS("argos.dl.block")||[]).forEach(function(k){o[mig(k)]=1});return o}
 function cleanSrc(G){var typ={};G.nodes.forEach(function(n){typ[n.k]=n.t});var drop=function(k){return typ[k]==="hub"||typ[k]==="it"},der={},keep=[];
  G.edges.forEach(function(e){var da=drop(e.a),db=drop(e.b);if(!da&&!db){keep.push(e);return}if(da&&db)return;var x=da?e.b:e.a;if(x===G.qk)return;var d=der[x]||(der[x]={});e.rec.forEach(function(i){d[i]=1})});
@@ -749,7 +760,7 @@ async function run(q){q=q.trim();if(!q)return;var my=++busy;if(viaNode===1){if(C
  var what=c?"Detected: country.":cl.kind==="cve"?"Detected: CVE.":cl.kind==="ip"?"Detected: IP address.":cl.kind==="domain"?"Detected: domain.":cl.kind==="hash"?"Detected: file hash.":"Searching words across every source.";
  if(!res.length&&!cards){$("sx-o").innerHTML='<p class="sx-m">Nothing found for “'+H(q)+'”. Argos can only find what its feeds hold. Try a shorter or different spelling, or the other name for an actor or product.</p>';return}
  render(g,what,cards,note);
- var qe=cl.kind==="text"&&!c&&!ag&&!tcx?AF.entityOf(q):null;   // a search that is exactly one known name becomes that item, so it is not drawn twice
+ var qe=cl.kind==="text"&&!c&&!ag&&!tcx?(AF.entityOf(q)||lmEntity(D,q)):null;   // a search that is exactly one known name becomes that item, so it is not drawn twice
  var qk=c?"co:"+c.iso:ag?AF.key("ac",ag.n):tcx?"ta:"+tcx.s:cl.kind==="cve"?"cve:"+cl.v:cl.kind==="ip"?"ip:"+cl.v:qe?qe.k:"q:"+toks.join(" "),ql=c?c.name:ag?ag.n:tcx?tcx.n+" ("+tcx.id+")":cl.kind==="cve"||cl.kind==="ip"?cl.v:qe?qe.l:q;
  var gcount={};Object.keys(g).forEach(function(k){gcount[k]=g[k].length});var gin=[];Object.keys(g).forEach(function(k){gin=gin.concat(g[k].slice().sort(function(a,b){return b.s-a.s}).slice(0,150))});LASTD=D;
  var snapKey="argos.dl.snap."+qk,P0=(PEND&&PEND.q===q)?PEND:null,prev0=LS(snapKey)||(ag?LS("argos.dl.snap.ac:"+ag.n.toLowerCase()):null),gr=$("sx-gr");PEND=null;
