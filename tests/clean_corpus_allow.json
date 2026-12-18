@@ -1,0 +1,10 @@
+{
+ "analyze_formats.js": {
+  "ids": [
+   "eva_injection_api",
+   "cred_keylogger",
+   "hta_application"
+  ],
+  "reason": "The analyzer's own detection lists name Windows injection APIs, keylogger hook functions and the HTA tag as plain text. They are strings it looks for, not behaviour."
+ }
+}

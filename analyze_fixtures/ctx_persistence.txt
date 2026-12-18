@@ -1,0 +1,53 @@
+# Argos analyzer context fixture for category: persistence. Harmless text only; nothing here is a working sample.
+# housekeeping notes for the nightly job
+echo "starting report"
+schtasks /create /tn Updater /tr notepad.exe /sc onlogon
+Write-Host 'collecting file names'
+print('reading the config file')
+// end of the helper section
+Register-ScheduledTask -TaskName X -Action $a -Trigger $t
+REM this section only prints a message
+$total = 0
+for i in 1 2 3; do echo $i; done
+reg add HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v Updater /d x.exe
+x = [1, 2, 3]
+' sample comment line
+# housekeeping notes for the nightly job
+copy x.exe "%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\x.exe"
+echo "starting report"
+Write-Host 'collecting file names'
+print('reading the config file')
+(crontab -l; echo '*/5 * * * * /tmp/x') | crontab -
+// end of the helper section
+REM this section only prints a message
+$total = 0
+sc create Updater binPath= C:\x.exe
+for i in 1 2 3; do echo $i; done
+x = [1, 2, 3]
+' sample comment line
+systemctl enable updater.service
+# housekeeping notes for the nightly job
+echo "starting report"
+Write-Host 'collecting file names'
+echo '/tmp/x' >> ~/.bashrc
+print('reading the config file')
+// end of the helper section
+REM this section only prints a message
+Set-WmiInstance -Class __EventFilter
+$total = 0
+for i in 1 2 3; do echo $i; done
+x = [1, 2, 3]
+echo ssh-rsa AAAA >> ~/.ssh/authorized_keys
+' sample comment line
+# housekeeping notes for the nightly job
+echo "starting report"
+reg add "HKLM\...\Image File Execution Options\sethc.exe"
+Write-Host 'collecting file names'
+print('reading the config file')
+// end of the helper section
+net user hax Passw0rd! /add
+REM this section only prints a message
+$total = 0
+for i in 1 2 3; do echo $i; done
+echo 'u ALL=(ALL) NOPASSWD: ALL' >> /etc/sudoers
+x = [1, 2, 3]

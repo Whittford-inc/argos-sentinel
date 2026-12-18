@@ -57,3 +57,21 @@ False-positive scan of the site's own code: the remaining hits are legitimate (E
 - The script that generates the rules JSON lives only in my scratch space. The JSON is the source of truth.
 
 Say **push** when you are happy.
+
+---
+
+## Addendum: Malware lab upgrade (items 1, 2, 3, 5, 6)
+
+Everything stays static, in the browser and dependency-free. Nothing runs or uploads a sample. Item 4 (your own data) was skipped by your choice. Nothing committed or pushed.
+
+**1. Fewer false alarms.** "Why this score" breakdown, benign-context hints (11), `not`/`reject` rule fields, minified-JS downgrade, 5 ReDoS rules fixed. Every one of the 116 rules has a near-miss sample. Clean-code scan of about 3,000 files: 1 flag left (a texlive .vbs).
+**2. Deeper parsing** (`analyze_formats.js`): LNK, ISO, OneNote, MSI table names, JAR/APK, .NET metadata, nested archives (3 levels, 60 MB budget), zip overlap checks.
+**3. Similarity**: ssdeep-format fuzzy hash (matches ppdeep on 14 inputs), YARA-subset packs (`analyze_yara.js`, sample in `analyze_packs/`), known-good shards in `data/known_good/` plus a local list. Unsupported YARA features are listed as skipped, never reported as clean.
+**5. Workflow**: compare two samples or saved reports, save and reopen reports, analyst notes, printable sheet.
+**6. Engineering**: `analyze_rules.json` is now the single source of truth (formatted by `tools/format_rules.py`, gated by `tools/rule_quality.js`); Web Worker (`analyze_worker.js`) with main-thread fallback.
+
+**Tests (all pass):** analyze 1051, extra 60, ctx 234, clean_corpus 2, ui 36, ui2 25, datalab_ioc 50, datalab_fidelity 52, smoke_hubs 86, rule_quality 0 problems.
+
+**Limits:** MSI Binary-table payloads and CustomAction contents are not parsed. A slow user-supplied YARA regex can't be interrupted, so the page runs it in the worker. The old rules builder in the cloud is retired. `qa_p2*.json` and `qa_ui.*.json` scratch files could not be deleted by me (gitignored).
+
+Say push when you are happy.

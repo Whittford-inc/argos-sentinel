@@ -62891,7 +62891,7 @@
    "severity": "High",
    "topic": "Enterprise software",
    "started": "2026-11-17",
-   "updated": "2026-12-15",
+   "updated": "2026-12-18",
    "takeaways": [
     "CVE-2026-21606 and CVE-2026-21607 let someone without a login read files inside the Jira web application; Atlassian rates both High, 8.7 on CVSS 4.0. [3][4]",
     "Canada's Cyber Centre said on 7 December that exploitation attempts against both are being observed. [1]",
@@ -62919,6 +62919,24 @@
      "x": "A critical arbitrary file access flaw; Jira fixes included 10.3.26 and 11.3.12. [2]",
      "s": [
       2
+     ]
+    },
+    {
+     "d": "2026-10-06",
+     "t": "Press coverage of the October flaw and its mitigations",
+     "x": "The Hacker News reported the eight affected products, the fixed-version table and Atlassian's temporary WAF and Tomcat rewrite rules, and pointed to the 2021 Jira path traversal CVE-2021-26086 that CISA later listed as exploited. [13][14]",
+     "s": [
+      13,
+      14
+     ]
+    },
+    {
+     "d": "2026-11-12",
+     "t": "Atlassian creates the two public tickets",
+     "x": "JSWSERVER-27106 and JSWSERVER-27107 were created on 12 November and resolved on 17 November. [11][12]",
+     "s": [
+      11,
+      12
      ]
     },
     {
@@ -62977,6 +62995,17 @@
      "x": "Argos rechecked the open gaps in this story against newly opened sources. [10]",
      "s": [
       10
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Argos deepened this story",
+     "x": "Opened Atlassian's own tickets for both November CVEs and the October CVE, plus a second report on the October flaw; added the vendor's wording, the score-field conflict and the October mitigations. [11][12][13][14]",
+     "s": [
+      11,
+      12,
+      13,
+      14
      ]
     }
    ],
@@ -63090,6 +63119,24 @@
      ]
     },
     {
+     "h": "Update 18 December: what Atlassian's own tickets say",
+     "p": [
+      "Atlassian's public ticket for CVE-2026-21606 describes an unauthenticated attacker reading protected resources outside the declared resource directories. [11] It rates confidentiality impact high and integrity and availability none, with no user interaction, on the CVSS 4.0 vector AV:N/AC:L/AT:N/PR:N/UI:N/VC:H. [11] The ticket for CVE-2026-21607 gives the same vector and a near-identical description, about protected web application files outside the intended resource location. [12]",
+      "Both tickets say the flaw was introduced in 10.3.26 and 11.3.12 and name 10.3.27 and 11.3.13 as the fixes; each was created on 12 November and resolved on 17 November. [11][12] That confirms the version overlap with the October fix at the vendor level: those two builds shipped the October fix for CVE-2026-21589 and carry the November flaws. [11][12][13]",
+      "Neither ticket lists a workaround, and neither says whether the flaw is exploited. [11][12] Argos cannot say from them whether attempts are happening; the Canadian Cyber Centre statement already cited remains the only agency source on attempts. [1]",
+      "The October ticket for CVE-2026-21589 says the attacker must already know the exact file name and path and cannot list directory contents, and that some configurations may hold sensitive files that raise the risk. [13] The Hacker News repeats this and adds that the October ticket and the CVE record disagree on some Crowd and Bamboo version numbers. [14] Whether the November flaws have the same know-the-path limit is not stated in the two November tickets. [11][12]",
+      "For the October flaw only, Atlassian offered temporary mitigations: a web application firewall or proxy rule blocking path-traversal URL patterns, and a Tomcat RewriteValve rule applied node by node with a restart; it called them limited and no replacement for patching, and advised taking internet-reachable instances offline or restricting them if possible. [13][14] These are not stated for the November CVEs, so applying them is an Argos precaution, not vendor advice for these flaws.",
+      "Precedent: The Hacker News notes that CVE-2021-26086, an earlier Jira path traversal that reads specific files, was added to CISA's exploited catalogue on 12 November 2024. [14] Argos judgement: attackers have a record of using this class of flaw against Jira, which is a reason to treat the probing reports seriously even without a confirmed victim."
+     ]
+    },
+    {
+     "h": "Conflicting accounts, additional",
+     "p": [
+      "Atlassian's two November tickets show the score field as 0 while their descriptions state 8.7; the ticket text and the CVSS 4.0 vector are consistent with the 8.7 High rating used elsewhere in this story, so Argos treats the 0 as a display artefact, not a different rating. [11][12]",
+      "The ticket titles say Arbitrary Read/Write, while the description and impact metrics describe read-only disclosure with no integrity impact, which matches the conflict already noted above. [11][12]"
+     ]
+    },
+    {
      "h": "Argos assessment and outlook",
      "p": [
       "Severity is High and status Developing: unauthenticated, public exploit code and agency-reported attempts, held below Critical because the read is confined to the web application directory. [1][3]",
@@ -63192,7 +63239,9 @@
    ],
    "gaps": [
     "Checked 15 Dec, still not public: a named victim or confirmed successful compromise. Exploitation attempts are reported. [10]",
-    "Checked 15 Dec, still not public: attacker infrastructure or other indicators from a primary source."
+    "Checked 15 Dec, still not public: attacker infrastructure or other indicators from a primary source.",
+    "Checked 18 Dec: Atlassian's two November tickets give no exploitation statement and no workaround, and Atlassian's 17 November bulletin itself was not opened (the tickets were). [11][12]",
+    "Checked 18 Dec: whether the November flaws need the exact file path, as the October flaw does, is not stated in the sources opened. [11][12][13]"
    ],
    "sources": [
     {
@@ -63274,6 +63323,38 @@
      "date": "7 Dec 2026",
      "url": "https://www.cyber.gc.ca/en/alerts-advisories/atlassian-security-advisory-av26-1166",
      "type": "Government"
+    },
+    {
+     "n": 11,
+     "title": "Path Traversal (Arbitrary Read/Write) in Jira Software Data Center (JSWSERVER-27106, CVE-2026-21606)",
+     "pub": "Atlassian",
+     "date": "17 Nov 2026",
+     "url": "https://jira.atlassian.com/browse/JSWSERVER-27106",
+     "type": "Advisory"
+    },
+    {
+     "n": 12,
+     "title": "Path Traversal (Arbitrary Read/Write) in Jira Software Data Center (JSWSERVER-27107, CVE-2026-21607)",
+     "pub": "Atlassian",
+     "date": "17 Nov 2026",
+     "url": "https://jira.atlassian.com/browse/JSWSERVER-27107",
+     "type": "Advisory"
+    },
+    {
+     "n": 13,
+     "title": "Arbitrary File Access in Jira Data Center (JRASERVER-79546, CVE-2026-21589)",
+     "pub": "Atlassian",
+     "date": "5 Oct 2026",
+     "url": "https://jira.atlassian.com/browse/JRASERVER-79546",
+     "type": "Advisory"
+    },
+    {
+     "n": 14,
+     "title": "Critical Atlassian flaw lets unauthenticated attackers read files across eight Data Center products",
+     "pub": "The Hacker News",
+     "date": "6 Oct 2026",
+     "url": "https://thehackernews.com/2026/10/critical-atlassian-flaw-lets.html?m=0",
+     "type": "News"
     }
    ],
    "related": {
@@ -64413,7 +64494,7 @@
    "severity": "Medium",
    "topic": "Data breach",
    "started": "2026-12-09",
-   "updated": "2026-12-15",
+   "updated": "2026-12-18",
    "takeaways": [
     "The governing Labour Party said on 9 December it was investigating a cyber incident affecting some systems and had taken steps to contain it. [1][2]",
     "Digital campaigning and membership tools were taken offline, including Contact Creator, which reportedly holds members' and supporters' contact details. [1][3][4]",
@@ -64498,6 +64579,16 @@
      "x": "Argos rechecked the open gaps in this story against newly opened sources. [1]",
      "s": [
       1
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Argos deepened this story",
+     "x": "Added the party's own 2021 account, the conflict between sources on the 2024 ICO reprimand, expert commentary and a check for restoration news; none found. [11][12][13]",
+     "s": [
+      11,
+      12,
+      13
      ]
     }
    ],
@@ -64586,6 +64677,16 @@
      ]
     },
     {
+     "h": "Update 18 December: the 2021 precedent in the party's own words, and a conflict on the ICO reprimand",
+     "p": [
+      "The party's own FAQ on the 2021 incident says it was told on 29 October 2021 that a third party handling its data had suffered an incident that left a significant quantity of party data inaccessible, and that it gave notice on 3 November 2021. [12] The page names the supplier as Tangent, says appropriate agreements were in place with it, says Labour's own systems were unaffected and says the ICO has since closed its investigation without stating findings. [12] SecNews.gr, citing LabourList, likewise reports that the supplier ran Labour's online membership centre and that the incident was ransomware. [13]",
+      "The FAQ also says that the party later concluded only people who were members in 2014 may have been affected and that no financial data was compromised. [12] That narrows the picture given in contemporaneous reporting already cited above, which described former members and non-members also receiving notices. [7][12] Both can be true at once, because notices went out before the party narrowed the scope, but Argos has not seen the party reconcile them.",
+      "Sources disagree on the later regulator outcome. ITPro says the ICO reprimanded the party for failing to keep the data safe. [11] SecNews.gr says the reprimand, in 2024, concerned how the party handled access and deletion requests after the 2021 attack, with 646 access requests and 597 deletion requests left unanswered in an unmonitored mailbox. [13] The party's FAQ says the ICO closed its investigation and does not mention a reprimand. [12] Argos has not opened the ICO decision, so the subject of the reprimand is unresolved here; the SecNews.gr version is more specific, but it is a single source. [13]",
+      "Expert commentary, to be read as opinion not evidence: a Huntress analyst told ITPro that political parties hold highly targeted personal data that can be used for fraud, influence operations or social engineering, and a Check Point analyst urged multi-factor authentication and checks on third-party campaign software. [11] ITPro adds that speculation links the incident to the critical ASP.NET flaw but says this is not confirmed, which matches LBC's statement that there is no indication of a link. [5][11]",
+      "Contact attempts: ITPro says it asked the party for comment and got no response before publication. [11] No restoration, data-impact finding or claim of responsibility was found in the sources opened on 18 December. [11][13]"
+     ]
+    },
+    {
      "h": "What is unknown and Argos assessment",
      "p": [
       "Unknown: scope, entry route, whether data left, the actor and when services return. [1][4]",
@@ -64624,7 +64725,8 @@
    "assets": "Membership and supporter data, campaigning tools, member sign-in.",
    "gaps": [
     "Checked 15 Dec, still not public: the cause, start date, actor or indicators. [1]",
-    "Checked 15 Dec, still not public: whether members' or supporters' personal data was accessed or taken. [1]"
+    "Checked 15 Dec, still not public: whether members' or supporters' personal data was accessed or taken. [1]",
+    "Checked 18 Dec: no source opened reports tools restored, a data-impact finding or an actor; the ICO's decision on the 2024 reprimand was not opened, so its subject is unresolved. [11][12][13]"
    ],
    "related": {
     "q": "Labour Party"
@@ -64708,6 +64810,30 @@
      "pub": "tafs.uz",
      "date": "11 Dec 2026",
      "url": "https://tafs.uz/en/2026/12/11/labour-party-systems-to-remain-offline-over-the-weekend-after-cyber-attack",
+     "type": "News"
+    },
+    {
+     "n": 11,
+     "title": "Labour Party launches probe in wake of alleged data breach",
+     "pub": "ITPro",
+     "date": "11 Dec 2026",
+     "url": "https://www.itpro.com/cyber-resilience/data-breaches/labour-party-launches-probe-in-wake-of-alleged-data-breach",
+     "type": "News"
+    },
+    {
+     "n": 12,
+     "title": "Cyber Incident Frequently Asked Questions (2021 supplier incident)",
+     "pub": "The Labour Party",
+     "date": "Page last updated 26 Jan 2023",
+     "url": "https://labour.org.uk/?p=12405",
+     "type": "Primary"
+    },
+    {
+     "n": 13,
+     "title": "Labour Party: the ruling party's digital tools are offline",
+     "pub": "SecNews.gr",
+     "date": "10 Dec 2026",
+     "url": "https://www.secnews.gr/en/757817/labor-party-peristatiko-asfaleias/",
      "type": "News"
     }
    ]
@@ -74449,7 +74575,7 @@
    "status": "Developing",
    "severity": "Critical",
    "topic": "Edge and collaboration software",
-   "updated": "2026-12-15",
+   "updated": "2026-12-18",
    "started": "2026-11-08",
    "takeaways": [
     "Ivanti disclosed CVE-2026-126124 on 8 December: deserialization of untrusted data in IT Service Management lets a remote attacker with no account run code, scored CVSS 10.0. [4][5]",
@@ -74524,6 +74650,25 @@
      "x": "Argos rechecked the open gaps in this story against newly opened sources. [7]",
      "s": [
       7
+     ]
+    },
+    {
+     "d": "2026-12-15",
+     "t": "Singapore agency issues its own alert",
+     "x": "CSA Singapore published AL-2026-181 covering this flaw and a separate Virtual Traffic Manager flaw, CVE-2026-141275 (CVSS 9.8); the page was last updated 18 December and does not say whether exploitation has been seen. [8]",
+     "s": [
+      8
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Argos deepened this story",
+     "x": "Added the multi-agency advisory picture, the same-batch Virtual Traffic Manager flaws, Ivanti's exploitation history and a conflict between sources, from four newly opened sources. Ivanti's own advisory could not be opened. [8][9][10][11]",
+     "s": [
+      8,
+      9,
+      10,
+      11
      ]
     }
    ],
@@ -74618,6 +74763,25 @@
      "p": [
       "Ivanti's cloud-hosted ITSM was updated automatically on 8 November, a month before disclosure, so the remaining exposure is on-premises. Each affected branch (2025.3, 2025.4, 2026.1, 2026.2) has its own November 2026 security patch, and 2026.3 is fixed in 2026.3.1.3. [7]",
       "On 8 December Ivanti said it had no evidence of exploitation and knew of no customers exploited before disclosure. No vendor indicators have been published, so process and access review on ITSM servers is inference-based hunting. [7]"
+     ]
+    },
+    {
+     "h": "Update 18 December: what four more sources add",
+     "p": [
+      "MS-ISAC advisory 2026-148, issued 8 December, lists the same fixed builds and records no reports of exploitation in the wild at that date; it maps the flaw to ATT&CK T1190 and rates risk High for large and medium government bodies and businesses, Medium for small ones. [9]",
+      "The same advisory batch covers two Ivanti Virtual Traffic Manager flaws: CVE-2026-141275, a missing-authentication bypass that gives full administrative access, and CVE-2026-142393, an OS command injection that needs administrator rights; both are fixed in 22.9R7. [8][9] CSA Singapore gives CVE-2026-141275 a CVSS of 9.8. [8] Argos note: a team patching ITSM should check whether it also runs Virtual Traffic Manager, because the two products were disclosed together.",
+      "CSA Singapore (15 December, page last updated 18 December) tells administrators to update immediately and, like MS-ISAC, does not say the flaws are being exploited. [8][9]",
+      "BleepingComputer reports that Ivanti told customers it knew of none exploited at disclosure, and quotes Previdian's chief executive saying the firm captured clear exploitation intent while Ivanti had not said which flaw was targeted. [10] This matches the decoy-only picture above: attempted, not confirmed against a real server. [3][10]",
+      "Context for risk: BleepingComputer says CISA has flagged 38 Ivanti vulnerabilities as exploited since November 2021, 12 of them also used by ransomware operators, and that two Connect Secure flaws patched in November were chained in zero-day attacks since at least October. [10] That is a different product line, so it shows the vendor's attacker interest, not exploitation of this flaw. Argos judgement."
+     ]
+    },
+    {
+     "h": "Conflicting and unclear points between sources",
+     "p": [
+      "Security Affairs says Previdian has not added any of the three candidate flaws to its \"Known Exploited Vulnerabilities catalogue\"; KEV is CISA's catalogue, and the other opened sources describe the CISA position, so Argos treats this wording as a likely slip and relies on the CVE record data already cited. [5][11] Single-source wording, not verified.",
+      "Security Affairs also notes that the \"November 2026\" patch name predates the 8 December disclosure and calls the timing unclear; the other sources explain it as the patch naming used for the on-premises branches, shipped with the December advisory, and Argos could not open Ivanti's advisory to settle it. [6][11] Check the installed patch list rather than the date.",
+      "Security Affairs says all three candidate flaws allow code execution without a login; Ivanti-derived reporting elsewhere describes the September pair as unauthenticated too, which is consistent. [3][11]",
+      "Security Affairs also suggests the repeated deserialization flaws may point to a wider design problem in the product; that is the outlet's inference, not a vendor statement, and Argos treats it as single-source. [11]"
      ]
     },
     {
@@ -74731,7 +74895,9 @@
    "gaps": [
     "Ivanti's own advisory not opened directly; its content is taken from reporting. [7]",
     "The detection rule assumes the application runs under IIS (w3wp.exe); no source names the process, so adjust before use. [3]",
-    "Checked 15 Dec, still not public: vendor indicators or confirmation that the probe succeeded. [7]"
+    "Checked 15 Dec, still not public: vendor indicators or confirmation that the probe succeeded. [7]",
+    "Checked 18 Dec: Ivanti's own advisory page (hub.ivanti.com) could not be retrieved, so vendor wording still comes through CSA Singapore, MS-ISAC and press. [8][9][10]",
+    "Checked 18 Dec: the CVE is not in the CISA KEV catalogue copy Argos holds (released 17 Dec); no source opened reports confirmed exploitation. [8][9]"
    ],
    "sources": [
     {
@@ -74789,6 +74955,38 @@
      "date": "9 Dec 2026",
      "url": "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-126124/",
      "type": "Analysis"
+    },
+    {
+     "n": 8,
+     "title": "Critical Vulnerabilities in Ivanti IT Service Management and Ivanti Virtual Traffic Manager (AL-2026-181)",
+     "pub": "Cyber Security Agency of Singapore",
+     "date": "15 Dec 2026",
+     "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-181/",
+     "type": "Advisory"
+    },
+    {
+     "n": 9,
+     "title": "Multiple Vulnerabilities in Ivanti Products Could Allow for Remote Code Execution (MS-ISAC 2026-148)",
+     "pub": "Center for Internet Security (MS-ISAC)",
+     "date": "8 Dec 2026",
+     "url": "https://cisecurity.org/advisory/multiple-vulnerabilities-in-ivanti-products-could-allow-for-remote-code-execution_2026-148",
+     "type": "Advisory"
+    },
+    {
+     "n": 10,
+     "title": "Ivanti warns of max-severity ITSM remote code execution flaw",
+     "pub": "BleepingComputer",
+     "date": "9 Dec 2026",
+     "url": "https://www.bleepingcomputer.com/news/security/ivanti-warns-of-max-severity-itsm-remote-code-execution-flaw/amp/",
+     "type": "News"
+    },
+    {
+     "n": 11,
+     "title": "Attackers Target Critical Ivanti ITSM Vulnerability After Disclosure",
+     "pub": "Security Affairs",
+     "date": "9 Dec 2026",
+     "url": "https://securityaffairs.com/205120/hacking/attackers-target-critical-ivanti-itsm-vulnerability-after-disclosure.html",
+     "type": "News"
     }
    ],
    "related": {

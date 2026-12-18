@@ -8,7 +8,15 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
   var SEV = ["info", "low", "medium", "high", "critical"];
-  var VERSION = "1.0";
+  var VERSION = "1.1";
+  /* plug-in points: the extra modules (formats, YARA rules, fuzzy hash, score explanation) register here */
+  var EXT = { fam: {}, all: [], text: [], summary: [], md: [] };
+  function use(o) { Object.keys(o).forEach(function (k) { if (k === "*") EXT.all.push(o[k]); else if (k === "$text") EXT.text.push(o[k]); else if (k === "$summary") EXT.summary.push(o[k]); else if (k === "$md") EXT.md.push(o[k]); else (EXT.fam[k] = EXT.fam[k] || []).push(o[k]); }); }
+  function runExt(fam, u8, res, cfg, opts) {
+    var list = (EXT.fam[fam] || []).concat(EXT.all), p = Promise.resolve();
+    list.forEach(function (fn) { p = p.then(function () { return fn(u8, res, cfg, opts || {}); }).catch(function (err) { res.notes.push("One extra check failed and was skipped (" + (err && err.message || err) + ")."); }); });
+    return p;
+  }
 
   /* ---------- helpers ---------- */
   function hex(u8) { var s = ""; for (var i = 0; i < u8.length; i++) s += (u8[i] < 16 ? "0" : "") + u8[i].toString(16); return s; }
@@ -107,6 +115,7 @@
     if (startsWith(u8, asc("ustar"), 257)) return r("tar", "tar archive", "archive");
     if (startsWith(u8, asc("CD001"), 0x8001)) return r("iso", "ISO 9660 disk image", "archive");
     if (startsWith(u8, [0x4c, 0, 0, 0, 0x01, 0x14, 0x02, 0, 0, 0, 0, 0, 0xc0, 0, 0, 0, 0, 0, 0, 0x46])) return r("lnk", "Windows shortcut (.lnk)", "lnk");
+    if (startsWith(u8, [0xE4, 0x52, 0x5C, 0x7B, 0x8C, 0xD8, 0xA7, 0x4D, 0xAE, 0xB1, 0x53, 0x78, 0xD0, 0x29, 0x96, 0xD3])) return r("onenote", "Microsoft OneNote section", "onenote");
     if (startsWith(u8, asc("{\\rt"))) return r("rtf", "Rich Text Format document", "rtf");
     if (startsWith(u8, [0x89, 0x50, 0x4e, 0x47])) return r("png", "PNG image", "media");
     if (startsWith(u8, [0xff, 0xd8, 0xff])) return r("jpeg", "JPEG image", "media");
@@ -119,6 +128,7 @@
     if (textRatio(u8) > 0.93) {
       var head = latin1(u8, 0, Math.min(u8.length, 4096));
       if (/<\?php/i.test(head)) return r("php", "PHP source", "text");
+      if (/<hta:application\b/i.test(head)) return r("hta", "HTML Application (HTA): runs with full user rights", "text");
       if (/<(?:html|!doctype html|script)\b/i.test(head)) return r("html", "HTML document", "text");
       return r("text", "Text or source code", "text");
     }
@@ -549,13 +559,14 @@
   /* ---------- verdict ---------- */
   function scoreFindings(findings, cfg) {
     var w = cfg.severity_weights || { info: 0, low: 5, medium: 15, high: 30, critical: 50 }, score = 0, max = "info", seen = {};
-    findings.forEach(function (f) { if (seen[f.id]) return; seen[f.id] = 1; score += w[f.sev] || 0; if (SEV.indexOf(f.sev) > SEV.indexOf(max)) max = f.sev; });
-    score = Math.min(100, score); var steps = cfg.verdict || [], v = steps[0];
+    var parts = []; findings.forEach(function (f) { if (seen[f.id]) return; seen[f.id] = 1; score += w[f.sev] || 0; parts.push({ id: f.id, title: f.title, sev: f.sev, weight: w[f.sev] || 0 }); if (SEV.indexOf(f.sev) > SEV.indexOf(max)) max = f.sev; });
+    var raw = score; score = Math.min(100, score); var steps = cfg.verdict || [], v = steps[0];
     var real = findings.filter(function (f) { return f.sev !== "info"; }).length;
     if (real === 0) v = steps[0]; else { steps.forEach(function (s) { if (s.min > 0 && score >= s.min) v = s; }); if (v === steps[0]) v = steps[1]; }
     var force = cfg.verdict_force || {}, order = ["none", "low", "suspicious", "high"];
-    if (force[max] && order.indexOf(force[max]) > order.indexOf(v.id)) v = steps.filter(function (s) { return s.id === force[max]; })[0] || v;
-    return { score: score, level: v.id, label: v.label, note: v.note, maxSeverity: max };
+    var forced = null, byScore = v.id;
+    if (force[max] && order.indexOf(force[max]) > order.indexOf(v.id)) { v = steps.filter(function (s) { return s.id === force[max]; })[0] || v; forced = { severity: max, level: v.id, scoreLevel: byScore }; }
+    return { score: score, level: v.id, label: v.label, note: v.note, maxSeverity: max, parts: parts, raw: raw, forced: forced, bands: steps.map(function (s) { return { id: s.id, min: s.min }; }) };
   }
   function sortFindings(f) { f.sort(function (a, b) { return SEV.indexOf(b.sev) - SEV.indexOf(a.sev) || b.count - a.count; }); return f; }
 
@@ -600,6 +611,8 @@
     res.findings = sortFindings(findings); res.iocs = extractIOCs(text, cfg);
     if (res.decodedIocs) res.iocs = mergeIocs(res.iocs, res.decodedIocs);
     res.hashes = { md5: md5(new TextEncoder().encode(text)) }; res.text = text;
+    EXT.text.forEach(function (fn) { try { fn(text, res, cfg, opts); } catch (err) { (res.notes = res.notes || []).push("One extra check failed and was skipped (" + err.message + ")."); } });
+    res.findings = sortFindings(res.findings);
     res.verdict = scoreFindings(res.findings, cfg);
     return res;
   }
@@ -662,7 +675,7 @@
       function stringsText() { if (strs) return joined; strs = extractStrings(u8, 5); var parts = [], tot = 0; for (var i = 0; i < strs.length && tot < 16e6; i++) { parts.push(strs[i].s); tot += strs[i].s.length + 1; } joined = parts.join("\n"); res.stringCount = strs.length; res.strings = strs.slice(0, 3000).map(function (s) { return { s: s.s.slice(0, 300), o: s.o, e: s.e }; }); return joined; }
       if (fam === "text") {
         var tx; if (startsWith(u8, [0xff, 0xfe])) tx = new TextDecoder("utf-16le").decode(u8.subarray(2)); else if (startsWith(u8, [0xfe, 0xff])) tx = new TextDecoder("utf-16be").decode(u8.subarray(2)); else tx = utf8(u8);
-        var sr = analyzeText(tx, { cfg: cfg, name: name, lang: opts.lang }); res.script = sr; res.findings = fnd = fnd.concat(sr.findings); res.iocs = mergeIocs(res.iocs, sr.iocs); res.notes.push("Text file: analysed as a " + sr.lang + " script."); return res;
+        var sr = analyzeText(tx, { cfg: cfg, name: name, lang: opts.lang }); res.script = sr; res.findings = fnd = fnd.concat(sr.findings); res.iocs = mergeIocs(res.iocs, sr.iocs); res.notes.push("Text file: analysed as a " + sr.lang + " script."); res.verdict = sr.verdict; return runExt("text", u8, res, cfg, opts).then(function () { res.findings = sortFindings(res.findings); res.verdict = scoreFindings(res.findings, cfg); return res; });
       }
       var text = stringsText();
       if (fam === "pe") {
@@ -696,6 +709,7 @@
       } else if (fam === "archive") {
         res.notes.push("Archive format not unpacked by Argos (" + res.type.desc + "). Hash it and test the contents separately.");
       }
+      pending = pending.then(function () { return runExt(fam, u8, res, cfg, opts); });
       return pending.then(function () {
         var sf = scanRules(text, cfg, { lang: "unknown", layer: "L0", binary: true }); res.findings = res.findings.concat(sf);
         var sIocs = extractIOCs(text, cfg); res.iocs = mergeIocs(res.iocs, sIocs);
@@ -829,7 +843,10 @@
 
   /* ---------- reports ---------- */
   function summary(res) {
-    return { tool: "Argos Sentinel static analyzer " + VERSION, generated: new Date().toISOString(), note: "Static analysis is triage, not a verdict. False positives are possible; packed or heavily obfuscated samples are missed. Nothing was executed.", kind: res.kind, name: res.name, size: res.size, type: res.type && res.type.desc, language: res.lang, hashes: res.hashes, entropy: res.entropy && res.entropy.overall, verdict: res.verdict, findings: (res.findings || []).map(function (f) { return { id: f.id, title: f.title, severity: f.sev, category: f.cat, attack: f.attack, count: f.count, explanation: f.why, evidence: (f.matches || []).slice(0, 5).map(function (m) { return (m.line ? "line " + m.line + ": " : "") + m.text; }) }; }), indicators: res.iocs, tagged: res.tags ? res.tags.matches.map(function (m) { return { value: m.value, type: m.row.t, actors: m.row.a || "", families: m.row.f || "", attack: [m.row.g, m.row.s, m.row.q].filter(Boolean).join(";"), sources: m.row.so || "" }; }) : [], pe: res.details && res.details.pe && res.details.pe.ok ? { compiled: res.details.pe.compiled, machine: res.details.pe.machine, imphash: res.details.pe.imphash, sections: res.details.pe.sections.map(function (s) { return { name: s.name, entropy: s.entropy, flags: s.flags }; }), signed: res.details.pe.signature } : undefined };
+    if (res && typeof res.tool === "string" && res.generated && res.note && Array.isArray(res.findings)) return res; /* already a saved report */
+    var out = { tool: "Argos Sentinel static analyzer " + VERSION, generated: new Date().toISOString(), note: "Static analysis is triage, not a verdict. False positives are possible; packed or heavily obfuscated samples are missed. Nothing was executed.", kind: res.kind, name: res.name, size: res.size, type: res.type && res.type.desc, language: res.lang, hashes: res.hashes, entropy: res.entropy && res.entropy.overall, verdict: res.verdict, findings: (res.findings || []).map(function (f) { return { id: f.id, title: f.title, severity: f.sev, category: f.cat, attack: f.attack, count: f.count, explanation: f.why, evidence: (f.matches || []).slice(0, 5).map(function (m) { return (m.line ? "line " + m.line + ": " : "") + m.text; }) }; }), indicators: res.iocs, tagged: res.tags ? res.tags.matches.map(function (m) { return { value: m.value, type: m.row.t, actors: m.row.a || "", families: m.row.f || "", attack: [m.row.g, m.row.s, m.row.q].filter(Boolean).join(";"), sources: m.row.so || "" }; }) : [], pe: res.details && res.details.pe && res.details.pe.ok ? { compiled: res.details.pe.compiled, machine: res.details.pe.machine, imphash: res.details.pe.imphash, sections: res.details.pe.sections.map(function (s) { return { name: s.name, entropy: s.entropy, flags: s.flags }; }), signed: res.details.pe.signature } : undefined };
+    EXT.summary.forEach(function (fn) { try { fn(res, out); } catch (err) { /* extras never break a report */ } });
+    return out;
   }
   function toJSON(res) { return JSON.stringify(summary(res), null, 2); }
   function toMarkdown(res) {
@@ -841,6 +858,7 @@
     if (!s.findings.length) L.push("No findings."); s.findings.forEach(function (f) { L.push("- **" + f.severity.toUpperCase() + "** " + f.title + (f.attack ? " (" + f.attack + ")" : "") + " x" + f.count + ": " + f.explanation); f.evidence.forEach(function (e) { L.push("    - `" + e.replace(/`/g, "'").slice(0, 200) + "`"); }); });
     L.push(""); L.push("## Indicators (defanged)"); L.push(""); var d = defangList(s.indicators || {}); if (!d.length) L.push("None extracted."); d.forEach(function (x) { L.push("- `" + x + "`"); });
     if (s.tagged.length) { L.push(""); L.push("## Tagged in ARGOS-Data"); L.push(""); s.tagged.forEach(function (t) { L.push("- `" + defangOne(t.value, t.type === "ipv4" ? "ips" : t.type === "url" ? "urls" : t.type === "domain" ? "domains" : "x") + "` " + t.type + ": " + [t.actors, t.families].filter(Boolean).join(" / ") + " (sources: " + t.sources + ")"); }); }
+    EXT.md.forEach(function (fn) { try { fn(s, L); } catch (err) { /* ignore */ } });
     L.push(""); L.push("_Generated " + s.generated + " by " + s.tool + ". Nothing was executed._"); return L.join("\n");
   }
 
@@ -850,6 +868,7 @@
     VERSION: VERSION, SEV: SEV, md5: md5, sha: sha, hashAll: hashAll, fnv: fnv, shard: shard, entropy: entropy, entropyMap: entropyMap, detectType: detectType,
     extractStrings: extractStrings, extractIOCs: extractIOCs, refang: refang, defangOne: defangOne, defangList: defangList, parsePE: parsePE, parseELF: parseELF, parseMachO: parseMachO, parseZip: parseZip, parseCFB: parseCFB, ovbaDecompress: ovbaDecompress,
     detectLang: detectLang, scanRules: scanRules, decodeLayers: decodeLayers, findDecodables: findDecodables, scoreFindings: scoreFindings, analyzeText: analyzeText, analyzeBytes: analyzeBytes, analyzeIndicators: analyzeIndicators,
-    lookupValues: lookupValues, runLookups: runLookups, toJSON: toJSON, toMarkdown: toMarkdown, summary: summary, loadRules: loadRules, pdfScan: pdfScan, b64bytes: b64bytes, isPrivateIp: isPrivateIp, compileRules: compileRules
+    lookupValues: lookupValues, runLookups: runLookups, toJSON: toJSON, toMarkdown: toMarkdown, summary: summary, loadRules: loadRules, pdfScan: pdfScan, b64bytes: b64bytes, isPrivateIp: isPrivateIp, compileRules: compileRules, use: use, ext: EXT,
+    h: { F: F, utf8: utf8, latin1: latin1, uniq: uniq, md5: md5, entropy: entropy, mergeIocs: mergeIocs, extractIOCs: extractIOCs, dangerousExt: dangerousExt, zipRead: zipRead, parseZip: parseZip, parseCFB: parseCFB, analyzeText: analyzeText, scanRules: scanRules, detectType: detectType, startsWith: startsWith, defangList: defangList, fnv: fnv, SEV: SEV, sortFindings: sortFindings, scoreFindings: scoreFindings, extractStrings: extractStrings }
   };
 });
