@@ -2,6 +2,710 @@
  "updated": "2026-12-18",
  "stories": [
   {
+   "id": "hmrc-weblogic-cve-2017-10271-8-5m-contact-records-2026-12",
+   "title": "HMRC: an Oracle WebLogic flaw from 2017 was left unpatched after a 2023 warning, and attackers took 8.5 million customer contact records; the regulator's reprimand became public on 18 December and HMRC will not write to those affected",
+   "status": "Developing",
+   "severity": "Medium",
+   "topic": "Data breach",
+   "started": "2026-12-18",
+   "updated": "2026-12-18",
+   "takeaways": [
+    "On 18 December the UK's data protection regulator published a reprimand of HM Revenue and Customs over a 2023 intrusion in which about 8.5 million customer contact records were extracted from a legacy data centre. [1][2][3]",
+    "The entry point was CVE-2017-10271, a remote-code-execution flaw in Oracle WebLogic Server that a third party reported to HMRC in March 2023; HMRC decided not to patch it because it planned to leave the data centre. [1][2]",
+    "The records hold names, addresses and when people contacted HMRC. HMRC and the regulator describe the data as low risk and HMRC found no account access, fraud or financial loss. [3][4]",
+    "HMRC says affected people do not need to contact it and has not said it will write to them. [3] The Record's headline says they were never told, while HMRC reported the incident to the regulator in February 2024. [1][3]",
+    "Argos view: Medium. The data is low sensitivity, but the case is a clear governance failure on a vulnerability that CISA has listed as exploited since February 2022, and the unnotified names and addresses are usable for targeted phishing. [1][5]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping of exploitation of CVE-2017-10271 on a WebLogic server. [1][2]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1041",
+     "label": "Exfiltration Over C2 Channel",
+     "note": "Argos mapping of repeated extraction of contact records; the sources do not describe the channel. [1][2]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1588.006",
+     "label": "Obtain Capabilities: Vulnerabilities",
+     "note": "Argos mapping of reuse of a long-public vulnerability; the sources say a second flaw, CVE-2020-2555, was attempted without success. [1][4]"
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2017",
+     "t": "CVE-2017-10271 disclosed",
+     "x": "The Record describes the WebLogic flaw as first disclosed in 2017 and easily exploitable. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2022-02-10",
+     "t": "CISA adds the flaw to its exploited list",
+     "x": "The CISA Known Exploited Vulnerabilities catalogue lists CVE-2017-10271 as added on 10 February 2022 with a due date of 10 August 2022, and marks ransomware use as known. [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2023-03",
+     "t": "Third party reports the flaw to HMRC",
+     "x": "HMRC judged the risk acceptable because it planned to leave the data centre. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2023-09-01",
+     "t": "Server exploited",
+     "x": "City AM reports that on 1 September 2023 a hacker exploited a high-risk vulnerability in a server used by HMRC and extracted 8.5 million contact records. [2]",
+     "s": [
+      2
+     ]
+    },
+    {
+     "d": "2023-10-25",
+     "t": "Last confirmed attacker activity",
+     "x": "Attackers extracted data on multiple occasions and were active, undetected by HMRC, until at least 25 October 2023. [1][4]",
+     "s": [
+      1,
+      4
+     ]
+    },
+    {
+     "d": "2024-01",
+     "t": "NCSC alerts HMRC",
+     "x": "The National Cyber Security Centre warned HMRC of a possible cyberattack in early January 2024. [2][4]",
+     "s": [
+      2,
+      4
+     ]
+    },
+    {
+     "d": "2024-02",
+     "t": "Incident reported to the regulator; patching starts",
+     "x": "HMRC reported the incident to the Information Commission in February 2024. [3] The Record places the start of patching in February 2024 and completion in December 2024. [1]",
+     "s": [
+      1,
+      3
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Reprimand and HMRC response published",
+     "x": "The regulator issued the reprimand and HMRC published a response accepting the findings in full. [2][3]",
+     "s": [
+      2,
+      3
+     ]
+    },
+    {
+     "d": "2028-12-31",
+     "t": "Planned closure of legacy data centres",
+     "x": "HMRC expects to close all remaining legacy data centres by the end of 2028. [3]",
+     "s": [
+      3
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "The Information Commission, which the sources also call the ICO, reprimanded HMRC on Friday 18 December for failing to patch CVE-2017-10271, a flaw in Oracle's WebLogic Server first disclosed in 2017. [1][2] Attackers used it in 2023 to extract about 8.5 million customer contact records from a legacy HMRC data centre. [2][3]",
+      "HMRC's own account is brief: in late 2023 a third party gained unauthorised access to a limited subset of customer contact records, the National Cyber Security Centre alerted HMRC in January 2024, and HMRC reported the incident to the regulator in February 2024. [3] It says no personal or business tax accounts were accessed, and that it found no evidence of fraud or financial loss. [3]",
+      "Argos view: the case is being read closely because of the decision trail. A third party told HMRC about the vulnerability in March 2023, and HMRC's decision not to patch rested on a plan to leave the data centre. [1][2] The regulator found the breach could have been avoided and that the risk to personal data should have outweighed the cost and disruption of patching. [1]",
+      "Argos view: for a financial-services reader, the lesson is less about HMRC's data than about exception handling. A risk acceptance tied to a migration date is only as good as the migration date, and here the date slipped while the flaw stayed exposed. [1]"
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "CVE-2017-10271 is a remote-code-execution flaw in Oracle WebLogic Server. [5] CISA's Known Exploited Vulnerabilities catalogue lists it, with the entry added on 10 February 2022, a remediation due date of 10 August 2022, and the field for ransomware-campaign use set to Known. [5] The catalogue entry says only that the product contains a vulnerability allowing remote code execution and instructs users to apply vendor updates. [5]",
+      "The affected component and precondition, as the sources describe them, are a WebLogic server reachable by the attacker in a legacy data centre. [1][2] The sources do not give the affected WebLogic versions or say whether the server faced the internet, and Argos has not opened Oracle's advisory, so Argos does not state version ranges. [1][2][5]",
+      "Argos view: the control failure was not technical complexity. The Record reports that HMRC's patch policy required high-risk fixes within 30 days while the government's Cyber Essentials standard calls for 14 days, and that HMRC had not scanned the systems for vulnerabilities or run penetration tests beforehand. [1] The regulator found that HMRC breached data protection law; City AM dates the breaches from May 2018 and The Record from 2018, both to 2024. [1][2]",
+      "HMRC told the regulator that attackers also tried CVE-2020-2555, a second Oracle flaw, without success. [1][4] The CISA catalogue lists that flaw as added on 3 November 2021 and describes it as unauthenticated remote code execution over T3 or HTTP in Oracle Coherence and other Oracle products. [5]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "HMRC and the regulator put the count at 8.5 million customer contact records. [2][3] The fields are names, addresses and details of when each customer contacted HMRC. [3] The Record describes the source as call-centre records. [1]",
+      "One detail differs between accounts. [2][3] City AM reports that more sensitive data on one person was also taken, naming date of birth, sex, telephone numbers and National Insurance number. [2] HMRC's statement describes the records as limited to names, addresses and contact details, and does not mention that individual. [3] Argos cannot reconcile the two without the reprimand text.",
+      "Geography and sector are the UK taxpayer and customer base; the sources give no breakdown. [1][3] HMRC says the ICO notes that this type of information may already have been in the public domain. [3]"
+     ]
+    },
+    {
+     "h": "Attack chain and ATT&CK mapping",
+     "p": [
+      "Argos reads the sources as supporting a short chain. A WebLogic server in the legacy data centre was exploited through CVE-2017-10271 (Argos mapping: T1190). [1][2] The attackers then extracted contact records on multiple occasions, remaining undetected until at least 25 October 2023 (Argos mapping: exfiltration, T1041, channel unknown). [1][4] The attempt on CVE-2020-2555 failed. [1][4]",
+      "What the sources do not say is how the attackers moved from the WebLogic host to the database or file store holding the call-centre records, which tools they used, or whether they installed persistence. [1][2][3] No malware, tooling or infrastructure indicators have been published in the sources Argos opened. [1][2][3][4]",
+      "Argos note: the timing detail also differs between sources. The Record says the regulator stopped requiring HMRC progress reports on 25 August 2023, a week before the attack began. [1] City AM gives 1 September 2023 as the day a hacker exploited the vulnerability and says the attacker struck on multiple occasions in October 2023. [2] These are consistent, since one dates the first exploitation and the other the later extractions."
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "No source names an attacker. [1][2] HMRC declined to name one, to say whether the intrusion was part of a wider campaign, or to say who approved leaving the flaw unpatched. [1] CISA's catalogue notes known ransomware use of CVE-2017-10271 in general, but nothing links HMRC's intruder to ransomware, and no extortion or leak has been reported. [1][5] Argos does not attribute."
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "No indicators of compromise were published in any of the sources. [1][2][3][4] Argos therefore lists none and offers no detection rule.",
+      "Hunting guidance that follows from the sources is about inventory and exposure rather than signatures: look for WebLogic Server instances in legacy or end-of-life environments, check them against the CISA catalogue entry for CVE-2017-10271, and review any exception that deferred their patching. [1][5] This is Argos's reading of the case, not a source's instruction."
+     ]
+    },
+    {
+     "h": "Mitigation and what it does not cover",
+     "p": [
+      "HMRC says that during 2024 it eliminated the specific risk from vulnerabilities in the legacy data centre, added measures to protect customer data, and is strengthening monitoring and moving from legacy data centres to cloud-based platforms, with closure of the remaining ones expected by the end of 2028. [3] It will report progress annually in its Annual Report and Accounts. [3]",
+      "The vendor-level fix for CVE-2017-10271 is applying Oracle's update, per CISA's required action. [5] What that does not cover is the governance gap: HMRC would not say whether other legacy systems still carry unpatched flaws. [1]",
+      "It also does not address the people whose data was taken. [1][3] HMRC decided not to contact the 8.5 million, citing the low-risk assessment, while its own breach report warned that those affected could be targeted by phishing and that the details could be sold on the dark web. [1][3] The regulator did not find that HMRC was legally required to notify them, but said that without notification they may be unable to attribute any harm to the breach. [1][4]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "This was HMRC's second reprimand; the first was in January 2022. [1] Neither The Record nor City AM reports a monetary penalty. [1][2] The reputational and parliamentary consequences are not yet visible in the sources.",
+      "For banks and insurers the practical exposure is secondary: 8.5 million names and addresses linked to a tax authority contact are useful for impersonation calls and letters. [1][3] Argos suggests fraud teams add HMRC-themed contact to their customer warnings; the sources do not report any such misuse. [3]",
+      "For any regulated firm, the case is a worked example of how a regulator treats a documented risk acceptance: the ICO weighed the cost of patching against the risk to personal data and found against the organisation. [1]"
+     ]
+    },
+    {
+     "h": "What is not known, conflicting accounts and Argos assessment",
+     "p": [
+      "Not known: who the attacker was, what else they could reach, how the data moved off the network, whether any of it has been sold or used, and who approved the decision not to patch. [1] The reprimand text itself was not opened by Argos; the findings above come from The Record, City AM, Cybersixt and HMRC's own response. [1][2][3][4]",
+      "Conflicts: The Record's headline says victims were never told, yet HMRC reported to the regulator in 2024; the accurate reading is that the regulator was told and the individuals were not. [1][3] City AM names extra sensitive fields for one person that HMRC's statement does not. [2][3] The Record and Cybersixt describe patching running from February to December 2024, while HMRC says it removed the risk during 2024. [1][3][4] The date of the regulator's notice of provisional findings is given as 16 October without a year. [2]",
+      "Argos rates this Medium and Developing, with moderate confidence. The findings rest on HMRC's own statement plus two news accounts of the reprimand; the extra-fields claim is single-source. [2][3] Over 7 to 30 days Argos expects parliamentary questions and calls for HMRC to notify people, and little technical news. What would raise the rating: evidence of misuse of the records, or confirmation that other legacy systems carry unpatched exploited flaws."
+     ]
+    }
+   ],
+   "table": {
+    "title": "HMRC incident: who reports what about the 2023 intrusion",
+    "head": [
+     "Item",
+     "Reported value",
+     "Source"
+    ],
+    "rows": [
+     [
+      "Records extracted",
+      "About 8.5 million customer contact records",
+      "[2][3]"
+     ],
+     [
+      "Fields",
+      "Names, addresses, details of when customers contacted HMRC",
+      "[3]"
+     ],
+     [
+      "First exploitation",
+      "1 September 2023",
+      "[2]"
+     ],
+     [
+      "Last confirmed activity",
+      "At least 25 October 2023",
+      "[1][4]"
+     ],
+     [
+      "Alerted by NCSC",
+      "January 2024",
+      "[2][3]"
+     ],
+     [
+      "Reported to the regulator",
+      "February 2024",
+      "[3]"
+     ],
+     [
+      "Patching complete",
+      "December 2024",
+      "[1][4]"
+     ],
+     [
+      "Legacy data centres closed",
+      "Expected by end of 2028",
+      "[3]"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Search asset inventory and external scans for Oracle WebLogic Server instances, and confirm each is patched against every entry on the CISA exploited list",
+     "owner": "Vulnerability management lead",
+     "when": "within 7 days",
+     "invest": "low",
+     "risk": "Exploitation of long-known WebLogic flaws",
+     "metric": "No unpatched WebLogic instance without a dated, approved plan",
+     "src": [
+      5
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Review every open risk acceptance that defers patching for a migration or decommission, and set an expiry no later than the vulnerability policy deadline",
+     "owner": "CISO or risk committee",
+     "when": "within 14 days",
+     "invest": "low",
+     "risk": "Deferred patching that outlives its justification",
+     "metric": "Share of deferrals with an expiry date and owner",
+     "src": [
+      1
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Add HMRC-themed contact to customer fraud warnings and watch for impersonation calls and letters using names and addresses",
+     "owner": "Fraud operations lead",
+     "when": "within 30 days",
+     "invest": "low",
+     "risk": "Targeted phishing using the unnotified records",
+     "metric": "Warning issued; reports of HMRC impersonation tracked",
+     "src": [
+      1,
+      3
+     ]
+    }
+   ],
+   "iocs": [],
+   "detections": [],
+   "families": [],
+   "assets": "Legacy data centres, internet-reachable Oracle WebLogic and other Oracle middleware, patch-exception registers, and customer-facing fraud teams exposed to impersonation of UK government bodies.",
+   "gaps": [
+    "The reprimand text was not opened by Argos; findings come from HMRC's response and news accounts. [1][2][3]",
+    "Attacker identity, tooling and the path from the WebLogic server to the records are not published. [1][2]",
+    "WebLogic versions affected and whether the server faced the internet are not stated. [1][2]",
+    "The sources disagree on whether extra sensitive fields were taken for one person. [2][3]",
+    "Whether other HMRC legacy systems carry unpatched flaws was not answered. [1]"
+   ],
+   "related": {
+    "q": "HMRC"
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "British tax agency was hacked and never told 8.5 million people their data was stolen",
+     "pub": "The Record (Recorded Future News)",
+     "date": "18 Dec 2026",
+     "url": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
+     "type": "News"
+    },
+    {
+     "n": 2,
+     "title": "HMRC reprimanded by data watchdog over cyberattack affecting 8.5m people",
+     "pub": "City AM",
+     "date": "18 Dec 2026",
+     "url": "https://www.cityam.com/hmrc-reprimanded-by-data-watchdog-over-cyberattack-affecting-8-5m-people/",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "HMRC's response to the Information Commission report on a 2023 data incident",
+     "pub": "HM Revenue and Customs (GOV.UK)",
+     "date": "18 Dec 2026",
+     "url": "https://www.gov.uk/government/publications/hmrcs-response-to-the-information-commission-report/hmrcs-response-to-the-information-commission-report-on-a-2023-data-incident",
+     "type": "Government"
+    },
+    {
+     "n": 4,
+     "title": "HMRC data breach: 8.5 million contact records stolen in 2023",
+     "pub": "CyberSixt",
+     "date": "18 Dec 2026",
+     "url": "https://cybersixt.com/originals/hmrc-data-breach",
+     "type": "News"
+    },
+    {
+     "n": 5,
+     "title": "CISA Known Exploited Vulnerabilities catalogue, entries CVE-2017-10271 and CVE-2020-2555 (Argos copy, kev.json released 17 Dec 2026)",
+     "pub": "CISA (via Argos data)",
+     "date": "17 Dec 2026",
+     "url": "kev.json",
+     "type": "Argos data"
+    }
+   ]
+  },
+  {
+   "id": "orlen-tauron-cyberattacks-poland-energy-2026-12",
+   "title": "Orlen and Tauron: a ransomware attack halted gas trading and card payments at Poland's largest fuel group and spread to Lithuania, Slovakia and Czechia, while a second Polish utility probes a customer-data breach, days after Poland and the UK named FSB Centre 16 for the 2025 grid attack",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Critical infrastructure",
+   "started": "2026-12-17",
+   "updated": "2026-12-18",
+   "takeaways": [
+    "Orlen, Poland's main oil refiner and gas wholesaler, was hit by a cyberattack on 17 December that suspended gas trading on the Polish Power Exchange, disrupted card payments at fuel stations and led it to disconnect its Plock refinery from its IT systems; the refinery kept running. [1][2]",
+    "On 18 December the digital affairs minister confirmed ransomware was used; reporting does not say whether a ransom was demanded. [1]",
+    "Tauron, which supplies electricity to nearly 6 million customers, said the same day that two retail subsidiaries may have lost personal data on a significant number of customers; it gave no count and no data types. [1]",
+    "Nobody has been formally blamed. [1][2] An energy minister said Orlen suspected Russia and a spokesperson said the attack likely came from the East, while a government spokesperson said there was no information linking the two incidents. [1][2]",
+    "Context matters: three days earlier Poland and the UK attributed the destructive attack of 29 December 2025 on Polish wind, solar and heat-and-power sites to FSB Centre 16. [3][4] ESET had attributed that malware to Sandworm instead, and the attributions differ between the sources Argos opened. [3][4][6][7][8]",
+    "Argos view: High, not Critical. Refineries and power plants kept operating and recovery began the same day, but the incident reached four countries and a payment and trading layer that Argos readers depend on. Argos treats the link to the 2025 operation as unproven. [1][2]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1486",
+     "label": "Data Encrypted for Impact",
+     "note": "Argos mapping of the ransomware the Polish minister confirmed at Orlen. [1]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1485",
+     "label": "Data Destruction",
+     "note": "Argos mapping of the wiper used against Polish energy sites on 29 December 2025 (ESET names DynoWiper). [5][6]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1078.001",
+     "label": "Valid Accounts: Default Accounts",
+     "note": "Argos mapping of the scanning for default or weak credentials that a US-led advisory attributed to Centre 16 operators. [7]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1489",
+     "label": "Service Stop",
+     "note": "Argos mapping of Orlen's precautionary shutdown of systems and disconnection of the Plock refinery from IT. [1][2]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1499",
+     "label": "Endpoint Denial of Service (impact only)",
+     "note": "Argos shorthand for loss of availability at payment, trading and dispatch systems; sources do not describe a denial-of-service technique. [1][2]"
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2025-08-20",
+     "t": "FBI report links Berserk Bear and Dragonfly to Centre 16",
+     "x": "A report cited by Reuters tied the Berserk Bear and Dragonfly clusters to the FSB's Centre 16. [8]",
+     "s": [
+      8
+     ]
+    },
+    {
+     "d": "2025-12-29",
+     "t": "Destructive attack on Polish energy sites",
+     "x": "Coordinated attacks hit more than 30 wind and solar farms, a combined heat and power plant serving nearly 0.5 million customers and a manufacturer; some renewable sites lost grid communications and remote control, and security software blocked a wiper at the heat plant. [5][8][9]",
+     "s": [
+      5,
+      8,
+      9
+     ]
+    },
+    {
+     "d": "2026-01-30",
+     "t": "CERT Polska report reaches the press",
+     "x": "Reuters reported that CERT Polska judged the FSB likely responsible and called the attacks purely destructive. [8] ESET had meanwhile attributed the malware to Sandworm with moderate confidence. [6][8]",
+     "s": [
+      6,
+      8
+     ]
+    },
+    {
+     "d": "2026-02-02",
+     "t": "Polish government publishes report page",
+     "x": "The energy ministry page summarised the incident and linked the full CERT Polska report in Polish and English. [5]",
+     "s": [
+      5
+     ]
+    },
+    {
+     "d": "2026-06",
+     "t": "UK energy-sector attack",
+     "x": "The UK later attributed a June attack on a small British energy-sector target to Centre 16; impact was limited. [4][9]",
+     "s": [
+      4,
+      9
+     ]
+    },
+    {
+     "d": "2026-07-13",
+     "t": "UK and EU attribute the Polish attack to Centre 16",
+     "x": "The UK and EU named Centre 16 in the first joint cyber sanctions package; sources date the announcement 12 or 13 July. [4][7]",
+     "s": [
+      4,
+      7
+     ]
+    },
+    {
+     "d": "2026-12-14",
+     "t": "Poland and UK restate attribution; UK sanctions Centre 16",
+     "x": "Poland's foreign ministry cited a very high degree of confidence for the 2025 attack and the UK said Centre 16 was almost certainly behind the June attack. [3][4]",
+     "s": [
+      3,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Orlen attacked; Tauron discloses possible breach",
+     "x": "Orlen halted gas trading and disconnected its Plock refinery from IT; Tauron said two retail subsidiaries may have lost customer data. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Ransomware confirmed; recovery under way",
+     "x": "The digital affairs minister confirmed ransomware and said the situation was much improved, with some disruption possibly continuing. [1]",
+     "s": [
+      1
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "On Thursday 17 December Orlen, Poland's largest oil refiner and gas wholesaler, was hit by a cyberattack that Business Insider Polska reported first. [2] Orlen halted gas trading on the Polish Power Exchange and disconnected its Plock refinery from IT systems; it said the refinery and its energy plants kept operating normally. [1][2] A Reuters witness saw card payments blocked at a Warsaw fuel station while cash was accepted. [2]",
+      "On Friday 18 December Digital Affairs Minister Krzysztof Gawkowski confirmed the attackers used ransomware, and said the situation had improved a great deal although some disruption might persist. [1] Orlen said on Thursday that it had begun restoring fuel distribution from its depots and that electronic systems would return to normal gradually. [1]",
+      "Separately, Tauron, a largely state-owned utility in Katowice that supplies nearly 6 million customers, said it was investigating a possible breach of IT systems used by two energy retail subsidiaries. [1] Its preliminary view is that an unauthorised party may have obtained personal data of a significant number of customers, and it restricted access to some systems and warned of disruption to online customer services. [1]",
+      "Argos view: the combination matters more than either event. Fuel payments, wholesale gas trading and retail energy billing are the points where an energy outage becomes a financial-services problem, and they failed or were put at risk in the same 48 hours in which Poland and the UK publicly named Russia's FSB for earlier attacks on energy infrastructure. [1][3][4]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "Orlen runs about 3,500 fuel stations across Europe, nearly 2,000 of them in Poland, with refineries in Poland, Lithuania and the Czech Republic and oil and gas production in Norway and Canada. [1][2] The Record reports effects in Poland, Lithuania, Slovakia and the Czech Republic. [1]",
+      "In Lithuania all 30 stations were suspended; in Slovakia the whole station network was temporarily closed; and in the Czech Republic Orlen Unipetrol said wholesale order processing and delivery arrangements were temporarily affected, at a company that operates the country's two refineries and supplies roughly half its fuel needs. [1] Warsaw Chopin Airport reported delays in aircraft refuelling; a spokesperson said three companies deliver fuel and only one was affected. [1]",
+      "The Tauron incident is described only in general terms: two retail subsidiaries, a significant number of customers, no count and no list of data types. [1] Minister Gawkowski said it posed no threat to Tauron's wider operations. [1]",
+      "Reuters also notes that the Czech Interior Ministry shut systems after a cyberattack detected the previous Thursday, disrupting ID, passport and driving licence services, and mentions a broader wave of attacks on critical infrastructure this year; nothing in the sources links the ministry incident to Orlen. [2]"
+     ]
+    },
+    {
+     "h": "Attack chain and ATT&CK mapping: what is and is not known",
+     "p": [
+      "For the Orlen incident the sources give almost no technique detail. They establish that ransomware was used, that systems were shut down as a precaution, and that the refinery was cut off from IT while it kept running. [1][2] The ministers did not say how the attackers got in, which family was used, or whether data was stolen or a ransom demanded. [1]",
+      "The attack steps below are therefore Argos's mapping of what the sources do say and should not be read as a reconstructed kill chain. Impact: encryption of data (T1486) and a defensive shutdown of services (T1489). [1][2] Initial access and lateral movement are unknown.",
+      "For the 29 December 2025 operation the sources are more specific. CERT Polska's summary says the attackers used specialised malware to permanently destroy data and block industrial devices, affecting both IT systems and physical industrial equipment, and that the operation was not financially motivated. [5] Some renewable sites lost grid communications and remote equipment control, but generation continued, and security software stopped a data-wiping attempt at the heat-and-power plant. [9] ESET named the wiper DynoWiper and says its products detect it as Win32/KillFiles.NMO. [6]",
+      "A US-led joint advisory co-signed by about a dozen allies warned that Centre 16 operators were scanning for devices with default or weak credentials. [7] If the same tradecraft was used in Poland, the precondition is an internet-reachable device with a default or weak credential, but the sources do not state that this was the entry point. [7] That sentence is Argos's inference."
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "Nobody has formally attributed the Orlen or Tauron incidents. [1] Energy Minister Milosz Motyka said Orlen suspected Russia and an Orlen spokesperson told Reuters the attack likely originated from the East. [1][2] Government spokesperson Adam Szlapka said authorities had no information linking the two incidents. [1] Russia denies cyberattacks on Poland, and the Kremlin called the UK's separate attribution absolutely groundless. [2][9]",
+      "The 2025 attack is a separate matter with a formal attribution. [3][4] Poland's foreign ministry said on 14 December it had a very high degree of confidence that FSB Centre 16 carried out the coordinated attacks of 29 December 2025, naming the group also as Energetic Bear or Static Tundra. [3] The UK said Centre 16 was almost certainly behind a June 2026 attack on a small British energy-sector target, and that the same unit is believed responsible for the Polish attack. [4][9] The Record's wording for Poland's position is high confidence, a wording difference between publishers that Argos could not resolve. [1][3]",
+      "The attribution has been contested. [6][8] ESET attributed the malware to Sandworm, which it links to Russian intelligence, with moderate confidence and noted overlap with earlier Sandworm wiper operations. [6] CERT Polska instead tied the infrastructure to an FSB-linked cluster, and ESET later kept its view while cautioning that other parts of the operation may have involved different groups. [8] The Record says Dragos also pointed to Sandworm and that CERT Polska disputed this. [7] CERT Polska's summary lists the cluster names Static Tundra, Berserk Bear, Ghost Blizzard and Dragonfly without naming Russia itself. [5]",
+      "Argos view: governments, not vendors, have the last word on the 2025 event, but the disagreement means the Sandworm-versus-FSB question is not closed in public evidence. For Orlen, ransomware is a different tool from the wiper seen in 2025, which argues for caution about assuming one actor. [1][5][6]"
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "None of the sources opened for the December incidents publish indicators of compromise, malware names or hashes for Orlen or Tauron. [1][2] ESET says indicators for the 2025 wiper are available only to clients of its private reports. [6] Argos therefore lists no indicators.",
+      "Hunting guidance in the sources is general. The eSecurityPlanet write-up suggests checking vendor remote access by comparing documented segmentation with live connections, confirming who approves vendor sessions and whether they are logged, and testing recovery by restoring an offline device configuration backup in a test environment. [9] The Polish foreign ministry said Poland's Military Counterintelligence Service published router-hygiene recommendations with NATO partners. [3] The joint advisory's warning concerns default or weak credentials on devices. [7]",
+      "Argos suggestion, not from a source: for any organisation that sells into or buys from Orlen, treat any card-payment settlement gaps at Orlen stations on 17 and 18 December as a reconciliation task, and look for phishing that cites the outage."
+     ]
+    },
+    {
+     "h": "Mitigation and what it does not cover",
+     "p": [
+      "Orlen's reported response was to shut systems as a precaution, disconnect its Plock refinery from IT while it kept running, and restore fuel distribution at depots first. [1][2] Gawkowski said state authorities were providing intensive support. [2] Tauron restricted access to some IT systems. [1]",
+      "Government guidance in the sources is directed at the energy sector generally: the UK briefed energy chief executives and says companies must act now, pointing to a National Cyber Action Plan with more than 40 measures. [4] None of that addresses payment, trading or retail-billing systems specifically, and none of it is a patch. [4]",
+      "Isolation of operational technology from IT, which appears to have kept the Plock refinery running, does not protect trading, payments or customer data, which sit on the IT side. [1][2] That is Argos's reading."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "For financial-services readers the immediate exposures are indirect: card payment acceptance and settlement across about 3,500 stations, gas-trading counterparties on the Polish Power Exchange, and credit or insurance exposure to Orlen and its subsidiaries. [1][2] Orlen's operations in Lithuania, Slovakia and the Czech Republic show that a single group-level IT event can cross national regulatory boundaries. [1]",
+      "The Tauron customer-data question will become a data-protection matter if personal data is confirmed to have been taken, but the sources do not report any regulator notification, so Argos does not state one. [1] No source gives financial loss, outage duration beyond the first days, or insurance claims. [1][2]"
+     ]
+    },
+    {
+     "h": "What is not known, conflicting accounts and Argos assessment",
+     "p": [
+      "Not known: the ransomware family and entry point, whether data was stolen from Orlen, whether a ransom was demanded, how many Tauron customers are affected and what data was taken, and whether the two incidents share a cause. [1] The government said it had no information linking them. [1]",
+      "Conflicts: Orlen is said to suspect Russia while the government says it has no attribution and no link between incidents. [1][2] Poland's confidence level for the 2025 attack is quoted as very high on the ministry's own page and as high by The Record. [1][3] ESET and CERT Polska differ on which Russian service was responsible for the 2025 attack. [6][8]",
+      "Argos rates this High with Developing status and moderate confidence in the core facts, which rest on two reports of the same events (The Record and Reuters via Cybernews) and Polish ministers' statements; the Tauron detail is single-source. [1][2] Over 7 to 30 days Argos expects: restoration announcements, a clearer statement on data theft, and possibly a leak-site claim if a criminal group is behind the ransomware. A formal state attribution within 30 days is less likely than not. What would change the assessment: evidence of data theft at Orlen, a leak-site claim, or technical overlap between the ransomware and the 2025 wiper."
+     ]
+    }
+   ],
+   "table": {
+    "title": "Reported effects of the Orlen attack by country, 17 to 18 December 2026",
+    "head": [
+     "Country",
+     "Reported effect",
+     "Source"
+    ],
+    "rows": [
+     [
+      "Poland",
+      "Gas trading suspended on the Polish Power Exchange; card payments disrupted at stations; Plock refinery disconnected from IT but running; refuelling delays at Warsaw Chopin",
+      "[1][2]"
+     ],
+     [
+      "Lithuania",
+      "All 30 stations suspended",
+      "[1]"
+     ],
+     [
+      "Slovakia",
+      "Whole station network temporarily closed",
+      "[1]"
+     ],
+     [
+      "Czech Republic",
+      "Wholesale order processing and delivery arrangements temporarily affected at Orlen Unipetrol",
+      "[1]"
+     ]
+    ]
+   },
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Identify payment, treasury, trading and supply-chain exposure to Orlen, its subsidiaries and Tauron, and confirm card settlement arrangements worked for 17 and 18 December",
+     "owner": "Third-party risk lead",
+     "when": "within 24 h",
+     "invest": "hours",
+     "risk": "Counterparty outage and settlement gaps",
+     "metric": "Exposure list and settlement check completed",
+     "src": [
+      1,
+      2
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Warn customer-facing and fraud teams that Tauron customers may receive phishing that cites the data breach",
+     "owner": "Fraud operations lead",
+     "when": "within 48 h",
+     "invest": "low",
+     "risk": "Social engineering using leaked retail-customer data",
+     "metric": "Alert issued and phishing reports monitored",
+     "src": [
+      1
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Review remote vendor access to OT and IT: compare documented segmentation with live connections and confirm session approval and logging",
+     "owner": "OT security lead",
+     "when": "within 14 days",
+     "invest": "medium",
+     "risk": "Third-party or default-credential access to energy and facility systems",
+     "metric": "Vendor access list reconciled with live connections",
+     "src": [
+      9,
+      7
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Test restoring an offline device configuration backup in a test environment and confirm the device reports expected readings",
+     "owner": "OT engineering lead",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Slow recovery after wiper or ransomware",
+     "metric": "Successful restore test recorded",
+     "src": [
+      9
+     ]
+    }
+   ],
+   "iocs": [],
+   "detections": [],
+   "families": [
+    "DynoWiper"
+   ],
+   "assets": "Exposure to Polish and Central European fuel and energy counterparties, fuel-card and merchant settlement, gas and power trading, and OT-connected facilities with vendor remote access.",
+   "gaps": [
+    "Ransomware family, initial access and any data theft at Orlen are not published. [1]",
+    "Whether a ransom was demanded is not stated. [1]",
+    "Number of Tauron customers affected and the data types are not given. [1]",
+    "No source links the December 2026 incidents to the December 2025 attack; the government says it has no such information. [1]",
+    "No indicators of compromise have been published for either incident. [1][2]"
+   ],
+   "related": {
+    "q": "Orlen"
+   },
+   "sources": [
+    {
+     "n": 1,
+     "title": "Polish energy giants report cyberattacks, warn of service disruptions, possible data theft",
+     "pub": "The Record (Recorded Future News)",
+     "date": "18 Dec 2026",
+     "url": "https://therecord.media/poland-orlen-tauron-cyber-incidents-disruptions",
+     "type": "News"
+    },
+    {
+     "n": 2,
+     "title": "Poland's energy giant Orlen halts gas trading after cyberattack",
+     "pub": "Cybernews (Reuters report)",
+     "date": "17 Dec 2026",
+     "url": "https://cybernews.com/news/orlen-poland-cyberattack-gas-trading-disruption/",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "MFA statement on Russia's hostile cyber activity",
+     "pub": "Ministry of Foreign Affairs of Poland (gov.pl)",
+     "date": "14 Dec 2026",
+     "url": "https://www.gov.pl/web/diplomacy/mfa-statement-on-russias-hostile-cyber-activity",
+     "type": "Government"
+    },
+    {
+     "n": 4,
+     "title": "UK sanctions Russian spies behind cyber-attack on Britain",
+     "pub": "UK Government (gov.uk)",
+     "date": "14 Dec 2026",
+     "url": "https://www.gov.uk/government/news/uk-sanctions-russian-spies-behind-cyber-attack-on-britain",
+     "type": "Government"
+    },
+    {
+     "n": 5,
+     "title": "Cyberattack on energy sector infrastructure in Poland: detailed CERT Polska report published",
+     "pub": "Polish Ministry of Energy (gov.pl)",
+     "date": "2 Feb 2026",
+     "url": "https://www.gov.pl/web/energia/cyberatak-na-infrastrukture-sektora-energii-w-polsce-opublikowano-szczegolowy-raport-cert-polska",
+     "type": "Government"
+    },
+    {
+     "n": 6,
+     "title": "ESET analysts: Russian group Sandworm is behind the December attack on Polish energy",
+     "pub": "ESET (Poland)",
+     "date": "Jan 2026 (no date on page)",
+     "url": "https://www.eset.com/pl/about/newsroom/press-releases/news/analitycy-eset-za-grudniowym-atakiem-na-polska-energetyke-stoi-rosyjska-grupa-sandworm-uderzyli-w-10-rocznice-blackoutu-w-ukrainie/",
+     "type": "Vendor research"
+    },
+    {
+     "n": 7,
+     "title": "Russia's FSB blamed for Poland grid attack as UK and EU impose first joint cyber sanctions",
+     "pub": "The Record (Recorded Future News)",
+     "date": "12 Jul 2026",
+     "url": "https://therecord.media/russia-blamed-for-poland-grid-cyberattack-in-joint-uk-eu-sanctions-package",
+     "type": "News"
+    },
+    {
+     "n": 8,
+     "title": "Polish officials blame Russian domestic spy agency for Dec 29 cyberattacks",
+     "pub": "Reuters via Yahoo News",
+     "date": "30 Jan 2026",
+     "url": "https://www.yahoo.com/news/articles/polish-officials-blame-russian-domestic-193826745.html",
+     "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "UK Sanctions Russia's FSB Unit Over Energy Sector Cyberattack",
+     "pub": "eSecurityPlanet",
+     "date": "15 Dec 2026",
+     "url": "https://www.esecurityplanet.com/threats/news-energy-sector-cyberattack-russia-fsb-emea-uk/",
+     "type": "News"
+    }
+   ]
+  },
+  {
    "id": "brazil-us-section-301-aircraft-sugar-digital-levy-2026-12",
    "title": "Brazil and the United States: a proposed 10% tariff on Embraer jets and a per-kilogram sugar duty head to a 14 January hearing, as Brazil signs a digital levy and pursues a WTO panel, with no retaliation published",
    "status": "Developing",
@@ -44033,12 +44737,13 @@
    "severity": "High",
    "topic": "Financial services",
    "started": "2026-12-09",
-   "updated": "2026-12-15",
+   "updated": "2026-12-18",
    "takeaways": [
     "The Japanese Bankers Association (JBA) says it detected unauthorised access on 9 December to the online self-report and disclosure system of its Personal Credit Information Center, and suspended the service the same day. [1]",
     "About 124,000 people may be affected: about 112,000 who filed a self-report and about 12,000 who requested their credit records online since 14 September 2026. [1][4]",
     "About 8,000 of the disclosure applicants may also have had the report showing their loan information exposed, and some may have had identity document images exposed, a group still being counted. [1][5]",
-    "The affected service is the one many people used to warn lenders after identity documents leaked elsewhere, so the people exposed may already be at raised risk; the link is Argos's reading of reporting that does not claim a direct causal connection. [3][6]"
+    "The affected service is the one many people used to warn lenders after identity documents leaked elsewhere, so the people exposed may already be at raised risk; the link is Argos's reading of reporting that does not claim a direct causal connection. [3][6]",
+    "Argos re-check on 18 December: sources opened for this update add no cause, no attribution and no service resumption date; the association's notices page still showed the 10 December notice as the newest. A separate Japanese loan-application portal run by NTT Data for Kyoto Bank was also breached, with detection on 30 November, which Argos treats as a similar target type, not a proven link. [2][12]"
    ],
    "frameworks": [
     {
@@ -44072,11 +44777,43 @@
      ]
     },
     {
+     "d": "2026-09-26",
+     "t": "Times Car access blocked",
+     "x": "BleepingComputer reports that a third party had accessed Times Car systems at the beginning of September and that access was blocked on 26 September. [11]",
+     "s": [
+      11
+     ]
+    },
+    {
+     "d": "2026-09-28",
+     "t": "Times Car confirms data theft",
+     "x": "Times Car's update confirmed that data on about 6.6 million accounts, including identity-verification document images, had been taken. [11]",
+     "s": [
+      11
+     ]
+    },
+    {
      "d": "2026-09-29",
      "t": "Online applications paused",
      "x": "The credit centre temporarily suspended web applications for self-reports and disclosure, resuming the next day. [2]",
      "s": [
       2
+     ]
+    },
+    {
+     "d": "2026-11-30",
+     "t": "Kyoto Bank portal intrusion detected",
+     "x": "Suspicious access to the Kyoto Bank personal-loan application site, run on NTT Data's platform, was detected and external access blocked. [12]",
+     "s": [
+      12
+     ]
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Kyoto Bank and NTT Data announce",
+     "x": "They said 10,638 applicants had application data exposed and 26 had identity document images exposed. [12]",
+     "s": [
+      12
      ]
     },
     {
@@ -44110,6 +44847,17 @@
      "x": "Argos rechecked the open gaps in this story against newly opened sources. [1]",
      "s": [
       1
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Argos deepening",
+     "x": "Argos added three sources (ASCII.jp twice, BleepingComputer) and re-read the association's notices page; no new facts on cause or resumption were found. [2][10][11][12]",
+     "s": [
+      2,
+      10,
+      11,
+      12
      ]
     }
    ],
@@ -44190,7 +44938,25 @@
      "p": [
       "Some summaries describe the affected platform as an internal system, while the JBA notice and other reports describe the internet application system separate from the core database; Argos follows the notice. [1][7]",
       "The figures of 12,000 and 8,000 are not alternatives: the 8,000 are a subset of the 12,000 disclosure applicants whose loan report may also be exposed. [1][5]",
-      "The 124,000 total adds two application groups; the sources do not say whether one person can appear in both. [1]"
+      "The 124,000 total adds two application groups; the sources do not say whether one person can appear in both. [1]",
+      "Dates for the Times Car intrusion differ in framing rather than substance: Hackread, the earlier source, gives detection on 25 September, while BleepingComputer says a third party had access from the beginning of September and that access was blocked on 26 September. [8][11] The two are compatible, since detection can follow access by weeks, but the first access date is not stated precisely in either. [8][11]"
+     ]
+    },
+    {
+     "h": "Update, 18 December: what three further sources add",
+     "p": [
+      "ASCII.jp's English edition independently repeats the association's figures: about 124,000 people, of whom about 112,000 applied for self-declaration online and about 12,000 for self-disclosure on or after 14 September, with about 8,000 who may also have had their registered disclosure reports exposed. [10] It lists the possibly leaked fields as names, addresses, dates of birth, phone numbers, email addresses and the employer names and phone numbers applicants entered. [10]",
+      "It also repeats that identity-verification document images may be affected for disclosure applicants who used former names or previous addresses, and that the exact number is still being checked. [10] It states that the attacker, the method and the cause were not given. [10] The article is an AI-translated edition of the Japanese original, which is the authoritative version. [10]",
+      "The association's own notices page, as Argos opened it in this run, lists the 10 December notice as its newest entry, above notices from 4 November, 20 October and 2 October about processing times and from 29 and 30 September about the web-application suspension and resumption. [2] The page gives a freephone number of 0120-540-558 and, from mobile phones, 03-3214-5020, open Monday to Friday 9:00 to 12:00 and 13:00 to 17:00. [2] The tool did not show the date of the stored copy, so Argos treats it as showing no update since 10 December rather than proof that nothing has changed since. [2]"
+     ]
+    },
+    {
+     "h": "Pattern: other Japanese intake portals that hold identity evidence",
+     "p": [
+      "Three Japanese incidents in 2026 involve web systems that collect identity evidence from consumers, and the sources describe them separately. [8][10][12] Argos has not found a source that links them.",
+      "Times Car: BleepingComputer reports that a third party accessed Times Car systems at the beginning of September, that the company announced the incident on 25 September and blocked access on 26 September, and that on 28 September it confirmed theft of data on about 6.6 million current and former members and members of its corporate programme. [11] The data included names, addresses, dates of birth, telephone numbers, email addresses, driver's licence information and identity-verification documents including licence images, and the company said passwords were stored in a form that cannot be restored and that credit card data was unaffected. [11] It reported no evidence that the data had been posted online. [11]",
+      "Kyoto Bank and NTT Data: on 2 December they announced that suspicious access to the bank's personal-loan application site, which runs on NTT Data's Loan Digital Platform, had been detected on 30 November. [12] The bank blocked external access and suspended the service. [12] It said 10,638 people who completed online applications on or after 1 June 2026 had names, addresses, phone numbers and application details from the message box exposed, and 26 people had images of driver's licences, My Number cards or health-insurance qualification documents exposed. [12] It was emailing affected people one by one and reported no confirmed secondary damage at 2 December. [12]",
+      "Argos view: the shared feature is not an actor but an architecture. Intake portals for loans, credit checks and identity self-reports gather verified identity data in one place, often outside the hardened core system, and are run by an association or a vendor rather than the lender. [1][10][12] The Times Car breach is a different kind of operator, but it supplied the document images that people then tried to protect through self-reports, so the chain of exposure is real even if the intrusions are unrelated. [3][6][11]"
      ]
     },
     {
@@ -44204,7 +44970,8 @@
      "p": [
       "Unknown: cause, intrusion duration, confirmed exfiltration, number of document images, how individuals will be told, and when service resumes. [1]",
       "The Argos source set does not include a full account of the 11 December press conference: the one detailed report found could not be opened, and the public broadcaster's page showed only its opening. [9]",
-      "Argos view: Confirmation that document images or loan reports were copied out, a sale or leak of the data, or fraud traced to it would push this toward Critical; a finding that records were not read would lower it."
+      "Argos view: Confirmation that document images or loan reports were copied out, a sale or leak of the data, or fraud traced to it would push this toward Critical; a finding that records were not read would lower it.",
+      "Added 18 December: still unknown are the cause, whether the Kyoto Bank and association incidents share a vendor or technique, and the date the online service will return. [1][2][10][12]"
      ]
     },
     {
@@ -44283,12 +45050,28 @@
       1,
       8
      ]
+    },
+    {
+     "priority": "P2",
+     "a": "Inventory loan, credit-check and identity-document intake portals run by vendors or industry bodies, confirm each is segmented from the core system, and cut how long uploaded identity images are kept",
+     "owner": "Third-party risk lead",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Mass exposure of identity evidence through intake systems outside the core platform",
+     "metric": "Portal list with owner, segmentation status and document retention period",
+     "src": [
+      1,
+      10,
+      12
+     ]
     }
    ],
    "assets": "Credit bureau data, identity document images, lending and card onboarding, contact centres.",
    "gaps": [
     "Checked 15 Dec, still not public: cause, method, indicators or confirmation that data left. [1]",
-    "The Times Car overlap is a timing observation, not an established link. [3]"
+    "The Times Car overlap is a timing observation, not an established link. [3]",
+    "No source opened by 18 December states a resumption date for the online service or the cause of the intrusion. [2][10]",
+    "Whether the Kyoto Bank and NTT Data incident, the Times Car breach and this incident share a vendor, technique or actor is not stated in any source. [8][11][12]"
    ],
    "related": {
     "q": "Japan"
@@ -44364,6 +45147,30 @@
      "pub": "NHK",
      "date": "11 Dec 2026",
      "url": "https://news.web.nhk/newsweb/na/nd-20261211de90439",
+     "type": "News"
+    },
+    {
+     "n": 10,
+     "title": "Japanese Bankers Association credit bureau online system hit by unauthorised access, about 124,000 may be affected (English edition)",
+     "pub": "ASCII.jp",
+     "date": "11 Dec 2026",
+     "url": "https://ascii.jp/en/elem/000/004/460/4460069/",
+     "type": "News"
+    },
+    {
+     "n": 11,
+     "title": "Times Car confirms data breach affecting 6.6 million user accounts",
+     "pub": "BleepingComputer",
+     "date": "28 Sep 2026",
+     "url": "https://bleepingcomputer.com/news/security/times-car-confirms-data-breach-affecting-66-million-user-accounts",
+     "type": "News"
+    },
+    {
+     "n": 12,
+     "title": "Kyoto Bank and NTT Data: unauthorised access to the personal loan application website (English edition)",
+     "pub": "ASCII.jp",
+     "date": "3 Dec 2026",
+     "url": "https://ascii.jp/en/elem/000/004/457/4457433/",
      "type": "News"
     }
    ]
@@ -96410,13 +97217,14 @@
    "severity": "High",
    "topic": "Vulnerabilities",
    "started": "2026-12-10",
-   "updated": "2026-12-16",
+   "updated": "2026-12-18",
    "takeaways": [
     "GitLab released 19.6.4, 19.5.11 and 19.4.13 on 15 December for a flaw it rates Critical in ExifTool, the image-metadata tool it uses. [1][2]",
     "ExifTool 13.20 to 13.67 passes part of a crafted JSON object in image metadata to Perl's eval when tags are copied, according to the CPAN Security Group advisory. [3]",
     "Self-managed GitLab CE and EE from 18.7.0 are affected; GitLab.com is patched and Dedicated customers need no action. [1][2]",
     "Self-compiled installations also need ExifTool 13.68 or later, and any other application that copies tags from untrusted images with ExifTool has the same upstream problem. [1][3]",
-    "No in-the-wild exploitation has been reported in the sources opened. [5][6]"
+    "No in-the-wild exploitation has been reported in the sources opened. [5][6]",
+    "Update 18 December: sources disagree on whether an account is needed. [9][10] Rescana, quoting GitLab's detection guidance, says the attacker needs a signed-in account that can upload an image, so open sign-up makes exposure wider; Ostorlab says GitLab has not said. CISA's entry in the CVE record, as relayed by Rescana, scores it 9.8 with no privileges required and records Exploitation: none, Automatable: yes, Technical Impact: total. [9][10]"
    ],
    "frameworks": [
     {
@@ -96473,6 +97281,32 @@
      "s": [
       7,
       8
+     ]
+    },
+    {
+     "d": "2026-12-16",
+     "t": "CISA record entry: exploitation none",
+     "x": "Rescana reports that CISA's SSVC entry in the CVE record, dated 16 December, lists Exploitation: none, Automatable: yes and Technical Impact: total, and that the flaw is not in the KEV catalogue version 2026.12.16. [9]",
+     "s": [
+      9
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "HOL review: no public exploit",
+     "x": "HOL reported no evidence of exploitation in the wild and no public exploit code, while noting the advisory gives enough detail to write a payload. [11]",
+     "s": [
+      11
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Argos deepening",
+     "x": "Argos added three sources on authentication, severity scoring and detection; none reports exploitation. [9][10][11]",
+     "s": [
+      9,
+      10,
+      11
      ]
     }
    ],
@@ -96540,7 +97374,19 @@
      "p": [
       "Unknown: the conditions GitLab refers to, whether an unauthenticated user can reach the vulnerable processing, a CVSS vector in the opened sources and whether anyone has exploited it. [1][5][6] GitLab's security issue details are due to become public 90 days after the release. [1]",
       "The sources agree on versions and mechanism. Threadlinqs said it could not confirm the CVE in NVD or CVE.org when it researched the flaw, while Brandefense says NVD published the record on 13 December; the oss-security post of that date confirms the identifier was public. [3][5][6]",
-      "On severity, GitLab rates the issue Critical, but the CPAN Security Group record carries no CVSS metrics and SecurityOnline showed the score as awaiting analysis on 16 December, so numeric scores quoted by aggregators should not be treated as vendor scores. [1][7][8]"
+      "On severity, GitLab rates the issue Critical, but the CPAN Security Group record carries no CVSS metrics and SecurityOnline showed the score as awaiting analysis on 16 December, so numeric scores quoted by aggregators should not be treated as vendor scores. [1][7][8]",
+      "Added 18 December: Rescana and Ostorlab disagree on whether GitLab says a signed-in account is required, and neither quotes GitLab's own page. [9][10] No source opened reports exploitation, and CISA's SSVC entry as relayed records none. [9][11]"
+     ]
+    },
+    {
+     "h": "Update, 18 December: authentication, scoring and detection details",
+     "p": [
+      "Three further write-ups add detail but disagree on a key point. [9][10] Rescana says GitLab's detection guidance states that an attacker needs a signed-in account that can upload an image, and that on instances with open sign-up a newly registered account is enough. [9] Rescana adds that it could not read GitLab's own pages and is quoting GitLab second-hand. [9] Ostorlab says GitLab has not said whether an account is needed, which file types suffice or which endpoints are reachable, and that GitLab describes the impact as code execution under certain conditions. [10]",
+      "The mechanism is consistent across them. [10][11] Ostorlab says GitLab's Workhorse component runs ExifTool to strip metadata from uploaded JPEG and TIFF images, which is the path that reaches the eval, and that the JSON can sit in EXIF tag 0x9999, read as XiaomiSettings. [10] HOL says the fix is ExifTool 13.68, released on 10 December, and that GitLab publishes no workaround. [11] Rescana quotes GitLab as advising operators to disable open sign-up or require administrator approval, and to ship Workhorse logs to a SIEM, which is a mitigation rather than a fix. [9]",
+      "Scoring differs by publisher. [9][11] Rescana reports that CISA's entry in the CVE record gives CVSS 3.1 of 9.8 with no privileges required, GitLab rates the issue Critical without a score, NVD showed status Received without analysis, and EPSS stood at 0.0051, about the 45th percentile, on 16 December. [9] EPSS is a probability estimate of future exploitation, not evidence that exploitation is happening. [9] HOL's page header shows 9.8 while its body says CPANSec assigned no score and VulDB rates it 6.3, and it does not reconcile them. [11] Rescana itself calls the no-privileges score an overstatement if a signed-in account is required, which is its own reading. [9]",
+      "The sources also differ on small details: Rescana gives the affected ExifTool range as 13.20 through 13.68 although 13.68 is the fixed release, while Ostorlab and HOL say 13.20 through 13.67; and GitLab's guidance uses CWE-94 where the CVE record uses CWE-95. [9][10][11] Argos follows the 13.20 to 13.67 range because the fixed release is 13.68. [3][10][11]",
+      "Detection guidance relayed in these sources is concrete. [9][10][11] Rescana lists Workhorse log lines reading exiftool command failed or preStripExif command failed with a Perl error, plus error while removing EXIF and an HTTP 422 response. [9] It stresses that a rule hit does not confirm code execution and that a successful run leaves no error line. [9] It suggests looking for large size drops between an upload and the stored file, for unexpected child processes of the Perl process, for new git-owned files in temporary or upload directories, and for crontab or SSH changes. [9] Ostorlab gives a log search of the Workhorse log for lines containing exiftool and perl, and HOL says a single matching line warrants investigation, with an error mentioning _ordered_keys_ named as an example. [10][11] Ostorlab also gives version checks, including the bundled ExifTool's own version flag, which must report 13.68 or later on a self-compiled host. [10]",
+      "Argos view: the authentication question changes who must act first. If an account is required, instances with open registration or many low-trust users are the priority; if not, every internet-reachable self-managed instance is. Argos has not seen GitLab's text and treats the authentication claim as unconfirmed, single-source, and therefore plans for the wider case. [9][10]"
      ]
     },
     {
@@ -96589,15 +97435,40 @@
       1,
       2
      ]
+    },
+    {
+     "priority": "P1",
+     "a": "Until patched, disable open sign-up or require administrator approval on self-managed GitLab, and ship Workhorse logs to the SIEM",
+     "owner": "DevSecOps lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Low-trust accounts uploading crafted images",
+     "metric": "Sign-up setting verified and Workhorse logs searchable",
+     "src": [
+      9
+     ]
     }
    ],
    "assets": "Self-managed GitLab CE/EE and any service that copies tags from untrusted images with ExifTool.",
    "gaps": [
     "GitLab has not published the preconditions or whether authentication is needed.",
-    "No in-the-wild exploitation reported."
+    "No in-the-wild exploitation reported.",
+    "Whether a signed-in account is required is disputed between secondary sources and not confirmed from GitLab's own text. [9][10]",
+    "Numeric severity differs across publishers (9.8 from CISA's CVE entry as relayed, none from GitLab and CPANSec, 6.3 from VulDB as reported by HOL). [9][11]"
    ],
    "iocs": [],
-   "detections": [],
+   "detections": [
+    {
+     "lang": "sigma",
+     "title": "GitLab Workhorse ExifTool Perl failure while stripping image metadata (starting point, needs validation)",
+     "code": "title: GitLab Workhorse ExifTool Perl error\nstatus: experimental\nlogsource:\n  product: gitlab\n  service: workhorse\ndetection:\n  selection_cmd:\n    message|contains:\n      - 'exiftool command failed'\n      - 'preStripExif command failed'\n  selection_perl:\n    message|contains: 'perl'\n  condition: selection_cmd and selection_perl\nfalsepositives:\n  - Corrupt or malformed images that make ExifTool fail for other reasons\nlevel: medium\n# Argos note: built from the log strings named in sources 9, 10 and 11, not from a vendor signature. A hit is a reason to investigate, a clean log does not prove safety, and the field names depend on how Workhorse logs are ingested.",
+     "src": [
+      9,
+      10,
+      11
+     ]
+    }
+   ],
    "families": [],
    "sources": [
     {
@@ -96662,6 +97533,30 @@
      "pub": "DEV Community (Jeffrey Ciend)",
      "date": "Dec 2026",
      "url": "https://dev.to/jeffreyciend/cve-2026-151084-remediation-for-packaged-and-self-compiled-gitlab-eh9",
+     "type": "Analysis"
+    },
+    {
+     "n": 9,
+     "title": "GitLab ExifTool flaw lets signed-in users run code through image uploads: update now (CVE-2026-151084)",
+     "pub": "Rescana",
+     "date": "16 Dec 2026",
+     "url": "https://www.rescana.com/post/gitlab-cve-2026-151084-exiftool-flaw-lets-signed-in-users-run-code-through-image-uploads-update-now",
+     "type": "Analysis"
+    },
+    {
+     "n": 10,
+     "title": "GitLab ExifTool RCE via crafted image upload (CVE-2026-151084)",
+     "pub": "Ostorlab",
+     "date": "Dec 2026",
+     "url": "https://blog.ostorlab.co/gitlab-exiftool-rce-cve-2026-151084.html",
+     "type": "Analysis"
+    },
+    {
+     "n": 11,
+     "title": "GitLab patches critical ExifTool flaw CVE-2026-151084 in 19.6.4",
+     "pub": "HOL",
+     "date": "17 Dec 2026",
+     "url": "https://hol.org/blog/gitlab-exiftool-151084",
      "type": "Analysis"
     }
    ]
