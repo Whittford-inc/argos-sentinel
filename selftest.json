@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T03:42:37+00:00",
+ "at": "2026-12-18T05:34:03+00:00",
  "checks": [
   {
    "id": "json",
@@ -17,7 +17,7 @@
    "id": "news_ids",
    "label": "News row ids are unique",
    "status": "ok",
-   "detail": "28077 rows"
+   "detail": "4888 rows"
   },
   {
    "id": "news_shape",
@@ -29,31 +29,31 @@
    "id": "news_age",
    "label": "News hub rebuilt recently",
    "status": "ok",
-   "detail": "built 2026-12-17"
+   "detail": "built 2026-12-18"
   },
   {
    "id": "markets",
    "label": "Markets series fresh",
    "status": "ok",
-   "detail": "37 series, 6 hours old"
+   "detail": "37 series, 1 hours old"
   },
   {
    "id": "symbols",
    "label": "Stock listings well formed",
    "status": "ok",
-   "detail": "20997 rows, 0 malformed"
+   "detail": "20989 rows, 0 malformed"
   },
   {
    "id": "symbols_src",
    "label": "All stock-list sources refreshed",
    "status": "warn",
-   "detail": "failed, showing earlier copy: us, moex, szse, sse, moexwd"
+   "detail": "failed, showing earlier copy: moex, szse, sse, moexwd"
   },
   {
    "id": "pulse",
    "label": "Pulse summary small, fresh, every headline linked",
    "status": "ok",
-   "detail": "105 KB, 0 hours old, 6 headlines, 0 without a link, stale: Earthquakes; Threat feeds; Security news; Feodo, EONET, NHC"
+   "detail": "63 KB, 0 hours old, 6 headlines, 0 without a link, stale: Threat feeds; Security news; Feodo, EONET, NHC; feed: Federal Register: cybersecurity documents"
   },
   {
    "id": "links",
@@ -65,13 +65,13 @@
    "id": "steps",
    "label": "Last update: every step succeeded",
    "status": "warn",
-   "detail": "failed: kev, conflicts, hazards, labelingest, spaceweather, moon, astronews, scinews"
+   "detail": "failed: threat, labelingest, cyberrss, extrafeeds, vulnrichment, definitions"
   },
   {
    "id": "llm",
    "label": "Local Llama tagging has run",
    "status": "ok",
-   "detail": "1454 headlines tagged by llama3.1:8b"
+   "detail": "1502 headlines tagged by llama3.1:8b"
   },
   {
    "id": "llm_review",
@@ -83,13 +83,13 @@
    "id": "events",
    "label": "All-country relations data is fresh and sane",
    "status": "ok",
-   "detail": "1958 pairs, newest day 2026-12-16 (1 days old)"
+   "detail": "1958 pairs, newest day 2026-12-16 (2 days old)"
   },
   {
    "id": "cities",
    "label": "City-tagged news exists",
    "status": "ok",
-   "detail": "4491 stories placed in cities across 160 countries (as of 2026-12-17)"
+   "detail": "3365 stories placed in cities across 60 countries (as of 2026-12-18)"
   }
  ],
  "summary": {
