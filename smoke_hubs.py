@@ -45,6 +45,25 @@ if shutil.which("node"):
             n += 1
             x = subprocess.run(["node", tf], capture_output=True, text=True, cwd=H)
             if x.returncode: bad.append(tf + ": " + (x.stdout.strip().splitlines() or ["failed"])[-1][:200])
+# Data Lab: ARGOS-Data tags, block list, STIX export, CVE enrichment (needs jsdom; skipped when it is not installed)
+ds = open(os.path.join(H, "datalab_search.js"), encoding="utf-8").read()
+for needle in ["function iocLinks", "function stixBundle", "function cveInfo", "function pruneBlocked", "sx-dstix"]:
+    n += 1
+    if needle not in ds: bad.append("datalab_search.js: missing " + needle)
+n += 1
+if "BLOCK" not in open(os.path.join(H, "datalab_fidelity.js"), encoding="utf-8").read(): bad.append("datalab_fidelity.js: no block list")
+if shutil.which("node") and os.path.exists(os.path.join(H, "tests", "datalab_ioc.test.js")):
+    import subprocess
+    env = dict(os.environ)
+    jd = env.get("JSDOM_DIR") or os.path.join(os.path.expanduser("~"), "t")
+    has = subprocess.run(["node", "-e", "require('jsdom')"], capture_output=True, cwd=H).returncode == 0 or os.path.isdir(os.path.join(jd, "node_modules", "jsdom"))
+    if has:
+        n += 1
+        env["JSDOM_DIR"] = jd
+        x = subprocess.run(["node", "tests/datalab_ioc.test.js"], capture_output=True, text=True, cwd=H, env=env)
+        if x.returncode: bad.append("tests/datalab_ioc.test.js: " + (x.stdout.strip().splitlines() or ["failed"])[-1][:200])
+    else:
+        print("note: jsdom not installed, Data Lab jsdom test skipped")
 r = os.path.join(H, "test_tags.py")
 if os.path.exists(r):
     import subprocess

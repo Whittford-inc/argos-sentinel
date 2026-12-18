@@ -116,10 +116,11 @@
   /* BLOCK LIST: names that are also everyday words, so a match in free text is almost always a false name.
      Each entry is a typed key (type:canonical name) and a note. Matches for these keys are dropped when entities are read out of text
      (AF.resolve) and no tagged-indicator card is built for them from a search word (AF.blocked). A direct search for the name still works.
-     A value of "Ransomware claims" means the key is still accepted from records of that data group, where the name is a real leak-site brand.
+     A value of 0 blocks the key everywhere (text matches, ATT&CK and KEV links and the final graph, except when it is the search itself).
+     A value that is a data-group name (for example "Ransomware claims") would still accept the key from records of that group.
      To add or remove one: edit this table, nothing else. Added 2026-12-18 after the 30-query duplicate QA. */
   var BLOCK = {
-    "rg:inc": "Ransomware claims",   // "Inc" is the end of every company name; INC Ransom is only trusted inside the claims feed
+    "rg:inc": 0,                     // "Inc" is the end of every company name (the INC Ransom group is still found by searching its other names)
     "rg:azur": 0,                    // short for Azure / French "azur"
     "rg:eclipse": 0,                 // IDE, solar eclipse
     "rg:tempest": 0,                 // storm, TEMPEST emissions standard

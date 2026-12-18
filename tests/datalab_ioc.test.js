@@ -36,7 +36,10 @@ const errs = [];
   const set = { "rg:inc": { k: "rg:inc", l: "Inc", m: "Inc" }, "ac:silence": { k: "ac:silence", l: "Silence", m: "Silence" }, "vd:linux": { k: "vd:linux", l: "Linux", m: "Linux" }, "ac:apt28": { k: "ac:apt28", l: "APT28", m: "APT28" } };
   const out = AF.resolve(set, { x: "APT28 hackers attacked Linux servers, ransomware Inc silence", g: "Security news" }, {}), ks = Object.keys(out);
   ok("resolve drops blocked names, keeps real ones", ks.indexOf("rg:inc") < 0 && ks.indexOf("ac:silence") < 0 && ks.indexOf("vd:linux") < 0 && ks.some(k => /apt28/.test(k)), ks);
-  const out2 = AF.resolve({ "rg:inc": { k: "rg:inc", l: "INC", m: "INC Ransom" } }, { x: "victim posted by INC ransomware", g: "Ransomware claims" }, {}); ok("INC accepted inside the ransomware claims feed", Object.keys(out2).indexOf("rg:inc") > -1, Object.keys(out2));
+  const out2 = AF.resolve({ "rg:inc": { k: "rg:inc", l: "INC", m: "INC Ransom" } }, { x: "victim posted by INC ransomware", g: "Ransomware claims" }, {}); ok("rg:inc blocked even in the claims feed (value 0)", Object.keys(out2).indexOf("rg:inc") < 0, Object.keys(out2));
+  /* pruneBlocked removes block-listed nodes and their links, keeps the search node */
+  const GP = { nodes: [{ k: "mw:net", t: "mw", l: "Net" }, { k: "ac:apt28", t: "ac", l: "APT28" }, { k: "vd:linux", t: "vd", l: "Linux" }], emap: {}, qk: "vd:linux" }; X.sedge(GP, "ac:apt28", "mw:net", "tool", "x", "s"); X.sedge(GP, "ac:apt28", "vd:linux", "vendor", "x", "s"); X.pruneBlocked(GP);
+  ok("pruneBlocked drops node and its edge", GP.nodes.every(n => n.k !== "mw:net") && Object.keys(GP.emap).length === 1 && GP.nodes.some(n => n.k === "vd:linux"), GP.nodes.map(n => n.k));
   /* iocLinks: co-occurring actor and family */
   const turla = I.actors.turla; ok("fixture entity has families", turla && turla.x.length > 2);
   const mk = (k, t, l) => ({ k, t, l, n: 1, rec: [], hop: 1 });
@@ -62,7 +65,24 @@ const errs = [];
   ok("tag card empty without row", X.ioTagCard(cl, D) === "");
   w.AF.cur = null; const nc = X.ioNameCard(X.ioName(D, ["turla"])); ok("name card", /Turla/.test(nc) && /tagged \(/.test(nc) && /attack\.mitre\.org\/groups\/G0010/.test(nc), nc.slice(0, 120));
   ok("name card empty for null", X.ioNameCard(null) === "");
-  ok("datalab.html cache-bust bumped", /datalab_search\.js\?v=lab5/.test(fs.readFileSync(path.join(R, "datalab.html"), "utf8")));
+  ok("datalab.html cache-bust bumped", /datalab_search\.js\?v=lab6/.test(fs.readFileSync(path.join(R, "datalab.html"), "utf8")));
+  /* STIX export */
+  const GS = { nodes: [mk("ac:apt28", "ac", "APT28"), mk("mw:x", "mw", "X-Agent"), mk("cve:c", "cve", "CVE-2024-3400"), mk("tq:t", "tq", "T1059.001 PowerShell"), mk("ip:1.2.3.4", "ip", "1.2.3.4")], emap: {}, qk: "ac:apt28", edges: [] };
+  GS.edges = [{ a: "mw:x", b: "ac:apt28", s: 1, lab: "uses", src: "https://attack.mitre.org", cf: 0.9, w: 2 }, { a: "ac:apt28", b: "tq:t", cf: 0.5, w: 3 }, { a: "ac:apt28", b: "ip:1.2.3.4", cf: 0.5, w: 1 }];
+  const sb = X.stixBundle(GS, "apt28", "2026-12-18T00:00:00.000Z"), js = JSON.stringify(sb);
+  ok("stix bundle shape", sb.type === "bundle" && /^bundle--[0-9a-f-]{36}$/.test(sb.id) && sb.objects.every(o => /^[a-z-]+--[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(o.id) && o.spec_version === "2.1"), sb.id);
+  ok("stix has actor, malware, vuln, technique", ["intrusion-set", "malware", "vulnerability", "attack-pattern"].every(t => sb.objects.some(o => o.type === t)));
+  ok("stix never exports IPs", !/1\.2\.3\.4/.test(js) && !sb.objects.some(o => o.type === "indicator" || o.type === "ipv4-addr"));
+  const rels = sb.objects.filter(o => o.type === "relationship"); ok("stix relationships point intrusion-set uses malware/technique, no dangling refs", rels.length === 2 && rels.every(r => r.relationship_type === "uses" && /^intrusion-set--/.test(r.source_ref) && sb.objects.some(o => o.id === r.target_ref)), rels.map(r => r.source_ref.slice(0, 14)));
+  ok("stix deterministic", JSON.stringify(X.stixBundle(GS, "apt28", "2026-12-18T00:00:00.000Z")) === js);
+  ok("stix technique has ATT&CK ref", sb.objects.some(o => o.type === "attack-pattern" && o.external_references && /attack\.mitre\.org\/techniques\/T1059\/001/.test(o.external_references[0].url)));
+  /* CVE enrichment */
+  const kv = JSON.parse(fs.readFileSync(path.join(R, "kev.json"), "utf8")).vulnerabilities[0].cveID, ep = Object.keys(JSON.parse(fs.readFileSync(path.join(R, "epss.json"), "utf8")).scores)[0];
+  const c1 = await X.cveInfo(kv), c2 = await X.cveInfo("CVE-1999-0001"), c3 = await X.cveInfo("<img src=x>"), c4 = await X.cveInfo(ep);
+  ok("cve info: KEV hit", /Known Exploited/.test(c1) && /nvd\.nist\.gov\/vuln\/detail\/CVE-/.test(c1), c1.slice(0, 160));
+  ok("cve info: not on KEV and no EPSS says so", /Not on the CISA/.test(c2) && /No EPSS score/.test(c2));
+  ok("cve info: rejects non-CVE input", c3 === "");
+  ok("cve info: EPSS shown when local file has it", /EPSS \(chance/.test(c4) && /%/.test(c4), c4.slice(0, 200));
   ok("no page errors", errs.filter(e => !/404/.test(e)).length === 0, errs.slice(0, 3));
   console.log(n + " checks, " + fails + " failure(s)"); console.log(fails ? "FAIL" : "PASS"); w.close(); srv.close(); process.exit(fails ? 1 : 0);
 })().catch(e => { console.log("CRASH", e); process.exit(1); });
