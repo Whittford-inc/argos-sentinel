@@ -1,6 +1,727 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "stories": [
+  {
+   "id": "drupal-jsonapi-access-bypass-154269-2026-12",
+   "title": "Drupal CVE-2026-154269: an exploited JSON:API flaw lets anonymous visitors read restricted data, and Drupal 10 got a one-off fix",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Vulnerability exploited",
+   "started": "2026-12-16",
+   "updated": "2026-12-18",
+   "takeaways": [
+    "Drupal says CVE-2026-154269 (SA-CORE-2026-020) is being exploited in the wild: the core JSON:API module does not check access properly to restricted data and values, so unauthenticated users can read non-public data on any site that has the module installed. Drupal rates it Critical, 17 out of 25 on its own scale. [1]",
+    "Fixed releases are 12.0.1, 11.5.1, 11.4.15 and 10.6.24, the last a one-time backport for end-of-life Drupal 10; Drupal 11.3.x and older get no fix, and uninstalling JSON:API is the stopgap. [1][3]",
+    "CISA added the flaw to its Known Exploited Vulnerabilities catalogue on 17 December with a federal due date of 20 December; the entry is not flagged for forensic triage. [2][7]",
+    "No actor, start date, victim count, stolen-data description or indicator has been published by Drupal or in any report opened. [1][4][6]",
+    "Single-source caution: the letter-by-letter inference example, the site counts (591,804 reporting sites, 132,399 on unsupported branches) and the claim of public proof-of-concept files each rest on one report and were not confirmed by Drupal. [4][5]",
+    "Argos view: High, not Critical, because the advisory describes disclosure only and no integrity impact; treat any Drupal site with JSON:API enabled and secrets or private content in the database as possibly read until logs say otherwise."
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping: unauthenticated requests to the JSON:API web service. [1][5]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1213",
+     "label": "Data from Information Repositories",
+     "note": "Argos mapping, low confidence: restricted content and field values are read through the API; Drupal does not say which data leaks. [1][6]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1552",
+     "label": "Unsecured Credentials",
+     "note": "Argos mapping, conditional: only where keys or tokens are stored in content, configuration or logs, which the contributed-module advisories point to. [3]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1595",
+     "label": "Active Scanning",
+     "note": "Argos mapping, low confidence: finding sites that expose /jsonapi; no source reports scanning volumes. [5]"
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-12-11",
+     "t": "Drupal 10 reaches end of life",
+     "x": "The Security Team later made a one-time exception and backported this fix to Drupal 10; no further Drupal 10 security releases are planned. [3][4]",
+     "s": [
+      3,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-16",
+     "t": "Advisory SA-CORE-2026-020 and fixed releases",
+     "x": "Drupal published the core advisory at 18:32 UTC (modified 19:07 UTC) with the statement that the issue is being exploited; fixes shipped as 12.0.1, 11.5.1, 11.4.15 and 10.6.24. [1][3]",
+     "s": [
+      1,
+      3
+     ]
+    },
+    {
+     "d": "2026-12-16",
+     "t": "Contributed-module advisories",
+     "x": "Six same-day advisories cover JSON:API Resources, Key Auth, GraphQL Core Schema, JSON:API Search API, REST Log and GraphQL. [3][4]",
+     "s": [
+      3,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-16",
+     "t": "KEV catalogue update without this CVE",
+     "x": "Rescana records that catalogue release 2026.12.16 (3:17 p.m. EST) did not list it. [4]",
+     "s": [
+      4
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Public files described as exploit code",
+     "x": "Rescana says GitHub files it calls exploit or proof-of-concept code carry an earliest commit time of 1:55 a.m. on 17 December (the page uses EST), and did not open them; a second report says a public proof of concept reportedly exposes resource IDs. [4][5]",
+     "s": [
+      4,
+      5
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "CISA adds it to KEV",
+     "x": "Added 17 December, due 20 December, ransomware use listed as unknown, weakness CWE-862, no forensic-triage flag. [2][7]",
+     "s": [
+      2,
+      7
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Argos review",
+     "x": "Seven sources opened: two primary (Drupal's advisory and CISA's catalogue entry) and five secondary or vendor-blog reports. [1][2][3][4][5][6][7]",
+     "s": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "On 16 December the Drupal Security Team published SA-CORE-2026-020 for CVE-2026-154269, a flaw in the core JSON:API module, which exposes Drupal data through a web service. [1] The module does not adequately check access to restricted data and field values, so unauthorised users can read non-public data. [1] The advisory states plainly that the issue is being exploited in the wild. [1]",
+      "It matters for three reasons. The attacker needs no account, the default configuration is exploitable, and the module ships as part of core. [1][6] Drupal also had to ship an emergency release for Drupal 10, which had reached end of life five days earlier. [3][4]"
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "Drupal classes the problem as information disclosure and gives the vector as no access complexity, no authentication, some confidentiality impact, no integrity impact, exploit available and default configuration affected. [1][6] CISA's catalogue entry calls it a missing authorization weakness (CWE-862) in the JSON:API component that lets an unauthenticated remote attacker disclose information that should be restricted. [2] Drupal's 17-out-of-25 score is its own scale, not CVSS, and no CVSS score had been published at the time Rescana checked. [4][6]",
+      "The advisory does not say which fields or entity types leak. [6] OX Security, as reported by BreachNews, gives an illustration: an anonymous filter on a tag name that starts with a letter returns a published article only if a hidden tag with that letter exists, so repeating the query letter by letter can spell out the hidden name, and sorted lists and configuration entities can leak in a similar way. [5] BreachNews says this is OX's illustrative example and does not confirm attackers use that exact technique. [5] Argos treats it as a plausible mechanism, not an observed one.",
+      "A second thread is debugging output. Drupal 12.0.1 and the backports turn off JSON:API debugging information about omitted data by default, and it needs an explicit configuration change to come back; the release notes advise against enabling it on production. [3] BreachNews says a public proof of concept reportedly exposes resource IDs through meta.omitted links on vulnerable builds, and Rescana advises checking that jsonapi.debug is not true in production. [4][5]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "Affected core versions are anything before 10.6.24, 11.0.0 up to before 11.4.15, 11.5.0 up to before 11.5.1, and 12.0.0 up to before 12.0.1. [1] Sites without JSON:API installed are not affected. [1] Drupal 11.3.x and older are end of life and get no security coverage, and Drupal 8 and 9 have no fix. [1]",
+      "Drupal gives no count of affected or compromised sites. [6][7] OX, citing Drupal usage statistics, says 591,804 sites reported their core version in the week of 6 December and 132,399 of them ran unsupported branches; that is single-source and OX's own reading. [5] Argos arithmetic on those two figures puts unsupported branches at about 22 percent of reporting sites. The number with JSON:API enabled is not given, so exposure cannot be sized from them. [5]",
+      "Contributed modules widen the surface. Drupal published advisories on 16 December for JSON:API Resources (Critical, fixed in 8.x-1.10), Key Auth (2.2.5), GraphQL Core Schema (1.0.32), JSON:API Search API (8.x-1.1), REST Log (2.3.2) and GraphQL (5.3.0, 8.x-4.16 or 8.x-3.10 depending on branch). [3] Rescana adds that the JSON:API Resources issue is SA-CONTRIB-2026-0417, scored 15 out of 25, affects only sites whose custom code uses the module's sorting or filtering helpers, and relies on the access checks added in the core release, so both updates are needed. [3][4]"
+     ]
+    },
+    {
+     "h": "Attack chain and ATT&CK mapping",
+     "p": [
+      "No source describes an observed intrusion. [1][4][5][6] Argos's reading from the advisory and the reports is: find a site that exposes /jsonapi (T1595, T1190); send anonymous requests that use filter or sort parameters, especially across related-entity fields, so the response or its shape reveals restricted values (T1190, T1213); and, where the site holds keys or tokens in content, configuration or logs, reuse them (T1552). [1][4][5] The filter and sort emphasis is Rescana's inference from the related modules' fixes, not Drupal's statement. [4]",
+      "The Key Auth and REST Log advisories matter here because they point to the kinds of secrets that could be exposed: Drupal's notes tell administrators to check logs for exposed secrets, consider rotating credentials and API keys stored in content or configuration, and clear REST logs that contain access tokens. [3] What attackers actually took, if anything, is unknown. [1][6]"
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "No actor, malware family or campaign has been named by Drupal or in any report opened. [1][5][6] CISA lists known ransomware use as unknown. [2] Argos makes no attribution."
+     ]
+    },
+    {
+     "h": "Timeline summary",
+     "p": [
+      "Drupal 10 ended support on 11 December, the advisory and fixes landed on 16 December, public files described as exploit code appeared around 17 December and CISA listed the flaw the same day. [2][3][4] Drupal gives no date for the first exploitation, so the window between first attack and patch is unknown. [4][6] Rescana advises treating the whole period as in scope for that reason. [4]"
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "Drupal has published no indicators of compromise, and Rescana found no scanner template. [4] The guidance that exists is analysts', not the vendor's. [4][5] Rescana suggests looking for anonymous requests to /jsonapi/ that carry filter or sort parameters, repeated near-identical requests from one client that vary only those parameters, anonymous JSON:API traffic from clients that are not your known front ends, and any production services file with jsonapi.debug set to true. [4] OX suggests reviewing logs for anonymous filtered /jsonapi requests and bursts of near-identical queries, and, if signs appear, assuming restricted data may have been read and rotating stored keys or tokens. [5] The Terminal advises checking access logs for JSON:API requests from before 16 December. [6]",
+      "Argos has added one starting-point Sigma rule from that behaviour. It will produce false positives wherever a legitimate decoupled front end uses filters, so it needs tuning against your own baseline before use. [4][5]"
+     ]
+    },
+    {
+     "h": "Mitigation and what it does not cover",
+     "p": [
+      "Drupal's steps are to update to the fixed release for your branch, or, if you cannot update at once, uninstall the JSON:API module until you can. [1] Drupal Steward blocks some known attack paths but not all, and Drupal says upgrading is still required. [1][3] Sites that use other web-services modules such as GraphQL should apply those modules' own security updates. [1]",
+      "Uninstalling the module breaks decoupled front ends that call /jsonapi. [5] Rescana adds temporary layers: block anonymous access to the JSON:API path at the CDN, proxy or WAF, confirm jsonapi.debug is not true, clear caches after updating including CDN or proxy caches that may hold anonymous responses, and keep logs for the affected period. [4]",
+      "What the fix does not do: it does not tell you whether data was already read, and it does not rotate any secret. [3][5] Sites on 11.3.x and older must move to 11.4.15 or a newer supported branch, and Drupal 10 sites should take 10.6.24 now and move to 11.4 or higher as soon as possible. [1][3] The backports can return HTTP 500 errors or run slowly on deeply nested requests involving entity and field references, and the releases also bundle Symfony, Composer and Guzzle security updates, so test before rollout. [3]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "For US federal civilian agencies the CISA due date is 20 December. [2][7] No regulator statement or breach notification linked to this flaw has been reported in the sources opened. Argos view: for financial-services and critical-infrastructure readers, the practical exposure is any Drupal site that stores non-public content, member or customer fields, or secrets in the database. If such a site was reachable with JSON:API enabled, assume reads may have occurred and decide on notification duties with counsel once the log review is done; Argos has not assessed any specific regime."
+     ]
+    },
+    {
+     "h": "Conflicting accounts",
+     "p": [
+      "KEV status differs by time of day, not by substance: BreachNews and The Terminal said CISA had not yet listed the CVE on 17 December, Rescana records catalogue 2026.12.16 without it, and CISA's catalogue shows it added on 17 December. [2][4][5][6] Rescana's affected-versions table lists 11.4.x as before 11.4.15 in one row and 11.0.0 up to 11.4.15 in another, while Drupal gives 11.0.0 through before 11.4.15. [1][4] Rescana infers that Drupal 8 and 9 sites are exposed; Drupal says only that they are end of life with no fix. [1][4]",
+      "TheDropTimes says all six contributed advisories classify exploitation as theoretical, while the core flaw is confirmed exploited. [3] The Terminal reads Drupal's exploit factor as exploit code being documented or deployed and warns that its own reading may be wrong. [6]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "Unknown: when exploitation began, how many sites were hit, which fields or entity types leak, whether any attacker obtained credentials, who is behind it, and whether the public GitHub files work as described. [1][4][5][6] Argos view: evidence of a secondary step, such as stolen keys used against other systems, would raise the severity. A published indicator list or a named actor would sharpen the assessment, and a Drupal statement that the leak is limited to inference of values rather than direct reads would lower concern."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos rates this High, status Developing. Drupal's own rating is Critical, but the advisory describes disclosure only, and the damage depends on what each site stores and whether JSON:API is on. [1] Confidence: high that exploitation is real, because Drupal says so and CISA listed it; low on scale and impact, because nothing is published. [1][2]",
+      "Outlook, 7 to 30 days (Argos view): expect more scanning and public tooling now that files described as exploit code are circulating and the flaw is on KEV; expect victim-side disclosures to lag by weeks; and expect unpatched Drupal 8, 9 and 11.3.x sites to stay exposed, since they have no fix. [1][4] Watch for Drupal updating SA-CORE-2026-020 with a start date or indicators, for a CVSS score from NVD, and for reports of stolen API keys."
+     ]
+    }
+   ],
+   "detections": [
+    {
+     "lang": "sigma",
+     "title": "Anonymous JSON:API filter or sort probing (starting point, needs validation)",
+     "code": "title: Anonymous Drupal JSON:API filter or sort requests\nstatus: experimental\nlogsource:\n  category: webserver\ndetection:\n  selection_path:\n    cs-uri-stem|startswith: '/jsonapi/'\n  selection_param:\n    cs-uri-query|contains:\n      - 'filter['\n      - 'sort='\n  filter_auth:\n    cs-username|exists: true\n  condition: selection_path and selection_param and not filter_auth\nfalsepositives:\n  - Legitimate decoupled front ends that query JSON:API anonymously\nlevel: medium\n# Argos note: built from analyst guidance, not a vendor signature. Validate against your own baseline; add a count-per-client threshold to find repeated near-identical queries.",
+     "src": [
+      4,
+      5
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Find every Drupal site and check whether the JSON:API module is installed on it",
+     "owner": "Web platform lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Unknown exposure to an exploited flaw",
+     "metric": "Inventory lists each site, its core version and JSON:API status",
+     "src": [
+      1
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Update to 12.0.1, 11.5.1, 11.4.15 or 10.6.24, or uninstall JSON:API until the update is done; test decoupled front ends first",
+     "owner": "Web platform lead",
+     "when": "within 24 h",
+     "invest": "medium",
+     "risk": "Anonymous reads of restricted data",
+     "metric": "No site below a fixed version with JSON:API enabled",
+     "src": [
+      1,
+      3,
+      5
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Preserve web access logs from before 16 December and review anonymous /jsonapi requests with filter or sort parameters and bursts of near-identical queries",
+     "owner": "SOC lead",
+     "when": "within 24 h",
+     "invest": "medium",
+     "risk": "Past data reads that the fix does not reveal",
+     "metric": "Review recorded for every affected site",
+     "src": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "If suspicious requests are found, rotate API keys and tokens stored in content or configuration and clear REST logs that hold access tokens",
+     "owner": "Application security lead",
+     "when": "within 7 days",
+     "invest": "medium",
+     "risk": "Reuse of exposed secrets",
+     "metric": "Stored secrets rotated and logs cleared",
+     "src": [
+      3,
+      5
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Update affected contributed modules (JSON:API Resources, Key Auth, GraphQL, GraphQL Core Schema, JSON:API Search API, REST Log) alongside core",
+     "owner": "Web platform lead",
+     "when": "within 7 days",
+     "invest": "low",
+     "risk": "Module-level access gaps that need the core fix too",
+     "metric": "Module versions at or above those in the advisories",
+     "src": [
+      3
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Where an immediate update is impossible, block anonymous access to the JSON:API path at the CDN, proxy or WAF, confirm jsonapi.debug is not true, and clear CDN caches after updating",
+     "owner": "Network security lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Exposure while patching is pending",
+     "metric": "Anonymous /jsonapi requests refused; debug setting confirmed off",
+     "src": [
+      4
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Move unsupported Drupal 8, 9, 10 and 11.3.x sites to 11.4 or higher",
+     "owner": "Web platform lead",
+     "when": "within 30 days",
+     "invest": "high",
+     "risk": "Sites with no security coverage",
+     "metric": "No site on an unsupported branch",
+     "src": [
+      1,
+      3
+     ]
+    }
+   ],
+   "assets": "Drupal sites and portals, especially those with the JSON:API module, decoupled front ends, stored API keys or tokens, and non-public content or member data; web logs, CDN and WAF layers.",
+   "gaps": [
+    "No start date, victim count, actor, stolen-data description or indicator is published by Drupal or any source opened. [1][4][6]",
+    "Drupal's advisory states exploitation but gives no detail; The Terminal's article is AI-written and says its sources may be misread. [1][6]",
+    "The OX Security mechanism example and the 591,804 and 132,399 site counts come from BreachNews's report of OX; OX's own page was not opened. [5]",
+    "Rescana did not open the GitHub files it calls exploit code, and Argos did not open them either. [4]",
+    "CISA's catalogue entry was read from Argos's local copy of the catalogue file (released 2026-12-17 20:04 UTC), not from the CISA web page. [2]",
+    "NVD and the CVE record pages returned no usable content when opened, so no CVSS score or CVE-record text was confirmed. [4]",
+    "No EPSS value was checked; EPSS is a probability estimate, not evidence of exploitation.",
+    "No detection rule is validated; the Sigma rule is a starting point built from analyst guidance. [4][5]"
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Drupal core - Critical - Information disclosure - SA-CORE-2026-020",
+     "pub": "Drupal Security Team (drupal.org, opened at classic.drupal.org)",
+     "date": "16 Dec 2026",
+     "url": "https://classic.drupal.org/sa-core-2026-020",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 2,
+     "title": "CISA Known Exploited Vulnerabilities catalogue entry for CVE-2026-154269 (Drupal Core Missing Authorization Vulnerability), read from Argos's copy of the catalogue file, release 2026-12-17",
+     "pub": "CISA",
+     "date": "17 Dec 2026",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+     "type": "Government catalogue"
+    },
+    {
+     "n": 3,
+     "title": "Drupal Patches Actively Exploited JSON:API Flaw, Issues Emergency Drupal 10 Fix",
+     "pub": "TheDropTimes",
+     "date": "17 Dec 2026",
+     "url": "https://www.thedroptimes.com/129300/drupal-jsonapi-security-emergency-drupal-10-patch",
+     "type": "Trade press"
+    },
+    {
+     "n": 4,
+     "title": "Drupal Core JSON:API Flaw Exploited to Expose Restricted Data: Update Now",
+     "pub": "Rescana",
+     "date": "17 Dec 2026",
+     "url": "https://www.rescana.com/post/drupal-core-cve-2026-154269-json-api-flaw-exploited-to-expose-restricted-data-update-now",
+     "type": "Vendor blog"
+    },
+    {
+     "n": 5,
+     "title": "Attackers Exploit Critical Drupal JSON:API Flaw to Pull Restricted Data Without Logging In",
+     "pub": "BreachNews",
+     "date": "17 Dec 2026",
+     "url": "https://breachnews.com/cyber-attacks/drupal-jsonapi-cve-2026-154269-exploited/",
+     "type": "News report (cites OX Security)"
+    },
+    {
+     "n": 6,
+     "title": "Drupal Patches Exploited JSON:API Flaw Found by Anthropic's OSS Scanner",
+     "pub": "The Terminal",
+     "date": "17 Dec 2026 (page undated; stored copy read 17 Dec 07:25 UTC)",
+     "url": "https://theterminal.space/security/drupal-json-api-cve-2026-154269-exploited-anthropic-scanner",
+     "type": "News report (AI-written, per its own note)"
+    },
+    {
+     "n": 7,
+     "title": "CISA Adds Exploited PingAM, Barracuda ESG, and Drupal Flaws to KEV",
+     "pub": "Mallory",
+     "date": "17 Dec 2026",
+     "url": "https://mallory.ai/stories/01a2856a-2a59-7f6e-af31-09f41fbdfd79",
+     "type": "Threat-intelligence summary"
+    }
+   ],
+   "related": {
+    "q": "Drupal"
+   }
+  },
+  {
+   "id": "pingam-self-registration-reserved-identity-133146-2026-12",
+   "title": "PingAM CVE-2026-133146: exploited self-registration flaw lets an anonymous user take a reserved identity, and no fixed version could be confirmed",
+   "status": "Developing",
+   "severity": "Critical",
+   "topic": "Vulnerability exploited",
+   "started": "2026-12-17",
+   "updated": "2026-12-18",
+   "takeaways": [
+    "CISA added Ping Identity PingAM CVE-2026-133146 to its Known Exploited Vulnerabilities catalogue on 17 December, with a federal due date of 20 December and a flag requiring forensic triage. [2][5][7]",
+    "The flaw is an incomplete list of disallowed inputs (CWE-184): on default, unhardened self-hosted PingAM with self-service registration exposed in the top-level realm, an attacker can register a username that matches a reserved identity and gain temporary, unintended elevated access. [1][2]",
+    "The CVE record gives a CVSS 4.0 score of 9.5 with exploit maturity set to Attacked, and lists affected versions 7.0.0 to 8.1.1 in eight ranges; Argos could not confirm any fixed version, because Ping's advisory returned no readable content and one record page lists no remediation. [1][3][6]",
+    "No actor, victim count, start date, indicator or public proof of concept has been published. [3][5][6]",
+    "Single-source caution: what \"temporary elevated access\" grants, and the log-based hunting leads, come from one analyst advisory and one CVE-record mirror; Ping's own advisory was not readable. [1][3]",
+    "Argos view: Critical because it is an identity provider flaw, exploited, with no authentication needed, even though the exposure condition is narrow; any PingAM with registration open at the top level should be treated as possibly compromised until reviewed."
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping: unauthenticated use of the self-service registration journey. [1][3]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1136",
+     "label": "Create Account",
+     "note": "Argos mapping, low confidence: the attacker registers an account whose name collides with a reserved identity. [1][3]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1078",
+     "label": "Valid Accounts",
+     "note": "Argos mapping, low confidence: the resulting session is treated by the platform as a privileged identity; no source describes later use. [1][3]"
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-11-19",
+     "t": "CVE identifier reserved",
+     "x": "The CVE record shows the identifier was reserved on 19 November. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "CVE record and NVD entry published",
+     "x": "The CVE record carries a publication stamp of 4:05 PM and the NVD entry 4:18 PM on 17 December (time zone not stated on the page); the record was last updated at 8:51 PM. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Ping advisory SECADV202609",
+     "x": "Ping Identity published advisory SECADV202609 with remediation guidance for PingAM and ForgeOps deployments; its text could not be read. [3][5][8]",
+     "s": [
+      3,
+      5,
+      8
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "CISA adds it to KEV",
+     "x": "Added 17 December, due 20 December, ransomware use unknown, forensic triage required. [2][5][7]",
+     "s": [
+      2,
+      5,
+      7
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "First wider coverage",
+     "x": "CySixt's page records Security Affairs as the first item it saw, at 00:30 UTC on 18 December; it reports no separate exploitation reports, scanning or public proof of concept. [6]",
+     "s": [
+      6
+     ]
+    },
+    {
+     "d": "2026-12-20",
+     "t": "Federal deadline",
+     "x": "US federal civilian agencies must apply mitigations or stop using the product by this date. [2][5]",
+     "s": [
+      2,
+      5
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Argos review",
+     "x": "Eight sources opened: two primary (a CVE-record mirror of the CNA's record, and CISA's catalogue entry) and six secondary reports; Ping's own advisory returned an empty page. [1][2][3][4][5][6][7][8]",
+     "s": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "On 17 December CISA added CVE-2026-133146 in Ping Identity's PingAM to its Known Exploited Vulnerabilities catalogue, on evidence of active exploitation, and flagged the entry for forensic triage. [2][5] The flaw lets an attacker register a username that matches a reserved identity and gain temporary, unintended elevated access on default, unhardened self-hosted deployments that expose self-service registration in the top-level realm. [1][2]",
+      "Argos view: it matters because PingAM is an access-management product, where the accounts treated as privileged sit at the centre of what applications trust, and a flaw that lets an anonymous registrant be mistaken for such an identity is more serious than its narrow precondition suggests. CISA also notes the issue can reach certain PingIDM and ForgeOps deployments. [2]"
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "The CNA record, Ping Identity itself, names the weakness CWE-184, Incomplete List of Disallowed Inputs, and CAPEC-233 (Privilege Escalation). [1] Argos's plain reading: the registration flow blocks some usernames but not all the names the platform treats as special, so a new account can take on a reserved identity's standing. Safeguard reads the wording the same way, as an input-validation gap on reserved names, and says that is its inference. [4]",
+      "Preconditions across the sources agree: a self-hosted deployment, default settings, self-service registration reachable in the top-level realm, network access to that journey, and no credentials or user interaction. [1][3][4] Managed cloud is outside the stated scope, according to Safeguard. [4] The CVSS 4.0 vector on the CVE record is AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:L/E:A with a score of 9.5; the AT:P element records that the exposed registration journey must be present, and E:A records that attacks are reported. [1][6]",
+      "Neither the CVE record nor the analyst pages say which identities are reserved, what the elevated access allows, or how long it lasts. [1][3] Beazley states the same gap. [3]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "The CVE record lists PingAM 7.0.0 to 7.0.2, 7.1.0 to 7.1.4, 7.2.0 to 7.2.2, 7.3.0 to 7.3.3, 7.4.0 to 7.4.2, 7.5.0 to 7.5.3, 8.0.0 to 8.0.2 and 8.1.0 to 8.1.1, with the default status unaffected. [1][6] Beazley summarises this as 8.1.1 and earlier, and Mallory as 7.0.0 through 8.1.1, and says it is not known whether releases below 7.0.0 are affected. [3][5]",
+      "No victim count, sector, country or start of exploitation has been published. [3][5][6] CISA lists ransomware use as unknown. [2] Beazley says it is scanning client perimeters and hunting in its managed-detection data, but reports no results. [3] CySixt separately lists two PingIDM records, CVE-2026-80325 and CVE-2026-80326, as related but not the same flaw. [6]"
+     ]
+    },
+    {
+     "h": "Attack chain and ATT&CK mapping",
+     "p": [
+      "As described, the chain is short: reach the top-level realm's self-service registration journey (T1190); register a username that collides with a reserved identity (T1136, low confidence); receive elevated access (T1078, low confidence); and then do whatever that access allows, which no source describes. [1][3] The mapping is Argos's, based on the vendor-assigned description; no incident report gives observed commands or follow-on activity. [3][5]",
+      "Beazley's log leads suggest what a successful attack would leave: self-registrations in the top-level realm with usernames matching or resembling reserved, built-in or administrative identities; sessions or administrative actions from recently registered accounts; configuration changes, new accounts or authentication-journey changes nobody authorised; and bursts of registrations from one source or unfamiliar networks. [3]"
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "No actor is named by CISA, Ping Identity or any report opened. [2][3][5] Argos makes no attribution."
+     ]
+    },
+    {
+     "h": "Timeline summary",
+     "p": [
+      "The identifier was reserved on 19 November, and the CVE record, NVD entry, Ping advisory and CISA listing all appeared on 17 December. [1][2][3][5] Argos cannot tell how long exploitation preceded that, because no source states it. [3][5] No source explains the gap between reservation and publication, and it should not be read as evidence of attacks."
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "No hashes, addresses, domains or request signatures have been published by Ping or CISA. [3] The leads above are Beazley's, and Safeguard and CySixt give the same direction: review registration logs for usernames that look like reserved or administrative identities. [3][4][6] One aggregator says it holds two PingAM detection rules but keeps their content behind a paywall; Argos has not seen them. [8]",
+      "Argos offers no detection rule: the sources name a log review, not a concrete field, event name or query, and writing one would mean guessing PingAM's log schema."
+     ]
+    },
+    {
+     "h": "Mitigation and what it does not cover",
+     "p": [
+      "The guidance in the sources is to disable self-service registration in the top-level realm or move it to a dedicated sub-realm, restrict registration endpoints to trusted networks, review and disable self-registered accounts you cannot account for (especially ones resembling reserved or administrative names), and review PingIDM and ForgeOps deployments that include PingAM. [3][5][8] Safeguard adds rate limits or an approval step if registration must stay open, an audit that reserved names are really blocked, and an infrastructure check that fails a deployment if top-level registration is enabled, and labels these general guidance and not vendor steps. [4]",
+      "Hardening does not undo access an attacker has already gained, so a compromise review of any deployment that exposed registration before the change is needed; CISA's forensic-triage flag asks for the same. [2][3][5] On fixes, the sources conflict (see below). Do not assume that moving to 8.1.1 or a nearby release closes the flaw, because 8.1.1 is itself in the affected list. [1][6]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "US federal civilian agencies have until 20 December under CISA's directive; the catalogue entry tells them to apply vendor mitigations or stop using the product where none exist. [2][5] No regulator action or breach notification is reported. For financial-services and critical-infrastructure readers, an identity platform that fronts customer or staff logins is a trusted position: a compromise could alter who can authenticate and what they can reach (Argos view). Whether that happened anywhere is not reported. If a deployment is found compromised, notification duties under the firm's own regimes may follow; Argos has not assessed any."
+     ]
+    },
+    {
+     "h": "Conflicting accounts",
+     "p": [
+      "Remediation: Mallory says Ping published remediation guidance, Beazley says fixed versions are in the advisory behind a login, and the OpenCVE page as Argos read it reported no remediation, although the search-result excerpt of that same page showed a workaround to disable or remove top-level self-service registration. [1][3][5] Argos could not reconcile these and could not read Ping's advisory. [8]",
+      "Exploitation signals: the CNA's vector sets exploit maturity to Attacked, CISA's own SSVC entry lists exploitation as active and automatable as no, while the NVD copy of SSVC lists exploitation as none. [1][6] Versions: Beazley says 8.1.1 and earlier, and the CVE record lists eight specific ranges. [1][3] Product scope: Safeguard and Mallory say PingIDM and ForgeOps deployments are affected only in certain configurations without saying which. [4][5] CySixt reports no separate scanning or proof of concept, while the CISA listing itself shows exploitation. [2][6]"
+     ]
+    },
+    {
+     "h": "What is not known",
+     "p": [
+      "Unknown: which versions are fixed and whether a fixed release exists; which identities are reserved; what the elevated access permits and for how long; when exploitation began; who is exploiting it and against whom; and whether any proof of concept is public. [1][3][5][6] The OpenCVE page says exploit details sit behind a paywall. [1] Argos view: a Ping advisory that names fixed releases would lower the risk for patchable estates. Reports of administrator-level actions by self-registered accounts, or an attributed campaign, would raise it."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Argos rates this Critical, status Developing, with moderate confidence. Reasons: exploitation is confirmed by CISA's listing, no authentication is needed, the CNA scores it 9.5, and the product is an identity platform. [1][2] What holds the rating back from being unambiguous is the narrow precondition (self-hosted, default, top-level registration) and the word temporary in the vendor's description. [1][2] Confidence is high that exploitation is real and low on its scale.",
+      "Outlook, 7 to 30 days (Argos view): expect Ping to clarify fixed versions or workarounds, and more analyst write-ups once the advisory is public; expect scanning for exposed registration journeys if the technique is simple, which sources do not confirm; and expect victim disclosures, if any, to lag by weeks. Watch for the advisory text, NVD scoring, a public proof of concept, and any attribution."
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Find every self-hosted PingAM instance, including PingIDM and ForgeOps-based ones and staging or disaster-recovery copies, and check whether self-service registration is enabled in the top-level realm",
+     "owner": "Identity and access management lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Unknown exposure to an exploited flaw",
+     "metric": "Inventory shows each instance, version and registration setting",
+     "src": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Disable self-service registration in the top-level realm or move it to a dedicated sub-realm, and restrict registration endpoints to trusted networks",
+     "owner": "Identity and access management lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Anonymous registration of reserved identities",
+     "metric": "Registration unreachable at the top level from untrusted networks",
+     "src": [
+      3,
+      5
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Review registration and audit logs for self-registered accounts with reserved or administrative-looking names, administrative actions from new accounts, unauthorised configuration or journey changes, and registration bursts",
+     "owner": "SOC lead",
+     "when": "within 24 h",
+     "invest": "medium",
+     "risk": "Existing compromise that hardening does not remove",
+     "metric": "Every exposed instance reviewed and result recorded",
+     "src": [
+      3,
+      5
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Obtain Ping's advisory SECADV202609 through your support login and confirm fixed versions for your branch before upgrading",
+     "owner": "Identity and access management lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Upgrading to a release that is still affected",
+     "metric": "Fixed version identified and recorded",
+     "src": [
+      1,
+      3
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Disable or review accounts that were self-registered and cannot be accounted for, and treat any with elevated rights as an incident",
+     "owner": "Identity and access management lead",
+     "when": "within 7 days",
+     "invest": "medium",
+     "risk": "Persistence through attacker-created accounts",
+     "metric": "No unexplained self-registered accounts remain",
+     "src": [
+      3,
+      5
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Add an infrastructure check that fails a deployment if top-level self-registration is enabled, and confirm reserved names are really blocked",
+     "owner": "Platform engineering lead",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Regression of the exposure",
+     "metric": "Check runs in the deployment pipeline",
+     "src": [
+      4
+     ]
+    }
+   ],
+   "assets": "Self-hosted PingAM, PingIDM and ForgeOps identity platforms; self-service registration journeys; the realm configuration and audit logs that show new accounts and administrative actions.",
+   "gaps": [
+    "Ping Identity's advisory SECADV202609 returned an empty page when opened and needs a support login, so fixed versions, mitigation wording and the reserved identities are unconfirmed. [3][8]",
+    "NVD and cve.org pages returned no usable content when opened; the CNA record was read through an OpenCVE mirror, whose page and its search excerpt differ on remediation. [1]",
+    "CISA's catalogue entry was read from Argos's local copy of the catalogue file (released 2026-12-17 20:04 UTC), not the CISA web page. [2]",
+    "No indicator, victim count, start date or actor is published. [3][5][6]",
+    "No detection rule is offered because no source gives a log field or query; two vendor rules exist behind a paywall and were not seen. [8]",
+    "The Safeguard page does not list versions or a score; Mallory's version range and Beazley's summary differ from the CVE record's eight ranges. [1][3][4][5]",
+    "No EPSS value was available; EPSS is a probability estimate, not evidence of exploitation. [1]"
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "CVE-2026-133146 - Privilege Escalation through Self-Service Registration in PingAM and ForgeOps Platform deployments (mirror of the CNA record and NVD data)",
+     "pub": "OpenCVE (reproducing Ping Identity's CNA record)",
+     "date": "17 Dec 2026",
+     "url": "https://app.opencve.io/cve/CVE-2026-133146",
+     "type": "CVE record mirror"
+    },
+    {
+     "n": 2,
+     "title": "CISA Known Exploited Vulnerabilities catalogue entry for CVE-2026-133146 (Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability), read from Argos's copy of the catalogue file, release 2026-12-17",
+     "pub": "CISA",
+     "date": "17 Dec 2026",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+     "type": "Government catalogue"
+    },
+    {
+     "n": 3,
+     "title": "Critical Privilege Escalation Vulnerability in Ping Identity PingAM Under Active Exploitation (CVE-2026-133146)",
+     "pub": "Beazley Security Labs",
+     "date": "17 Dec 2026",
+     "url": "https://labs.beazley.security/advisories/BSL-A1270",
+     "type": "Security vendor advisory"
+    },
+    {
+     "n": 4,
+     "title": "CVE-2026-133146: Ping Identity PingAM Reserved Username Flaw Added to CISA KEV Catalogue",
+     "pub": "Safeguard",
+     "date": "17 Dec 2026",
+     "url": "https://safeguard.sh/resources/blog/cve-2026-133146-pingam-kev-reserved-username-vulnerability",
+     "type": "Vendor blog"
+    },
+    {
+     "n": 5,
+     "title": "CISA Adds Exploited PingAM, Barracuda ESG, and Drupal Flaws to KEV",
+     "pub": "Mallory",
+     "date": "17 Dec 2026",
+     "url": "https://mallory.ai/stories/01a2856a-2a59-7f6e-af31-09f41fbdfd79",
+     "type": "Threat-intelligence summary"
+    },
+    {
+     "n": 6,
+     "title": "CVE-2026-133146 - Privilege Escalation through Self-Service Registration in PingAM and ForgeOps Platform deployments",
+     "pub": "CySixt",
+     "date": "18 Dec 2026",
+     "url": "https://cybersixt.com/cve/CVE-2026-133146",
+     "type": "Vulnerability aggregator"
+    },
+    {
+     "n": 7,
+     "title": "Barracuda ESG root flaw, Drupal, and PingAM hit Dec. 20 CISA KEV list",
+     "pub": "MLQ.ai",
+     "date": "17 Dec 2026",
+     "url": "https://mlq.ai/news/barracuda-esg-root-flaw-drupal-and-pingam-hit-dec-20-cisa-kev-list/",
+     "type": "News summary"
+    },
+    {
+     "n": 8,
+     "title": "CISA KEV Adds Barracuda ESG, Drupal Core JSON:API and Ping Identity PingAM Flaws (TL-2026-8701)",
+     "pub": "Threadlinqs",
+     "date": "17 Dec 2026",
+     "url": "https://intel.threadlinqs.com/threat/TL-2026-8701",
+     "type": "Threat-intelligence aggregator"
+    }
+   ],
+   "related": {
+    "q": "PingAM"
+   }
+  },
   {
    "id": "doj-legacy-alert-system-nemesiis-2026-12",
    "title": "Justice Department confirms an attack on a legacy system as the NemesIIS wave reaches federal alert tooling",
@@ -2213,13 +2934,14 @@
    "severity": "Critical",
    "topic": "Vulnerability exploited",
    "started": "2026-12-16",
-   "updated": "2026-12-17",
+   "updated": "2026-12-18",
    "takeaways": [
     "Barracuda says attackers exploited CVE-2026-151754, an unauthenticated command injection in the Email Security Gateway web interface (CVSS 9.2), on a limited number of appliances, gaining root, installing persistent files and removing log entries. [1][2]",
     "The fix is patch BNSF-40690 for firmware 9.2.x to 9.4.x, and an upgrade to 9.4.0.033 for 9.1.x and earlier, but patching does not remove files or settings an attacker already left. [1][5]",
     "Barracuda has not published the number of victims, the start of exploitation, an actor or any indicators. [1][2] CISA's own SSVC entry in the CVE record, timestamped 16 December, lists exploitation as \"none\" (automatable yes, technical impact total), which conflicts with the vendor's \"exploitation observed: yes\". [1][8][9]",
     "Single-source caution: Barracuda is the only source for the exploitation facts; the CVE record and NVD carry no exploitation evidence of their own, and the other reports repeat its advisory. [1][3][8][9]",
-    "Argos view: treat any ESG that was reachable from untrusted networks before 16 December as possibly compromised until checked, because the flaw needs no login and logs can be erased. [1][3]"
+    "Argos view: treat any ESG that was reachable from untrusted networks before 16 December as possibly compromised until checked, because the flaw needs no login and logs can be erased. [1][3]",
+    "Update 18 December: CISA's catalogue now lists CVE-2026-151754, added 17 December with a federal due date of 20 December and a flag requiring forensic triage; ransomware use is listed as unknown. This settles the question of KEV status raised on 16 December, although Argos did not re-read the CVE record's SSVC entry after the listing. [12][13]"
    ],
    "frameworks": [
     {
@@ -2323,6 +3045,15 @@
     },
     {
      "d": "2026-12-17",
+     "t": "CISA adds it to KEV",
+     "x": "The catalogue entry (release of 17 December) names it \"Barracuda Email Security Gateway OS Command Injection Vulnerability\", due 20 December, forensic triage required, weaknesses CWE-78 and CWE-306. Mallory's summary lists it with the Drupal and PingAM additions of the same day. [12][13]",
+     "s": [
+      12,
+      13
+     ]
+    },
+    {
+     "d": "2026-12-17",
      "t": "Press and analyst coverage",
      "x": "Reports note no public proof of concept, no KEV listing and no published indicators. [3][4][7]",
      "s": [
@@ -2342,6 +3073,15 @@
       9,
       10,
       11
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Argos update",
+     "x": "Two further sources opened (CISA's catalogue entry from Argos's local copy, and Mallory's summary of the 17 December additions); the KEV conflict is updated in the sections below. [12][13]",
+     "s": [
+      12,
+      13
      ]
     }
    ],
@@ -2412,7 +3152,8 @@
      "h": "Conflicting accounts",
      "p": [
       "Barracuda says exploitation is occurring and marks \"exploitation observed\" as yes. [1] CISA's SSVC entry in the CVE record, timestamped 16 December, lists exploitation as \"none\", and NVD reproduces it; NVD's entry, as retrieved, shows status Received and no CISA exploit-added field. [8][9] Ostorlab and Rescana report the same and that CVE-2026-151754 was not in KEV catalogue 2026.12.16. [4][5] The Hacker News says these facts do not show the attacks did not happen. [3] Argos view: the SSVC entry looks like a snapshot taken at publication, before CISA reflected the vendor's statement, since the record was updated on 17 December while the SSVC timestamp was not; that is a judgement, not a reported fact. Argos gives weight to the vendor's first-hand statement and expects a KEV entry to follow.",
-      "Mandiant's page and the CVE record say the issue affects builds before 9.4.0.033 and was patched in 9.4.0.033, while Barracuda separately lists patch BNSF-40690 for three branches and 9.4.0.033 for older ones; the version number alone does not show protection, so confirm the patch itself. [1][2][8] CWE coverage also differs between Mandiant's page (CWE-78 only) and Barracuda and the CVE record (CWE-78 and CWE-306). [1][2][8]"
+      "Mandiant's page and the CVE record say the issue affects builds before 9.4.0.033 and was patched in 9.4.0.033, while Barracuda separately lists patch BNSF-40690 for three branches and 9.4.0.033 for older ones; the version number alone does not show protection, so confirm the patch itself. [1][2][8] CWE coverage also differs between Mandiant's page (CWE-78 only) and Barracuda and the CVE record (CWE-78 and CWE-306). [1][2][8]",
+      "Update 18 December: the exploitation conflict has moved. CISA's catalogue (release of 17 December) lists CVE-2026-151754 as added on 17 December, with forensic triage required, so CISA's catalogue now agrees with the vendor that exploitation occurred. [12][13] Mallory's summary adds that the affected builds are those below 9.4.0.033 with the web interface reachable, matching the CVE record, and that the entry describes root access, persistence and log deletion on a limited number of exploited appliances. [13] The SSVC entry in the CVE record was last read on 17 December and may since have changed; Argos did not re-read it. The earlier statement that no KEV entry existed was true of catalogue 2026.12.16 only. [4][5][12]"
      ]
     },
     {
@@ -2426,11 +3167,25 @@
      "h": "Argos assessment and outlook",
      "p": [
       "Severity Critical. Argos view: an unauthenticated route to root on an internet-facing mail security appliance, with exploitation confirmed by the vendor and a fix that does not clean existing compromises. Confidence: high that the flaw is real and fixed as described, because the vendor, the CNA's disclosure and the CVE record agree [1][2][8]; moderate that exploitation is limited, because that is the vendor's statement alone and no counts are given. Status Developing.",
-      "Outlook for 7 to 30 days: expect a KEV listing, indicators from Barracuda or Mandiant, and a possible public proof of concept as researchers reverse the patch (Argos expectation, not reported). Treat unpatched, internet-reachable appliances as likely targets once details circulate."
+      "Outlook for 7 to 30 days: expect a KEV listing, indicators from Barracuda or Mandiant, and a possible public proof of concept as researchers reverse the patch (Argos expectation, not reported). Treat unpatched, internet-reachable appliances as likely targets once details circulate.",
+      "Update 18 December: the KEV listing expected above has happened, with a forensic-triage flag, which raises confidence that exploitation is real and not limited to the vendor's word alone; severity stays Critical. Indicators, an actor, a victim count and a start date are still unpublished in the sources opened. [12][13]"
      ]
     }
    ],
    "actions": [
+    {
+     "priority": "P1",
+     "a": "US federal civilian agencies and contractors bound by the same directive: mitigate by 20 December and complete the forensic-triage steps CISA requires for this entry",
+     "owner": "Agency security officer / compliance lead",
+     "when": "by 20 December",
+     "invest": "medium",
+     "risk": "Missing the CISA due date with an exploited root-access flaw",
+     "metric": "Mitigation and triage recorded before the due date",
+     "src": [
+      12,
+      13
+     ]
+    },
     {
      "priority": "P1",
      "a": "Confirm patch BNSF-40690 (or firmware 9.4.0.033) is installed on every ESG, applying it manually where automatic patching was off",
@@ -2505,7 +3260,8 @@
     "CISA's KEV web page failed to open, and the JSON copy on CISA's GitHub was read only in part (the first 100,000 of about 1.98 million characters), so absence from KEV rests on Ostorlab and Rescana. [4][5][11]",
     "The CVE record and NVD entry were opened as stored copies (NVD retrieved 16 December, 22:00 UTC, status Received); later changes, including a KEV date or NVD scoring, would not appear. [8][9]",
     "EPSS: the FIRST API returned no record for this CVE at the time of checking, so no EPSS value is reported. EPSS is a probability estimate, not evidence of exploitation.",
-    "Whether mail or credentials were reached, and what the persistent files do, is unknown. [1][3]"
+    "Whether mail or credentials were reached, and what the persistent files do, is unknown. [1][3]",
+    "Update 18 December: the KEV gap above is superseded by the 17 December listing; the catalogue entry was read from Argos's local copy of the catalogue file (release 2026-12-17 20:04 UTC), not the CISA web page, and the CVE record's SSVC entry was not re-read afterwards. [12]"
    ],
    "sources": [
     {
@@ -2595,6 +3351,22 @@
      "date": "16 Dec 2026",
      "url": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json",
      "type": "Primary: CISA catalogue (read in part)"
+    },
+    {
+     "n": 12,
+     "title": "CISA Known Exploited Vulnerabilities catalogue entry for CVE-2026-151754 (Barracuda Email Security Gateway OS Command Injection Vulnerability), read from Argos's copy of the catalogue file, release 2026-12-17",
+     "pub": "CISA",
+     "date": "17 Dec 2026",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+     "type": "Government catalogue"
+    },
+    {
+     "n": 13,
+     "title": "CISA Adds Exploited PingAM, Barracuda ESG, and Drupal Flaws to KEV",
+     "pub": "Mallory",
+     "date": "17 Dec 2026",
+     "url": "https://mallory.ai/stories/01a2856a-2a59-7f6e-af31-09f41fbdfd79",
+     "type": "Threat-intelligence summary"
     }
    ],
    "related": {
@@ -96327,7 +97099,7 @@
    "severity": "High",
    "topic": "Financial services",
    "started": "2026-12-14",
-   "updated": "2026-12-16",
+   "updated": "2026-12-18",
    "takeaways": [
     "Empower confirmed on 14 December that it had recently discovered unauthorised access to a subset of customer data, first by email to plan sponsors and financial professionals and then in a statement to the trade publication The Current. [2][1]",
     "The company says the access is contained, that Palo Alto Networks' Unit 42 is assisting and validated its containment measures, that law enforcement has been contacted and that no customer funds were taken. [1][2]",
@@ -96369,11 +97141,27 @@
      ]
     },
     {
+     "d": "2026-12-15",
+     "t": "Trade-press report of the written statement",
+     "x": "401k Specialist dates Empower's statement 15 December: access contained with measures added \"through the affected services\", validated by Unit 42, no funds taken, no services interrupted, law enforcement notified, and notice plus free credit monitoring to follow the investigation. It says the type of information accessed was not disclosed. [7]",
+     "s": [
+      7
+     ]
+    },
+    {
      "d": "2026-12-16",
      "t": "In-app notice reported",
      "x": "A consumer explainer published screens of a mid-December notice in Empower's mobile app saying the company had discovered unauthorised access to some customer data. [4]",
      "s": [
       4
+     ]
+    },
+    {
+     "d": "2026-12-16",
+     "t": "Law-firm page relays a fund-office notice",
+     "x": "A claims-investigation page by Strauss Borrelli says it relays an announcement from a union fund office that links a 15 December Empower notice, repeats the API account, and says incident and discovery dates are not public; Argos could not verify the linked notice. [8]",
+     "s": [
+      8
      ]
     }
    ],
@@ -96391,7 +97179,8 @@
      "p": [
       "The only public lead on cause comes from The Current, which reviewed Empower's 14 December message to plan sponsors and financial professionals. It reports that the email blames an externally facing API with a previously unknown vulnerability. [2]",
       "Empower's statement to The Current, sent the same afternoon, leaves out both the API and the vulnerability. The Attack Brief, which tracks the incident from the same reporting, classes the cause as unknown. No CVE, product name or vendor has been published. [2][3]",
-      "If the API account is right, it would be a flaw in an internet-facing interface and not a stolen password or a social-engineering call. That distinction matters for what sponsors should check, but it remains unconfirmed. [2]"
+      "If the API account is right, it would be a flaw in an internet-facing interface and not a stolen password or a social-engineering call. That distinction matters for what sponsors should check, but it remains unconfirmed. [2]",
+      "A law-firm solicitation page now repeats the API description and says a union fund office relayed Empower's notice to its members, but it names no independent source for the wording, so the cause remains single-source in origin: Empower's sponsor email as obtained by The Current. [2][8] That the notice reached members through a fund office shows the message travelling through plan sponsors, which fits the sponsor-first pattern described above. [8]"
      ]
     },
     {
@@ -96399,7 +97188,8 @@
      "p": [
       "Empower describes the affected data as a subset of customer data and says outside experts are analysing it to determine the types of data, plans and participants involved. It says it will send plan-specific information to clients. [1][2]",
       "No count, no data fields, no date range and no list of affected plans or business lines have been released. It is not clear from the sources whether the access touched workplace plans, the Empower Personal Dashboard, wealth management customers or more than one of these. The in-app notice and a longer message were reportedly seen by Personal Dashboard and Personal Wealth users, which shows who was told and not necessarily who was affected. [2][3][4]",
-      "The communication pattern is itself relevant to scope. Plan sponsors and financial professionals were told first, by email; a press statement followed; and participants appear to have learned of it through an in-app message or coverage. Sponsors that have their own notification duties, or their own SEC, state insurance or board reporting obligations, should therefore not assume that a participant-facing notice marks the date they became aware. The date of the sponsor email, 14 December, is the earliest awareness date for sponsors that the sources support; this is Argos's reading and not legal advice. [2][4]"
+      "The communication pattern is itself relevant to scope. Plan sponsors and financial professionals were told first, by email; a press statement followed; and participants appear to have learned of it through an in-app message or coverage. Sponsors that have their own notification duties, or their own SEC, state insurance or board reporting obligations, should therefore not assume that a participant-facing notice marks the date they became aware. The date of the sponsor email, 14 December, is the earliest awareness date for sponsors that the sources support; this is Argos's reading and not legal advice. [2][4]",
+      "Empower's statement says measures were put in place to prevent further access \"through the affected services\" without naming those services, and 401k Specialist reports that the type of information accessed was not disclosed. [7] Both the plan-level data and the participant-level data remain unspecified. [7][8]"
      ]
     },
     {
@@ -96441,7 +97231,8 @@
     {
      "h": "Competing and conflicting accounts",
      "p": [
-      "There is no direct contradiction, but there is a material gap between audiences: the sponsor email reportedly names an API vulnerability and promises plan-specific information, while the public statement is silent on cause. Until Empower confirms the technical account in its own name, Argos treats it as single-source. [2][3]"
+      "There is no direct contradiction, but there is a material gap between audiences: the sponsor email reportedly names an API vulnerability and promises plan-specific information, while the public statement is silent on cause. Until Empower confirms the technical account in its own name, Argos treats it as single-source. [2][3]",
+      "Dates differ across reports: The Current says Empower confirmed on Monday 14 December, CBS Colorado carries the written statement on 15 December, and 401k Specialist dates the statement 15 December. [1][2][7] Argos's reading is a sponsor email and a first press confirmation on the 14th and the fuller written statement on the 15th; that is a judgement, not a reported fact."
      ]
     },
     {
@@ -96516,7 +97307,9 @@
    "gaps": [
     "Data types, victim count and access window are undisclosed. [1][2]",
     "The API vulnerability account is single-source. [2]",
-    "No company technical report or regulatory filing on the incident was found. [2]"
+    "No company technical report or regulatory filing on the incident was found. [2]",
+    "Pensions & Investments and CNBC pages that mention the incident could not be opened (fetch failed), so only search-result excerpts were seen and nothing from them is used here.",
+    "The law-firm page is a solicitation and relays a fund-office notice that Argos could not open. [8]"
    ],
    "iocs": [],
    "detections": [],
@@ -96569,6 +97362,22 @@
      "date": "16 May 2024",
      "url": "https://www.sec.gov/news/press-release/2024-58",
      "type": "Regulator"
+    },
+    {
+     "n": 7,
+     "title": "Empower Reveals Data Breach, Says Customer Funds, Operations Unaffected",
+     "pub": "401k Specialist",
+     "date": "16 Dec 2026",
+     "url": "https://401kspecialistmag.com/empower-data-breach/",
+     "type": "Trade press with company statement"
+    },
+    {
+     "n": 8,
+     "title": "Empower Data Breach Investigation",
+     "pub": "Strauss Borrelli PLLC",
+     "date": "16 Dec 2026",
+     "url": "https://straussborrelli.com/2026/12/16/empower-data-breach-investigation/",
+     "type": "Law-firm solicitation page (claims-investigation notice)"
     }
    ]
   },

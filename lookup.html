@@ -1,20 +1,71 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Argos Sentinel · Indicator lookup</title><meta name="claude:search" content="Look up an IP address, domain or CVE across every Argos threat feed."><meta name="color-scheme" content="light dark"><link rel="stylesheet" href="apple.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Argos Sentinel · Indicator lookup</title><meta name="claude:search" content="Look up an IP, domain, URL, file hash, CVE, threat actor or malware family across every Argos threat feed."><meta name="color-scheme" content="light dark"><link rel="stylesheet" href="apple.css"><style>
 .lkx-w{max-width:860px;margin:0 auto;padding:84px 16px 24px}.lkx-s{font-size:13px;opacity:.7;margin:4px 0}
 .lkx-f{display:flex;gap:8px;margin:14px 0}.lkx-f input{flex:1;font:inherit;padding:12px 14px;border-radius:12px;border:.5px solid rgba(120,120,128,.4);background:var(--card,#fff);color:inherit}
 .lkx-f button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:0 20px;background:#0A84FF;color:#fff;cursor:pointer}
 .lkx-c{background:var(--card,#fff);border-radius:14px;padding:12px 16px;margin:0 0 8px}.lkx-v{font:700 22px var(--font)}.lkx-ok{color:#1a7f37}.lkx-bad{color:#c62828}
+.lkx-t{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;margin:2px 4px 2px 0;border-radius:999px;background:rgba(10,132,255,.14);color:#0A84FF;text-decoration:none;cursor:pointer;border:0;font-family:inherit}.lkx-t.a{background:rgba(255,159,10,.18);color:#b36b00}.lkx-t.m{background:rgba(120,120,128,.18);color:inherit}.lkx-k{display:grid;grid-template-columns:130px 1fr;gap:4px 12px;font-size:14px;margin-top:8px}.lkx-k dt{opacity:.6}.lkx-k dd{margin:0;word-break:break-word}.lkx-fp{color:#c62828;font-weight:600}.lkx-r{padding:10px 0;border-top:.5px solid rgba(120,120,128,.25)}.lkx-r:first-of-type{border-top:0}.lkx-a{font-size:13px;margin-top:6px}.lkx-a a{margin-right:12px}.lkx-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all}
 </style></head><body><header><a class="brand" href="index.html" aria-label="Argos Sentinel home"><b><span>Arg<svg class="eyeo" viewBox="0 5 32 22" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="16" r="5.8" fill="var(--tint)"/><circle cx="16" cy="16" r="2.3" fill="var(--bg)"/></svg>s</span><em>Sentinel</em></b></a><div class="anav" id="anav"><a class="t" href="index.html">Home</a><a class="t" href="globe.html">Map</a><a class="t" href="news.html">News</a><a class="t" href="alerts.html">Alerts</a><a class="t" href="status.html">Status</a></div></header><script src="argos_nav.js"></script><main class="lkx-w"><h1>Indicator lookup</h1>
-<p class="lkx-s">Type an IP address, a domain or a CVE. Argos checks every threat feed it holds. A hit means a list names it, not that it is proven malicious; several independent lists naming the same indicator is stronger evidence.</p>
-<form class="lkx-f" id="lkx-f"><input id="lkx-q" placeholder="203.0.113.7, example.com or CVE-2024-3400" autocomplete="off" spellcheck="false" aria-label="Indicator"><button>Look up</button></form><div id="lkx-o"></div></main>
-<script>(function(){var E=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
-var o=document.getElementById("lkx-o");
-function show(d){var n=d.lists||new Set((d.hits||[]).map(function(h){return h.feed})).size;
- var v=n>=3?'<span class="lkx-bad">Strongly corroborated: '+n+' lists</span>':n==2?'<span class="lkx-bad">Corroborated: 2 lists</span>':n==1?'Listed by 1 source':'<span class="lkx-ok">Not found in any feed Argos holds</span>';
- o.innerHTML='<div class="lkx-c"><div class="lkx-s">'+E(d.type||"")+' · '+E(d.q)+'</div><div class="lkx-v">'+v+'</div>'+(d.note?'<div class="lkx-s">'+E(d.note)+'</div>':'')+'</div>'+(d.hits||[]).map(function(h){return'<div class="lkx-c"><b>'+E(h.feed)+'</b><div class="lkx-s">'+E(h.detail)+'</div></div>'}).join("")+
- (n?'':'<p class="lkx-s">Absence is weak evidence: feeds only list what their sensors have seen.</p>')}
+<p class="lkx-s">Type an IP address, domain, URL, file hash (MD5, SHA-1, SHA-256), JA3, CVE, threat actor, malware family or ATT&amp;CK group ID. Argos checks every threat feed it holds, plus the tagged indicators published in ARGOS-Data (actor, malware family, ATT&amp;CK, source and licence). A hit means a list names it, not that it is proven malicious; several independent lists naming the same indicator is stronger evidence.</p>
+<form class="lkx-f" id="lkx-f"><input id="lkx-q" placeholder="IP, domain, hash, CVE-2024-3400, APT28, QakBot, G0007" autocomplete="off" spellcheck="false" aria-label="Indicator, actor or malware family"><button>Look up</button></form><div id="lkx-o"></div><p class="lkx-s" id="lkx-m"></p></main>
+<script>(function(){var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var o=document.getElementById("lkx-o"),mEl=document.getElementById("lkx-m"),META=null,IDX=null;
+function fnv(s){var b=new TextEncoder().encode(s),h=0x811C9DC5;for(var i=0;i<b.length;i++){h^=b[i];h=Math.imul(h,0x01000193)>>>0}return h>>>0}
+function shard(v){return("0"+(fnv(v)&255).toString(16)).slice(-2)}
+function qtype(q){if(/^cve-\d{4}-\d{4,}$/.test(q))return"cve";if(/^g\d{4}$/.test(q)||/^s\d{4}$/.test(q))return"gid";
+ if(/^[0-9a-f]{64}$/.test(q))return"sha256";if(/^[0-9a-f]{40}$/.test(q))return"sha1";if(/^[0-9a-f]{32}$/.test(q))return"md5";
+ if(/^https?:\/\//.test(q))return"url";if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(q))return"email";
+ if(/^(\d{1,3}\.){3}\d{1,3}$/.test(q)||(q.indexOf(":")>-1&&/^[0-9a-f:]+$/.test(q)))return"ip";
+ if(/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(q))return"domain";return"name"}
+function jget(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function meta(){return META?Promise.resolve(META):jget("data/ioc_tags_meta.json").then(function(m){return META=m}).catch(function(){return META={}})}
+function idx(){return IDX?Promise.resolve(IDX):jget("data/ioc_tag_index.json").then(function(m){return IDX=m}).catch(function(){return IDX={actors:{},families:{},gid:{}}})}
+function chip(n,cls){return'<a class="lkx-t '+(cls||"")+'" href="?q='+encodeURIComponent(n)+'" data-q="'+E(n)+'">'+E(n)+'</a>'}
+function atk(id){var s=/^S/i.test(id);return'<a class="lkx-t m" href="https://attack.mitre.org/'+(s?"software/":"groups/")+E(id)+'/" target="_blank" rel="noopener">'+E(id)+'</a>'}
+function tq(id){return'<a class="lkx-t m" href="https://attack.mitre.org/techniques/'+E(id).replace(".","/")+'/" target="_blank" rel="noopener">'+E(id)+'</a>'}
+function lic(s){var m=(META&&META.sources||{})[s];return m?'<a href="'+E(m.u)+'" target="_blank" rel="noopener">'+E(m.n)+'</a> ('+E(m.l)+')':E(s)}
+function L(s){return String(s||"").split(";").filter(Boolean)}
+function dl(q){return'<a href="datalab.html#q='+encodeURIComponent(q)+'">Explore in Data Lab</a>'}
+function tagCard(v,r){var h='<div class="lkx-c"><div class="lkx-s">Tagged indicator · '+E(r.t)+'</div><div class="lkx-code">'+E(v)+'</div>';
+ var a=L(r.a),f=L(r.f);
+ h+='<div style="margin-top:8px">'+a.map(function(x){return chip(x,"a")}).join("")+f.map(function(x){return chip(x)}).join("")+L(r.g).concat(L(r.s)).map(atk).join("")+L(r.q).slice(0,10).map(tq).join("")+(L(r.q).length>10?'<span class="lkx-s"> +'+(L(r.q).length-10)+' more techniques</span>':"")+L(r.v).map(function(c){return chip(c,"m")}).join("")+'</div>';
+ if(r.fp)h+='<div class="lkx-fp" style="margin-top:6px">Possible false positive: '+E(r.fp)+'</div>';
+ h+='<dl class="lkx-k">'+(r.c?'<dt>Category</dt><dd>'+E(r.c)+'</dd>':'')+(r.st?'<dt>Status</dt><dd>'+E(r.st)+'</dd>':'')+'<dt>Confidence</dt><dd>'+E(r.cf)+' · '+E(r.n)+' source'+(r.n==1?"":"s")+'</dd>'+
+  (r.fs||r.ls?'<dt>Seen</dt><dd>'+E(r.fs||"?")+' to '+E(r.ls||"?")+'</dd>':'')+(r.cc||r.as?'<dt>Network</dt><dd>'+E([r.cc,r.as,r.an].filter(Boolean).join(" · "))+'</dd>':'')+
+  (r.k?'<dt>CISA KEV</dt><dd>'+E(r.k)+'</dd>':'')+(r.rt?'<dt>Related</dt><dd>'+E(r.rt)+'</dd>':'')+(r.nt?'<dt>Notes</dt><dd>'+E(r.nt)+'</dd>':'')+
+  '<dt>Sources</dt><dd>'+L(r.so).map(lic).join(", ")+'</dd></dl>';
+ var lk=[];if(/^https?:\/\//.test(r.rf||""))lk.push('<a href="'+E(r.rf)+'" target="_blank" rel="noopener">Reference</a>');
+ var nm=a[0]||f[0];if(nm)lk.push(dl(nm));h+='<div class="lkx-a">'+lk.join("")+'</div></div>';return h}
+function nameCard(e,kind){var tt=Object.keys(e.t||{}).map(function(k){return E(k)+" "+e.t[k].toLocaleString()}).join(" · ");
+ var h='<div class="lkx-c"><div class="lkx-s">'+(kind==="actors"?"Threat actor":"Malware family")+' in ARGOS-Data</div><div class="lkx-v">'+E(e.name)+'</div>';
+ h+='<dl class="lkx-k"><dt>Indicators</dt><dd>'+e.n.toLocaleString()+' tagged ('+tt+')</dd>'+(e.first?'<dt>Seen</dt><dd>'+E(e.first)+' to '+E(e.last)+'</dd>':'')+
+  (e.g&&e.g.length?'<dt>ATT&amp;CK</dt><dd>'+e.g.map(atk).join("")+'</dd>':'')+(e.x&&e.x.length?'<dt>'+(kind==="actors"?"Families":"Actors")+'</dt><dd>'+e.x.map(function(x){return chip(x,kind==="actors"?"":"a")}).join("")+'</dd>':'')+
+  (e.src&&e.src.length?'<dt>Top sources</dt><dd>'+e.src.map(lic).join(", ")+'</dd>':'')+'</dl>';
+ if(e.top&&e.top.length)h+='<div class="lkx-s" style="margin-top:10px">Sample indicators (open one to see its tags)</div>'+e.top.map(function(p){return'<div class="lkx-code"><a href="?q='+encodeURIComponent(p[1])+'" data-q="'+E(p[1])+'">'+E(p[1])+'</a> <span class="lkx-s">'+E(p[0])+'</span></div>'}).join("");
+ return h+'<div class="lkx-a">'+dl(e.name)+'</div></div>'}
+function feed(d,tagged){var n=d.lists||new Set((d.hits||[]).map(function(h){return h.feed})).size;
+ var v=n>=3?'<span class="lkx-bad">Strongly corroborated: '+n+' lists</span>':n==2?'<span class="lkx-bad">Corroborated: 2 lists</span>':n==1?'Listed by 1 source':tagged?'No other Argos feed lists it':'<span class="lkx-ok">Not found in any feed Argos holds</span>';
+ return'<div class="lkx-c"><div class="lkx-s">Feeds · '+E(d.type||"")+' · '+E(d.q)+'</div><div class="lkx-v">'+v+'</div>'+(d.note?'<div class="lkx-s">'+E(d.note)+'</div>':'')+'</div>'+(d.hits||[]).map(function(h){return'<div class="lkx-c"><b>'+E(h.feed)+'</b><div class="lkx-s">'+E(h.detail)+'</div></div>'}).join("")+
+ (n||tagged?'':'<p class="lkx-s">Absence is weak evidence: feeds only list what their sensors have seen.</p>')}
 async function fallback(q){var d={q:q,type:/^cve-/i.test(q)?"cve":/^[0-9.:a-f]+$/i.test(q)&&q.indexOf(".")>-1&&!/[g-z]/i.test(q)?"ip":"domain",hits:[],note:"The local lookup service is not running the new version, so this search covers only the strongest (corroborated) indicators, CISA KEV and recent feed items."};
  try{var ix=await (await fetch("ioc_index.json")).json();(ix.corroborated||[]).forEach(function(r){if(r[0]===q)r[1].forEach(function(n){d.hits.push({feed:n,detail:"listed"})})})}catch(e){}
  if(d.type==="cve"){try{var k=await (await fetch("kev.json")).json();(k.vulnerabilities||[]).forEach(function(v){if(v.cveID.toLowerCase()===q)d.hits.push({feed:"CISA KEV",detail:v.vendorProject+" "+v.product+": "+v.vulnerabilityName+". Added "+v.dateAdded+", due "+v.dueDate})})}catch(e){}}
  return d}
-document.getElementById("lkx-f").onsubmit=async function(ev){ev.preventDefault();var q=document.getElementById("lkx-q").value.trim().toLowerCase();if(!q)return;o.innerHTML='<p class="lkx-s">Searching…</p>';
- try{var r=await fetch("/api/ioc?q="+encodeURIComponent(q));if(!r.ok)throw 0;var d=await r.json();if(d.type&&Array.isArray(d.hits))return show(d);throw 0}catch(e){show(await fallback(q))}}})();</script></body></html>
+async function feedLookup(q){try{var r=await fetch("/api/ioc?q="+encodeURIComponent(q));if(!r.ok)throw 0;var d=await r.json();if(d.type&&Array.isArray(d.hits))return d;throw 0}catch(e){return fallback(q)}}
+async function run(raw){var q=raw.trim().toLowerCase();if(!q)return;var t=qtype(q);o.innerHTML='<p class="lkx-s">Searching…</p>';var html="",tagged=false;
+ await meta();
+ if(t==="gid"){var I=await idx();var a=I.gid&&I.gid[q];var e=a&&I.actors[a];if(e){o.innerHTML=nameCard(e,"actors");return}
+  o.innerHTML='<div class="lkx-c"><div class="lkx-v">No tagged indicators for '+E(q.toUpperCase())+'</div></div>';return}
+ if(t==="name"){var I2=await idx();var ea=I2.actors[q],ef=I2.families[q];
+  if(!ea&&!ef){var ks=Object.keys(I2.actors).map(function(k){return[k,"actors"]}).concat(Object.keys(I2.families).map(function(k){return[k,"families"]})).filter(function(p){return p[0].indexOf(q)>-1}).slice(0,12);
+   o.innerHTML='<div class="lkx-c"><div class="lkx-v">No actor or malware family named "'+E(raw.trim())+'"</div>'+(ks.length?'<div class="lkx-s" style="margin-top:6px">Did you mean</div>'+ks.map(function(p){return chip(I2[p[1]][p[0]].name,p[1]==="actors"?"a":"")}).join(""):'')+'<div class="lkx-a">'+dl(raw.trim())+'</div></div>';return}
+  o.innerHTML=(ea?nameCard(ea,"actors"):"")+(ef?nameCard(ef,"families"):"");return}
+ var tp=null;
+ if(t!=="cve"){try{var rows=await jget("data/ioc_tags/"+shard(q)+".json");tp=rows[q]||null}catch(e){tp=null}}
+ if(tp){tagged=true;html+=tagCard(q,tp)}
+ if(t==="ip"||t==="domain"||t==="cve"){html+=feed(await feedLookup(q),tagged)}
+ else if(!tp){html+='<div class="lkx-c"><div class="lkx-s">'+E(t)+' · '+E(q)+'</div><div class="lkx-v"><span class="lkx-ok">Not in the tagged ARGOS-Data indicators</span></div><div class="lkx-s">Only indicators with an actor, malware family, ATT&amp;CK id or CVE tag are searchable here. Absence is weak evidence.</div></div>'}
+ o.innerHTML=html}
+document.getElementById("lkx-f").onsubmit=function(ev){ev.preventDefault();var v=document.getElementById("lkx-q").value;try{history.replaceState(null,"","?q="+encodeURIComponent(v.trim()))}catch(e){}run(v)};
+o.addEventListener("click",function(ev){var a=ev.target.closest("a[data-q]");if(!a)return;ev.preventDefault();var v=a.getAttribute("data-q");document.getElementById("lkx-q").value=v;try{history.replaceState(null,"","?q="+encodeURIComponent(v))}catch(e){}run(v)});
+meta().then(function(m){if(m.rows_tagged)mEl.textContent=m.rows_tagged.toLocaleString()+" tagged indicators from ARGOS-Data (pull "+String(m.source_built||"").slice(0,10)+"), searchable by value, actor, family or ATT&CK id."});
+var p=new URLSearchParams(location.search).get("q");if(p){document.getElementById("lkx-q").value=p;run(p)}})();</script></body></html>
