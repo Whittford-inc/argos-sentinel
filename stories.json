@@ -97566,7 +97566,7 @@
    "severity": "Medium",
    "topic": "Espionage",
    "started": "2026-03-26",
-   "updated": "2026-12-16",
+   "updated": "2026-12-18",
    "takeaways": [
     "Volexity reported on 10 December that the China-linked group StormBamboo sent malware-bearing appeals to more than 200 targets about a week after the 26 August Nepal-Tibet floods, asking for help verifying the dead and missing. [1][2][3]",
     "The emails came from a compromised Nepali provincial government account and linked to a nested archive on a compromised Indian medical institute site; running the file inside loaded the HEADACHE loader and then the open-source Sliver implant in memory. [1][3][4]",
@@ -97601,6 +97601,14 @@
     }
    ],
    "timeline": [
+    {
+     "d": "2025-12",
+     "t": "Early infrastructure link",
+     "x": "Volexity first tied tibet-library[.]shop to StormBamboo. [1]",
+     "s": [
+      1
+     ]
+    },
     {
      "d": "2026-03-26",
      "t": "Earlier phishing waves begin",
@@ -97652,6 +97660,31 @@
       1,
       2
      ]
+    },
+    {
+     "d": "2026-12-13",
+     "t": "The Hacker News coverage",
+     "x": "Added the StormCloud former name and the Earth Longzhi link to HEADACHE. [7]",
+     "s": [
+      7
+     ]
+    },
+    {
+     "d": "2026-12-15",
+     "t": "SecurityOnline coverage and defensive advice",
+     "x": "Published a paraphrase of hunting and blocking advice. [8]",
+     "s": [
+      8
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Argos deepening",
+     "x": "Story expanded with two additional opened sources; the conflicts between sources are recorded. [7][8]",
+     "s": [
+      7,
+      8
+     ]
     }
    ],
    "sections": [
@@ -97660,21 +97693,24 @@
      "p": [
       "About a week after floods struck Nepal and Tibet on 26 August, Tibetan and Nepali organisations received emails urgently asking them to help verify Tibetan casualties and missing persons. [1][2] Volexity says the messages were sent from a compromised account of Nepal's Bagmati Provincial Government and went to more than 200 targets, with some international recipients. [1]",
       "The link in the message delivered malware. Volexity attributes the campaign to StormBamboo, an espionage group also tracked as Evasive Panda, Daggerfly and Bronze Highland. [1][2][5]",
-      "Argos view: the combination is what makes this effective. The sender was real, the event was real and the request was one a humanitarian or community organisation would feel obliged to answer quickly. User awareness training alone is a weak control against that."
+      "Argos view: the combination is what makes this effective. The sender was real, the event was real and the request was one a humanitarian or community organisation would feel obliged to answer quickly. User awareness training alone is a weak control against that.",
+      "Volexity's page puts the flood's toll at over 5,000 dead across Nepal and Tibet, while SecurityOnline calls the figure a belief rather than a confirmed count, so treat the number as an estimate. [1][8]"
      ]
     },
     {
      "h": "Background and root cause",
      "p": [
       "StormBamboo has been active for over a decade, with activity dating to at least 2012, and is known for targeting groups Beijing calls the Five Poisons: Uyghurs, Tibetan and Taiwanese independence advocates, Falun Gong and Chinese democracy activists. [1][2][5] Volexity reported in 2024 that the group had compromised an internet service provider and poisoned DNS to push malware through software updates, as recalled by GBHackers. [3]",
-      "The root enablers in the 2026 activity are compromised trusted assets: government, telecom and webmail accounts to send from, and legitimate websites to host payloads on. [1][3] The download site for the flood lure, a subdomain of AIIMS Raipur in India, had been used in the group's activity since at least 27 March. [1][5] The opened sources do not say how the Nepali mailbox was compromised. [4]"
+      "The root enablers in the 2026 activity are compromised trusted assets: government, telecom and webmail accounts to send from, and legitimate websites to host payloads on. [1][3] The download site for the flood lure, a subdomain of AIIMS Raipur in India, had been used in the group's activity since at least 27 March. [1][5] The opened sources do not say how the Nepali mailbox was compromised. [4]",
+      "Volexity's naming has changed: The Hacker News says the group was formerly tracked as StormCloud, and describes it as first publicly documented in 2020 and active since at least 2012. [7] The same article links the HEADACHE dropper to Earth Longzhi, a sub-cluster of APT41 (Winnti), which fits Volexity's medium-confidence view that the loader is shared among Chinese operators, but this link appears in one source only. [1][7]"
      ]
     },
     {
      "h": "Scope and scale",
      "p": [
       "The flood wave reached more than 200 targets. [1][3][4] A separate earlier wave sent through a compromised Echelon Edge account reached more than 500, so the two figures should not be merged. [1][3]",
-      "Targets and abused infrastructure span Nepal, India and Taiwan as well as Tibetan diaspora bodies. [1][3] Tibetan Review notes the group's broader historical targeting of individuals, governments and NGOs across Asia and Africa. [5] No source gives a count of successful infections. [1][2]"
+      "Targets and abused infrastructure span Nepal, India and Taiwan as well as Tibetan diaspora bodies. [1][3] Tibetan Review notes the group's broader historical targeting of individuals, governments and NGOs across Asia and Africa. [5] No source gives a count of successful infections. [1][2]",
+      "Counting of campaigns differs: The Hacker News says Volexity saw no fewer than five HEADACHE and Sliver phishing campaigns between 26 March and 2 September, while SecurityOnline describes five other waves between March and July, one of which reached over 500 targets through a hijacked Indian IT firm account. [7][8] Indian infrastructure named in the reporting includes doca.gov.in, nird.gov.in, aiimsraipur.edu.in (a hr. subdomain), oorja.bsnl.in and vizagcitypolice.gov.in; The Hacker News says the Vizag police site was offline and replaced in May 2026 and that agaeapts.gov.in is no longer active (single-source). [1][7] It is not stated whether these Indian sites were breached or only abused for hosting. [7]"
      ]
     },
     {
@@ -97689,7 +97725,8 @@
      "h": "Other 2026 activity by the group",
      "p": [
       "Between March and September, Volexity documents impersonation of the Office of His Holiness the Dalai Lama, mail sent through compromised Indian and Taiwanese accounts, and a malicious document posing as a CV that drops HEADACHE when an embedded object is clicked. [1][2]",
-      "In July a compromised Tibetan news site fingerprinted visitors and pushed two archives, one leading to a VSHELL stager through DLL sideloading under a legitimate Microsoft executable and the other to a Rust NIMPLANT variant sideloaded by an NVIDIA-signed binary. [1][3] In June a fake Lantern VPN site served a trojanised Windows installer that set a Run key named MgsRegRoot and also led to VSHELL. [1][3]"
+      "In July a compromised Tibetan news site fingerprinted visitors and pushed two archives, one leading to a VSHELL stager through DLL sideloading under a legitimate Microsoft executable and the other to a Rust NIMPLANT variant sideloaded by an NVIDIA-signed binary. [1][3] In June a fake Lantern VPN site served a trojanised Windows installer that set a Run key named MgsRegRoot and also led to VSHELL. [1][3]",
+      "One earlier wave used a Word document posing as the CV of a Taipei City Hospital employee, with an embedded OLE object that drops the loader. [1][7] Volexity notes with low confidence that the Bitdefender GravityZone agent shipped inside the Lantern VPN chain may have been a mistake by the actor. [1] Volexity first tied tibet-library[.]shop to the group in December 2025, so some infrastructure predates the 2026 campaigns. [1]"
      ]
     },
     {
@@ -97711,7 +97748,8 @@
      "h": "Mitigation and what it does not cover",
      "p": [
       "Volexity recommends email monitoring with YARA scanning of attachments; Dark Reading's account adds mailbox auditing, endpoint detection of files launched from downloaded archives and blocking EXE and DLL execution from user profile folders. [1][2] Cyber Security News advises organisations that received the appeal to establish whether anyone ran the executable, and not only whether the message arrived. [4]",
-      "Blocking the published infrastructure does not address the next compromised government mailbox or website. Because Sliver runs in memory, a clean file scan after the fact does not rule out a past session (Argos inference from [1])."
+      "Blocking the published infrastructure does not address the next compromised government mailbox or website. Because Sliver runs in memory, a clean file scan after the fact does not rule out a past session (Argos inference from [1]).",
+      "SecurityOnline's paraphrase of defensive advice adds: verify urgent official requests by phone or a known contact, block or flag archive downloads from email links (nested archives especially), watch for unsigned DLLs loaded by signed programs from user folders, alert on shortcut files that launch hidden executables from archive subfolders, hunt for regular HTTPS beacons to rarely seen domains and fetch VPN software only from official sites or app stores. [8] These are the secondary outlet's words, not Volexity's: Volexity's own page gives only email monitoring with attachment YARA scanning. [1][8] The Hacker News gives no recommendations. [7]"
      ]
     },
     {
@@ -97724,13 +97762,15 @@
     {
      "h": "Conflicting accounts",
      "p": [
-      "The sending account is described as the Bagmati Provincial Government in some places and as the Bagmati Province Public Service Commission in others. [1][3][4] Volexity's post itself gives two different XOR keys for one component of the Lantern chain, so defenders writing decoders should check the samples. [1]"
+      "The sending account is described as the Bagmati Provincial Government in some places and as the Bagmati Province Public Service Commission in others. [1][3][4] Volexity's post itself gives two different XOR keys for one component of the Lantern chain, so defenders writing decoders should check the samples. [1]",
+      "The flood toll (confirmed or believed, over 5,000) and the number of earlier campaigns (five in total versus five waves before the flood wave) are described differently across the sources. [1][7][8] The Hacker News also lists ten malware families it ties to the group in general (including DARKDROP, MACMA, Nightdoor and SManager), but the opened Volexity page does not connect these to the flood chain, so they should not be used for this campaign's attribution. [1][7]"
      ]
     },
     {
      "h": "What is not known",
      "p": [
-      "Not known: how many recipients ran the file, what was taken, how the Nepali mailbox or the Tibetan news site was compromised and whether the infrastructure is still in use after publication. [1][4] No Nepali government statement was found in the opened sources."
+      "Not known: how many recipients ran the file, what was taken, how the Nepali mailbox or the Tibetan news site was compromised and whether the infrastructure is still in use after publication. [1][4] No Nepali government statement was found in the opened sources.",
+      "Also not known: whether the Indian sites were compromised or merely abused for hosting, which Sliver version was used and how many of the 200+ targets were compromised. [1][7] No government has publicly confirmed the attribution. [8] The full indicator list and YARA rules sit in an external repository that was not opened for this update. [1][7]"
      ]
     },
     {
@@ -97786,7 +97826,9 @@
    "assets": "Email and Windows endpoints of staff or partners working with Tibetan, Nepali, Indian or Taiwanese counterparts.",
    "gaps": [
     "Attribution rests on Volexity's research.",
-    "No count of successful infections is public."
+    "No count of successful infections is public.",
+    "Indian hosting sites: compromised or abused is not stated in the opened sources.",
+    "Full IOC and YARA content was not opened in this update."
    ],
    "iocs": [
     {
@@ -97829,6 +97871,24 @@
      "type": "ip",
      "value": "13.215.177[.]53",
      "confidence": "Listed by Volexity (NIMPLANT C2)",
+     "source": "Volexity [1]"
+    },
+    {
+     "type": "ip",
+     "value": "38.180.190[.]94",
+     "confidence": "Listed by Volexity (context not captured in this update)",
+     "source": "Volexity [1]"
+    },
+    {
+     "type": "domain",
+     "value": "hr.aiimsraipur.edu[.]in",
+     "confidence": "Listed by Volexity (compromised host of the flood-lure archive)",
+     "source": "Volexity [1][7]"
+    },
+    {
+     "type": "domain",
+     "value": "lantern.it[.]com",
+     "confidence": "Listed by Volexity (fake VPN site)",
      "source": "Volexity [1]"
     }
    ],
@@ -97885,6 +97945,22 @@
      "date": "14 Dec 2026",
      "url": "https://intel.threadlinqs.com/threat/TL-2026-8285",
      "type": "Security vendor analysis"
+    },
+    {
+     "n": 7,
+     "title": "China-Linked Hackers Use Nepal-Tibet Flood Lures in Sliver Phishing Campaign",
+     "pub": "The Hacker News",
+     "date": "13 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html",
+     "type": "News"
+    },
+    {
+     "n": 8,
+     "title": "StormBamboo Nepal flood spear phishing",
+     "pub": "SecurityOnline",
+     "date": "15 Dec 2026",
+     "url": "https://securityonline.info/stormbamboo-nepal-flood-spear-phishing/",
+     "type": "News"
     }
    ]
   },
