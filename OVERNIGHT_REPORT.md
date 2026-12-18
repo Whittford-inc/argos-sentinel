@@ -75,3 +75,28 @@ Everything stays static, in the browser and dependency-free. Nothing runs or upl
 **Limits:** MSI Binary-table payloads and CustomAction contents are not parsed. A slow user-supplied YARA regex can't be interrupted, so the page runs it in the worker. The old rules builder in the cloud is retired. `qa_p2*.json` and `qa_ui.*.json` scratch files could not be deleted by me (gitignored).
 
 Say push when you are happy.
+
+---
+
+## Addendum 2: Malware lab, round two (items 2, 3, 5, 6)
+
+Still static, in the browser and dependency-free. Nothing committed or pushed.
+
+**2. Known-good list.** `tools/make_known_good.py` hashes a folder (`--dir`) or reads a hash list (`--list`, text or CSV) into `data/known_good/XX.json` shards. It stores MD5, SHA-1 and SHA-256 for each file, merges with what is there, has `--dry-run` and `--stats`, and refuses to write more than 8 MB in total so nothing heavy reaches git. The shard rule is tested against the page's own lookup. I removed the `data/known_good/` line I had added to `.gitignore`: a small curated list is meant to ship.
+**3. More formats** (`analyze_docs.js`).
+- MSI: reads the string pool and CustomAction table, so it now sees script actions, actions that start cmd or PowerShell, and runs the action text through the rules.
+- RTF: decodes `\objdata` and finds embedded programs, Equation Editor objects and packaged scripts.
+- Old .xls: finds Excel 4.0 macro sheets, hidden ones rated higher.
+- CAB: lists the files and flags double extensions.
+- ELF, Mach-O, PDF streams, OOXML templates and VBA already existed, so I left them alone. RAR and 7z listings are still not done.
+**5. Rule-pack import** (`analyze_packs.js`). A downloaded pack loads only if its SHA-256 matches the hash you paste. https only, no logins in the address, 1.5 MB, 500 rules and 400-character regex limits, and warnings for slow-looking regexes. Reports now record the pack's SHA-256 and where it came from. `tools/pack_hash.py` prints the hash (and `--write` saves a sidecar). Try the flow in a real browser: it refused http, a missing hash and a wrong hash, and loaded with the right one.
+**6. Accessibility and phones.** Checked in real Chromium with axe-core at desktop and 375 px wide, before and after.
+- Fixed: tab pattern (arrow keys, Home/End, linked panels), drop-zone name, text contrast on the blue buttons, medium chips and error text, 44 px touch targets on phones, full-width buttons on narrow screens, visible focus ring, reduced-motion respect, and a one-sentence spoken summary instead of re-reading the whole report.
+- **Real bug found and fixed:** my print sheet used the id `an-sheet`, which `argos_nav.js` also uses for a style tag, so Print could have written into the wrong element. It is now `an-triage`. A second print bug (the sheet sat inside a hidden block) is also fixed; the PDF now shows only the sheet.
+- Left alone because they belong to the shared header and nav: the "Report an issue" button's contrast, its missing landmark, and the brand link's accessible name. Those show on every page.
+
+**Tests (all pass):** analyze 1051, extra 60, ctx 234, docs 25, packs 40, make_known_good 18, clean_corpus 3, ui 36, ui2 25, ui3 28, datalab_ioc 50, datalab_fidelity 52, smoke_hubs 91, rule_quality 0 problems.
+
+**Limits.** I ran the phone checks in an emulated 375 px Chromium, not on a real phone. The pack download only reaches hosts that allow cross-site requests; otherwise save the file and use "Load a .yar file" with the same hash.
+
+Say push when you are happy.

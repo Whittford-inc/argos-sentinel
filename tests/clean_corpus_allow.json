@@ -6,5 +6,13 @@
    "hta_application"
   ],
   "reason": "The analyzer's own detection lists name Windows injection APIs, keylogger hook functions and the HTA tag as plain text. They are strings it looks for, not behaviour."
+ },
+ "analyze_docs.js": {
+  "ids": [
+   "eva_injection_api",
+   "vba_http_download",
+   "hex_escape_blob"
+  ],
+  "reason": "The document checks name injection APIs, download-and-write objects and hex byte patterns as plain text to look for in macro sheets, installers and RTF objects. They are strings it searches for, not behaviour."
  }
 }

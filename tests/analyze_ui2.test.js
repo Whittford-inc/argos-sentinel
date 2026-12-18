@@ -29,9 +29,9 @@ function boot() {
   ok("context section", /Context that can explain findings/.test(out().textContent) && /licence header/.test(out().textContent));
   ok("fuzzy/hash row not shown for paste, notes box present", !!d.getElementById("an-notes") && !!d.getElementById("an-pr"));
   const nb = d.getElementById("an-notes"); nb.value = "ticket 42 <b>x</b>"; nb.dispatchEvent(new w.Event("input", { bubbles: true }));
-  ok("print sheet builds and prints", (() => { d.getElementById("an-pr").click(); const sh = d.getElementById("an-sheet").innerHTML; return /Triage sheet/.test(sh) && /ticket 42 &lt;b&gt;x&lt;\/b&gt;/.test(sh) && !/<b>x<\/b>/.test(sh); })());
+  ok("print sheet builds and prints", (() => { d.getElementById("an-pr").click(); const sh = d.getElementById("an-triage").innerHTML; return /Triage sheet/.test(sh) && /ticket 42 &lt;b&gt;x&lt;\/b&gt;/.test(sh) && !/<b>x<\/b>/.test(sh); })());
   await sleep(200); ok("print dialog was requested once", w.__printed === 1, w.__printed);
-  ok("sheet is hidden again afterwards", d.getElementById("an-sheet").hidden === true);
+  ok("sheet is hidden again afterwards", d.getElementById("an-triage").hidden === true);
   /* rule pack typed in the box */
   const pk = d.getElementById("an-pk"); pk.value = 'rule UI_Marker { meta: severity = "high" description = "ui test" strings: $a = "UI-MARKER-77" condition: $a }\nrule Skipped { condition: pe.is_dll() }'; pk.dispatchEvent(new w.Event("input"));
   ok("pack status counts rules", /2 rules loaded/.test(d.getElementById("an-pk-st").textContent) && /1 use features/.test(d.getElementById("an-pk-st").textContent), d.getElementById("an-pk-st").textContent);

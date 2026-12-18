@@ -1,12 +1,12 @@
 {
- "fetched": "2026-12-18T16:15Z",
+ "fetched": "2026-12-18T17:14Z",
  "note": "Open feeds, untrusted data. Indicators are listed as published by each source; verify before blocking. A failed feed keeps its previous copy and is marked ok:false.",
  "feeds": {
   "feodo": {
    "name": "Feodo Tracker (abuse.ch)",
    "url": "https://feodotracker.abuse.ch/downloads/ipblocklist.json",
    "ok": true,
-   "fetched": "2026-12-18T16:15Z",
+   "fetched": "2026-12-18T17:14Z",
    "count": 5,
    "families": {
     "QakBot": 4,
@@ -59,7 +59,7 @@
    "name": "SSL Blacklist (abuse.ch)",
    "url": "https://sslbl.abuse.ch/blacklist/sslblacklist.csv",
    "ok": true,
-   "fetched": "2026-12-18T16:15Z",
+   "fetched": "2026-12-18T17:14Z",
    "count": 11413,
    "families": {
     "AsyncRAT C&C": 1461,
@@ -1285,7 +1285,7 @@
    "name": "IPsum (stamparm)",
    "url": "https://raw.githubusercontent.com/stamparm/ipsum/master/ipsum.txt",
    "ok": true,
-   "fetched": "2026-12-18T16:15Z",
+   "fetched": "2026-12-18T17:14Z",
    "count": 153065,
    "families": {},
    "items": [
@@ -1795,7 +1795,7 @@
    "name": "OpenPhish community feed",
    "url": "https://openphish.com/feed.txt",
    "ok": true,
-   "fetched": "2026-12-18T16:15Z",
+   "fetched": "2026-12-18T17:14Z",
    "count": 300,
    "families": {
     "phishing": 300
@@ -2307,7 +2307,7 @@
    "name": "Spamhaus DROP (hijacked netblocks)",
    "url": "https://www.spamhaus.org/drop/drop.txt",
    "ok": true,
-   "fetched": "2026-12-18T16:15Z",
+   "fetched": "2026-12-18T17:14Z",
    "count": 1763,
    "families": {
     "hijacked/criminal netblock": 1763
@@ -3519,7 +3519,7 @@
    "name": "DShield top attacking networks (SANS ISC)",
    "url": "https://feeds.dshield.org/block.txt",
    "ok": true,
-   "fetched": "2026-12-18T16:15Z",
+   "fetched": "2026-12-18T17:14Z",
    "count": 20,
    "families": {
     "US": 11,
@@ -3547,13 +3547,13 @@
      "type": "cidr",
      "value": "156.225.1.0/24",
      "family": "HK",
-     "attacks": 343
+     "attacks": 344
     },
     {
      "type": "cidr",
      "value": "198.235.24.0/24",
      "family": "US",
-     "attacks": 342
+     "attacks": 344
     },
     {
      "type": "cidr",
@@ -3581,14 +3581,20 @@
     },
     {
      "type": "cidr",
-     "value": "45.156.128.0/24",
-     "family": "PT",
+     "value": "66.132.186.0/24",
+     "family": "-",
+     "attacks": 330
+    },
+    {
+     "type": "cidr",
+     "value": "23.237.106.0/24",
+     "family": "US",
      "attacks": 329
     },
     {
      "type": "cidr",
-     "value": "66.132.186.0/24",
-     "family": "-",
+     "value": "45.156.128.0/24",
+     "family": "PT",
      "attacks": 329
     },
     {
@@ -3596,12 +3602,6 @@
      "value": "216.180.246.0/24",
      "family": "US",
      "attacks": 327
-    },
-    {
-     "type": "cidr",
-     "value": "23.237.106.0/24",
-     "family": "US",
-     "attacks": 326
     },
     {
      "type": "cidr",
@@ -3641,15 +3641,15 @@
     },
     {
      "type": "cidr",
-     "value": "86.38.187.0/24",
-     "family": "-",
-     "attacks": 320
+     "value": "167.94.145.0/24",
+     "family": "US",
+     "attacks": 321
     },
     {
      "type": "cidr",
-     "value": "167.94.145.0/24",
-     "family": "US",
-     "attacks": 319
+     "value": "86.38.187.0/24",
+     "family": "-",
+     "attacks": 320
     }
    ]
   },
@@ -3657,7 +3657,7 @@
    "name": "Emerging Threats compromised IPs",
    "url": "https://rules.emergingthreats.net/blockrules/compromised-ips.txt",
    "ok": true,
-   "fetched": "2026-12-18T16:15Z",
+   "fetched": "2026-12-18T17:14Z",
    "count": 1790,
    "families": {},
    "items": [
@@ -4167,7 +4167,7 @@
    "name": "CINS Army bad actors",
    "url": "https://cinsscore.com/list/ci-badguys.txt",
    "ok": true,
-   "fetched": "2026-12-18T16:15Z",
+   "fetched": "2026-12-18T17:14Z",
    "count": 15000,
    "families": {},
    "items": [
@@ -4218,6 +4218,16 @@
     },
     {
      "type": "ip",
+     "value": "1.193.63.37",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.193.63.41",
+     "family": ""
+    },
+    {
+     "type": "ip",
      "value": "1.199.73.34",
      "family": ""
     },
@@ -4233,12 +4243,7 @@
     },
     {
      "type": "ip",
-     "value": "1.221.163.68",
-     "family": ""
-    },
-    {
-     "type": "ip",
-     "value": "1.221.65.174",
+     "value": "1.213.214.233",
      "family": ""
     },
     {
@@ -4269,6 +4274,16 @@
     {
      "type": "ip",
      "value": "1.24.16.118",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.125",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.127",
      "family": ""
     },
     {
@@ -4308,7 +4323,17 @@
     },
     {
      "type": "ip",
+     "value": "1.24.16.153",
+     "family": ""
+    },
+    {
+     "type": "ip",
      "value": "1.24.16.156",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.158",
      "family": ""
     },
     {
@@ -4318,12 +4343,37 @@
     },
     {
      "type": "ip",
+     "value": "1.24.16.16",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.160",
+     "family": ""
+    },
+    {
+     "type": "ip",
      "value": "1.24.16.165",
      "family": ""
     },
     {
      "type": "ip",
+     "value": "1.24.16.166",
+     "family": ""
+    },
+    {
+     "type": "ip",
      "value": "1.24.16.169",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.170",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.171",
      "family": ""
     },
     {
@@ -4343,7 +4393,7 @@
     },
     {
      "type": "ip",
-     "value": "1.24.16.186",
+     "value": "1.24.16.194",
      "family": ""
     },
     {
@@ -4388,11 +4438,6 @@
     },
     {
      "type": "ip",
-     "value": "1.24.16.221",
-     "family": ""
-    },
-    {
-     "type": "ip",
      "value": "1.24.16.224",
      "family": ""
     },
@@ -4408,7 +4453,17 @@
     },
     {
      "type": "ip",
+     "value": "1.24.16.244",
+     "family": ""
+    },
+    {
+     "type": "ip",
      "value": "1.24.16.246",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.252",
      "family": ""
     },
     {
@@ -4438,7 +4493,22 @@
     },
     {
      "type": "ip",
+     "value": "1.24.16.52",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.54",
+     "family": ""
+    },
+    {
+     "type": "ip",
      "value": "1.24.16.55",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.57",
      "family": ""
     },
     {
@@ -4458,17 +4528,17 @@
     },
     {
      "type": "ip",
-     "value": "1.24.16.73",
-     "family": ""
-    },
-    {
-     "type": "ip",
-     "value": "1.24.16.75",
-     "family": ""
-    },
-    {
-     "type": "ip",
      "value": "1.24.16.8",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.82",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.24.16.83",
      "family": ""
     },
     {
@@ -4484,11 +4554,6 @@
     {
      "type": "ip",
      "value": "1.24.16.89",
-     "family": ""
-    },
-    {
-     "type": "ip",
-     "value": "1.24.16.90",
      "family": ""
     },
     {
@@ -4513,12 +4578,7 @@
     },
     {
      "type": "ip",
-     "value": "1.253.31.52",
-     "family": ""
-    },
-    {
-     "type": "ip",
-     "value": "1.255.252.231",
+     "value": "1.4.227.252",
      "family": ""
     },
     {
@@ -4549,6 +4609,11 @@
     {
      "type": "ip",
      "value": "1.83.125.140",
+     "family": ""
+    },
+    {
+     "type": "ip",
+     "value": "1.83.125.142",
      "family": ""
     },
     {
@@ -4605,71 +4670,6 @@
      "type": "ip",
      "value": "1.83.125.204",
      "family": ""
-    },
-    {
-     "type": "ip",
-     "value": "1.83.125.22",
-     "family": ""
-    },
-    {
-     "type": "ip",
-     "value": "1.83.125.24",
-     "family": ""
-    },
-    {
-     "type": "ip",
-     "value": "1.83.125.246",
-     "family": ""
-    },
-    {
-     "type": "ip",
-     "value": "1.83.125.27",
-     "family": ""
-    },
-    {
-     "type": "ip",
-     "value": "1.83.125.33",
-     "family": ""
-    },
-    {
-     "type": "ip",
-     "value": "1.83.125.34",
-     "family": ""
-    },
-    {
-     "type": "ip",
-     "value": "1.83.125.37",
-     "family": ""
-    },
-    {
-     "type": "ip",
-     "value": "1.83.125.59",
-     "family": ""
-    },
-    {
-     "type": "ip",
-     "value": "1.83.125.66",
-     "family": ""
-    },
-    {
-     "type": "ip",
-     "value": "1.83.125.7",
-     "family": ""
-    },
-    {
-     "type": "ip",
-     "value": "1.83.125.72",
-     "family": ""
-    },
-    {
-     "type": "ip",
-     "value": "1.83.125.79",
-     "family": ""
-    },
-    {
-     "type": "ip",
-     "value": "1.83.125.83",
-     "family": ""
     }
    ]
   },
@@ -4677,8 +4677,8 @@
    "name": "blocklist.de attackers (SSH, mail, web)",
    "url": "https://lists.blocklist.de/lists/all.txt",
    "ok": true,
-   "fetched": "2026-12-18T16:15Z",
-   "count": 25728,
+   "fetched": "2026-12-18T17:14Z",
+   "count": 25760,
    "families": {},
    "items": [
     {
@@ -5186,10 +5186,9 @@
   "greensnow": {
    "name": "GreenSnow blocklist",
    "url": "https://blocklist.greensnow.co/greensnow.txt",
-   "ok": false,
-   "error": "HTTP Error 503: Service Unavailable",
-   "fetched": "2026-12-18T15:15Z",
-   "count": 2802,
+   "ok": true,
+   "fetched": "2026-12-18T17:14Z",
+   "count": 2814,
    "families": {},
    "items": [
     {
@@ -5414,6 +5413,11 @@
     },
     {
      "type": "ip",
+     "value": "193.106.31.146",
+     "family": ""
+    },
+    {
+     "type": "ip",
      "value": "139.144.135.236",
      "family": ""
     },
@@ -5454,12 +5458,12 @@
     },
     {
      "type": "ip",
-     "value": "113.160.142.10",
+     "value": "50.116.23.67",
      "family": ""
     },
     {
      "type": "ip",
-     "value": "50.116.23.67",
+     "value": "113.160.142.10",
      "family": ""
     },
     {
@@ -5534,6 +5538,11 @@
     },
     {
      "type": "ip",
+     "value": "193.106.31.154",
+     "family": ""
+    },
+    {
+     "type": "ip",
      "value": "85.217.140.8",
      "family": ""
     },
@@ -5569,6 +5578,11 @@
     },
     {
      "type": "ip",
+     "value": "45.141.233.141",
+     "family": ""
+    },
+    {
+     "type": "ip",
      "value": "162.216.16.86",
      "family": ""
     },
@@ -5584,12 +5598,12 @@
     },
     {
      "type": "ip",
-     "value": "194.195.208.213",
+     "value": "45.141.233.137",
      "family": ""
     },
     {
      "type": "ip",
-     "value": "45.141.233.141",
+     "value": "194.195.208.213",
      "family": ""
     },
     {
@@ -5634,12 +5648,12 @@
     },
     {
      "type": "ip",
-     "value": "45.141.233.137",
+     "value": "60.190.242.28",
      "family": ""
     },
     {
      "type": "ip",
-     "value": "60.190.242.28",
+     "value": "45.141.233.147",
      "family": ""
     },
     {
@@ -5654,17 +5668,17 @@
     },
     {
      "type": "ip",
+     "value": "162.216.18.241",
+     "family": ""
+    },
+    {
+     "type": "ip",
      "value": "161.117.129.100",
      "family": ""
     },
     {
      "type": "ip",
      "value": "161.117.138.100",
-     "family": ""
-    },
-    {
-     "type": "ip",
-     "value": "162.216.18.241",
      "family": ""
     },
     {
@@ -5676,24 +5690,8 @@
      "type": "ip",
      "value": "50.116.23.178",
      "family": ""
-    },
-    {
-     "type": "ip",
-     "value": "89.248.163.168",
-     "family": ""
-    },
-    {
-     "type": "ip",
-     "value": "161.117.126.100",
-     "family": ""
-    },
-    {
-     "type": "ip",
-     "value": "45.141.233.147",
-     "family": ""
     }
-   ],
-   "stale_copy": true
+   ]
   },
   "tor_exit": {
    "name": "Tor bulk exit nodes",
@@ -6213,7 +6211,7 @@
    "name": "Phishing.Database active domains",
    "url": "https://raw.githubusercontent.com/mitchellkrogza/Phishing.Database/master/phishing-domains-ACTIVE.txt",
    "ok": true,
-   "fetched": "2026-12-18T16:15Z",
+   "fetched": "2026-12-18T17:14Z",
    "count": 393366,
    "families": {
     "phishing": 393366

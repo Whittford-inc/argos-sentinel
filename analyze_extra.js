@@ -2,12 +2,13 @@
    known-good hashes, sample comparison, and report additions. Reads data only; never runs anything.
    Load after analyze_engine.js (and analyze_fuzzy.js, analyze_yara.js, analyze_formats.js when they are available). */
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory(require("./analyze_engine.js"), { fuzzy: require("./analyze_fuzzy.js"), yara: require("./analyze_yara.js"), formats: require("./analyze_formats.js") });
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./analyze_engine.js"), { fuzzy: require("./analyze_fuzzy.js"), yara: require("./analyze_yara.js"), formats: require("./analyze_formats.js"), docs: require("./analyze_docs.js") });
   else factory(root.ArgosAnalyze, root.ArgosAnalyzeParts || {});
 })(typeof self !== "undefined" ? self : this, function (AN, parts) {
   "use strict";
   var H = AN.h, SEV = AN.SEV, fz = parts.fuzzy, yr = parts.yara;
   if (parts.formats) parts.formats.install(AN);
+  if (parts.docs) parts.docs.install(AN, parts.formats && parts.formats.msiName);
 
   /* ---------- 1. why the verdict is what it is ---------- */
   function explain(v, cfg) {
