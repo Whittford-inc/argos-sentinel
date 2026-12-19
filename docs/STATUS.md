@@ -43,3 +43,15 @@ None vetted this run (no skill search was done; nothing installed).
 ## Next 10 steps (run 6 update: step 5 started; UI for correlations is next)
 0. (Data Lab done run 7) Show correlations on the Actors page; add group names to the duplicates list.
 1. Merge this branch on the PC and push. 2. Show actor_reporting.json on the Actors page. 2b. Work Stream A web research for the most active ATT&CK groups (sourced articles, summaries, indicators with URLs). 3. docs/ONTOLOGY.md and typed links in argos_entities.py. 4. Evidence panel "why are these linked" in the Data Lab graph. 5. Derived correlations builder (shared techniques/tools/CVEs with rarity). 6. Hub down-weight lists. 7. Export (STIX, MISP, Navigator, CSV) with format tests. 8. Case board in URL. 9. Skeptic mode toggle. 10. Back-test of converging signals once history exists.
+
+## Run 19a (2026-12-19 ~06:15Z) - no code shipped
+- PC HEAD d4e8e6c equals the cloud clone and the last pushed state is unknown (push still pending per earlier runs).
+- PC holds UNCOMMITTED work from another session (about 04:14Z, not in RUNLOG): export.html, argos_export.js (STIX/MISP/Navigator/CSV), datalab_query.js and tests, docs/EXPORT.md, docs/CONVERGENCE.md, convergence.html, plus edits to datalab_search.js and smoke_hubs.py. Left untouched this run to avoid colliding with it. Next run: run tests/export.test.js and tests/datalab_query.test.js, then commit on a branch. Note convergence.html and docs/CONVERGENCE.md are untracked, so earlier "merged" claims for them are not true in git.
+- Stale .git/index.lock (0 bytes, 04:14Z, no git process running) and argos-run19.bundle.tmp on the PC: need delete permission to clear before committing.
+- Work Stream A research attempt: only 1 of 3 CISA advisory pages opened (AA24-038A, Volt Typhoon); the other two returned 4xx and the fetched text was partly a summary with an unconfirmed release date. Per the sourcing rules nothing was stored. Next: try ncsc.gov.uk, justice.gov or vendor pages and confirm dates on the page itself.
+
+## Run 19c (2026-12-19 ~11:00Z)
+- Committed and merged to PC main (fast-forward, 5770581): export.html + argos_export.js (STIX 2.1, MISP, ATT&CK Navigator, CSV; 1217 checks pass), datalab_query.js (33 checks pass), convergence.html, docs/EXPORT.md, docs/CONVERGENCE.md. This corrects the earlier note that convergence.html was untracked.
+- Browser check (cloud clone, headless): export, convergence, correlations, actors pages load with no console errors; datalab.html has the two known 404s (labels_all/index.json, agg.json). jsdom is absent so page-level export tests were skipped.
+- CI diff: update_all.py and ci/refresh-data.yml have no changes versus origin/main in this commit. Push is PENDING (cannot push from here; the hourly job or PUSH-TO-GITHUB.bat does it).
+- Next: add export/convergence to argos_nav.js if not linked; Work Stream A research with pages opened and dates confirmed on the page.

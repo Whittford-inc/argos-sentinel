@@ -14,3 +14,8 @@
 - 2026-12-18T10:12Z run 18b: took over stale lock (08:11Z run-18a). PC reachable; stale .git locks (06:13Z) and argos-corr.bundle.tmp present; branch overnight/corr-ui-1218 (1e1c203) not yet merged.
 - 2026-12-18T12:12Z run 18c: took over stale lock (10:12Z run-18b). PC reachable.
 - 2026-12-18T14:09Z run 18c: PC reconnected. Correlations page and Data Lab tab were already in main (hourly Pulse refresh bb21138 committed them); branch content identical, branch deleted, stale locks cleared. Push still pending.
+- 2026-12-19T06:11:17Z run 19a: lock was released (2026-12-18T14:09Z); PC reachable, HEAD d4e8e6c
+- 2026-12-19T06:12:44Z run 19a: no code changes; research not stored (sources unverified); lock released
+- 2026-12-19T10:10:59Z run 19c: took over stale lock (08:11Z run 19b). PC reachable, HEAD d4e8e6c
+- 2026-12-19T11:07:02Z run 19c: merged export work (5770581) to PC main; tests pass; push pending; lock released
+- 2026-12-19T12:12:29Z run 19d: nav entries for convergence, correlations, export merged on PC; tests pass; lock released
