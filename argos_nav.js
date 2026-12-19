@@ -57,7 +57,10 @@
       ["research.html#v=candidates", "Story candidates", "Flagged by the hourly detector, not yet written up", "detector unwritten new"],
       ["research.html#v=dossier", "Dossier", "Everything Argos holds on any threat, actor, CVE or topic", "profile rundown context lookup"],
       ["graph.html", "Link graph", "Who and what is named together, and a story builder", "entities links relations network connections who named together"],
-      ["datalab.html", "Data Lab", "Search everything, trends, shifts, overlays and forecasts", "trends shifts overlays forecast predict correlation analysis statistics search"]
+      ["datalab.html", "Data Lab", "Search everything, trends, shifts, overlays and forecasts", "trends shifts overlays forecast predict correlation analysis statistics search"],
+      ["convergence.html", "Converging signals", "Leads where actors, flaws, sectors and countries line up (for review, not a verdict)", "convergence choke points clusters geopolitics gaps leads"],
+      ["correlations.html", "Correlations", "Inferred actor-to-actor links with score breakdown and sources", "correlation shared techniques tools evidence inferred duplicates"],
+      ["export.html", "Export", "STIX 2.1, MISP, ATT&CK Navigator and CSV of a selection", "stix misp navigator csv interop download"]
     ], kw: "dossier threat topic actor profile rundown context" },
     { label: "Alerts", href: "today.html#v=alerts", badge: 1, icon: "alerts", kw: "surge burst watchlist notify" },
     { label: "System", icon: "system", items: [

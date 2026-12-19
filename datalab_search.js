@@ -31,8 +31,9 @@ function sc(title,body,toks,rt,rb){return mt(toks).score(title,body,rt,rb)}
    fact sheet, a live aircraft position). Those rows can be found and can name things, but two names in one catalogue row are not evidence
    that the two are linked, so they are left out of pair counting and out of the corpus used to test pairs. */
 var REFG=/^(Flights|Military aircraft|Traffic cameras|Local places|Listed stocks|Map points)/;
+var SCAN=null;   /* a regular expression used instead of word matching (wildcard queries) */
 function finders(D,toks,or){var R=[],_cid="",CAPS=mt(toks).caps;
- function add(g,t,m,u,title,body,extra){var tl=norm(title),bl=norm(body);var all=tl+" \n"+bl;if(!hit(all,toks,or,CAPS?title+" \n"+body:null))return;R.push({g:g,id:_cid,t:t,m:m,u:safeUrl(u),s:sc(tl,bl,toks,CAPS?title:null,CAPS?body:null)+(extra||0),x:(title+"\n"+body).slice(0,1500),d:(m||"").match(/\d{4}-\d{2}-\d{2}/)?(m.match(/\d{4}-\d{2}-\d{2}/)[0]):""})}
+ function add(g,t,m,u,title,body,extra){var tl=norm(title),bl=norm(body);var all=tl+" \n"+bl;if(SCAN){if(!SCAN.test(title+" \n"+body))return}else if(!hit(all,toks,or,CAPS?title+" \n"+body:null))return;R.push({g:g,id:_cid,t:t,m:m,u:safeUrl(u),s:(SCAN?1:sc(tl,bl,toks,CAPS?title:null,CAPS?body:null))+(extra||0),x:(title+"\n"+body).slice(0,1500),d:(m||"").match(/\d{4}-\d{2}-\d{2}/)?(m.match(/\d{4}-\d{2}-\d{2}/)[0]):""})}
  var nd=D.news;if(nd&&nd.rows){var lv=nd.levels||{};nd.rows.forEach(function(r){_cid=r[7];var lvl=r[10];add("News and alerts feed",r[4],[r[0],r[1],r[2],r[3]].filter(Boolean).join(" · ")+(lvl&&lvl!=="G"?" · "+(lv[lvl]||lvl).split(":")[0]:""),/^https?:/.test(r[6])?r[6]:r[6],r[4]+" "+r[2],r[5]+" "+r[1],(r[9]||0)/60)});
   _cid="";var at=nd.attack||{};Object.keys(at).forEach(function(k){var n=String(at[k]).replace(/^Group:\s*/,"");add("Threat actors (MITRE ATT&CK)",n,k+" · MITRE group page","actors.html?q="+encodeURIComponent(n),n,k,6)})}
  var st=D.stories;if(st&&st.stories)st.stories.forEach(function(s){var body=[s.topic,(s.takeaways||[]).join(" "),(s.iocs||[]).map(function(i){return i.value}).join(" "),(s.sources||[]).map(function(x){return x.title}).join(" "),(s.sections||[]).map(function(x){return(x.p||[]).join(" ")}).join(" ")].join(" ");add("Threat stories",s.title,[s.updated,s.severity,s.status,s.topic].filter(Boolean).join(" · "),"stories.html#"+s.id,s.title,body,4)});
@@ -812,17 +813,17 @@ async function runQuery(q){var my=++busy;CURQ=q;CR=[];viaNode=0;var Q=window.Arg
  var need={news:"news_data.json",stories:"stories.json",alerts:"alerts.json",rss:"cyber_rss.json",legal:"legal_items.json",feeds:"threat_feeds.json",pre:"precursors.json",cnews:"conflict_news.json",kev:"kev.json",tone:"tone_edges.json",al:"actor_links.json",ioct:"data/ioc_tag_index.json",iocm:"data/ioc_tags_meta.json",og:"actor_origin.json",cr:"country_risk.json",idx:"search_index.json",llm:"llm_news.json",stat:"search_static.json"};
  var keys=Object.keys(need),vals=await Promise.all(keys.map(function(k){return J(need[k])}));var D={};keys.forEach(function(k,i){D[k]=vals[i]});if(my!==busy)return;D._llm=D.llm;alIdx(D.al);AF.registry(D);
  var ex=extractors(D),cache={},ecache={};
- var A={id:function(r){return r.g+"|"+r.t+"|"+r.u},recs:function(t){var key=t.v.toLowerCase();if(!cache[key])cache[key]=finders(D,tokens(t.v),false);return cache[key]},
+ var A={id:function(r){return r.g+"|"+r.t+"|"+r.u},now:function(){return Date.now()},recs:function(t){var key=t.v.toLowerCase();if(!cache[key]){if(Q.wild(t.v)){var pre=t.v.replace(/\*.*$/,"");if(pre.replace(/[^A-Za-z0-9]/g,"").length<3){cache[key]=[]}else{SCAN=Q.wildRe(t.v,false);try{cache[key]=finders(D,[pre.toLowerCase()],false)}finally{SCAN=null}}}else cache[key]=finders(D,tokens(t.v),false)}return cache[key]},
   ents:function(r){var id=A.id(r);if(!ecache[id]){var set=entsOf(r,ex,D),L=[];Object.keys(set).forEach(function(k){L.push({k:k,l:set[k].l})});ecache[id]=L}return ecache[id]}};
  var R;try{R=Q.run(tree,A)}catch(e){o.innerHTML='<p class="sx-m" role="alert">'+H(e.message)+"</p>";return}
  if(my!==busy)return;
  var terms=Q.lex(q).filter(function(x){return x.t==="term"});
- var chips='<div class="sx-q-chips" role="group" aria-label="Terms in this query">'+terms.map(function(t,i){var lab=(t.type?t.type+":":"")+t.v;return'<span class="sx-qc">'+H(lab)+' <button type="button" class="sx-qx" data-qi="'+i+'" aria-label="Remove '+H(lab)+' from the query">×</button></span>'}).join("")+"</div>";
+ var chips='<div class="sx-q-chips" role="group" aria-label="Terms in this query">'+terms.map(function(t,i){var lab=(t.filter?t.filter+":":t.type?t.type+":":"")+t.v;return'<span class="sx-qc">'+H(lab)+' <button type="button" class="sx-qx" data-qi="'+i+'" aria-label="Remove '+H(lab)+' from the query">×</button></span>'}).join("")+"</div>";
  var bridge=R.bridge.length?'<div class="sx-m" style="margin:6px 0">What links them (click to drop it from the results):</div><div class="sx-q-chips">'+R.bridge.slice(0,16).map(function(b){return'<button type="button" class="sx-qc sx-qd" data-drop="'+H(b.l)+'" aria-label="Drop '+H(b.l)+' from the results">'+H(b.l)+" · "+b.n+" ×</button>"}).join("")+"</div>":"";
  var items=R.items.map(function(x){var r=Object.assign({},x.rec);if(x.via.length)r.m=(r.m?r.m+" · ":"")+"linked by "+x.via.slice(0,4).join(", ");return r});
  var g={};items.forEach(function(x){(g[x.g]=g[x.g]||[]).push(x)});
  var intro="Query read as: "+Q.explain(tree)+".";
- var cards='<div class="sx-card">'+chips+bridge+(R.drops.length?'<div class="sx-m" style="margin-top:6px">Dropped: '+R.drops.map(H).join(", ")+"</div>":"")+"</div>";
+ var cards='<div class="sx-card">'+chips+bridge+(R.drops.length?'<div class="sx-m" style="margin-top:6px">Dropped: '+R.drops.map(H).join(", ")+"</div>":"")+(R.filters.length?'<div class="sx-m" style="margin-top:6px">Filters: '+R.filters.map(H).join(", ")+(R.undated?" · "+R.undated+" item"+(R.undated===1?"":"s")+" without a date left out":"")+"</div>":"")+"</div>";
  if(!items.length){o.innerHTML=cards+'<p class="sx-m">'+H(intro)+" Nothing matches. "+(/ AND /.test(q)?"AND needs the two objects to share another named object. Try = to require the same item, or OR to see both.":"")+"</p>"}
  else render(g,intro,cards,"");
  function again(t){$("sx-q").value=t;run(t)}

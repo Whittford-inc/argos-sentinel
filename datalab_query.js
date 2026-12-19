@@ -13,7 +13,11 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
   var TYPES = { actor: ["ac", "rg"], family: ["mw"], group: ["rg", "ac"], country: ["co"], cve: ["cve"], vendor: ["vd"], ip: ["ip"], tag: ["tg"], sector: ["sc"], attack: ["tq", "ta"], domain: [], hash: [] };
-  var MAXT = 12;
+  var MAXT = 12, FILTERS = { type: 1, last: 1 };
+  var TEXTTYPE = { hash: /\b(?:[a-f0-9]{32}|[a-f0-9]{40}|[a-f0-9]{64})\b/i, domain: /\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|net|org|io|ru|cn|info|biz|xyz|top|co|uk|de|fr|su|onion)\b/i };
+  function wild(v) { return String(v).indexOf("*") >= 0; }
+  function wildRe(v, whole) { var r = String(v).replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*+/g, "[A-Za-z0-9_.-]*"); return new RegExp(whole ? "^" + r + "$" : r, "i"); }
+  function days(v) { var m = /^(\d{1,4})([dwmy])$/i.exec(String(v).trim()); if (!m) return null; return +m[1] * { d: 1, w: 7, m: 30, y: 365 }[m[2].toLowerCase()]; }
   function norm(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, ""); }
 
   /* ---- tokenizer ---- */
@@ -32,7 +36,8 @@
       var kq = /^([a-z]+):$/i.exec(w);
       if (kq && TYPES[kq[1].toLowerCase()] && s[i] === '"') { var e = s.indexOf('"', i + 1); if (e < 0) throw new Error("A quote is not closed."); out.push({ t: "term", type: kq[1].toLowerCase(), v: s.slice(i + 1, e) }); i = e + 1; continue; }
       var k = /^([a-z]+):(.+)$/i.exec(w);
-      if (k && TYPES[k[1].toLowerCase()]) out.push({ t: "term", type: k[1].toLowerCase(), v: k[2] });
+      if (k && FILTERS[k[1].toLowerCase()]) out.push({ t: "term", filter: k[1].toLowerCase(), v: k[2] });
+      else if (k && TYPES[k[1].toLowerCase()]) out.push({ t: "term", type: k[1].toLowerCase(), v: k[2] });
       else out.push({ t: "term", v: w });
     }
     return out;
@@ -42,7 +47,9 @@
   function parse(q) {
     var T = lex(q), p = 0, n = 0;
     function peek() { return T[p]; }
-    function term() { var x = T[p++]; if (++n > MAXT) throw new Error("Use at most " + MAXT + " terms."); return { op: "term", type: x.type || null, v: x.v }; }
+    function term() { var x = T[p++]; if (++n > MAXT) throw new Error("Use at most " + MAXT + " terms."); if (x.filter === "type" && !TYPES[String(x.v).toLowerCase()]) throw new Error("type: needs one of " + Object.keys(TYPES).join(", ") + ".");
+      if (x.filter === "last" && days(x.v) == null) throw new Error("last: needs a number and d, w, m or y, for example last:30d.");
+      return { op: "term", type: x.type || null, filter: x.filter || null, v: x.v }; }
     function unary() {
       var x = peek(); if (!x) throw new Error("The query ends where a term is expected.");
       if (x.t === "NOT") { p++; if (!peek()) throw new Error("NOT needs a term after it."); return { op: "not", a: unary() }; }
@@ -51,7 +58,7 @@
       throw new Error(x.t === ")" ? "A closing bracket has no opening one." : x.t + " needs a term before it.");
     }
     function same() { var a = unary(); while (peek() && peek().t === "=") { p++; a = { op: "same", a: a, b: unary() }; } return a; }
-    function andx() { var a = same(); while (peek() && (peek().t === "AND" || peek().t === "NOT")) { if (peek().t === "AND") { p++; a = { op: "rel", a: a, b: same() }; } else { a = { op: "same", a: a, b: unary() }; } } return a; }
+    function andx() { var a = same(); while (peek() && (peek().t === "AND" || peek().t === "NOT" || (peek().t === "term" && (peek().filter || (a.filterOnly || (a.op === "term" && a.filter)))))) { if (peek().t === "AND") { p++; a = { op: "rel", a: a, b: same() }; } else { var fo = a.filterOnly || (a.op === "term" && !!a.filter); a = { op: "same", a: a, b: unary() }; a.filterOnly = fo && !!(a.b.filterOnly || (a.b.op === "term" && a.b.filter)); } } return a; }
     function orx() { var a = andx(); while (peek() && peek().t === "OR") { p++; a = { op: "or", a: a, b: andx() }; } return a; }
     if (!T.length) throw new Error("Type a query.");
     var tree = orx(); if (p < T.length) { var x = T[p]; throw new Error(x.t === ")" ? "A closing bracket has no opening one." : "Unexpected " + (x.v || x.t) + ". Join terms with AND, = or OR."); }
@@ -64,13 +71,14 @@
     if (/(^|\s)(AND|OR|NOT)(\s|$)/.test(s)) return true;
     if (/(^|[\s(])-\S/.test(s) && !/^-?\d/.test(s.trim())) return true;
     if (/\s=\s|^=|=$/.test(s) || /[()]/.test(s) && /\s/.test(s)) return true;
-    return /(^|\s)(actor|family|group|country|cve|vendor|ip|domain|hash|tag|sector|attack):\S/i.test(s);
+    return /(^|\s)(actor|family|group|country|cve|vendor|ip|domain|hash|tag|sector|attack|type|last):\S/i.test(s) || /(^|\s)\S*\*/.test(s) && /(^|\s)[a-z]+:\S/i.test(s);
   }
 
   /* ---- evaluator ---- */
   function entMatch(ent, term) {
     var tp = TYPES[term.type]; if (!tp || !tp.length) return false;
     var kt = String(ent.k || "").split(":")[0]; if (tp.indexOf(kt) < 0) return false;
+    if (wild(term.v)) return wildRe(term.v, true).test(String(ent.l));
     var a = norm(ent.l), b = norm(term.v); return !!b && (a === b || (b.length >= 3 && a.indexOf(b) >= 0));
   }
   function hasTerm(A, rec, term) { var es = A.ents(rec) || []; for (var i = 0; i < es.length; i++) if (entMatch(es[i], term)) return true; return false; }
@@ -78,6 +86,7 @@
     var out = {}, list = A.recs(term) || [];
     list.forEach(function (r) {
       if (term.type && TYPES[term.type].length && !hasTerm(A, r, term)) return;
+      if (term.type && !TYPES[term.type].length && TEXTTYPE[term.type] && !TEXTTYPE[term.type].test(r.x || "")) return;
       out[A.id(r)] = r;
     });
     return { set: out, via: {}, terms: [term] };
@@ -112,16 +121,16 @@
   }
   /* Run a parsed query. A = {recs(term), ents(rec), id(rec)}.  Returns {items:[{rec,via}], bridge:[], drops:[], terms:[]} */
   function run(q, A) {
-    var tree = typeof q === "string" ? parse(q) : q, drops = [];
+    var tree = typeof q === "string" ? parse(q) : q, drops = [], filt = [];
     // pull NOT terms out of the AND/=/OR spine: they apply to the whole result, so "x NOT y" and "x -y" both work
     function strip(n) {
       if (n.op === "not") { drops.push(n.a); return null; }
-      if (n.op === "term") return n;
+      if (n.op === "term") { if (n.filter) { filt.push(n); return null; } return n; }
       var a = strip(n.a), b = strip(n.b);
       if (!a) return b; if (!b) return a; return { op: n.op, a: a, b: b };
     }
     var core = strip(tree);
-    if (!core) throw new Error("A query needs at least one term that is not dropped.");
+    if (!core) throw new Error("A query needs at least one search term, not only NOT, type: or last: filters.");
     var res = ev(core, A), set = res.set;
     drops.forEach(function (d) {
       var dr = ev(d, A); var ids = dr.set;
@@ -130,22 +139,35 @@
         (function walk(x) { if (x.op === "term") { if (x.type && set[k] && hasTerm(A, set[k], x)) delete set[k]; } else { walk(x.a); if (x.b) walk(x.b); } })(d);
       });
     });
-    return { items: keys(set).map(function (k) { return { rec: set[k], via: res.via[k] || [] }; }), bridge: res.bridge || [], drops: drops.map(show), terms: res.terms.map(show) };
+    var skipped = 0;
+    filt.forEach(function (f) {
+      keys(set).forEach(function (k) {
+        var r = set[k], keep = true;
+        if (f.filter === "type") { var tp = f.v.toLowerCase(), es = A.ents(r) || []; keep = TYPES[tp].length ? es.some(function (e) { return TYPES[tp].indexOf(String(e.k).split(":")[0]) >= 0; }) : TEXTTYPE[tp].test(r.x || ""); }
+        else { var t = Date.parse(r.d), now = A.now ? A.now() : Date.now(); if (!(t > 0)) { keep = false; skipped++; } else keep = now - t <= days(f.v) * 864e5 && t <= now + 864e5; }
+        if (!keep) delete set[k];
+      });
+    });
+    return { undated: skipped, filters: filt.map(show), items: keys(set).map(function (k) { return { rec: set[k], via: res.via[k] || [] }; }), bridge: res.bridge || [], drops: drops.map(show), terms: res.terms.map(show) };
   }
-  function show(n) { if (n.op === "term") return (n.type ? n.type + ":" : "") + n.v; return (n.op === "not" ? "NOT " : "") + (n.a ? show(n.a) : ""); }
+  function show(n) { if (n.op === "term") return (n.filter ? n.filter + ":" : n.type ? n.type + ":" : "") + n.v; return (n.op === "not" ? "NOT " : "") + (n.a ? show(n.a) : ""); }
   function explain(tree) {
-    var t = typeof tree === "string" ? parse(tree) : tree;
-    function f(n) { if (n.op === "term") return (n.type ? n.type + " " : "") + '"' + n.v + '"'; if (n.op === "not") return "not " + f(n.a);
+    var t = typeof tree === "string" ? parse(tree) : tree, fl = [];
+    (function drop(n) { if (n.op === "term" || n.op === "not") return n; var a = drop(n.a), b = drop(n.b); n.a = a; n.b = b; return n; });
+    function cut(n) { if (n.op === "term") { if (n.filter) { fl.push(n); return null; } return n; } if (n.op === "not") { var x = cut(n.a); return x ? { op: "not", a: x } : null; } var a = cut(n.a), b = cut(n.b); return !a ? b : !b ? a : { op: n.op, a: a, b: b }; }
+    t = cut(t) || t;
+    function fs() { return fl.length ? ", limited to " + fl.map(function (x) { return x.filter === "type" ? "items with " + x.v : "the last " + x.v; }).join(" and ") : ""; }
+    function f(n) { if (n.op === "term") return n.filter === "type" ? "of type " + n.v : n.filter === "last" ? "from the last " + n.v : (n.type ? n.type + " " : "") + '"' + n.v + '"'; if (n.op === "not") return "not " + f(n.a);
       if (n.b && n.b.op === "not") return "(" + f(n.a) + " " + f(n.b) + ")"; var w = { same: "in the same item as", rel: "related to", or: "or" }[n.op]; return "(" + f(n.a) + " " + w + " " + f(n.b) + ")"; }
-    return f(t);
+    return f(t) + fs();
   }
   /* text of the query with term number i removed, plus the operator beside it */
-  function toText(T) { return T.map(function (x) { return x.t === "term" ? (x.type ? x.type + ":" : "") + (/[\s()="]/.test(x.v) ? '"' + x.v + '"' : x.v) : x.t === "NOT" ? "NOT" : x.t; }).join(" "); }
+  function toText(T) { return T.map(function (x) { return x.t === "term" ? (x.filter ? x.filter + ":" : x.type ? x.type + ":" : "") + (/[\s()="]/.test(x.v) ? '"' + x.v + '"' : x.v) : x.t === "NOT" ? "NOT" : x.t; }).join(" "); }
   function without(q, i) {
     var T = lex(q), c = -1, at = -1; T.forEach(function (x, j) { if (x.t === "term" && ++c === i) at = j; }); if (at < 0) return q;
     var a = at, b = at + 1;
     if (a > 0 && T[a - 1].t === "NOT") a--; else if (a > 0 && /^(AND|OR|=)$/.test(T[a - 1].t)) a--; else if (T[b] && /^(AND|OR|=)$/.test(T[b].t)) b++;
     T.splice(a, b - a); return toText(T);
   }
-  return { without: without, toText: toText, parse: parse, isQuery: isQuery, run: run, explain: explain, lex: lex, TYPES: TYPES };
+  return { wildRe: wildRe, wild: wild, days: days, without: without, toText: toText, parse: parse, isQuery: isQuery, run: run, explain: explain, lex: lex, TYPES: TYPES };
 });

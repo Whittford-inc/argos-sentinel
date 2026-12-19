@@ -134,3 +134,16 @@ The range is now honest. The accuracy gain is real but modest (3 to 13% by sourc
 **Files.** `build_datalab.py`, `datalab.json`, `datalab.html`, `analyze.html`, `analyze_dlctx.js`, `smoke_hubs.py`. Backups are `*.pre-sowhat.bak` in `_backup_nav/`.
 
 **Limits.** Only ransomware groups and KEV vendors have daily series, so most malware families will show "no series". Nothing was committed or pushed.
+
+## Addendum 5: Data Lab query language
+
+New `datalab_query.js` (pure, no dependencies) and a hook at the top of `run()` in `datalab_search.js` (backup `_backup_nav/datalab_search.js.pre-query.bak`). Plain searches are unchanged; a query is recognised only when it has AND, OR, NOT, `=`, a leading `-`, brackets, or a `type:value` term.
+
+- `A = B`: both in the same item. `A AND B`: related, meaning the two share another named object across their items (or sit in one item); the shared objects are shown as chips, and clicking one drops it. `A OR B`, `NOT A` / `-A` (for `tag:x` it drops every item carrying that tag), brackets. Precedence: NOT, `=`, AND, OR.
+- Types: actor, family, group, country, cve, vendor, ip, domain, hash, tag, sector, attack. Each term chip has an ×. The page says how it read the query.
+- Limits: no wildcards; at most 12 terms; the relationship diagram is not drawn for query results; `domain:` and `hash:` are matched as text.
+- Tests: `tests/datalab_query.test.js` (40 checks, includes the real page with real data in jsdom).
+
+**Addendum 5b (query language additions).** `cve:CVE-2026-*` style wildcards (at least 3 fixed characters before the `*`; the page scans item text with the pattern, then checks the object), `type:X` (keep items that contain an object of that type) and `last:30d` (d, w, m, y; undated items are left out and counted). Filters apply to the whole query and may sit anywhere, with or without AND. `tag:` means Argos topic and technique tags (for example ransomware, "credential theft"); there are no `c2`, `botnet` or `benign` tags in it, so those examples parse and run but match nothing. IOC categories (c2, botnet) come from the IOC tag shards and are not searchable this way yet. Tests: 63 checks.
+
+**Addendum 5c (syntax guide).** The "Query language" box on Data Lab is now "Search tips and query syntax": plain searches, combining terms, typed terms, wildcards, filters, worked examples, working with results, limits. A test parses every example shown in the guide, so the guide cannot drift from the parser (97 checks in `tests/datalab_query.test.js`). axe finds no violations at 1280 and 375 px. Backup: `_backup_nav/datalab.html.pre-guide.bak`.

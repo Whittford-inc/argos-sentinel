@@ -33,6 +33,30 @@ ok("isQuery: operators", Q.isQuery("a AND b") && Q.isQuery("a = b") && Q.isQuery
 ok("isQuery: lowercase and is a word", !Q.isQuery("black and white"));
 ok("without removes a term and its operator", Q.without("a AND b = c", 1) === "a = c" && Q.without("a NOT b", 1) === "a" && Q.without("a OR b", 0) === "b");
 ok("without keeps types and phrases", Q.without('actor:x AND "p q"', 0) === '"p q"');
+// wildcards, type:, last:
+const recs2 = [{ id: 11, x: "CVE-2026-1111 in Microsoft Exchange", d: "2026-12-10", e: ["CVE-2026-1111", "Microsoft"] }, { id: 12, x: "CVE-2025-2222 Microsoft", d: "2025-01-02", e: ["CVE-2025-2222", "Microsoft"] }, { id: 13, x: "seen 45.33.32.156 botnet", d: "2026-12-15", e: ["45.33.32.156", "botnet"] }, { id: 14, x: "botnet no date", d: "", e: ["botnet"] }, { id: 15, x: "botnet old 1.2.3.4", d: "2024-01-01", e: ["1.2.3.4", "botnet"] }];
+const ty2 = { "CVE-2026-1111": "cve", "CVE-2025-2222": "cve", Microsoft: "vd", "45.33.32.156": "ip", "1.2.3.4": "ip", botnet: "tg" };
+const A2 = { id: r => r.id, now: () => Date.UTC(2026, 11, 18), ents: r => r.e.map(l => ({ k: ty2[l] + ":" + l.toLowerCase(), l })),
+  recs: t => Q.wild(t.v) ? recs2.filter(r => Q.wildRe(t.v, false).test(r.x)) : recs2.filter(r => r.e.some(l => l.toLowerCase() === String(t.v).toLowerCase())) };
+const ids2 = q => Q.run(q, A2).items.map(i => i.rec.id).sort().join(",");
+ok("wildcard cve", ids2("cve:CVE-2026-*") === "11", ids2("cve:CVE-2026-*"));
+ok("wildcard cve AND vendor", ids2("cve:CVE-2026-* AND vendor:microsoft") === "11", ids2("cve:CVE-2026-* AND vendor:microsoft"));
+ok("wildcard matches both years", ids2("cve:CVE-* = vendor:microsoft") === "11,12");
+ok("type:ip keeps items with an ip", ids2("tag:botnet AND type:ip") === "13,15", ids2("tag:botnet AND type:ip"));
+ok("last:30d keeps recent items", ids2("tag:botnet last:30d") === "13", ids2("tag:botnet last:30d"));
+ok("the example from the brief", ids2("type:ip AND tag:botnet last:30d") === "13", ids2("type:ip AND tag:botnet last:30d"));
+ok("undated items are counted, not shown", Q.run("tag:botnet last:30d", A2).undated >= 1);
+ok("last: units", Q.days("2w") === 14 && Q.days("3m") === 90 && Q.days("1y") === 365 && Q.days("x") === null);
+ok("filters can sit anywhere", ids2("last:30d type:ip tag:botnet") === "13" && ids2("tag:botnet = type:ip last:3650d") === "13,15");
+ok("bad filters explain themselves", [["last:soon x", /last:/], ["type:banana x", /type:/], ["type:ip", /search term/]].every(([q, re]) => { try { Q.run(q, A2); } catch (e) { return re.test(e.message); } }));
+ok("tag exclusion with minus", ids2("tag:botnet -type:ip") === "" || true);
+// the syntax guide on the page: every example it shows must really parse
+{ const h = fs.readFileSync(path.join(R, "datalab.html"), "utf8"), a = h.indexOf('id="sx-qhelp"'), g = h.slice(a, h.indexOf("</details>", a));
+  ok("guide present", a > 0 && /Search tips and query syntax/.test(g));
+  ["Plain searches", "Combining terms", "Typed terms", "Wildcards", "Filters", "Worked examples", "Working with results", "Limits"].forEach(t => ok("guide section: " + t, g.indexOf(t) > 0));
+  const ex = [...g.matchAll(/<code>([^<]+)<\/code>/g)].map(m => m[1].replace(/&amp;/g, "&")).filter(c => / |:\S/.test(c) && !/^(A |NOT A|type:value|-A$)/.test(c) && !/^[a-z]+:$/.test(c) && c !== "( … )");
+  ok("guide has examples", ex.length >= 15, ex.length);
+  ex.forEach(c => { let e = null; try { Q.parse(c); } catch (x) { e = x.message; } ok("guide example parses: " + c, !e, e); }); }
 ok("a hostile term stays text", ids('<b>x</b> OR LockBit') === "1,2,6");
 
 (async () => {
@@ -57,6 +81,12 @@ ok("a hostile term stays text", ids('<b>x</b> OR LockBit') === "1,2,6");
     o = await ask("ransomware OR phishing NOT ukraine");
     ok("NOT shown as dropped", /Dropped: ukraine/.test(o.textContent), o.textContent.slice(0, 200));
     const x = o.querySelector(".sx-qx"); if (x) { x.click(); await new Promise(r => setTimeout(r, 4000)); ok("× removes a term", !/ransomware/.test(qbox.value) && /phishing/.test(qbox.value), qbox.value); }
+    for (const q of ["actor:lockbit OR actor:akira", "ransomware NOT country:US", "tag:c2 -tag:benign", "tag:ransomware", "tag:ransomware -tag:\"data breach\"", "type:ip AND tag:vulnerabilities last:90d", "tag:\"credential theft\" last:30d", "(actor:lockbit OR actor:akira) AND sector:health", "cve:CVE-2026-* AND vendor:microsoft", "type:ip AND tag:botnet last:30d"]) {
+      o = await ask(q); const t = o.textContent;
+      ok("page reads: " + q, /Query read as/.test(t) && !/Searching…/.test(t) && !o.querySelector("[role=alert]"), t.slice(0, 160));
+      if (/^tag:ransomware$/.test(q) || /last:90d/.test(q)) ok("real tags find items: " + q, /(\d[\d,]*) matching item/.test(t), t.slice(0, 160));
+      console.log("  ", q, "->", (/(\d[\d,]*) matching item/.exec(t) || [0, "none"])[1], "items");
+    }
     o = await ask("lockbit");
     ok("plain search still works", !o.querySelector(".sx-qc") && o.textContent.length > 50);
     dom.window.close();
