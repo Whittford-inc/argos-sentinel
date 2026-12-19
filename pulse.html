@@ -512,10 +512,15 @@ addEventListener("pointermove",function(e){var s=p.ownerSVGElement.getBoundingCl
   var TX=null,HT=null,TW=1024,TH=512,lastF=null;
   function img(src){return new Promise(function(ok,no){var i=new Image();i.onload=function(){var c=document.createElement("canvas");c.width=TW;c.height=TH;var x=c.getContext("2d");x.drawImage(i,0,0,TW,TH);ok(x.getImageData(0,0,TW,TH).data)};i.onerror=no;i.src=src})}
   var texP=Promise.all([img("moon_tex.jpg"),img("moon_hgt.jpg")]).then(function(r){TX=r[0];HT=r[1]}).catch(function(){});
+  /* fallback when the moon textures cannot load: a shaded disc at the right phase */
+  function fallbackMoon(f){var R=50,waxing=f<=.5,a=waxing?f:1-f,c=Math.cos(2*Math.PI*a),rx=Math.abs(c)*R;
+    var d="M0,"+(-R)+" A"+R+","+R+" 0 0 1 0,"+R+" A"+rx.toFixed(2)+","+R+" 0 0 "+(c>=0?0:1)+" 0,"+(-R)+"Z";
+    document.getElementById("moon").innerHTML='<svg viewBox="-54 -54 108 108"><defs><clipPath id="mc"><circle r="'+R+'"/></clipPath><radialGradient id="mg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#e9e6df"/><stop offset="1" stop-color="#a9a59c"/></radialGradient></defs><circle r="'+R+'" fill="#15171c"/><g clip-path="url(#mc)"><g transform="'+(waxing?"":"scale(-1,1)")+'"><path d="'+d+'" fill="url(#mg)"/></g></g></svg>'}
   function renderMoon(f){
     lastF=f;var host=document.getElementById("moon");
     texP.then(function(){
-      if(!TX||lastF!==f)return;
+      if(lastF!==f)return;
+      if(!TX){fallbackMoon(f);return}
       var N=Math.max(96,Math.min(256,Math.round((host.offsetWidth||60)*(window.devicePixelRatio||1)*1.5)));
       var c=host.querySelector("canvas");if(!c){host.innerHTML="";c=document.createElement("canvas");c.style.cssText="width:100%;height:100%;display:block";host.appendChild(c)}
       c.width=N;c.height=N;var x=c.getContext("2d"),im=x.createImageData(N,N),d=im.data;
