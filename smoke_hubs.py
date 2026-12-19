@@ -32,7 +32,7 @@ if cy and b"honeypot" not in cy: bad.append("cyber.html: no honeypot tab")
 if cy and b"lookup" not in cy: bad.append("cyber.html: no lookup tab")
 # analyzer: page, engine, rules file (parses, 100+ rules), fixtures, tab in the cyber hub
 ok("analyze.html", 2000); ok("analyze_engine.js", 5000)
-for f_ in ["analyze_fuzzy.js","analyze_yara.js","analyze_formats.js","analyze_docs.js","analyze_packs.js","analyze_dlctx.js","analyze_extra.js","analyze_worker.js","analyze_packs/argos_sample.yar"]: ok(f_, 200)
+for f_ in ["analyze_fuzzy.js","analyze_yara.js","analyze_formats.js","analyze_docs.js","analyze_packs.js","analyze_dlctx.js","datalab_query.js","analyze_extra.js","analyze_worker.js","analyze_packs/argos_sample.yar"]: ok(f_, 200)
 ar = ok("analyze_rules.json", 1000, js=True)
 if ar and len(json.loads(ar).get("rules", [])) < 100: bad.append("analyze_rules.json: fewer than 100 rules")
 ok("analyze_fixtures/expected.json", 50, js=True)

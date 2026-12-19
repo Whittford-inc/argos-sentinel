@@ -804,7 +804,31 @@ function renderInv(){var host=$("sx-inv");if(!host)return;var L=LS("argos.dl.inv
  [].forEach.call(host.querySelectorAll("[data-id]"),function(b){b.onclick=function(){L.splice(+b.getAttribute("data-id"),1);LS("argos.dl.inv",L);renderInv()}})}
 
  var busy=0,LAST=null,LASTD=null;
-async function run(q){q=q.trim();if(!q)return;var my=++busy;if(viaNode===1){if(CURQ&&q!==CURQ)CR.push(CURQ)}else if(viaNode!==2)CR=[];viaNode=0;CURQ=q;$("sx-o").innerHTML='<p class="sx-m">Searching…</p>';if(!(PEND&&PEND.q===q)){try{history.replaceState(null,"","#q="+encodeURIComponent(q))}catch(e){}}
+/* ---------- query language (datalab_query.js): A = B same item, A AND B related, OR, NOT, type:value ---------- */
+async function runQuery(q){var my=++busy;CURQ=q;CR=[];viaNode=0;var Q=window.ArgosQuery,o=$("sx-o"),tree;
+ try{history.replaceState(null,"","#q="+encodeURIComponent(q))}catch(e){}
+ try{tree=Q.parse(q)}catch(e){o.innerHTML='<p class="sx-m" role="alert">'+H(e.message)+' Examples: <code>actor:lockbit = country:KR</code> (same item), <code>actor:lockbit AND actor:akira</code> (related), <code>ransomware NOT country:US</code>.</p>';return}
+ o.innerHTML='<p class="sx-m">Searching…</p>';
+ var need={news:"news_data.json",stories:"stories.json",alerts:"alerts.json",rss:"cyber_rss.json",legal:"legal_items.json",feeds:"threat_feeds.json",pre:"precursors.json",cnews:"conflict_news.json",kev:"kev.json",tone:"tone_edges.json",al:"actor_links.json",ioct:"data/ioc_tag_index.json",iocm:"data/ioc_tags_meta.json",og:"actor_origin.json",cr:"country_risk.json",idx:"search_index.json",llm:"llm_news.json",stat:"search_static.json"};
+ var keys=Object.keys(need),vals=await Promise.all(keys.map(function(k){return J(need[k])}));var D={};keys.forEach(function(k,i){D[k]=vals[i]});if(my!==busy)return;D._llm=D.llm;alIdx(D.al);AF.registry(D);
+ var ex=extractors(D),cache={},ecache={};
+ var A={id:function(r){return r.g+"|"+r.t+"|"+r.u},recs:function(t){var key=t.v.toLowerCase();if(!cache[key])cache[key]=finders(D,tokens(t.v),false);return cache[key]},
+  ents:function(r){var id=A.id(r);if(!ecache[id]){var set=entsOf(r,ex,D),L=[];Object.keys(set).forEach(function(k){L.push({k:k,l:set[k].l})});ecache[id]=L}return ecache[id]}};
+ var R;try{R=Q.run(tree,A)}catch(e){o.innerHTML='<p class="sx-m" role="alert">'+H(e.message)+"</p>";return}
+ if(my!==busy)return;
+ var terms=Q.lex(q).filter(function(x){return x.t==="term"});
+ var chips='<div class="sx-q-chips" role="group" aria-label="Terms in this query">'+terms.map(function(t,i){var lab=(t.type?t.type+":":"")+t.v;return'<span class="sx-qc">'+H(lab)+' <button type="button" class="sx-qx" data-qi="'+i+'" aria-label="Remove '+H(lab)+' from the query">×</button></span>'}).join("")+"</div>";
+ var bridge=R.bridge.length?'<div class="sx-m" style="margin:6px 0">What links them (click to drop it from the results):</div><div class="sx-q-chips">'+R.bridge.slice(0,16).map(function(b){return'<button type="button" class="sx-qc sx-qd" data-drop="'+H(b.l)+'" aria-label="Drop '+H(b.l)+' from the results">'+H(b.l)+" · "+b.n+" ×</button>"}).join("")+"</div>":"";
+ var items=R.items.map(function(x){var r=Object.assign({},x.rec);if(x.via.length)r.m=(r.m?r.m+" · ":"")+"linked by "+x.via.slice(0,4).join(", ");return r});
+ var g={};items.forEach(function(x){(g[x.g]=g[x.g]||[]).push(x)});
+ var intro="Query read as: "+Q.explain(tree)+".";
+ var cards='<div class="sx-card">'+chips+bridge+(R.drops.length?'<div class="sx-m" style="margin-top:6px">Dropped: '+R.drops.map(H).join(", ")+"</div>":"")+"</div>";
+ if(!items.length){o.innerHTML=cards+'<p class="sx-m">'+H(intro)+" Nothing matches. "+(/ AND /.test(q)?"AND needs the two objects to share another named object. Try = to require the same item, or OR to see both.":"")+"</p>"}
+ else render(g,intro,cards,"");
+ function again(t){$("sx-q").value=t;run(t)}
+ [].forEach.call(o.querySelectorAll(".sx-qx"),function(b){b.onclick=function(){var t=Q.without(q,+b.getAttribute("data-qi"));again(t||"")}});
+ [].forEach.call(o.querySelectorAll(".sx-qd"),function(b){b.onclick=function(){again(q+' NOT "'+b.getAttribute("data-drop")+'"')}})}
+async function run(q){q=q.trim();if(!q)return;if(window.ArgosQuery&&ArgosQuery.isQuery(q))return runQuery(q);var my=++busy;if(viaNode===1){if(CURQ&&q!==CURQ)CR.push(CURQ)}else if(viaNode!==2)CR=[];viaNode=0;CURQ=q;$("sx-o").innerHTML='<p class="sx-m">Searching…</p>';if(!(PEND&&PEND.q===q)){try{history.replaceState(null,"","#q="+encodeURIComponent(q))}catch(e){}}
  var cl=classify(q),toks=tokens(q);if(cl.kind==="domain"||cl.kind==="ip"||cl.kind==="hash"||cl.kind==="cve")toks=[cl.v.toLowerCase()];
  var need={news:"news_data.json",stories:"stories.json",alerts:"alerts.json",rss:"cyber_rss.json",legal:"legal_items.json",feeds:"threat_feeds.json",pre:"precursors.json",cnews:"conflict_news.json"};
  need.kev="kev.json";need.tone="tone_edges.json";if(cl.kind==="ip"||cl.kind==="domain"||cl.kind==="hash")need.ioc="ioc_index.json";
