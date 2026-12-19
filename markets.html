@@ -154,4 +154,4 @@ function fromHash(){const hs=decodeURIComponent(location.hash.slice(1)).split("+
 function tick(){const S=M?M.series:{},ids=Object.keys(S).filter(i=>["Equity indices","Currencies","Commodities","Crypto","Volatility","Rates"].includes(S[i].g)&&S[i].c1!=null).slice(0,24);if(!ids.length)return;$("tmk").hidden=false;$("tmk").innerHTML=ids.map(i=>{const s=S[i],c=s.c1,cl=Math.abs(c)<1e-9?"z":(s.g==="Volatility"?c>0:c<0)?"d":"u";return `<span data-sid="${i}" tabindex="0"><b>${h(s.n.length>22?s.n.slice(0,21)+"…":s.n)}</b><i>${fmt(s.v,dec(s))}</i><em class="${cl}" style="font-style:normal">${c>0?"▲":c<0?"▼":"•"}${fmt(Math.abs(c),2)}${s.k==="pct"?"":""}</em></span>`}).join("")}
 Promise.all([J("markets.json"),J("symbols.json"),J("news_data.json"),J("llm_news.json")]).then(([m,s,n,ln])=>{M=m;SY=s;NEWS=n;LN=(ln&&ln.rows)||{};render();tick();fromHash();if(!m)$("sub").textContent="No market series downloaded yet."});
 </script>
-</body></html>
+<script src="argos_footer.js"></script></body></html>

@@ -171,4 +171,4 @@ lj("layers/map_gps.json").then(j=>{GPSL=j||[];draw()});
 const _bd=baseDraw;baseDraw=function(){_bd();if(!$("cg").checked||!GPSL)return;const sz=Math.max(3,view.z/360*1.0);for(const r of GPSL){const X=sx(mx(r[0])),Y=sy(my(r[1]));if(X<-8||Y<-8||X>W.width+8||Y>W.height+8)continue;x.fillStyle="rgba(255,149,0,"+Math.min(.75,.12+r[3]/100).toFixed(2)+")";x.fillRect(X-sz/2,Y-sz/2,sz,sz)}};
 $("cg").onchange=()=>draw();
 const _sc2=showCountry;showCountry=function(ic){_sc2(ic);if(!PRE)return;const L=PRE.items.filter(i=>i.iso===ic).slice(0,6),b=$("cp");if(b&&L.length){const d=document.createElement("div");d.className="card";d.style.margin="0 0 12px";d.innerHTML="<b>Warning signs for this country</b>"+L.map(i=>preItem(i,true)).join("")+'<div class="m" style="margin-top:6px">See War precursors above for detail and sources.</div>';b.appendChild(d)}};
-</script></body></html>
+</script><script src="argos_footer.js"></script></body></html>

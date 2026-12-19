@@ -1,6 +1,7 @@
 /* Shared site footer: replaces the one-line sign-off with a four-column footer. Links only, no data fetched. */
 (function(){
- var old=document.querySelector("footer.foot");if(document.querySelector(".pro-foot"))return;
+ if(window.top!==window||document.querySelector(".pro-foot")||document.documentElement.hasAttribute("data-nofoot"))return;
+ var old=document.querySelector("footer.foot");
  var f=document.createElement("footer");f.className="pro-foot";
  f.innerHTML='<div class="pf-in"><div><b>Argos Sentinel</b><p>An open-source threat-intelligence workspace, built from public signals and named for Argos Panoptes, the watchman with a hundred eyes.</p></div>'
  +'<div><b>Explore</b><a href="pulse.html">Pulse</a><a href="datalab.html">Data Lab</a><a href="globe.html">Map</a><a href="news.html">News</a><a href="alerts.html">Alerts</a></div>'

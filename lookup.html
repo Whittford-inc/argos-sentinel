@@ -68,4 +68,4 @@ async function run(raw){var q=raw.trim().toLowerCase();if(!q)return;var t=qtype(
 document.getElementById("lkx-f").onsubmit=function(ev){ev.preventDefault();var v=document.getElementById("lkx-q").value;try{history.replaceState(null,"","?q="+encodeURIComponent(v.trim()))}catch(e){}run(v)};
 o.addEventListener("click",function(ev){var a=ev.target.closest("a[data-q]");if(!a)return;ev.preventDefault();var v=a.getAttribute("data-q");document.getElementById("lkx-q").value=v;try{history.replaceState(null,"","?q="+encodeURIComponent(v))}catch(e){}run(v)});
 meta().then(function(m){if(m.rows_tagged)mEl.textContent=m.rows_tagged.toLocaleString()+" tagged indicators from ARGOS-Data (pull "+String(m.source_built||"").slice(0,10)+"), searchable by value, actor, family or ATT&CK id."});
-var p=new URLSearchParams(location.search).get("q");if(p){document.getElementById("lkx-q").value=p;run(p)}})();</script></body></html>
+var p=new URLSearchParams(location.search).get("q");if(p){document.getElementById("lkx-q").value=p;run(p)}})();</script><script src="argos_footer.js"></script></body></html>

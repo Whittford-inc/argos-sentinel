@@ -20241,12 +20241,12 @@
    "severity": "High",
    "topic": "Financial services",
    "started": "2026-10-27",
-   "updated": "2026-12-15",
+   "updated": "2026-12-19",
    "takeaways": [
     "Attackers got into a staging (test) environment at Japanese online broker Rakuten Securities from 27 October and took customer data on 11 and 15 to 16 November. [2]",
     "About 4.41 million records with personal information were taken, and about 11.98 million accounts had only branch or customer codes and login IDs exposed. [3][5]",
     "The company names two causes of the intrusion path: a missing setting that should have blocked traffic bypassing the web application firewall, and weaker monitoring and firewall settings than production, with real data loaded without the required exception approval. [2][5]",
-    "On 11 December the company offered 2,000 yen to about 2.71 million people and banned direct use of production data in staging. [1]",
+    "On 11 December the company offered 2,000 yen to about 2.71 million people and banned direct use of production data in staging; on 14 December a lawyer said about 97,000 people had registered for a class action he plans to file from February 2027. [1][8][9][10]",
     "No leaked passwords or trading PINs and no unauthorised trades have been reported by the company. [2]"
    ],
    "frameworks": [
@@ -20336,11 +20336,27 @@
      ]
     },
     {
+     "d": "2026-11-27",
+     "t": "Class-action sign-ups pass 70,000",
+     "x": "Wire copy says lawyers set up a site to explore a class action and more than 70,000 people had registered. [16]",
+     "s": [
+      16
+     ]
+    },
+    {
      "d": "2026-12-04",
      "t": "Third report gives the cause",
      "x": "SQL injection through a gap around the web application firewall, plus unmasked data. [2]",
      "s": [
       2
+     ]
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Company says test use of live data broke internal rules",
+     "x": "The required exceptional approval was not obtained; the company says it will consider compensation case by case. [11]",
+     "s": [
+      11
      ]
     },
     {
@@ -20361,15 +20377,69 @@
      ]
     },
     {
+     "d": "2026-12-11",
+     "t": "President apologises at first press conference",
+     "x": "First conference since the 17 November notice; he denies resigning for now. [12]",
+     "s": [
+      12
+     ]
+    },
+    {
+     "d": "2026-12-14",
+     "t": "Lawyers announce a class action",
+     "x": "Claims of 11,000 or 110,000 yen per person, more than 97,000 registrants, filing planned from February 2027. [8][9][10]",
+     "s": [
+      8,
+      9,
+      10
+     ]
+    },
+    {
      "d": "2026-12-15",
      "t": "Gap review",
      "x": "Argos rechecked the open gaps in this story against newly opened sources. [5]",
      "s": [
       5
      ]
+    },
+    {
+     "d": "2026-12-19",
+     "t": "Argos deepens the story",
+     "x": "Added the class action, payment eligibility, the internal-rule finding, conflicting accounts and a data chart; nine sources added. [8][9][10][11][12][13][14][15][16]",
+     "s": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ]
+    },
+    {
+     "d": "2027-02",
+     "t": "Class action filing targeted (scheduled)",
+     "x": "Kyodo says the suit is planned for the Tokyo District Court as early as February. [10]",
+     "s": [
+      10
+     ]
     }
    ],
    "sections": [
+    {
+     "h": "Update 19 December: class action, payment eligibility and the internal-rule finding",
+     "p": [
+      "Lawyers have announced a class action. At a press conference on 14 December, lawyer Makino of the Makino Law Office said the group will sue Rakuten Securities, its president and a managing executive officer for damages, aiming to file in February 2027. [8][9] The claim is 110,000 yen for people whose asset information leaked and 11,000 yen for the rest. [8][10] Kyodo News, relayed by a regional paper, says the suit will go to the Tokyo District Court; no other source Argos opened names the court. [10] More than 97,000 people had registered on the group's website by 14 December. [8][9][10] Earlier reports put sign-ups at more than 70,000 on 27 November and said at least 15,000 customers were considering legal action on 23 November, so the count rose at each date Argos found. [14][16]",
+      "What the plaintiffs say. Makino calls the 2,000 yen payment low, argues that real customer data in a test system, the firewall gap and weak governance breach the company's duty of care, and says he will pursue management accountability. [8][9][10] J-CAST reports that about one in four people who answered the group's questions on secondary harm said they had suffered some kind of damage. [9] That is a self-selected survey of registrants run by one side of a dispute, and Argos does not treat it as a measure of fraud. The company said on 11 December that it had found no leaked data from this incident on the dark web, and no unauthorised trades had been confirmed in November reports. [1][13][16]",
+      "Who is paid and who is not. The company's fourth report pays 2,000 yen to about 2.71 million customers whose personal data leaked together with product-level asset information, self-declared income or self-declared assets. [1] It gives no separate payment for other affected people, and says it will consider compensation case by case for anyone who suffers harm. [1] J-CAST calculates that about 13.68 million people fall outside the payment: about 11.98 million with only branch and customer codes and login IDs, and about 1.7 million with name or address details but no asset information. [9] The same article puts total accounts affected at about 16.39 million, which is higher than the 15.72 million maximum in the first notice (11.25 million plus 4.47 million non-overlapping accounts) before the counts were revised on 24 November. [9][13][16]",
+      "The 11 December press conference was the first since the 17 November notice. The president apologised, said the company was already working with police to limit secondary harm, accepted that security had not kept pace with the company's growth and, asked about resigning, said no for now. [12] Compensation for people who suffer losses will be decided case by case if the loss is caused by this leak. [12]",
+      "The internal-rule finding. In its 4 December report the company said that using live data in the test environment went against its own rules: staff used live data so that test results and performance would match production, but the required exceptional approval and protective measures were not obtained and only the standard application was filed. [11] Impress Watch adds that the test was a core-database update aimed at strengthening disaster-recovery readiness, that the company said it had reported the incident to the Financial Services Agency and the Personal Information Protection Commission, and that dark-web monitoring was extended to 24 hours. [11]",
+      "Passkeys. CPO Magazine reports that over 90% of daily customers already use passkeys and that the company plans to make FIDO2 mandatory for all accounts, with no date given. [14] SC Media says the company is urging the remaining 10% of users to adopt passkeys. [15] Argos could not tie these percentages to a company page it opened, so treat them as press-reported. Passkeys protect log-in; they do not stop phone fraud that uses leaked names, bank details and wealth bands (Argos assessment).",
+      "Argos arithmetic, not a forecast: 97,000 registrants at 11,000 yen would be about 1.07 billion yen, and at 110,000 yen about 10.7 billion yen. Which claims survive, and at what value, is for a court to decide and nothing in the sources allows a better estimate. The litigation changes the cost of the incident more than its technical picture."
+     ]
+    },
     {
      "h": "What happened and why it matters",
      "p": [
@@ -20437,7 +20507,10 @@
     {
      "h": "Where sources differ",
      "p": [
-      "The accounts of cause and dates agree across the company releases and press. [2][4][5] They differ on counts between the first and later notices, as above. [3] The company describes the data as used for the database test without the required exception procedure, and press summaries describe it as a breach of internal rules; these are consistent. [2][4]"
+      "The accounts of cause and dates agree across the company releases and press. [2][4][5] They differ on counts between the first and later notices, as above. [3] The company describes the data as used for the database test without the required exception procedure, and press summaries describe it as a breach of internal rules; these are consistent. [2][4]",
+      "Exception approval. CPO Magazine says Rakuten approved an exception to its normal procedures to move unmasked data into the test environment. [14] The company's third report and Impress Watch say the required exceptional approval was not properly sought. [2][11] Argos follows the company, as the primary source describing its own rules; the difference matters because it separates a process failure from a risk knowingly accepted.",
+      "Start of the leak. Early reports describe data leaving on 11 November, after access detected on 16 November. [13][14] The company's later timeline puts first access on 27 October and data copying on 11 and 15 to 16 November. [2][11] The early reports are not wrong about 11 November; they predate the fuller timeline. [2][13]",
+      "Payment recipients. The NewsSwitch account of the 11 December conference says the payment goes to about 271 people, while the company's page and other outlets say about 2.71 million. [1][8][12] Argos treats this as a transcription error: the same article also cites about 2.71 million asset-information records. [12]"
      ]
     },
     {
@@ -20456,7 +20529,8 @@
      "h": "Argos assessment and outlook",
      "p": [
       "Argos rates this High and Developing: millions of records with contact, bank and wealth data, a known route, and no reported account takeover. [1][2] Confidence in the facts of intrusion and scope is high because they come from the company's own reports, and low on actor and downstream misuse.",
-      "Over the next 7 to 30 days Argos expects targeted phishing and telephone fraud against affected customers, further detail from the investigation team, and possible supervisory action. Evidence of sale of the data or losses tied to it would justify raising severity. These are Argos's judgements."
+      "Over the next 7 to 30 days Argos expects targeted phishing and telephone fraud against affected customers, further detail from the investigation team, and possible supervisory action. Evidence of sale of the data or losses tied to it would justify raising severity. These are Argos's judgements.",
+      "Update 19 December: severity stays High. Confidence that the intrusion, causes and counts are as the company states is high because they come from its own reports; the litigation figures come from the plaintiffs' lawyer and are not court findings. Over the next 7 to 30 days Argos expects more class-action registrations and company updates on the investigation, but no court ruling, because filing is targeted for February 2027; the company has deferred discipline until its investigation ends. [1][10] These are Argos's judgements."
      ]
     }
    ],
@@ -20498,6 +20572,19 @@
      "src": [
       2
      ]
+    },
+    {
+     "priority": "P2",
+     "a": "Move retail and wealth customers to phishing-resistant sign-in (passkeys) and track adoption, because leaked login IDs and contact details support targeted fraud",
+     "owner": "Digital channels lead",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Account takeover and impersonation using leaked details",
+     "metric": "Share of active customers signing in with passkeys",
+     "src": [
+      14,
+      15
+     ]
     }
    ],
    "iocs": [],
@@ -20508,7 +20595,10 @@
     "Checked 15 Dec, still not public: an actor, malware family or indicators [5].",
     "Checked 15 Dec, still not public: the name of any vendor involved or the specific API [5].",
     "Extraordinary-loss figure is single-source.",
-    "Rakuten Bank filing not opened."
+    "Rakuten Bank filing not opened.",
+    "Checked 19 Dec: no investigation-team findings, regulator penalty or actor attribution in any opened source; discipline is deferred until the investigation ends. [1]",
+    "The class action is announced, not filed; the court is named in one source only. [10]",
+    "Passkey adoption percentages are press-reported and not tied to a company page. [14][15]"
    ],
    "related": {
     "q": "Rakuten"
@@ -20569,6 +20659,111 @@
      "date": "7 Dec 2026",
      "url": "https://finance.biggo.com/news/15f99766-2349-42c0-94b9-aa929f61be4e",
      "type": "News"
+    },
+    {
+     "n": 8,
+     "title": "楽天証券の情報漏えい、1人「11万円」求め集団訴訟へ…会社と幹部らの責任追及、希望者は9万7千人超",
+     "pub": "Bengo4.com (弁護士ドットコム ニュース)",
+     "date": "14 Dec 2026",
+     "url": "https://www.bengo4.com/c_23/n_21315/",
+     "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "楽天証券集団訴訟、参加希望9万7000人超 「お詫び金」2000円も提訴決断の理由に",
+     "pub": "J-CAST News",
+     "date": "14 Dec 2026",
+     "url": "https://www.j-cast.com/2026/12/14519834.html",
+     "type": "News"
+    },
+    {
+     "n": 10,
+     "title": "楽天証券情報流出で集団提訴へ 来年2月にも、損害賠償請求",
+     "pub": "Kyodo News via Kumamoto Nichinichi Shimbun",
+     "date": "14 Dec 2026",
+     "url": "https://kumanichi.com/articles/2068482",
+     "type": "News"
+    },
+    {
+     "n": 11,
+     "title": "楽天証券、情報漏えいで補償検討へ 本番データのテスト利用は社内規定違反",
+     "pub": "Impress Watch",
+     "date": "4 Dec 2026",
+     "url": "https://www.watch.impress.co.jp/docs/news/2162134.html",
+     "type": "News"
+    },
+    {
+     "n": 12,
+     "title": "Report on the 11 December press conference (page title not captured)",
+     "pub": "Nikkan Kogyo Shimbun via NewsSwitch",
+     "date": "12 Dec 2026",
+     "url": "https://newswitch.jp/p/51086",
+     "type": "News"
+    },
+    {
+     "n": 13,
+     "title": "Report on the 17 November notice (page title not captured; AI-translated edition)",
+     "pub": "ASCII.jp English Edition",
+     "date": "18 Nov 2026",
+     "url": "https://ascii.jp/en/elem/000/004/452/4452471/",
+     "type": "News"
+    },
+    {
+     "n": 14,
+     "title": "Rakuten Securities Data Breach Exposes Information From Millions of Customer Accounts",
+     "pub": "CPO Magazine",
+     "date": "23 Nov 2026",
+     "url": "https://www.cpomagazine.com/?p=42744",
+     "type": "News"
+    },
+    {
+     "n": 15,
+     "title": "Rakuten Securities data breach impacts millions of customers",
+     "pub": "SC Media",
+     "date": "20 Nov 2026",
+     "url": "https://www.scworld.com/brief/rakuten-securities-data-breach-impacts-millions-of-customers",
+     "type": "News"
+    },
+    {
+     "n": 16,
+     "title": "Rakuten Securities leak sparks class action lawsuit push",
+     "pub": "Qatar Tribune (wire copy)",
+     "date": "27 Nov 2026",
+     "url": "https://www.qatar-tribune.com/article/266666/business/rakuten-securities-leak-sparks-class-action-lawsuit-push",
+     "type": "News"
+    }
+   ],
+   "charts": [
+    {
+     "title": "Rakuten Securities: records by category, as reported 24 November to 14 December 2026",
+     "unit": "million records",
+     "items": [
+      [
+       "Login ID and customer code only",
+       11.98
+      ],
+      [
+       "Personal information records",
+       4.41
+      ],
+      [
+       "of which account holders",
+       3.22
+      ],
+      [
+       "of which never opened an account",
+       1.19
+      ],
+      [
+       "With asset, income or asset-balance detail (2,000 yen payment)",
+       2.71
+      ],
+      [
+       "With asset balance by product",
+       1.68
+      ]
+     ],
+     "note": "Categories overlap and must not be added together; the 2.71 million figure is people, the others are records. Company figures as reported. [1][3][9][16]"
     }
    ]
   },
@@ -82452,12 +82647,12 @@
    "status": "Developing",
    "severity": "Critical",
    "topic": "Network and OT devices",
-   "updated": "2026-12-15",
+   "updated": "2026-12-19",
    "started": "2026-07-26",
    "takeaways": [
     "Dragos disclosed TURNTAG on 9 December and calls it the tenth known ICS malware; it attributes it to a group it tracks as STRUVITE. [1][3]",
     "In late July a first wave locked operators out of nearly 2,000 MicroLogix controllers at more than 100 US water utilities, and a second wave ran TURNTAG against about 300 CompactLogix controllers, altering values on about 97% of them. [1][5]",
-    "No software exploit and no credentials were needed: the controllers only had to be reachable from the internet. [1][3]",
+    "No software exploit and no credentials were needed: the controllers only had to be reachable from the internet. Patching alone would not stop it, and CIP Security blocks it only where supported; one report says the most affected CompactLogix 5370 family cannot use it. [1][3][8]",
     "Because second-wave controllers kept running, changed settings can go unnoticed until the physical process is affected; comparing live values with a known-good baseline is the check that matters. [1][5]",
     "Attribution is not settled: public discussion points at the Iran-linked CyberAv3ngers persona, but Dragos says it has not corroborated any connection. [1][5][6]"
    ],
@@ -82553,6 +82748,15 @@
      ]
     },
     {
+     "d": "2026-11",
+     "t": "Leaked material points Dragos to the tool",
+     "x": "SecurityWeek says a persona calling itself The American Reckoning leaked material that Dragos verified as authentic; BleepingComputer says it published related artifacts the month before the report. [8][9]",
+     "s": [
+      8,
+      9
+     ]
+    },
+    {
      "d": "2026-12-09",
      "t": "Dragos publishes TURNTAG and STRUVITE",
      "x": "First public description of the malware. [1][3]",
@@ -82562,15 +82766,49 @@
      ]
     },
     {
+     "d": "2026-12-10",
+     "t": "SecurityWeek and BleepingComputer publish",
+     "x": "Both give the wave counts and Dragos's advice; they differ on one figure (see Update 19 December). [8][9]",
+     "s": [
+      8,
+      9
+     ]
+    },
+    {
      "d": "2026-12-15",
      "t": "Gap review",
      "x": "Argos rechecked the open gaps in this story against newly opened sources. [1]",
      "s": [
       1
      ]
+    },
+    {
+     "d": "2026-12-19",
+     "t": "Argos deepens the story",
+     "x": "Added the discovery trail, the STRUVITE profile, where sources differ on counts and attribution wording, and the CIP Security limit; four sources added. [8][9][10][11]",
+     "s": [
+      8,
+      9,
+      10,
+      11
+     ]
     }
    ],
    "sections": [
+    {
+     "h": "Update 19 December: four more sources, what they add and where they differ",
+     "p": [
+      "How it was found. SecurityWeek reports that Dragos found TURNTAG in November after a persona calling itself The American Reckoning leaked material that Dragos verified as authentic. [8] BleepingComputer says the persona published related artifacts the month before the report. [9] Both fit Dragos's own account that it identified the tool and its operational logs in November. [1]",
+      "The tool. SecurityWeek describes a small set of Python scripts built on a freely available library for talking to Rockwell controllers, using the same read and write commands as legitimate engineering software. It works from operator-prepared target lists and values, saves existing settings, writes new ones and checks that they took. [8] BleepingComputer names the library as Pylogic, says values come from a hardcoded list, and says the group does not move laterally and attacks exposed systems directly; the library name is single-source. [9]",
+      "Counts, and where they differ. SecurityWeek and BleepingComputer both say the campaign reached more than 2,000 internet-exposed Rockwell controllers: about 1,800 MicroLogix in the first wave on 26 to 27 July and more than 300 CompactLogix in the second wave on 28 to 31 July, with more than 100 US water utilities affected. [8][9] SecurityWeek says more than two dozen countries and BleepingComputer says 24. [8][9] The Dragos blog and the Unite.AI relay speak of nearly 2,000 locked-out MicroLogix controllers, higher than the 1,800 the two news reports use; Argos cannot tell whether that is rounding or a different count. [1][8][9][11]",
+      "The 97% figure. SecurityWeek, The Hacker News and Unite.AI tie the 97% to TURNTAG's second wave, meaning controllers where at least one written value changed. [3][8][11] The BleepingComputer page, as Argos read it, attaches 97% to the first-wave MicroLogix controllers. [9] Dragos's blog, read earlier, ties it to CompactLogix. [1] Argos keeps the Dragos reading and flags the difference; it affects how the first wave and second wave are compared.",
+      "Impact detail. BleepingComputer says one utility went offline, others lost pressure and moved to manual operation, some issued boil-water advisories, and Minnesota's state IT agency confirmed its facilities were affected; this is single-source in this section. [9] SecurityWeek lists the physical effects Dragos names as possible: tank overflows and pressure build-up at water sites and shutdowns at oil and gas sites. [8] BleepingComputer says Dragos believes most changes were experimental guesses rather than informed ones, and The Hacker News relays Dragos's caution that many changes would have had little effect alone because independent safety systems limit what tag changes achieve. [3][9] SecurityWeek quotes Dragos that sophistication, scale and impact are separate questions. [8]",
+      "Patching, CIP Security and its limit. SecurityWeek says Dragos advises taking controllers off the internet and restricting which hosts can write to them, that patching would not help because no vulnerability is used, and that CIP Security blocks the malware but the most affected family, CompactLogix 5370, cannot use it. [8] The Hacker News also says CIP Security stops it and does not mention the 5370 limit, so that limit is single-source. [3] Argos view: for any 5370 estate, removing internet reachability and restricting which source addresses can reach the controller are the main controls, not a feature switch.",
+      "The STRUVITE profile. Dragos's group page, which carries no date, says the group has been active since March 2026, can execute stage 2 of the ICS Cyber Kill Chain, uses leased virtual private servers, stages vendor engineering software to connect directly to operational technology, and uses LLM assistance for reconnaissance and tool generation. [10] It lists victims in the UK as well as the US, sectors including electric power, and five ICS impacts: denial of control, loss of control, loss of view, manipulation of control and manipulation of view. [10] Dragos says it does not publicly detail ICS group specifics except in extraordinary cases. [10] Argos reads that as the reason no indicators are public.",
+      "AI use. SecurityWeek gives low confidence to the assessment that the actor used AI to prepare configuration files and may have used it to develop the tool. [8] The profile page states LLM assistance for reconnaissance and tool generation without a confidence level. [10] Unite.AI, whose byline is an AI research agent, relays the profile and says it describes assistance, not an autonomous attack. [11] Argos treats the low-confidence wording as the better supported.",
+      "Attribution wording. The profile says Dragos makes no attribution to a state or organisation, tracks STRUVITE and BAUXITE separately, and notes that government and industry reporting links the activity to CyberAv3ngers and to Iranian-affiliated actors. [10] SecurityWeek says Dragos has not corroborated a technical link to BAUXITE and recalls earlier US attribution of PLC attacks to Iran-affiliated actors. [8] BleepingComputer, as read, says Dragos found no links to CyberAv3ngers or BAUXITE and does not mention Iran. [9] The accounts differ in emphasis; none says Dragos attributes the activity to a state. [8][9][10]"
+     ]
+    },
     {
      "h": "What happened and why it matters",
      "p": [
@@ -82775,6 +83013,18 @@
       2,
       4
      ]
+    },
+    {
+     "priority": "P2",
+     "a": "For CompactLogix 5370 controllers, which cannot use CIP Security, remove internet reachability and allowlist the hosts that may write to them",
+     "owner": "OT lead",
+     "when": "within 7 days",
+     "invest": "medium",
+     "risk": "Direct tag writes with no protocol-level protection",
+     "metric": "Port 44818 unreachable from outside; write-host list approved",
+     "src": [
+      8
+     ]
     }
    ],
    "iocs": [],
@@ -82794,7 +83044,10 @@
     "Checked 15 Dec: no public file or network indicators for TURNTAG; Dragos routes detection content to customers. [1]",
     "Second-wave counts rest on Dragos research. [1][3]",
     "CIP Security resistance was seen in one opened source. [3]",
-    "The 22 July update to AA26-097A was not read. [7]"
+    "The 22 July update to AA26-097A was not read. [7]",
+    "Checked 19 Dec: Dragos's public pages still list no indicators and say full detail is for customers. [1][10]",
+    "Sources differ on whether 97% applies to the first or second wave, and on nearly 2,000 versus about 1,800 first-wave controllers. [1][8][9]",
+    "The CompactLogix 5370 CIP Security limit and the Pylogic library name are single-source. [8][9]"
    ],
    "sources": [
     {
@@ -82852,6 +83105,38 @@
      "date": "7 Apr 2026",
      "url": "https://ic3.gov/CSA/2026/260407.pdf?amp=",
      "type": "Advisory"
+    },
+    {
+     "n": 8,
+     "title": "10th Known ICS Malware 'Turntag' Hit Hundreds of PLCs",
+     "pub": "SecurityWeek",
+     "date": "10 Dec 2026",
+     "url": "https://www.securityweek.com/10th-known-ics-malware-turntag-hit-hundreds-of-plcs/amp/",
+     "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "New TurnTag ICS malware changed settings in attacks on water utilities",
+     "pub": "BleepingComputer",
+     "date": "10 Dec 2026",
+     "url": "https://bleepingcomputer.com/news/security/new-turntag-ics-malware-changed-settings-in-attacks-on-water-utilities",
+     "type": "News"
+    },
+    {
+     "n": 10,
+     "title": "STRUVITE (threat group profile)",
+     "pub": "Dragos",
+     "date": "undated, 2026",
+     "url": "https://www.dragos.com/threat/struvite",
+     "type": "Vendor research"
+    },
+    {
+     "n": 11,
+     "title": "Dragos Details TURNTAG ICS Malware and LLM-Assisted STRUVITE Group",
+     "pub": "Unite.AI (byline is an AI research agent)",
+     "date": "9 Dec 2026",
+     "url": "https://www.unite.ai/dragos-details-turntag-ics-malware-and-llm-assisted-struvite-group/",
+     "type": "News, lower reliability"
     }
    ],
    "related": {

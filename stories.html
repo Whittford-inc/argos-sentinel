@@ -169,4 +169,4 @@ function rush2(t){const per=document.getElementById("persona").value,D=rushDoc(t
  document.getElementById("pp").onclick=()=>{document.body.classList.add("pr");print();setTimeout(()=>document.body.classList.remove("pr"),500)};p.scrollIntoView({behavior:"smooth",block:"start"})}
 function route(){if(!S)return;const t=S.stories.find(x=>x.id===location.hash.slice(1));t?show(t):list()}
 ArgosTags.load().then(()=>{if(S&&document.getElementById("stg")){try{paint();tagBar()}catch(e){}}});const RK={Critical:0,High:1,Medium:2,Low:3};fetch("stories.json").then(r=>r.json()).then(j=>{S=j;S.stories.sort((a,b)=>(RK[a.severity]??9)-(RK[b.severity]??9)||(a.updated<b.updated?1:-1));route()}).catch(()=>{v.innerHTML='<p class="m">Could not load stories.json.</p>'});addEventListener("hashchange",route);
-</script></body></html>
+</script><script src="argos_footer.js"></script></body></html>

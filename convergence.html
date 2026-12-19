@@ -60,4 +60,4 @@ function gaps(){var G=$("gap");G.appendChild(el("p","m","Intelligence gaps, list
  Object.keys(D.gaps).forEach(function(k){var v=D.gaps[k],b=el("div","gap");b.appendChild(el("h3",null,(v.n==null?"":v.n+(v.of?" of "+v.of:"")+" \u00b7 ")+k.replace(/_/g," ")));b.appendChild(el("p",null,"Missing: "+v.what));b.appendChild(el("p","m","What would fill it: "+v.fill));
   if(v.note)b.appendChild(el("p",null,"none found"));if(v.items&&v.items.length)b.appendChild(el("div","l",v.items.slice(0,80).join("; ")));G.appendChild(b)})}
 load()})();
-</script></body></html>
+</script><script src="argos_footer.js"></script></body></html>

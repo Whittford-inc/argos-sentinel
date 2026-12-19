@@ -92,4 +92,4 @@ fetch("honeypot.json").then(r=>r.ok?r.json():null).then(d=>{
  $("hp-days").innerHTML=S.map(s=>'<h3>'+h(s.sensor||"sensor")+'</h3>'+rows(s.connections_per_day,30)).join("")||'<p class="m">No sensors.</p>';
 }).catch(()=>{$("hp-tot").innerHTML='<p class="m">honeypot.json could not be read.</p>'});
 </script>
-</body></html>
+<script src="argos_footer.js"></script></body></html>

@@ -33,4 +33,4 @@ function draw(){const q=$("sq").value.trim().toLowerCase(),all=D.items||[];
  $("sl").innerHTML=rows.map(i=>`<div class="card"><a href="${h(i.u)}" target="_blank" rel="noopener noreferrer"><b>${h(i.t)}</b></a><div class="m">${h(i.s)} · ${ago(i.d)}</div></div>`).join("")||'<p class="m">No headlines match.</p>'}
 Promise.all([fetch("science_news.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null),fetch("astro_news.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([a,b])=>{if(!a&&!b)return null;const seen=new Set(),items=[];[...(a?a.items:[]),...(b?b.items:[])].forEach(i=>{const k=i.t.toLowerCase().replace(/\W+/g,"").slice(0,60);if(!seen.has(k)){seen.add(k);items.push(i)}});items.sort((x,y)=>String(y.d).localeCompare(String(x.d)));return {asof:(a||b).asof,items}}).then(d=>{if(!d){$("sub").textContent="No science headlines yet. They arrive with the next hourly update.";return}D=d;let t;$("sq").oninput=()=>{clearTimeout(t);t=setTimeout(draw,200)};draw()}).catch(()=>{$("sub").textContent="Could not load science headlines."});
 </script>
-</body></html>
+<script src="argos_footer.js"></script></body></html>

@@ -43,4 +43,4 @@ J("admin_places.json").then(d=>{if(!d){$("sub").textContent="No place list yet. 
  $("rc").onchange=fill;$("rs").onchange=fillD;$("rd").onchange=draw;let t;$("rq").oninput=e=>{clearTimeout(t);t=setTimeout(()=>find(e.target.value),300)};fill();
  const m=/[#&]q=([^&]*)/.exec(location.hash);if(m){$("rq").value=decodeURIComponent(m[1]);find($("rq").value)}});
 </script>
-</body></html>
+<script src="argos_footer.js"></script></body></html>

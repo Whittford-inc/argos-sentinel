@@ -41,4 +41,4 @@ function draw(){const L=D.labels,tot=D.tagged_articles;
  $("nt").textContent=D.note}
 fetch("llm_news_tags.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(!d){$("sub").textContent="No tags published yet.";return}D=d;draw()}).catch(()=>{$("sub").textContent="Could not load the tags."});
 </script>
-</body></html>
+<script src="argos_footer.js"></script></body></html>

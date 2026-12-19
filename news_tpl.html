@@ -91,4 +91,4 @@ function showView(){const o=vparams(),cur=VIEWS.find(x=>x[0]===o.v)||VIEWS[0];
  f.hidden=false;if(f.dataset.k!==cur[0]){f.dataset.k=cur[0];f.src=cur[2]+"?embed=1"+(o.h?"#"+o.h:"")}}
 document.addEventListener("click",e=>{const b=e.target.closest("#vtabs button");if(!b)return;const v=b.dataset.v;if(v==="feed")history.pushState(null,"",location.pathname+location.search);else location.hash="v="+v;showView()});
 window.addEventListener("hashchange",showView);showView();
-</script></body></html>
+</script><script src="argos_footer.js"></script></body></html>

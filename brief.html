@@ -79,4 +79,4 @@ function renderWL(){$("wv").value=WL.v.join(", ");$("wc").value=WL.c.join(", ");
 $("ws").onclick=()=>{WL.v=sp($("wv").value);WL.c=sp($("wc").value);WL.g=sp($("wg").value);try{localStorage.setItem("argos_watch",JSON.stringify(WL))}catch(_){}renderWL()};
 $("wx").onclick=()=>{WL.v=[];WL.c=[];WL.g=[];try{localStorage.removeItem("argos_watch")}catch(_){}renderWL()};
 renderWL();
-</script></body></html>
+</script><script src="argos_footer.js"></script></body></html>

@@ -58,4 +58,4 @@ wl();notifyBtn();
  $("wh2").innerHTML=hs.map(function(x,i){return '<div class="card medium"><b>Watched search: '+h(x.q)+'</b> <span class="m">· '+x.n+' new item'+(x.n>1?"s":"")+' since you last looked</span><ul>'+x.items.map(function(p){return '<li><a href="'+h(p.u)+'"'+(/^https?:/.test(p.u)?' target="_blank" rel="noopener noreferrer"':'')+'>'+h(p.t)+'</a> <span class="m">'+h(p.s)+' · '+h(p.d.slice(0,10))+'</span></li>'}).join("")+'</ul><button class="chip" data-ws="'+i+'">Mark seen</button> <a class="chip" href="datalab.html#q='+encodeURIComponent(x.q)+'">Open in Data Lab</a></div>'}).join("");
  $("wh2").onclick=function(e){var b=e.target.closest("button[data-ws]");if(!b)return;window.argosWatchSeen(hs[+b.dataset.ws].q);b.closest(".card").remove()}})};document.head.appendChild(sc)})();
 </script>
-</body></html>
+<script src="argos_footer.js"></script></body></html>
