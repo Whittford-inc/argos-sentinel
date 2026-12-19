@@ -11,8 +11,8 @@ HUBS = {
    [("brief","Daily brief","brief.html"),("alerts","Alerts","alerts.html")]),
  "world": ("World", "Country and region views: hot sheets, conflicts, risk index, relations and markets.",
    [("hotsheet","Countries","hotsheet.html"),("conflicts","Conflicts","conflicts.html"),("relations","Relations","relations.html"),("markets","Markets","markets.html")]),
- "cyber": ("Cyber", "Exploited vulnerabilities, ransomware claims, investigating an indicator or a file, threat actors and our honeypot.",
-   [("vulns","Vulnerabilities","vulns.html"),("ransomware","Ransomware","ransomware.html"),("lookup","Investigate","investigate.html"),("actors","Threat actors","actors.html"),("honeypot","Honeypot","honeypot.html")]),
+ "cyber": ("Cyber", "Exploited vulnerabilities, ransomware claims, threat actors and our honeypot.",
+   [("vulns","Vulnerabilities","vulns.html"),("ransomware","Ransomware","ransomware.html"),("actors","Threat actors","actors.html"),("honeypot","Honeypot","honeypot.html")]),
 }
 
 news = open("news_tpl.html", encoding="utf-8").read()

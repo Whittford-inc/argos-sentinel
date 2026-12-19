@@ -16,8 +16,10 @@
       try { var _l = document.createElement("script"); _l.src = "datalab_link.js"; _l.defer = true; (document.head || document.documentElement).appendChild(_l); } catch (e) {}
       return;
     }
+    var _cm = /cyber\.html$/.test(location.pathname) && location.hash.match(/v=(lookup|analyze)/);
+    if (_cm) { location.replace("investigate.html" + (_cm[1] === "analyze" ? "#t=file" : "")); return; }
     var _pg = (location.pathname.match(/([^\/]+)\.html$/) || [])[1];
-    var _map = { "honeypot": "cyber.html#v=honeypot", "country-news": "news.html#v=country", "regional": "news.html#v=regional", "cities": "news.html#v=regional", "science": "news.html#v=science", "cyber-tags": "news.html#v=cyber", "labeled": "news.html?cat=Labeled", "legal": "news.html?cat=Legal", "status": "system.html#v=status", "coverage": "system.html#v=coverage", "feeds": "system.html#v=feeds", "datasets": "system.html#v=feeds", "report": "system.html#v=about", "about": "system.html#v=about", "brief": "today.html#v=brief", "whatsnew": "today.html#v=brief", "alerts": "today.html#v=alerts", "conflicts": "world.html#v=conflicts", "markets": "world.html#v=markets", "hotsheet": "world.html#v=hotsheet", "country-risk": "world.html#v=hotsheet", "relations": "world.html#v=relations", "vulns": "cyber.html#v=vulns", "ransomware": "cyber.html#v=ransomware", "lookup": "cyber.html#v=lookup", "actors": "cyber.html#v=actors", "shipping": "globe.html", "grid": "globe.html", "cameras": "globe.html", "traffic-cams": "globe.html", "blog": "stories.html#av=2", "dossier": "cyber.html#v=lookup&h=t%3Ddos", "candidates": "stories.html#av=1", "graph": "datalab.html#t=graph", "export": "actors.html#export", "analyze": "cyber.html#v=lookup&h=t%3Dfile", "research": "stories.html" };
+    var _map = { "honeypot": "cyber.html#v=honeypot", "country-news": "news.html#v=country", "regional": "news.html#v=regional", "cities": "news.html#v=regional", "science": "news.html#v=science", "cyber-tags": "news.html#v=cyber", "labeled": "news.html?cat=Labeled", "legal": "news.html?cat=Legal", "status": "system.html#v=status", "coverage": "system.html#v=coverage", "feeds": "system.html#v=feeds", "datasets": "system.html#v=feeds", "report": "system.html#v=about", "about": "system.html#v=about", "brief": "today.html#v=brief", "whatsnew": "today.html#v=brief", "alerts": "today.html#v=alerts", "conflicts": "world.html#v=conflicts", "markets": "world.html#v=markets", "hotsheet": "world.html#v=hotsheet", "country-risk": "world.html#v=hotsheet", "relations": "world.html#v=relations", "vulns": "cyber.html#v=vulns", "ransomware": "cyber.html#v=ransomware", "lookup": "investigate.html", "actors": "cyber.html#v=actors", "shipping": "globe.html", "grid": "globe.html", "cameras": "globe.html", "traffic-cams": "globe.html", "blog": "stories.html#av=2", "dossier": "investigate.html#t=dos", "candidates": "stories.html#av=1", "graph": "datalab.html#t=graph", "export": "actors.html#export", "analyze": "investigate.html#t=file", "research": "stories.html" };
     if (_pg && _map[_pg]) {
       var _h = location.hash ? location.hash.slice(1) : "";
       location.replace(_map[_pg] + (_h && _map[_pg].indexOf("#v=") > -1 ? "&h=" + encodeURIComponent(_h) : ""));
@@ -37,20 +39,24 @@
     { label: "Pulse", href: "pulse.html", kw: "home start pulse landing situation room wall display" },
     { label: "Map", href: "globe.html", kw: "globe map satellites flights infrastructure ships shipping power grid plants cameras traffic bases cables nuclear" },
     { label: "News", items: [
+      ["", "Headlines"],
       ["news.html", "All news", "One scored feed for every category, including legal and machine-labeled articles", "headlines feed legal regulatory labeled tags tone topic"],
       ["today.html#v=brief", "Daily brief", "One-page executive summary to read or print", "executive summary print"],
-      ["news.html#data", "Download data", "CSV or JSON of any view", "export csv json"]
-    ] },
-    { label: "Cyber", items: [
+      ["news.html#data", "Download data", "CSV or JSON of any view", "export csv json"],
+      ["", "World"],
+      ["world.html#v=hotsheet", "Countries", "Hot sheet and risk ranking for any country", "countries conflicts war strikes drones acled hot sheets country risk score forecast relations sentiment tone diplomacy markets stocks economy stress trade exports"],
+      ["world.html#v=conflicts", "Conflicts", "Wars, strikes and unrest by country", "war strikes drones acled conflict"],
+      ["world.html#v=relations", "Relations", "How countries treat each other, pair by pair", "diplomacy relations tone sentiment pairs"],
+      ["world.html#v=markets", "Markets", "Volatility, credit, rates, FX and commodities", "markets stocks economy oil vix"],
+      ["", "Cyber"],
+      ["stories.html", "Threat stories", "Sourced write-ups, unwritten candidates and long-form posts", "reports analysis stories"],
       ["cyber.html#v=vulns", "Exploited vulnerabilities", "CISA KEV with exploit-likelihood scores", "cve kev epss ransomware"],
       ["cyber.html#v=ransomware", "Ransomware", "Claims by group, country and sector; SEC 8-K filings", "leak site groups victims 8-K"],
-      ["cyber.html#v=lookup", "Investigate", "Look up an indicator, or drop in a file or script to analyze it", "ioc ip domain cve search threat malware analyze analyse file hash script powershell macro pdf pe elf static triage sandbox lookup"],
       ["cyber.html#v=actors", "Threat actors", "Groups, aliases, software and techniques", "mitre attack apt"],
       ["cyber.html#v=honeypot", "Honeypot", "What our own sensor captures: attackers, AI agents, malware", "honeypot sensor trap attackers ai agents malware canary own data"]
-    ] },
-    { label: "World", href: "world.html#v=hotsheet", kw: "countries conflicts war strikes drones acled hot sheets country risk score forecast relations sentiment tone diplomacy markets stocks economy stress trade exports" },
+    ], kw: "cyber vulnerabilities ransomware actors honeypot world countries conflicts markets" },
     { label: "Research", items: [
-      ["stories.html", "Threat stories", "Sourced write-ups, unwritten candidates and long-form posts", "reports analysis stories"],
+      ["investigate.html", "Investigate", "Look up an indicator, or drop in a file or script to analyze it", "ioc ip domain cve search threat malware analyze analyse file hash script powershell macro pdf pe elf static triage sandbox lookup"],
       ["datalab.html", "Data Lab", "Search everything, trends, shifts, overlays and forecasts", "trends shifts overlays forecast predict correlation analysis statistics search"]
     ], kw: "dossier threat topic actor profile rundown context" },
     { label: "Alerts", href: "today.html#v=alerts", badge: 1, icon: "alerts", kw: "surge burst watchlist notify" },
@@ -73,7 +79,7 @@
     '.anav .an-car{width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translate(-1px,-1px);opacity:.6;transition:transform .2s}' +
     '.anav .an-g.an-open>.an-t .an-car{transform:rotate(-135deg) translate(-1px,-1px)}' +
     '.anav .an-g{position:relative}' +
-    '.anav .an-m{position:absolute;top:calc(100% + 6px);left:0;min-width:288px;padding:6px;border-radius:16px;background:var(--card,#1c1c1e);border:.5px solid var(--sep,rgba(255,255,255,.14));box-shadow:0 14px 44px rgba(0,0,0,.38);display:none;z-index:60}' +
+    '.anav .an-sh{padding:10px 12px 4px;font:700 11px var(--font,system-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--a-iris,#7AA7E0)}.an-sh:first-child{padding-top:4px}.an-m{max-height:calc(100vh - 90px);overflow-y:auto;}.an-m{position:absolute;top:calc(100% + 6px);left:0;min-width:288px;padding:6px;border-radius:16px;background:var(--card,#1c1c1e);border:.5px solid var(--sep,rgba(255,255,255,.14));box-shadow:0 14px 44px rgba(0,0,0,.38);display:none;z-index:60}' +
     '.anav .an-m::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}' +
     '.anav .an-g.an-open>.an-m{display:block;animation:anavIn .16s ease}' +
     '@keyframes anavIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}' +
@@ -157,6 +163,7 @@
       m.setAttribute("role", "menu");
       m.setAttribute("aria-label", g.label);
       g.items.forEach(function (it) {
+        if (!it[0]) { var hh = el("div", "an-sh", esc(it[1])); hh.setAttribute("role", "presentation"); m.appendChild(hh); return; }
         var a = el("a", "an-i", '<span class="an-ti">' + esc(it[1]) + '</span><span class="an-ds">' + esc(it[2]) + "</span>");
         a.href = it[0];
         a.setAttribute("role", "menuitem");
@@ -306,7 +313,7 @@
     var out = DETAIL.map(function (d) { return [d[0], d[1], "Map detail", d[2] + " " + d[3]]; });
     GROUPS.forEach(function (g) {
       if (g.href) out.push([g.href, g.label, "", g.kw || ""]);
-      else g.items.forEach(function (it) { out.push([it[0], it[1], g.label, (it[2] || "") + " " + (it[3] || "")]); });
+      else g.items.forEach(function (it) { if (it[0]) out.push([it[0], it[1], g.label, (it[2] || "") + " " + (it[3] || "")]); });
     });
     return out;
   }

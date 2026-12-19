@@ -2,8 +2,8 @@
    Source of truth for the look layer. build_skin.py copies this block into the end of apple.css, so every page
    that loads apple.css follows it. Colour, type and spacing values come from argos_tokens.css. */
 html{background:#050506;scrollbar-color:#2B2B2F #050506}
-body{background:radial-gradient(1100px 520px at 85% -120px,rgba(242,106,15,.10),transparent 70%),#050506;font-feature-settings:normal}
-::selection{background:rgba(242,106,15,.35);color:#fff}
+body{background:radial-gradient(1100px 520px at 85% -120px,rgba(122,167,224,.10),transparent 70%),#050506;font-feature-settings:normal}
+::selection{background:rgba(122,167,224,.35);color:#fff}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--a-iris);outline-offset:2px}
 
 /* header: a floating bar */
@@ -16,13 +16,13 @@ main{max-width:1240px}
 
 /* headings: big, uppercase, with a hairline that fades out to the right */
 h1{font:800 clamp(34px,5.4vw,68px)/1.02 var(--a-display);letter-spacing:-.02em;text-transform:uppercase;margin:28px 0 12px}
-main>h2,h2.sec{font:800 clamp(24px,3.4vw,40px)/1.05 var(--a-display);letter-spacing:-.01em;text-transform:uppercase;margin:44px 0 18px;padding-bottom:14px;border-bottom:1px solid transparent;border-image:linear-gradient(90deg,var(--a-iris),rgba(242,106,15,.12) 70%,transparent) 1}
+main>h2,h2.sec{font:800 clamp(24px,3.4vw,40px)/1.05 var(--a-display);letter-spacing:-.01em;text-transform:uppercase;margin:44px 0 18px;padding-bottom:14px;border-bottom:1px solid transparent;border-image:linear-gradient(90deg,var(--a-iris),rgba(122,167,224,.12) 70%,transparent) 1}
 h3{font-weight:700}
 .m{color:var(--a-ink-2)}
 
 /* page hero: label, title, one-line description, glowing arc */
 .pro-hero{position:relative;overflow:hidden;margin:16px 0 8px;padding:72px 32px 52px;border:1px solid var(--a-line);border-radius:20px;background:#000}
-.pro-hero::before{content:"";position:absolute;right:-12%;top:-120%;width:78%;aspect-ratio:1;border-radius:50%;background:#000;border-top:2px solid rgba(255,150,70,.95);box-shadow:0 -28px 90px -6px rgba(242,106,15,.60),inset 0 44px 70px -44px rgba(242,106,15,.40)}
+.pro-hero::before{content:"";position:absolute;right:-12%;top:-120%;width:78%;aspect-ratio:1;border-radius:50%;background:#000;border-top:2px solid rgba(255,150,70,.95);box-shadow:0 -28px 90px -6px rgba(122,167,224,.60),inset 0 44px 70px -44px rgba(122,167,224,.40)}
 .pro-hero .pro-in{position:relative;z-index:1}
 .pro-eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 18px;font:600 12px/1 var(--a-sans);letter-spacing:.18em;text-transform:uppercase;color:var(--a-iris)}
 .pro-eyebrow::before{content:"";width:28px;height:1px;background:var(--a-iris)}
@@ -40,7 +40,7 @@ a{color:var(--a-link)}
 button[type=submit],button.primary,.btn-primary{background:#fff;border-color:#fff;color:#050506;font-weight:650}
 button[type=submit]:hover{background:#E8E8EC}
 .sx-chip[aria-pressed=true],.sx-depth button[aria-pressed=true],#sx-tabs [aria-selected=true]{background:#fff;border-color:#fff;color:#050506}
-.sx-pill{background:rgba(242,106,15,.14);color:#FFB98A;border:1px solid rgba(242,106,15,.35)}
+.sx-pill{background:rgba(122,167,224,.14);color:#FFB98A;border:1px solid rgba(122,167,224,.35)}
 .sx-sr2{background:rgba(18,18,20,.9)}
 
 /* Data Lab section tabs: underlined, not pills */

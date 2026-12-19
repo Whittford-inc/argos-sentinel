@@ -36,8 +36,8 @@ for f_ in ["analyze_fuzzy.js","analyze_yara.js","analyze_formats.js","analyze_do
 ar = ok("analyze_rules.json", 1000, js=True)
 if ar and len(json.loads(ar).get("rules", [])) < 100: bad.append("analyze_rules.json: fewer than 100 rules")
 ok("analyze_fixtures/expected.json", 50, js=True)
-if cy and b"investigate.html" not in cy: bad.append("cyber.html: no Investigate tab")
-if "v=lookup" not in nav: bad.append("argos_nav.js: no Investigate link")
+
+if "investigate.html" not in nav: bad.append("argos_nav.js: no Investigate link")
 import shutil
 if shutil.which("node"):
     import subprocess
