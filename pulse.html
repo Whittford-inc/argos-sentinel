@@ -190,11 +190,24 @@ float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),
             mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*vn(p);p*=2.03;a*=.5;}return s;}
+vec3 stars(vec2 p,float cell,float dens,float seed,float gain){vec2 g=floor(p/cell);vec3 acc=vec3(0.);
+ for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){vec2 c=g+vec2(float(i),float(j));float h=h31(vec3(c,seed));if(h>dens)continue;
+  vec2 sp=(c+vec2(h31(vec3(c,seed+1.)),h31(vec3(c,seed+2.))))*cell;float m=h31(vec3(c,seed+3.));
+  float b=(pow(m,9.)*2.6+.02)*gain;float sg=.48+1.3*pow(m,6.);vec2 d=p-sp;float I=b*exp(-dot(d,d)/(2.*sg*sg));
+  float t=h31(vec3(c,seed+4.));vec3 tc=t<.1?vec3(1.,.66,.42):t<.3?vec3(1.,.86,.70):t<.78?vec3(1.,.97,.94):vec3(.70,.80,1.);
+  acc+=tc*I*(1.+.08*sin(uT*(1.1+2.5*t)+h*70.));}
+ return acc;}
+/* sky: real-looking stars (point-spread falloff, power-law brightness, star colours by temperature) and a faint Milky Way band with dust lanes */
+vec3 sky(vec2 px){vec2 p=px/1900.;
+ vec2 n=normalize(vec2(.55,1.));float d=dot(p-vec2(.70,.45),n);float band=exp(-d*d/.012);
+ float cl=fbm(vec3(p*5.,1.)),dust=smoothstep(.48,.70,fbm(vec3(p*9.+3.,4.)));
+ vec3 mw=vec3(.060,.055,.068)*band*(.25+1.0*cl*cl)*(1.-.8*dust)+vec3(.012,.016,.03)*exp(-d*d/.08)*cl;
+ vec3 base=vec3(.004,.006,.013)*(.6+.8*fbm(vec3(px*.0012,3.)));
+ return base+mw+stars(px,4.,.02+.22*band*(1.-dust),11.,.45)+stars(px,11.,.10+.15*band,21.,.8)+stars(px,42.,.30,31.,1.5);}
 void main(){
  vec2 q=(gl_FragCoord.xy-uC)/uR;float r2=dot(q,q),r=sqrt(r2);
  vec3 col;float side=.5+.5*dot(normalize(vec3(q,.0001)),vec3(uSunV.xy,0.))/max(.001,length(uSunV.xy)+.001);
- float st=h31(vec3(floor(gl_FragCoord.xy*.5),7.));
- vec3 bg=vec3(.012,.018,.035)*(.5+fbm(vec3(gl_FragCoord.xy*.0016,3.)))+vec3(1.)*step(.9972,st)*(.35+.65*h31(vec3(floor(gl_FragCoord.xy*.5),9.)))*(.75+.25*sin(uT*1.7+st*80.));
+ vec3 bg=r<.985?vec3(0.):sky(gl_FragCoord.xy);
  float glow=exp(-(r-1.)*10.)*(1.-smoothstep(1.,1.5,r))*step(1.,r);
  col=bg+vec3(.16,.42,1.)*glow*(.22+.78*side)*.75;
  if(r<1.0){
@@ -345,6 +358,28 @@ document.addEventListener('click',function(e){if(e.target.closest('a,button'))re
 
 window._sat={x:0,y:0,vis:false,al:0};
 function satPos(th,RS){var inc=.9,rot=-.45,c=Math.cos(th),s=Math.sin(th),ex=RS*c,ey=RS*s*Math.cos(inc),cr=Math.cos(rot),sr=Math.sin(rot);return{x:CX+ex*cr-ey*sr,y:CY+ex*sr+ey*cr,z:s*Math.sin(inc)}}
+/* Photoreal satellite sprite, drawn once: crumpled gold multi-layer insulation, dark solar cells in a thin frame, white dish on a mast */
+function mkSat(){var S=8,W=42*S,Hh=19*S,c=document.createElement('canvas');c.width=W;c.height=Hh;var x=c.getContext('2d');x.translate(W/2,11*S);x.scale(S,S);
+ var R=(function(s){return function(){s=(s*16807)%2147483647;return s/2147483647}})(7);
+ function panel(sx){x.save();x.scale(sx,1);
+  x.strokeStyle='#6d717a';x.lineWidth=.5;x.beginPath();x.moveTo(3.8,0);x.lineTo(6.2,0);x.stroke();x.strokeStyle='#2c2f35';x.lineWidth=.25;x.beginPath();x.moveTo(3.8,.35);x.lineTo(6.2,.35);x.stroke();
+  var g=x.createLinearGradient(6,-3.6,20,3.6);g.addColorStop(0,'#0a1124');g.addColorStop(.45,'#14244a');g.addColorStop(.55,'#1b2f5c');g.addColorStop(1,'#080e1d');x.fillStyle=g;x.fillRect(6.2,-3.6,14,7.2);
+  for(var i=0;i<14;i++)for(var j=0;j<6;j++){var v=R();x.fillStyle='rgba('+(30+v*25|0)+','+(50+v*30|0)+','+(95+v*45|0)+',.35)';x.fillRect(6.25+i*1+.08,-3.55+j*1.2+.08,.84,1.04)}
+  x.strokeStyle='rgba(0,0,0,.55)';x.lineWidth=.08;x.beginPath();for(var i=0;i<=14;i++){x.moveTo(6.2+i,-3.6);x.lineTo(6.2+i,3.6)}for(var j=0;j<=6;j++){x.moveTo(6.2,-3.6+j*1.2);x.lineTo(20.2,-3.6+j*1.2)}x.stroke();
+  x.strokeStyle='rgba(170,180,200,.25)';x.lineWidth=.05;x.beginPath();for(var j=0;j<6;j++){x.moveTo(6.2,-3.0+j*1.2);x.lineTo(20.2,-3.0+j*1.2)}x.stroke();
+  x.strokeStyle='#3a3e46';x.lineWidth=.3;x.strokeRect(6.2,-3.6,14,7.2);x.restore()}
+ panel(1);panel(-1);
+ var g=x.createLinearGradient(-3.8,-4.6,3.8,4.6);g.addColorStop(0,'#f3d27a');g.addColorStop(.4,'#c8962e');g.addColorStop(.75,'#8a5d17');g.addColorStop(1,'#4d330b');x.fillStyle=g;x.fillRect(-3.8,-4.6,7.6,9.2);
+ x.save();x.beginPath();x.rect(-3.8,-4.6,7.6,9.2);x.clip();
+ for(var k=0;k<260;k++){var cx0=-3.8+R()*7.6,cy0=-4.6+R()*9.2,n=3+(R()*3|0),rr=.25+R()*.9,l=R();x.beginPath();for(var p=0;p<n;p++){var a=p/n*6.283+R()*.8,q=rr*(.5+R()*.7);x.lineTo(cx0+Math.cos(a)*q,cy0+Math.sin(a)*q*.8)}x.closePath();
+  x.fillStyle=l>.55?'rgba(255,236,170,'+(.12+R()*.35).toFixed(2)+')':'rgba(70,40,5,'+(.10+R()*.30).toFixed(2)+')';x.fill()}
+ x.restore();x.strokeStyle='rgba(40,25,5,.6)';x.lineWidth=.12;x.strokeRect(-3.8,-4.6,7.6,9.2);
+ x.fillStyle='#1e2126';x.fillRect(-1.3,4.6,2.6,1.4);x.fillStyle='#3b4048';x.fillRect(-.9,4.6,.5,1.4);
+ x.strokeStyle='#b8bec8';x.lineWidth=.45;x.beginPath();x.moveTo(0,-4.6);x.lineTo(0,-6.6);x.stroke();
+ var dg=x.createRadialGradient(-1.2,-8.2,.2,0,-7.6,3.6);dg.addColorStop(0,'#fbfcfe');dg.addColorStop(.55,'#c9ced7');dg.addColorStop(1,'#6f7580');x.fillStyle=dg;x.beginPath();x.ellipse(0,-7.4,3.3,1.35,0,0,6.283);x.fill();
+ x.strokeStyle='rgba(60,64,72,.9)';x.lineWidth=.18;x.stroke();x.strokeStyle='rgba(160,166,176,.9)';x.lineWidth=.14;x.beginPath();x.moveTo(-2.1,-7.1);x.lineTo(0,-9.2);x.lineTo(2.1,-7.1);x.moveTo(0,-7.2);x.lineTo(0,-9.2);x.stroke();x.fillStyle='#dfe3ea';x.beginPath();x.arc(0,-9.3,.38,0,6.283);x.fill();
+ return c}
+var SATSPR=null;
 function drawSat(time){
  var sc2=$("satcv");if(sc2.width!==Math.round(W*DPR)||sc2.height!==Math.round(H*DPR)){sc2.width=Math.round(W*DPR);sc2.height=Math.round(H*DPR)}var cx=sc2.getContext("2d");cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);
  var al=(window._it0==null||QS.get('still')||reduce)?1:Math.max(0,Math.min(1,(time-window._it0-(window.__argosBlinkMs||0)-Math.max(0,eyes.length-1)*85-2800-8200)/900));
@@ -352,16 +387,15 @@ function drawSat(time){
  var RS=R*1.1,th=time*.00021,P=satPos(th,RS),Q=satPos(th+.01,RS),ang=Math.atan2(Q.y-P.y,Q.x-P.x);
  var occl=function(q){return q.z<0&&Math.hypot(q.x-CX,q.y-CY)<R*.985};
  cx.save();cx.globalAlpha=al;
- for(var k=1;k<=46;k++){var q=satPos(th-k*.03,RS);if(occl(q))continue;cx.fillStyle="rgba(180,215,255,"+(.5*(1-k/46)).toFixed(3)+")";cx.beginPath();cx.arc(q.x,q.y,1.6*(1-k/60),0,6.2832);cx.fill()}
+ for(var k=1;k<=46;k++){var q=satPos(th-k*.03,RS);if(occl(q))continue;cx.fillStyle="rgba(200,215,240,"+(.22*(1-k/46)).toFixed(3)+")";cx.beginPath();cx.arc(q.x,q.y,1.0*(1-k/60),0,6.2832);cx.fill()}
  var vis=!occl(P);window._sat.x=P.x;window._sat.y=P.y;window._sat.vis=vis;
  if(vis){
   var sc=(.95+.25*P.z)*Math.min(1.7,.7+.3*(R/R0))*1.35,hov=window._sat.hover?1.25:1;
-  var g=cx.createRadialGradient(P.x,P.y,0,P.x,P.y,26*sc*hov);g.addColorStop(0,"rgba(120,200,255,"+(.28+.12*Math.sin(time*.004)).toFixed(3)+")");g.addColorStop(1,"rgba(120,200,255,0)");cx.fillStyle=g;cx.beginPath();cx.arc(P.x,P.y,26*sc*hov,0,6.2832);cx.fill();
+  if(window._sat.hover){var g=cx.createRadialGradient(P.x,P.y,0,P.x,P.y,22*sc);g.addColorStop(0,"rgba(200,220,255,.18)");g.addColorStop(1,"rgba(200,220,255,0)");cx.fillStyle=g;cx.beginPath();cx.arc(P.x,P.y,22*sc,0,6.2832);cx.fill()}
   cx.translate(P.x,P.y);cx.rotate(ang+1.5708);cx.scale(sc*hov,sc*hov);
-  var pan=function(sx){cx.save();cx.scale(sx,1);cx.fillStyle="#1f5fbf";cx.strokeStyle="#9fd0ff";cx.lineWidth=.6;cx.fillRect(5,-3.4,13,6.8);cx.strokeRect(5,-3.4,13,6.8);cx.beginPath();for(var i=1;i<4;i++){cx.moveTo(5+i*3.25,-3.4);cx.lineTo(5+i*3.25,3.4)}cx.moveTo(5,0);cx.lineTo(18,0);cx.stroke();cx.fillStyle="#cfd8e6";cx.fillRect(3,-.6,2,1.2);cx.restore()};
-  pan(1);pan(-1);
-  cx.fillStyle="#d9b24c";cx.strokeStyle="#fff2c2";cx.lineWidth=.7;cx.fillRect(-3.6,-4.4,7.2,8.8);cx.strokeRect(-3.6,-4.4,7.2,8.8);
-  cx.strokeStyle="#e8eefc";cx.lineWidth=.8;cx.beginPath();cx.moveTo(0,-4.4);cx.lineTo(0,-8);cx.stroke();cx.beginPath();cx.arc(0,-9,2.2,Math.PI,0);cx.stroke();cx.fillStyle="#ff453a";cx.beginPath();cx.arc(0,-9,.8,0,6.2832);cx.fill();
+  /* photoreal satellite: gold multi-layer insulation bus, dark silicon solar wings with cell grid and a moving sun glint, booms, a white dish */
+  if(!SATSPR)SATSPR=mkSat();cx.drawImage(SATSPR,-21,-11,42,19);
+  var gl2=.5+.5*Math.sin(time*.0011);[1,-1].forEach(function(sx){cx.save();cx.scale(sx,1);var g=cx.createLinearGradient(6.2,0,20.2,0),p=Math.max(.02,Math.min(.98,gl2));g.addColorStop(Math.max(0,p-.15),"rgba(200,220,255,0)");g.addColorStop(p,"rgba(210,225,255,"+(.08+.30*Math.pow(gl2,5)).toFixed(3)+")");g.addColorStop(Math.min(1,p+.15),"rgba(200,220,255,0)");cx.fillStyle=g;cx.fillRect(6.2,-3.6,14,7.2);cx.restore()});
   }
  cx.restore();
 }
@@ -466,22 +500,41 @@ addEventListener("pointermove",function(e){var s=p.ownerSVGElement.getBoundingCl
   window.addEventListener("click",function(e){if(hit(e.clientX,e.clientY)){e.stopPropagation();e.preventDefault();location.href="globe.html?layers=sat"}},true);
 })();
 </script>
-<style>#moon{position:fixed;right:max(18px,3.2vw);bottom:max(64px,12vh);width:clamp(30px,4.2vw,60px);height:clamp(30px,4.2vw,60px);z-index:0;pointer-events:none;opacity:.9;transition:opacity 2.2s ease;filter:drop-shadow(0 0 12px rgba(200,215,255,.28))}#moon svg{width:100%;height:100%;display:block;overflow:visible}</style>
+<style>#moon{position:fixed;right:max(18px,3.2vw);bottom:max(64px,12vh);width:clamp(30px,4.2vw,60px);height:clamp(30px,4.2vw,60px);z-index:0;pointer-events:none;opacity:.9;transition:opacity 2.2s ease;filter:drop-shadow(0 0 10px rgba(210,220,240,.18))}#moon svg,#moon canvas{width:100%;height:100%;display:block;overflow:visible}</style>
 <script>
 (function(){
   /* Real current lunar phase: days since a known new moon (2000-01-06 18:14 UTC) over the mean synodic month. */
   var SYN=29.530588853;
   function phase(d){var age=(((d.getTime()-Date.UTC(2000,0,6,18,14))/864e5)%SYN+SYN)%SYN;return age/SYN}
   function name(f){var n=["New moon","Waxing crescent","First quarter","Waxing gibbous","Full moon","Waning gibbous","Last quarter","Waning crescent"];return n[Math.floor(f*8+.5)%8]}
+  /* Photoreal moon: a lunar albedo map (maria, craters, Tycho and Copernicus rays) lit on a sphere with
+     Lommel-Seeliger reflectance, a crater bump map, a soft terminator and faint earthshine on the dark side. */
+  var TX=null,HT=null,TW=1024,TH=512,lastF=null;
+  function img(src){return new Promise(function(ok,no){var i=new Image();i.onload=function(){var c=document.createElement("canvas");c.width=TW;c.height=TH;var x=c.getContext("2d");x.drawImage(i,0,0,TW,TH);ok(x.getImageData(0,0,TW,TH).data)};i.onerror=no;i.src=src})}
+  var texP=Promise.all([img("moon_tex.jpg"),img("moon_hgt.jpg")]).then(function(r){TX=r[0];HT=r[1]}).catch(function(){});
+  function renderMoon(f){
+    lastF=f;var host=document.getElementById("moon");
+    texP.then(function(){
+      if(!TX||lastF!==f)return;
+      var N=Math.max(96,Math.min(256,Math.round((host.offsetWidth||60)*(window.devicePixelRatio||1)*1.5)));
+      var c=host.querySelector("canvas");if(!c){host.innerHTML="";c=document.createElement("canvas");c.style.cssText="width:100%;height:100%;display:block";host.appendChild(c)}
+      c.width=N;c.height=N;var x=c.getContext("2d"),im=x.createImageData(N,N),d=im.data;
+      var a=2*Math.PI*f,sx=Math.sin(a),sz=-Math.cos(a),k=1.4;
+      function H(u,v){return HT[((v<0?0:v>TH-1?TH-1:v)*TW+((u%TW+TW)%TW))*4]/255}
+      for(var py=0;py<N;py++)for(var px=0;px<N;px++){
+        var X=(px+.5)/N*2-1,Y=1-(py+.5)/N*2,r2=X*X+Y*Y,o=(py*N+px)*4;if(r2>1){d[o+3]=0;continue}
+        var Z=Math.sqrt(1-r2),la=Math.asin(Y),lo=Math.atan2(X,Z);
+        var u=Math.floor((lo/(2*Math.PI)+.5)*TW)%TW,v=Math.min(TH-1,Math.max(0,Math.floor((.5-la/Math.PI)*TH))),t=(v*TW+u)*4;
+        var hx=H(u+1,v)-H(u-1,v),hy=H(u,v-1)-H(u,v+1),nx=X-k*hx*Z,ny=Y-k*hy*Z,nz=Z,nn=Math.sqrt(nx*nx+ny*ny+nz*nz);nx/=nn;ny/=nn;nz/=nn;
+        var mu0=Math.max(0,nx*sx+nz*sz),mu=Math.max(.001,Z),ls=mu0/(mu0+mu)*2,I=(.65*ls+.35*mu0)*1.25;
+        var e=1-Math.sqrt(r2),edge=Math.min(1,e*N*.5);
+        d[o]=Math.min(255,TX[t]*I+TX[t]*.030);d[o+1]=Math.min(255,TX[t+1]*I+TX[t+1]*.034);d[o+2]=Math.min(255,TX[t+2]*I+TX[t+2]*.042);d[o+3]=255*edge}
+      x.putImageData(im,0,0)})}
   function draw(u){
     var f=phase(new Date()),src="calculated";
     if(u&&typeof u.illum==="number"&&u.phase){var l=Math.max(0,Math.min(1,u.illum/100)),a0=Math.acos(1-2*l)/(2*Math.PI);f=/^waning|last/i.test(u.phase)?1-a0:a0;src="U.S. Naval Observatory"}
-    var R=50,waxing=f<=.5,a=waxing?f:1-f,c=Math.cos(2*Math.PI*a),rx=Math.abs(c)*R,lit=(1-Math.cos(2*Math.PI*f))/2;
-    var d="M0,"+(-R)+" A"+R+","+R+" 0 0 1 0,"+R+" A"+rx.toFixed(2)+","+R+" 0 0 "+(c>=0?0:1)+" 0,"+(-R)+"Z";
-    var crat='<g fill="#0b1020" opacity=".16"><circle cx="-14" cy="-16" r="9"/><circle cx="16" cy="-4" r="6"/><circle cx="-6" cy="20" r="11"/><circle cx="24" cy="24" r="4"/><circle cx="-28" cy="6" r="5"/></g>';
-    document.getElementById("moon").innerHTML='<svg viewBox="-54 -54 108 108"><defs><clipPath id="mc"><circle r="'+R+'"/></clipPath><radialGradient id="mg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#f4f6fb"/><stop offset="1" stop-color="#c3cbdc"/></radialGradient></defs>'
-      +'<circle r="'+R+'" fill="#141a2b"/><circle r="'+R+'" fill="none" stroke="rgba(160,180,230,.18)" stroke-width="1.5"/>'
-      +'<g clip-path="url(#mc)"><g transform="'+(waxing?"":"scale(-1,1)")+'"><path d="'+d+'" fill="url(#mg)"/></g>'+crat+'</g></svg>';
+    var lit=(1-Math.cos(2*Math.PI*f))/2;
+    renderMoon(f);
     document.getElementById("moon").title=(u&&u.phase&&src!=="calculated"?u.phase:name(f))+" \u00b7 "+Math.round((u&&src!=="calculated"?u.illum/100:lit)*100)+"% lit \u00b7 "+src;
   }
   var cache=null;function load(){fetch("moon.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){cache=(j&&j.asof&&Date.now()-Date.parse(j.asof)<72*36e5)?j:null;draw(cache)}).catch(function(){draw(null)})}
@@ -601,7 +654,7 @@ draw(null);load();setInterval(function(){draw(cache)},600000);setInterval(load,3
 </script>
 <a id="sstar" href="news.html#v=science" aria-label="Science news" title="Science news"><b class="tail"></b><i></i></a>
 <style>
-#sstar{position:fixed;z-index:1;left:0;top:0;width:64px;height:64px;margin:-32px 0 0 -32px;display:block;cursor:pointer;pointer-events:auto;outline:none}
+#sstar{position:fixed;z-index:0;left:0;top:0;width:64px;height:64px;margin:-32px 0 0 -32px;display:block;cursor:pointer;pointer-events:auto;outline:none}
 #sstar i{position:absolute;left:0;top:0;width:64px;height:64px;display:block;transition:filter .3s ease}
 #sstar svg{display:block;overflow:visible}
 #sstar .tail{position:absolute;left:32px;top:32px;width:110px;height:1.5px;margin-top:-.5px;transform-origin:0 50%;background:linear-gradient(90deg,rgba(255,255,255,.9),rgba(255,255,255,0));opacity:0;pointer-events:none}

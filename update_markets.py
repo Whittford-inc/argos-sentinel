@@ -54,9 +54,20 @@ S=[
 ("CBETHUSD","Ether (Coinbase)","Crypto","USD","pct"),
 ]
 KEEP=260
-def fred(sid):
+def fred_raw(sid,start,retry=False):
+    """FRED throttles bursts from shared CI addresses: retry with backoff, then try the series download link."""
+    last=None
+    U=[f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={start}"]
+    if retry:U=U*2+[f"https://fred.stlouisfed.org/series/{sid}/downloaddata/{sid}.csv"]
+    for i,u in enumerate(U):
+        try:return get(u,60).decode("utf-8","replace")
+        except Exception as e:
+            last=e
+            if i<len(U)-1:time.sleep([4,10][min(i,1)])
+    raise last
+def fred(sid,retry=False):
     start=(dt.date.today()-dt.timedelta(days=560)).isoformat()
-    raw=get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}&cosd={start}").decode("utf-8","replace")
+    raw=fred_raw(sid,start,retry)
     rows=list(csv.reader(io.StringIO(raw)))
     if not rows or len(rows[0])<2 or rows[0][0].upper()!="OBSERVATION_DATE" and rows[0][0].upper()!="DATE":raise ValueError("unexpected FRED header: "+",".join(rows[0])[:60])
     out=[]
@@ -91,8 +102,21 @@ for sid,name,grp,unit,kind in S:
     except Exception as e:
         ff.append(sid);print(f"  {sid}: skipped ({type(e).__name__}: {str(e)[:80]})",flush=True)
         if sid in cur["series"]:cur["series"][sid]["stale"]=True
-    time.sleep(.25)
+    time.sleep(1.0)
     if fo==0 and len(ff)>=3:break   # network is blocked: stop early instead of waiting on every series
+# second pass for series that failed while others worked (FRED rate limits come and go)
+if fo and ff:
+    time.sleep(15);again=list(ff);ff=[];errs={};t0=time.time()
+    for sid,name,grp,unit,kind in S:
+        if sid not in again:continue
+        if time.time()-t0>420:ff.append(sid);errs[sid]="not retried: time budget";continue
+        try:
+            obs=fred(sid,True);st=stats(obs,kind);st.update({"n":name,"g":grp,"u":unit,"k":kind});cur["series"][sid]=st;fo+=1
+        except Exception as e:
+            ff.append(sid);errs[sid]=(type(e).__name__+": "+str(e))[:90]
+            if sid in cur["series"]:cur["series"][sid]["stale"]=True
+        time.sleep(2)
+    cur["errors"]=errs
 if fo:
     cur["failed"]=ff;save("markets.json",cur);ok+=1
 print(f"FRED: {fo} of {len(S)} series refreshed"+(f"; failed: {', '.join(ff)}" if ff else ""),flush=True)

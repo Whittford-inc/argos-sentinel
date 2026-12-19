@@ -13,19 +13,26 @@
       _st.textContent = "header,.hd,.anav,#anav,.subnav,.tkw{display:none!important}body{padding-top:0!important}";
       (document.head || document.documentElement).appendChild(_st);
       document.documentElement.classList.add("emb");
+      /* inside a hub tab the hub header already names the page: drop the page's own big title (keep its intro line) */
+      var _hs = document.createElement("style");
+      _hs.textContent = "html.emb .pro-hero{padding:0!important;margin:0 0 14px!important;border:0!important;background:none!important;border-radius:0!important}html.emb .pro-hero::before,html.emb .pro-eyebrow,html.emb .pro-hero h1{display:none!important}html.emb main h1.emb-dup{display:none!important}";
+      (document.head || document.documentElement).appendChild(_hs);
+      var _hid = function () { var m = document.querySelector("main"), h = m && m.querySelector("h1"); if (h && !h.closest(".pro-hero")) h.classList.add("emb-dup"); };
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", _hid); else _hid();
       try { var _l = document.createElement("script"); _l.src = "datalab_link.js"; _l.defer = true; (document.head || document.documentElement).appendChild(_l); } catch (e) {}
       return;
     }
     var _cm = /cyber\.html$/.test(location.pathname) && location.hash.match(/v=(lookup|analyze)/);
     if (_cm) { location.replace("investigate.html" + (_cm[1] === "analyze" ? "#t=file" : "")); return; }
     var _pg = (location.pathname.match(/([^\/]+)\.html$/) || [])[1];
-    var _map = { "honeypot": "cyber.html#v=honeypot", "country-news": "news.html#v=country", "regional": "news.html#v=regional", "cities": "news.html#v=regional", "science": "news.html#v=science", "cyber-tags": "news.html#v=cyber", "labeled": "news.html?cat=Labeled", "legal": "news.html?cat=Legal", "status": "system.html#v=status", "coverage": "system.html#v=coverage", "feeds": "system.html#v=feeds", "datasets": "system.html#v=feeds", "report": "system.html#v=about", "about": "system.html#v=about", "brief": "today.html#v=brief", "whatsnew": "today.html#v=brief", "alerts": "today.html#v=alerts", "conflicts": "world.html#v=conflicts", "markets": "world.html#v=markets", "hotsheet": "world.html#v=hotsheet", "country-risk": "world.html#v=hotsheet", "relations": "world.html#v=relations", "vulns": "cyber.html#v=vulns", "ransomware": "cyber.html#v=ransomware", "lookup": "investigate.html", "actors": "cyber.html#v=actors", "shipping": "globe.html", "grid": "globe.html", "cameras": "globe.html", "traffic-cams": "globe.html", "blog": "stories.html#av=2", "dossier": "investigate.html#t=dos", "candidates": "stories.html#av=1", "graph": "datalab.html#t=graph", "export": "actors.html#export", "analyze": "investigate.html#t=file", "research": "stories.html" };
+    var _map = { "honeypot": "cyber.html#v=honeypot", "country-news": "news.html#v=country", "regional": "news.html#v=regional", "cities": "news.html#v=regional", "science": "news.html#v=science", "cyber-tags": "news.html#v=cyber", "labeled": "news.html?cat=Labeled", "legal": "news.html?cat=Legal", "status": "system.html#v=status", "coverage": "system.html#v=status&h=coverage", "feeds": "system.html#v=status&h=sources", "datasets": "system.html#v=status&h=sources", "report": "system.html#v=about", "about": "system.html#v=about", "brief": "today.html#v=brief", "whatsnew": "today.html#v=brief", "alerts": "today.html#v=alerts", "conflicts": "world.html#v=conflicts", "markets": "world.html#v=markets", "hotsheet": "world.html#v=hotsheet", "country-risk": "world.html#v=hotsheet", "relations": "world.html#v=relations", "vulns": "cyber.html#v=vulns", "ransomware": "cyber.html#v=ransomware", "lookup": "investigate.html", "actors": "cyber.html#v=actors", "shipping": "globe.html", "grid": "globe.html", "cameras": "globe.html", "traffic-cams": "globe.html", "blog": "stories.html#av=2", "dossier": "investigate.html#t=dos", "candidates": "stories.html#av=1", "graph": "datalab.html#t=graph", "export": "actors.html#export", "analyze": "investigate.html#t=file", "research": "stories.html" };
     if (_pg && _map[_pg]) {
       var _h = location.hash ? location.hash.slice(1) : "";
       location.replace(_map[_pg] + (_h && _map[_pg].indexOf("#v=") > -1 ? "&h=" + encodeURIComponent(_h) : ""));
       return;
     }
   } catch (e) {}
+  try { if (!window.__argosHero) { var _hz = document.createElement("script"); _hz.src = "argos_hero.js"; (document.head || document.documentElement).appendChild(_hz); } } catch (e) {}
   /* Explore-in-Data-Lab button (selection or Alt+click) */
   try { if (!window.__argosSnd2 && !/pulse\.html$/i.test(location.pathname)) { var _q = document.createElement("script"); _q.src = "argos_sounds.js"; _q.defer = true; (document.head || document.documentElement).appendChild(_q); } } catch (e) {}
   try { var _s = document.createElement("script"); _s.src = "datalab_link.js"; _s.defer = true; (document.head || document.documentElement).appendChild(_s); } catch (e) {}
@@ -42,7 +49,6 @@
       ["", "Headlines"],
       ["news.html", "All news", "One scored feed for every category, including legal and machine-labeled articles", "headlines feed legal regulatory labeled tags tone topic"],
       ["today.html#v=brief", "Daily brief", "One-page executive summary to read or print", "executive summary print"],
-      ["news.html#data", "Download data", "CSV or JSON of any view", "export csv json"],
       ["", "World"],
       ["world.html#v=hotsheet", "Countries", "Hot sheet and risk ranking for any country", "countries conflicts war strikes drones acled hot sheets country risk score forecast relations sentiment tone diplomacy markets stocks economy stress trade exports"],
       ["world.html#v=conflicts", "Conflicts", "Wars, strikes and unrest by country", "war strikes drones acled conflict"],
@@ -61,9 +67,8 @@
     ], kw: "dossier threat topic actor profile rundown context" },
     { label: "Alerts", href: "today.html#v=alerts", badge: 1, icon: "alerts", kw: "surge burst watchlist notify" },
     { label: "System", icon: "system", items: [
-      ["system.html#v=status", "Status", "Last update, failures and self-test", "health run"],
-      ["system.html#v=coverage", "Source coverage", "What was queried, skipped and how fresh", "sources ledger"],
-      ["system.html#v=feeds", "Sources", "Every feed and dataset scored: freshness, status and the requirement it answers", "feeds score collection requirements register quality"],
+      ["system.html#v=status", "Data health", "Last run, self-test, every source scored and what was covered", "health run status sources feeds scorecard coverage ledger freshness datasets"],
+      ["news.html#data", "Download data", "CSV or JSON of any view", "export csv json"],
       ["system.html#v=about", "About and feedback", "What it is, credits, licenses, and how to report a problem", "credits license help"]
     ] }
   ];
@@ -174,10 +179,7 @@
       box.appendChild(m);
       list.appendChild(box);
     });
-    var qs = el("button", "an-qs", '<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>');
-    qs.type = "button";
-    qs.setAttribute("aria-label", "Jump to a page (press / or Ctrl+K)");
-    qs.title = "Jump to a page ( / )";
+    var qs = el("div", "an-sx", '<svg class="an-sxi" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input type="search" placeholder="Search stories, IOCs, actors, CVEs" aria-label="Search Argos (press / or Ctrl+K)" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="an-sxd" aria-autocomplete="list"><kbd>/</kbd><div class="an-sxd" id="an-sxd" role="listbox" hidden></div>');
     root.appendChild(mb);
     root.appendChild(list);
     root.appendChild(qs);
@@ -317,37 +319,93 @@
     });
     return out;
   }
-  function closeQ() { Q.classList.remove("on"); var p = Q.prev; Q.prev = null; if (p && p.focus && document.contains(p)) p.focus(); }
-  function quick() {
-    if (!Q) {
-      Q = el("div", "anav-q");
-      Q.innerHTML = '<div class="bx" role="dialog" aria-modal="true" aria-label="Jump to a page"><input type="text" placeholder="Jump to a page" aria-label="Jump to a page" autocomplete="off" spellcheck="false"><ul role="listbox"></ul><div class="ft">Enter to open, arrows to move, Esc to close</div></div>';
-      document.body.appendChild(Q);
-      var inp = Q.querySelector("input"), ul = Q.querySelector("ul"), all = flat(), cur = 0, shown = [];
-      var draw = function () {
-        var q = inp.value.toLowerCase().split(/\s+/).filter(Boolean);
-        shown = all.filter(function (r) { var hay = (r[1] + " " + r[2] + " " + r[3]).toLowerCase(); return q.every(function (w) { return hay.indexOf(w) > -1; }); }).map(function (r, i) { var l = r[1].toLowerCase(); return [q.length && q.every(function (w) { return l.indexOf(w) === 0; }) ? 0 : q.length && q.every(function (w) { return l.indexOf(w) > -1; }) ? 1 : 2, i, r]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; }).slice(0, 12);
-        var raw = inp.value.trim();
-        if (raw) shown.push(["datalab.html#q=" + encodeURIComponent(raw), "Search all data for \u201c" + raw + "\u201d", "Data Lab", ""]);
-        if (cur >= shown.length) cur = 0;
-        ul.innerHTML = shown.map(function (r, i) { return '<li><a href="' + esc(r[0]) + '" class="' + (i === cur ? "on" : "") + '"><span>' + esc(r[1]) + '</span><small>' + esc(r[2]) + '</small></a></li>'; }).join("") || '<li style="padding:14px 12px;color:var(--label2,#a1a1a6)">No matching page</li>';
-      };
-      inp.addEventListener("input", function () { cur = 0; draw(); });
-      inp.addEventListener("keydown", function (e) {
-        if (e.key === "ArrowDown") { e.preventDefault(); cur = Math.min(cur + 1, shown.length - 1); draw(); }
-        else if (e.key === "ArrowUp") { e.preventDefault(); cur = Math.max(cur - 1, 0); draw(); }
-        else if (e.key === "Enter" && shown[cur]) { e.preventDefault(); location.href = shown[cur][0]; }
-        else if (e.key === "Escape") { e.preventDefault(); closeQ(); }
-      });
-      Q.addEventListener("mousedown", function (e) { if (e.target === Q) closeQ(); });
-      Q.draw = draw;
-    }
-    Q.prev = document.activeElement;
-    Q.querySelector("input").value = "";
-    Q.draw();
-    Q.classList.add("on");
-    Q.querySelector("input").focus();
+  /* site search: an inline box in the header with a dropdown of results (no pop-out).
+     Catalog: site_search.json (stories, blog, story indicators, actors, families, CVEs, countries, reference sets),
+     every menu page, and a live exact lookup in the sharded ARGOS-Data indicator files for IPs, domains, hashes and URLs. */
+  var CAT = null, CATP = null;
+  var KN = { "Research papers (arXiv cs.CR)": "Research paper", "ICS vendor advisories (CSAF)": "ICS advisory", "Indicators (open feeds)": "Indicator (feeds)",
+    "Sanctioned entities (UN and OFAC)": "Sanctioned entity", "Designated groups (OFAC)": "Designated group", "Wanted persons (FBI)": "Wanted (FBI)",
+    "Wanted persons (EU Most Wanted)": "Wanted (EU)", "Map points (C2, outages, hazards)": "Map point", "Justice and law-enforcement news": "Law enforcement" };
+  var ORD = ["Page", "Indicator", "Threat story", "Blog post", "Indicator in a story", "Threat actor", "Malware family", "Exploited CVE", "Ransomware group", "Country", "Story candidate"];
+  function catalog() {
+    if (CAT) return Promise.resolve(CAT);
+    if (!CATP) CATP = fetch("site_search.json").then(function (r) { return r.ok ? r.json() : { rows: [] }; }).catch(function () { return { rows: [] }; })
+      .then(function (j) { CAT = (j.rows || []).map(function (r) { return [KN[r[0]] || r[0], r[1], r[2], r[3], (r[0] + " " + r[1] + " " + r[2] + " " + (r[4] || "")).toLowerCase()]; }); return CAT; });
+    return CATP;
   }
+  function iocType(q) {
+    if (/^[0-9a-f]{32}$|^[0-9a-f]{40}$|^[0-9a-f]{64}$/.test(q)) return "hash";
+    if (/^https?:\/\//.test(q)) return "url";
+    if (/^(\d{1,3}\.){3}\d{1,3}$/.test(q)) return "ip";
+    if (/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(q) && !/\.html?$/.test(q)) return "domain";
+    return "";
+  }
+  function shard(v) { var b = new TextEncoder().encode(v), h = 0x811C9DC5; for (var i = 0; i < b.length; i++) { h ^= b[i]; h = Math.imul(h, 0x01000193) >>> 0; } return ("0" + (h & 255).toString(16)).slice(-2); }
+  var IOCC = {};
+  function iocHit(v) {
+    if (IOCC[v] !== undefined) return Promise.resolve(IOCC[v]);
+    return fetch("data/ioc_tags/" + shard(v) + ".json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+      .then(function (m) { IOCC[v] = m[v] || null; return IOCC[v]; });
+  }
+  function quick() { var i = document.querySelector(".anav .an-sx input"); if (i) { i.focus(); i.select(); } }
+  function initSearch() {
+    var box = document.querySelector(".anav .an-sx"); if (!box || box.dataset.on) return; box.dataset.on = "1";
+    var inp = box.querySelector("input"), dd = box.querySelector(".an-sxd"), pages = flat(), cur = 0, shown = [], seq = 0;
+    function open(o) { dd.hidden = !o; inp.setAttribute("aria-expanded", o ? "true" : "false"); box.classList.toggle("on", o); }
+    function paint() {
+      var html = "", last = "";
+      shown.forEach(function (r, i) {
+        if (r[0] !== last) { html += '<div class="an-sxh" role="presentation">' + esc(r[0]) + "</div>"; last = r[0]; }
+        html += '<a role="option" href="' + esc(r[3]) + '" class="an-sxr' + (i === cur ? " on" : "") + '" data-i="' + i + '"><span>' + esc(r[1]) + "</span>" + (r[2] ? "<small>" + esc(r[2]) + "</small>" : "") + "</a>";
+      });
+      dd.innerHTML = html || '<div class="an-sxe">No matches.</div>';
+      var on = dd.querySelector(".an-sxr.on"); if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest" });
+    }
+    function run() {
+      var raw = inp.value.trim(), q = raw.toLowerCase(), my = ++seq;
+      if (!q) { open(false); return; }
+      var w = q.split(/\s+/).filter(Boolean), t = iocType(q);
+      var pg = pages.filter(function (r) { var h = (r[1] + " " + r[2] + " " + r[3]).toLowerCase(); return w.every(function (x) { return h.indexOf(x) > -1; }); })
+        .slice(0, 4).map(function (r) { return ["Page", r[1], r[2], r[0]]; });
+      catalog().then(function (C) {
+        if (my !== seq) return;
+        var hits = [], per = {};
+        for (var i = 0; i < C.length && hits.length < 4000; i++) { var r = C[i]; if (w.every(function (x) { return r[4].indexOf(x) > -1; })) hits.push(r); }
+        hits.sort(function (a, b) {
+          var sa = a[1].toLowerCase(), sb = b[1].toLowerCase();
+          var ra = sa === q ? 0 : sa.indexOf(q) === 0 ? 1 : sa.indexOf(q) > -1 ? 2 : 3, rb = sb === q ? 0 : sb.indexOf(q) === 0 ? 1 : sb.indexOf(q) > -1 ? 2 : 3;
+          var ka = ORD.indexOf(a[0]), kb = ORD.indexOf(b[0]); if (ka < 0) ka = 99; if (kb < 0) kb = 99;
+          return ra - rb || ka - kb;
+        });
+        var keep = [];
+        hits.forEach(function (r) { per[r[0]] = (per[r[0]] || 0) + 1; if (per[r[0]] <= 5) keep.push([r[0], r[1], r[2], r[3]]); });
+        keep.sort(function (a, b) { var ka = ORD.indexOf(a[0]), kb = ORD.indexOf(b[0]); return (ka < 0 ? 99 : ka) - (kb < 0 ? 99 : kb); });
+        var groups = []; keep.forEach(function (r) { if (groups.indexOf(r[0]) < 0) groups.push(r[0]); });
+        keep = keep.filter(function (r) { return groups.indexOf(r[0]) < 9; });
+        var more = [["More", "Investigate \u201c" + raw + "\u201d", "Indicator lookup and full dossier", "investigate.html?q=" + encodeURIComponent(raw)],
+                    ["More", "Search all data for \u201c" + raw + "\u201d", "Data Lab: news, graph and every dataset", "datalab.html#q=" + encodeURIComponent(raw)]];
+        shown = pg.concat(keep, more); if (cur >= shown.length) cur = 0; paint(); open(true);
+        if (t && t !== "url") iocHit(q).then(function (h) {
+          if (my !== seq) return;
+          var row = h ? ["Indicator", raw, ("Tagged in ARGOS-Data · " + [h.a, h.f].filter(Boolean).join(" · ")).replace(/ · $/, ""), "investigate.html?q=" + encodeURIComponent(raw)]
+                      : ["Indicator", raw, "Not in the tagged indicators · check every feed", "investigate.html?q=" + encodeURIComponent(raw)];
+          shown = shown.filter(function (r) { return r[0] !== "Indicator"; }); shown.splice(pg.length, 0, row); paint();
+        });
+      });
+    }
+    var tm; inp.addEventListener("input", function () { cur = 0; clearTimeout(tm); tm = setTimeout(run, 90); });
+    inp.addEventListener("focus", function () { catalog(); if (inp.value.trim()) run(); });
+    inp.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown") { e.preventDefault(); if (dd.hidden) run(); cur = Math.min(cur + 1, shown.length - 1); paint(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); cur = Math.max(cur - 1, 0); paint(); }
+      else if (e.key === "Enter") { e.preventDefault(); var r = shown[cur]; if (r) location.href = r[3]; else if (inp.value.trim()) location.href = "investigate.html?q=" + encodeURIComponent(inp.value.trim()); }
+      else if (e.key === "Escape") { e.preventDefault(); open(false); inp.blur(); }
+    });
+    dd.addEventListener("mousemove", function (e) { var a = e.target.closest && e.target.closest(".an-sxr"); if (a && +a.dataset.i !== cur) { cur = +a.dataset.i; [].forEach.call(dd.querySelectorAll(".an-sxr"), function (x) { x.classList.toggle("on", +x.dataset.i === cur); }); } });
+    dd.addEventListener("mousedown", function (e) { e.preventDefault(); });
+    document.addEventListener("mousedown", function (e) { if (!box.contains(e.target)) open(false); });
+  }
+  setTimeout(function tryInit() { if (document.querySelector(".anav .an-sx")) initSearch(); else setTimeout(tryInit, 300); }, 0);
 
   window.argosQuick = function () { quick(); };
 
@@ -596,3 +654,16 @@ function name(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
 var n=0,t=setInterval(function(){name();if(++n>8)clearInterval(t)},1500);
 }catch(_){}})();
+
+/* an-search: inline header search with a dropdown */
+(function(){var s=document.createElement("style");s.id="an-search";s.textContent=
+"html .anav .an-sx{position:relative;display:flex;align-items:center;gap:6px;margin-left:auto;width:260px;max-width:40vw;height:36px;padding:0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:rgba(235,240,255,.7);transition:width .2s,border-color .2s}"+
+"html .anav .an-sx.on,html .anav .an-sx:focus-within{width:380px;border-color:rgba(255,255,255,.4);color:#fff}"+
+"html .anav .an-sx input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#fff;font:14px var(--a-sans,system-ui,sans-serif)}html .anav .an-sx input::placeholder{color:rgba(235,240,255,.5)}html .anav .an-sx input::-webkit-search-cancel-button{filter:invert(1)}"+
+"html .anav .an-sx kbd{font:600 11px var(--a-mono,monospace);padding:1px 6px;border-radius:5px;border:1px solid rgba(255,255,255,.2);color:rgba(235,240,255,.6)}html .anav .an-sx:focus-within kbd{display:none}"+
+"html .anav .an-sxd{position:absolute;top:calc(100% + 8px);right:0;width:min(560px,92vw);max-height:min(70vh,640px);overflow:auto;padding:6px;border-radius:14px;background:#161618;border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 60px rgba(0,0,0,.6);z-index:80;text-align:left}"+
+"html .anav .an-sxh{padding:10px 10px 4px;font:700 11px var(--a-sans,system-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--a-iris,#7AA7E0)}"+
+"html .anav .an-sxr{display:block;padding:8px 10px;border-radius:9px;color:#f2f4f8;text-decoration:none;font:500 14px/1.3 var(--a-sans,system-ui)}html .anav .an-sxr small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:rgba(235,240,255,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"+
+"html .anav .an-sxr span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html .anav .an-sxr.on{background:rgba(255,255,255,.09)}html .anav .an-sxe{padding:14px;color:rgba(235,240,255,.6);font-size:14px}"+
+"@media (max-width:980px){html .anav .an-sx,html .anav .an-sx.on,html .anav .an-sx:focus-within{width:auto;flex:1;max-width:none;margin-left:8px}html .anav .an-sx kbd{display:none}html .anav .an-sxd{position:fixed;left:8px;right:8px;width:auto;top:calc(var(--an-h,64px) + 6px)}}";
+document.head.appendChild(s)})();

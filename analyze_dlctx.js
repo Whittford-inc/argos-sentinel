@@ -41,11 +41,11 @@
     h += '<div class="an-s">What Data Lab shows right now for the actors or families named by tagged indicators. A recent rise does not make this sample part of it.</div>';
     h += ctx.matches.map(function (m) {
       var chg = m.ratio == null ? "" : (m.ratio >= 1 ? "×" + (m.ratio >= 10 ? Math.round(m.ratio) : m.ratio.toFixed(1)) : "×" + m.ratio.toFixed(2)) + " versus its prior pace";
-      return '<div class="an-f"><div><b>' + esc(m.name) + '</b> <span class="an-m">· ' + esc(m.kind) + " · updated " + esc(m.age) + (m.stale ? " (stale)" : "") + "</span></div>" +
+      return '<div class="an-f"><div><b>' + esc(m.name) + '</b> <span class="an-mut">· ' + esc(m.kind) + " · updated " + esc(m.age) + (m.stale ? " (stale)" : "") + "</span></div>" +
         (m.sowhat ? '<div class="an-s">' + esc(m.sowhat) + "</div>" : '<div class="an-s">' + (chg ? esc(chg) + ", " : "") + (m.flagged ? "flagged" : "no unusual change flagged") + " in the last check.</div>") +
         '<div class="an-row"><a class="an-btn g" href="datalab.html#s=' + encodeURIComponent(m.id) + '">Plot in Data Lab</a><a class="an-btn g" href="' + esc(dlq(m.name)) + '">Search Data Lab</a></div></div>';
     }).join("");
-    if (ctx.unmatched.length) h += '<div class="an-m">No Data Lab series for: ' + ctx.unmatched.slice(0, 6).map(esc).join(", ") + ".</div>";
+    if (ctx.unmatched.length) h += '<div class="an-mut">No Data Lab series for: ' + ctx.unmatched.slice(0, 6).map(esc).join(", ") + ".</div>";
     return h + "</div>";
   }
   return { norm: norm, contextFor: contextFor, html: html, ageDays: ageDays };

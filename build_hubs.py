@@ -5,8 +5,8 @@ Safe to run repeatedly. Run from the site folder."""
 import re, os, json
 
 HUBS = {
- "system": ("System and data health", "Run status, every source scored and checked for freshness, coverage, credits and how to report a problem.",
-   [("status","Status","status.html"),("feeds","Sources","feeds.html"),("coverage","Coverage","coverage.html"),("about","About","about.html")]),
+ "system": ("System and data health", "Data health (run status, every source scored, coverage), plus credits and how to report a problem.",
+   [("status","Data health","status.html"),("about","About","about.html")]),
  "today": ("Today", "What changed: the daily brief, changes since your last visit, and alerts.",
    [("brief","Daily brief","brief.html"),("alerts","Alerts","alerts.html")]),
  "world": ("World", "Country and region views: hot sheets, conflicts, risk index, relations and markets.",

@@ -10582,7 +10582,7 @@
    "severity": "Medium",
    "topic": "Data breach",
    "started": "2026-11-27",
-   "updated": "2026-12-17",
+   "updated": "2026-12-19",
    "takeaways": [
     "OMEGA's customer notice, dated 14 December and signed by its brand president and a senior vice-president and CFO, says unauthorised third parties exploited a vulnerability in a module connecting its online store to payment providers between 27 and 29 November 2026, and that the vulnerability came from a third-party software component. [6]",
     "The data involved is first and last names, email addresses, phone numbers and purchase amounts for online orders placed from 2017 to 2021; OMEGA says no card details, bank details or passwords were compromised. [6][1][2][3]",
@@ -10666,6 +10666,25 @@
       6,
       7
      ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "SC Media brief",
+     "x": "SC Media repeats the BleepingComputer report and adds no new fact. [9][8]",
+     "s": [
+      9,
+      8
+     ]
+    },
+    {
+     "d": "2026-12-19",
+     "t": "Argos deepens the story",
+     "x": "Opened BleepingComputer's original report, the SC Media brief and a Massachusetts document from the same sender dated 2023; no count, component or actor was found. [8][9][10]",
+     "s": [
+      8,
+      9,
+      10
+     ]
     }
    ],
    "sections": [
@@ -10737,6 +10756,17 @@
      ]
     },
     {
+     "h": "Original report, customer advice and an older filing (added 19 December)",
+     "p": [
+      "BleepingComputer published the original report on 16 December, which the other outlets repeat. [8] It says OMEGA had not disclosed how many customers are affected, when the breach occurred or whether countries beyond the US are involved, and that Swatch Group had not replied to a request for comment by publication. [8] It also says no threat group had claimed responsibility. [8]",
+      "On timing the two accounts do not match: BleepingComputer says no date was disclosed, while the notice and the California report page give 27 to 29 November and 27 November. [8][6][7] Argos has not established why. Treat the dates as OMEGA's own account and the report's line as a gap in what that outlet saw.",
+      "As BleepingComputer relays the notice, the main risk OMEGA names is use of the exposed details for phishing. It advises customers to be careful with unsolicited emails, avoid suspicious links, never give personal or payment information to unverified senders, watch their MyOmega accounts for suspicious activity, and change the MyOmega password and any other password that matches it. [8]",
+      "Argos view: advising a password change while saying passwords were not compromised reads as a precaution against credential-stuffing aimed at MyOmega accounts, because email addresses are exposed. No source says that, so treat it as inference. [8][6]",
+      "SC Media's 17 December brief credits BleepingComputer and repeats the module, the data categories, the 2017 to 2021 order range, the shutdown and patch, the lack of a claim and the unknown count and geography. [9] It is a repeat, not a second source for the facts. [9][8]",
+      "A Massachusetts document, assigned data breach number 29641, is a letter from The Swatch Group (U.S.) Inc. dated 19 May 2023 saying the company became aware of a security incident affecting certain customers. [10] The page as read gives no incident dates, data types or count, so Argos does not know what it concerns and does not treat it as a prior incident of this kind. [10] It is not the December 2026 notice. A Massachusetts listing for the 2026 incident was not found."
+     ]
+    },
+    {
      "h": "What is not known",
      "p": [
       "The vendor and component; the vulnerability type and whether it has a CVE; how many customers are affected and where; whether the data was copied out; whether the same component is in use at other retailers; who the attacker is; and why customers received the letter about two weeks after the intrusion window closed. [6][7]",
@@ -10785,9 +10815,10 @@
    "assets": "Online stores, checkout and payment-provider modules, archived order and customer-contact data, customer email channels.",
    "gaps": [
     "The notice letter was opened, but only pages 1 to 4 of its 8 pages were returned; the remaining pages, which appear to hold state-specific sections, were not read. [6]",
-    "No OMEGA or Swatch Group web notice, Swiss regulator (FDPIC or NCSC) notice, other state attorney-general listing or vendor advisory could be found or opened, so none is cited.",
     "Component, vulnerability, affected count, regions and actor are not public. [6][7][1][4]",
-    "No indicators or detection content are given in the primary or other sources opened, so none are listed. [6][5]"
+    "No indicators or detection content are given in the primary or other sources opened, so none are listed. [6][5]",
+    "No OMEGA or Swatch Group web notice, Swiss regulator (FDPIC or NCSC) notice, vendor advisory or 2026 state listing other than California could be found or opened; the Massachusetts document found is dated 2023. [10]",
+    "Checked 19 Dec: BleepingComputer and SC Media add no count, component, geography or actor; BleepingComputer says no breach date was disclosed while the notice gives 27 to 29 November. [8][9][6]"
    ],
    "sources": [
     {
@@ -10845,6 +10876,30 @@
      "date": "15 Dec 2026",
      "url": "https://oag.ca.gov/ecrime/databreach/reports/sb24-634380",
      "type": "Regulator filing (primary)"
+    },
+    {
+     "n": 8,
+     "title": "Luxury watchmaker OMEGA discloses data breach impacting customers",
+     "pub": "BleepingComputer",
+     "date": "16 Dec 2026",
+     "url": "https://bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers",
+     "type": "News (original report that several outlets repeat)"
+    },
+    {
+     "n": 9,
+     "title": "Omega discloses data breach involving third-party component",
+     "pub": "SC Media",
+     "date": "17 Dec 2026",
+     "url": "https://www.scworld.com/brief/omega-discloses-data-breach-involving-third-party-component",
+     "type": "News (credits BleepingComputer; not independent)"
+    },
+    {
+     "n": 10,
+     "title": "Assigned data breach number 29641: The Swatch Group (U.S.) Inc. letter dated 19 May 2023",
+     "pub": "Commonwealth of Massachusetts (mass.gov)",
+     "date": "19 May 2023",
+     "url": "https://www.mass.gov/doc/assigned-data-breach-number-29641-the-swatch-group-us-inc/download",
+     "type": "Regulator-hosted notice (earlier, unrelated date)"
     }
    ],
    "related": {
@@ -38811,7 +38866,7 @@
    "severity": "High",
    "topic": "Financial services",
    "started": "2026-12-03",
-   "updated": "2026-12-16",
+   "updated": "2026-12-19",
    "takeaways": [
     "Ryanair says an unauthorized party accessed a database at its payment service provider, APEXX, on or around 3 December, affecting about 500,000 passengers. [1][3]",
     "The exposed data is names, contact details and booking references; Ryanair says no payment information was taken. [1][2]",
@@ -38849,6 +38904,14 @@
      ]
     },
     {
+     "d": "2026-12-10",
+     "t": "Separate Wizz Air intrusion detected",
+     "x": "Wizz Air says it detected an intrusion on 10 December; SecurityWeek describes it as apparently separate from the APEXX incident. [8]",
+     "s": [
+      8
+     ]
+    },
+    {
      "d": "2026-12-11",
      "t": "Disclosure",
      "x": "Ryanair confirmed the breach, the number affected and the suspension of APEXX processing. [1][3]",
@@ -38878,6 +38941,37 @@
      "s": [
       6,
       7
+     ]
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Jet2 and Virgin Atlantic follow Ryanair",
+     "x": "One tracker dates the Jet2 disclosure 12 December, a day later than the 11 December date given earlier in this timeline; Virgin Atlantic's figure is carried by several outlets. [12][8][13]",
+     "s": [
+      12,
+      8,
+      13
+     ]
+    },
+    {
+     "d": "2026-12-14",
+     "t": "SecurityWeek round-up",
+     "x": "SecurityWeek reports more than 575,000 customers across three airlines and no actor claim. [8]",
+     "s": [
+      8
+     ]
+    },
+    {
+     "d": "2026-12-19",
+     "t": "Argos deepens the story",
+     "x": "Added APEXX's own business description, the Virgin Atlantic figure from four outlets, the separate Wizz Air and LOT incidents, source conflicts and ICO timing guidance as summarised by a trade outlet. [8][9][10][11][12][13]",
+     "s": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
      ]
     }
    ],
@@ -38941,7 +39035,7 @@
     {
      "h": "What is not known and conflicting accounts",
      "p": [
-      "Unknown: the entry route, whether data left APEXX's systems, the full list of affected merchants and whether anyone has used the data to alter a booking. [3] The accounts on payment data are not contradictory but differ by merchant: Ryanair says none of its payment information was affected, while Jet2 is reported to have had 23 customers' payment details accessed. [1][4] The Jet2 figures are second-hand from a newspaper report and Argos has not opened a Jet2 statement."
+      "Unknown: the entry route, whether data left APEXX's systems, the full list of affected merchants and whether anyone has used the data to alter a booking. [3] The accounts on payment data are not contradictory but differ by merchant: Ryanair says none of its payment information was affected, while Jet2 is reported to have had 23 customers' payment details accessed. [1][4] The Jet2 figures are carried as Jet2's own statement by ITV and, via the BBC, by SecurityWeek; Argos has not opened a Jet2 notice itself. [6][8][9]"
      ]
     },
     {
@@ -38964,6 +39058,32 @@
      "p": [
       "Argos suggests five questions for merchants and acquirers connected to APEXX or a comparable provider: what was the earliest evidence of unauthorised access; which data stores and which merchant tenants were reachable; were API keys, webhook secrets or dashboard sessions exposed and have they been rotated; could any payout, refund or routing configuration have been changed; and what logs can the provider supply for the merchant's own investigation. None of these has a public answer in the sources opened for this story. [6][7]",
       "Until those answers exist, proportionate controls are reconciliation of refunds and payouts from late November onward, rotation of provider API credentials held by the merchant and heightened review of changes to settlement bank details. These are Argos recommendations and are not drawn from an APEXX advisory."
+     ]
+    },
+    {
+     "h": "What APEXX does and who else was named (added 19 December)",
+     "p": [
+      "SecurityWeek describes APEXX as a London-based payment firm whose website pitches an orchestration platform to enterprise merchants, with an API that reaches more than 80 acquirers, and lists travel and airlines among its target sectors. [8] Neowin calls it a unified middleman that processes, routes and reports on transactions, used mainly by enterprise businesses in retail, mobility, travel and digital marketplaces. [9]",
+      "Advance says APEXX's website names Ryanair, Jet2, Virgin Atlantic and the now-defunct Norse Atlantic Airways as customers; being a customer does not show that a company's data was exposed. [10] It adds that Sky News listed LOT Polish Airlines and Wizz Air as APEXX users affected by the attack. [10]",
+      "That Sky line conflicts with other accounts. SecurityWeek says Wizz Air detected an intrusion on 10 December that looks separate from the APEXX incident, and that LOT's parent group said a cyberattack on a third-party claims-handling provider, using credentials obtained from that provider, led to a download of some LOT data and that it is unrelated to the other airline breaches. [8] Argos treats Wizz Air and LOT as separate incidents unless a company links them.",
+      "Accounts of the Wizz Air data also differ: SecurityWeek says email addresses and password hashes were compromised and payment cards were not; BusinessCloud says email addresses were exposed but no passwords or payment details; Advance, citing Sky, says only email addresses. [8][11][10] That is a separate incident and Argos has not opened a Wizz Air notice."
+     ]
+    },
+    {
+     "h": "Virgin Atlantic, and counts that differ between accounts (added 19 December)",
+     "p": [
+      "The Virgin Atlantic figure is no longer single-source: SecurityWeek, Neowin, Advance (citing Sky News) and Dealroom say about 100 customers were affected, with no payment information compromised. [8][9][10][13] SecurityWeek and Dealroom add that Virgin Atlantic says APEXX handles under 1% of its transactions, which it gave as the reason its exposure was smaller. [8][13]",
+      "SecurityWeek puts the total at more than 575,000 customers across Ryanair, Jet2 and Virgin Atlantic. [8] The sum of the three reported figures, about 500,000, 75,000 and 100, is about 575,100, which is consistent with that statement. [8] The total counts affected people per airline and does not add payment-card cases, which are reported only for Jet2. [8]",
+      "On Jet2, the sources differ about who confirmed the 75,000. SecurityWeek attributes the figure to the BBC and has Jet2 calling the data limited personal data, with payment details involved for fewer than two dozen customers. [8] ITV carries Jet2's own statement of 75,000 customers and 23 with payment details accessed, and Neowin, citing Sky News, gives the same figures. [6][9] One tracker says the 75,000 comes only from secondary reports and that Jet2 has not confirmed it. [12] Argos weights the accounts that carry Jet2's own wording over the tracker, but has not opened a Jet2 notice.",
+      "On dates, one tracker says Ryanair confirmed on Friday 11 December, about eight days after access, and that Jet2 followed on 12 December, while this story's earlier timeline cites a wire report of Jet2 on 11 December. [12][4] BusinessCloud does not give the date of the breach itself and does not say who stated that APEXX is not currently processing Ryanair payments. [11]"
+     ]
+    },
+    {
+     "h": "Unknowns restated, and what ICO guidance implies (added 19 December)",
+     "p": [
+      "Neowin lists what is unknown: no cybercrime group has claimed the attack, how the attackers got in, how long they stayed before discovery, and whether data was only accessed or taken in bulk. [9] SecurityWeek likewise reports no actor claim and mentions no regulator action. [8]",
+      "Advance summarises UK ICO guidance: a processor must alert the controller without undue delay once aware of a breach, the controller generally has up to 72 hours from becoming aware of a notifiable breach to report it to the ICO and can report in phases while investigating, and the contract should set out how a supplier reports breaches. [10] Argos could not open the ICO page itself, so this rests on that summary.",
+      "Argos view: the roughly eight days between the reported access around 3 December and Ryanair's 11 December confirmation does not by itself show a late notification, because the 72-hour clock runs from when a controller becomes aware, and no source says when Ryanair or Jet2 learned of the incident. [1][12][10]"
      ]
     },
     {
@@ -39040,7 +39160,9 @@
    "assets": "Customer names, contact details and booking references held by a payment service provider; payment integrations and keys.",
    "gaps": [
     "APEXX has published no root cause, access dates or indicators in the opened reporting. [6]",
-    "Virgin Atlantic figure (about 100 people) is single-source in this story. [6]"
+    "Virgin Atlantic's figure of about 100 people is now carried by several outlets, but no Virgin Atlantic or Jet2 notice was opened. [8][13][6]",
+    "The ICO guidance page could not be opened; the 72-hour rule is cited from a trade-press summary only. [10]",
+    "Sky News's listing of Wizz Air and LOT as APEXX users affected is contradicted by SecurityWeek, which describes both as separate incidents. [10][8]"
    ],
    "related": {
     "q": "APEXX"
@@ -39101,6 +39223,54 @@
      "date": "14 Dec 2026",
      "url": "https://qz.com/ryanair-jet2-apexx-payment-breach-customers-121426",
      "type": "News"
+    },
+    {
+     "n": 8,
+     "title": "Five European Airlines Disclose Customer Data Breaches",
+     "pub": "SecurityWeek",
+     "date": "14 Dec 2026",
+     "url": "https://www.securityweek.com/five-european-airlines-disclose-customer-data-breaches/",
+     "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "Payment provider APEXX data breach impacts sensitive RyanAir, Jet2 customer data",
+     "pub": "Neowin",
+     "date": "13 Dec 2026",
+     "url": "https://www.neowin.net/news/payment-provider-apexx-data-breach-impacts-sensitive-ryanair-jet2-customer-data/",
+     "type": "News"
+    },
+    {
+     "n": 10,
+     "title": "Airline data breach exposes aviation's third-party cyber risks",
+     "pub": "Advance (adsadvance.co.uk)",
+     "date": "Dec 2026",
+     "url": "https://www.adsadvance.co.uk/airline-data-breach-aviation-third-party-cyber-risks/",
+     "type": "Trade news (cites Sky News and ICO guidance)"
+    },
+    {
+     "n": 11,
+     "title": "575,000 Ryanair and Jet2 customers affected by cyber incident",
+     "pub": "BusinessCloud",
+     "date": "13 Dec 2026",
+     "url": "https://businesscloud.co.uk/news/575000-ryanair-jet2-customers-affected-by-cyber-incident/",
+     "type": "News"
+    },
+    {
+     "n": 12,
+     "title": "Ryanair, Jet2 APEXX payment provider breach: 500,000 passengers",
+     "pub": "Breached.company",
+     "date": "Dec 2026",
+     "url": "https://breached.company/ryanair-jet2-apexx-payment-provider-breach-500000-passengers/",
+     "type": "Tracker (aggregator)"
+    },
+    {
+     "n": 13,
+     "title": "Apexx breach exposes data of 500K Ryanair customers, plus Jet2 and Virgin",
+     "pub": "Dealroom",
+     "date": "14 Dec 2026",
+     "url": "https://dealroom.co/news/181452-apexx-breach-exposes-data-of-500k-ryanair-customers-plus-jet2-and-virgin/",
+     "type": "News aggregator"
     }
    ]
   },
@@ -59001,7 +59171,7 @@
    "severity": "High",
    "topic": "Industrial control systems",
    "started": "2026-11-15",
-   "updated": "2026-12-15",
+   "updated": "2026-12-19",
    "takeaways": [
     "AGCO told the SEC it detected unauthorised access on 15 November to business and manufacturing systems at PTx, its precision agriculture technology business. [1]",
     "Some PTx facility operations were still unavailable at the time of the filing and order fulfilment was affected. [1][3]",
@@ -59081,6 +59251,15 @@
      "x": "Argos rechecked the open gaps in this story against newly opened sources. [9]",
      "s": [
       9
+     ]
+    },
+    {
+     "d": "2026-12-19",
+     "t": "Argos deepens the story",
+     "x": "Added the financial backdrop from the Atlanta Journal-Constitution and a recheck against SC Media; no new facts on method, actor, data theft or restoration were found. [10][11]",
+     "s": [
+      10,
+      11
      ]
     }
    ],
@@ -59182,6 +59361,25 @@
      ]
     },
     {
+     "h": "Company and financial backdrop (added 19 December)",
+     "p": [
+      "The Atlanta Journal-Constitution, reading the same filing, reports AGCO's third-quarter net sales of $2.3 billion, down 8.6% from a year earlier, and third-quarter net income of $50 million against more than $300 million a year earlier. [10]",
+      "It quotes AGCO as saying that operations at certain PTx facilities are temporarily unavailable, that the full scope, nature and impacts of the incident are not yet known, and that the incident does not change the company's long-term technology strategy. [10]",
+      "It describes PTx as made up of Precision Planting, which covers planting, spraying and harvest retrofit technology, and PTx Trimble, which covers steering, water management and autonomy. [10]",
+      "It reports that AGCO has been based in metro Atlanta since 1990, signed a 15-year lease last year to keep its Duluth headquarters, where about 500 people work, and that its 2025 annual report lists more than 20,000 employees worldwide. [10] BleepingComputer gives about 22,000 employees in 30 countries; the two figures differ and Argos has not seen a reconciliation. [2][10]",
+      "A company spokesperson had nothing further to share when the AJC reported on 8 December. [10]",
+      "Argos view: with third-quarter earnings already well below the prior year, lenders and equity analysts will read the fourth-quarter warning against a lower base. The filing gives no revenue or profit figure, so the size of the hit cannot be estimated from the sources opened. [1][10]"
+     ]
+    },
+    {
+     "h": "Filling the gaps: checked 19 December",
+     "p": [
+      "SC Media's 9 December brief credits BleepingComputer. It repeats that the preliminary investigation has not identified theft of employee, dealer or customer personal data, that certain facilities remain unavailable, that AGCO is working with outside advisers and law enforcement, and that no ransomware group had claimed the attack. [11] It adds no independent detail on method or actor. [11]",
+      "SC Media also notes that AGCO's 2022 ransomware attack was attributed to Black Basta; that matches the group's claim reported at the time and is a press-reported claim, not an AGCO attribution. [11][7]",
+      "Argos searched again on 19 December and found no new company statement, no extortion-group claim and no report that PTx facilities had resumed. That describes what Argos could find and is not proof that none exists."
+     ]
+    },
+    {
      "h": "Argos assessment and outlook",
      "p": [
       "Argos assesses with high confidence that production and fulfilment were materially disrupted, on the company's own filing. [1]",
@@ -59232,7 +59430,8 @@
    "assets": "PTx precision agriculture facilities, business and manufacturing systems; dealer and customer order pipeline.",
    "gaps": [
     "Checked 15 Dec, still not public: method, actor, indicators or a recovery date. [9]",
-    "The filing does not explain the gap between detection on 15 November and the 6 December event date. [1]"
+    "The filing does not explain the gap between detection on 15 November and the 6 December event date. [1]",
+    "Checked 19 Dec: still no public method, actor, indicators, restored-operations date or data-theft finding; the AJC and SC Media add no technical detail. [10][11]"
    ],
    "sources": [
     {
@@ -59306,6 +59505,22 @@
      "date": "8 Dec 2026",
      "url": "https://bleepingcomputer.com/news/security/agco-cyberattack-disrupts-manufacturing-delays-customer-orders",
      "type": "News"
+    },
+    {
+     "n": 10,
+     "title": "Georgia-based maker of AI-powered tractors reports a cyberattack",
+     "pub": "The Atlanta Journal-Constitution",
+     "date": "8 Dec 2026",
+     "url": "https://www.ajc.com/business/2026/12/agco-reports-cybersecurity-incident/",
+     "type": "News"
+    },
+    {
+     "n": 11,
+     "title": "AGCO reports cybersecurity incident impacting PTx operations",
+     "pub": "SC Media",
+     "date": "9 Dec 2026",
+     "url": "https://www.scworld.com/brief/agco-reports-cybersecurity-incident-impacting-ptx-operations",
+     "type": "News (credits BleepingComputer; not independent)"
     }
    ],
    "related": {

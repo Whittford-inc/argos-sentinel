@@ -1,0 +1,45 @@
+/* Page header: the Data Lab hero (eyebrow, big title, arc) on every page except Pulse and Map.
+   Pages keep their own <h1> and intro line; this wraps them. Tab rows get the same underline style. */
+(function () {
+  if (window.__argosHero) return; window.__argosHero = 1;
+  var page = (location.pathname.match(/([^\/]+)\.html$/) || [, "index"])[1];
+  if (/^(pulse|globe|index)$/.test(page) || self !== top || /[?&]embed=1/.test(location.search)) return;
+  var css = document.createElement("style"); css.id = "argos-hero";
+  css.textContent =
+    "#vtabs,.av-bar,.an-tabs,.dh-jump{display:flex!important;flex-wrap:wrap;gap:4px 28px!important;margin:6px 0 18px!important;padding:0!important;border-bottom:1px solid var(--a-line,rgba(255,255,255,.11));background:none!important}" +
+    "#vtabs button,.av-bar .av-t,.an-tabs button,.dh-jump a{background:none!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;padding:12px 2px!important;min-height:46px;font:600 13px var(--a-sans,system-ui)!important;letter-spacing:.09em;text-transform:uppercase;color:var(--a-ink-2,#BABAC0)!important;cursor:pointer;box-shadow:none!important;text-decoration:none}" +
+    "#vtabs button:hover,.av-bar .av-t:hover,.an-tabs button:hover,.dh-jump a:hover{color:#fff!important}" +
+    "#vtabs button[aria-pressed=true],.av-bar .av-t.on,.an-tabs button[aria-selected=true]{color:#fff!important;border-bottom-color:var(--a-iris,#7AA7E0)!important}" +
+    ".dh-jump{position:static!important}";
+  document.head.appendChild(css);
+  function eyebrow() {
+    var links = document.querySelectorAll(".anav .an-i[data-href]");
+    for (var i = 0; i < links.length; i++) {
+      var h = links[i].getAttribute("data-href").split(/[?#]/)[0];
+      if (h === page + ".html") {
+        var p = links[i].previousElementSibling;
+        while (p && !p.classList.contains("an-sh")) p = p.previousElementSibling;
+        if (p) return p.textContent;
+        var g = links[i].closest(".an-g"), b = g && g.querySelector(".an-t");
+        if (b) return b.textContent.trim();
+      }
+    }
+    var top = document.querySelector('.anav a.an-t[aria-current], .anav .an-g.an-cur > .an-t');
+    return top ? top.textContent.trim() : "Argos Sentinel";
+  }
+  function build() {
+    if (document.querySelector(".pro-hero")) return true;
+    var main = document.querySelector("main"); if (!main) return false;
+    var h1 = main.querySelector("h1"); if (!h1 || !h1.textContent.trim()) return false;
+    var hero = document.createElement("div"); hero.className = "pro-hero";
+    var inn = document.createElement("div"); inn.className = "pro-in"; hero.appendChild(inn);
+    var eb = document.createElement("p"); eb.className = "pro-eyebrow"; eb.textContent = eyebrow(); inn.appendChild(eb);
+    h1.parentNode.insertBefore(hero, h1);
+    h1.removeAttribute("style"); inn.appendChild(h1);
+    var nx = hero.nextElementSibling;
+    if (nx && nx.tagName === "P" && nx.textContent.trim().length < 420 && !nx.querySelector("input,button,select")) inn.appendChild(nx);
+    return true;
+  }
+  function go() { if (!build()) { var n = 0, t = setInterval(function () { if (build() || ++n > 20) clearInterval(t); }, 150); } }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
