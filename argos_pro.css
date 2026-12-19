@@ -2,15 +2,16 @@
    components, so a page adopts it by adding one <link>. Remove the link to go back to the dark look.
    Accent: one violet. Colour on data uses the darker signal values so text passes contrast on white. */
 :root{color-scheme:light;
---a-ground:#F4F5F8;--a-surface:#FFFFFF;--a-raised:#EEF0F4;--a-sunken:#E6E9EF;
+--a-ground:#D9DDE3;--a-surface:#FFFFFF;--a-raised:#E9ECF0;--a-sunken:#CBD0D8;
 --a-line:rgba(16,24,40,.12);--a-line-strong:rgba(16,24,40,.26);--a-wash:rgba(16,24,40,.045);--a-wash-strong:rgba(16,24,40,.09);
---a-ink:#101828;--a-ink-2:#424C5C;--a-ink-3:#5B6677;--a-ink-inverse:#FFFFFF;
+--a-ink:#101828;--a-ink-2:#424C5C;--a-ink-3:#4F5A6B;--a-ink-inverse:#FFFFFF;
 --a-iris:#5B2EE5;--a-action:#5B2EE5;--a-action-ink:#FFFFFF;--a-link:#4A24C9;
 --a-red:#C9231B;--a-orange:#B85600;--a-yellow:#946200;--a-green:#0B7A4B;--a-purple:#7B3FD0;--a-blue:#1B58C4;--a-teal:#0B7A83;--a-pink:#B3126B;--a-indigo:#4540D6;--a-mint:#0C8A74;
 --a-r-s:4px;--a-r-m:6px;--a-r-l:8px;--a-r-pill:6px;
 --a-t-display:34px;--a-t-title:20px;--a-t-body:15px;--a-t-lead:17px;
---map:rgba(16,24,40,.28);--mapbg:#E6E9EF;--bar:#FFFFFF;--shadow:none}
-html,body{background:var(--a-ground);color:var(--a-ink)}
+--map:rgba(16,24,40,.28);--mapbg:#CBD0D8;--bar:#FFFFFF;--shadow:none}
+html{background:#D3D8DE}
+body{color:var(--a-ink);background:linear-gradient(180deg,#E4E7EC 0,#D9DDE3 320px,#D0D5DC 100%) fixed}
 body::after{display:none}
 ::selection{background:rgba(91,46,229,.22);color:var(--a-ink)}
 
