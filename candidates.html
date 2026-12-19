@@ -13,4 +13,4 @@ function draw(){const c=D.candidates||[],kinds=["All",...new Set(c.map(x=>x.kind
  $("list").innerHTML=L.map(x=>`<div class="card cd"><span class="sev">${esc(x.severity)}</span> <span class="m">${esc(x.kind)} · first seen ${esc(x.first_seen||"")}${x.covered?" · covered":""}</span><h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p>${(x.facts||[]).length?"<ul>"+x.facts.map(f=>"<li>"+esc(f)+"</li>").join("")+"</ul>":""}<div class="acts"><a href="${esc(x.link||"datalab.html")}"${top_}>Open the data</a><a href="research.html#v=dossier&h=${encodeURIComponent("q="+encodeURIComponent(x.title))}"${top_}>Build dossier</a></div></div>`).join("")||'<p class="m">Nothing to show.</p>'}
 document.addEventListener("click",e=>{const b=e.target.closest("#flt button");if(!b)return;if(b.dataset.all)showAll=!showAll;else kind=b.dataset.k;draw()});
 fetch("story_candidates.json").then(r=>r.json()).then(d=>{D=d;draw()}).catch(()=>{$("sub").textContent="story_candidates.json could not be loaded."});
-</script><script src="argos_footer.js"></script></body></html>
+</script></body></html>

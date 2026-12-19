@@ -306,7 +306,7 @@ def sowhat(i, s, r, f):
     what = {"rw": "claims", "gdelt": "events", "kev": "additions", "news": "articles"}[dom] if kind == "count" else s["l"].split(",")[0].lower()
     if i.startswith("rw:g:"):
         g = i[5:]; chk = "Check whether it is one victim batch or a real change in the group's activity, and which sectors and countries are hit."
-        links = [{"t": "Actor profile", "u": "actors.html?q=" + _q(g)}, {"t": "Lookup", "u": "lookup.html?q=" + _q(g)}, {"t": "Ransomware tracker", "u": "ransomware.html"}]
+        links = [{"t": "Actor profile", "u": "actors.html?q=" + _q(g)}, {"t": "Lookup", "u": "investigate.html?q=" + _q(g)}, {"t": "Ransomware tracker", "u": "ransomware.html"}]
     elif i.startswith("rw:country:"):
         c = i.split(":")[2]; chk = "Check which groups and sectors account for it, and whether a single leak site dump drives the count."
         links = [{"t": "Actors in " + c, "u": "actors.html?cc=" + _q(c)}, {"t": "Ransomware tracker", "u": "ransomware.html"}, {"t": "Countries", "u": "countries.html"}]

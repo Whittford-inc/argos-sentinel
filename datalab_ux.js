@@ -67,7 +67,7 @@
       h += '<div class="sx-sr2" id="sx-selbar" role="group" aria-label="Actions for the selected items"><b>' + n + " selected</b>" +
         '<button type="button" class="sx-chip" data-px="sx-s-focus">' + (c.ui.focus ? "Show everything" : "Show only these") + '</button>' +
         '<button type="button" class="sx-chip" data-px="sx-s-def">Define</button><button type="button" class="sx-chip" data-px="sx-s-time">Timeline</button>' +
-        '<button type="button" class="sx-chip" data-px="sx-s-why">How are they linked?</button><button type="button" class="sx-chip" data-px="sx-s-clear">Clear</button></div>';
+        '<button type="button" class="sx-chip" data-px="sx-s-why">How are they linked?</button><button type="button" class="sx-chip" data-px="sx-s-clear">Clear</button><span id="sx-conv" class="sx-m" style="flex-basis:100%"></span></div>';
     }
     return h;
   }
@@ -79,6 +79,7 @@
     var cs = chips(c);
     [].forEach.call(s.querySelectorAll("[data-ci]"), function (b) { b.onclick = function () { cs[+b.getAttribute("data-ci")].fn(); }; });
     [].forEach.call(s.querySelectorAll("[data-px]"), function (b) { b.onclick = function () { var id = b.getAttribute("data-px"); if (!click(id) && id === "sx-s-clear") { c.ui.msel = {}; c.ui.focus = 0; c.re(); } }; });
+    convFor(c);
     $("sx-undo").onclick = undo; $("sx-redo").onclick = redo; $("sx-reset").onclick = reset; $("sx-keysb").onclick = toggleKeys;
 
     /* one overlay menu in place of three separate switches */
@@ -149,6 +150,25 @@
     var rl = c.host.querySelector("details.sx-relist"); if (rl && rl.parentNode) rl.parentNode.insertBefore(d, rl); else wb.parentNode.appendChild(d);
     [].forEach.call(d.querySelectorAll("[data-so]"), function (b) { b.onclick = function () { var k = b.getAttribute("data-so"); if (sortK === k) sortD = -sortD; else { sortK = k; sortD = (k === "l" || k === "t") ? 1 : -1; } table(c); }; });
     [].forEach.call(d.querySelectorAll("[data-go]"), function (b) { b.onclick = function () { var g = [].filter.call(c.host.querySelectorAll(".sx-n"), function (x) { return x.getAttribute("data-k") === b.getAttribute("data-go"); })[0]; if (g) { g.dispatchEvent(new MouseEvent("click", { bubbles: true })); var s = $("sx-svg"); if (s && s.scrollIntoView) s.scrollIntoView({ block: "nearest" }); } }; });
+  }
+
+  /* ---------- converging signals for the selection ---------- */
+  var CONV = null, convLoading = false;
+  function convFor(c) {
+    var box = $("sx-conv"); if (!box) return;
+    if (!CONV) {
+      if (!convLoading) { convLoading = true; fetch("convergence.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { CONV = (j && j.signals) || []; var cc = ctl(); if (cc && $("sx-conv")) convFor(cc); }).catch(function () { CONV = []; }); }
+      return;
+    }
+    var labs = Object.keys(c.ui.msel || {}).map(function (k) { var n = c.byk[k]; return n && n.l ? String(n.l).toLowerCase() : ""; }).filter(Boolean);
+    if (!labs.length) return;
+    var hits = CONV.filter(function (s) {
+      var vals = []; (function w(o) { if (o == null) return; if (typeof o === "object") Object.keys(o).forEach(function (k) { w(o[k]); }); else vals.push(String(o).toLowerCase()); })(s.subject);
+      return labs.some(function (l) { return vals.indexOf(l) >= 0; });
+    }).sort(function (a, b) { return b.score - a.score; }).slice(0, 3);
+    if (!hits.length) return;
+    box.innerHTML = "Converging signals: " + hits.map(function (s) { return "<b>" + H(s.title) + "</b> (score " + Math.round(s.score) + ")"; }).join("; ") + ' <a href="#" id="sx-conv-go">See all signals</a>';
+    var go = $("sx-conv-go"); if (go) go.onclick = function (e) { e.preventDefault(); if (window.dlTab) window.dlTab("corr"); };
   }
 
   /* ---------- hover card ---------- */

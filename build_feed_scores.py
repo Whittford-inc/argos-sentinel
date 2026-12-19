@@ -137,7 +137,6 @@ DS = [
  ("uci-phishing", "UCI phishing websites", "UCI Machine Learning Repository", "CC BY 4.0", ["CR3", "CR9"], "Labelled phishing and legitimate site features (30 attributes) for training or testing a phishing classifier.", 4, 3, 3, 5, 2015),
  ("kdd99", "KDD Cup 1999 (10 percent)", "UCI KDD archive", "Free for research", ["CR9"], "The classic labelled intrusion mix; useful for teaching, but simulated and obsolete.", 3, 2, 1, 4, 1999),
  ("flaws-cloudtrail", "flaws.cloud CloudTrail logs", "Summit Route", "Public dataset", ["CR9", "CR2"], "1.9 million real AWS API events including scanners and attackers; a baseline for cloud log detection.", 4, 4, 4, 3, 2020),
- ("shadowbrokers-pcap", "ShadowBrokers EternalBlue captures", "University of Arizona (DIBBS)", "Research set", ["CR9", "CR8"], "SMB exploit traffic profile for detecting EternalBlue-class attacks.", 3, 4, 3, 3, 2017),
 ]
 for (i, name, own, terms, crs, stmt, a, u, x, l, yr) in DS:
     add("ds-" + i, name, "", "Dataset", own, terms, None if yr else 24, crs, stmt, a, u, x, l, {"t": "dataset", "k": i, "yr": yr})

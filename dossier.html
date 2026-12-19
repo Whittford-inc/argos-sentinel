@@ -106,4 +106,4 @@ async function go(q){q=q.trim();if(!q)return;$("do").innerHTML='<p class="m">Bui
 $("df").onsubmit=e=>{e.preventDefault();go($("dq").value)};
 const m=/[#&]q=([^&]*)/.exec(location.hash);if(m){$("dq").value=decodeURIComponent(m[1]);go($("dq").value)}
 </script>
-<script src="argos_footer.js"></script></body></html>
+<script src="argos_footer.js"></script><script>(function(){try{var q=new URLSearchParams(location.search).get("q");if(q){document.getElementById("dq").value=q;var f=document.getElementById("df");setTimeout(function(){f.dispatchEvent(new Event("submit",{cancelable:true,bubbles:true}))},50)}}catch(e){}})()</script></body></html>

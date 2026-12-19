@@ -19,7 +19,7 @@ D.findings.forEach(f => {
   ok("plot link " + f.id, f.links.some(l => l.u === "datalab.html#s=" + encodeURIComponent(f.id)));
 });
 // pages that get a parameter really read it
-const reads = { "actors.html": ["q", "cc"], "lookup.html": ["q"], "vulns.html": ["q"], "relations.html": ["a", "b"] };
+const reads = { "actors.html": ["q", "cc"], "investigate.html": ["q"], "vulns.html": ["q"], "relations.html": ["a", "b"] };
 D.findings.forEach(f => f.links.forEach(l => { const m = /^([^?#]+)\?(.+)$/.exec(l.u); if (!m) return; const src = fs.readFileSync(path.join(R, m[1]), "utf8");
   m[2].split("&").forEach(kv => { const k = kv.split("=")[0]; ok("param " + k + " read by " + m[1], new RegExp('get\\("' + k + '"\\)').test(src)); }); }));
 

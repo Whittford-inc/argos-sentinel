@@ -21,7 +21,7 @@ for h in hubs:
         m = re.search(rb"const VIEWS=(\[.*?\]);", d)
         if not m: bad.append(h + ".html: no VIEWS list"); continue
         for v in json.loads(m.group(1)): ok(v[2])
-for p in ["candidates.html","news.html","reports.html","countries.html","datalab.html","dossier.html","globe.html","pulse.html"]: ok(p, 100)
+for p in ["candidates.html","news.html","reports.html","countries.html","datalab.html","dossier.html","investigate.html","argos_views.js","globe.html","pulse.html"]: ok(p, 100)
 nav = open(os.path.join(H, "argos_nav.js"), encoding="utf-8").read()
 for t in sorted(set(re.findall(r'"([a-z0-9_-]+\.html)(?:[#?][^"]*)?"', nav))): ok(t, 100)
 for j in ["story_candidates.json","actor_links.json","country_risk.json","search_index.json","stories.json"]: ok(j, 20, js=True)
@@ -36,8 +36,8 @@ for f_ in ["analyze_fuzzy.js","analyze_yara.js","analyze_formats.js","analyze_do
 ar = ok("analyze_rules.json", 1000, js=True)
 if ar and len(json.loads(ar).get("rules", [])) < 100: bad.append("analyze_rules.json: fewer than 100 rules")
 ok("analyze_fixtures/expected.json", 50, js=True)
-if cy and b"analyze.html" not in cy: bad.append("cyber.html: no malware analyzer tab")
-if b"analyze.html" not in nav.encode() and "v=analyze" not in nav: bad.append("argos_nav.js: no analyzer link")
+if cy and b"investigate.html" not in cy: bad.append("cyber.html: no Investigate tab")
+if "v=lookup" not in nav: bad.append("argos_nav.js: no Investigate link")
 import shutil
 if shutil.which("node"):
     import subprocess

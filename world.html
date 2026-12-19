@@ -5,8 +5,8 @@
 <div class="hubtools"><a id="alone" href="#" target="_blank" rel="noopener">Open this view on its own page</a><button id="prn" type="button">Print</button></div>
 <iframe id="pnl" title="World view" style="width:100%;flex:1;min-height:0;border:0;border-radius:14px;background:var(--card)"></iframe></main>
 <script>
-const VIEWS=[["hotsheet", "Hot sheets", "hotsheet.html"], ["conflicts", "Conflicts", "conflicts.html"], ["risk", "Country risk", "country-risk.html"], ["relations", "Relations", "relations.html"], ["markets", "Markets", "markets.html"]];
-function vp(){const p=new URLSearchParams(location.hash.replace(/^#/,""));return{v:p.get("v")||VIEWS[0][0],h:p.get("h")||""}}
+const VIEWS=[["hotsheet", "Countries", "hotsheet.html"], ["conflicts", "Conflicts", "conflicts.html"], ["relations", "Relations", "relations.html"], ["markets", "Markets", "markets.html"]];
+function vp(){const p=new URLSearchParams(location.hash.replace(/^#/,""));return(p.get("v")==="analyze"?{v:"lookup",h:p.get("h")||"t=file"}:{v:p.get("v")||VIEWS[0][0],h:p.get("h")||""})}
 function show(){document.documentElement.classList.add("hubfs");const o=vp(),cur=VIEWS.find(x=>x[0]===o.v)||VIEWS[0];
  document.getElementById("vtabs").innerHTML=VIEWS.map(x=>`<button role="tab" aria-selected="${x[0]===cur[0]}" aria-pressed="${x[0]===cur[0]}" data-v="${x[0]}">${x[1]}</button>`).join("");
  const f=document.getElementById("pnl");
@@ -15,4 +15,4 @@ function show(){document.documentElement.classList.add("hubfs");const o=vp(),cur
 document.addEventListener("click",e=>{const b=e.target.closest("#vtabs button");if(b){location.hash="v="+b.dataset.v;return}
  if(e.target.id==="prn"){try{const f=document.getElementById("pnl");f.contentWindow.focus();f.contentWindow.print()}catch(x){window.print()}}});
 window.addEventListener("hashchange",show);show();
-</script><script src="argos_footer.js"></script></body></html>
+</script></body></html>

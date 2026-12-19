@@ -8,6 +8,9 @@ Everything fetched is untrusted: control characters stripped, lengths capped, XM
 A feed that fails keeps its previous copy and is marked ok:false. Run: python3 update_threat.py [--only id,id]   (stdlib only)"""
 import json, os, re, sys, time, datetime, urllib.request, urllib.parse, xml.etree.ElementTree as ET
 D = os.path.dirname(os.path.abspath(__file__)); os.chdir(D)
+try:
+    sys.path.insert(0, D); import tls_fix; tls_fix.install()      # extra public roots, verification stays ON
+except Exception: pass
 NOW = datetime.datetime.now(datetime.timezone.utc); NOWS = NOW.strftime("%Y-%m-%dT%H:%MZ")
 UA = "ArgosSentinel/1 (personal, read-only; argos-sentinel@users.noreply.github.com)"
 CLEAN = re.compile(r"[\x00-\x1f\x7f]")

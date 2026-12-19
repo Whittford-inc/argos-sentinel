@@ -88,7 +88,7 @@ function ioTagCard(cl,D){var r=D&&D.ioctRow;if(!r)return"";var a=ioL(r.a),f=ioL(
  if(r.fp)h+='<div class="sx-bad">Possible false positive: '+H(r.fp)+"</div>";
  h+='<div class="sx-row"><b>Confidence</b><div class="sx-m">'+H(r.cf)+" · "+H(r.n)+" source"+(r.n==1?"":"s")+(r.c?" · "+H(r.c):"")+(r.st?" · "+H(r.st):"")+(r.fs||r.ls?" · seen "+H(r.fs||"?")+" to "+H(r.ls||"?"):"")+(r.k?" · CISA KEV "+H(r.k):"")+'</div></div><div class="sx-row"><b>Sources</b><div class="sx-m">'+ioL(r.so).map(function(x){return ioSrc(D,x)}).join(", ")+"</div></div>";
  if(r.nt)h+='<div class="sx-row"><b>Notes</b><div class="sx-m">'+H(r.nt)+"</div></div>";
- return h+'<div class="sx-lk">'+(/^https?:\/\//.test(r.rf||"")?'<a href="'+H(r.rf)+'" target="_blank" rel="noopener">Reference</a>':"")+'<a href="lookup.html?q='+encodeURIComponent(cl.v)+'">Indicator lookup</a></div></div>'}
+ return h+'<div class="sx-lk">'+(/^https?:\/\//.test(r.rf||"")?'<a href="'+H(r.rf)+'" target="_blank" rel="noopener">Reference</a>':"")+'<a href="investigate.html?q='+encodeURIComponent(cl.v)+'">Indicator lookup</a></div></div>'}
 function ioNameOne(D,e,kind){var tt=Object.keys(e.t||{}).map(function(k){return H(k)+" "+Number(e.t[k]).toLocaleString()}).join(" · ");
  return'<div class="sx-card"><div class="sx-h"><b>'+H(e.name)+'</b> <span class="sx-m">'+(kind==="a"?"threat actor":"malware family")+" · tagged indicators in ARGOS-Data</span></div>"+
   '<div class="sx-row"><b>Indicators</b><div class="sx-m">'+Number(e.n).toLocaleString()+" tagged ("+tt+")"+(e.first?" · seen "+H(e.first)+" to "+H(e.last||"now"):"")+"</div></div>"+
@@ -96,7 +96,7 @@ function ioNameOne(D,e,kind){var tt=Object.keys(e.t||{}).map(function(k){return 
   ((e.x&&e.x.length)?'<div class="sx-row"><b>'+(kind==="a"?"Families":"Actors")+"</b><div>"+e.x.slice(0,16).map(ioChip).join("")+"</div></div>":"")+
   ((e.src&&e.src.length)?'<div class="sx-row"><b>Top sources</b><div class="sx-m">'+e.src.map(function(x){return ioSrc(D,x)}).join(", ")+"</div></div>":"")+
   ((e.top&&e.top.length)?'<div class="sx-row"><b>Sample indicators</b><div class="sx-m">'+e.top.slice(0,6).map(function(p){return'<a href="#q='+encodeURIComponent(p[1])+'">'+H(p[1])+"</a> ("+H(p[0])+")"}).join(" · ")+"</div></div>":"")+
-  '<div class="sx-lk"><a href="lookup.html?q='+encodeURIComponent(e.name)+'">Indicator lookup</a></div></div>'}
+  '<div class="sx-lk"><a href="investigate.html?q='+encodeURIComponent(e.name)+'">Indicator lookup</a></div></div>'}
 function ioNameCard(o){if(!o)return"";var D=LASTD0();return(o.a?ioNameOne(D,o.a,"a"):"")+(o.f?ioNameOne(D,o.f,"f"):"")}
 function LASTD0(){return LASTD_IO}
 /* Marks actor and malware nodes with their tagged-indicator count, joins actor and family nodes that share tagged indicators,

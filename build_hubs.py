@@ -5,17 +5,14 @@ Safe to run repeatedly. Run from the site folder."""
 import re, os, json
 
 HUBS = {
- "system": ("System and data health", "Source health, freshness, feed scores, ingested datasets, how to report an issue and credits.",
-   [("status","Status","status.html"),("coverage","Source coverage","coverage.html"),("feeds","Feed scorecard","feeds.html"),
-    ("datasets","Datasets","datasets.html"),("report","Report an issue","report.html"),("about","About","about.html")]),
+ "system": ("System and data health", "Run status, every source scored and checked for freshness, coverage, credits and how to report a problem.",
+   [("status","Status","status.html"),("feeds","Sources","feeds.html"),("coverage","Coverage","coverage.html"),("about","About","about.html")]),
  "today": ("Today", "What changed: the daily brief, changes since your last visit, and alerts.",
-   [("brief","Daily brief","brief.html"),("whatsnew","What's new","whatsnew.html"),("alerts","Alerts","alerts.html")]),
+   [("brief","Daily brief","brief.html"),("alerts","Alerts","alerts.html")]),
  "world": ("World", "Country and region views: hot sheets, conflicts, risk index, relations and markets.",
-   [("hotsheet","Hot sheets","hotsheet.html"),("conflicts","Conflicts","conflicts.html"),("risk","Country risk","country-risk.html"),("relations","Relations","relations.html"),("markets","Markets","markets.html")]),
- "cyber": ("Cyber", "Exploited vulnerabilities, ransomware claims, indicator lookup, threat actors and our honeypot.",
-   [("vulns","Vulnerabilities","vulns.html"),("ransomware","Ransomware","ransomware.html"),("lookup","Indicator lookup","lookup.html"),("analyze","Malware analyzer","analyze.html"),("actors","Threat actors","actors.html"),("honeypot","Honeypot","honeypot.html")]),
- "research": ("Research", "Threat stories, unwritten story candidates, topic dossiers and long-form posts.",
-   [("stories","Stories","stories.html"),("candidates","Candidates","candidates.html"),("dossier","Dossier","dossier.html"),("blog","Blog","blog.html")]),
+   [("hotsheet","Countries","hotsheet.html"),("conflicts","Conflicts","conflicts.html"),("relations","Relations","relations.html"),("markets","Markets","markets.html")]),
+ "cyber": ("Cyber", "Exploited vulnerabilities, ransomware claims, investigating an indicator or a file, threat actors and our honeypot.",
+   [("vulns","Vulnerabilities","vulns.html"),("ransomware","Ransomware","ransomware.html"),("lookup","Investigate","investigate.html"),("actors","Threat actors","actors.html"),("honeypot","Honeypot","honeypot.html")]),
 }
 
 news = open("news_tpl.html", encoding="utf-8").read()
@@ -35,7 +32,7 @@ def page(key, title, blurb, views):
 <iframe id="pnl" title="{title} view" style="width:100%;flex:1;min-height:0;border:0;border-radius:14px;background:var(--card)"></iframe></main>
 <script>
 const VIEWS={vj};
-function vp(){{const p=new URLSearchParams(location.hash.replace(/^#/,""));return{{v:p.get("v")||VIEWS[0][0],h:p.get("h")||""}}}}
+function vp(){{const p=new URLSearchParams(location.hash.replace(/^#/,""));return(p.get("v")==="analyze"?{{v:"lookup",h:p.get("h")||"t=file"}}:{{v:p.get("v")||VIEWS[0][0],h:p.get("h")||""}})}}
 function show(){{document.documentElement.classList.add("hubfs");const o=vp(),cur=VIEWS.find(x=>x[0]===o.v)||VIEWS[0];
  document.getElementById("vtabs").innerHTML=VIEWS.map(x=>`<button role="tab" aria-selected="${{x[0]===cur[0]}}" aria-pressed="${{x[0]===cur[0]}}" data-v="${{x[0]}}">${{x[1]}}</button>`).join("");
  const f=document.getElementById("pnl");
