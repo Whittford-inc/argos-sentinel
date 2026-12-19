@@ -3,6 +3,14 @@
 (function () {
   if (window.__argosHero) return; window.__argosHero = 1;
   var page = (location.pathname.match(/([^\/]+)\.html$/) || [, "index"])[1];
+  /* Every page except Pulse and Map uses the Data Lab's full-window width. */
+  if (!/^(pulse|globe)$/.test(page)) {
+    var wd = document.createElement("style"); wd.id = "argos-width";
+    var emb = self !== top || /[?&]embed=1/.test(location.search);
+    wd.textContent = "html body main{max-width:none!important;width:100%!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important" +
+      (emb ? "}" : ";padding-left:14px!important;padding-right:14px!important}");
+    (document.head || document.documentElement).appendChild(wd);
+  }
   if (/^(pulse|globe|index)$/.test(page) || self !== top || /[?&]embed=1/.test(location.search)) return;
   var css = document.createElement("style"); css.id = "argos-hero";
   css.textContent =

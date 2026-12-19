@@ -56,3 +56,6 @@ tpl=open(P("brief_tpl.html"),encoding="utf-8").read()
 html=tpl.replace("__DATA__",json.dumps(data,separators=(",",":")).replace("</","<\\/"))
 open(P("brief.html"),"w",encoding="utf-8").write(html)
 print("Brief rebuilt for",today,"| KEV through",data["maxd"],"| added 7d:",data["n7"],"| size",len(html)//1024,"KB")
+try:
+    import brief_feed;print("Brief feed: brief.xml,",brief_feed.write(data),"days")
+except Exception as e:print("Brief feed skipped:",e)
