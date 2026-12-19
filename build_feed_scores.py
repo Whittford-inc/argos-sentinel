@@ -245,8 +245,8 @@ page = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name=
 .fsx-tiles{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.fsx-tiles div{flex:1;min-width:140px;background:var(--card,#fff);border-radius:14px;padding:12px 14px}.fsx-tiles b{display:block;font-size:26px}
 table.fsx{width:100%%;border-collapse:collapse;font-size:14px;background:var(--card,#fff);border-radius:14px;overflow:hidden}table.fsx th{text-align:left;font-size:12px;padding:8px 10px;opacity:.7}table.fsx td{padding:9px 10px;border-top:1px solid rgba(120,120,128,.18);vertical-align:top}
 .fsx-g{font:700 22px var(--font);white-space:nowrap}.fsx-g small{font-size:12px;opacity:.7;margin-left:4px}.fsx-d{letter-spacing:1px;font-size:11px}
-.fsx-tag{color:#fff;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px}.fsx-card{background:var(--card,#fff);border-radius:14px;padding:12px 16px;margin:0 0 10px}.fsx-card p{margin:6px 0}.fsx-h{display:flex;justify-content:space-between;gap:8px}
-.fsx-f{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.fsx-f button{font:inherit;border:0;border-radius:99px;padding:6px 14px;background:rgba(120,120,128,.16);cursor:pointer}.fsx-f button[aria-pressed=true]{background:#0A84FF;color:#fff}
+.fsx-tag{color:var(--a-ink,#FFFFFF);font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px}.fsx-card{background:var(--card,#fff);border-radius:14px;padding:12px 16px;margin:0 0 10px}.fsx-card p{margin:6px 0}.fsx-h{display:flex;justify-content:space-between;gap:8px}
+.fsx-f{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.fsx-f button{font:inherit;border:0;border-radius:99px;padding:6px 14px;background:rgba(120,120,128,.16);cursor:pointer}.fsx-f button[aria-pressed=true]{background:var(--a-info-fill,#0A84FF);color:var(--a-ink,#FFFFFF)}
 @media(max-width:760px){table.fsx th:nth-child(4),table.fsx td:nth-child(4){display:none}}
 </style></head><body>%(hdr)s<main class="fsx-wrap"><h1>Feed scorecard</h1>
 <p class="fsx-s">Every feed Argos uses, who publishes it, its terms, how well it is working and which collection requirement it answers. Built %(built)s.</p>

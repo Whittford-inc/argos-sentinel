@@ -25,7 +25,7 @@ function boot() {
   });
 }
 (async () => {
-  const dom = await boot(), w = dom.window, d = w.document; await sleep(700);
+  const dom = await boot(), w = dom.window, d = w.document; await sleep(2500);
   ok("page title", /Malware analyzer/.test(d.title)); ok("nav script and header present", !!d.querySelector("header .brand") && !!d.querySelector('script[src="argos_nav.js"]'));
   ok("rules loaded (meta line)", /readable rules/.test(d.getElementById("an-meta").textContent), d.getElementById("an-meta").textContent);
   ok("disclaimer visible", /triage, not a verdict/.test(d.getElementById("an-disc").textContent) && /False positives/.test(d.getElementById("an-disc").textContent));

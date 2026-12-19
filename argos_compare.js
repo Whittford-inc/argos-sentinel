@@ -221,5 +221,11 @@
   }, true);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && SEL.length) clear(); });
   css(); setInterval(function () { if (SEL.length) mark(); if (svg() && !document.getElementById("cmp-tip")) tip(); }, 300);
+  (function fromHash() {
+    var m = location.hash.match(/(?:^#|&)cmp=([^&]+)/); if (!m) return;
+    var names = decodeURIComponent(m[1]).split("|").map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 6), n = 0;
+    (function wait() { if (!svg()) { if (++n < 60) setTimeout(wait, 250); return; }
+      load().then(function () { SEL = names.map(function (x) { var i = iso(x); return { name: x, iso: i }; }); update(); }); })();
+  })();
   window.ArgosCompare = { add: function (n) { return load().then(function () { SEL.push({ name: n, iso: iso(n) }); update(); }); }, clear: clear, sel: function () { return SEL; } };
 })();

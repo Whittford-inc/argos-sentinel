@@ -1,17 +1,17 @@
 /* Argos Sentinel skin: black ground, one orange accent, large uppercase display headings with hairline rules.
    Source of truth for the look layer. build_skin.py copies this block into the end of apple.css, so every page
    that loads apple.css follows it. Colour, type and spacing values come from argos_tokens.css. */
-html{background:#050506;scrollbar-color:#2B2B2F #050506}
-body{background:radial-gradient(1100px 520px at 85% -120px,rgba(122,167,224,.10),transparent 70%),#050506;font-feature-settings:normal}
-::selection{background:rgba(122,167,224,.35);color:#fff}
+html{background:var(--a-ground,#050506);scrollbar-color:#2B2B2F #050506}
+body{background:radial-gradient(1100px 520px at 85% -120px,rgba(122,167,224,.10),transparent 70%),var(--a-ground,#050506);font-feature-settings:normal}
+::selection{background:rgba(122,167,224,.35);color:var(--a-ink,#FFFFFF)}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--a-iris);outline-offset:2px}
 
 /* header: a floating bar */
 header{position:sticky;top:12px;z-index:20;width:min(1240px,calc(100% - 24px));margin:12px auto 0;min-height:60px;padding:8px 18px;border:1px solid var(--a-line);border-radius:16px;background:rgba(18,18,20,.80);-webkit-backdrop-filter:blur(16px) saturate(130%);backdrop-filter:blur(16px) saturate(130%)}
-header b,header .brand b{letter-spacing:.14em;color:#fff}
+header b,header .brand b{letter-spacing:.14em;color:var(--a-ink,#FFFFFF)}
 .anav a.t{font:500 12.5px/1 var(--a-sans);letter-spacing:.09em;text-transform:uppercase;color:var(--a-ink-2);text-decoration:none}
-.anav a.t:hover{color:#fff}
-.anav a.t[aria-current=page]{color:#fff;box-shadow:inset 0 -2px 0 var(--a-iris)}
+.anav a.t:hover{color:var(--a-ink,#FFFFFF)}
+.anav a.t[aria-current=page]{color:var(--a-ink,#FFFFFF);box-shadow:inset 0 -2px 0 var(--a-iris)}
 main{max-width:1240px}
 
 /* headings: big, uppercase, with a hairline that fades out to the right */
@@ -21,8 +21,8 @@ h3{font-weight:700}
 .m{color:var(--a-ink-2)}
 
 /* page hero: label, title, one-line description, glowing arc */
-.pro-hero{position:relative;overflow:hidden;margin:16px 0 8px;padding:72px 32px 52px;border:1px solid var(--a-line);border-radius:20px;background:#000}
-.pro-hero::before{content:"";position:absolute;right:-12%;top:-120%;width:78%;aspect-ratio:1;border-radius:50%;background:#000;border-top:2px solid rgba(190,215,250,.95);box-shadow:0 -28px 90px -6px rgba(122,167,224,.60),inset 0 44px 70px -44px rgba(122,167,224,.40)}
+.pro-hero{position:relative;overflow:hidden;margin:16px 0 8px;padding:72px 32px 52px;border:1px solid var(--a-line);border-radius:20px;background:var(--a-sunken,#000)}
+.pro-hero::before{content:"";position:absolute;right:-12%;top:-120%;width:78%;aspect-ratio:1;border-radius:50%;background:var(--a-sunken,#000);border-top:2px solid rgba(190,215,250,.95);box-shadow:0 -28px 90px -6px rgba(122,167,224,.60),inset 0 44px 70px -44px rgba(122,167,224,.40)}
 .pro-hero .pro-in{position:relative;z-index:1}
 .pro-eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 18px;font:600 12px/1 var(--a-sans);letter-spacing:.18em;text-transform:uppercase;color:var(--a-iris)}
 .pro-eyebrow::before{content:"";width:28px;height:1px;background:var(--a-iris)}
@@ -37,22 +37,22 @@ th{font:600 11.5px/1.3 var(--a-sans);letter-spacing:.09em}
 a{color:var(--a-link)}
 
 /* controls: outlined; white when chosen; orange only for the main action */
-button[type=submit],button.primary,.btn-primary{background:#fff;border-color:#fff;color:#050506;font-weight:650}
+button[type=submit],button.primary,.btn-primary{background:var(--a-action,#FFFFFF);border-color:var(--a-ink,#FFFFFF);color:var(--a-action-ink,#050506);font-weight:650}
 button[type=submit]:hover{background:#E8E8EC}
-.sx-chip[aria-pressed=true],.sx-depth button[aria-pressed=true],#sx-tabs [aria-selected=true]{background:#fff;border-color:#fff;color:#050506}
+.sx-chip[aria-pressed=true],.sx-depth button[aria-pressed=true],#sx-tabs [aria-selected=true]{background:var(--a-action,#FFFFFF);border-color:var(--a-ink,#FFFFFF);color:var(--a-action-ink,#050506)}
 .sx-pill{background:rgba(122,167,224,.14);color:#FFB98A;border:1px solid rgba(122,167,224,.35)}
 .sx-sr2{background:rgba(18,18,20,.9)}
 
 /* Data Lab section tabs: underlined, not pills */
 #dltabs{display:flex;flex-wrap:wrap;gap:4px 28px;margin:6px 0 22px;padding:0;border-bottom:1px solid var(--a-line);background:none;position:static}
 #dltabs button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:12px 2px;min-height:46px;font:600 13px var(--a-sans);letter-spacing:.09em;text-transform:uppercase;color:var(--a-ink-2)}
-#dltabs button:hover{background:none;color:#fff}
-#dltabs button.on{background:none;color:#fff;border-bottom-color:var(--a-iris)}
+#dltabs button:hover{background:none;color:var(--a-ink,#FFFFFF)}
+#dltabs button.on{background:none;color:var(--a-ink,#FFFFFF);border-bottom-color:var(--a-iris)}
 
 /* footer */
-.pro-foot{margin-top:72px;background:#000;border-top:1px solid var(--a-line);color:var(--a-ink-2);font-size:14px}
+.pro-foot{margin-top:72px;background:var(--a-sunken,#000);border-top:1px solid var(--a-line);color:var(--a-ink-2);font-size:14px}
 .pro-foot .pf-in{max-width:1240px;margin:0 auto;padding:48px 20px 24px;display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:36px}
-.pro-foot b{display:block;margin:0 0 14px;font:600 11.5px/1 var(--a-sans);letter-spacing:.16em;text-transform:uppercase;color:#fff}
+.pro-foot b{display:block;margin:0 0 14px;font:600 11.5px/1 var(--a-sans);letter-spacing:.16em;text-transform:uppercase;color:var(--a-ink,#FFFFFF)}
 .pro-foot a{display:block;margin:0 0 9px;color:var(--a-ink-2);text-decoration:none}
 .pro-foot a:hover{color:var(--a-iris)}
 .pro-foot p{margin:0;line-height:1.6;max-width:36ch}

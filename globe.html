@@ -407,6 +407,8 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
       var _hid = function () { var m = document.querySelector("main"), h = m && m.querySelector("h1"); if (h && !h.closest(".pro-hero")) h.classList.add("emb-dup"); };
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", _hid); else _hid();
       try { var _l = document.createElement("script"); _l.src = "datalab_link.js"; _l.defer = true; (document.head || document.documentElement).appendChild(_l); } catch (e) {}
+      /* width, aligned numbers, watchlist marks and other shared touches also apply inside hub tabs */
+      try { ["argos_hero.js", "argos_ux.js"].forEach(function (f) { var x = document.createElement("script"); x.src = f; (document.head || document.documentElement).appendChild(x); }); } catch (e) {}
       return;
     }
     var _cm = /cyber\.html$/.test(location.pathname) && location.hash.match(/v=(lookup|analyze)/);
@@ -415,11 +417,13 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     var _map = { "honeypot": "cyber.html#v=honeypot", "country-news": "news.html#v=country", "regional": "news.html#v=regional", "cities": "news.html#v=regional", "science": "news.html#v=science", "cyber-tags": "news.html#v=cyber", "labeled": "news.html?cat=Labeled", "legal": "news.html?cat=Legal", "status": "system.html#v=status", "coverage": "system.html#v=status&h=coverage", "feeds": "system.html#v=status&h=sources", "datasets": "system.html#v=status&h=sources", "report": "system.html#v=about", "about": "system.html#v=about", "brief": "today.html#v=brief", "whatsnew": "today.html#v=brief", "alerts": "today.html#v=alerts", "conflicts": "world.html#v=conflicts", "markets": "world.html#v=markets", "hotsheet": "world.html#v=hotsheet", "country-risk": "world.html#v=hotsheet", "relations": "world.html#v=relations", "vulns": "cyber.html#v=vulns", "ransomware": "cyber.html#v=ransomware", "lookup": "investigate.html", "actors": "cyber.html#v=actors", "shipping": "globe.html", "grid": "globe.html", "cameras": "globe.html", "traffic-cams": "globe.html", "blog": "stories.html#av=2", "dossier": "investigate.html#t=dos", "candidates": "stories.html#av=1", "graph": "datalab.html#t=graph", "export": "actors.html#export", "analyze": "investigate.html#t=file", "research": "stories.html" };
     if (_pg && _map[_pg]) {
       var _h = location.hash ? location.hash.slice(1) : "";
-      location.replace(_map[_pg] + (_h && _map[_pg].indexOf("#v=") > -1 ? "&h=" + encodeURIComponent(_h) : ""));
+      var _sq = location.search.replace(/^\?/, "").replace(/(^|&)embed=1/, "");
+      location.replace(_map[_pg] + (_h && _map[_pg].indexOf("#v=") > -1 ? "&h=" + encodeURIComponent(_h) : "") + (_sq && _map[_pg].indexOf("#v=") > -1 ? "&s=" + encodeURIComponent(_sq) : ""));
       return;
     }
   } catch (e) {}
   try { if (!window.__argosHero) { var _hz = document.createElement("script"); _hz.src = "argos_hero.js"; (document.head || document.documentElement).appendChild(_hz); } } catch (e) {}
+  try { if (!window.__argosUX) { var _ux = document.createElement("script"); _ux.src = "argos_ux.js"; (document.head || document.documentElement).appendChild(_ux); } } catch (e) {}
   /* Explore-in-Data-Lab button (selection or Alt+click) */
   try { if (!window.__argosSnd2 && !/pulse\.html$/i.test(location.pathname)) { var _q = document.createElement("script"); _q.src = "argos_sounds.js"; _q.defer = true; (document.head || document.documentElement).appendChild(_q); } } catch (e) {}
   try { var _s = document.createElement("script"); _s.src = "datalab_link.js"; _s.defer = true; (document.head || document.documentElement).appendChild(_s); } catch (e) {}
@@ -735,6 +739,50 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
       .then(function (m) { IOCC[v] = m[v] || null; return IOCC[v]; });
   }
   function quick() { var i = document.querySelector(".anav .an-sx input"); if (i) { i.focus(); i.select(); } }
+  /* command palette: actions alongside search results. Rows whose link starts "#act:" run here instead of navigating. */
+  var SUGG = [["Do", "Today\u2019s Daily brief", "What matters now, in four sentences", "brief.html"],
+    ["Do", "Email me today\u2019s brief", "Opens your own email app, or get it every morning", "brief.html#email"],
+    ["Do", "Edit my watchlist", "Vendors, places and groups to highlight across the site", "brief.html#watch"],
+    ["Do", "Investigate an indicator or file", "IP, domain, hash, URL, CVE, or drop in a sample", "investigate.html"],
+    ["Do", "Compare two countries", "Type \u201ccompare Iran and China\u201d, or Ctrl+click on the Map", "globe.html"],
+    ["Do", "Download data", "STIX, MISP, CSV and JSON exports", "system.html#v=status&h=sources"]];
+  function tcase(x) { return x.trim().replace(/\s+/g, " ").replace(/\b([a-z])/g, function (m) { return m.toUpperCase(); }); }
+  function actions(raw, q) {
+    var A = [], m;
+    if ((m = q.match(/^cve-\d{4}-\d{4,}$/))) {
+      var c = raw.toUpperCase();
+      A.push(["Do", "Look up " + c, "Exploited status, exploit likelihood and the full dossier", "investigate.html?q=" + encodeURIComponent(c)]);
+      A.push(["Do", "Show " + c + " in Exploited vulnerabilities", "", "vulns.html?q=" + encodeURIComponent(c)]);
+    }
+    if ((m = q.match(/^(?:compare\s+)(.+?)\s+(?:vs\.?|versus|and|with|to)\s+(.+)$/) || q.match(/^(.+?)\s+(?:vs\.?|versus)\s+(.+)$/))) {
+      var a = tcase(m[1]), b = tcase(m[2]);
+      A.push(["Do", "Compare " + a + " and " + b, "Side by side on the Map: overview, political, economic, people, cyber and more", "globe.html#cmp=" + encodeURIComponent(a + "|" + b)]);
+    }
+    if ((m = raw.match(/^(?:watch|follow|track|add)\s+(.+?)(?:\s+to\s+(?:my\s+)?watch ?list)?$/i))) {
+      var wt = /[A-Z]/.test(m[1]) ? m[1].trim() : tcase(m[1]);
+      A.push(["Do", "Add \u201c" + wt + "\u201d to my watchlist", "Highlighted on every page, saved in this browser only", "#act:watch:" + encodeURIComponent(wt)]);
+    }
+    if (/\b(e-?mail|mail me|inbox|subscribe|newsletter)\b/.test(q)) A.push(SUGG[1]);
+    if (/\bwatch ?list\b/.test(q) && !/^(watch|follow|track|add)\s/.test(q)) A.push(SUGG[2]);
+    return A;
+  }
+  function addWatch(term) {
+    return catalog().then(function (C) {
+      var t = term.toLowerCase(), k = "v";
+      for (var i = 0; i < C.length; i++) if (C[i][1].toLowerCase() === t) { k = C[i][0] === "Country" ? "c" : /actor|group|family/i.test(C[i][0]) ? "g" : "v"; break; }
+      var W; try { W = JSON.parse(localStorage.getItem("argos_watch") || "{}"); } catch (e) { W = {}; }
+      W.v = W.v || []; W.c = W.c || []; W.g = W.g || [];
+      if (!W.v.concat(W.c, W.g).some(function (x) { return x.toLowerCase() === t; })) W[k].push(term);
+      try { localStorage.setItem("argos_watch", JSON.stringify(W)); } catch (e) {}
+      try { window.dispatchEvent(new Event("argos-watch")); } catch (e) {}
+      toast("Watching \u201c" + term + "\u201d. It is highlighted wherever it appears.");
+    });
+  }
+  function toast(msg) {
+    var t = document.getElementById("an-toast"); if (!t) { t = document.createElement("div"); t.id = "an-toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("on"); }, 3200);
+  }
+  function go(r) { if (!r) return; if (r[3].indexOf("#act:watch:") === 0) { addWatch(decodeURIComponent(r[3].slice(11))); return true; } location.href = r[3]; }
   function initSearch() {
     var box = document.querySelector(".anav .an-sx"); if (!box || box.dataset.on) return; box.dataset.on = "1";
     var inp = box.querySelector("input"), dd = box.querySelector(".an-sxd"), pages = flat(), cur = 0, shown = [], seq = 0;
@@ -750,8 +798,9 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     }
     function run() {
       var raw = inp.value.trim(), q = raw.toLowerCase(), my = ++seq;
-      if (!q) { open(false); return; }
-      var w = q.split(/\s+/).filter(Boolean), t = iocType(q);
+      if (!q) { shown = SUGG.slice(); cur = 0; paint(); open(true); return; }
+      var acts = actions(raw, q), q2 = q.replace(/^(go to|goto|open|show me|show)\s+/, "");
+      var w = q2.split(/\s+/).filter(Boolean), t = iocType(q);
       var pg = pages.filter(function (r) { var h = (r[1] + " " + r[2] + " " + r[3]).toLowerCase(); return w.every(function (x) { return h.indexOf(x) > -1; }); })
         .slice(0, 4).map(function (r) { return ["Page", r[1], r[2], r[0]]; });
       catalog().then(function (C) {
@@ -771,25 +820,26 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
         keep = keep.filter(function (r) { return groups.indexOf(r[0]) < 9; });
         var more = [["More", "Investigate \u201c" + raw + "\u201d", "Indicator lookup and full dossier", "investigate.html?q=" + encodeURIComponent(raw)],
                     ["More", "Search all data for \u201c" + raw + "\u201d", "Data Lab: news, graph and every dataset", "datalab.html#q=" + encodeURIComponent(raw)]];
-        shown = pg.concat(keep, more); if (cur >= shown.length) cur = 0; paint(); open(true);
+        shown = acts.concat(pg, keep, more); if (cur >= shown.length) cur = 0; paint(); open(true);
         if (t && t !== "url") iocHit(q).then(function (h) {
           if (my !== seq) return;
           var row = h ? ["Indicator", raw, ("Tagged in ARGOS-Data · " + [h.a, h.f].filter(Boolean).join(" · ")).replace(/ · $/, ""), "investigate.html?q=" + encodeURIComponent(raw)]
                       : ["Indicator", raw, "Not in the tagged indicators · check every feed", "investigate.html?q=" + encodeURIComponent(raw)];
-          shown = shown.filter(function (r) { return r[0] !== "Indicator"; }); shown.splice(pg.length, 0, row); paint();
+          shown = shown.filter(function (r) { return r[0] !== "Indicator"; }); shown.splice(acts.length + pg.length, 0, row); paint();
         });
       });
     }
     var tm; inp.addEventListener("input", function () { cur = 0; clearTimeout(tm); tm = setTimeout(run, 90); });
-    inp.addEventListener("focus", function () { catalog(); if (inp.value.trim()) run(); });
+    inp.addEventListener("focus", function () { catalog(); run(); });
     inp.addEventListener("keydown", function (e) {
       if (e.key === "ArrowDown") { e.preventDefault(); if (dd.hidden) run(); cur = Math.min(cur + 1, shown.length - 1); paint(); }
       else if (e.key === "ArrowUp") { e.preventDefault(); cur = Math.max(cur - 1, 0); paint(); }
-      else if (e.key === "Enter") { e.preventDefault(); var r = shown[cur]; if (r) location.href = r[3]; else if (inp.value.trim()) location.href = "investigate.html?q=" + encodeURIComponent(inp.value.trim()); }
+      else if (e.key === "Enter") { e.preventDefault(); var r = shown[cur]; if (r) { if (go(r)) { inp.value = ""; open(false); } } else if (inp.value.trim()) location.href = "investigate.html?q=" + encodeURIComponent(inp.value.trim()); }
       else if (e.key === "Escape") { e.preventDefault(); open(false); inp.blur(); }
     });
     dd.addEventListener("mousemove", function (e) { var a = e.target.closest && e.target.closest(".an-sxr"); if (a && +a.dataset.i !== cur) { cur = +a.dataset.i; [].forEach.call(dd.querySelectorAll(".an-sxr"), function (x) { x.classList.toggle("on", +x.dataset.i === cur); }); } });
     dd.addEventListener("mousedown", function (e) { e.preventDefault(); });
+    dd.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest(".an-sxr"); if (a && /^#act:/.test(a.getAttribute("href"))) { e.preventDefault(); go(shown[+a.dataset.i]); inp.value = ""; open(false); } });
     document.addEventListener("mousedown", function (e) { if (!box.contains(e.target)) open(false); });
   }
   setTimeout(function tryInit() { if (document.querySelector(".anav .an-sx")) initSearch(); else setTimeout(tryInit, 300); }, 0);
@@ -1049,6 +1099,7 @@ var n=0,t=setInterval(function(){name();if(++n>8)clearInterval(t)},1500);
 "html .anav .an-sx input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#fff;font:14px var(--a-sans,system-ui,sans-serif)}html .anav .an-sx input::placeholder{color:rgba(235,240,255,.5)}html .anav .an-sx input::-webkit-search-cancel-button{filter:invert(1)}"+
 "html .anav .an-sx kbd{font:600 11px var(--a-mono,monospace);padding:1px 6px;border-radius:5px;border:1px solid rgba(255,255,255,.2);color:rgba(235,240,255,.6)}html .anav .an-sx:focus-within kbd{display:none}"+
 "html .anav .an-sxd{position:absolute;top:calc(100% + 8px);right:0;width:min(560px,92vw);max-height:min(70vh,640px);overflow:auto;padding:6px;border-radius:14px;background:#161618;border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 60px rgba(0,0,0,.6);z-index:80;text-align:left}"+
+"#an-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;z-index:200;max-width:min(560px,92vw);padding:12px 16px;border-radius:12px;background:#fff;color:#050506;font:600 14px/1.4 var(--a-sans,system-ui);box-shadow:0 18px 50px rgba(0,0,0,.5);pointer-events:none;transition:opacity .2s,transform .2s}#an-toast.on{opacity:1;transform:translate(-50%,0)}@media (prefers-reduced-motion:reduce){#an-toast{transition:none}}"+
 "html .anav .an-sxh{padding:10px 10px 4px;font:700 11px var(--a-sans,system-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--a-iris,#7AA7E0)}"+
 "html .anav .an-sxr{display:block;padding:8px 10px;border-radius:9px;color:#f2f4f8;text-decoration:none;font:500 14px/1.3 var(--a-sans,system-ui)}html .anav .an-sxr small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:rgba(235,240,255,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"+
 "html .anav .an-sxr span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html .anav .an-sxr.on{background:rgba(255,255,255,.09)}html .anav .an-sxe{padding:14px;color:rgba(235,240,255,.6);font-size:14px}"+

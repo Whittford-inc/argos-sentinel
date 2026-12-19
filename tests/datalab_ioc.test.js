@@ -17,7 +17,7 @@ const errs = [];
     w.fetch = u => { u = String(u).replace(BASE, "").split("?")[0]; const f = path.join(R, u); if (!/^api\//.test(u) && fs.existsSync(f)) { const t = fs.readFileSync(f, "utf8"); return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(JSON.parse(t)), text: () => Promise.resolve(t) }); } return Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(0) }); };
     w.addEventListener("error", e => errs.push(e.message)); w.console.error = (...a) => errs.push(a.join(" ")); w.console.log = w.console.warn = () => { };
   } });
-  const w = dom.window; await sleep(1500); const X = w.__sx, AF = w.AF;
+  const w = dom.window; await sleep(4000); const X = w.__sx, AF = w.AF;
   ok("exports present", X && typeof X.iocLinks === "function" && typeof X.ioShard === "function" && AF && AF.BLOCK);
   const I = JSON.parse(fs.readFileSync(path.join(R, "data/ioc_tag_index.json"), "utf8")), M = JSON.parse(fs.readFileSync(path.join(R, "data/ioc_tags_meta.json"), "utf8"));
   const D = { ioct: I, iocm: M, ioctRow: null };

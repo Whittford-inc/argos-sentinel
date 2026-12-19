@@ -6,11 +6,11 @@
 <iframe id="pnl" title="Cyber view" style="width:100%;flex:1;min-height:0;border:0;border-radius:14px;background:var(--card)"></iframe></main>
 <script>
 const VIEWS=[["vulns", "Vulnerabilities", "vulns.html"], ["ransomware", "Ransomware", "ransomware.html"], ["actors", "Threat actors", "actors.html"], ["honeypot", "Honeypot", "honeypot.html"]];
-function vp(){const p=new URLSearchParams(location.hash.replace(/^#/,""));return(p.get("v")==="analyze"?{v:"lookup",h:p.get("h")||"t=file"}:{v:p.get("v")||VIEWS[0][0],h:p.get("h")||""})}
+function vp(){const p=new URLSearchParams(location.hash.replace(/^#/,""));return(p.get("v")==="analyze"?{v:"lookup",h:p.get("h")||"t=file"}:{v:p.get("v")||VIEWS[0][0],h:p.get("h")||"",s:p.get("s")||""})}
 function show(){document.documentElement.classList.add("hubfs");const o=vp(),cur=VIEWS.find(x=>x[0]===o.v)||VIEWS[0];
  document.getElementById("vtabs").innerHTML=VIEWS.map(x=>`<button role="tab" aria-selected="${x[0]===cur[0]}" aria-pressed="${x[0]===cur[0]}" data-v="${x[0]}">${x[1]}</button>`).join("");
  const f=document.getElementById("pnl");
- if(f.dataset.k!==cur[0]){f.dataset.k=cur[0];f.src=cur[2]+"?embed=1"+(o.h?"#"+o.h:"")}
+ if(f.dataset.k!==cur[0]+"|"+o.s){f.dataset.k=cur[0]+"|"+o.s;f.src=cur[2]+"?embed=1"+(o.s?"&"+o.s:"")+(o.h?"#"+o.h:"")}
  document.getElementById("alone").href=cur[2]+"?embed=1"}
 document.addEventListener("click",e=>{const b=e.target.closest("#vtabs button");if(b){location.hash="v="+b.dataset.v;return}
  if(e.target.id==="prn"){try{const f=document.getElementById("pnl");f.contentWindow.focus();f.contentWindow.print()}catch(x){window.print()}}});
