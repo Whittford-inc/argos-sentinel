@@ -28,8 +28,12 @@ def summary(d):
     return [scrub(x) for x in L],[scrub(x) for x in W]
 def write(d):
     L,W=summary(d)
+    if d.get("para"):L=[scrub("".join(t for t,_ in d["para"]).strip())]
+    X=d.get("ex") or {}
+    if X.get("level") and X["level"][0]:L=[scrub("Threat level: "+X["level"][0]+(" \u2014 "+"; ".join(X["level"][2]) if X["level"][2] else "")+".")]+L
+    if X.get("patch"):W=[scrub(f"Patch first: {p[1]} ({p[0]}), fix by {p[2]} \u2014 {', '.join(p[3])}") for p in X["patch"][:5]]+[scrub("Ask: "+q[0]) for q in (X.get("ask") or [])[:3]]
     html="<p>"+"</p><p>".join(escape(x) for x in L)+"</p>"
-    if W:html+="<p><b>Newly exploited flaws to watch</b></p><ul>"+"".join(f"<li>{escape(x)}</li>" for x in W)+"</ul>"
+    if W:html+="<p><b>Patch first, and questions for your team</b></p><ul>"+"".join(f"<li>{escape(x)}</li>" for x in W)+"</ul>"
     html+=f'<p><a href="{SITE}today.html#v=brief">Read the full brief</a></p><p>Open data: CISA KEV, FIRST EPSS, War-Tracker, World Bank WITS.</p>'
     hp=P("brief_feed_history.json")
     try:H=json.load(open(hp,encoding="utf-8"))

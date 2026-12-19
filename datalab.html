@@ -66,7 +66,8 @@ a.sx-ex{display:inline-flex;align-items:center;text-decoration:none}.sx-why p{ma
 <div class="sx-jump" id="dltabs" role="tablist" aria-label="Data Lab sections"><button type="button" role="tab" data-t="search">Search and link graph</button><button type="button" role="tab" data-t="over">What changed</button><button type="button" role="tab" data-t="chart">Chart series</button><button type="button" role="tab" data-t="data">All signals and method</button><button type="button" role="tab" data-t="corr">Converging signals</button><button type="button" role="tab" data-t="graph">Link graph and story builder</button></div>
 <div class="dltab" data-t="search"><h2 class="sec" id="s-search">Search</h2>
 <p class="m">Search by country, IP, domain, hash, CVE, actor, company or keyword. Each result links to its source, and a diagram shows how the results connect. A match means a source mentions the term. It is not proof of a link.</p>
-<details class="m sx-guide" id="sx-qhelp"><summary>Search tips and query syntax</summary>
+
+<div class="sx-w"><form class="sx-f" id="sx-f" role="search"><input id="sx-q" type="search" placeholder="Iran, 193.47.62.149, CVE-2026-142748, ransomware, APT28…" autocomplete="off" spellcheck="false" aria-label="Search all Argos data"><button type="submit">Search</button></form><details class="m sx-guide" id="sx-qhelp"><summary>Search tips and query syntax</summary><div class="sx-gp" role="dialog" aria-label="Search tips and query syntax"><div class="sx-gh"><b>Search tips and query syntax</b><button type="button" class="sx-gx" aria-label="Minimise search tips" title="Minimise (Esc)">&#8212;</button></div><div class="sx-gb">
 <h3>Keyboard and undo</h3>
 <p>Press <kbd>?</kbd> for the list. <kbd>Q</kbd> focuses the search box, <kbd>F</kbd> fits the diagram, <kbd>S</kbd> turns on select-several, <kbd>L</kbd> shows link labels, <kbd>Esc</kbd> unselects everything, <kbd>Ctrl</kbd>+<kbd>Z</kbd> goes back one change. The row above the diagram lists every filter that is on; click one to turn it off, or use Reset view. Your last filters and depth are remembered in this browser.</p>
 <h3>Suggestions as you type</h3>
@@ -115,8 +116,7 @@ a.sx-ex{display:inline-flex;align-items:center;text-decoration:none}.sx-why p{ma
 <p>The page says how it read your query. Each term has an <b>×</b> to remove it. With AND, the objects that link the two sides appear as chips; click one to drop it (it adds <code>NOT "name"</code>). A query that cannot be read shows a plain message saying what is wrong.</p>
 <h3>Limits</h3>
 <p>Searches run over the data Data Lab already holds, and results come from the feeds as they are: a match means something names the term, not that it is proven. Query results do not draw the relationship diagram. IOC categories such as c2 or botnet are not searchable with <code>tag:</code>.</p>
-</details>
-<div class="sx-w"><form class="sx-f" id="sx-f" role="search"><input id="sx-q" type="search" placeholder="Iran, 193.47.62.149, CVE-2026-142748, ransomware, APT28…" autocomplete="off" spellcheck="false" aria-label="Search all Argos data"><button type="submit">Search</button></form><div class="sx-chips"><button class="sx-ex" type="button">Germany</button><button class="sx-ex" type="button">193.47.62.149</button><button class="sx-ex" type="button">CVE-2026-142748</button><button class="sx-ex" type="button">ransomware</button><button class="sx-ex" type="button">tanker</button></div><div id="sx-o" aria-live="polite"></div></div>
+</div></div></details><div class="sx-chips"><button class="sx-ex" type="button">Germany</button><button class="sx-ex" type="button">193.47.62.149</button><button class="sx-ex" type="button">CVE-2026-142748</button><button class="sx-ex" type="button">ransomware</button><button class="sx-ex" type="button">tanker</button></div><div id="sx-o" aria-live="polite"></div></div>
 </div><div class="dltab" data-t="over"><div class="col" id="stats" style="margin-top:18px"></div>
 <h2 class="sec" id="s-finds">Findings and predictions</h2>
 <p class="m">Only results that survive false-discovery control (q below 0.05) are listed. Each forecast shows how it did in a backtest against a simple last-week forecast. If it did no better, it says so.</p>
@@ -221,4 +221,36 @@ document.querySelectorAll("#tab tbody tr[data-id]").forEach(function(tr){tr.oncl
 </script>
 <script>(function(){var T=["search","over","chart","data","corr","graph"];window.dlTab=function(t,noScroll){if(T.indexOf(t)<0)t="search";if(t==="corr"||t==="graph"){var fr=document.querySelector('.dltab[data-t="'+t+'"] iframe[data-src]');if(fr&&!fr.src)fr.src=fr.dataset.src}document.querySelectorAll(".dltab").forEach(function(d){d.classList.toggle("on",d.dataset.t===t)});document.querySelectorAll("#dltabs button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t);b.setAttribute("aria-selected",b.dataset.t===t)});try{sessionStorage.setItem("argos.dl.tab",t)}catch(e){}if(!noScroll)window.scrollTo(0,0)};document.querySelectorAll("#dltabs button").forEach(function(b){b.onclick=function(){dlTab(b.dataset.t)}});var t0="search";try{t0=sessionStorage.getItem("argos.dl.tab")||"search"}catch(e){}if(/[#&?]q=/.test(location.hash+location.search))t0="search";var hm=location.hash.match(/t=(search|over|chart|data|corr|graph)/);if(hm)t0=hm[1];dlTab(t0,1);document.getElementById("dltabs").addEventListener("click",function(e){var l=e.target.closest&&e.target.closest("a[href^=\"#s-\"]");if(!l)return;dlTab("over",1);var t=document.querySelector(l.getAttribute("href"));if(t){e.preventDefault();setTimeout(function(){t.scrollIntoView({behavior:"smooth",block:"start"})},30)}})})();</script><script src="datalab_fidelity.js?v=f2"></script>
 <script src="argos_tags.js?v=tg1"></script><script src="datalab_suggest.js?v=sg1"></script><script src="datalab_ux.js?v=ux1"></script><script src="datalab_query.js?v=q1"></script><script src="datalab_search.js?v=lab6"></script><script src="datalab_graphology.js?v=gx1"></script><script src="datalab_labels.js?v=lb5"></script><script src="datalab_live.js?v=lv3"></script><script src="datalab_plus.js"></script><script src="datalab_3d.js?v=3d2"></script>
-<script src="argos_footer.js"></script></body></html>
+<script src="argos_footer.js"></script><style id="sx-tips">
+/* search tips: a small link under the search box that opens a floating box */
+.sx-w{position:relative}
+.sx-guide{margin:8px 0 4px!important}
+.sx-guide>summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font:500 13px var(--a-sans,system-ui);color:var(--a-link,#9FC0EA);padding:2px 0;border:0;background:none}
+.sx-guide>summary::-webkit-details-marker{display:none}
+.sx-guide>summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
+.sx-guide[open]>summary::after{transform:rotate(225deg) translateY(-1px)}
+.sx-guide>summary:hover{text-decoration:underline}
+.sx-gp{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:60;max-width:880px;max-height:min(62vh,640px);display:flex;flex-direction:column;border-radius:14px;background:#161618;border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 60px rgba(0,0,0,.6);color:var(--a-ink-2,#BABAC0)}
+.sx-guide{position:relative;overflow:visible!important}
+.sx-gh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+.sx-gh b{font:700 14px var(--a-sans,system-ui);color:#fff}
+.sx-gx{width:30px;height:30px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:none;color:#fff;font:700 14px/1 var(--a-sans,system-ui);cursor:pointer}
+.sx-gx:hover{background:rgba(255,255,255,.08)}
+.sx-gb{overflow:auto;padding:4px 16px 16px;font-size:13.5px;line-height:1.55}
+.sx-gb h3:first-child{margin-top:10px}
+@media(max-width:700px){.sx-gp{position:fixed;left:8px;right:8px;top:auto;bottom:8px;max-height:70vh}}
+</style>
+<script id="sx-tips-js">
+(function(){function init(){var d=document.getElementById("sx-qhelp"),f=document.getElementById("sx-f");if(!d||!f)return setTimeout(init,200);
+var close=function(){if(d.open)d.open=false};
+d.querySelector(".sx-gx").addEventListener("click",function(e){e.preventDefault();e.stopPropagation();close();d.querySelector("summary").focus()});
+/* click anywhere outside the box closes it, except the search bar itself */
+document.addEventListener("mousedown",function(e){if(!d.open)return;if(d.contains(e.target)||f.contains(e.target))return;close()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&d.open){close()}});
+/* searching hides the tips: the form, Enter in the box, or an example chip */
+f.addEventListener("submit",close,true);
+document.getElementById("sx-q").addEventListener("keydown",function(e){if(e.key==="Enter")close()},true);
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".sx-ex"))close()},true)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init()})();
+</script>
+</body></html>

@@ -33,22 +33,37 @@ UA = {"User-Agent": "ArgosSentinel/1 (personal, read-only)"}
 old = L("country_facts.json") or {}
 wb, ok = {}, 0
 def get(code, source=None):
-    url = "https://api.worldbank.org/v2/country/all/indicator/%s?format=json&per_page=20000&mrnev=1%s" % (code, "&source=%d" % source if source else "")
-    j = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60).read(30_000_000))
-    out = {}
-    for r in (j[1] if isinstance(j, list) and len(j) > 1 and j[1] else []):
-        iso2 = (r.get("country") or {}).get("id") or ""
-        if r.get("value") is not None and re.fullmatch(r"[A-Z]{2}", iso2):
-            out[iso2] = [round(float(r["value"]), 3), r.get("date")]
+    """One World Bank indicator, latest non-empty value per country. The API now refuses per_page above about 500
+    (the old per_page=20000 call failed every time), so page through 300 rows at a time, with retries."""
+    out, page, pages = {}, 1, 1
+    while page <= pages:
+        url = "https://api.worldbank.org/v2/country/all/indicator/%s?format=json&per_page=300&page=%d&mrnev=1%s" % (code, page, "&source=%d" % source if source else "")
+        for attempt in range(3):
+            try:
+                j = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60).read(30_000_000)); break
+            except Exception:
+                if attempt == 2: raise
+                time.sleep(2 + 3 * attempt)
+        if not (isinstance(j, list) and len(j) > 1 and j[1]):
+            msg = (j[0].get("message") if isinstance(j, list) and j and isinstance(j[0], dict) else None)
+            if msg and not out: raise RuntimeError(str(msg)[:120])
+            break
+        pages = int((j[0] or {}).get("pages") or 1)
+        for r in j[1]:
+            iso2 = (r.get("country") or {}).get("id") or ""
+            if r.get("value") is not None and re.fullmatch(r"[A-Z]{2}", iso2):
+                out[iso2] = [round(float(r["value"]), 3), r.get("date")]
+        page += 1; time.sleep(.3)
     return out
 for code, *_ in IND:
     try: wb[code] = get(code); ok += 1
     except Exception as e: print("  world bank", code, "failed:", str(e)[:80])
-    time.sleep(.3)
+    time.sleep(.5)
 for code, _ in WGI:
-    try: wb[code] = get(code, 3); ok += 1
+    # The governance indicators were renamed GOV_WGI_* in the World Bank API; keep the short code as the key the Map reads.
+    try: wb[code] = get("GOV_WGI_" + code); ok += 1
     except Exception as e: print("  world bank WGI", code, "failed:", str(e)[:80])
-    time.sleep(.3)
+    time.sleep(.5)
 stale = False
 if ok == 0 and old.get("wb"):
     wb = old["wb"]; stale = True

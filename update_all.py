@@ -133,6 +133,7 @@ step("Translate regional headlines (local Llama)",["update_regional_translate.py
 step("arXiv cs.CR research papers",["update_arxiv.py"],optional=True,sid="arxiv",timeout=120)
 step("Search index (satellites, news, map layers)",["build_search_index.py"],optional=True,sid="searchindex",timeout=120)
 step("Header search catalog (stories, blog, IOCs, actors, CVEs)",["build_site_search.py"],optional=True,sid="sitesearch",timeout=120)
+step("Daily brief: rebuild with fresh threat feeds, stories and ransomware claims",["build_brief.py"],optional=True,sid="brief2",timeout=120)
 step("Country facts for the Map comparison (World Bank, wanted, sanctions)",["build_country_facts.py"],optional=True,sid="countryfacts",timeout=300)
 step("MITRE ATT&CK links (actor aliases, group-software-technique)",["build_attack_links.py"],optional=True,sid="attacklinks",timeout=300)
 step("Pulse summary file (the one small file Pulse loads)",["build_pulse_summary.py"],optional=True,sid="pulsesummary",timeout=60)
