@@ -75251,13 +75251,16 @@
    "status": "Developing",
    "severity": "High",
    "topic": "Data breach",
-   "updated": "2026-12-15",
+   "updated": "2026-12-19",
    "started": "2026-09-22",
    "takeaways": [
     "A 9 December letter from Representative Jamie Raskin says the FBI reported to Congress that at least 100,000 people's personal information was compromised and that the total will likely be much higher. [1][2]",
     "The data includes personnel records of agents and officers and security clearance investigation material on White House staff, federal judges and congressional staff, according to the letter. [1][2]",
     "The FBI has said a contractor failed to apply a security patch on a platform managed by a third party. [4][6]",
-    "The letter also raises a second, separate intrusion into the National Crime Information Center, about which the FBI has disclosed little. [1][2]"
+    "The letter also raises a second, separate intrusion into the National Crime Information Center, about which the FBI has disclosed little. [1][2]",
+    "Argos infers the flaw is Oracle PeopleSoft CVE-2026-35273 (CVSS 9.8, PeopleTools 8.61 and 8.62): the letter describes an Oracle PeopleTools flaw warned and patched in June with a three-day CISA deadline, which matches the 12 June KEV listing and 15 June due date. The FBI has not named the CVE. [1][8][10][12]",
+    "Sources disagree on what Oracle shipped on 10 June: SecurityWeek says mitigations only, not a full patch, The Hacker News says it was unclear whether a full fix was broadly available, while the letter and the FBI speak of a patch. This bears directly on the contractor-blame account. [1][9][11][14]",
+    "Mandiant, as relayed by The Hacker News, dates spring exploitation of this flaw to 27 May to 9 June 2026, before Oracle's alert, and says it notified more than 100 organisations, 68% in higher education. No source shows the FBI was among them; its intrusion was in September. [1][9]"
    ],
    "frameworks": [
     {
@@ -75277,9 +75280,58 @@
      "id": "T1213",
      "label": "Data from Information Repositories",
      "note": "Argos mapping."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1219",
+     "label": "Remote Access Software",
+     "note": "Argos mapping of MeshCentral agents seen in other victims of the June 2026 PeopleSoft campaign; not shown in the FBI intrusion. [9]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1560",
+     "label": "Archive Collected Data",
+     "note": "Argos mapping of zstd compression in staging-server command history from the June campaign; not shown in the FBI intrusion. [9]"
     }
    ],
    "timeline": [
+    {
+     "d": "2026-05-27",
+     "t": "Earliest exploitation of the PeopleSoft flaw in the wider campaign",
+     "x": "Mandiant, via The Hacker News, dates activity from 27 May to 9 June, before Oracle's alert. Not tied to the FBI. [9][10]",
+     "s": [
+      9,
+      10
+     ]
+    },
+    {
+     "d": "2026-06-10",
+     "t": "Oracle publishes its alert for CVE-2026-35273",
+     "x": "Revision 1 for PeopleTools 8.61 and 8.62; whether it delivered a full patch or mitigations is described differently by sources. [8][9][11]",
+     "s": [
+      8,
+      9,
+      11
+     ]
+    },
+    {
+     "d": "2026-06-12",
+     "t": "CISA lists the flaw; Canada and Singapore publish advisories",
+     "x": "The Cyber Centre notes the 12 June CISA listing; Singapore's agency issues its alert the same day. [12][13]",
+     "s": [
+      12,
+      13
+     ]
+    },
+    {
+     "d": "2026-06-15",
+     "t": "KEV remediation due date",
+     "x": "Qualys gives 15 June as the federal deadline, consistent with the letter's three-day figure. [1][10]",
+     "s": [
+      1,
+      10
+     ]
+    },
     {
      "d": "2026-09-22",
      "t": "ShinyHunters claims the breach",
@@ -75289,11 +75341,27 @@
      ]
     },
     {
+     "d": "2026-09-23",
+     "t": "FBI says it is investigating the claim",
+     "x": "The FBI says it is aware of a group's claim of 'very sensitive data' of thousands of agents and applicants, per the AP. [18]",
+     "s": [
+      18
+     ]
+    },
+    {
      "d": "2026-10-03",
      "t": "Second alleged leader reported arrested in Jordan",
      "x": "Follows a 15 September arrest of an alleged leader in the Netherlands. [4]",
      "s": [
       4
+     ]
+    },
+    {
+     "d": "2026-10-05",
+     "t": "FBI removes the contractor",
+     "x": "Reuters, relayed by CSO Online on 6 October, reports the removal and the FBI cyber chief's statement; Accenture and PeopleSoft are named only by two unnamed sources. [14]",
+     "s": [
+      14
      ]
     },
     {
@@ -75330,11 +75398,32 @@
      ]
     },
     {
+     "d": "2026-12-10",
+     "t": "FBI disputes the cover-up charge",
+     "x": "The FBI says on X that it did not hide anything; BleepingComputer and the AP report the exchange. [7][16]",
+     "s": [
+      7,
+      16
+     ]
+    },
+    {
      "d": "2026-12-15",
      "t": "Gap review",
      "x": "Argos rechecked the open gaps in this story against newly opened sources. [7]",
      "s": [
       7
+     ]
+    },
+    {
+     "d": "2026-12-19",
+     "t": "Argos deepens this story",
+     "x": "Adds Oracle's alert, government advisories, Qualys, Mandiant findings via The Hacker News and the October contractor reporting. [8][9][10][12][14]",
+     "s": [
+      8,
+      9,
+      10,
+      12,
+      14
      ]
     }
    ],
@@ -75346,7 +75435,8 @@
       "On 9 December Representative Jamie Raskin, the senior Democrat on the House Judiciary Committee, wrote to FBI Director Kash Patel that the FBI had told Congress at least 100,000 people were affected and that the number would likely be significantly higher. [1][2]",
       "The letter says the stolen material covers FBI agents and other federal, state and local officers, and security clearance investigation files on White House personnel, federal judges and congressional staff. [1][2]",
       "Clearance investigations are designed to find weaknesses that a foreign service could exploit, which Raskin gives as the reason the consequences are potentially catastrophic. [1][2]",
-      "Argos view: for private-sector readers the lesson is less about the FBI than about a contractor-run HR system that missed a critical patch while holding the most sensitive data the organisation has."
+      "Argos view: for private-sector readers the lesson is less about the FBI than about a contractor-run HR system that missed a critical patch while holding the most sensitive data the organisation has.",
+      "Update 19 December: Argos opened Oracle's own alert, two government advisories, Qualys and The Hacker News's relay of Mandiant's findings, and the September and October reporting on the FBI's explanation. They tie the letter's description to a specific, widely exploited PeopleSoft flaw and show that the 'missed patch' account is less settled than the FBI's wording suggests (see the sections on the flaw and on conflicting accounts)."
      ]
     },
     {
@@ -75356,7 +75446,22 @@
       "One report identifies the flaw as Oracle PeopleSoft CVE-2026-35273, rated 9.8 (single source for the CVE being the one used on the FBI). [3]",
       "According to the letter, the FBI and its contractor took the systems offline and about a month later restored them on a different software version that neither fixed the flaw nor included the patch, leaving the gap open for more than two months. [1]",
       "FBI cyber chief Brett Leatherman said the incident resulted from a security failure of a platform managed by a third-party organisation after a contractor failed to implement a security patch issued to secure it. [4][6]",
-      "Reuters, citing two people familiar with the matter, identified the organisation as Accenture; the FBI has not publicly named it and Accenture did not answer questions about the alleged patching failure. [4]"
+      "Reuters, citing two people familiar with the matter, identified the organisation as Accenture; the FBI has not publicly named it and Accenture did not answer questions about the alleged patching failure. [4]",
+      "Argos inference: the letter does not print a CVE number, but its description (an Oracle PeopleTools flaw, warned and patched in June, with CISA's three-day deadline) matches CVE-2026-35273, which CISA added to its exploited-flaw list on 12 June with a 15 June due date. The FBI has not itself named the CVE. [1][10][12]",
+      "Oracle's own alert calls the affected product PeopleSoft Enterprise PeopleTools 8.61 and 8.62. [8] Both the Canadian Cyber Centre and Singapore's cyber agency published advisories on 11 and 12 June. [12][13]",
+      "ShinyHunters first told reporters it had used a new PeopleSoft zero-day, which the FBI later contradicted by pointing to an unapplied patch. [7][14] Argos view: the two claims need not clash, because Mandiant dates exploitation of this flaw to the weeks before Oracle's 10 June alert (a zero-day then), while the FBI's breach was in September, after the flaw was public. [9]"
+     ]
+    },
+    {
+     "h": "The flaw in detail: CVE-2026-35273",
+     "p": [
+      "Oracle's alert, revision 1 dated 10 June 2026, rates CVE-2026-35273 at CVSS 9.8 in the Updates Environment Management component of PeopleSoft Enterprise PeopleTools 8.61 and 8.62. It is exploitable over HTTP without authentication and may result in remote code execution. [8]",
+      "Oracle credits Bobby Gould, Lucas Miller and Minh Giang of TrendAI's Zero Day Initiative and research team. [8]",
+      "The Hacker News places the flaw behind the Environment Management Hub, known as PSEMHUB, and says earlier, unsupported versions are probably vulnerable too. Qualys likewise calls earlier releases untested but likely affected, and says an unauthenticated request to a reachable PSEMHUB or PSIGW path can give code execution on the web tier. [9][10]",
+      "Qualys cautions that a version match alone does not prove exploitability, because it depends on configuration. [10]",
+      "Oracle's alert does not state that the flaw was exploited. [8][10] The Canadian Cyber Centre cites open-source reporting that it is exploited in the wild and notes the CISA listing on 12 June. [12] Singapore's agency also says it is reportedly being exploited. [13]",
+      "What shipped on 10 June is described inconsistently. SecurityWeek says Oracle released mitigations, not a full patch, and did not say whether the flaw was a zero-day. [11] The Hacker News says Oracle's patch document sits behind a support login and it was unclear whether a full fix was broadly available. [9] Oracle's alert refers readers to a patch availability document on its support site and calls the recommended mitigations a high-priority risk reduction measure. [8] Qualys tells readers to apply Oracle's fix and confirm the build through that document. [10] The Canadian advisory does not say whether a patch exists. [12]",
+      "Argos view: the sources Argos opened do not settle whether a complete fix existed on 10 June or only interim mitigations, and the date a full fix became available is not established here. That gap matters because the FBI's account rests on a patch having been 'explicitly issued'. [1][14]"
      ]
     },
     {
@@ -75367,7 +75472,12 @@
       "A late-September notice to employees said names, addresses, contact details, Social Security numbers, dates of birth and emergency contacts were obtained. [6]",
       "Media accounts of the published material also mention family contacts and employment and medical records (single source for medical records). [3]",
       "The letter says many employees learned of the breach from the news, and that tens of thousands of affected people had still not been notified when the FBI briefed Congress weeks later. [1]",
-      "The FBI has said FBIJobs.gov was an unclassified system. [6]"
+      "The FBI has said FBIJobs.gov was an unclassified system. [6]",
+      "Scale grew as reporting matured: on 23 September the FBI said it was investigating a group's claim of 'very sensitive data' belonging to thousands of agents and applicants, and by 9 December the FBI's own figure to Congress was at least 100,000 people. [1][18]",
+      "BleepingComputer says data samples confirmed employee home addresses, sensitive job assignments and family member information. [7] Bitdefender says Social Security numbers were exposed for some US residents and that the records extend to people working across the US government. [17]",
+      "For context, the same flaw was used earlier in a wider campaign: Mandiant dates exploitation from 27 May to 9 June 2026 and notified more than 100 organisations whose addresses matched vulnerable endpoints, 68% in higher education and mostly in the United States. [9] The University of Nottingham confirmed a breach, and Have I Been Pwned counts about 455,000 unique email addresses in the leaked set, according to The Hacker News. [9]",
+      "SecurityWeek reported the hackers claimed to have targeted 300 PeopleSoft instances at more than 100 organisations, and quotes a Zero Day Initiative researcher describing limited exploitation at that time. [11] Qualys notes no confirmed victim count has been published. [10]",
+      "No source opened links the FBI to the spring campaign; the letter places the FBI intrusion in September. [1][9]"
      ]
     },
     {
@@ -75376,7 +75486,12 @@
       "Initial access (T1190): exploitation of the unpatched Oracle application behind the jobs portal. [1][4]",
       "Visible impact (T1491.002): the site displayed a banner saying it had been seized by ShinyHunters. [5]",
       "Collection (T1213): theft of HR and applicant records; the group also named criminal justice and medical-related services, which is unconfirmed. [5]",
-      "Pressure: the group said the aim was to force the FBI to retract a May 2026 public warning about its tactics, not money. [3][4][5]"
+      "Pressure: the group said the aim was to force the FBI to retract a May 2026 public warning about its tactics, not money. [3][4][5]",
+      "Step by step, as far as sources allow: (1) Initial access (T1190): per the letter, attackers exploited a critical flaw in the software behind the site after the systems were restored on a version that did not fix it. [1]",
+      "(2) Lateral movement: ShinyHunters told BleepingComputer it moved from the jobs portal into FBI-managed AWS GovCloud infrastructure. This is the group's claim and the FBI has not confirmed it. [7]",
+      "(3) Collection and theft (T1213): the group claimed two to three terabytes; the letter repeats the figure as a claim, not a measured volume. [1][7]",
+      "(4) Pressure: a takeover banner on the site and a demand that the FBI retract its May advisory on the group. [5][16]",
+      "Artifacts from other victims of the June campaign give a fuller picture of how the flaw was used, though none is tied to the FBI. Mandiant's analysis of five staging servers, as relayed by The Hacker News, found custom MeshCentral remote-management agents disguised as Microsoft Azure binaries calling home to azurenetfiles.net, a lateral-movement script, and command history showing data compressed with zstd and an outbound SSH connection to the server hosting the public mirror of the leak site. [9] The same report says the exploit chain may capture machine-account NetNTLM hashes through outbound SMB. [9]"
      ]
     },
     {
@@ -75386,7 +75501,10 @@
       "An alleged leader was arrested in the Netherlands on 15 September and a second, Saif al-Din Khader, known as Rey, was reportedly arrested in Jordan and is cooperating. [4]",
       "After first threatening to publish the data, the group told reporters it had withdrawn the threat. [6]",
       "Argos view: a criminal group's promise not to publish gives no assurance; assume copies exist.",
-      "The separate NCIC intrusion has been tied to China in New York Times reporting that another outlet relays; China denies it and the director declined to comment on attribution (single source). [3]"
+      "The separate NCIC intrusion has been tied to China in New York Times reporting that another outlet relays; China denies it and the director declined to comment on attribution (single source). [3]",
+      "Mandiant attributes the June PeopleSoft exploitation to the cluster it tracks as UNC6240, according to The Hacker News, and Qualys writes it as UNC6240/ShinyHunters while describing the link as a high-confidence assessment from external reporting rather than settled fact. [9][10] Argos has not seen Mandiant's own report, so this rests on two secondary relays that may share one origin.",
+      "On motive, the AP reports that ShinyHunters said it acted because of what it called false claims in a May FBI advisory describing the group as a criminal organisation. [16]",
+      "BleepingComputer says a suspected member known as Rey was reportedly detained in Jordan in late September and began cooperating, and that the director announced another suspected co-conspirator's arrest in October. [7] The earlier timeline in this story dates the Jordan arrest to 3 October, from SecurityWeek, so the date of that arrest differs between sources. [4][7]"
      ]
     },
     {
@@ -75401,9 +75519,14 @@
     {
      "h": "Indicators, detection and hunting",
      "p": [
-      "None of the sources read for this story lists indicators of compromise. [1][4][5]",
+      "None of the sources read for this story lists indicators from the FBI's own intrusion. [1][4][5][7]",
       "For PeopleSoft owners, Google had previously warned that ShinyHunters was targeting vulnerable instances to steal data. [4]",
-      "Argos hunting suggestion: for any internet-facing PeopleSoft tier, confirm the June fix is present on the running software, not only on the version that was patched before a rebuild or restore, and review web logs from June onwards for unexpected files, processes and bulk exports."
+      "The Hacker News and Qualys list the following from other victims of the June 2026 campaign. They are not shown to have been present at the FBI. [9][10]",
+      "Web logs: external or untrusted POST requests to /PSEMHUB/hub or /PSIGW/HttpListeningConnector; Qualys advises looking from 27 May 2026 onward. [9][10]",
+      "Files: unexpected .jsp files under the PSEMHUB.war web application directory, odd folders named logs, persistantstorage or scratchpad under PSEMHUB paths, and recently changed .xml files under envmetadata/data/environment in the web document root, which The Hacker News says can be abused for persistence that fires on the next restart. [9]",
+      "Network and tooling: outbound SMB on port 445 from PeopleSoft hosts to external destinations; unauthorised MeshCentral agents, reportedly disguised as Azure-related services, contacting azurenetfiles.net; the marker file README-IF-YOU-SEE-THIS-YOUVE-BEEN-HACKED.TXT in PeopleSoft directories; and a script named [victim]_fanout.sh, where the bracketed part is a placeholder as the sources write it. [9][10]",
+      "Qualys also lists lower-confidence artifacts from social-media sources and says to use them only if corroborated internally; Argos does not reproduce them. [10]",
+      "Argos hunting suggestion: for any internet-facing PeopleSoft tier, confirm the fix or mitigation is present on the running software, including rebuilt, restored, standby and disaster-recovery nodes, not only on the version that was patched before a restore, and review web logs from late May onward. [10]"
      ]
     },
     {
@@ -75412,7 +75535,12 @@
       "The FBI says it removed the contractor and took steps to limit further risk. [4]",
       "The patch closes the entry point but cannot recall data already taken, including Social Security numbers and clearance files that do not expire. [1][6]",
       "Argos view: affected people and their employers should expect targeted phishing, impersonation calls and fraud attempts that quote real personal details for years. Brief help desks to treat caller knowledge of personal data as proving nothing.",
-      "Argos view: after any restore or version change, rerun vulnerability checks before returning a system to the internet. The timeline in the letter suggests this is where the control failed."
+      "Argos view: after any restore or version change, rerun vulnerability checks before returning a system to the internet. The timeline in the letter suggests this is where the control failed.",
+      "Sources describe the following controls for the PeopleSoft flaw: on multi-server setups disable the Environment Management Hub service, on single-server setups remove the PSEMHUB application, and if neither is possible block external access to /PSEMHUB/* and /PSIGW/HttpListeningConnector at the perimeter. [9][10]",
+      "Mandiant says web-application-firewall body inspection alone is not enough because it can be bypassed, and The Hacker News says restricting these endpoints does not break normal user sessions. [9]",
+      "Qualys adds blocking outbound SMB on port 445 from PeopleSoft hosts to untrusted destinations, checking that remote-management tooling on those hosts is authorised, verifying every node including cloned, cloud-hosted and managed environments, and planning migration off unsupported releases. [10]",
+      "Oracle points to its patch availability document for installation instructions and Singapore's agency says to update to the latest version immediately. [8][13]",
+      "Argos view: none of these steps removes an intruder already present or recalls data already taken, so a restored or upgraded system needs a compromise check, not only a version check."
      ]
     },
     {
@@ -75421,7 +75549,12 @@
       "One insurance trade outlet highlights accumulation risk from shared platforms and the need to audit third-party access at policy renewal. [3]",
       "The same PeopleSoft flaw was used in a spring campaign against more than 100 organisations, including the National Association of Insurance Commissioners (single source). [3]",
       "Argos view: financial firms should check whether staff who dealt with federal investigators, held clearances or previously worked in law enforcement are now higher-value social engineering targets.",
-      "Argos view: contracts with managed-platform suppliers should state patch deadlines for actively exploited flaws and require evidence of the running version after any restore."
+      "Argos view: contracts with managed-platform suppliers should state patch deadlines for actively exploited flaws and require evidence of the running version after any restore.",
+      "The dispute with Congress is partly about process. Raskin calls the breach the product of extreme negligence, says the FBI knew of the flaw and did not adequately address it, and links it to the loss of experienced cyber staff. [16]",
+      "The FBI rejects the cover-up charge, saying through its Rapid Response account that it did not hide anything and that the director personally briefed select lawmakers and offered phone briefings. [16] BleepingComputer adds that the FBI said Raskin may be misinformed and that it notified Congress before the required timeline, and that it did not address the allegations about written documentation or limited disclosure. [7]",
+      "Commentators quoted by ITPro disagree on blame: one warns that if the missed patch was outside the contractor's control, removing the contractor could be a dangerous mistake, and another says accountability stays with the organisation and recommends contracts with patch deadlines, proof of patching and audit rights. [15] These are opinions, not findings.",
+      "Argos view for financial-services and critical-infrastructure readers: the exposure is a supplier-managed HR or recruitment platform holding vetting data, which sat outside the owner's day-to-day control. Contract terms should name patch deadlines for actively exploited flaws, require evidence of the running build after any restore, and give the customer audit rights. No source opened reports a regulator fine or a lawsuit; the visible consequences are congressional oversight and the contractor's removal. [1][14][16]",
+      "Bitdefender advises people who receive unsolicited recruitment or breach-related messages to contact the FBI only through channels they verify themselves, and US residents whose Social Security numbers may have been exposed to consider a credit freeze and a review of their credit reports. [17]"
      ]
     },
     {
@@ -75429,7 +75562,12 @@
      "p": [
       "ShinyHunters first said it used a new PeopleSoft zero-day; the FBI says a contractor failed to apply an available patch, and the letter points to a June fix. [1][4][5]",
       "Estimates of scope run from a September description of thousands of employees, to the FBI's floor of 100,000 people, to the group's claim of nearly everyone who worked or applied there. [1][5][6]",
-      "Early on, the FBI said it had not determined whether the breach point was a third party or its own systems. [5]"
+      "Early on, the FBI said it had not determined whether the breach point was a third party or its own systems. [5]",
+      "Patch or mitigation: the letter and the FBI describe a June patch that a contractor failed to apply, while SecurityWeek and The Hacker News describe, on or about 10 and 11 June, mitigations only or an unclear fix position. [1][9][11][14] Argos cannot reconcile these from the pages opened.",
+      "Zero-day or missed patch: ShinyHunters said new zero-day, the FBI says missed patch, and Mandiant dates the flaw as a zero-day only for the spring campaign. [7][9][14]",
+      "Who is to blame: the FBI's statement frames a contractor failure, while the letter says the FBI and its contractor together restored the systems on a version that did not fix the flaw, so the letter does not assign the decision to one party. [1][14] Reuters, through two unnamed sources, identified the contractor as Accenture and the platform as PeopleSoft. The FBI did not confirm either name, and the CSO page carries no response from Accenture or Oracle. [14]",
+      "Date of the FBI's patch explanation: this story's earlier timeline cites 9 October from ABC News, while Reuters, relayed by CSO on 6 October, reports the statement and the contractor's removal as of Monday 5 October. [6][14] The statement itself is the same.",
+      "Size: from 'thousands' on 23 September, to at least 100,000 on 9 December, to the group's claim of nearly everyone who worked or applied there. [1][7][18]"
      ]
     },
     {
@@ -75437,7 +75575,11 @@
      "p": [
       "The final number affected, whether other FBI systems were entered, whether the data has been sold or shared, and who accessed NCIC are all open. [1][2]",
       "The FBI had not immediately responded to the Associated Press about the letter. [2]",
-      "Argos view: the assessment would change if data appears for sale, if a court filing sets out the intrusion path, or if the bureau publishes a revised count."
+      "Argos view: the assessment would change if data appears for sale, if a court filing sets out the intrusion path, or if the bureau publishes a revised count.",
+      "Whether the flaw the FBI means is CVE-2026-35273, which the FBI has not stated; which software build the restored system ran; whether a full vendor patch or only mitigations existed on the date of the restore; and what the contractor was told and when. [1][8][11]",
+      "Whether the group's claim of lateral movement into AWS GovCloud is true, and whether any of the June campaign's tooling appeared at the FBI. [7][9]",
+      "How many people have been notified, and exactly what clearance material was taken. [1][7]",
+      "What would change the assessment: a revised victim count, evidence that data is for sale, an FBI or Oracle statement on the exact CVE and build, a court filing describing the intrusion path, or testimony from the director."
      ]
     },
     {
@@ -75449,16 +75591,16 @@
     {
      "h": "Argos assessment and outlook",
      "p": [
-      "Argos assessment: High and Developing. Confidence is high that the breach occurred and that a missed patch is the FBI's stated cause, moderate on the scale figures, which come through a congressional letter, and low on claims about further access.",
-      "High rather than Critical because there is no new exploitable flaw for readers to patch beyond the June PeopleSoft fix; the damage is to the people in the files.",
-      "Outlook for 7 to 30 days (Argos): expect pressure for testimony before year end, more notification detail, and possibly a higher count. With Democrats due to control the House next month, further disclosure about both breaches is likely."
+      "Argos assessment: High and Developing. Confidence is high that the breach occurred and that an unpatched PeopleSoft flaw is the FBI's stated cause. It is moderate that the flaw is CVE-2026-35273, because the match rests on the letter's description and CISA's listing rather than an FBI statement. It is moderate on the scale figures, which come through a congressional letter, and low on claims about further access and on the patch-versus-mitigation question. [1][8][10][12]",
+      "High rather than Critical because there is no new exploitable flaw for readers to patch beyond the June PeopleSoft guidance; the damage is to the people in the files.",
+      "Outlook for 7 to 30 days (Argos): expect pressure for testimony before year end, as the letter demands, more detail on notifications, and possibly a higher count. [1] With Democrats due to control the House next month, further disclosure about both breaches is likely. Operators of PeopleSoft should treat any internet-facing PeopleTools 8.61 or 8.62 host as a priority hunt target regardless of the FBI outcome. [8][10]"
      ]
     }
    ],
    "actions": [
     {
      "priority": "P1",
-     "a": "Verify the Oracle PeopleSoft CVE-2026-35273 fix on every running instance, including rebuilt or restored ones",
+     "a": "Verify the Oracle PeopleSoft CVE-2026-35273 fix or mitigation on every running instance, including rebuilt, restored, standby and DR nodes",
      "owner": "ERP platform lead",
      "when": "within 48 h",
      "invest": "hours",
@@ -75466,7 +75608,9 @@
      "metric": "Version evidence recorded per instance",
      "src": [
       1,
-      3
+      3,
+      8,
+      10
      ]
     },
     {
@@ -75494,13 +75638,44 @@
       1,
       6
      ]
+    },
+    {
+     "priority": "P1",
+     "a": "Hunt PeopleSoft web logs from 27 May 2026 for external POSTs to /PSEMHUB/hub and /PSIGW/HttpListeningConnector, unexpected JSP and XML files under PSEMHUB paths, and outbound SMB on 445",
+     "owner": "SOC lead",
+     "when": "within 48 h",
+     "invest": "hours",
+     "risk": "Undetected compromise of an internet-facing PeopleSoft tier",
+     "metric": "Hunt completed and results recorded for each host",
+     "src": [
+      9,
+      10
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Where the fix cannot be confirmed, disable the Environment Management Hub or block external access to /PSEMHUB/* and /PSIGW/HttpListeningConnector at the perimeter",
+     "owner": "ERP platform lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Unauthenticated code execution on the PeopleSoft web tier",
+     "metric": "Paths unreachable from outside, confirmed by external test",
+     "src": [
+      9,
+      10
+     ]
     }
    ],
-   "assets": "HR, recruitment and ERP platforms run by third parties (Oracle PeopleSoft in particular), and staff whose personal or vetting data may be held by government agencies.",
+   "assets": "HR, recruitment and ERP platforms run by third parties (Oracle PeopleSoft PeopleTools 8.61 and 8.62 in particular, and any unsupported earlier releases), their web tiers and restore or DR copies, and staff whose personal or vetting data may be held by government agencies.",
    "gaps": [
     "Checked 15 Dec, still not public: indicators [7].",
     "Checked 15 Dec, still not public: the final count of affected people [7].",
-    "Checked 15 Dec, still not public: how NCIC was accessed [7]."
+    "Checked 15 Dec, still not public: how NCIC was accessed [7].",
+    "Checked 19 Dec: the FBI has not named the CVE; the link to CVE-2026-35273 is Argos's inference from the letter and CISA's listing. [1][12]",
+    "Checked 19 Dec: sources disagree on whether Oracle's 10 June release was a full patch or interim mitigations. [8][9][11]",
+    "NVD's entry for the CVE could not be read, so the CVSS vector and KEV details here come from Oracle, Qualys and the Cyber Centre. [8][10][12]",
+    "Mandiant's own report was not opened; its findings are taken from The Hacker News and Qualys. [9][10]",
+    "Reuters' original report on the contractor was not opened; it is taken from CSO Online. [14]"
    ],
    "sources": [
     {
@@ -75558,11 +75733,118 @@
      "date": "10 December 2026",
      "url": "https://www.bleepingcomputer.com/news/security/shinyhunters-fbi-breach-exposed-sensitive-data-of-at-least-100-000-people/",
      "type": "News"
+    },
+    {
+     "n": 8,
+     "title": "Oracle Security Alert Advisory - CVE-2026-35273",
+     "pub": "Oracle",
+     "date": "10 Jun 2026",
+     "url": "https://www.oracle.com/security-alerts/alert-cve-2026-35273.html",
+     "type": "Primary (vendor advisory)"
+    },
+    {
+     "n": 9,
+     "title": "ShinyHunters exploits Oracle PeopleSoft (CVE-2026-35273)",
+     "pub": "The Hacker News",
+     "date": "11 Jun 2026",
+     "url": "https://thehackernews.com/2026/06/shinyhunters-exploits-oracle-peoplesoft.html",
+     "type": "News (relays Mandiant findings)"
+    },
+    {
+     "n": 10,
+     "title": "CVE-2026-35273 - Defending Against the Oracle PeopleSoft PSEMHUB Authentication Bypass",
+     "pub": "Qualys ThreatPROTECT",
+     "date": "18 Jun 2026",
+     "url": "https://threatprotect.qualys.com/2026/06/18/cve-2026-35273-defending-against-the-oracle-peoplesoft-psemhub-authentication-bypass/",
+     "type": "Vendor analysis"
+    },
+    {
+     "n": 11,
+     "title": "Oracle Addresses PeopleSoft Vulnerability Amid Reports of Zero-Day Attacks",
+     "pub": "SecurityWeek",
+     "date": "Jun 2026 (page gives only 'Thursday')",
+     "url": "https://www.securityweek.com/oracle-addresses-peoplesoft-vulnerability-amid-reports-of-zero-day-attacks/amp/",
+     "type": "News"
+    },
+    {
+     "n": 12,
+     "title": "Oracle security advisory (AV26-587) - Update 1",
+     "pub": "Canadian Centre for Cyber Security",
+     "date": "11 Jun 2026, updated 12 Jun 2026",
+     "url": "https://cyber.gc.ca/en/alerts-advisories/oracle-security-advisory-av26-587",
+     "type": "Primary (government advisory)"
+    },
+    {
+     "n": 13,
+     "title": "Critical Vulnerability in Oracle PeopleSoft Enterprise PeopleTools (AL-2026-072)",
+     "pub": "Cyber Security Agency of Singapore",
+     "date": "12 Jun 2026",
+     "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-072/",
+     "type": "Primary (government advisory)"
+    },
+    {
+     "n": 14,
+     "title": "FBI removes contractor working with its PeopleSoft system after data breach, says report",
+     "pub": "CSO Online (relaying Reuters)",
+     "date": "6 Oct 2026",
+     "url": "https://www.csoonline.com/article/4231356/fbi-removes-contractor-working-with-its-peoplesoft-system-after-data-breach-says-report.html",
+     "type": "News"
+    },
+    {
+     "n": 15,
+     "title": "Accenture contractor removed over blunder in lead up to FBI breach",
+     "pub": "ITPro",
+     "date": "7 Oct 2026",
+     "url": "https://www.itpro.com/security/accenture-contractor-removed-over-blunder-in-lead-up-to-fbi-breach",
+     "type": "News with expert commentary"
+    },
+    {
+     "n": 16,
+     "title": "Hack of FBI Jobs Portal Compromised Personal Information on at Least 100,000 People, Lawmaker Says",
+     "pub": "SecurityWeek (Associated Press)",
+     "date": "11 Dec 2026",
+     "url": "https://www.securityweek.com/hack-of-fbi-jobs-portal-compromised-personal-information-on-at-least-100000-people-lawmaker-says/amp/",
+     "type": "News"
+    },
+    {
+     "n": 17,
+     "title": "FBI jobs portal data breach affects at least 100,000 people",
+     "pub": "Bitdefender Hot for Security",
+     "date": "11 Dec 2026",
+     "url": "https://www.bitdefender.com/en-au/blog/hotforsecurity/fbi-jobs-portal-data-breach",
+     "type": "Vendor blog"
+    },
+    {
+     "n": 18,
+     "title": "FBI investigates hackers' claim to have stolen sensitive employee data, compromised jobs website",
+     "pub": "CTV News (Associated Press)",
+     "date": "23 Sep 2026",
+     "url": "https://www.ctvnews.ca/world/article/fbi-investigates-hackers-claim-to-have-stolen-sensitive-employee-data-compromised-jobs-website/",
+     "type": "News"
     }
    ],
    "related": {
     "q": "ShinyHunters"
-   }
+   },
+   "iocs": [
+    {
+     "type": "domain",
+     "value": "azurenetfiles.net",
+     "confidence": "Reported for the June 2026 PeopleSoft campaign (MeshCentral agents calling home); Argos reads the two reports as sharing one Mandiant origin; not shown at the FBI",
+     "source": "The Hacker News, Qualys [9][10]"
+    }
+   ],
+   "detections": [
+    {
+     "lang": "sigma",
+     "title": "External POST to PeopleSoft EMHub or integration gateway paths (paths named by Mandiant and Qualys; validate and exclude known internal and partner sources before use)",
+     "code": "title: POST to PeopleSoft PSEMHUB hub or PSIGW listening connector\nlogsource:\n  category: webserver\ndetection:\n  selection:\n    cs-method: 'POST'\n    cs-uri-stem|contains:\n      - '/PSEMHUB/hub'\n      - '/PSIGW/HttpListeningConnector'\n  condition: selection\nlevel: medium",
+     "src": [
+      9,
+      10
+     ]
+    }
+   ]
   },
   {
    "id": "citrix-netscaler-ctx697390-december",
