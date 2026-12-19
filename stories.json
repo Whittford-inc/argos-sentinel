@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "stories": [
   {
    "id": "orova-ransomware-extortion-esxi-locker-2026-12",
@@ -1678,7 +1678,7 @@
    "severity": "Medium",
    "topic": "Data breach",
    "started": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-19",
    "takeaways": [
     "On 18 December the UK's data protection regulator published a reprimand of HM Revenue and Customs over a 2023 intrusion in which about 8.5 million customer contact records were extracted from a legacy data centre. [1][2][3]",
     "The entry point was CVE-2017-10271, a remote-code-execution flaw in Oracle WebLogic Server that a third party reported to HMRC in March 2023; HMRC decided not to patch it because it planned to leave the data centre. [1][2]",
@@ -1713,6 +1713,14 @@
      "x": "The Record describes the WebLogic flaw as first disclosed in 2017 and easily exploitable. [1]",
      "s": [
       1
+     ]
+    },
+    {
+     "d": "2017-10-17",
+     "t": "Oracle ships the fix in its October 2017 update",
+     "x": "Oracle's October 2017 Critical Patch Update advisory lists CVE-2017-10271 in WebLogic Server; its modification history shows the initial release on 17 October 2017, a later change to the CVSS score on 15 December 2017 and a change to the protocol listed for this CVE on 15 February 2018. [6]",
+     "s": [
+      6
      ]
     },
     {
@@ -1798,8 +1806,9 @@
     {
      "h": "Background and root cause",
      "p": [
-      "CVE-2017-10271 is a remote-code-execution flaw in Oracle WebLogic Server. [5] CISA's Known Exploited Vulnerabilities catalogue lists it, with the entry added on 10 February 2022, a remediation due date of 10 August 2022, and the field for ransomware-campaign use set to Known. [5] The catalogue entry says only that the product contains a vulnerability allowing remote code execution and instructs users to apply vendor updates. [5]",
-      "The affected component and precondition, as the sources describe them, are a WebLogic server reachable by the attacker in a legacy data centre. [1][2] The sources do not give the affected WebLogic versions or say whether the server faced the internet, and Argos has not opened Oracle's advisory, so Argos does not state version ranges. [1][2][5]",
+      "CVE-2017-10271 is a remote-code-execution flaw in Oracle WebLogic Server. [5] CISA's Known Exploited Vulnerabilities catalogue lists it, with the entry added on 10 February 2022, a remediation due date of 10 August 2022, and the field for ransomware-campaign use set to Known. [5] The catalogue entry says only that the product contains a vulnerability allowing remote code execution and instructs users to apply vendor updates. [5] Oracle's own advisory lists the flaw under WebLogic Server, component WLS Security, protocol T3, exploitable over the network without authentication, with a CVSS 3.0 base score of 7.5 and low attack complexity. [6]",
+      "The affected component and precondition, as the HMRC sources describe them, are a WebLogic server reachable by the attacker in a legacy data centre. [1][2] Oracle's advisory names the supported WebLogic Server versions affected as 10.3.6.0.0, 12.1.3.0.0, 12.2.1.1.0 and 12.2.1.2.0. [6] None of the HMRC sources says which version HMRC ran or whether the server faced the internet, so Argos does not say whether HMRC's server was in that range. [1][2][3]",
+      "The sources characterise the flaw differently. Oracle's scoring gives no confidentiality or integrity impact and a high availability impact, while CISA's catalogue describes remote code execution and The Record calls the flaw easily exploitable. [1][5][6] Argos has not reconciled these; the advisory page Argos opened was a stored copy of the 2017 advisory with later revisions noted in its history, and Argos did not open the NVD record, which did not load. [6]",
       "Argos view: the control failure was not technical complexity. The Record reports that HMRC's patch policy required high-risk fixes within 30 days while the government's Cyber Essentials standard calls for 14 days, and that HMRC had not scanned the systems for vulnerabilities or run penetration tests beforehand. [1] The regulator found that HMRC breached data protection law; City AM dates the breaches from May 2018 and The Record from 2018, both to 2024. [1][2]",
       "HMRC told the regulator that attackers also tried CVE-2020-2555, a second Oracle flaw, without success. [1][4] The CISA catalogue lists that flaw as added on 3 November 2021 and describes it as unauthenticated remote code execution over T3 or HTTP in Oracle Coherence and other Oracle products. [5]"
      ]
@@ -1837,7 +1846,7 @@
      "h": "Mitigation and what it does not cover",
      "p": [
       "HMRC says that during 2024 it eliminated the specific risk from vulnerabilities in the legacy data centre, added measures to protect customer data, and is strengthening monitoring and moving from legacy data centres to cloud-based platforms, with closure of the remaining ones expected by the end of 2028. [3] It will report progress annually in its Annual Report and Accounts. [3]",
-      "The vendor-level fix for CVE-2017-10271 is applying Oracle's update, per CISA's required action. [5] What that does not cover is the governance gap: HMRC would not say whether other legacy systems still carry unpatched flaws. [1]",
+      "The vendor-level fix for CVE-2017-10271 is applying Oracle's update, which the vendor first shipped in October 2017, per CISA's required action. [5][6] What that does not cover is the governance gap: HMRC would not say whether other legacy systems still carry unpatched flaws. [1]",
       "It also does not address the people whose data was taken. [1][3] HMRC decided not to contact the 8.5 million, citing the low-risk assessment, while its own breach report warned that those affected could be targeted by phishing and that the details could be sold on the dark web. [1][3] The regulator did not find that HMRC was legally required to notify them, but said that without notification they may be unable to attribute any harm to the breach. [1][4]"
      ]
     },
@@ -1954,9 +1963,10 @@
    "gaps": [
     "The reprimand text was not opened by Argos; findings come from HMRC's response and news accounts. [1][2][3]",
     "Attacker identity, tooling and the path from the WebLogic server to the records are not published. [1][2]",
-    "WebLogic versions affected and whether the server faced the internet are not stated. [1][2]",
+    "Whether HMRC's WebLogic server ran one of the versions Oracle lists as affected, and whether it faced the internet, is not stated. [1][2][6]",
     "The sources disagree on whether extra sensitive fields were taken for one person. [2][3]",
-    "Whether other HMRC legacy systems carry unpatched flaws was not answered. [1]"
+    "Whether other HMRC legacy systems carry unpatched flaws was not answered. [1]",
+    "The NVD record for CVE-2017-10271 could not be opened, so the NVD scoring was not checked against Oracle's. [6]"
    ],
    "related": {
     "q": "HMRC"
@@ -2001,6 +2011,14 @@
      "date": "17 Dec 2026",
      "url": "kev.json",
      "type": "Argos data"
+    },
+    {
+     "n": 6,
+     "title": "Oracle Critical Patch Update Advisory - October 2017",
+     "pub": "Oracle",
+     "date": "17 Oct 2017",
+     "url": "https://www.oracle.com/security-alerts/cpuoct2017.html",
+     "type": "Vendor advisory"
     }
    ]
   },

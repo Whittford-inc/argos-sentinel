@@ -59,7 +59,7 @@ details.an-d{margin:6px 0}details.an-d summary{cursor:pointer;font-weight:600}
 </details>
 <div id="an-sr" class="sr-only" role="status" aria-live="polite"></div><div id="an-out"></div><div id="an-triage" hidden aria-hidden="true"></div>
 <p class="an-m" id="an-meta"></p></main>
-<script src="analyze_engine.js"></script><script src="analyze_fuzzy.js"></script><script src="analyze_yara.js"></script><script src="analyze_formats.js"></script><script src="analyze_docs.js"></script><script src="analyze_packs.js"></script><script src="analyze_extra.js"></script>
+<script src="analyze_engine.js"></script><script src="analyze_fuzzy.js"></script><script src="analyze_yara.js"></script><script src="analyze_formats.js"></script><script src="analyze_docs.js"></script><script src="analyze_packs.js"></script><script src="analyze_dlctx.js"></script><script src="analyze_extra.js"></script>
 <script>(function(){
 var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
 var out=document.getElementById("an-out"),CFG=null,META=null,LAST=null,MAXB=256*1024*1024;
@@ -108,7 +108,14 @@ function tagsHtml(r){var t=r.tags;if(!t)return"";
  h+=t.matches.slice(0,40).map(function(m){var r2=m.row,a=L(r2.a),f=L(r2.f);
   return'<div class="an-f"><div class="an-s">'+E(r2.t)+' · <span class="an-ioc">'+E(ArgosAnalyze.defangOne(m.value,r2.t==="url"?"urls":r2.t==="ipv4"?"ips":r2.t==="domain"?"domains":"x"))+'</span></div><div>'+a.map(function(x){return'<a class="an-t a" href="lookup.html?q='+encodeURIComponent(x)+'">'+E(x)+"</a>"}).join("")+f.map(function(x){return'<a class="an-t" href="lookup.html?q='+encodeURIComponent(x)+'">'+E(x)+"</a>"}).join("")+L(r2.g).concat(L(r2.s)).map(attackChip).join("")+L(r2.q).slice(0,8).map(attackChip).join("")+(L(r2.q).length>8?'<span class="an-m"> +'+(L(r2.q).length-8)+" more techniques</span>":"")+'</div>'+
    (r2.fp?'<div class="an-err">Possible false positive: '+E(r2.fp)+"</div>":"")+kv([["Category",r2.c],["Confidence",(r2.cf||"")+" · "+(r2.n||1)+" source"+(r2.n==1?"":"s")],["Seen",(r2.fs||r2.ls)?(r2.fs||"?")+" to "+(r2.ls||"?"):""],["Sources",L(r2.so).map(lic).join(", "),1]])+(/^https?:\/\//.test(r2.rf||"")?'<div class="an-s"><a href="'+E(r2.rf)+'" target="_blank" rel="noopener">Reference</a></div>':"")+'</div>'}).join("");
- return h+(t.matches.length>40?'<div class="an-m">+'+(t.matches.length-40)+' more in the JSON report</div>':"")+'</div>'}
+ return h+(t.matches.length>40?'<div class="an-m">+'+(t.matches.length-40)+' more in the JSON report</div>':"")+'</div><div id="an-dlctx" aria-live="off"></div>'}
+var DLJ=null;
+function hydrateDl(r){var el=document.getElementById("an-dlctx");if(!el||!r||!r.tags||!r.tags.matches||!r.tags.matches.length||!window.ArgosDlCtx)return;
+ var names=(r.tags.names&&r.tags.names.length?r.tags.names:(function(){var c={};r.tags.matches.forEach(function(m){String(m.row.a||"").split(";").concat(String(m.row.f||"").split(";")).filter(Boolean).forEach(function(n){c[n]=1})});return Object.keys(c)})()).slice(0,12);
+ if(!names.length)return;
+ var go=function(D){if(!document.body.contains(el))return;el.innerHTML=ArgosDlCtx.html(ArgosDlCtx.contextFor(names,D),dlq)};
+ if(DLJ)return go(DLJ);
+ fetch("datalab.json").then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(D){DLJ=D;go(D)}).catch(function(){go(null)})}
 function actionsHtml(r){var dl=(r.datalab||[]).slice(0,6);
  return'<div class="an-c"><div class="an-row"><button class="an-btn" type="button" id="an-dj">Download JSON report (reopen it later)</button><button class="an-btn" type="button" id="an-dm">Download Markdown report</button><button class="an-btn g" type="button" id="an-pr">Print triage sheet</button>'+dl.map(function(d){return'<a class="an-btn g" href="'+E(dlq(d.q))+'">Explore in Data Lab: '+E(d.q.length>24?d.q.slice(0,12)+"…":d.q)+'</a>'}).join("")+'</div><div class="an-m">Reports hold hashes, findings and defanged indicators, never the file contents.</div><label class="an-s" for="an-notes" style="display:block;margin-top:8px"><b>Analyst notes</b> (kept in the reports you download)</label><textarea class="an-ta" id="an-notes" style="min-height:60px" placeholder="Where it came from, ticket number, what you decided…" spellcheck="true">'+E(r.caseNotes||r.analyst_notes||"")+'</textarea></div>'}
 /* ---- file result sections ---- */
@@ -134,7 +141,7 @@ function render(r,cfg){
   h+=actionsHtml(r)+packHtml(r)+findingsHtml(r,r.saved?"":"cd")+layersHtml(r)+(r.saved||!r.text?"":'<div class="an-c"><h2>Source</h2>'+codeView(r.text,flatMatches(r),"cd")+"</div>")+iocsHtml(r)+tagsHtml(r);}
  else if(r.kind==="indicators"){h+=actionsHtml(r)+iocsHtml(r)+tagsHtml(r)}
  else{var d=r.details||{},sc=r.script;h+=sampleHtml(r)+actionsHtml(r)+hashesHtml(r)+(r.saved?"":entropyHtml(r))+packHtml(r)+findingsHtml(r,sc?"cd":"")+formatsHtml(r)+(r.saved?"":peHtml(d.pe,cfg))+elfHtml(d.elf)+machoHtml(d.macho)+zipHtml(d.zip)+pdfHtml(d.pdf)+oleHtml(d.ole,d.macros)+(sc?layersHtml(sc)+'<div class="an-c"><h2>Source</h2>'+codeView(sc.text,flatMatches(sc),"cd")+"</div>":"")+iocsHtml(r)+tagsHtml(r)+stringsHtml(r)}
- out.innerHTML=h;
+ out.innerHTML=h;try{hydrateDl(r)}catch(e){}
  var det=document.querySelectorAll("#an-out .an-v");if(det[0])det[0].scrollIntoView({block:"start",behavior:RM()});announce(r)}
 function RM(){try{return matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}catch(e){return"auto"}}
 function announce(r){var sr=document.getElementById("an-sr");if(!sr||!r)return;var v=r.verdict||{},n=(r.findings||[]).length;sr.textContent="";setTimeout(function(){sr.textContent="Analysis finished"+(r.name?" for "+r.name:"")+". "+(v.label||"Result")+", score "+(v.score||0)+" out of 100, "+n+" finding"+(n==1?"":"s")+"."},30)}

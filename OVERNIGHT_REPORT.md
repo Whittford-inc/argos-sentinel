@@ -120,3 +120,17 @@ The range is now honest. The accuracy gain is real but modest (3 to 13% by sourc
 **Limits.** Histories are short (gdelt 54 days), so the learning is repeated on every build and the numbers will move. The test period is about two weeks. The upper end of the range is missed a little more than the lower (about 12 to 15% against 10%). One source (a single ransomware average series) has too few cases and shows no forecast. "Forecasts with skill" counts forecasts whose check beat last-week by at least 3%, which is now nearly all of them, so read it with the table above.
 
 **Files.** `build_datalab.py` (backup in `_backup_nav/build_datalab.py.pre-fc.bak`), regenerated `datalab.json` and `datalab_log.json` (backups beside it), new `tools/forecast_eval.py` and `tests/test_datalab_forecast.py` (9 tests). Nothing pushed.
+
+## Addendum 4: Data Lab "so what", freshness badges, analyzer link
+
+**So what.** Every finding now carries `sowhat` (what changed, how big, what to check next) and `links`, built in `build_datalab.py`. Links go only to pages that read the parameter used (`actors.html?q=` and `?cc=`, `lookup.html?q=`, `vulns.html?q=`, `relations.html?a=&b=`); `ransomware.html` and `countries.html` take no parameter, so they link without one. Each card also links to `datalab.html#s=<series id>`, a new deep link that opens the chart.
+
+**Freshness.** Computed in the browser from each series' last non-empty day: green up to 2 days, amber up to 7, red beyond. Shown on every finding card, in a new "Last data" table column, and as a line under the page header (newest data point, and where the oldest series ends).
+
+**Analyzer link.** New `analyze_dlctx.js`. When tagged indicators name an actor or family, a "Data Lab context" card loads `datalab.json` and shows the matching ransomware-group or KEV-vendor series: current change, age, the finding's so-what if there is one, and Plot and Search links. It says plainly when nothing matches or the file cannot be loaded. Nothing about the sample is sent anywhere.
+
+**Tests.** `tests/datalab_sowhat.test.js` (211 checks, uses jsdom). All earlier suites still pass, and `smoke_hubs.py` passes 91 checks. In Chromium: no page errors; axe found no violations on the new finding cards, the table, or the analyzer card, at 1280 and 375 px.
+
+**Files.** `build_datalab.py`, `datalab.json`, `datalab.html`, `analyze.html`, `analyze_dlctx.js`, `smoke_hubs.py`. Backups are `*.pre-sowhat.bak` in `_backup_nav/`.
+
+**Limits.** Only ransomware groups and KEV vendors have daily series, so most malware families will show "no series". Nothing was committed or pushed.

@@ -7,7 +7,7 @@
   * country convergence (cyber and diplomatic signals moving together),
   * a plain-language findings list, and a forecast track record (datalab_log.json) that settles old forecasts against what happened.
 Nothing is invented: a series with too little data is marked, not forecast. Statistics describe data, not causes."""
-import json, os, math, glob, random, zlib, itertools, datetime as dt, collections, statistics, sys
+import json, os, math, glob, random, zlib, itertools, urllib.parse, datetime as dt, collections, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__)); P = lambda *f: os.path.join(H, *f)
 NOW = dt.datetime.now(dt.timezone.utc); TODAY = NOW.date()
 def load(f, d=None):
@@ -292,6 +292,47 @@ for i, r in results.items():
 def fmt(x, nd=1): return ("%d" % round(x)) if abs(x - round(x)) < 1e-9 or abs(x) >= 100 else ("%.*f" % (nd, x))
 def score(r):
     q = min(r.get("q", 1), r.get("tq", 1)); return -math.log10(max(q, 1e-6)) * min(3, abs(r.get("eff", 0)) + .3)
+def _q(x): return urllib.parse.quote(str(x), safe="")
+def sowhat(i, s, r, f):
+    """One plain line: what changed, how big, what to check next, plus links to pages that really accept the parameter."""
+    kind, dom = s["kind"], s["dom"]; rec, exp = r.get("rec"), r.get("exp"); links = []
+    if kind == "count" and exp:
+        ratio = rec / max(exp, 1e-9)
+        size = ("about %s times" % fmt(ratio)) + " its recent pace" if ratio >= 1.5 else ("about %d%% of its recent pace" % round(ratio * 100))
+        big = "a very large jump" if ratio >= 5 else "a clear jump" if ratio >= 2 else "a modest rise" if ratio > 1 else "a drop"
+    else:
+        ratio = None; size = "%s against %s before" % (fmt(rec, 2), fmt(exp, 2)) if rec is not None and exp is not None else "a shift"
+        big = "a clear shift"
+    what = {"rw": "claims", "gdelt": "events", "kev": "additions", "news": "articles"}[dom] if kind == "count" else s["l"].split(",")[0].lower()
+    if i.startswith("rw:g:"):
+        g = i[5:]; chk = "Check whether it is one victim batch or a real change in the group's activity, and which sectors and countries are hit."
+        links = [{"t": "Actor profile", "u": "actors.html?q=" + _q(g)}, {"t": "Lookup", "u": "lookup.html?q=" + _q(g)}, {"t": "Ransomware tracker", "u": "ransomware.html"}]
+    elif i.startswith("rw:country:"):
+        c = i.split(":")[2]; chk = "Check which groups and sectors account for it, and whether a single leak site dump drives the count."
+        links = [{"t": "Actors in " + c, "u": "actors.html?cc=" + _q(c)}, {"t": "Ransomware tracker", "u": "ransomware.html"}, {"t": "Countries", "u": "countries.html"}]
+    elif i == "rw:active":
+        chk = "Check which groups are newly posting and whether any are rebrands of known ones."; links = [{"t": "Ransomware tracker", "u": "ransomware.html"}, {"t": "Actors", "u": "actors.html"}]
+    elif i.startswith("g:ev:") and s.get("iso") and s.get("iso2"):
+        chk = "Open the pair's recent events and check whether one incident or a long run of reports sits behind the rise."
+        links = [{"t": "Relations %s and %s" % (s["iso"], s["iso2"]), "u": "relations.html?a=%s&b=%s" % (_q(s["iso"]), _q(s["iso2"]))}]
+    elif i.startswith("g:") and s.get("iso"):
+        chk = "Check the country's recent relations and whether the change is one event or a wider pattern."
+        links = [{"t": "Relations for " + s["iso"], "u": "relations.html?a=" + _q(s["iso"])}, {"t": "Countries", "u": "countries.html"}]
+    elif i == "kev:total":
+        chk = "Check the newest additions for one vendor or product family that explains the batch, and whether the due dates are close."
+        links = [{"t": "Vulnerabilities", "u": "vulns.html"}]
+    elif i.startswith("kev:v:"):
+        links = [{"t": "Vulnerabilities", "u": "vulns.html?q=" + _q(i[6:])}]; chk = "Check which products are listed and whether you run them."
+    elif i.startswith("n:"):
+        chk = "Read the newest articles in this category."; links = [{"t": "News", "u": "news.html"}]
+    else:
+        chk = "Open the plot and check the latest days."; links = []
+    d = "up" if (r.get("dir") or 0) > 0 else "down"
+    line = "%s %s, %s (%s). %s" % (("Up" if d == "up" else "Down"), "in " + what, big, size, chk)
+    if r.get("rn") and r.get("bn"):
+        line = line.replace("(", "(last %d days; " % r["rn"], 1)
+    links.append({"t": "Plot in Data Lab", "u": "datalab.html#s=" + _q(i)})
+    return line, links
 sig = [(i, r) for i, r in results.items() if not r.get("sparse") and (r.get("q", 1) < .05 or r.get("tq", 1) < .05)]
 sig.sort(key=lambda kv: -score(kv[1])); finds = []; used = set()
 for i, r in sig:
@@ -309,7 +350,8 @@ for i, r in sig:
     f = r.get("fc"); pred = None
     if f and f.get("status") == "ok":
         pred = ("Next 7 days: about %s %s (80%% range %s to %s). Checked on past weeks the method had not seen: its typical miss was %d%% smaller than a simple last-week forecast, and the range held %d%% of the time (%s checks)." % (fmt(f["point"], 1), "in total" if f["agg"] == "sum" else "on average", fmt(f["lo"], 1), fmt(f["hi"], 1), round(f["skill"] * 100), round(f["cover"] * 100), format(f["n_bt"], ","))) if f["skill"] >= FC_SKILL_MIN else ("Next 7 days: about %s (80%% range %s to %s). On past weeks the method beat a simple last-week forecast by only %d%%, so treat this as persistence; the range held %d%% of the time." % (fmt(f["point"], 1), fmt(f["lo"], 1), fmt(f["hi"], 1), round(f["skill"] * 100), round(f["cover"] * 100)))
-    finds.append({"id": i, "label": s["l"], "dom": s["dom"], "text": " ".join(parts), "pred": pred, "adverse": adverse, "score": round(score(r), 2)})
+    sw, links = sowhat(i, s, r, f)
+    finds.append({"id": i, "label": s["l"], "dom": s["dom"], "text": " ".join(parts), "pred": pred, "adverse": adverse, "score": round(score(r), 2), "sowhat": sw, "links": links})
     if len(finds) >= 18: break
 # ---------- convergence ----------
 conv = collections.defaultdict(lambda: {"flags": []})
