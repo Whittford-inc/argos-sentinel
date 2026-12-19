@@ -83266,7 +83266,7 @@
    "status": "Developing",
    "severity": "Critical",
    "topic": "Edge and remote access",
-   "updated": "2026-12-15",
+   "updated": "2026-12-19",
    "started": "2026-12-09",
    "takeaways": [
     "F5 says CVE-2026-145717, rated CVSS 9.8, has been exploited; it lets an unauthenticated attacker run code when APM is provisioned and a VDI profile is configured. [1][3]",
@@ -83325,6 +83325,55 @@
      "x": "Argos rechecked the open gaps in this story against newly opened sources. [1]",
      "s": [
       1
+     ]
+    },
+    {
+     "d": "2026-09-22",
+     "t": "Earlier exploited APM flaw (CVE-2026-94127)",
+     "x": "F5 disclosed a heap-based buffer overflow in BIG-IP APM that needed an access policy plus an OAuth profile on a virtual server, and said it was exploited; CISA listed it the same day. [13][14][15]",
+     "s": [
+      13,
+      14,
+      15
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "CERT-EU and NHS England issue advisories",
+     "x": "CERT-EU's advisory, relayed by Lovguiden, urges hotfixes and compromise checks on patched devices too; NHS England's national security operations centre rates further exploitation as highly likely. [9][10]",
+     "s": [
+      9,
+      10
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Exposure count published",
+     "x": "BleepingComputer reports Shadowserver tracking more than 14,600 internet-exposed BIG-IP APM instances, without saying how many have a VDI profile, are patched or are honeypots. [12]",
+     "s": [
+      12
+     ]
+    },
+    {
+     "d": "2026-12-15",
+     "t": "Singapore CSA alert",
+     "x": "The Cyber Security Agency of Singapore published alert AL-2026-182 telling operators to update and review F5's indicators; the page was last updated on 18 December. [11]",
+     "s": [
+      11
+     ]
+    },
+    {
+     "d": "2026-12-19",
+     "t": "Argos deepening",
+     "x": "Seven sources added (government advisories, the September APM flaw, exposure data). F5's own advisory and the NVD page could not be opened by Argos on 19 December, so vendor statements remain second-hand. [9][10][11][12][13][14][15]",
+     "s": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
      ]
     }
    ],
@@ -83426,10 +83475,57 @@
      ]
     },
     {
+     "h": "Second exploited APM flaw in three months",
+     "p": [
+      "This is not the first exploited BIG-IP APM code-execution flaw this autumn. On 22 September F5 disclosed CVE-2026-94127, a heap-based buffer overflow rated 9.8 that let an unauthenticated attacker run code when a virtual server carried both an APM access policy and an OAuth profile. [13][14]",
+      "That earlier flaw was added to CISA's exploited list the same day, and Rapid7 said no public proof of concept had been confirmed at that point. [13]",
+      "F5's indicators for the September flaw were a run of OAuth authentication failures (more than ten was worth investigating), then suspicious commands, then a TMM SIGABRT crash. [14][15] The December indicators are different, centred on startup-script changes and a wocplugin entry. [9]",
+      "CSO Online also reported that researchers had found a Linux rootkit implant built for BIG-IP APM, linked to an older flaw, but names no researcher or firm and writes the older CVE ID in a form that does not match other references; Argos has not verified that claim (single source). [15]",
+      "CERT-EU calls the December flaw the second actively exploited critical APM flaw since 22 September and recalls its October 2025 warning after a hacking attack on F5's source code in which undisclosed vulnerability information was also stolen. [9] BleepingComputer's September article dates the F5 breach to August 2025 and attributes it to state-sponsored hackers. [14]",
+      "Argos view: no opened source ties the 2025 breach to either 2026 flaw, and SOCRadar notes F5 has not made that link. [2] The pattern still matters for planning, because an APM gateway has now needed two emergency hotfixes within about eleven weeks, and engineering hotfixes skip full release testing. [9]"
+     ]
+    },
+    {
+     "h": "Exposure data and what it does not show",
+     "p": [
+      "BleepingComputer reported on 11 December that Shadowserver tracked more than 14,600 internet-exposed BIG-IP APM instances; the article says it has no information on how many are honeypots or already patched. [12]",
+      "In September the same counter stood at more than 14,700 addresses with APM fingerprints according to BleepingComputer, and more than 15,000 deployments according to CSO, with about 5,000 each in North America and Europe. [14][15]",
+      "These are counts of APM fingerprints, not of devices with the VDI profile that makes this flaw reachable, and CERT-EU says affected virtual servers must be found by the profile names the system returns because profiles can have any name. [9][12]",
+      "Argos view: the exposure figure has barely moved since September, which says the APM population is large and stable, not that it is unpatched. The vulnerable subset is unknown and no opened source estimates it."
+     ]
+    },
+    {
+     "h": "Additional hunting and hardening guidance from CERT-EU",
+     "p": [
+      "CERT-EU, relaying F5, lists the same file and log indicators already described and adds two behaviours: DNS lookups for destinations named in suspicious scripts and outbound SSH connections from the BIG-IP. [9]",
+      "It advises checking all affected devices including patched ones, preserving logs and evidence before upgrading a device where compromise is suspected, and treating a device as compromised where there is uncertainty. [9]",
+      "It also advises removing a VDI profile that is configured but unused from the virtual server, and requesting F5's iRule only as a temporary measure. [9]",
+      "Custom hotfix builds that are not on F5's list need a new hotfix from F5 Support. [9]",
+      "CERT-EU notes that not every exploited system shows the same indicators and that skilled attackers may remove traces. [9] NHS England's alert lists no indicators of its own and points back to F5. [10]"
+     ]
+    },
+    {
+     "h": "Government response and triage labels",
+     "p": [
+      "NHS England's national security operations centre says F5 reports exploitation in the wild, rates further exploitation as highly likely and expects edge-device flaws to keep being exploited as zero-days or shortly after disclosure. [10]",
+      "The same alert carries a Medium threat label and quotes only the 9.3 CVSS v4 score, while Singapore's CSA alert uses the 9.8 CVSS v3.1 score and the word critical. [10][11]",
+      "Singapore's CSA published its alert on 15 December and updated it on 18 December; it tells operators to update immediately and review F5's indicators. [11]",
+      "Argos view: the Medium label is a different scale from CVSS and does not mean the flaw is lower risk, but readers comparing alerts should know the labels differ."
+     ]
+    },
+    {
+     "h": "Conflicting accounts, additions",
+     "p": [
+      "BleepingComputer says CISA gave federal agencies two weeks. [12] SOCRadar gives 12 December for the APM flaw and 23 December for the AI flaw, which is the shorter three-day window for APM. [2] Two weeks matches the AI flaw's date, not the APM flaw's.",
+      "On how often F5 flaws are exploited, BleepingComputer's December article says CISA has tagged 10 exploited F5 flaws in five years, four used by ransomware gangs, while its September article says eight since November 2021, also four. [12][14] The counts differ by period and by the two articles' own method; neither says how it counted.",
+      "BleepingComputer describes the attackers as unprivileged, meaning no login is needed. NHS England and CERT-EU also describe an unauthenticated attacker. [9][10][12]"
+     ]
+    },
+    {
      "h": "What is not known",
      "p": [
       "Start date of exploitation, victim count, attacker, the triggering request and what was done after access are all unpublished. [2][6][7]",
-      "The F5 advisories themselves were not opened by Argos; F5 statements come from the agencies and outlets cited.",
+      "Argos tried to open F5 advisory K000163963, the NVD page, the CVE record and CISA's catalog on 19 December and none returned content (script-only or error pages), so F5 statements come from the agencies and outlets cited.",
       "Argos view: a public exploit, a Mandiant report or reported victims would change the picture."
      ]
     },
@@ -83444,7 +83540,8 @@
      "p": [
       "Argos assessment: Critical and Developing. Confidence is high that the APM flaw is exploited and on the affected builds, and low on scale and actor.",
       "Critical because it needs no login, runs code on an internet-facing gateway and was exploited before most owners could patch.",
-      "Outlook for 7 to 30 days (Argos): expect public analysis of the injection and wider scanning, which would turn a narrow attack into an opportunistic one. Devices patched late should be assessed for compromise, not just updated."
+      "Outlook for 7 to 30 days (Argos): expect public analysis of the injection and wider scanning, which would turn a narrow attack into an opportunistic one. Devices patched late should be assessed for compromise, not just updated.",
+      "Update 19 December (Argos): the new sources add context but change nothing about scale or actor. Confidence stays high on exploitation and affected builds and low on scale and attribution. Because the same product line needed a second emergency hotfix since September, Argos puts the chance of further APM exploitation advisories in the next 30 days as plausible but unquantified; no source gives a basis for a number."
      ]
     }
    ],
@@ -83524,12 +83621,37 @@
       1,
       2
      ]
+    },
+    {
+     "priority": "P2",
+     "a": "After patching, hunt for outbound SSH from BIG-IP devices and DNS lookups for destinations in suspicious startup scripts; include already-patched devices",
+     "owner": "SOC lead",
+     "when": "within 72 h",
+     "invest": "hours",
+     "risk": "Foothold that survives the hotfix",
+     "metric": "Hunt documented per device with result",
+     "src": [
+      9
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Remove unused VDI profiles from virtual servers and identify VDI virtual servers by profile type, not by name",
+     "owner": "Network lead",
+     "when": "within 1 week",
+     "invest": "low",
+     "risk": "Unneeded exposure",
+     "metric": "VDI profile inventory matches business need",
+     "src": [
+      9
+     ]
     }
    ],
    "gaps": [
-    "Checked 15 Dec, still not public: attacker, start date and number of victims. [1]",
-    "Checked 15 Dec, still not public: the triggering request.",
-    "F5's indicators sit in advisory K000163963, which Argos has not opened directly. [1]"
+    "Checked 19 Dec, still not public in any opened source: attacker, start date, number of victims and the triggering request. [9][10][11][12]",
+    "F5's advisory K000163963 could not be opened by Argos (page needs scripts); indicators are taken from CERT-EU's relay. [9]",
+    "Number of exposed APM systems that actually have a VDI profile and are unpatched is unknown; Shadowserver counts APM fingerprints only. [12]",
+    "Whether the two 2026 APM exploitation waves share an actor is not reported. [9][14]"
    ],
    "sources": [
     {
@@ -83594,6 +83716,62 @@
      "pub": "Help Net Security",
      "date": "10 Dec 2026",
      "url": "https://www.helpnetsecurity.com/2026/12/10/fortinet-f5-palo-alto-attacks-confirmed/",
+     "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "Critical F5 BIG-IP APM flaw exploited: CERT-EU urges immediate hotfix (republication of CERT-EU advisory)",
+     "pub": "Lovguiden (relaying CERT-EU)",
+     "date": "10 Dec 2026",
+     "url": "https://www.lovguiden.dk/en/det-offentlige/cert-eu-cybersikkerhedstjeneste/2026-12-10-critical-f5-big-ip-apm-flaw-exploited-cert-eu-urges-immediate-hotfix",
+     "type": "Government"
+    },
+    {
+     "n": 10,
+     "title": "Active Exploitation of Vulnerability CVE-2026-145717 in F5 BIG-IP APM (CC-4914)",
+     "pub": "NHS England Digital",
+     "date": "10 Dec 2026",
+     "url": "https://digital.nhs.uk/cyber-alerts/2026/cc-4914",
+     "type": "Government"
+    },
+    {
+     "n": 11,
+     "title": "Active Exploitation of Vulnerability in F5 BIG-IP Access Policy Manager (AL-2026-182)",
+     "pub": "Cyber Security Agency of Singapore",
+     "date": "15 Dec 2026 (updated 18 Dec 2026)",
+     "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-182/",
+     "type": "Government"
+    },
+    {
+     "n": 12,
+     "title": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks",
+     "pub": "BleepingComputer",
+     "date": "11 Dec 2026",
+     "url": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/",
+     "type": "News"
+    },
+    {
+     "n": 13,
+     "title": "CVE-2026-94127: Critical Unauthenticated RCE in F5 BIG-IP APM",
+     "pub": "Rapid7",
+     "date": "23 Sep 2026",
+     "url": "https://www.rapid7.com/blog/post/etr-cve-2026-94127-critical-unauthenticated-rce-in-f5-big-ip-apm/",
+     "type": "Research"
+    },
+    {
+     "n": 14,
+     "title": "F5 patches BIG-IP APM zero-day flaw exploited in RCE attacks",
+     "pub": "BleepingComputer",
+     "date": "23 Sep 2026",
+     "url": "https://bleepingcomputer.com/news/security/f5-warns-of-big-ip-apm-remote-code-execution-zero-day-exploited-in-attacks",
+     "type": "News"
+    },
+    {
+     "n": 15,
+     "title": "F5 fixes actively exploited zero-day flaw in BIG-IP APM",
+     "pub": "CSO Online",
+     "date": "23 Sep 2026",
+     "url": "https://www.csoonline.com/article/4225721/f5-fixes-actively-exploited-zero-day-flaw-in-big-ip-apm.html",
      "type": "News"
     }
    ],

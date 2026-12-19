@@ -605,6 +605,8 @@ function drawGraph(G0,host,D2,depth){
  var endDrag=function(){drag=null;svgel.style.cursor=ui.z>1?"grab":"";setTimeout(function(){moved=false},0)};
  svgel.addEventListener("pointerup",endDrag);svgel.addEventListener("pointercancel",endDrag);
  svgel.addEventListener("click",function(e){if(moved){e.stopPropagation();e.preventDefault()}},true);
+ /* sx-clickout: a click on empty space (not on a point or a line) puts everything back to unselected and the full view */
+ svgel.addEventListener("click",function(e){if(moved)return;var t=e.target;if(t&&t.closest&&t.closest(".sx-n,.sx-e,a,button"))return;if(!(ui.msel&&Object.keys(ui.msel).length)&&!ui.focus)return;ui.msel={};ui.focus=0;re()});
  [].forEach.call(host.querySelectorAll(".sx-depth button"),function(b){b.onclick=async function(){var d=+b.getAttribute("data-d"),st=$("sx-dst");if(d>(G0.autoHop||1)){st.textContent="Expanding connections…";try{for(var h=(G0.autoHop||1)+1;h<=d;h++)await expandGraph(G0,D2,h)}catch(e){}}G0.depth=d;G0.want=d;depth=d;hashW();drawGraph(G0,host,D2,d)}});
  [].forEach.call(host.querySelectorAll("[data-t]"),function(b){b.onclick=function(){var t=b.getAttribute("data-t");ui.hide[t]=!ui.hide[t];re()}});
  [].forEach.call(host.querySelectorAll("[data-pre]"),function(b){b.onclick=function(){ui.hide={};if(b.getAttribute("data-pre")==="cyber"){["co","sc","st","lm","ip"].forEach(function(t){ui.hide[t]=1});ui.noSrc=1}else ui.noSrc=0;re()}});
