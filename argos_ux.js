@@ -264,3 +264,7 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
+
+/* Outside websites never load inside an embedded view: any link to another site clicked inside a frame opens in a new tab. */
+(function(){if(window.__argosExtLinks)return;window.__argosExtLinks=1;var framed=false;try{framed=self!==top}catch(e){framed=true}if(!framed)return;
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a[href]");if(!a||a.target==="_blank"||a.target==="_top"||a.target==="_parent")return;var u;try{u=new URL(a.href,location.href)}catch(x){return}if(!/^https?:$/.test(u.protocol)||u.origin===location.origin)return;a.target="_blank";a.rel="noopener noreferrer"},true)})();

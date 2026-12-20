@@ -19,7 +19,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     var _emb = self !== top || /[?&]embed=1/.test(location.search);
     if (_emb) {
       var _st = document.createElement("style");
-      _st.textContent = "header,.hd,.anav,#anav,.subnav,.tkw{display:none!important}body{padding-top:0!important}";
+      _st.textContent = "header,body>.hd,.anav,#anav,.subnav,.tkw{display:none!important}body{padding-top:0!important}";
       (document.head || document.documentElement).appendChild(_st);
       document.documentElement.classList.add("emb");
       /* inside a hub tab the hub header already names the page: drop the page's own big title (keep its intro line) */
