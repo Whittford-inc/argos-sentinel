@@ -46,13 +46,13 @@ if(kw.length<2){add(top);const w=ti.split(/[:,\u2014-]| to | as | after | on /)[
 let QT="",QW=false,QXc={s:null,f:null};const AT=()=>window.ArgosTags&&window.ArgosTags.ready()?window.ArgosTags:null;
 function tagsOfOld2(t){return tagsOfOld(t)}
 function tagsOf(t){const A=AT();if(!A)return tagsOfOld(t);const k="story:"+t.id,r=A.rec(k);if(!r)return tagsOfOld(t);const tg=A.tags(k);return{cat:r.c,kw:tg.map(x=>x.n),tg,c2:r.c2||[],q:r.q,key:k}}
-const tagHit=t=>{const A=AT();if(QW&&A&&A.weak("story:"+t.id))return false;if(!QT.trim())return true;if(A&&A.rec("story:"+t.id)){if(QXc.s!==QT){QXc.s=QT;QXc.f=A.parse(QT)}return QXc.f?QXc.f(A.names("story:"+t.id)):true}const g=tagsOfOld(t);return g.cat===QT||g.kw.some(k=>k.toLowerCase()===QT.toLowerCase())};
+const tagHit=t=>{const A=AT();if(QW&&A&&!A.weak("story:"+t.id))return false;if(!QT.trim())return true;if(A&&A.rec("story:"+t.id)){if(QXc.s!==QT){QXc.s=QT;QXc.f=A.parse(QT)}return QXc.f?QXc.f(A.names("story:"+t.id)):true}const g=tagsOfOld(t);return g.cat===QT||g.kw.some(k=>k.toLowerCase()===QT.toLowerCase())};
 function tagChips(t){const g=tagsOf(t),A=AT();let h='<div class="tgs"><span class="tg cat" role="button" tabindex="0" data-tg="'+esc(g.cat)+'">'+esc(g.cat)+'</span>';
 if(A&&g.tg){(g.c2||[]).forEach(c=>{h+='<span class="tg cat" role="button" tabindex="0" data-tg="'+esc(c)+'" style="opacity:.75">'+esc(c)+'</span>'});g.tg.forEach(x=>{h+='<span class="tgx">'+A.chip(x)+'<span class="x" role="button" tabindex="0" data-rm="'+esc(x.t+"|"+x.n)+'" data-key="'+esc(g.key)+'" title="Remove this tag from the story (only in this browser)">&#215;</span></span>'});h+='<span class="tg" role="button" tabindex="0" data-add="'+esc(g.key)+'" style="border:1px dashed currentColor;background:none" title="Add a tag of your own (kept in this browser)">+ tag</span>';if(A.weak(g.key))h+='<span class="tgw" title="Few tag signals for this story. Add or correct tags with + tag.">weak tags</span>'}
 else h+=g.kw.map(k=>'<span class="tg" role="button" tabindex="0" data-tg="'+esc(k)+'">'+esc(k)+'</span>').join("");return h+'</div>'}
 function tagBar(){const el=document.getElementById("stg");if(!el)return;const A=AT(),c={};S.stories.forEach(t=>{const g=tagsOf(t);c[g.cat]=(c[g.cat]||0)+1});const cats=A&&A.meta()&&A.meta().cats||CATS,on=k=>QT.trim().toLowerCase()===k.toLowerCase();
 let h='<b>Topics:</b> '+cats.filter(k=>c[k]).map(k=>'<span class="tg cat'+(on(k)?" on":"")+'" role="button" tabindex="0" data-tg="'+esc(k)+'">'+esc(k)+' '+c[k]+'</span>').join("");
-if(A)h+='<div class="tgf"><input id="tgq" type="search" autocomplete="off" spellcheck="false" placeholder="Filter by tags, e.g. Ransomware AND Healthcare NOT AI OR Phishing" aria-label="Filter stories by tags" value="'+esc(QT)+'"><span class="tg" role="button" tabindex="0" data-tg="" title="Show every story">&#10005; Clear</span><label class="m" title="Hide stories whose tags rest on few signals"><input type="checkbox" id="tgw"'+(QW?" checked":"")+'> Strong tags only</label></div><div class="tgi" id="tgt"></div><div class="tgi" id="tgr"></div>';
+if(A)h+='<div class="tgf"><input id="tgq" type="search" autocomplete="off" spellcheck="false" placeholder="Filter by tags, e.g. Ransomware AND Healthcare NOT AI OR Phishing" aria-label="Filter stories by tags" value="'+esc(QT)+'"><span class="tg" role="button" tabindex="0" data-tg="" title="Show every story">&#10005; Clear</span><label class="m"><input type="checkbox" id="tgw"'+(QW?" checked":"")+'> Weak tags only</label></div><div class="tgi" id="tgt"></div><div class="tgi" id="tgr"></div>';
 else if(QT)h+=' <span class="tg" role="button" tabindex="0" data-tg="" title="Show every story">&#10005; Clear tag filter</span>';el.innerHTML=h;tagExtra()}
 function tagExtra(){const A=AT();if(!A)return;const t=document.getElementById("tgt"),r=document.getElementById("tgr");if(t){const R=A.trending(6,["country"]);t.innerHTML=R.length?'<b>Rising this week</b> (vs the week before, to '+esc(R[0].asof)+'): '+R.map(x=>A.chip({t:x.t==="cat"?"subject":x.t,n:x.n,why:x.cur+" items this week, "+x.prev+" the week before"})+'<span class="m">'+A.spark(x.s,48,14)+'+'+x.up+'</span>').join(" "):""}
 if(r){const q=QT.trim(),simple=q&&!/\s(AND|OR|NOT)\s|^NOT\s/i.test(q);const rel=simple?A.related(q,"story",8):[];const n=S.stories.filter(tagHit).length;r.innerHTML='<span class="m">'+n+' of '+S.stories.length+' stories match'+(q?' <b>'+esc(q)+'</b>':'')+'.</span>'+(rel.length?' <b>Often together:</b> '+rel.map(x=>A.chip({t:x.t==="cat"?"subject":x.t,n:x.n,why:x.c+" of "+x.of+" stories with this tag"})).join(" "):"")}}
@@ -169,142 +169,4 @@ function rush2(t){const per=document.getElementById("persona").value,D=rushDoc(t
  document.getElementById("pp").onclick=()=>{document.body.classList.add("pr");print();setTimeout(()=>document.body.classList.remove("pr"),500)};p.scrollIntoView({behavior:"smooth",block:"start"})}
 function route(){if(!S)return;const t=S.stories.find(x=>x.id===location.hash.slice(1));t?show(t):list()}
 ArgosTags.load().then(()=>{if(S&&document.getElementById("stg")){try{paint();tagBar()}catch(e){}}});const RK={Critical:0,High:1,Medium:2,Low:3};fetch("stories.json").then(r=>r.json()).then(j=>{S=j;S.stories.sort((a,b)=>(RK[a.severity]??9)-(RK[b.severity]??9)||(a.updated<b.updated?1:-1));route()}).catch(()=>{v.innerHTML='<p class="m">Could not load stories.json.</p>'});addEventListener("hashchange",route);
-</script><script src="argos_footer.js"></script><script src="argos_views.js"></script><style id="story-grid">
-/* Story page: a one- or two-line headline, then the sections laid side by side so wide screens are used. */
-html #v>h1{font-size:clamp(32px,2.7vw,58px)!important;line-height:1.08!important;max-width:none!important;margin:10px 0 14px!important;text-wrap:balance}
-html #v>.sgrid{columns:600px auto;column-gap:56px;margin-top:8px}
-html #v .sx{break-inside:avoid;display:block;padding:0 0 28px;margin:0}
-html #v .sx>h2{margin-top:0!important}
-html #v .sx>p,html #v .sx>ul,html #v .sx>ol{max-width:none}
-html #v .sx>:is(ul,ol){columns:auto}
-</style>
-<script id="story-grid-js">
-(function(){var v=document.getElementById("v");if(!v)return;var busy=false;
-function group(){if(busy)return;var kids=[].slice.call(v.children);if(v.querySelector(":scope>.sgrid"))return;
- if(!kids.some(function(e){return e.tagName==="H1"}))return;var h2=kids.filter(function(e){return e.tagName==="H2"});if(h2.length<3)return;
- busy=true;var grid=document.createElement("div");grid.className="sgrid";h2[0].parentNode.insertBefore(grid,h2[0]);var cur=null;
- kids.slice(kids.indexOf(h2[0])).forEach(function(e){if(e.tagName==="H2"){cur=document.createElement("section");cur.className="sx";grid.appendChild(cur)}if(cur)cur.appendChild(e)});busy=false}
-new MutationObserver(function(){group()}).observe(v,{childList:true});group()})();
-</script>
-<style id="story-tl">
-/* Timeline research tool and dynamic story loading */
-#v .tlh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-#v .tlh .tlt{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:0;min-height:32px;color:inherit;font:inherit;cursor:pointer}
-#v .tlh .tlt::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s;margin-right:2px}
-#v .tl-off .tlh .tlt::before{transform:rotate(-45deg)}
-#v .tlh .tlc{font:500 13px var(--a-sans,system-ui);color:var(--a-ink-3,#8E8E93)}
-#v .tl-off .tlbody{display:none}
-#v .tlbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 8px}
-#v .tlbar input[type=search],#v .tlbar input[type=date],#v .tlbar select{min-height:32px;padding:4px 10px;font:500 13px var(--a-sans,system-ui);border:1px solid var(--a-line,rgba(255,255,255,.12));background:var(--a-wash,#111);color:inherit;border-radius:8px}
-#v .tlbar input[type=search]{flex:1 1 220px}
-#v .tlbar button,#v .tla button{min-height:32px;padding:4px 12px;font:500 13px var(--a-sans,system-ui);border:1px solid var(--a-line,rgba(255,255,255,.12));background:transparent;color:var(--a-ink-2,#BABAC0);border-radius:999px;cursor:pointer}
-#v .tlbar button:hover,#v .tla button:hover,#v .tla button[aria-pressed=true]{color:#fff;border-color:var(--a-iris,#7AA7E0)}
-#v .tlbar label{display:inline-flex;align-items:center;font:500 13px var(--a-sans,system-ui);color:var(--a-ink-2,#BABAC0)}
-#v .tlden{display:block;width:100%;height:46px;margin:4px 0 12px;cursor:pointer}
-#v .tlden circle{fill:var(--a-iris,#7AA7E0);opacity:.85}
-#v .tlden circle:hover{opacity:1;r:7}
-#v .tlden text{fill:var(--a-ink-3,#8E8E93);font:500 12px var(--a-sans,system-ui)}
-#v .tlden line{stroke:var(--a-line-strong,rgba(255,255,255,.22))}
-#v .tlm{font:500 13px var(--a-sans,system-ui);color:var(--a-ink-3,#8E8E93);margin:0 0 8px}
-#v ul.tl li.tl-hit{background:rgba(122,167,224,.08);border-radius:8px;outline:1px solid rgba(122,167,224,.35);outline-offset:4px}
-#v ul.tl li.tl-gap{padding:2px 0 14px 14px;font:500 12px var(--a-mono,monospace);color:var(--a-ink-3,#8E8E93);letter-spacing:.03em}
-#v ul.tl li.tl-gap::before{background:transparent!important;border:1px dashed var(--a-ink-3,#8E8E93)}
-#v .tla{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
-#v .tla a{display:inline-flex;align-items:center;min-height:32px;padding:4px 12px;font:500 13px var(--a-sans,system-ui);border:1px solid var(--a-line,rgba(255,255,255,.12));border-radius:999px;color:var(--a-ink-2,#BABAC0);text-decoration:none}
-#v .tla a:hover{color:#fff;border-color:var(--a-iris,#7AA7E0)}
-@media (hover:hover){#v ul.tl li[data-i] .tla{opacity:0;transition:opacity .15s}#v ul.tl li[data-i]:hover .tla,#v ul.tl li[data-i]:focus-within .tla,#v ul.tl li[data-i] .tla:has([aria-pressed=true]){opacity:1}}
-#v .tlx{margin:8px 0 4px;padding:10px 12px;border:1px solid var(--a-line,rgba(255,255,255,.12));border-radius:8px;background:rgba(255,255,255,.02);font:400 13.5px/1.5 var(--a-sans,system-ui)}
-#v .tlx li{margin:4px 0}
-#v .tlx textarea{width:100%;min-height:70px;font:400 13.5px/1.5 var(--a-sans,system-ui);background:var(--a-wash,#111);color:inherit;border:1px solid var(--a-line,rgba(255,255,255,.12));border-radius:8px;padding:8px}
-#v .tlnote{display:inline-block;margin-left:8px;font:600 12px var(--a-sans,system-ui);color:var(--a-iris,#7AA7E0)}
-#v .tlnote-t{margin:6px 0 0;padding:6px 10px;border-left:2px solid var(--a-iris,#7AA7E0);color:var(--a-ink,#fff);font:400 13.5px/1.5 var(--a-sans,system-ui)}
-/* Stories load in place: sections fade in one after another; a placeholder shows while the data loads. */
-@media (prefers-reduced-motion:no-preference){
- #v .sx{animation:sxIn .38s cubic-bezier(.2,.7,.2,1) both}
- #v>h1,#v>p,#v>.rush{animation:sxIn .3s cubic-bezier(.2,.7,.2,1) both}
- @keyframes sxIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-}
-#v .st-skel{display:grid;gap:14px;padding:8px 0}
-#v .st-skel i{display:block;height:18px;border-radius:6px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.09),rgba(255,255,255,.04));background-size:200% 100%;animation:skel 1.2s linear infinite}
-#v .st-skel i:first-child{height:44px;width:60%}
-@keyframes skel{to{background-position:-200% 0}}
-</style>
-<script id="story-tl-js">
-(function(){
-var v=document.getElementById("v");if(!v)return;
-var CK="argos.tl.collapsed",NK="argos.tl.notes",CASES="argos.dl.cases";
-function lsg(k,d){try{var x=JSON.parse(localStorage.getItem(k));return x==null?d:x}catch(e){return d}}
-function lss(k,x){try{localStorage.setItem(k,JSON.stringify(x))}catch(e){}}
-function E(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function st(x){return String(x||"").replace(/\s*\[\d+(?:[,\s]*\d+)*\]/g,"").trim()}
-function cites(x){var m=String(x||"").match(/\[(\d+)\]/g)||[];return m.map(function(z){return +z.slice(1,-1)}).filter(function(n,i,a){return a.indexOf(n)===i})}
-function dv(d){d=String(d||"");if(/^\d{4}$/.test(d))d+="-01-01";else if(/^\d{4}-\d{2}$/.test(d))d+="-01";var t=Date.parse(d.slice(0,10));return isNaN(t)?null:t}
-function cur(){if(typeof S==="undefined"||!S||!S.stories)return null;var id=decodeURIComponent((location.hash||"").slice(1));if(!id)return null;for(var i=0;i<S.stories.length;i++)if(S.stories[i].id===id)return S.stories[i];return null}
-/* placeholder while stories.json loads, so the page never looks empty */
-if(!v.children.length||/^\s*$/.test(v.textContent)){v.innerHTML='<div class="st-skel" aria-label="Loading stories"><i></i><i></i><i></i><i style="width:80%"></i><i style="width:70%"></i></div>'}
-addEventListener("hashchange",function(){if(location.hash.length>1){try{scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}catch(e){scrollTo(0,0)}}});
-var DAY=864e5;
-function enhance(){
- var ul=v.querySelector("ul.tl");if(!ul||ul.dataset.tool)return;var t=cur();if(!t||!(t.timeline||[]).length)return;
- ul.dataset.tool="1";var sec=ul.closest(".sx")||ul.parentNode,h2=null;
- if(sec.classList&&sec.classList.contains("sx"))h2=sec.querySelector(":scope>h2");
- var ev=t.timeline.map(function(e,i){return{i:i,d:String(e.d||""),t:e.t||"",x:e.x||"",v:dv(e.d),c:cites(e.x)}});
- var dated=ev.filter(function(e){return e.v!=null}),first=dated.length?Math.min.apply(null,dated.map(function(e){return e.v})):null,last=dated.length?Math.max.apply(null,dated.map(function(e){return e.v})):null;
- var span=first!=null?Math.round((last-first)/DAY):0;
- var wrap=document.createElement("div");wrap.className="tlwrap"+(lsg(CK,false)?" tl-off":"");
- var head=document.createElement("div");head.className="tlh";
- head.innerHTML='<h2 style="margin:0"><button class="tlt" type="button" aria-expanded="'+(!lsg(CK,false))+'">Timeline</button></h2><span class="tlc">'+ev.length+' events'+(first!=null?' · '+E(ev.filter(function(e){return e.v===first})[0].d)+' to '+E(ev.filter(function(e){return e.v===last})[0].d)+' · '+span+' days':'')+'</span>';
- var body=document.createElement("div");body.className="tlbody";
- var srcs=(t.sources||[]);
- body.innerHTML='<div class="tlbar" role="search">'+
-  '<input type="search" class="tlq" placeholder="Search this timeline: words, a CVE, a name" aria-label="Search this timeline">'+
-  '<select class="tls" aria-label="Only events citing a source"><option value="">All sources</option>'+srcs.map(function(s){return'<option value="'+s.n+'">['+s.n+'] '+E(String(s.pub||s.title||"").slice(0,48))+'</option>'}).join("")+'</select>'+
-  '<label>From&nbsp;<input type="date" class="tlf" aria-label="From date"></label><label>To&nbsp;<input type="date" class="tlu" aria-label="To date"></label>'+
-  '<button type="button" class="tlo" aria-pressed="false">Newest first</button>'+
-  '<label><input type="checkbox" class="tlg">Show quiet gaps</label>'+
-  '<button type="button" class="tlmd">Copy as Markdown</button><button type="button" class="tlcsv">Download CSV</button></div>'+
-  '<svg class="tlden" role="img" aria-label="When the events happened; click a dot to jump to it"></svg><p class="tlm" aria-live="polite"></p>';
- sec.insertBefore(wrap,ul);if(h2)h2.remove();wrap.appendChild(head);wrap.appendChild(body);body.appendChild(ul);
- var q=body.querySelector(".tlq"),ss=body.querySelector(".tls"),f=body.querySelector(".tlf"),u=body.querySelector(".tlu"),o=body.querySelector(".tlo"),g=body.querySelector(".tlg"),svg=body.querySelector(".tlden"),msg=body.querySelector(".tlm");
- var notes=lsg(NK,{}),key=function(e){return t.id+"|"+e.i};
- head.querySelector(".tlt").onclick=function(){var off=!wrap.classList.contains("tl-off");wrap.classList.toggle("tl-off",off);this.setAttribute("aria-expanded",String(!off));lss(CK,off)};
- function vis(){var w=(q.value||"").toLowerCase().split(/\s+/).filter(Boolean),sn=+ss.value||0,fv=f.value?Date.parse(f.value):null,uv=u.value?Date.parse(u.value)+DAY-1:null;
-  return ev.filter(function(e){var hay=(e.d+" "+e.t+" "+st(e.x)+" "+(notes[key(e)]||"")).toLowerCase();if(w.some(function(x){return hay.indexOf(x)<0}))return false;if(sn&&e.c.indexOf(sn)<0)return false;if(fv!=null&&(e.v==null||e.v<fv))return false;if(uv!=null&&(e.v==null||e.v>uv))return false;return true})}
- function cite(x){return E(x).replace(/\[(\d+)\]/g,'<sup><a href="#s$1">[$1]</a></sup>')}
- function row(e){var n=notes[key(e)],cve=(e.t+" "+e.x).match(/CVE-\d{4}-\d{4,7}/i),term=st(e.t).replace(/[;:,.].*$/,"").slice(0,80);
-  return '<li data-i="'+e.i+'"><div class="d">'+E(e.d)+(n?'<span class="tlnote">note</span>':'')+'</div><h4>'+E(e.t)+'</h4><p>'+cite(e.x)+'</p>'+(n?'<p class="tlnote-t">'+E(n)+'</p>':'')+
-  '<div class="tla"><button type="button" data-a="src" aria-pressed="false">Sources ('+e.c.length+')</button><button type="button" data-a="win" aria-pressed="false">Same time in other stories</button><button type="button" data-a="note" aria-pressed="false">'+(n?"Edit note":"Add note")+'</button><button type="button" data-a="case">Save to case</button>'+
-  '<a href="datalab.html?q='+encodeURIComponent(cve?cve[0]:term)+'">Search the Data Lab</a>'+(cve?'<a href="investigate.html?q='+encodeURIComponent(cve[0])+'">Investigate '+E(cve[0].toUpperCase())+'</a>':'')+'</div><div class="tlx" hidden></div></li>'}
- function draw(){var L=vis();if(o.getAttribute("aria-pressed")==="true")L=L.slice().reverse();var h="",prev=null;
-  L.forEach(function(e){if(g.checked&&prev&&prev.v!=null&&e.v!=null){var gap=Math.abs(Math.round((e.v-prev.v)/DAY));if(gap>=21)h+='<li class="tl-gap">'+gap+' quiet days, no recorded events</li>'}h+=row(e);prev=e});
-  ul.innerHTML=h||'<li class="tl-gap">No events match.</li>';
-  msg.textContent=(L.length===ev.length?"All "+ev.length+" events shown.":L.length+" of "+ev.length+" events shown.")+" Click a dot above to jump to an event.";
-  den(L)}
- function den(L){var W=svg.clientWidth||900,H=46,P=14;if(first==null){svg.innerHTML="";return}var on={};L.forEach(function(e){on[e.i]=1});
-  var x=function(t0){return last===first?W/2:P+(t0-first)/(last-first)*(W-2*P)},s='<line x1="'+P+'" x2="'+(W-P)+'" y1="18" y2="18"/>';
-  var y0=new Date(first).getFullYear(),y1=new Date(last).getFullYear(),months=(last-first)/DAY/30;
-  for(var yy=y0;yy<=y1;yy++)for(var mm=0;mm<12;mm++){var tt=Date.UTC(yy,mm,1);if(tt<first||tt>last)continue;var step=months>30?6:months>12?3:1;if(mm%step)continue;var xa=x(tt),an=xa<40?'start':xa>W-40?'end':'middle';s+='<line x1="'+xa+'" x2="'+xa+'" y1="14" y2="22"/><text x="'+xa+'" y="38" text-anchor="'+an+'">'+new Date(tt).toLocaleString("en",{month:"short",timeZone:"UTC"})+(mm===0||tt-first<31*DAY?" "+yy:"")+'</text>'}
-  ev.forEach(function(e){if(e.v==null)return;s+='<circle cx="'+x(e.v)+'" cy="18" r="5" data-i="'+e.i+'" style="opacity:'+(on[e.i]?.9:.18)+'"><title>'+E(e.d+" · "+e.t)+'</title></circle>'});
-  svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.innerHTML=s}
- svg.addEventListener("click",function(z){var c=z.target.closest("circle");if(!c)return;var li=ul.querySelector('li[data-i="'+c.dataset.i+'"]');if(!li){q.value="";ss.value="";f.value="";u.value="";draw();li=ul.querySelector('li[data-i="'+c.dataset.i+'"]')}if(li){li.scrollIntoView({block:"center",behavior:"smooth"});li.classList.add("tl-hit");setTimeout(function(){li.classList.remove("tl-hit")},2200)}});
- ul.addEventListener("click",function(z){var b=z.target.closest("button[data-a]");if(!b)return;var li=b.closest("li"),e=ev[+li.dataset.i],box=li.querySelector(".tlx"),a=b.dataset.a,was=b.getAttribute("aria-pressed")==="true";
-  li.querySelectorAll(".tla button[data-a]").forEach(function(x){if(x.hasAttribute("aria-pressed"))x.setAttribute("aria-pressed","false")});
-  if(a==="case"){var C=lsg(CASES,[]);if(!Array.isArray(C))C=[];var names=C.map(function(c,i){return(i+1)+". "+c.name}).join("\n");var ans=prompt((C.length?"Save to which case? Type its number, or a new name.\n"+names:"Name for a new case"),C.length?"1":t.title.slice(0,60));if(!ans)return;var c=/^\d+$/.test(ans)&&C[+ans-1]?C[+ans-1]:null;if(!c){c={id:"c"+Date.now().toString(36),name:ans.slice(0,60),saved:new Date().toISOString(),q:"",depth:2,sel:[],links:[],tags:{},notes:"",items:[]};C.push(c)}
-   c.items=c.items||[];c.items.push({kind:"timeline",title:e.d+" · "+e.t+" ("+t.title+")",verdict:"",level:"",iocs:[],t:new Date().toISOString(),link:"stories.html#"+t.id});c.saved=new Date().toISOString();lss(CASES,C);b.textContent="Saved to \u201c"+c.name+"\u201d";return}
-  if(was){box.hidden=true;box.innerHTML="";return}b.setAttribute("aria-pressed","true");box.hidden=false;
-  if(a==="src"){var L=e.c.map(function(n){var s=srcs.filter(function(x){return x.n===n})[0];return s?'<li>['+n+'] '+(/^https?:\/\//.test(s.url||"")?'<a href="'+E(s.url)+'" target="_blank" rel="noopener noreferrer">'+E(s.title)+'</a>':E(s.title))+' <span class="m">'+E([s.pub,s.date,s.type].filter(Boolean).join(" · "))+'</span></li>':""}).join("");box.innerHTML=L?'<ul style="margin:0;padding-left:18px">'+L+'</ul>':'No numbered source is cited for this event.'}
-  else if(a==="win"){if(e.v==null){box.textContent="This event has no exact date to compare.";return}var mon=e.d.length<=7,hits=[];(S.stories||[]).forEach(function(o2){if(o2.id===t.id)return;(o2.timeline||[]).forEach(function(x){var xd=String(x.d||""),xv=dv(xd);if(xv==null)return;if(mon?xd.slice(0,7)===e.d.slice(0,7):(xd.length>7&&Math.abs(xv-e.v)<=7*DAY))hits.push({s:o2,e:x,dd:Math.abs(xv-e.v)})})});hits.sort(function(a2,b2){return a2.dd-b2.dd});
-   box.innerHTML=hits.length?'<b>'+hits.length+' events in other stories '+(mon?'in the same month ('+E(e.d.slice(0,7))+')':'within 7 days of '+E(e.d))+'</b><ul style="margin:6px 0 0;padding-left:18px">'+hits.slice(0,12).map(function(h){return'<li><span class="m">'+E(h.e.d)+'</span> <a href="#'+encodeURIComponent(h.s.id)+'">'+E(h.s.title)+'</a>: '+E(h.e.t)+'</li>'}).join("")+'</ul>'+(hits.length>12?'<p class="m">'+(hits.length-12)+' more.</p>':''):(mon?'No other story records an event in that month.':'No other story records an event within 7 days of this date.')}
-  else if(a==="note"){box.innerHTML='<textarea aria-label="Your note on this event">'+E(notes[key(e)]||"")+'</textarea><div class="tla"><button type="button" class="tlns">Save note</button><button type="button" class="tlnd">Delete note</button><span class="m">Kept in this browser only.</span></div>';var ta=box.querySelector("textarea");ta.focus();
-   box.querySelector(".tlns").onclick=function(){notes=lsg(NK,{});var val=ta.value.trim();if(val)notes[key(e)]=val.slice(0,4000);else delete notes[key(e)];lss(NK,notes);draw()};
-   box.querySelector(".tlnd").onclick=function(){notes=lsg(NK,{});delete notes[key(e)];lss(NK,notes);draw()}}});
- [q,ss,f,u,g].forEach(function(x){x.addEventListener("input",draw);x.addEventListener("change",draw)});
- o.onclick=function(){o.setAttribute("aria-pressed",String(o.getAttribute("aria-pressed")!=="true"));draw()};
- body.querySelector(".tlmd").onclick=function(){var L=vis(),md="## Timeline: "+t.title+"\n\n"+L.map(function(e){var n=notes[key(e)];return"- **"+e.d+"** "+e.t+": "+st(e.x)+(e.c.length?" (sources "+e.c.join(", ")+")":"")+(n?"\n  - Note: "+n:"")}).join("\n")+"\n\nSource: Argos Sentinel, stories.html#"+t.id+"\n";var b=this;(navigator.clipboard?navigator.clipboard.writeText(md):Promise.reject()).then(function(){b.textContent="Copied"},function(){prompt("Copy the timeline:",md)});setTimeout(function(){b.textContent="Copy as Markdown"},1800)};
- body.querySelector(".tlcsv").onclick=function(){var L=vis(),cq=function(x){return'"'+String(x==null?"":x).replace(/"/g,'""')+'"'},rows=[["date","event","detail","sources","note"]].concat(L.map(function(e){return[e.d,e.t,st(e.x),e.c.join(" "),notes[key(e)]||""]}));var blob=new Blob([rows.map(function(r){return r.map(cq).join(",")}).join("\r\n")],{type:"text/csv"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="timeline-"+t.id+".csv";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)};
- addEventListener("resize",function(){if(document.contains(svg))den(vis())});
- draw()}
-new MutationObserver(function(){enhance()}).observe(v,{childList:true,subtree:true});enhance();
-})();
-</script>
-</body></html>
+</script><script src="argos_footer.js"></script><script src="argos_views.js"></script></body></html>
