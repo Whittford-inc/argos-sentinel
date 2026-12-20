@@ -376,3 +376,8 @@ main button{align-items:center}
 main input[type=checkbox],main input[type=radio]{width:18px;height:18px;margin:0 8px 0 0;vertical-align:-3px}
 main h2,main h3{text-wrap:balance}
 main p{text-wrap:pretty}
+
+/* Menu bar: more see-through, with a stronger blur so text over busy backgrounds stays readable; a longer search box. */
+header{background:rgba(14,15,19,.42)!important;-webkit-backdrop-filter:blur(24px) saturate(170%)!important;backdrop-filter:blur(24px) saturate(170%)!important;border-color:rgba(255,255,255,.10)!important}
+@media (prefers-reduced-transparency:reduce){header{background:rgba(18,18,20,.94)!important}}
+@media (min-width:1100px){html body .anav .an-sx{width:440px;max-width:36vw}html body .anav .an-sx.on,html body .anav .an-sx:focus-within{width:560px;max-width:44vw}}

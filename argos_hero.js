@@ -57,6 +57,25 @@
     if (nx && nx.tagName === "P" && nx.textContent.trim().length < 420 && !nx.querySelector("input,button,select")) inn.appendChild(nx);
     return true;
   }
-  function go() { if (!build()) { var n = 0, t = setInterval(function () { if (build() || ++n > 20) clearInterval(t); }, 150); } }
+  /* The page header's artwork runs up behind the floating menu bar to the top of the window. */
+  var base = null;
+  function bleed() {
+    var hero = document.querySelector("main > .pro-hero"), bar = document.querySelector("body > header");
+    if (!hero || !bar || self !== top || /[?&]embed=1/.test(location.search)) return;
+    var prev = hero.previousElementSibling;
+    while (prev) { if (prev.getBoundingClientRect().height > 0) return; prev = prev.previousElementSibling; }
+    if (!base) { var cs = getComputedStyle(hero); base = { m: parseFloat(cs.marginTop) || 0, p: parseFloat(cs.paddingTop) || 0 }; }
+    hero.style.removeProperty("margin-top"); hero.style.removeProperty("padding-top");
+    var off = hero.getBoundingClientRect().top + (window.scrollY || 0);
+    if (off <= 0) return;
+    hero.style.setProperty("margin-top", (base.m - off) + "px", "important");
+    hero.style.setProperty("padding-top", (base.p + off) + "px", "important");
+    hero.classList.add("pro-bleed");
+  }
+  var bs = document.createElement("style");
+  bs.textContent = ".pro-hero.pro-bleed{border-top:0!important;border-top-left-radius:0!important;border-top-right-radius:0!important;position:relative;z-index:0}";
+  document.head.appendChild(bs);
+  var rt; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(bleed, 120); });
+  function go() { if (build()) { bleed(); setTimeout(bleed, 400); } else { var n = 0, t = setInterval(function () { if (build()) { clearInterval(t); bleed(); setTimeout(bleed, 400); } else if (++n > 20) clearInterval(t); }, 150); } }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
 })();
