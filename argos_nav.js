@@ -50,19 +50,19 @@
     { label: "Pulse", href: "pulse.html", kw: "home start pulse landing situation room wall display" },
     { label: "Map", href: "globe.html", kw: "globe map satellites flights infrastructure ships shipping power grid plants cameras traffic bases cables nuclear" },
     { label: "News", items: [
-      ["", "Headlines"],
-      ["news.html", "All news", "One scored feed for every category, including legal and machine-labeled articles", "headlines feed legal regulatory labeled tags tone topic"],
+      ["", "Today"],
       ["today.html#v=brief", "Daily brief", "One-page executive summary to read or print", "executive summary print"],
-      ["", "World"],
-      ["world.html#v=hotsheet", "Countries", "Hot sheet and risk ranking for any country", "countries conflicts war strikes drones acled hot sheets country risk score forecast relations sentiment tone diplomacy markets stocks economy stress trade exports"],
-      ["world.html#v=conflicts", "Conflicts", "Wars, strikes and unrest by country", "war strikes drones acled conflict"],
-      ["world.html#v=relations", "Relations", "How countries treat each other, pair by pair", "diplomacy relations tone sentiment pairs"],
-      ["world.html#v=markets", "Markets", "Volatility, credit, rates, FX and commodities", "markets stocks economy oil vix"],
+      ["news.html", "All news", "One scored feed for every category, including legal and machine-labeled articles", "headlines feed legal regulatory labeled tags tone topic"],
       ["", "Cyber"],
       ["stories.html", "Threat stories", "Sourced write-ups, unwritten candidates and long-form posts", "reports analysis stories"],
       ["cyber.html#v=vulns", "Exploited vulnerabilities", "CISA KEV with exploit-likelihood scores", "cve kev epss ransomware"],
       ["cyber.html#v=ransomware", "Ransomware", "Claims by group, country and sector; SEC 8-K filings", "leak site groups victims 8-K"],
-      ["cyber.html#v=actors", "Threat actors", "Groups, aliases, software and techniques", "mitre attack apt"]
+      ["cyber.html#v=actors", "Threat actors", "Groups, aliases, software and techniques", "mitre attack apt"],
+      ["", "World"],
+      ["world.html#v=hotsheet", "Countries", "Hot sheet and risk ranking for any country", "countries conflicts war strikes drones acled hot sheets country risk score forecast relations sentiment tone diplomacy markets stocks economy stress trade exports"],
+      ["world.html#v=conflicts", "Conflicts", "Wars, strikes and unrest by country", "war strikes drones acled conflict"],
+      ["world.html#v=relations", "Relations", "How countries treat each other, pair by pair", "diplomacy relations tone sentiment pairs"],
+      ["world.html#v=markets", "Markets", "Volatility, credit, rates, FX and commodities", "markets stocks economy oil vix"]
     ], kw: "cyber vulnerabilities ransomware actors world countries conflicts markets" },
     { label: "Research", items: [
       ["investigate.html", "Investigate", "Look up an indicator, or drop in a file or script to analyze it", "ioc ip domain cve search threat malware analyze analyse file hash script powershell macro pdf pe elf static triage sandbox lookup"],
