@@ -381,3 +381,10 @@ main p{text-wrap:pretty}
 header{background:rgba(14,15,19,.42)!important;-webkit-backdrop-filter:blur(24px) saturate(170%)!important;backdrop-filter:blur(24px) saturate(170%)!important;border-color:rgba(255,255,255,.10)!important}
 @media (prefers-reduced-transparency:reduce){header{background:rgba(18,18,20,.94)!important}}
 @media (min-width:1100px){html body .anav .an-sx{width:440px;max-width:36vw}html body .anav .an-sx.on,html body .anav .an-sx:focus-within{width:560px;max-width:44vw}}
+/* Menu bar sized to its contents, centred, with the search box right after the menu instead of pushed to the far end. */
+@media (min-width:1100px){
+ body>header{width:fit-content!important;max-width:calc(100% - 24px)!important;margin-left:auto!important;margin-right:auto!important;gap:28px!important;padding-left:22px!important;padding-right:14px!important}
+ body>header .anav{gap:4px!important}
+ html body .anav .an-sx{margin-left:24px!important}
+ html body .anav .an-sx,html body .anav .an-sx.on,html body .anav .an-sx:focus-within{width:460px!important;max-width:34vw!important}
+}
