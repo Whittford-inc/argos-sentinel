@@ -19,3 +19,4 @@
 - 2026-12-19T10:10:59Z run 19c: took over stale lock (08:11Z run 19b). PC reachable, HEAD d4e8e6c
 - 2026-12-19T11:07:02Z run 19c: merged export work (5770581) to PC main; tests pass; push pending; lock released
 - 2026-12-19T12:12:29Z run 19d: nav entries for convergence, correlations, export merged on PC; tests pass; lock released
+- 2026-12-20T08:20Z run 20a: built case board (argos_case.js, case.html, tests/case.test.js) on overnight/caseboard-1220; tests pass

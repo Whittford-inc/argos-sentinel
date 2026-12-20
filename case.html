@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Argos Sentinel · Case board</title><meta name="claude:search" content="Account-free case board: collect actors, techniques, CVEs, indicators and notes; link them as documented, tested or lead; keep the case in the URL or a JSON file."><meta name="color-scheme" content="light dark"><link rel="stylesheet" href="apple.css"><style>
+.cb{max-width:1060px;margin:0 auto;padding:72px 16px 40px}.cb h1{font:700 28px var(--font);letter-spacing:-.02em;margin:0}.cb .m{font-size:13px;opacity:.7;margin:4px 0}
+.cb .lead{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:rgba(255,159,10,.2);color:var(--a-orange,#FF9F2E);margin:6px 0}
+.cb .row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;height:auto;background:none}.cb input,.cb select,.cb textarea{font:inherit;font-size:14px;padding:7px 10px;border-radius:10px;border:.5px solid rgba(120,120,128,.4);background:var(--card,#fff);color:inherit;box-sizing:border-box}
+.cb textarea{width:100%;min-height:54px}.cb .bt{all:unset;box-sizing:border-box;cursor:pointer;font:600 13px var(--font);padding:7px 13px;border-radius:99px;background:rgba(120,120,128,.16)}.cb .bt:hover{background:rgba(120,120,128,.28)}.cb .bt.p{background:var(--tint,#0A84FF);color:var(--a-ink,#fff)}.cb .bt:focus-visible,.cb input:focus-visible,.cb select:focus-visible,.cb textarea:focus-visible{outline:2px solid var(--tint,#0A84FF)}
+.cb .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}@media(max-width:760px){.cb .grid{grid-template-columns:1fr}}
+.cb .card{background:var(--card,#fff);border-radius:14px;padding:12px 14px;margin:8px 0}.cb .card h2{font:700 16px var(--font);margin:0 0 6px}
+.cb .it{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:.5px solid rgba(120,120,128,.25)}.cb .it:first-of-type{border-top:0}.cb .ty{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.65;min-width:70px}.cb .nm{flex:1;min-width:0;overflow-wrap:anywhere}.cb a{color:inherit}
+.cb .k{font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px}.cb .k.documented{background:rgba(48,209,88,.22)}.cb .k.tested{background:rgba(10,132,255,.22)}.cb .k.lead{background:rgba(255,159,10,.22)}
+.cb .sug{font-size:13px;margin:6px 0}.cb .st{font-size:13px;min-height:18px;margin:4px 0}.cb .st.bad{color:var(--a-red,#FF453A)}
+</style></head><body><header><a class="brand" href="index.html" aria-label="Argos Sentinel home"><b><span>Arg<svg class="eyeo" viewBox="0 5 32 22" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="16" r="5.8" fill="var(--tint)"/><circle cx="16" cy="16" r="2.3" fill="var(--bg)"/></svg>s</span><em>Sentinel</em></b></a><div class="anav" id="anav"><a class="t" href="index.html">Home</a><a class="t" href="globe.html">Map</a><a class="t" href="news.html">News</a><a class="t" href="alerts.html">Alerts</a><a class="t" href="status.html">Status</a></div></header><script src="argos_nav.js"></script><main class="cb"><h1>Case board</h1>
+<p class="m">Collect actors, techniques, CVEs, indicators and notes, link them with a stated kind, and keep the case in the link or in a JSON file. No account, nothing is sent to a server. Share the page URL or the exported file.</p>
+<span class="lead">Your notes are yours; links marked lead are inferred, not proof.</span>
+<div class="row2"><input id="ti" aria-label="Case title" placeholder="Case title" maxlength="120" style="min-width:240px"><button class="bt" id="cp" type="button">Copy link</button><button class="bt" id="ex" type="button">Export JSON</button><button class="bt" id="br" type="button">Briefing (text)</button><label class="bt" for="im">Import JSON</label><input id="im" type="file" accept=".json,application/json" hidden><button class="bt" id="nw" type="button">New case</button></div>
+<div class="st" id="st" role="status"></div>
+<div class="grid"><section><div class="card"><h2>Add object</h2><div class="row2"><input id="q" aria-label="Search actor, alias, tool, technique, CVE or indicator" placeholder="APT28, T1566.001, CVE-2024-3400, Mimikatz, an IP, domain or hash" style="flex:1;min-width:220px" autocomplete="off"><button class="bt p" id="go" type="button">Find</button></div><div id="res"></div>
+<div class="row2"><select id="ct" aria-label="Type for a free entry"><option value="country">country</option><option value="sector">sector</option><option value="article">article</option></select><input id="cn" aria-label="Name" placeholder="Name (e.g. Healthcare, DE)" style="flex:1;min-width:140px"><input id="cu" aria-label="Source URL" placeholder="https:// source (articles)" style="flex:1;min-width:140px"><button class="bt" id="ca" type="button">Add</button></div></div>
+<div class="card"><h2>Add note</h2><textarea id="nt" aria-label="Note" maxlength="600" placeholder="What you think, what to check next"></textarea><div class="row2"><button class="bt" id="na" type="button">Add note</button></div></div></section>
+<section><div class="card"><h2>Board <span class="m" id="cnt"></span></h2><div id="items"></div></div>
+<div class="card"><h2>Link two objects</h2><div class="row2"><select id="la" aria-label="From"></select><select id="lb" aria-label="To"></select><select id="lk" aria-label="Link kind"><option value="lead">lead (inferred)</option><option value="tested">tested</option><option value="documented">documented (needs source URL)</option></select></div><div class="row2"><input id="lw" aria-label="Why linked" placeholder="Why are these linked?" style="flex:1;min-width:160px"><input id="lu" aria-label="Source URL" placeholder="https:// source" style="flex:1;min-width:160px"><button class="bt p" id="lg" type="button">Link</button></div></div>
+<div class="card"><h2>Links</h2><div id="links"></div><div id="sug"></div></div></section></div>
+<pre id="bo" class="card" hidden style="white-space:pre-wrap;font-size:12px"></pre></main>
+<script src="argos_case.js"></script>
+<script>
+(function(){
+var C=window.ArgosCase,S=null,D={links:{},corr:null},$=function(i){return document.getElementById(i)};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function say(t,bad){var s=$("st");s.textContent=t;s.className="st"+(bad?" bad":"")}
+function key(x){return x.type+":"+String(x.id).toLowerCase()}
+function save(){var h=C.encode(S);if(!C.fits(S))say("This case is too large for a link. Use Export JSON to keep it.",true);try{history.replaceState(null,"","#c="+h)}catch(e){}}
+function load(){var m=/[#&]c=([^&]+)/.exec(location.hash);S=null;if(m){var r=C.decode(m[1]);if(r.ok){S=r.case;if(r.dropped)say("Opened with "+r.dropped+" invalid entries removed.",true)}else say("Could not open the case in this link: "+r.why,true)}if(!S)S=C.newCase("")}
+function sel(id){var s=$(id),v=s.value;s.textContent="";C_items().forEach(function(x){var o=el("option",null,"["+x.type+"] "+x.name);o.value=key(x);s.appendChild(o)});if(v)s.value=v}
+function C_items(){return S.items.filter(function(x){return x.type!=="note"})}
+function ref(k){var x=S.items.filter(function(i){return key(i)===k})[0];return x?{type:x.type,id:x.id}:null}
+function nameOf(k){var x=S.items.filter(function(i){return key(i)===k})[0];return x?x.name:k}
+function safe(u){return /^https?:\/\//i.test(u||"")?u:null}
+function draw(){
+ $("ti").value=S.title==="Untitled case"?"":S.title;$("cnt").textContent="("+S.items.length+" objects, "+S.links.length+" links)";
+ var I=$("items");I.textContent="";if(!S.items.length)I.appendChild(el("p","m","Empty. Add an object or a note on the left."));
+ S.items.forEach(function(x){var r=el("div","it");r.appendChild(el("span","ty",x.type));var n=el("span","nm");if(safe(x.u)){var a=el("a",null,x.name);a.href=x.u;a.target="_blank";a.rel="noopener noreferrer";n.appendChild(a)}else n.textContent=x.name;if(x.type==="note"){n.textContent="";n.appendChild(el("span",null,x.text))}r.appendChild(n);
+  var b=el("button","bt","Remove");b.type="button";b.setAttribute("aria-label","Remove "+x.name);b.onclick=function(){C.removeItem(S,x.type,x.id);upd()};r.appendChild(b);I.appendChild(r)});
+ sel("la");sel("lb");if($("lb").value===$("la").value&&$("lb").options.length>1)$("lb").selectedIndex=($("la").selectedIndex+1)%$("lb").options.length;
+ var L=$("links");L.textContent="";if(!S.links.length)L.appendChild(el("p","m","No links yet. Linked items show their kind: documented, tested or lead."));
+ S.links.forEach(function(l,i){var r=el("div","it");r.appendChild(el("span","k "+l.kind,l.kind));var n=el("span","nm");n.appendChild(document.createTextNode(nameOf(l.a)+" \u2194 "+nameOf(l.b)+(l.why?": "+l.why:"")+" "));if(safe(l.u)){var a=el("a",null,"source");a.href=l.u;a.target="_blank";a.rel="noopener noreferrer";n.appendChild(a)}else if(l.kind!=="documented")n.appendChild(el("em",null,l.kind==="lead"?"(inferred, not proof)":"(no source link)"));r.appendChild(n);
+  var b=el("button","bt","Remove");b.type="button";b.setAttribute("aria-label","Remove link");b.onclick=function(){C.removeLink(S,i);upd()};r.appendChild(b);L.appendChild(r)});
+ var G=$("sug");G.textContent="";var sg=C.suggest(S,D.corr);if(sg.length){G.appendChild(el("p","m","Suggested from the correlation builder (always added as lead):"));sg.slice(0,6).forEach(function(s){var d=el("div","sug");d.appendChild(el("span",null,nameOf(key(s.a))+" \u2194 "+nameOf(key(s.b))+" \u00b7 score "+s.score+" "));var b=el("button","bt","Add as lead");b.type="button";b.onclick=function(){var r=C.addLink(S,s.a,s.b,"lead",s.why,s.u);say(r.ok?"Link added as lead.":r.why,!r.ok);upd()};d.appendChild(b);G.appendChild(d)})}
+}
+function upd(){save();draw()}
+function add(o){var r=C.addItem(S,o);say(r.ok?"Added "+o.name+".":r.why,!r.ok);if(r.ok)upd()}
+$("go").onclick=function(){var q=$("q").value,R=C.resolve(q,D),x=$("res");x.textContent="";if(!R.length){x.appendChild(el("p","m",q?"none found in the held data. Indicators, CVEs and ATT&CK IDs are accepted as typed.":""));return}
+ R.forEach(function(o){var r=el("div","it");r.appendChild(el("span","ty",o.type));r.appendChild(el("span","nm",o.name+(o.why?" ("+o.why+")":"")));var b=el("button","bt","Add");b.type="button";b.onclick=function(){add(o)};r.appendChild(b);x.appendChild(r)})};
+$("q").onkeydown=function(e){if(e.key==="Enter")$("go").click()};
+$("ca").onclick=function(){var n=$("cn").value.trim(),u=$("cu").value.trim();if(!n)return say("Enter a name.",true);if(u&&!safe(u))return say("Source must start with http:// or https://",true);add({type:$("ct").value,id:n,name:n,u:u||undefined})};
+$("na").onclick=function(){var r=C.addNote(S,$("nt").value);say(r.ok?"Note added.":r.why,!r.ok);if(r.ok){$("nt").value="";upd()}};
+$("lg").onclick=function(){var a=ref($("la").value),b=ref($("lb").value);if(!a||!b)return say("Add two objects first.",true);var r=C.addLink(S,a,b,$("lk").value,$("lw").value,$("lu").value.trim()||undefined);say(r.ok?"Linked.":r.why,!r.ok);if(r.ok){$("lw").value="";$("lu").value="";upd()}};
+$("ti").oninput=function(){S.title=$("ti").value||"Untitled case";save()};
+$("cp").onclick=function(){save();var u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){say("Link copied.")},function(){say("Copy failed; copy the address bar instead.",true)})};
+function dl(t,name,mime){var b=new Blob([t],{type:mime}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+$("ex").onclick=function(){dl(C.exportJSON(S),"argos-case-"+new Date().toISOString().slice(0,10)+".json","application/json")};
+$("br").onclick=function(){var p=$("bo");p.hidden=!p.hidden;p.textContent=C.briefing(S)};
+$("im").onchange=function(e){var f=e.target.files[0];if(!f)return;if(f.size>200000)return say("File too large for a case.",true);var r=new FileReader();r.onload=function(){var o=C.importJSON(r.result);if(!o.ok)return say("Import failed: "+o.why,true);S=o.case;say("Imported."+(o.dropped?" "+o.dropped+" invalid entries removed.":""),!!o.dropped);upd()};r.readAsText(f);e.target.value=""};
+$("nw").onclick=function(){if(S.items.length&&!confirm("Start a new case? Export first if you want to keep this one."))return;S=C.newCase("");upd()};
+window.addEventListener("hashchange",function(){load();draw()});
+function get(u){return fetch(u).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}
+load();draw();
+Promise.all([get("actor_links.json"),get("correlations.json")]).then(function(a){D.links=a[0]||{};D.corr=a[1];draw()});
+})();
+</script><script src="argos_footer.js"></script></body></html>
