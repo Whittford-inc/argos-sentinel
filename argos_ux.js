@@ -229,8 +229,31 @@
     });
   }
   css.textContent += ".aw-num{font-variant-numeric:tabular-nums lining-nums}";
+  /* ---------- 6. arriving from a search result: open and show the item itself ----------
+     A link such as vulns.html?q=CVE-2026-1234, actors.html?q=Axiom or ransomware.html?g=qilin lands on that one item:
+     its row is opened (if it folds), highlighted and scrolled into view, so the reader never has to search again. */
+  function focusFromLink() {
+    if (/^(investigate|datalab|dossier|stories|globe|pulse|brief|hotsheet)$/.test(page)) return;
+    var p = new URLSearchParams(location.search), q = (p.get("q") || p.get("g") || "").trim(); if (!q) return;
+    var ql = q.toLowerCase(), tries = 0;
+    var esc = ql.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), wb = new RegExp("(^|[^a-z0-9])" + esc + "($|[^a-z0-9])", "i");
+    (function look() {
+      var main = document.querySelector("main"); if (!main) return;
+      var best = null;
+      [].some.call(main.querySelectorAll("details"), function (d) { var s = d.querySelector("summary"); if (s && wb.test(s.textContent)) { best = d; return true; } });
+      if (!best) [].some.call(main.querySelectorAll("tr"), function (tr) { var c = tr.querySelector("td"); if (c && c.textContent.trim().toLowerCase() === ql) { best = tr; return true; } });
+      if (!best) [].some.call(main.querySelectorAll("h2,h3,.card b,li b"), function (h) { if (h.textContent.trim().toLowerCase() === ql) { best = h.closest("li,.card,section,article") || h; return true; } });
+      if (!best) { if (++tries < 40) setTimeout(look, 200); return; }
+      if (best.tagName === "DETAILS") best.open = true;
+      best.classList.add("aw-focus");
+      try { best.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" }); } catch (e) { best.scrollIntoView(); }
+      setTimeout(function () { best.classList.add("aw-focus-done"); }, 2600);
+    })();
+  }
+  css.textContent += ".aw-focus{outline:2px solid var(--a-iris,#7AA7E0);outline-offset:4px;border-radius:6px;transition:outline-color 1.2s}.aw-focus.aw-focus-done{outline-color:rgba(122,167,224,.35)}";
   /* ---------- run ---------- */
   function start() {
+    focusFromLink();
     if (page === "globe") { markMap(); setInterval(markMap, 1200); addEventListener("argos-watch", markMap); addEventListener("storage", markMap); return; }
     skeletons();
     setTimeout(function () { busy = true; numbers(); takeaways(); markPage(); deltas(); }, 900);

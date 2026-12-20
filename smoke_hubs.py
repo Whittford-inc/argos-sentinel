@@ -28,7 +28,7 @@ for j in ["story_candidates.json","actor_links.json","country_risk.json","search
 for j in ["data/tags.json","data/definitions.json","data/glossary.json"]: ok(j, 20, js=True)
 for j in ["argos_tags.js","datalab_link.js","datalab_search.js","datalab_3d.js","datalab_suggest.js","datalab_ux.js"]: ok(j, 500)
 cy = ok("cyber.html")
-if cy and b"honeypot" not in cy: bad.append("cyber.html: no honeypot tab")
+if cy and b"v=honeypot" in cy: bad.append("cyber.html: honeypot tab should have moved to Research")
 if cy and b"lookup" not in cy: bad.append("cyber.html: no lookup tab")
 # analyzer: page, engine, rules file (parses, 100+ rules), fixtures, tab in the cyber hub
 ok("analyze.html", 2000); ok("analyze_engine.js", 5000)

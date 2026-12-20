@@ -24,10 +24,10 @@
       try { ["argos_hero.js", "argos_ux.js"].forEach(function (f) { var x = document.createElement("script"); x.src = f; (document.head || document.documentElement).appendChild(x); }); } catch (e) {}
       return;
     }
-    var _cm = /cyber\.html$/.test(location.pathname) && location.hash.match(/v=(lookup|analyze)/);
-    if (_cm) { location.replace("investigate.html" + (_cm[1] === "analyze" ? "#t=file" : "")); return; }
+    var _cm = /cyber\.html$/.test(location.pathname) && location.hash.match(/v=(lookup|analyze|honeypot)/);
+    if (_cm) { location.replace(_cm[1] === "honeypot" ? "honeypot.html" : "investigate.html" + (_cm[1] === "analyze" ? "#t=file" : "")); return; }
     var _pg = (location.pathname.match(/([^\/]+)\.html$/) || [])[1];
-    var _map = { "honeypot": "cyber.html#v=honeypot", "country-news": "news.html#v=country", "regional": "news.html#v=regional", "cities": "news.html#v=regional", "science": "news.html#v=science", "cyber-tags": "news.html#v=cyber", "labeled": "news.html?cat=Labeled", "legal": "news.html?cat=Legal", "status": "system.html#v=status", "coverage": "system.html#v=status&h=coverage", "feeds": "system.html#v=status&h=sources", "datasets": "system.html#v=status&h=sources", "report": "system.html#v=about", "about": "system.html#v=about", "brief": "today.html#v=brief", "whatsnew": "today.html#v=brief", "alerts": "today.html#v=alerts", "conflicts": "world.html#v=conflicts", "markets": "world.html#v=markets", "hotsheet": "world.html#v=hotsheet", "country-risk": "world.html#v=hotsheet", "relations": "world.html#v=relations", "vulns": "cyber.html#v=vulns", "ransomware": "cyber.html#v=ransomware", "lookup": "investigate.html", "actors": "cyber.html#v=actors", "shipping": "globe.html", "grid": "globe.html", "cameras": "globe.html", "traffic-cams": "globe.html", "blog": "stories.html#av=2", "dossier": "investigate.html#t=dos", "candidates": "stories.html#av=1", "graph": "datalab.html#t=graph", "export": "actors.html#export", "analyze": "investigate.html#t=file", "research": "stories.html" };
+    var _map = { "country-news": "news.html#v=country", "regional": "news.html#v=regional", "cities": "news.html#v=regional", "science": "news.html#v=science", "cyber-tags": "news.html#v=cyber", "labeled": "news.html?cat=Labeled", "legal": "news.html?cat=Legal", "status": "system.html#v=status", "coverage": "system.html#v=status&h=coverage", "feeds": "system.html#v=status&h=sources", "datasets": "system.html#v=status&h=sources", "report": "system.html#v=about", "about": "system.html#v=about", "brief": "today.html#v=brief", "whatsnew": "today.html#v=brief", "alerts": "today.html#v=alerts", "conflicts": "world.html#v=conflicts", "markets": "world.html#v=markets", "hotsheet": "world.html#v=hotsheet", "country-risk": "world.html#v=hotsheet", "relations": "world.html#v=relations", "vulns": "cyber.html#v=vulns", "ransomware": "cyber.html#v=ransomware", "lookup": "investigate.html", "actors": "cyber.html#v=actors", "shipping": "globe.html", "grid": "globe.html", "cameras": "globe.html", "traffic-cams": "globe.html", "blog": "stories.html#av=2", "dossier": "investigate.html#t=dos", "candidates": "stories.html#av=1", "graph": "datalab.html#t=graph", "export": "actors.html#export", "analyze": "investigate.html#t=file", "research": "stories.html" };
     if (_pg && _map[_pg]) {
       var _h = location.hash ? location.hash.slice(1) : "";
       var _sq = location.search.replace(/^\?/, "").replace(/(^|&)embed=1/, "");
@@ -62,13 +62,13 @@
       ["stories.html", "Threat stories", "Sourced write-ups, unwritten candidates and long-form posts", "reports analysis stories"],
       ["cyber.html#v=vulns", "Exploited vulnerabilities", "CISA KEV with exploit-likelihood scores", "cve kev epss ransomware"],
       ["cyber.html#v=ransomware", "Ransomware", "Claims by group, country and sector; SEC 8-K filings", "leak site groups victims 8-K"],
-      ["cyber.html#v=actors", "Threat actors", "Groups, aliases, software and techniques", "mitre attack apt"],
-      ["cyber.html#v=honeypot", "Honeypot", "What our own sensor captures: attackers, AI agents, malware", "honeypot sensor trap attackers ai agents malware canary own data"]
-    ], kw: "cyber vulnerabilities ransomware actors honeypot world countries conflicts markets" },
+      ["cyber.html#v=actors", "Threat actors", "Groups, aliases, software and techniques", "mitre attack apt"]
+    ], kw: "cyber vulnerabilities ransomware actors world countries conflicts markets" },
     { label: "Research", items: [
       ["investigate.html", "Investigate", "Look up an indicator, or drop in a file or script to analyze it", "ioc ip domain cve search threat malware analyze analyse file hash script powershell macro pdf pe elf static triage sandbox lookup"],
-      ["datalab.html", "Data Lab", "Search everything, trends, shifts, overlays and forecasts", "trends shifts overlays forecast predict correlation analysis statistics search"]
-    ], kw: "dossier threat topic actor profile rundown context" },
+      ["datalab.html", "Data Lab", "Search everything, trends, shifts, overlays and forecasts", "trends shifts overlays forecast predict correlation analysis statistics search"],
+      ["honeypot.html", "Honeypot", "What our own sensor captures: attackers, AI agents, malware", "honeypot sensor trap attackers ai agents malware canary own data"]
+    ], kw: "dossier threat topic actor profile rundown context honeypot sensor" },
     { label: "Alerts", href: "today.html#v=alerts", badge: 1, icon: "alerts", kw: "surge burst watchlist notify" },
     { label: "System", icon: "system", items: [
       ["system.html#v=status", "Data health", "Last run, self-test, every source scored and what was covered", "health run status sources feeds scorecard coverage ledger freshness datasets"],
@@ -357,6 +357,9 @@
     ["Do", "Email me today\u2019s brief", "Opens your own email app, or get it every morning", "brief.html#email"],
     ["Do", "Edit my watchlist", "Vendors, places and groups to highlight across the site", "brief.html#watch"],
     ["Do", "Investigate an indicator or file", "IP, domain, hash, URL, CVE, or drop in a sample", "investigate.html"],
+    ["Do", "Triage a suspicious email", "Drop the .eml: authentication, sender, links and attachments", "investigate.html#t=email"],
+    ["Do", "Check my software for exploited flaws", "Paste an inventory, SBOM or package file", "investigate.html#t=exp"],
+    ["Do", "Look up a list of indicators", "Paste an alert; export CSV or STIX", "investigate.html#t=bulk"],
     ["Do", "Compare two countries", "Type \u201ccompare Iran and China\u201d, or Ctrl+click on the Map", "globe.html"],
     ["Do", "Download data", "STIX, MISP, CSV and JSON exports", "system.html#v=status&h=sources"]];
   function tcase(x) { return x.trim().replace(/\s+/g, " ").replace(/\b([a-z])/g, function (m) { return m.toUpperCase(); }); }
@@ -375,7 +378,9 @@
       var wt = /[A-Z]/.test(m[1]) ? m[1].trim() : tcase(m[1]);
       A.push(["Do", "Add \u201c" + wt + "\u201d to my watchlist", "Highlighted on every page, saved in this browser only", "#act:watch:" + encodeURIComponent(wt)]);
     }
-    if (/\b(e-?mail|mail me|inbox|subscribe|newsletter)\b/.test(q)) A.push(SUGG[1]);
+    if (/\b(phish|suspicious e-?mail|eml|headers?)\b/.test(q)) A.push(SUGG[4]);
+    if (/\b(sbom|inventory|exposure|exposed|my software|package)\b/.test(q)) A.push(SUGG[5]);
+    if (/\b(e-?mail me|mail me|inbox|subscribe|newsletter)\b/.test(q)) A.push(SUGG[1]);
     if (/\bwatch ?list\b/.test(q) && !/^(watch|follow|track|add)\s/.test(q)) A.push(SUGG[2]);
     return A;
   }

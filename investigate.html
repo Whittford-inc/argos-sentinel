@@ -68,7 +68,7 @@ details.an-d{margin:6px 0}details.an-d summary{cursor:pointer;font-weight:600}
 </details>
 <div id="an-sr" class="sr-only" role="status" aria-live="polite"></div><div id="an-out"></div><div id="an-triage" hidden aria-hidden="true"></div>
 <p class="an-mut" id="an-meta"></p></main>
-<script src="analyze_engine.js"></script><script src="analyze_fuzzy.js"></script><script src="analyze_yara.js"></script><script src="analyze_formats.js"></script><script src="analyze_docs.js"></script><script src="analyze_packs.js"></script><script src="analyze_dlctx.js"></script><script src="analyze_extra.js"></script>
+<script src="analyze_engine.js"></script><script src="analyze_fuzzy.js"></script><script src="analyze_yara.js"></script><script src="analyze_formats.js"></script><script src="analyze_docs.js"></script><script src="analyze_packs.js"></script><script src="analyze_dlctx.js"></script><script src="analyze_extra.js"></script><script src="investigate_plus.js"></script>
 <script>(function(){
 var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
 var out=document.getElementById("an-out"),CFG=null,META=null,LAST=null,MAXB=256*1024*1024;
@@ -322,9 +322,9 @@ async function run(raw){var q=raw.trim().toLowerCase();if(!q)return;var t=qtype(
  var tp=null;
  if(t!=="cve"){try{var rows=await jget("data/ioc_tags/"+shard(q)+".json");tp=rows[q]||null}catch(e){tp=null}}
  if(tp){tagged=true;html+=tagCard(q,tp)}
- if(t==="ip"||t==="domain"||t==="cve"){html+=feed(await feedLookup(q),tagged)}
+ var fd=null;if(t==="ip"||t==="domain"||t==="cve"){fd=await feedLookup(q);html+=feed(fd,tagged)}
  else if(!tp){html+='<div class="lkx-c"><div class="lkx-s">'+E(t)+' · '+E(q)+'</div><div class="lkx-v"><span class="lkx-ok">Not in the tagged ARGOS-Data indicators</span></div><div class="lkx-s">Only indicators with an actor, malware family, ATT&amp;CK id or CVE tag are searchable here. Absence is weak evidence.</div></div>'}
- o.innerHTML=html}
+ o.innerHTML=html;try{document.dispatchEvent(new CustomEvent("lkx:done",{detail:{q:q,type:t,tag:tp,feed:fd}}))}catch(e){}}
 document.getElementById("lkx-f").onsubmit=function(ev){ev.preventDefault();var v=document.getElementById("lkx-q").value;try{history.replaceState(null,"","?q="+encodeURIComponent(v.trim()))}catch(e){}run(v)};
 o.addEventListener("click",function(ev){var a=ev.target.closest("a[data-q]");if(!a)return;ev.preventDefault();var v=a.getAttribute("data-q");document.getElementById("lkx-q").value=v;try{history.replaceState(null,"","?q="+encodeURIComponent(v))}catch(e){}run(v)});
 meta().then(function(m){if(m.rows_tagged)mEl.textContent=m.rows_tagged.toLocaleString()+" tagged indicators from ARGOS-Data (pull "+String(m.source_built||"").slice(0,10)+"), searchable by value, actor, family or ATT&CK id."});

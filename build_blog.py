@@ -71,6 +71,6 @@ for x in posts:
     main = '<article class="post"><p class="bback"><a href="blog.html">← All posts</a></p><h1>%s</h1><p class="bby"><time datetime="%s">%s</time> · %s</p>%s<p class="bby" style="margin-top:28px">Argos Sentinel is a personal, open-source project. This post describes patterns in public reporting and is not a verified intelligence product; check the sources before acting.</p></article>' % (E(x["title"]), x["iso"], E(x["date"]), E(x["by"]), body(x["rest"], x["links"]))
     open(os.path.join(H, "blog-%s.html" % x["slug"]), "w", encoding="utf-8").write(page(head, foot, "Argos Sentinel · " + x["title"], x["title"], main))
 cards = "".join('<a class="bcard" href="blog-%s.html"><div class="m">%s · %s</div><h2 class="bt">%s</h2><p class="m">%s</p></a>' % (x["slug"], E(x["date"]), E(x["by"]), E(x["title"]), E((x["intro"][:240] + "…") if len(x["intro"]) > 240 else x["intro"])) for x in posts)
-main = '<div class="post"><h1>Blog</h1><p class="m">Longer write-ups from Argos Sentinel: patterns in the data, checked against public reporting, with the sources and the limits stated.</p>%s</div>' % (cards or '<p class="m">No posts yet.</p>')
+main = '<div class="post"><h1>Blog</h1><p class="m">Longer write-ups from the Argos Team.</p>%s</div>' % (cards or '<p class="m">No posts yet.</p>')
 open(os.path.join(H, "blog.html"), "w", encoding="utf-8").write(page(head, foot, "Argos Sentinel · Blog", "Blog: longer write-ups and analysis from Argos Sentinel", main))
 print("blog: %d post(s) built" % len(posts))

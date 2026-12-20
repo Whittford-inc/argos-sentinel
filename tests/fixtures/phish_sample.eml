@@ -1,0 +1,25 @@
+Received: from mail-relay.example.net (mail-relay.example.net [10.1.2.3]) by mx.victim.com with ESMTPS; Fri, 18 Dec 2026 10:00:03 +0000
+Received: from unknown (HELO bad-host) ([203.0.113.77]) by mail-relay.example.net with SMTP; Fri, 18 Dec 2026 09:59:58 +0000
+Authentication-Results: mx.victim.com; spf=softfail smtp.mailfrom=micros0ft-support.com; dkim=none; dmarc=fail header.from=micros0ft-support.com
+From: "Microsoft 365 Security <security@microsoft.com>" <alert@micros0ft-support.com>
+Reply-To: helpdesk@gmail.com
+Return-Path: <bounce@mailer-xyz.ru>
+Subject: =?UTF-8?B?VXJnZW50OiB5b3VyIHBhc3N3b3JkIHdpbGwgZXhwaXJl?=
+Date: Fri, 18 Dec 2026 09:59:50 +0000
+Message-ID: <abc123@micros0ft-support.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="BOUND"
+
+--BOUND
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<p>Your account will be suspended. <a href=3D"https://nam02.safelinks.protection.outlook.com/?url=3Dhttps%3A%2F%2Flogin.micros0ft-support.com%2Freset&amp;data=3Dx">https://account.microsoft.com/reset</a></p>
+<p><a href=3D"https://urldefense.com/v3/__https://evil.example.org/pay__;!!abc">Pay invoice</a></p>
+--BOUND
+Content-Type: text/html; name="invoice.html"
+Content-Disposition: attachment; filename="invoice.html"
+Content-Transfer-Encoding: base64
+
+PGh0bWw+PHNjcmlwdD5sb2NhdGlvbj0naHR0cHM6Ly9ldmlsLmV4YW1wbGUub3JnJzwvc2NyaXB0PjwvaHRtbD4=
+--BOUND--

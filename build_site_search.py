@@ -5,7 +5,7 @@ malware families, exploited CVEs, ransomware groups, countries and the smaller r
 search_index.json (feed indicators, sanctioned and wanted entries, advisories, papers, conflict events).
 Exact IOC lookups (IP, domain, hash) are not stored here: the header searches the sharded ARGOS-Data
 indicator files live. Standard library only. Row = [kind, title, detail, url, extra search words]."""
-import json, os, re, glob, collections, datetime
+import urllib.parse, json, os, re, glob, collections, datetime
 D = os.path.dirname(os.path.abspath(__file__)); os.chdir(D)
 def L(p):
     try: return json.load(open(p, encoding="utf-8"))
@@ -48,7 +48,7 @@ for v in kv.get("vulnerabilities", []):
         (v.get("vendorProject") or "") + " " + (v.get("product") or ""))
 tf = ((L("threat_feeds.json") or {}).get("feeds") or {}).get("ransomware") or {}
 for g in (tf.get("tags") or {}):
-    add("Ransomware group", g, "Recent leak-site claims", "ransomware.html")
+    add("Ransomware group", g, "Recent leak-site claims", "ransomware.html?g=" + urllib.parse.quote(g))
 cr = L("country_risk.json") or {}
 for x in cr.get("countries", []):
     add("Country", x.get("name"), "Hot sheet and risk score", "hotsheet.html?c=" + (x.get("iso") or ""), x.get("iso", ""))
@@ -57,7 +57,10 @@ KEEP = {"Indicators (open feeds)", "Sanctioned entities (UN and OFAC)", "Designa
         "Map points (C2, outages, hazards)", "Central bank releases", "Justice and law-enforcement news"}
 si = L("search_index.json") or {}
 for r in si.get("rows", []):
-    if r[0] in KEEP: add(r[0], r[1], r[2], r[3])
+    if r[0] not in KEEP: continue
+    url = r[3]
+    if r[0] == "Indicators (open feeds)" and r[1]: url = "investigate.html?q=" + urllib.parse.quote(str(r[1]))   # straight to the lookup, not the feed list
+    add(r[0], r[1], r[2], url)
 out = {"built": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "n": len(rows), "kinds": dict(n), "rows": rows}
 json.dump(out, open("site_search.json", "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False)
 print("site_search.json: %d rows, %.0f KB" % (len(rows), os.path.getsize("site_search.json") / 1024), dict(n))
