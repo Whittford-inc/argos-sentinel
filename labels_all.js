@@ -14,11 +14,11 @@ function build(cc,info,host){
  w.style.cssText="margin:12px 0;padding:10px 12px;border:1px solid #2a3a48;border-radius:10px;background:#0f161d;color:#d7e1ea;font:13px system-ui,sans-serif";
  var b=document.createElement("button");b.type="button";b.style.cssText="all:unset;cursor:pointer;color:#39d0ff;font-weight:600";
  b.textContent="All machine-labeled articles for "+info.n+": "+info.rows.toLocaleString()+" (show)";w.appendChild(b);
- var n=document.createElement("div");n.style.cssText="font-size:11px;color:#8a9aa8;margin-top:4px";n.textContent="Headlines and links from the labeled news dataset, newest first. Topic and tone are machine drafts and may be wrong.";w.appendChild(n);
+ var n=document.createElement("div");n.style.cssText="font-size:12px;color:#8a9aa8;margin-top:4px";n.textContent="Headlines and links from the labeled news dataset, newest first. Topic and tone are machine drafts and may be wrong.";w.appendChild(n);
  var L=document.createElement("div");L.style.display="none";w.appendChild(L);var shown=0,k=0,open=false;
  function more(){var want=50;(function go(){if(want<=0)return;chunk(cc,k,function(rows){var base=shown-k*IDX.chunk;if(base>=rows.length&&k+1<info.chunks){k++;return go()}
   var part=rows.slice(Math.max(0,base),Math.max(0,base)+want);part.forEach(function(x){var r=document.createElement("div");r.style.cssText="display:flex;gap:8px;align-items:baseline;padding:3px 0;border-top:1px solid #1f2c38";
-   r.innerHTML='<span style="color:#8a9aa8;min-width:78px">'+E(x[0])+'</span><span style="color:#c6a2ff;min-width:92px;font-size:11px">'+E(nm(x[4]))+'</span><a style="color:#d7e1ea" target="_blank" rel="noopener noreferrer" href="'+E(lnk(x[2]))+'">'+E(x[1])+'</a><span style="color:#5d6d7b;font-size:11px">'+E(x[3])+' · tone '+(x[5]>0?"+":"")+x[5]+'</span>';L.insertBefore(r,mm)});
+   r.innerHTML='<span style="color:#8a9aa8;min-width:78px">'+E(x[0])+'</span><span style="color:#c6a2ff;min-width:92px;font-size:12px">'+E(nm(x[4]))+'</span><a style="color:#d7e1ea" target="_blank" rel="noopener noreferrer" href="'+E(lnk(x[2]))+'">'+E(x[1])+'</a><span style="color:#5d6d7b;font-size:12px">'+E(x[3])+' · tone '+(x[5]>0?"+":"")+x[5]+'</span>';L.insertBefore(r,mm)});
   shown+=part.length;want=0;mm.style.display=shown<info.rows?"":"none"})})()}
  var mm=document.createElement("button");mm.type="button";mm.textContent="Show 50 more";mm.style.cssText="margin-top:8px;padding:4px 10px;border-radius:8px;border:1px solid #2a3a48;background:#16212b;color:#d7e1ea;cursor:pointer";mm.onclick=function(){k=Math.floor(shown/IDX.chunk);more()};L.appendChild(mm);
  b.onclick=function(){open=!open;L.style.display=open?"":"none";if(open&&!shown){k=0;more()}};

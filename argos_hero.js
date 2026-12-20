@@ -8,7 +8,7 @@
     var wd = document.createElement("style"); wd.id = "argos-width";
     var emb = self !== top || /[?&]embed=1/.test(location.search);
     wd.textContent = "html body main{max-width:none!important;width:100%!important;box-sizing:border-box!important;margin-left:0!important;margin-right:0!important" +
-      (emb ? "}" : ";padding-left:14px!important;padding-right:14px!important}");
+      (emb ? "}" : ";padding-left:16px!important;padding-right:16px!important}");
     /* Numbers line up in columns: tabular figures in tables, counts, KPIs and stats. Prose keeps proportional figures. */
     wd.textContent += ".n,.num,.kp .n,.kpi .n,.stat b,.count,.cnt,.row>span:last-child,.aw-num{font-variant-numeric:tabular-nums lining-nums}";   /* numbers only: tabular figures widen punctuation in prose */
     (document.head || document.documentElement).appendChild(wd);
