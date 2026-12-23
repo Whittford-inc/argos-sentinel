@@ -17,10 +17,10 @@
 
   var css = document.createElement("style"); css.id = "argos-ux";
   css.textContent =
-    ".aw-hit{box-shadow:inset 3px 0 0 var(--a-iris,#7AA7E0)!important}" +
+    ".aw-hit{box-shadow:inset 2px 0 0 rgba(122,167,224,.55)!important}" +
     "tr.aw-hit>td:first-child{box-shadow:inset 3px 0 0 var(--a-iris,#7AA7E0)}tr.aw-hit{box-shadow:none!important}" +
-    ".aw-tag{display:inline-block;margin:0 8px 2px 0;padding:1px 7px;border-radius:4px;border:1px solid var(--a-iris,#7AA7E0);color:var(--a-link,#9FC0EA);font:600 12px/1.5 var(--a-sans,system-ui);letter-spacing:.02em;white-space:nowrap;vertical-align:middle}" +
-    "li.aw-hit,.aw-hit:not(tr){padding-left:10px!important}" +
+    ".aw-tag{display:inline-block;margin:0 6px 0 0;color:var(--a-iris,#7AA7E0);font:400 12px/1 var(--a-sans,system-ui);vertical-align:1px;cursor:help}.aw-vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}" +
+    "li.aw-hit{box-shadow:none!important}" +
     "path.aw-map{stroke:#fff!important;stroke-width:1.6px!important;stroke-dasharray:4 3!important;vector-effect:non-scaling-stroke}" +
     ".aw-chg{position:relative}.aw-d{display:block;margin-top:8px;font:600 12px/1.3 var(--a-sans,system-ui)!important;letter-spacing:0!important;text-transform:none!important;color:var(--a-ink-2,#BABAC0)!important;font-variant-numeric:tabular-nums}" +
     "@keyframes awp{0%{text-shadow:0 0 0 rgba(122,167,224,0)}35%{text-shadow:0 0 18px rgba(122,167,224,.85)}100%{text-shadow:0 0 0 rgba(122,167,224,0)}}" +
@@ -38,7 +38,7 @@
     return [].concat(W.v || [], W.c || [], W.g || []).map(function (x) { return String(x).trim(); }).filter(function (x) { return x.length >= 2; });
   }
   function rx(T) { return T.length ? new RegExp("(^|[^A-Za-z0-9])(" + T.map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|") + ")(?=$|[^A-Za-z0-9])", "i") : null; }
-  var SEL = "tr,li,.v,.row,.card,article,.it,.cd,.item,.story,.st,.rw,.res,.hit";
+  var SEL = "tbody tr,li:has(> a),li:has(> * > a),.row,.it,.cd,.item,a.sc,.st,.rw,.res,.hit,.cvr,#l > details";
   var busy = false;
   function markPage() {
     var main = document.querySelector("main"); if (!main) return;
@@ -49,12 +49,12 @@
     if (R) {
       var c = main.querySelectorAll(SEL), hits = [];
       for (var i = 0; i < c.length && i < 8000; i++) {
-        var e = c[i]; if (e.closest("form,#wlc,#em,.anav,header,nav")) continue;
+        var e = c[i]; if (e.closest("form,#wlc,#em,.anav,header,nav,.pro-hero,.sd-head,.sd-bluf,.sd-box,.ax-pan")) continue;
         var tx = e.textContent; if (tx.length > 1500) continue;
         var m = tx.match(R); if (m) hits.push([e, m[2]]);
       }
       hits.filter(function (h) { return !hits.some(function (o) { return o[0] !== h[0] && h[0].contains(o[0]); }); }).forEach(function (h) {
-        var e = h[0], tag = document.createElement("span"); tag.className = "aw-tag"; tag.textContent = "\u2605 Watching";
+        var e = h[0], tag = document.createElement("span"); tag.className = "aw-tag"; tag.innerHTML = "\u2605<span class=\"aw-vh\"> On your watchlist</span>"; tag.setAttribute("role","img"); tag.setAttribute("aria-label","On your watchlist");
         tag.title = "On your watchlist: " + h[1];
         e.classList.add("aw-hit");
         var tgt = e.tagName === "TR" ? e.querySelector("td,th") : e; if (tgt) tgt.insertBefore(tag, tgt.firstChild);
@@ -70,6 +70,23 @@
     });
   }
 
+
+  /* ---------- charts never stretch past a readable size ----------
+     Charts are drawn on a fixed canvas (e.g. 800x260) and scaled to the column. On wide screens that made axis
+     labels 30px+ tall. Any wide, short chart is capped at 1200px (and never more than 1.6x its drawn width). */
+  function capCharts() {
+    var main = document.querySelector("main"); if (!main) return;
+    [].forEach.call(main.querySelectorAll("svg[viewBox]"), function (g) {
+      if (g.dataset.awCap || g.closest(".pro-hero,.anav,header,#aw-pv")) return;
+      var vb = (g.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number); if (vb.length !== 4) return;
+      var w = vb[2], h = vb[3]; if (!(w >= 400 && w <= 1600 && h > 0 && w / h >= 1.8)) return;
+      g.dataset.awCap = "1";
+      var cap = Math.min(1200, Math.round(w * 1.6));
+      g.style.maxWidth = cap + "px"; g.style.height = "auto";
+      /* a box that only holds the chart shrinks with it */
+      var p = g.parentElement; if (p && p !== main && p.children.length <= 3 && !p.matches("main,section.sx,.sd-main,.sd-rail,details,body")) { var cs = getComputedStyle(p), pad = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0) + (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.borderRightWidth) || 0); p.style.maxWidth = (cap + pad) + "px"; }
+    });
+  }
   /* ---------- 2. changed since your last visit ---------- */
   var NUM = /^[\s$€£]*[−+-]?\d[\d,.\s]*\s*(%|[KMBkmb]|bn)?\s*$/;
   function bigNumbers() {
@@ -77,6 +94,7 @@
     var out = [], c = main.querySelectorAll(".n,.kp .n,.kpi b,.kpi .v,.stat b,.big,.num,b,strong,div,span");
     for (var i = 0; i < c.length && out.length < 40; i++) {
       var e = c[i]; if (e.children.length || e.closest(".aw-d,.aw-tag,table,#aw-pv")) continue;
+      if (!e.closest(".kp,.kpi,.stat,.pro-hero") && !e.matches(".n,.big")) continue; /* headline number boxes only, never rows in a list */
       var t = e.textContent.trim(); if (!t || t.length > 14 || !NUM.test(t)) continue;
       var fs = parseFloat(getComputedStyle(e).fontSize); if (fs < 22) continue;
       var lab = ((e.parentElement && e.parentElement.textContent) || "").replace(t, "").replace(/\s+/g, " ").trim().slice(0, 48);
@@ -189,7 +207,10 @@
   }
   function takeaway(h) {
     var R = rowsUnder(h); if (!R) return "";
-    var unit = R[0][2], isDate = R.filter(function (r) { return DATE.test(r[0]); }).length >= R.length * 0.8;
+    /* only rows measured in the same unit as most rows: a percentage row never turns counts into percentages */
+    var uc = {}; R.forEach(function (r) { uc[r[2]] = (uc[r[2]] || 0) + 1; });
+    var mu = Object.keys(uc).sort(function (a, b) { return uc[b] - uc[a]; })[0]; R = R.filter(function (r) { return r[2] === mu; }); if (R.length < 3) return "";
+    var unit = mu, isDate = R.filter(function (r) { return DATE.test(r[0]); }).length >= R.length * 0.8;
     if (isDate) {
       var pk = R.reduce(function (a, b) { return b[1] > a[1] ? b : a; }), first = R[0], last = R[R.length - 1];
       var newestLast = first[0] < last[0] || !/^\d{4}-/.test(first[0]) ? true : false, L = newestLast ? last : first, P = newestLast ? R[R.length - 2] : R[1];
@@ -208,7 +229,11 @@
     if (unk.length && unk[0][1] >= t[1]) s += " " + fnum(unk[0][1]) + unit + " are listed as \u201c" + unk[0][0] + "\u201d.";
     return s;
   }
+  /* Automatic one-line summaries are switched off: they could not tell comparable rows from unrelated ones
+     (they added connections to sources, and reported "leads with 0"). Pages write their own summaries. */
+  var TAKEAWAYS_ON = false;
   function takeaways() {
+    if (!TAKEAWAYS_ON) { [].forEach.call(document.querySelectorAll(".aw-take"), function (t) { t.remove(); }); return; }
     var main = document.querySelector("main"); if (!main || page === "brief") return;
     [].forEach.call(main.querySelectorAll("h2"), function (h) {
       if (h.closest(".pro-hero,#aw-pv,form,.anav,#wlc,#em")) return;
@@ -256,9 +281,9 @@
     focusFromLink();
     if (page === "globe") { markMap(); setInterval(markMap, 1200); addEventListener("argos-watch", markMap); addEventListener("storage", markMap); return; }
     skeletons();
-    setTimeout(function () { busy = true; numbers(); takeaways(); markPage(); deltas(); }, 900);
+    setTimeout(function () { busy = true; numbers(); takeaways(); markPage(); deltas(); capCharts(); }, 900); setTimeout(capCharts, 2500); setTimeout(capCharts, 6000);
     var main = document.querySelector("main"), q;
-    if (main && window.MutationObserver) new MutationObserver(function () { if (busy) return; clearTimeout(q); q = setTimeout(function () { busy = true; numbers(); takeaways(); markPage(); }, 500); }).observe(main, { childList: true, subtree: true });
+    if (main && window.MutationObserver) new MutationObserver(function () { if (busy) return; clearTimeout(q); q = setTimeout(function () { busy = true; numbers(); takeaways(); markPage(); capCharts(); }, 500); }).observe(main, { childList: true, subtree: true });
     addEventListener("argos-watch", markPage);
     addEventListener("storage", function (e) { if (e.key === "argos_watch") markPage(); });
   }

@@ -19,3 +19,19 @@
 - 2026-12-19T10:10:59Z run 19c: took over stale lock (08:11Z run 19b). PC reachable, HEAD d4e8e6c
 - 2026-12-19T11:07:02Z run 19c: merged export work (5770581) to PC main; tests pass; push pending; lock released
 - 2026-12-19T12:12:29Z run 19d: nav entries for convergence, correlations, export merged on PC; tests pass; lock released
+- 2026-12-20T12:11Z run 20b: took over stale lock (10:11Z run 20a). PC reachable, HEAD ad56538
+- 2026-12-21T04:12Z run 21a: took over stale lock (2026-12-20T12:11Z run 20b). PC reachable, HEAD ad56538; clone in sync.
+- 2026-12-21T06:11Z run 21b: took over stale lock (04:12Z run 21a). PC reachable, HEAD ad56538.
+- 2026-12-21T08:11Z run 21c: took over stale lock (06:11Z run 21b). PC reachable, HEAD ad56538.
+- 2026-12-21T10:11Z run 21d: took over stale lock (08:11Z run 21c). PC reachable, HEAD ad56538
+- 2026-12-21T10:25Z run 21d: skeptic mode on convergence.html merged to PC main (ff); tests pass; push pending; lock released
+- 2026-12-21T12:11Z run 21e: lock was released (10:25Z). PC reachable, HEAD ad56538.
+- 2026-12-22T04:12Z run 22a: took over stale lock (2026-12-21T12:11Z run 21e). PC reachable, HEAD ad56538.
+- 2026-12-22T04:25Z run 22a: committed ontology builder+tests+wiring on PC main; push pending; lock released
+- 2026-12-22T06:11Z run 22b: lock was released (04:14Z). PC reachable, HEAD 9b3f62c.
+- 2026-12-22T08:11Z run 22c: took over stale lock (06:11Z run 22b). PC reachable, HEAD 9b3f62c.
+- 2026-12-22T10:12Z run 22d: took over stale lock (08:11Z run 22c). PC reachable, HEAD 9b3f62c.
+- 2026-12-22T12:11Z run 22e: took over stale lock (10:12Z run 22d). PC reachable, HEAD 9b3f62c.
+- 2026-12-22T12:40Z run 22e: explorer.html + tests merged to PC main (ff); tests pass; push pending; lock released
+- 2026-12-22T12:45Z run 22e: committed untracked object explorer from earlier run (kept it over my duplicate), quick-jump entries; merged to PC main (ff); tests pass; push pending; lock released
+- 2026-12-22T12:50Z run 22e: delete permission DECLINED by owner, so ff-merge of 70a1bf6 (explorer + quick-jump entries) could not finish (git cannot remove its own index.lock). Explorer files restored untracked in the working tree, bundle argos-run22e2.bundle.tmp left in the PC folder (HEAD ref). To finish: git fetch argos-run22e2.bundle.tmp HEAD; git merge --ff-only FETCH_HEAD (move explorer.html argos_explorer.js tests/explorer.test.js aside first, identical). Lock released.

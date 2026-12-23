@@ -253,4 +253,25 @@ document.getElementById("sx-q").addEventListener("keydown",function(e){if(e.key=
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".sx-ex"))close()},true)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init()})();
 </script>
-</body></html>
+<style id="dl-adv">
+/* Chart series, forecasts and "All signals" sit behind an Advanced switch */
+#dltabs:not(.adv-on) button[data-t="chart"],#dltabs:not(.adv-on) button[data-t="data"]{display:none!important}
+#dltabs .dl-adv{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;border:1px solid rgba(255,255,255,.16)!important;border-radius:999px!important;background:transparent!important;color:#BABAC0!important;font:500 13px var(--a-sans,system-ui)!important;letter-spacing:0!important;text-transform:none!important;cursor:pointer}
+#dltabs .dl-adv:hover,#dltabs.adv-on .dl-adv{color:#fff!important;border-color:#7AA7E0!important}
+#dltabs .dl-adv::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+#dltabs.adv-on .dl-adv::after{transform:rotate(-135deg) translateY(-1px)}
+</style>
+<script id="dl-adv-js">
+(function(){var bar=document.getElementById("dltabs");if(!bar)return;var ADV=["chart","data"],K="argos.dl.adv";
+ var b=document.createElement("button");b.type="button";b.className="dl-adv";b.title="Chart series, forecasts and the full signal list";bar.appendChild(b);
+ function set(on){bar.classList.toggle("adv-on",on);b.textContent=on?"Hide advanced":"Advanced";b.setAttribute("aria-expanded",String(on));try{localStorage.setItem(K,on?"1":"0")}catch(e){}
+  if(!on){var cur=bar.querySelector("button.on");if(cur&&ADV.indexOf(cur.dataset.t)>=0&&window.dlTab)window.dlTab("search",1)}}
+ b.onclick=function(){set(!bar.classList.contains("adv-on"))};
+ var on=false;try{on=localStorage.getItem(K)==="1"}catch(e){}
+ var h=location.hash+location.search;if(/t=(chart|data)/.test(h))on=true;
+ var cur=bar.querySelector("button.on");if(cur&&ADV.indexOf(cur.dataset.t)>=0)on=true;
+ set(on);
+ /* anything that opens an advanced section (a finding, a linked series) switches Advanced on first */
+ var _t=window.dlTab;if(typeof _t==="function")window.dlTab=function(t){if(ADV.indexOf(t)>=0&&!bar.classList.contains("adv-on"))set(true);return _t.apply(this,arguments)};
+})();
+</script></body></html>

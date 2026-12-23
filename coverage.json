@@ -1,17 +1,18 @@
 {
- "badge": "PARTIAL",
+ "badge": "MINIMAL",
  "why": [
-  "failed: Russia: Moscow Exchange (ISS), China: Shenzhen SE, China: Shanghai SE, Russia: Moscow Exchange, backup from Wikidata (partial, only used if the exchange list fails)",
-  "stale: Curated world and tech news (sources linked per item), Legal and regulatory items (SEC, NYDFS, DOJ, FINRA, law-firm notes)"
+  "failed: CISA Known Exploited Vulnerabilities, FRED (St. Louis Fed): volatility, credit, rates, FX, commodities, indices, US: Nasdaq Trader + NYSE/other + SEC, India: NSE, Russia: Moscow Exchange (ISS), China: Shenzhen SE, China: Shanghai SE, Australia: ASX, Russia: Moscow Exchange, backup from Wikidata (partial, only used if the exchange list fails)",
+  "stale: CISA Known Exploited Vulnerabilities, FIRST EPSS exploit-likelihood scores, Curated world and tech news (sources linked per item), Legal and regulatory items (SEC, NYDFS, DOJ, FINRA, law-firm notes)",
+  "no news in 72 h for: Africa, Latin America"
  ],
- "built": "2026-12-19",
+ "built": "2026-12-22",
  "regions": {
-  "Africa": 4,
-  "Asia-Pacific": 11,
-  "Europe": 430,
-  "Latin America": 4,
-  "Middle East": 355,
-  "North America": 41
+  "Africa": 0,
+  "Asia-Pacific": 1,
+  "Europe": 28,
+  "Latin America": 0,
+  "Middle East": 12,
+  "North America": 2
  },
  "sources": [
   {
@@ -19,11 +20,11 @@
    "name": "CISA Known Exploited Vulnerabilities",
    "used": "Cyber, News, Map",
    "typ": "AUTO",
-   "q": "ok 2026-12-18 23:10",
-   "qs": "ok",
+   "q": "failed 2026-12-22 04:11",
+   "qs": "failed",
    "d": "2026-12-18T19:46:51.5617Z",
-   "a": 1,
-   "fresh": "OK",
+   "a": 4,
+   "fresh": "STALE",
    "note": ""
   },
   {
@@ -31,11 +32,11 @@
    "name": "FIRST EPSS exploit-likelihood scores",
    "used": "Cyber (score)",
    "typ": "AUTO",
-   "q": "ok 2026-12-18 23:10",
-   "qs": "ok",
+   "q": "failed 2026-12-22 04:11",
+   "qs": "failed",
    "d": "2026-12-18T19:46:51.5617Z",
-   "a": 1,
-   "fresh": "OK",
+   "a": 4,
+   "fresh": "STALE",
    "note": "Fetched in the same step as KEV"
   },
   {
@@ -45,8 +46,8 @@
    "typ": "AUTO",
    "q": "ok 2026-12-18 23:29",
    "qs": "ok",
-   "d": "2026-12-18",
-   "a": 1,
+   "d": "2026-12-19",
+   "a": 3,
    "fresh": "OK",
    "note": "Free tier only. Alerts are auto-classified and unverified. HTTP 402 means a paid plan is asked for: the script stops and nothing is changed"
   },
@@ -70,7 +71,7 @@
    "q": "by research",
    "qs": null,
    "d": "2026-12-17",
-   "a": 2,
+   "a": 5,
    "fresh": "STALE",
    "note": "Researched by a person or an AI assistant. Every item needs a summary, a country and a link"
   },
@@ -81,7 +82,7 @@
    "typ": "AI",
    "q": "by research",
    "qs": null,
-   "d": "2026-12-19",
+   "d": "2026-12-22",
    "a": 0,
    "fresh": "OK",
    "note": "Researched write-ups with opened, cited sources"
@@ -94,7 +95,7 @@
    "q": "by research",
    "qs": null,
    "d": "2026-11-30",
-   "a": 19,
+   "a": 22,
    "fresh": "STALE",
    "note": "Summarised from the linked source"
   },
@@ -106,7 +107,7 @@
    "q": "by research",
    "qs": null,
    "d": "2022-12-31",
-   "a": 1449,
+   "a": 1452,
    "fresh": "OK",
    "note": "Annual data; the year is the data year, not an event date"
   },
@@ -115,10 +116,10 @@
    "name": "FRED (St. Louis Fed): volatility, credit, rates, FX, commodities, indices",
    "used": "Markets",
    "typ": "AUTO",
-   "q": "ok 2026-12-18 23:11",
-   "qs": "ok",
+   "q": "failed 2026-12-22 04:11",
+   "qs": "failed",
    "d": "2026-12-19",
-   "a": 0,
+   "a": 3,
    "fresh": "OK",
    "note": "Public CSV, no key. Cboe and ICE series are republished with about a one-day lag. A series that fails keeps its last good copy"
   },
@@ -130,7 +131,7 @@
    "q": "no run recorded",
    "qs": null,
    "d": "2026-12-08",
-   "a": 11,
+   "a": 14,
    "fresh": "OK",
    "note": "One polite request per state"
   },
@@ -139,10 +140,10 @@
    "name": "US: Nasdaq Trader + NYSE/other + SEC",
    "used": "Markets: listed stocks and ETFs",
    "typ": "AUTO",
-   "q": "ok 2026-12-18 23:11",
-   "qs": "ok",
+   "q": "failed 2026-12-22 04:11",
+   "qs": "failed",
    "d": "2026-12-19",
-   "a": 0,
+   "a": 3,
    "fresh": "OK",
    "note": "Official exchange list, no key"
   },
@@ -151,10 +152,10 @@
    "name": "India: NSE",
    "used": "Markets: listed stocks and ETFs",
    "typ": "AUTO",
-   "q": "ok 2026-12-18 23:11",
-   "qs": "ok",
+   "q": "failed 2026-12-22 04:11",
+   "qs": "failed",
    "d": "2026-12-19",
-   "a": 0,
+   "a": 3,
    "fresh": "OK",
    "note": "Official exchange list, no key"
   },
@@ -166,7 +167,7 @@
    "q": "failed (earlier copy kept)",
    "qs": "failed",
    "d": "2026-12-19",
-   "a": 0,
+   "a": 3,
    "fresh": "OK",
    "note": "Last fetch failed; showing the previous copy. Official exchange list, no key"
   },
@@ -178,7 +179,7 @@
    "q": "failed (earlier copy kept)",
    "qs": "failed",
    "d": "2026-12-19",
-   "a": 0,
+   "a": 3,
    "fresh": "OK",
    "note": "Last fetch failed; showing the previous copy. Official exchange list, no key"
   },
@@ -190,7 +191,7 @@
    "q": "failed (earlier copy kept)",
    "qs": "failed",
    "d": "2026-12-19",
-   "a": 0,
+   "a": 3,
    "fresh": "OK",
    "note": "Last fetch failed; showing the previous copy. Official exchange list, no key"
   },
@@ -199,10 +200,10 @@
    "name": "Australia: ASX",
    "used": "Markets: listed stocks and ETFs",
    "typ": "AUTO",
-   "q": "ok 2026-12-18 23:11",
-   "qs": "ok",
+   "q": "failed 2026-12-22 04:11",
+   "qs": "failed",
    "d": "2026-12-19",
-   "a": 0,
+   "a": 3,
    "fresh": "OK",
    "note": "Official exchange list, no key"
   },
@@ -214,7 +215,7 @@
    "q": "failed (earlier copy kept)",
    "qs": "failed",
    "d": "2026-12-19",
-   "a": 0,
+   "a": 3,
    "fresh": "OK",
    "note": "Last fetch failed; showing the previous copy. Official exchange list, no key"
   },
@@ -226,7 +227,7 @@
    "q": "ok 2026-12-18 23:41",
    "qs": "ok",
    "d": "2026-12-19",
-   "a": 0,
+   "a": 3,
    "fresh": "OK",
    "note": "Open feed, no key. Untrusted data"
   },
@@ -238,7 +239,7 @@
    "q": "ok 2026-12-18 23:41",
    "qs": "ok",
    "d": "2026-12-19",
-   "a": 0,
+   "a": 3,
    "fresh": "OK",
    "note": "Open feed, no key. Untrusted data"
   },
@@ -250,7 +251,7 @@
    "q": "ok 2026-12-18 23:41",
    "qs": "ok",
    "d": "2026-12-19",
-   "a": 0,
+   "a": 3,
    "fresh": "OK",
    "note": "Open feed, no key. Untrusted data"
   },
@@ -262,7 +263,7 @@
    "q": "ok 2026-12-18 23:41",
    "qs": "ok",
    "d": "2026-12-19",
-   "a": 0,
+   "a": 3,
    "fresh": "OK",
    "note": "Open feed, no key. Untrusted data"
   },
@@ -274,7 +275,7 @@
    "q": "ok 2026-12-18 23:41",
    "qs": "ok",
    "d": "2026-12-19",
-   "a": 0,
+   "a": 3,
    "fresh": "OK",
    "note": "Open feed, no key. Untrusted data"
   },
@@ -286,7 +287,7 @@
    "q": "ok 2026-12-18 23:41",
    "qs": "ok",
    "d": "2026-12-19",
-   "a": 0,
+   "a": 3,
    "fresh": "OK",
    "note": "Open feed, no key. Untrusted data"
   },
@@ -298,7 +299,7 @@
    "q": "ok 2026-12-18 23:41",
    "qs": "ok",
    "d": "2026-12-19",
-   "a": 0,
+   "a": 3,
    "fresh": "OK",
    "note": "Open feed, no key. Untrusted data"
   },
@@ -310,7 +311,7 @@
    "q": "ok 2026-12-18 23:41",
    "qs": "ok",
    "d": "2026-12-19",
-   "a": 0,
+   "a": 3,
    "fresh": "OK",
    "note": "Open feed, no key. Untrusted data"
   },
@@ -322,7 +323,7 @@
    "q": "ok 2026-12-18 23:41",
    "qs": "ok",
    "d": "2026-12-19",
-   "a": 0,
+   "a": 3,
    "fresh": "OK",
    "note": "Open feed, no key. Untrusted data"
   },
@@ -334,7 +335,7 @@
    "q": "ok 2026-12-18 23:41",
    "qs": "ok",
    "d": "2026-12-19",
-   "a": 0,
+   "a": 3,
    "fresh": "OK",
    "note": "Open feed, no key. Untrusted data"
   },
@@ -346,7 +347,7 @@
    "q": "ok 2026-12-18 23:41",
    "qs": "ok",
    "d": "2026-12-19",
-   "a": 0,
+   "a": 3,
    "fresh": "OK",
    "note": "Open feed, no key. Untrusted data"
   },
@@ -358,7 +359,7 @@
    "q": "ok 2026-12-18 23:41",
    "qs": "ok",
    "d": "2026-12-19",
-   "a": 0,
+   "a": 3,
    "fresh": "OK",
    "note": "Open feed, no key. Untrusted data"
   }

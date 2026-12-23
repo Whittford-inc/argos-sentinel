@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Argos Sentinel · Honeypot</title><meta name="claude:search" content="Honeypot: own-sensor data. What is new today, AI-agent signals, reconnaissance share, protocols probed. Counts only, no addresses."><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#F2F2F7" media="(max-width:0px) and (min-width:1px)"><meta name="theme-color" content="#000000" media="(min-width:0px)"><link rel="stylesheet" href="apple.css"><script>const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();matchMedia("(min-width:0px)").addEventListener("change",()=>location.reload())</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230A0A0F%22/%3E%3Cpath%20d%3D%22M3%2016C7%2010%2011%208%2016%208s9%202%2013%208c-4%206-8%208-13%208S7%2022%203%2016Z%22%20fill%3D%22none%22%20stroke%3D%22%23F5F7FA%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%225%22%20fill%3D%22%230A84FF%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222%22%20fill%3D%22%230A0A0F%22/%3E%3C/svg%3E"><style>
 h2.sec{font:700 22px var(--font);letter-spacing:-.02em;margin:28px 0 8px}
 section[hidden],#empty[hidden]{display:none}
-.kv{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.kv b{font:700 30px/1.1 var(--font);letter-spacing:-.03em}
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:16px;max-width:560px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06)}.kv span{color:var(--a-ink-2,#BABAC0)}
+.kv b{font:600 17px/1.3 var(--font);font-variant-numeric:tabular-nums;letter-spacing:0;color:#fff}.kv:first-of-type b{font-size:22px}
 .up2{color:var(--red)}.dn2{color:var(--green)}.fl{color:var(--label2)}
 .spark{width:100%;height:34px;display:block;margin-top:6px}
 .pr{height:6px;border-radius:3px;background:var(--fill);margin:8px 0 2px;position:relative}.pr i{position:absolute;top:-2px;width:10px;height:10px;border-radius:50%;background:var(--tint);margin-left:-5px}
@@ -70,13 +70,13 @@ fetch("honeypot.json").then(r=>r.ok?r.json():null).then(d=>{
   +kv("Agent-like sources",t.agent_like_sources||0)+kv("Agent-like shell sessions",t.agent_like_sessions||0)
   +((d.errors||[]).length?'<p class="m">Sensors not answering: '+d.errors.map(e=>h(e.sensor)).join(", ")+'</p>':'');
  $("hp-new").innerHTML=S.map(s=>{const n=s.novel||{},c=n.counts||{};
-  return '<h3>'+h(s.sensor||"sensor")+'</h3>'+rows(c)
+  return '<h3>Sensor '+h(String(s.sensor||"").replace(/^s(?=\d)/i,""))+'</h3>'+rows(c)
    +'<p class="m">New commands</p>'+list(n.commands)
    +'<p class="m">New TLS client fingerprints</p>'+list(n.tls_fingerprints,8)
    +'<p class="m">New user agents</p>'+list(n.user_agents,8)
    +'<p class="m">New payload hashes</p>'+list((n.artifact_hashes||[]).map(x=>String(x).slice(0,32)+"…"),8)}).join("")||'<p class="m">No sensors.</p>';
  $("hp-agent").innerHTML=S.map(s=>{const a=s.agent_signals||{},net=a.network||{},sh=a.shell||{};
-  return '<h3>'+h(s.sensor||"sensor")+'</h3>'
+  return '<h3>Sensor '+h(String(s.sensor||"").replace(/^s(?=\d)/i,""))+'</h3>'
    +kv("Sources that fetched robots.txt",net.fetched_robots||0)
    +kv("Sources that read planted pages",net.read_bait_page||0)
    +kv("Canary tripped (network)",net.tripped_canary||0)
@@ -85,11 +85,11 @@ fetch("honeypot.json").then(r=>r.ok?r.json():null).then(d=>{
    +kv("Canary tripped (shell)",sh.tripped_canary||0)
    +kv("Agent-like shell sessions",sh.agent_like_sessions||0)}).join("")||'<p class="m">No sensors.</p>';
  $("hp-recon").innerHTML=S.map(s=>{const r=s.reconnaissance||{};
-  return '<h3>'+h(s.sensor||"sensor")+'</h3>'
+  return '<h3>Sensor '+h(String(s.sensor||"").replace(/^s(?=\d)/i,""))+'</h3>'
    +kv("Probe-only share",((r.probe_only_share||0)*100).toFixed(1)+"%")
    +'<p class="m">Probe-only by protocol</p>'+rows(r.probe_only_by_proto)}).join("")||'<p class="m">No sensors.</p>';
- $("hp-proto").innerHTML=S.map(s=>'<h3>'+h(s.sensor||"sensor")+'</h3>'+rows(s.by_protocol,20)).join("")||'<p class="m">No sensors.</p>';
- $("hp-days").innerHTML=S.map(s=>'<h3>'+h(s.sensor||"sensor")+'</h3>'+rows(s.connections_per_day,30)).join("")||'<p class="m">No sensors.</p>';
+ $("hp-proto").innerHTML=S.map(s=>'<h3>Sensor '+h(String(s.sensor||"").replace(/^s(?=\d)/i,""))+'</h3>'+rows(s.by_protocol,20)).join("")||'<p class="m">No sensors.</p>';
+ $("hp-days").innerHTML=S.map(s=>'<h3>Sensor '+h(String(s.sensor||"").replace(/^s(?=\d)/i,""))+'</h3>'+rows(s.connections_per_day,30)).join("")||'<p class="m">No sensors.</p>';
 }).catch(()=>{$("hp-tot").innerHTML='<p class="m">honeypot.json could not be read.</p>'});
 </script>
 <script src="argos_footer.js"></script></body></html>

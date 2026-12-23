@@ -139,6 +139,7 @@ step("MITRE ATT&CK links (actor aliases, group-software-technique)",["build_atta
 step("Pulse summary file (the one small file Pulse loads)",["build_pulse_summary.py"],optional=True,sid="pulsesummary",timeout=60)
 step("Actor reporting index (items already held that name each actor; fail-soft)",["build_actor_reporting.py"],optional=True,sid="actorreporting",timeout=120)
 step("Derived actor correlations (shared techniques, tools, articles; inferred, fail-soft)",["build_correlations.py"],optional=True,sid="correlations",timeout=120)
+step("Typed ontology graph (objects and links with sources; fail-soft)",["build_ontology.py"],optional=True,sid="ontology",timeout=120)
 step("Self-test: data files and rules",["selftest.py"],sid="selftest")
 try:report()
 except Exception as e:print("report skipped:",e)

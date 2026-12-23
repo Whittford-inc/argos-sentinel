@@ -48,7 +48,7 @@
     if (document.querySelector(".pro-hero")) return true;
     var main = document.querySelector("main"); if (!main) return false;
     var h1 = main.querySelector("h1"); if (!h1 || !h1.textContent.trim()) return false;
-    var hero = document.createElement("div"); hero.className = "pro-hero" + (/^(today|datalab|about)$/.test(page) ? "" : " pro-slim");
+    var hero = document.createElement("div"); hero.className = "pro-hero";   /* every page gets the full header (Pulse and Map have none) */
     var inn = document.createElement("div"); inn.className = "pro-in"; hero.appendChild(inn);
     var eb = document.createElement("p"); eb.className = "pro-eyebrow"; eb.textContent = eyebrow(); inn.appendChild(eb);
     h1.parentNode.insertBefore(hero, h1);
@@ -76,6 +76,59 @@
   bs.textContent = ".pro-hero.pro-bleed{border-top:0!important;border-top-left-radius:0!important;border-top-right-radius:0!important;position:relative;z-index:0}";
   document.head.appendChild(bs);
   var rt; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(bleed, 120); });
-  function go() { if (build()) { bleed(); setTimeout(bleed, 400); } else { var n = 0, t = setInterval(function () { if (build()) { clearInterval(t); bleed(); setTimeout(bleed, 400); } else if (++n > 20) clearInterval(t); }, 150); } }
+
+  /* Header artwork: starfield, an orbit with a slow satellite, a breathing atmosphere glow, silver title, live dot. */
+  var fxCss = document.createElement("style"); fxCss.id = "pro-fx-css";
+  fxCss.textContent =
+    ".pro-hero{container-type:inline-size;isolation:isolate}" +
+    ".pro-fx{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden;border-radius:inherit}" +
+    ".pro-stars{position:absolute;inset:0;opacity:.8;" +
+      "background-image:radial-gradient(1px 1px at 12px 18px,rgba(255,255,255,.85),transparent 70%),radial-gradient(1px 1px at 96px 64px,rgba(210,225,255,.7),transparent 70%),radial-gradient(1.5px 1.5px at 170px 30px,rgba(255,255,255,.9),transparent 70%),radial-gradient(1px 1px at 230px 120px,rgba(190,210,255,.6),transparent 70%),radial-gradient(1px 1px at 58px 140px,rgba(255,255,255,.6),transparent 70%),radial-gradient(1.2px 1.2px at 300px 80px,rgba(255,255,255,.75),transparent 70%);" +
+      "background-size:240px 130px;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 16%,#000 36%);mask-image:linear-gradient(90deg,transparent 0,transparent 16%,#000 36%)}" +
+    ".pro-stars.b{opacity:.55;background-size:380px 190px;background-position:120px 40px}" +
+    ".pro-glow{position:absolute;right:-4cqw;top:-30%;width:70cqw;height:120%;background:radial-gradient(closest-side,rgba(122,167,224,.16),rgba(122,167,224,0) 70%);filter:blur(10px);opacity:.7}" +
+    ".pro-orbit{position:absolute;right:-17cqw;top:calc(-120% - 5cqw);width:88cqw;aspect-ratio:1;border-radius:50%;border:1px solid rgba(150,185,235,.26)}" +
+    ".pro-hero.pro-slim .pro-orbit{right:-13cqw;top:calc(-210% - 4cqw);width:54cqw}" +
+    ".pro-orbit b{position:absolute;left:50%;bottom:-3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#DCE8FF;box-shadow:0 0 8px 2px rgba(160,195,255,.85),0 0 22px 6px rgba(122,167,224,.35)}" +
+    ".pro-hero h1{background:linear-gradient(180deg,#FFFFFF 35%,#B7C7DF 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}" +
+    ".pro-eyebrow::after{content:'';width:6px;height:6px;margin-left:2px;border-radius:50%;background:#7AA7E0;box-shadow:0 0 0 0 rgba(122,167,224,.6)}" +
+    "@media (prefers-reduced-motion:no-preference){" +
+      ".pro-stars{animation:proTw 7s ease-in-out infinite alternate}.pro-stars.b{animation-duration:11s;animation-delay:-3s}" +
+      ".pro-orbit{transform:rotate(var(--a0,100deg))}.pro-orbit.go{animation:proOrb 24s cubic-bezier(.45,0,.55,1) infinite}" +
+      ".pro-glow{animation:proGl 9s ease-in-out infinite alternate}" +
+      ".pro-eyebrow::after{animation:proPu 2.6s ease-out infinite}" +
+      "@keyframes proTw{from{opacity:.45}to{opacity:.9}}" +
+      "@keyframes proOrb{0%{transform:rotate(var(--a0))}100%{transform:rotate(var(--a1))}}" + ".pro-orbit.go b{animation:proSat 24s linear infinite}@keyframes proSat{0%{opacity:0}10%{opacity:1}86%{opacity:1}96%,100%{opacity:0}}" +
+      "@keyframes proGl{from{opacity:.45}to{opacity:.85}}" +
+      "@keyframes proPu{0%{box-shadow:0 0 0 0 rgba(122,167,224,.55)}70%{box-shadow:0 0 0 8px rgba(122,167,224,0)}100%{box-shadow:0 0 0 0 rgba(122,167,224,0)}}" +
+    "}" +
+    "@media (max-width:700px){.pro-orbit{display:none}}";
+  document.head.appendChild(fxCss);
+  function fx() {
+    [].forEach.call(document.querySelectorAll(".pro-hero"), function (h) {
+      if (h.querySelector(":scope > .pro-fx")) return;
+      var d = document.createElement("div"); d.className = "pro-fx"; d.setAttribute("aria-hidden", "true");
+      d.innerHTML = '<i class="pro-stars"></i><i class="pro-stars b"></i><i class="pro-glow"></i><i class="pro-orbit"><b></b></i>';
+      h.insertBefore(d, h.firstChild);
+    });
+    orbitArc();
+  }
+  /* The satellite rises along the part of its orbit that is inside the header (worked out from the header's size). */
+  function orbitArc() {
+    [].forEach.call(document.querySelectorAll(".pro-hero"), function (h) {
+      var o = h.querySelector(".pro-orbit"); if (!o) return;
+      var cs = getComputedStyle(o), w = parseFloat(cs.width), right = parseFloat(cs.right), top = parseFloat(cs.top);
+      var W = h.clientWidth, H = h.clientHeight; if (!isFinite(w) || !isFinite(right) || !isFinite(top) || !w || !W || !H || cs.display === "none") { o.classList.remove("go"); return; }
+      var r = w / 2, cx = W - right - r, cy = top + r;
+      function ang(y) { var dy = y - cy; if (Math.abs(dy) > r) return null; var x = cx - Math.sqrt(r * r - dy * dy); if (x < W * 0.3 || x > W - 10) return null; var a = Math.atan2(dy, x - cx) * 180 / Math.PI; if (a < 0) a += 360; return a - 90; }
+      var a0 = null, a1 = null, y;
+      for (y = H - 14; y > 14 && a0 === null; y -= 4) a0 = ang(y);
+      for (y = 14; y < H - 14 && a1 === null; y += 4) a1 = ang(y);
+      if (a0 === null || a1 === null || Math.abs(a1 - a0) < 2) { o.classList.remove("go"); return; }
+      o.style.setProperty("--a0", a0.toFixed(2) + "deg"); o.style.setProperty("--a1", a1.toFixed(2) + "deg"); o.classList.add("go");
+    });
+  }
+  var ot; addEventListener("resize", function () { clearTimeout(ot); ot = setTimeout(orbitArc, 200); });
+  function go() { if (build()) { fx(); bleed(); setTimeout(function () { bleed(); orbitArc(); }, 400); } else { var n = 0, t = setInterval(function () { if (build()) { clearInterval(t); fx(); bleed(); setTimeout(function () { bleed(); orbitArc(); }, 400); } else if (++n > 20) clearInterval(t); }, 150); } }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
 })();

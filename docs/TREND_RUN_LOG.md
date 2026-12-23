@@ -51,3 +51,22 @@ Review check: no row has a review date on or before 2026-12-15 (earliest is 2026
 | UK ransomware | Concentration | Already covered by `ransomware-uk-retail-n0n-2026-12` (GB 86 claims in 30 days, N0n 73%). Not rerun | not rerun | Review stays 2026-12-24 |
 
 Result: no new trend met 9 points, no story added, `stories.json` unchanged, no draft saved.
+
+## Scheduled run, 2026-12-21
+
+Instruments: coverage PARTIAL (built 2026-12-19). Failed: MOEX, Shenzhen and Shanghai exchange lists. Stale: curated news (2026-12-17) and legal (2026-11-30). Africa and Latin America 4 items each. Selftest 12 ok, 3 warn (stock-list sources, last update steps threat, labelingest, scinews, cyberrss, extrafeeds, vulnrichment and definitions failed, 5 Llama/curated country-tag mismatches). `threat_feeds.json` last fetched 2026-12-18 21:15Z; fedreg, nvd, ioda, nws and swpc fail certificate checks and show stale copies. `kev.json` newest add 2026-12-18; `datalab.json` series end 2026-12-18; relations newest day 2026-12-17. Claims and KEV after 18 Dec are not seen.
+
+Review check: no row has a review date on or before 2026-12-21 (earliest 2026-12-24), so no Result was set. Early looks, not results:
+- Patch clock: December has 51 adds to 18 Dec, 22 of them on 16 Dec (batch story `cisa-kev-22-batch-old-web-edge-flaws-2026-12`); without that day 29. Three-day share 80%. Trigger not fired.
+- Batch postings: 7-day groups posting rose from about 45 (mid Nov) to 64-70 (series `rw:active`, Argos counting; different from the story's weekly count). Trigger needs 25 or fewer, so not fired. Batch share not recomputed.
+- 2027 Dataleaks watch (2026-12-29): still posting, but see below.
+
+| Candidate | Pattern | Kill tests | Score | Outcome |
+|---|---|---|---|---|
+| 2027 Dataleaks (`rw:g:2027 Dataleaks`) | New entrant | 69 claims on 2026-12-16 alone, so 87 of the 7-day total is mostly one batch (20 or more from one group, playbook step 3.8). Already covered by `2027-dataleaks-extortion-australia-health-legal-2026-12` | about 4 | Dropped as batch |
+| Professional Services sector (`rw:sector:Professional Services`) | Slow climb | 138 to 223 claims, prior 28 to last 28 days; in the 30-day detail 2027 Dataleaks holds 38 of 177 and the other groups sum to 139, about the prior level | about 3 | Dropped, concentration |
+| Mitel MiCollab in KEV | Concentration or new entrant | 13 Mitel entries since 25 Nov (5 on 25 Nov, 8 on 18 Dec), all on two batch days, all MiCollab. Already covered by story `mitel-micollab-awv`. Counts depend on CISA batching | about 4 | Dropped |
+| Weekly total claims | Slow climb | 244 to 501 a week over 11 weeks, but batch days of 20 or more from one group drive much of it (see `ransomware-batch-postings-2026-12`) | not rescored | Covered by existing story |
+| UK ransomware | Concentration | Existing story `ransomware-uk-retail-n0n-2026-12`; GB 96 claims in 30 days, N0n 64%. Not rerun | not rerun | Review stays 2026-12-24 |
+
+Result: no new trend met 9 points, no story added, `stories.json` unchanged, no draft saved. No external sources were opened this run.
