@@ -361,6 +361,7 @@
     ["Do", "Check my software for exploited flaws", "Paste an inventory, SBOM or package file", "investigate.html#t=exp"],
     ["Do", "Look up a list of indicators", "Paste an alert; export CSV or STIX", "investigate.html#t=bulk"],
     ["Do", "Open the case board", "Collect actors, CVEs, indicators and notes; the case lives in the link or a JSON file", "case.html"],
+    ["Do", "Check coverage and trust", "How many links are documented, single-source or corroborated, how fresh the data is, and the gaps", "trust.html"],
     ["Do", "See converging signals and intelligence gaps", "Leads for review, with sources", "convergence.html"],
     ["Do", "See inferred links between actors", "Shared techniques and tools, rarity weighted", "correlations.html"],
     ["Do", "Compare two countries", "Type \u201ccompare Iran and China\u201d, or Ctrl+click on the Map", "globe.html"],

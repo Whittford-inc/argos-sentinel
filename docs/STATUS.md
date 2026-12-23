@@ -62,3 +62,11 @@ None vetted this run (no skill search was done; nothing installed).
 - Browser check (headless Chromium): add actor/CVE, note with HTML (rendered as text), link, reopen from URL, briefing; no console errors. Quick-jump entries added in argos_nav.js for case board, converging signals and correlations. Existing tests pass (export 1217, datalab_query 79, python suites OK).
 - CI: update_all.py and ci/refresh-data.yml unchanged. Push still PENDING.
 - Not done: Work Stream A web research (no new sourced articles or indicators this run), coverage table unchanged. Next: "Add to case" buttons on actors/convergence pages; STIX export of a case; why-linked panel.
+
+## Run 23a (2026-12-23 ~04:30Z)
+- Merged the account-free case board (case.html, argos_case.js, 37 checks) into PC main; it had been left on branch overnight/caseboard-1220. Owner granted delete permission this session; stale index.lock cleared.
+- New `trust.html` (capability 9, coverage and trust): objects, links, distinct sources, documented share, single-source share, corroborated share (2+ publishers), per-type tables, freshness and the gaps with "what would fill it". Computed in the browser from ontology.json, convergence.json, actor_reporting.json. `tests/trust.test.js` passes. Quick-jump entry added in argos_nav.js.
+- Finding worth knowing: 94.9% of links are documented but 81.4% rest on one source and 0% have two publishers, because nearly all are MITRE ATT&CK. "Documented" is not "corroborated"; Work Stream A reporting is what changes that.
+- Tests: all node and python tests pass except the jsdom-based ones (jsdom not installed on the PC; pre-existing).
+- Push is PENDING (no push from here; hourly job or PUSH-TO-GITHUB.bat).
+- Next: Work Stream A (sourced actor reporting), Actors page showing actor_reporting.json, "what changed since" view, indicator pivot.
