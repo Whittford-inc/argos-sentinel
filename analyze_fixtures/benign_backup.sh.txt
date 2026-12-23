@@ -1,9 +1,0 @@
-#!/bin/bash
-# HARMLESS TEXT FIXTURE for Argos analyzer tests. These strings do nothing; do not execute.
-set -e
-SRC=/home/user/docs
-DST=/mnt/backup/$(date +%F)
-mkdir -p "$DST"
-tar czf "$DST/docs.tgz" "$SRC"
-rsync -a "$SRC" "$DST/"
-echo "done"

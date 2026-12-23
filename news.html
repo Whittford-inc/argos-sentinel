@@ -1,13 +1,12 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Argos Sentinel · News</title><meta name="claude:search" content="News hub: cyber, conflict, legal, trade and threat-actor items in one feed, filterable by category and geographic region, with a data table view and CSV or JSON download."><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#F2F2F7" media="(max-width:0px) and (min-width:1px)"><meta name="theme-color" content="#000000" media="(min-width:0px)"><link rel="stylesheet" href="apple.css"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Argos Sentinel · News</title><meta name="claude:search" content="News hub: cyber, conflict, legal, trade and threat-actor items in one feed, filterable by category and geographic region, with a data table view and CSV or JSON download."><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme:dark)"><link rel="stylesheet" href="apple.css"><style>
 .it{padding:14px 4px;border-bottom:.5px solid var(--sep)}.it:last-child{border:0}.it h3{font:600 17px var(--font);margin:4px 0}.it p{margin:0 0 4px;color:var(--label2);font-size:15px}.it .m{font-size:13px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chips button{min-height:36px}
 .tbl{overflow:auto;max-height:70vh;border-radius:14px}.tbl table{min-width:760px}.tbl th{position:sticky;top:0;background:var(--card);text-align:left}
 .bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.bar2 input{flex:1;min-width:180px}
-.vh{display:none!important}#vtabs{margin:8px 0}html.hubfs,html.hubfs body{height:100%;overflow:hidden}html.hubfs body{display:flex;flex-direction:column}html.hubfs main{width:100%;box-sizing:border-box;flex:1;min-height:0;display:flex;flex-direction:column;padding-bottom:12px}html.hubfs #pnl{flex:1;height:auto!important;min-height:0!important}html.hubfs .foot{display:none}html.hubfs main>h1,html.hubfs main>p.m{display:none}</style></head><body>
+</style></head><body>
 <header><a class="brand" href="index.html" aria-label="Argos Sentinel home"><b><span>Arg<svg class="eyeo" viewBox="0 5 32 22" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="16" r="5.8" fill="var(--tint)"/><circle cx="16" cy="16" r="2.3" fill="var(--bg)"/></svg>s</span><em>Sentinel</em></b></a><div class="anav" id="anav"><a class="t" href="index.html">Home</a><a class="t" href="globe.html">Map</a><a class="t" href="news.html" aria-current="page">News</a><a class="t" href="alerts.html">Alerts</a><a class="t" href="status.html">Status</a></div></header><script src="argos_nav.js"></script>
 
 <main><h1 style="margin:8px 0">News and data</h1><p class="m" id="sub">Loading…</p>
-<div class="chips" id="vtabs" role="tablist" aria-label="News view"></div><iframe id="pnl" title="News view" hidden style="width:100%;flex:1;min-height:0;border:0;border-radius:14px;background:var(--card)"></iframe>
 <div class="chips" id="cats" role="group" aria-label="Category"></div>
 <div class="chips" id="lvs" role="group" aria-label="Importance level"></div>
 <div id="att"></div>
@@ -17,7 +16,7 @@
 <div id="out"></div><p class="m" id="more"></p>
 <p class="m" style="margin-top:18px">Geography: conflict items use the country of the reported location; legal items use the regulator's jurisdiction; cyber vulnerabilities and threat actors have no single location, so they sit under Global. Trade rows with a 2022 date are reference data. The coloured dot is an importance level (red, amber, yellow, green; purple is law and regulation) from a rule-based 0 to 100 score, a triage aid and not a verified rating. Every item carries a short summary. Conflict items are auto-classified alerts and are not verified.</p>
 </main>
-<script src="argos.js"></script><script>window.ARGOS_LIVE_NOPANEL=1</script><script src="datalab_live.js?v=lv3"></script>
+<script src="argos.js"></script>
 <script>
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let D,cat="All",lv="All",view=location.hash==="#data"?"d":"f",shown=40;const prm=new URLSearchParams(location.search);
@@ -27,39 +26,19 @@ const fmt=t=>new Date(t+":00Z").toLocaleString([],{month:"short",day:"numeric",h
 function setSnap(i){const n=H.snaps.length-1;i=+i;const sn=H.snaps[i],pv=H.snaps[i-1];
  const ids=new Set(sn.ids),pid=new Set(pv?pv.ids:[]);const nw=sn.ids.filter(x=>!pid.has(x)),gone=pv?pv.ids.filter(x=>!ids.has(x)):[];
  const cur=new Map(CUR.map(r=>[r[7],r]));
- const sd=sn.t.slice(0,10),pd=pv?pv.t.slice(0,10):"",lab=CUR.filter(r=>r[1]==="Labeled"&&r[0]<=sd&&(!(only&&pv)||r[0]>pd));
- D.rows=(only&&pv?nw:sn.ids).map(x=>H.rows[x]||cur.get(x)).filter(Boolean).concat(lab).sort((a,b)=>b[0]<a[0]?-1:1);
+ D.rows=(only&&pv?nw:sn.ids).map(x=>H.rows[x]||cur.get(x)).filter(Boolean).sort((a,b)=>b[0]<a[0]?-1:1);
  $("rt").textContent=i===n?"Latest ("+fmt(sn.t)+")":sn.bf?"End of "+new Date(sn.t.slice(0,10)+"T12:00:00Z").toLocaleDateString([],{month:"short",day:"numeric",timeZone:"UTC"}):fmt(sn.t);
  $("rd").textContent=pv?`${sn.bf?"Reconstructed from record dates (day end). ":""}${sn.ids.length} records. Since the previous snapshot (${pv.bf?"end of "+new Date(pv.t.slice(0,10)+"T12:00:00Z").toLocaleDateString([],{month:"short",day:"numeric",timeZone:"UTC"}):fmt(pv.t)}): ${nw.length} new, ${gone.length} gone.`:`${sn.ids.length} records. This is the oldest snapshot kept.`;
-  if(lab.length)$("rd").textContent+=` Plus ${lab.length.toLocaleString()} machine-labeled records dated on or before this snapshot.`;
-shown=40;draw()}
+ shown=40;draw()}
 function initRewind(){fetch("history.json").then(r=>r.ok?r.json():null).then(h=>{if(!h||!h.snaps||!h.snaps.length)return;H=h;CUR=D.rows.slice();$("rw").hidden=false;const n=H.snaps.length-1;$("rs").max=n;$("rs").value=n;
  if(n<1){$("rd").textContent="History starts now. Each refresh adds a snapshot, so rewind fills in over the next 72 hours.";$("rs").disabled=true}
  $("rs").oninput=e=>setSnap(e.target.value);$("rl").onclick=()=>{$("rs").value=n;only=false;$("ro").setAttribute("aria-pressed",false);setSnap(n)};$("ro").onclick=()=>{only=!only;$("ro").setAttribute("aria-pressed",only);setSnap($("rs").value)}
  }).catch(()=>{});
  fetch("/api/refresh",{headers:{"X-Argos":"1"}}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;$("rw").hidden=false;$("rf").hidden=false;const rf=$("rf");rf.onclick=()=>{rf.disabled=true;rf.textContent="Refreshing…";fetch("/api/refresh",{method:"POST",headers:{"X-Argos":"1","Content-Type":"application/json"},body:"{}"}).then(r=>r.json()).then(poll)};
   const poll=()=>fetch("/api/refresh",{headers:{"X-Argos":"1"}}).then(r=>r.json()).then(j=>{if(j.running){setTimeout(poll,4000)}else{rf.textContent=j.ok===false?"Refresh failed":"Updated. Reloading…";if(j.ok!==false)setTimeout(()=>location.reload(),800);else rf.disabled=false}});if(j.running){rf.disabled=true;rf.textContent="Refreshing…";poll()}}).catch(()=>{})}
-let LB=0,TOPR=null,DAYS=[],CURLBL="";
-const TONEW={"-1":"negative","0":"neutral","1":"positive"};
-const loadTop=()=>TOPR?Promise.resolve(TOPR):fetch("news_top30.json").then(r=>r.ok?r.json():null).then(j=>{TOPR=[];DAYS=[];if(j){DAYS=j.days||[];const c=j.cols;TOPR=j.rows.map(a=>({d:a[0],t:a[1],u:a[2],dom:a[3],cc:a[4],cn:a[5],reg:a[6],top:a[7],sub:a[8],rel:a[9],tone:parseInt(a[10],10),ent:a[11],conf:"high"}))}return TOPR}).catch(()=>{TOPR=[];return TOPR});
-function setLabeled(rows,label,keepDay){CURLBL=label;const seen=new Set(),all=[];
- (label.startsWith("day ")?rows:TOPR.concat(rows)).forEach(r=>{if(!seen.has(r.u)){seen.add(r.u);all.push(r)}});
- D.rows=D.rows.filter(r=>r[1]!=="Labeled");
- all.forEach(r=>{const sm=[r.top&&("Topic: "+r.top.replace(/_/g," ")+(r.sub?" ("+r.sub+")":"")),isNaN(r.tone)?"":"tone "+(TONEW[r.tone]||r.tone),r.rel&&("relation: "+r.rel.replace(/_/g," ")),r.conf&&("confidence "+r.conf),r.ent&&("entities: "+r.ent),r.dom].filter(Boolean).join(" · ");
-  D.rows.push([r.d.slice(0,10),"Labeled",r.reg||"Global / unassigned",r.cn||r.cc,r.t||r.u,sm+". Machine labels, may be wrong. News metadata from GDELT.",r.u,"lb"+r.u.length+r.u.slice(-12),[],null,"G"])});
- D.rows.sort((a,b)=>b[0]<a[0]?-1:b[0]>a[0]?1:0);if(!D.cats.includes("Labeled"))D.cats.push("Labeled");LB=all.length;
- const regs=[...new Set(D.rows.map(r=>r[2]))].sort(),cur=$("rg").value;$("rg").innerHTML='<option value="">All regions</option>'+regs.map(r=>`<option>${esc(r)}</option>`).join("");$("rg").value=cur;
- const dd=[...new Set(DAYS)].sort().reverse();
- $("sub").innerHTML=esc(D.rows.length.toLocaleString()+" records ("+LB.toLocaleString()+" labeled: "+label+") · built "+D.built)+' <b>90K+ articles</b> <button id="lbm">Reload all labeled articles</button> <select id="lbd" aria-label="Labeled articles for one day"><option value="">Pick a day</option>'+dd.map(d=>`<option value="${d}"${label==="day "+d?" selected":""}>${d}</option>`).join("")+"</select>";
- shown=40;draw()}
-function mergeLabeled(h){if(!window.ArgosLive||!D)return;const b=$("lbm");if(b){b.disabled=true;b.textContent="Loading labeled articles…"}
- loadTop().then(()=>ArgosLive.fetchRows(h)).then(rows=>setLabeled(rows,h>=9999?"all labeled data":"top stories 30 d + last "+h+" h")).catch(e=>{$("sub").textContent+=" · labeled articles unavailable: "+e.message})}
-function pickDay(d){if(!d)return mergeLabeled(9999);$("sub").textContent="Loading "+d+"…";loadTop().then(()=>ArgosLive.fetchDay(d)).then(rows=>{const day=TOPR.filter(r=>r.d.slice(0,10)===d);setLabeled(rows.length?rows:day,"day "+d)}).catch(e=>{$("sub").textContent+=" · could not load "+d+": "+e.message})}
-document.addEventListener("click",e=>{if(e.target&&e.target.id==="lbm")mergeLabeled(9999)});
-document.addEventListener("change",e=>{if(e.target&&e.target.id==="lbd")pickDay(e.target.value)});
-fetch("news_data.json").then(r=>r.json()).then(j=>{D=j;window.ATK=j.attack||{};setTimeout(initRewind,0);if(prm.get("cat")&&(j.cats.includes(prm.get("cat"))||prm.get("cat")==="Labeled"))cat=prm.get("cat");
+fetch("news_data.json").then(r=>r.json()).then(j=>{D=j;window.ATK=j.attack||{};setTimeout(initRewind,0);if(prm.get("cat")&&j.cats.includes(prm.get("cat")))cat=prm.get("cat");
 const regs=[...new Set(j.rows.map(r=>r[2]))].sort();$("rg").innerHTML='<option value="">All regions</option>'+regs.map(r=>`<option>${esc(r)}</option>`).join("");
-$("sub").textContent=j.rows.length.toLocaleString()+" records · built "+j.built;draw();setTimeout(()=>mergeLabeled(9999),0)}).catch(e=>{$("sub").textContent="Could not load data: "+e.message});
+$("sub").textContent=j.rows.length.toLocaleString()+" records · built "+j.built;draw()}).catch(e=>{$("sub").textContent="Could not load data: "+e.message});
 const LVN={R:"Red",A:"Amber",Y:"Yellow",G:"Green",P:"Purple (law)"},lvOf=r=>r[10]||"G",scOf=r=>r[9]==null?10:r[9];
 const flt=()=>{const g=$("rg").value,q=$("q").value.trim().toLowerCase();const o=D.rows.filter(r=>(cat==="All"||r[1]===cat)&&(lv==="All"||lvOf(r)===lv)&&(!g||r[2]===g)&&(!q||(r[4]+" "+r[5]+" "+r[3]+" "+r[2]+" "+(r[8]||[]).map(i=>i+" "+((D.attack||{})[i]||"")).join(" ")).toLowerCase().includes(q)));if($("so").value==="s")o.sort((a,b)=>scOf(b)-scOf(a)||(b[0]<a[0]?-1:1));return o};
 function draw(){const rows=flt(),c={};D.rows.forEach(r=>c[r[1]]=(c[r[1]]||0)+1);
@@ -81,14 +60,4 @@ async function dlAll(){if(!LY||!LY.layers){return}const o={note:LY.note,exported
 const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:"application/json"}));a.download="argos-map-layers.json";a.click()}
 function dl(js){const rows=flt();let t,n;if(js){t=JSON.stringify(rows.map(r=>({date:r[0],category:r[1],region:r[2],country:r[3],headline:r[4],summary:r[5],level:LVN[lvOf(r)],score:scOf(r),link:r[6],attack:(r[8]||[]).join(" ")})),null,1);n="argos-data.json"}else{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';t=["date","category","region","country","headline","summary","level","score","link","attack"].join(",")+"\n"+rows.map(r=>[r[0],r[1],r[2],r[3],r[4],r[5],LVN[lvOf(r)],scOf(r),r[6],(r[8]||[]).join(" ")].map(q).join(",")).join("\n");n="argos-data.csv"}
 const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain"}));a.download=n;a.click()}
-
-const VIEWS=[["feed","Feed",""],["country","By country","country-news.html"],["regional","Local","regional.html"],["cities","Cities","cities.html"],["science","Science","science.html"],["cyber","Cyber tags","cyber-tags.html"]];
-function vparams(){const h=location.hash.replace(/^#/,"");if(!h||h==="data")return{v:"feed",h:""};const p=new URLSearchParams(h);return{v:p.get("v")||"feed",h:p.get("h")||""}}
-function showView(){const o=vparams(),cur=VIEWS.find(x=>x[0]===o.v)||VIEWS[0];
- $("vtabs").innerHTML=VIEWS.map(x=>`<button role="tab" aria-selected="${x[0]===cur[0]}" aria-pressed="${x[0]===cur[0]}" data-v="${x[0]}">${x[1]}</button>`).join("");
- document.querySelectorAll("main>*").forEach(e=>{if(e.tagName!=="H1"&&e.id!=="vtabs"&&e.id!=="pnl")e.classList.toggle("vh",cur[0]!=="feed")});
- const f=$("pnl");document.documentElement.classList.toggle("hubfs",cur[0]!=="feed");if(cur[0]==="feed"){f.hidden=true;return}
- f.hidden=false;if(f.dataset.k!==cur[0]){f.dataset.k=cur[0];f.src=cur[2]+"?embed=1"+(o.h?"#"+o.h:"")}}
-document.addEventListener("click",e=>{const b=e.target.closest("#vtabs button");if(!b)return;const v=b.dataset.v;if(v==="feed")history.pushState(null,"",location.pathname+location.search);else location.hash="v="+v;showView()});
-window.addEventListener("hashchange",showView);showView();
-</script><script src="argos_footer.js"></script></body></html>
+</script></body></html>

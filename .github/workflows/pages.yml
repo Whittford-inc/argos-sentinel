@@ -21,21 +21,19 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: https://whittford-inc.github.io/argos-sentinel/
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
       - name: Bring back accumulated history (needed by What's new)
         run: |
-          git fetch --depth=1 origin data || { echo "no data branch yet"; exit 0; }
-          git checkout FETCH_HEAD -- history.json conflicts_history.json || echo "no history yet"
-          git checkout FETCH_HEAD -- honeypot.json || echo "no honeypot data yet"
+          git fetch --depth=1 origin data && git checkout FETCH_HEAD -- history.json conflicts_history.json || echo "no history yet"
 
       - name: Assemble site
         run: |
           mkdir _site
-          cp -t _site *.html *.js *.css *.json *.ico *.jpg *.png *.svg *.webp *.xml 2>/dev/null || true
-          for d in layers relations_by_country docs exchange_lists labels_data graph vendor country_news fonts data; do
+          cp -t _site *.html *.js *.css *.json *.ico 2>/dev/null || true
+          for d in layers relations_by_country docs exchange_lists; do
             [ -d "$d" ] && cp -r "$d" _site/ || true
           done
           touch _site/.nojekyll
@@ -51,20 +49,5 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
-      # GitHub's Pages API sometimes fails to see the artifact it just stored. Retry up to twice.
       - id: deployment
-        uses: actions/deploy-pages@v4
-        continue-on-error: true
-      - name: Wait before retry
-        if: steps.deployment.outcome == 'failure'
-        run: sleep 30
-      - id: deployment2
-        if: steps.deployment.outcome == 'failure'
-        uses: actions/deploy-pages@v4
-        continue-on-error: true
-      - name: Wait before final retry
-        if: steps.deployment.outcome == 'failure' && steps.deployment2.outcome == 'failure'
-        run: sleep 60
-      - id: deployment3
-        if: steps.deployment.outcome == 'failure' && steps.deployment2.outcome == 'failure'
         uses: actions/deploy-pages@v4

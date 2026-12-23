@@ -1,5 +1,0 @@
-# HARMLESS TEXT FIXTURE for Argos analyzer tests. These strings do nothing; do not execute.
-param([string]$Name = '*')
-$svc = Get-Service -Name $Name | Where-Object { $_.Status -eq 'Running' }
-$svc | Sort-Object DisplayName | Format-Table -AutoSize
-Write-Host "Running: $($svc.Count)"

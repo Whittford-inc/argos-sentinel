@@ -6,20 +6,34 @@ context for the most-corroborated bad IPs, and abuse.ch ThreatFox / URLhaus / Ma
 secrets.local.json {"abusech":"..."} or env ARGOS_ABUSECH_KEY; without it they are recorded as 'needs key', not invented).
 Everything fetched is untrusted: control characters stripped, lengths capped, XML with DTDs refused, nothing executed.
 A feed that fails keeps its previous copy and is marked ok:false. Run: python3 update_threat.py [--only id,id]   (stdlib only)"""
-import json, os, re, sys, time, datetime, urllib.request, urllib.parse, xml.etree.ElementTree as ET
+import json, os, re, ssl, subprocess, sys, time, datetime, urllib.request, urllib.error, urllib.parse, xml.etree.ElementTree as ET
 D = os.path.dirname(os.path.abspath(__file__)); os.chdir(D)
-try:
-    sys.path.insert(0, D); import tls_fix; tls_fix.install()      # extra public roots, verification stays ON
-except Exception: pass
 NOW = datetime.datetime.now(datetime.timezone.utc); NOWS = NOW.strftime("%Y-%m-%dT%H:%MZ")
 UA = "ArgosSentinel/1 (personal, read-only; argos-sentinel@users.noreply.github.com)"
 CLEAN = re.compile(r"[\x00-\x1f\x7f]")
 def c(x, n=300): return CLEAN.sub(" ", str(x if x is not None else "")).strip()[:n]
 def day(n=0): return (NOW - datetime.timedelta(days=n)).strftime("%Y-%m-%d")
+# These hosts fail Python's certificate check on Windows ("unable to get local issuer certificate"): Python does not fetch a
+# missing intermediate certificate. Windows' own curl.exe (Schannel) does, and still verifies the chain and host name.
+# Used only for these hosts, only for GET, only after a verification failure. Headers go over stdin so a key never appears in argv.
+CURL_FALLBACK = {"api.ioda.inetintel.cc.gatech.edu", "urlhaus-api.abuse.ch"}
+def schannel_get(url, h, cap, timeout):
+    exe = os.path.join(os.environ.get("SystemRoot", "C:/Windows"), "System32", "curl.exe")
+    cfg = ""
+    for k, v in h.items():
+        line = "%s: %s" % (k, v)
+        if CLEAN.search(line): raise ValueError("control character in header")
+        cfg += 'header = "%s"\n' % line.replace("\\", "\\\\").replace('"', '\\"')
+    p = subprocess.run([exe, "-q", "--fail", "--silent", "--show-error", "--proto", "=https", "--max-time", str(timeout), "--max-filesize", str(cap), "-K", "-", "--", url], input=cfg.encode(), capture_output=True, timeout=timeout + 10)
+    if p.returncode: raise ValueError("certificate check failed in Python, and curl.exe failed too (%d): %s" % (p.returncode, c(p.stderr.decode("utf-8", "replace"), 90)))
+    return p.stdout
 def req(url, data=None, headers=None, cap=15_000_000, method=None, timeout=45):
     h = {"User-Agent": UA, "Accept": "application/json, text/xml, */*"}; h.update(headers or {})
-    r = urllib.request.urlopen(urllib.request.Request(url, data=data, headers=h, method=method), timeout=timeout)
-    b = r.read(cap + 1)
+    try:
+        b = urllib.request.urlopen(urllib.request.Request(url, data=data, headers=h, method=method), timeout=timeout).read(cap + 1)
+    except urllib.error.URLError as ex:
+        if not (os.name == "nt" and data is None and method is None and isinstance(ex.reason, ssl.SSLCertVerificationError) and urllib.parse.urlsplit(url).hostname in CURL_FALLBACK): raise
+        b = schannel_get(url, h, cap, timeout)
     if len(b) > cap: raise ValueError("response too large")
     return b
 def jget(url, **kw): return json.loads(req(url, **kw).decode("utf-8", "replace"))

