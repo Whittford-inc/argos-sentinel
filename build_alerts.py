@@ -6,7 +6,7 @@ Alert kinds:
   pair    a country pair whose event tone fell sharply versus the 30 days before (relations_matrix.json)
 Surge and region alerts need at least 3 earlier days of history; until then the file says the baseline is still building and raises none.
 Every alert states the numbers it rests on and carries the confidence mix of the underlying events."""
-import json,os,datetime as dt,collections
+import json,os,re,datetime as dt,collections
 H=os.path.dirname(os.path.abspath(__file__));P=lambda f:os.path.join(H,f)
 def load(f,d):
     try:return json.load(open(P(f),encoding="utf-8"))
@@ -56,12 +56,36 @@ if HI and HI.get("r"):
             la=sum(r[0] for r in rows)/len(rows)/100;lo=sum(r[1] for r in rows)/len(rows)/100
             A.append({"id":"region-%d_%d-%s"%(min(c[0] for c in comp),min(c[1] for c in comp),HI["asof"][:10]),"kind":"region","level":lvl(ratio,3,6),"title":"Burst near %.1f, %.1f (%s)"%(la,lo,", ".join(c for c,_ in cs.most_common(3))),"detail":"%d events in the last 6 h across %d touching 100 km cells versus about %.1f expected per 6 h. %s."%(len(rows),len(comp),exp,mix(rows)),"countries":[c for c in cs if c!="Unknown"],"lat":round(la,2),"lon":round(lo,2),"t":HI["asof"]})
 else:out["notes"].append("No conflicts_history.json yet; run update_all.py.")
+
+def pair_evidence(a,b,asof,n=5):
+    """Source articles behind a country-pair tone alert: from update_events.py's evidence files (ARGOS_BULK/relations_evidence), the
+    events from a toward b in the last 30 days that scored most negative and were reported most widely, at most two per site."""
+    import gzip,math,datetime as _d
+    ev=os.path.join(os.environ.get("ARGOS_BULK",r"C:\Argos\bulk"),"relations_evidence")
+    try:end=_d.date.fromisoformat(asof);names=sorted(os.listdir(ev))
+    except Exception:return []
+    cut=end-_d.timedelta(days=29);rows={}
+    for f in names:
+        try:d=_d.datetime.strptime(f[:8],"%Y%m%d").date()
+        except Exception:continue
+        if not(cut<=d<=end):continue
+        try:j=json.load(gzip.open(os.path.join(ev,f),"rt",encoding="utf-8"))
+        except Exception:continue
+        for u,t,m in (j.get("p") or {}).get(a+">"+b,[]):rows.setdefault(u,(d.isoformat(),u,t,m))
+    ranked=sorted(rows.values(),key=lambda r:r[2]*-1*math.log(1+r[3]),reverse=True)
+    out=[];per={}
+    for d,u,t,m in ranked:
+        dom=re.sub(r"^https?://(www\.)?","",u).split("/")[0]
+        if per.get(dom,0)>=2:continue
+        per[dom]=per.get(dom,0)+1;out.append({"u":u,"dom":dom,"d":d,"tone":t,"m":m})
+        if len(out)>=n:break
+    return out
 if MX and MX.get("rows"):
     for r in MX["rows"]:
         a,b,n,t,g,c,pt,pn=(list(r)+[None]*8)[:8]  # rows without a previous-period tone have fewer columns
         if a==b or pt is None or n<300 or t-pt>-1.5:continue  # 300+ events and a 1.5-point tone drop keeps this to a few dozen real shifts
-        na=IX.get(a,{}).get("n",a);nb=IX.get(b,{}).get("n",b)
-        A.append({"id":"pair-%s-%s-%s"%(a,b,MX["asof"]),"kind":"pair","level":lvl(pt-t,1.5,3),"title":"%s toward %s: tone fell %.1f"%(na,nb,pt-t),"detail":"Average event tone %.1f over the last 30 days versus %.1f in the 30 days before, on %d events. Tone describes how news reports events, not government intent."%(t,pt,n),"countries":[na,nb],"t":MX["asof"]})
+        na=IX.get(a,{}).get("n",a);nb=IX.get(b,{}).get("n",b);pev=pair_evidence(a,b,MX["asof"])
+        A.append({"evidence":pev,"evidence_note":"Source articles for events reported as "+na+" acting toward "+nb+" in the 30 days to "+MX["asof"]+": the most negative and most widely reported. Tone is GDELT's automatic score for the event, not a judgement by Argos; read the article before relying on it.","id":"pair-%s-%s-%s"%(a,b,MX["asof"]),"kind":"pair","level":lvl(pt-t,1.5,3),"title":"%s toward %s: tone fell %.1f"%(na,nb,pt-t),"detail":"Average event tone %.1f over the last 30 days versus %.1f in the 30 days before, on %d events. Tone describes how news reports events, not government intent."%(t,pt,n),"countries":[na,nb],"t":MX["asof"]})
 else:out["notes"].append("No relations_matrix.json yet; run update_events.py to enable country-pair alerts.")
 HZ=load("hazards.json",None)
 if HZ:

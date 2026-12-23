@@ -11,6 +11,9 @@ import argparse, collections, csv, datetime, gzip, hashlib, io, json, os, re, st
 
 D = os.path.dirname(os.path.abspath(__file__)); os.chdir(D)
 DATA = "datasets_data"; os.makedirs(DATA, exist_ok=True)
+try:
+    import tls_fix; tls_fix.install()      # extra public roots, verification stays ON
+except Exception: pass
 UA = {"User-Agent": "ArgosSentinel/1 (personal research, read-only)"}
 NOW = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
 CLEAN = re.compile(r"[\x00-\x1f\x7f]")
@@ -32,6 +35,15 @@ def fetch(url, name, cap_mb, refresh=False):
                 with open(os.path.join(DATA, p), "rb") as f: out.write(f.read())
     if os.path.exists(path) and not refresh:
         return path, os.path.getsize(path), sha(path)
+    last = None
+    for u in [x.strip() for x in url.split(" | ")]:
+        try:
+            return _download(u, path, name, cap_mb)
+        except Exception as e:
+            last = e
+    raise last
+
+def _download(url, path, name, cap_mb):
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=60) as r:
         n = r.headers.get("Content-Length")
@@ -259,9 +271,8 @@ INGEST = [
  ("majestic", "Majestic Million", "URLs and domains", "https://majestic.com/reports/majestic-million", "https://downloads.majestic.com/majestic_million.csv", "majestic_million.csv", "domains", 250, "CC BY 3.0 (Majestic)", "Million-domain popularity baseline"),
  ("stopforumspam", "StopForumSpam listed IPs (30 days)", "IP reputation", "https://www.stopforumspam.com/downloads", "https://www.stopforumspam.com/downloads/listed_ip_30.zip", "sfs_listed_ip_30.zip", "iplist", 60, "Free for non-commercial use", "Volume of abusive sources reported recently"),
  ("uci-phishing", "Phishing websites data set (UCI)", "Phishing", "https://archive.ics.uci.edu/dataset/327/phishing+websites", "https://archive.ics.uci.edu/static/public/327/phishing+websites.zip", "uci_phishing.zip", "arff", 20, "CC BY 4.0 (UCI)", "Labelled phishing versus legitimate site features"),
- ("kdd99", "KDD Cup 1999 (10 percent)", "Network traffic", "http://kdd.ics.uci.edu/databases/kddcup99/kddcup99.html", "http://kdd.ics.uci.edu/databases/kddcup99/kddcup.data_10_percent.gz", "kddcup_10pct.gz", "kdd", 40, "UCI repository, free for research", "Classic labelled intrusion mix (old and simulated: teaching, not current threats)"),
+ ("kdd99", "KDD Cup 1999 (10 percent)", "Network traffic", "http://kdd.ics.uci.edu/databases/kddcup99/kddcup99.html", "https://kdd.ics.uci.edu/databases/kddcup99/kddcup.data_10_percent.gz | https://ndownloader.figshare.com/files/5976042", "kddcup_10pct.gz", "kdd", 40, "UCI repository, free for research", "Classic labelled intrusion mix (old and simulated: teaching, not current threats)"),
  ("flaws-cloudtrail", "flaws.cloud CloudTrail logs", "Cloud logs", "https://summitroute.com/blog/2020/10/09/public_dataset_of_cloudtrail_logs_from_flaws_cloud/", "http://summitroute.com/downloads/flaws_cloudtrail_logs.tar", "flaws_cloudtrail_logs.tar", "cloudtrail_tar", 600, "Public dataset by Summit Route", "Real scanner and attacker activity against a public AWS account"),
- ("shadowbrokers-pcap", "ShadowBrokers EternalBlue captures", "Exploit traffic", "https://dibbs.ai.arizona.edu/dibbs/shadowbrokers-eternalblue/", "https://dibbs.ai.arizona.edu/dibbs/shadowbrokers-eternalblue/ShadowbrokersEternalBlue.zip", "shadowbrokers_eternalblue.zip", "zip_pcaps", 300, "University of Arizona research set; parsed in memory, counts only", "SMB exploit traffic profile"),
 ]
 LINKS = [
  ("lanl-unified", "LANL Unified Host and Network Dataset", "Network traffic", "https://csr.lanl.gov/data/2017.html", "Hundreds of GB; research use only"),

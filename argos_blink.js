@@ -6,7 +6,9 @@
   try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return}catch(_){}
   /* The blink-open is only for the front doors (Pulse home and the Map). Every other page, like Alerts, loads straight into the reveal. */
   if(!/(^\/$|\/(index|pulse)\.html$)/i.test(location.pathname))return;
-  var D=1700;window.__argosBlinkMs=D;
+  /* Once per browser session: repeat visits open straight onto the page. */
+  try{if(sessionStorage.getItem("argos_blinked"))return;sessionStorage.setItem("argos_blinked","1")}catch(_){}
+  var D=1200;window.__argosBlinkMs=D;
   var c=document.createElement("canvas");c.id="argos-blink";c.setAttribute("aria-hidden","true");
   c.style.cssText="position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:2147483647;pointer-events:none";
   (document.body||document.documentElement).appendChild(c);

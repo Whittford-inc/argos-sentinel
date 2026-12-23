@@ -1,0 +1,573 @@
+[
+ {
+  "id": "equifax",
+  "name": "Equifax",
+  "year": 2017,
+  "found": "2017-07-29",
+  "line": "Attackers queried 48 unrelated databases for 76 days. A monitoring device had been blind for 19 months because its certificate had expired.",
+  "how": "Renewed the certificate and saw the traffic",
+  "sources": [
+   {
+    "name": "House Oversight Committee report",
+    "url": "https://oversight.house.gov/wp-content/uploads/2018/12/Equifax-Report.pdf"
+   }
+  ],
+  "steps": [
+   {
+    "q": "entry",
+    "t": "T1190",
+    "on": "Linux",
+    "from": "2017-05-13",
+    "what": "Entered through an unpatched Apache Struts flaw",
+    "src": 0
+   },
+   {
+    "q": "moved",
+    "t": "T1505.003",
+    "on": "Linux",
+    "from": "2017-05-13",
+    "what": "Planted the first of about 30 web shells",
+    "control": true,
+    "src": 0
+   },
+   {
+    "q": "accounts",
+    "t": "T1552.001",
+    "on": "Linux",
+    "from": "2017-05-13",
+    "what": "Found usernames and passwords in a file share",
+    "approx": "After the web shells; the day isn't published.",
+    "src": 0
+   },
+   {
+    "q": "data",
+    "t": "T1213.006",
+    "on": "Linux",
+    "from": "2017-05-13",
+    "to": "2017-07-29",
+    "what": "Ran about 9,000 queries; 265 returned personal data",
+    "kind": "database",
+    "also": [
+     {
+      "log": "database",
+      "why": "A database's own audit log records the queries. ATT&CK does not list it for this technique."
+     }
+    ],
+    "approx": "Spread across the 76 days; query dates aren't published.",
+    "src": 0
+   },
+   {
+    "q": "out",
+    "t": "T1048.002",
+    "on": "Linux",
+    "from": "2017-05-13",
+    "to": "2017-07-29",
+    "what": "Compressed the results and fetched them over the web",
+    "also": [
+     {
+      "log": "web",
+      "why": "The files were downloaded from a web directory, which a web server records."
+     }
+    ],
+    "approx": "Spread across the 76 days.",
+    "src": 0
+   }
+  ]
+ },
+ {
+  "id": "starwood",
+  "name": "Starwood (Marriott)",
+  "year": 2018,
+  "found": "2018-09-07",
+  "line": "Attackers were inside for four years, and through an acquisition, before a database alert gave them away.",
+  "how": "A database alert on a card-data table",
+  "sources": [
+   {
+    "name": "ICO penalty notice, as reported by BankInfoSecurity",
+    "url": "https://www.bankinfosecurity.com/probing-marriotts-mega-breach-9-cybersecurity-takeaways-a-15338"
+   }
+  ],
+  "steps": [
+   {
+    "q": "entry",
+    "t": "T1505.003",
+    "on": "Windows",
+    "from": "2014-07-29",
+    "what": "Installed a web shell on a web content system",
+    "src": 0
+   },
+   {
+    "q": "moved",
+    "t": "T1219",
+    "on": "Windows",
+    "from": "2014-07-29",
+    "what": "Installed a remote access Trojan",
+    "control": true,
+    "approx": "After the web shell; the day isn't published.",
+    "src": 0
+   },
+   {
+    "q": "accounts",
+    "t": "T1003.001",
+    "on": "Windows",
+    "from": "2014-07-29",
+    "what": "Stole passwords from memory with Mimikatz",
+    "approx": "After the web shell; the day isn't published.",
+    "src": 0
+   },
+   {
+    "q": "data",
+    "t": "T1213.006",
+    "on": "Windows",
+    "from": "2015-04-15",
+    "what": "Dumped reservation tables to files",
+    "kind": "database",
+    "also": [
+     {
+      "log": "database",
+      "why": "A database's own audit log records the queries. ATT&CK does not list it for this technique."
+     }
+    ],
+    "approx": "April 2015; the 15th is used.",
+    "src": 0
+   },
+   {
+    "q": "out",
+    "t": "T1041",
+    "on": "Windows",
+    "from": "2015-04-15",
+    "what": "May have taken the dumped tables out",
+    "approx": "April 2015; the notice says possibly.",
+    "src": 0
+   },
+   {
+    "q": "accounts",
+    "t": "T1078.002",
+    "on": "Windows",
+    "from": "2018-07-07",
+    "to": "2018-09-07",
+    "what": "Used stolen contractor accounts",
+    "src": 0
+   }
+  ]
+ },
+ {
+  "id": "opm",
+  "name": "US Office of Personnel Management",
+  "year": 2015,
+  "found": "2015-04-15",
+  "line": "Background files on over 20 million people were taken by an intruder who stayed after the agency thought it had removed the attackers.",
+  "how": "A contractor's tool flagged odd traffic",
+  "sources": [
+   {
+    "name": "House Oversight Committee timeline",
+    "url": "https://oversight.house.gov/wp-content/uploads/2016/09/Timeline-of-Key-Events-.pdf"
+   },
+   {
+    "name": "FCW on the official timeline",
+    "url": "https://fcw.com/security/2015/08/exclusive-the-opm-breach-details-you-havent-seen/207069/"
+   }
+  ],
+  "steps": [
+   {
+    "q": "entry",
+    "t": "T1078.002",
+    "on": "Windows",
+    "from": "2014-05-07",
+    "what": "Signed in with a contractor's credentials",
+    "control": true,
+    "src": 0
+   },
+   {
+    "q": "moved",
+    "t": "T1021.001",
+    "on": "Windows",
+    "from": "2014-06-15",
+    "what": "Reached sensitive servers by remote desktop",
+    "approx": "June 2014; the 15th is used.",
+    "src": 0
+   },
+   {
+    "q": "accounts",
+    "t": "T1078.002",
+    "on": "Windows",
+    "from": "2014-07-01",
+    "what": "Gained elevated credentials",
+    "approx": "Before the July theft; the day isn't published.",
+    "src": 0
+   },
+   {
+    "q": "data",
+    "t": "T1213.006",
+    "on": "Windows",
+    "from": "2014-07-03",
+    "to": "2014-08-31",
+    "what": "Opened background investigation files",
+    "kind": "database",
+    "also": [
+     {
+      "log": "database",
+      "why": "A database's own audit log records the queries. ATT&CK does not list it for this technique."
+     }
+    ],
+    "src": 1
+   },
+   {
+    "q": "out",
+    "t": "T1041",
+    "on": "Windows",
+    "from": "2014-07-03",
+    "to": "2014-08-31",
+    "what": "Took the background investigation files",
+    "src": 1
+   },
+   {
+    "q": "out",
+    "t": "T1041",
+    "on": "Windows",
+    "from": "2014-12-15",
+    "what": "Took 4.2 million personnel records",
+    "src": 1
+   }
+  ]
+ },
+ {
+  "id": "mskey",
+  "name": "Microsoft signing key",
+  "year": 2023,
+  "found": "2023-06-16",
+  "line": "A stolen key let attackers forge access to email anywhere in the world. Microsoft still doesn't know how or when it was taken.",
+  "how": "A customer called",
+  "sources": [
+   {
+    "name": "Microsoft investigation, with the March 2024 update",
+    "url": "https://www.microsoft.com/en-us/msrc/blog/2023/09/results-of-major-technical-investigations-for-storm-0558-key-acquisition"
+   },
+   {
+    "name": "Cyber Safety Review Board",
+    "url": "https://www.cisa.gov/sites/default/files/2024-04/CSRB_Review_of_the_Summer_2023_MEO_Intrusion_Final_508c.pdf"
+   }
+  ],
+  "note": "These steps are Microsoft's leading theory, not established fact. That is the point: the logs that would settle it are gone.",
+  "steps": [
+   {
+    "q": "entry",
+    "t": "T1078.002",
+    "on": "Windows",
+    "from": "2021-04-30",
+    "what": "Compromised an engineer's corporate account",
+    "control": true,
+    "approx": "Some time after April 2021.",
+    "src": 0
+   },
+   {
+    "q": "accounts",
+    "t": "T1078.002",
+    "on": "Windows",
+    "from": "2021-04-30",
+    "what": "Used that engineer's access",
+    "approx": "Some time after April 2021.",
+    "src": 0
+   },
+   {
+    "q": "data",
+    "t": "T1552.004",
+    "on": "Windows",
+    "from": "2021-04-30",
+    "what": "Found the signing key",
+    "kind": "files",
+    "approx": "Some time after April 2021.",
+    "src": 0
+   },
+   {
+    "q": "out",
+    "t": "T1041",
+    "on": "Windows",
+    "from": "2021-04-30",
+    "what": "Took the signing key",
+    "approx": "Some time after April 2021.",
+    "src": 0
+   }
+  ]
+ },
+ {
+  "id": "mail",
+  "name": "US government mailboxes",
+  "year": 2023,
+  "found": "2023-06-16",
+  "line": "With that key, attackers read senior officials' email. The State Department had the one log that showed it. The Commerce Department didn't.",
+  "how": "State Department analysts, using a premium log",
+  "sources": [
+   {
+    "name": "Cyber Safety Review Board",
+    "url": "https://www.cisa.gov/sites/default/files/2024-04/CSRB_Review_of_the_Summer_2023_MEO_Intrusion_Final_508c.pdf"
+   }
+  ],
+  "steps": [
+   {
+    "q": "entry",
+    "t": "T1606",
+    "on": "Office Suite",
+    "from": "2023-05-15",
+    "what": "Got in with forged sign-in tokens",
+    "also": [
+     {
+      "log": "mail",
+      "why": "The review board found the attackers could not avoid leaving mailbox-access records."
+     }
+    ],
+    "src": 0,
+    "not": [
+     {
+      "log": "identity",
+      "why": "The tokens were forged, so no sign-in took place for this log to record. This is our judgment."
+     }
+    ]
+   },
+   {
+    "q": "accounts",
+    "t": "T1114.002",
+    "on": "Office Suite",
+    "from": "2023-05-15",
+    "to": "2023-06-16",
+    "what": "Opened officials' mailboxes",
+    "src": 0,
+    "not": [
+     {
+      "log": "identity",
+      "why": "The tokens were forged, so no sign-in took place for this log to record. This is our judgment."
+     }
+    ]
+   },
+   {
+    "q": "data",
+    "t": "T1114.002",
+    "on": "Office Suite",
+    "from": "2023-05-15",
+    "to": "2023-06-16",
+    "what": "Read messages in those mailboxes",
+    "kind": "mail",
+    "src": 0
+   },
+   {
+    "q": "out",
+    "t": "T1114.002",
+    "on": "Office Suite",
+    "from": "2023-05-15",
+    "to": "2023-06-16",
+    "what": "Downloaded about 60,000 emails from State alone",
+    "src": 0
+   }
+  ]
+ },
+ {
+  "id": "change",
+  "name": "Change Healthcare",
+  "year": 2024,
+  "found": "2024-02-21",
+  "line": "Nine days from a stolen password to ransomware that stalled US medical payments.",
+  "how": "Systems were encrypted",
+  "sources": [
+   {
+    "name": "Senate testimony of UnitedHealth's CEO",
+    "url": "https://www.finance.senate.gov/imo/media/doc/0501_witty_testimony.pdf"
+   }
+  ],
+  "steps": [
+   {
+    "q": "entry",
+    "t": "T1133",
+    "on": "Windows",
+    "from": "2024-02-12",
+    "what": "Signed in to a remote access portal with no second factor",
+    "src": 0
+   },
+   {
+    "q": "accounts",
+    "t": "T1078",
+    "on": "Windows",
+    "from": "2024-02-12",
+    "what": "Used stolen credentials",
+    "control": true,
+    "src": 0
+   },
+   {
+    "q": "moved",
+    "t": "T1021",
+    "on": "Windows",
+    "from": "2024-02-12",
+    "to": "2024-02-21",
+    "what": "Moved between systems",
+    "approx": "Within the nine days.",
+    "src": 0
+   },
+   {
+    "q": "data",
+    "t": "T1005",
+    "on": "Windows",
+    "from": "2024-02-12",
+    "to": "2024-02-21",
+    "what": "Collected files",
+    "kind": "files",
+    "approx": "Within the nine days.",
+    "src": 0
+   },
+   {
+    "q": "out",
+    "t": "T1041",
+    "on": "Windows",
+    "from": "2024-02-12",
+    "to": "2024-02-21",
+    "what": "Took data out",
+    "approx": "Within the nine days.",
+    "src": 0
+   }
+  ]
+ },
+ {
+  "id": "capitalone",
+  "name": "Capital One",
+  "year": 2019,
+  "found": "2019-07-17",
+  "line": "A misconfigured firewall handed over cloud credentials, and 700 storage folders were listed and copied. A stranger's email broke the news.",
+  "how": "A tip by email",
+  "sources": [
+   {
+    "name": "FBI complaint, as reported by BankInfoSecurity",
+    "url": "https://www.bankinfosecurity.com/woman-arrested-in-massive-capital-one-data-breach-a-12852"
+   },
+   {
+    "name": "BankInfoSecurity on the three commands",
+    "url": "https://www.bankinfosecurity.com/ny-attorney-general-investigates-capital-one-lawsuits-loom-a-12862"
+   }
+  ],
+  "steps": [
+   {
+    "q": "entry",
+    "t": "T1190",
+    "on": "IaaS",
+    "from": "2019-03-12",
+    "what": "Sent commands through a misconfigured firewall",
+    "approx": "The charge covers March 12 to July 17.",
+    "src": 0
+   },
+   {
+    "q": "accounts",
+    "t": "T1552.005",
+    "on": "IaaS",
+    "from": "2019-03-12",
+    "what": "Obtained the firewall role's credentials",
+    "approx": "In March 2019.",
+    "src": 1
+   },
+   {
+    "q": "moved",
+    "t": "T1619",
+    "on": "IaaS",
+    "from": "2019-03-12",
+    "what": "Listed more than 700 storage folders",
+    "approx": "In March 2019.",
+    "src": 1
+   },
+   {
+    "q": "data",
+    "t": "T1530",
+    "on": "IaaS",
+    "from": "2019-03-12",
+    "to": "2019-03-31",
+    "what": "Opened credit application files",
+    "kind": "cloud",
+    "approx": "In March 2019.",
+    "src": 0
+   },
+   {
+    "q": "out",
+    "t": "T1530",
+    "on": "IaaS",
+    "from": "2019-03-12",
+    "to": "2019-03-31",
+    "what": "Copied them to her own server",
+    "approx": "In March 2019.",
+    "src": 1
+   }
+  ]
+ },
+ {
+  "id": "nerve",
+  "name": "MITRE research network",
+  "year": 2024,
+  "found": "2024-04-01",
+  "line": "The organization behind ATT&CK was breached through a zero-day, with rogue virtual machines used to hide.",
+  "how": "MITRE's own investigation",
+  "foundApprox": "MITRE says April 2024; the 1st is used.",
+  "sources": [
+   {
+    "name": "MITRE's Attack Flow of the intrusion",
+    "url": "https://github.com/center-for-threat-informed-defense/attack-flow/blob/main/corpus/MITRE%20NERVE.afb"
+   },
+   {
+    "name": "SecurityWeek on the discovery date",
+    "url": "https://www.securityweek.com/mitre-hack-china-linked-group-breached-systems-in-december-2023/"
+   }
+  ],
+  "steps": [
+   {
+    "q": "entry",
+    "t": "T1190",
+    "on": "Network Devices",
+    "from": "2023-12-31",
+    "what": "Exploited zero-days in the VPN appliance",
+    "src": 0
+   },
+   {
+    "q": "accounts",
+    "t": "T1078",
+    "on": "Windows",
+    "from": "2024-01-04",
+    "what": "Took over accounts and remote desktop sessions",
+    "control": true,
+    "src": 0
+   },
+   {
+    "q": "moved",
+    "t": "T1021",
+    "on": "ESXi",
+    "from": "2024-01-05",
+    "what": "Signed in to the virtual machine manager",
+    "src": 0
+   },
+   {
+    "q": "moved",
+    "t": "T1564.006",
+    "on": "ESXi",
+    "from": "2024-01-07",
+    "what": "Created rogue virtual machines that blended in",
+    "src": 0
+   },
+   {
+    "q": "data",
+    "t": "T1005",
+    "on": "Windows",
+    "from": "2024-01-04",
+    "to": "2024-01-19",
+    "what": "Collected documents",
+    "kind": "files",
+    "src": 0
+   },
+   {
+    "q": "out",
+    "t": "T1048",
+    "on": "Windows",
+    "from": "2024-01-19",
+    "what": "Took several gigabytes of data",
+    "src": 0,
+    "also": [
+     {
+      "log": "network",
+      "why": "ATT&CK lists network traffic for this technique's sub-techniques, not for the parent."
+     }
+    ]
+   }
+  ]
+ }
+]

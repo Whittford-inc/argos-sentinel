@@ -3,10 +3,10 @@
 .dsx-card{background:var(--card,#fff);border-radius:14px;padding:14px 16px;margin:0 0 10px}
 .dsx-h{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;justify-content:space-between}
 .dsx-h b{font-size:16px}.dsx-tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:rgba(120,120,128,.16)}
-.dsx-ok{color:#1a7f37}.dsx-bad{color:#c62828}.dsx-s{font-size:13px;opacity:.75;margin:4px 0}
-.dsx-bar{display:flex;align-items:center;gap:8px;font-size:13px;margin:2px 0}.dsx-bar i{display:block;height:8px;border-radius:4px;background:#0A84FF;min-width:2px}
+.dsx-ok{color:var(--a-green,#3DD68C)}.dsx-bad{color:var(--a-red,#FF5A4F)}.dsx-s{font-size:13px;opacity:.75;margin:4px 0}
+.dsx-bar{display:flex;align-items:center;gap:8px;font-size:13px;margin:2px 0}.dsx-bar i{display:block;height:8px;border-radius:4px;background:var(--a-info-fill,#0A84FF);min-width:2px}
 .dsx-bar span{min-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dsx-flt{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.dsx-flt button{font:inherit;border:0;border-radius:99px;padding:6px 14px;background:rgba(120,120,128,.16);cursor:pointer}.dsx-flt button[aria-pressed=true]{background:#0A84FF;color:#fff}
+.dsx-flt{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.dsx-flt button{font:inherit;border:0;border-radius:99px;padding:6px 14px;background:rgba(120,120,128,.16);cursor:pointer}.dsx-flt button[aria-pressed=true]{background:var(--a-info-fill,#0A84FF);color:var(--a-ink,#FFFFFF)}
 </style></head><body><header><a class="brand" href="index.html" aria-label="Argos Sentinel home"><b><span>Arg<svg class="eyeo" viewBox="0 5 32 22" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="16" r="5.8" fill="var(--tint)"/><circle cx="16" cy="16" r="2.3" fill="var(--bg)"/></svg>s</span><em>Sentinel</em></b></a><div class="anav" id="anav"><a class="t" href="index.html">Home</a><a class="t" href="globe.html">Map</a><a class="t" href="news.html">News</a><a class="t" href="alerts.html">Alerts</a><a class="t" href="status.html">Status</a></div></header><script src="argos_nav.js"></script><main class="wrap" style="max-width:980px;margin:0 auto;padding:84px 16px 16px">
 <h1>Datasets</h1><p class="dsx-s" id="dsx-sum">Loading…</p>
 <div class="dsx-flt" id="dsx-flt" role="group" aria-label="Filter"></div><div id="dsx-out"></div>
@@ -27,4 +27,4 @@ function draw(){var L=D.datasets.filter(function(d){return f==="all"||d.status==
  document.getElementById("dsx-out").innerHTML=Object.keys(g).sort().map(function(k){return'<h2 class="dsx-grp">'+E(k)+'</h2>'+g[k].map(card).join("")}).join("")||'<p class="dsx-s">Nothing here.</p>'}
 fetch("datasets.json").then(function(r){return r.json()}).then(function(d){D=d;var c=d.counts;document.getElementById("dsx-sum").textContent=c.ingested+" ingested, "+c.failed+" failed, "+c["link only"]+" listed with a link and the reason they are not downloaded. Built "+d.built+".";
  var b=document.getElementById("dsx-flt");[["all","All"],["ingested","Ingested"],["failed","Failed"],["link only","Link only"]].forEach(function(x){var e=document.createElement("button");e.textContent=x[1];e.setAttribute("aria-pressed",x[0]===f);e.onclick=function(){f=x[0];[].forEach.call(b.children,function(y){y.setAttribute("aria-pressed",y===e)});draw()};b.appendChild(e)});draw()}).catch(function(){document.getElementById("dsx-sum").textContent="datasets.json not found. Run run_datasets.bat."})})();
-</script></body></html>
+</script><script src="argos_footer.js"></script></body></html>

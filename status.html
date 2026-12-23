@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Argos Sentinel · Status</title><meta name="claude:search" content="Status: last update, which sources failed, data freshness, self-test results and local Llama tagging."><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme:dark)"><link rel="stylesheet" href="apple.css"><script>const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>location.reload())</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230A0A0F%22/%3E%3Cpath%20d%3D%22M3%2016C7%2010%2011%208%2016%208s9%202%2013%208c-4%206-8%208-13%208S7%2022%203%2016Z%22%20fill%3D%22none%22%20stroke%3D%22%23F5F7FA%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%225%22%20fill%3D%22%230A84FF%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222%22%20fill%3D%22%230A0A0F%22/%3E%3C/svg%3E"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Argos Sentinel · Data health</title><meta name="claude:search" content="Status: last update, which sources failed, data freshness, self-test results and local Llama tagging."><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#F2F2F7" media="(max-width:0px) and (min-width:1px)"><meta name="theme-color" content="#000000" media="(min-width:0px)"><link rel="stylesheet" href="apple.css"><script>const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();matchMedia("(min-width:0px)").addEventListener("change",()=>location.reload())</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230A0A0F%22/%3E%3Cpath%20d%3D%22M3%2016C7%2010%2011%208%2016%208s9%202%2013%208c-4%206-8%208-13%208S7%2022%203%2016Z%22%20fill%3D%22none%22%20stroke%3D%22%23F5F7FA%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%225%22%20fill%3D%22%230A84FF%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222%22%20fill%3D%22%230A0A0F%22/%3E%3C/svg%3E"><style>
 h2.sec{font:700 22px var(--font);letter-spacing:-.02em;margin:28px 0 8px}
 section[hidden],#empty[hidden]{display:none}
 .kv{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
@@ -8,7 +8,7 @@ section[hidden],#empty[hidden]{display:none}
 .pr{height:6px;border-radius:3px;background:var(--fill);margin:8px 0 2px;position:relative}.pr i{position:absolute;top:-2px;width:10px;height:10px;border-radius:50%;background:var(--tint);margin-left:-5px}
 .gauge{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--green),var(--yellow),var(--orange),var(--red));position:relative;margin:14px 0 8px}.gauge i{position:absolute;top:-5px;width:6px;height:24px;border-radius:3px;background:var(--label);margin-left:-3px}
 .lv{font:700 34px var(--font);letter-spacing:-.03em}
-.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 12px;border-radius:99px;background:var(--fill);color:var(--label);font:500 14px var(--font);cursor:pointer;border:0}.chip[aria-pressed=true]{background:var(--tint);color:#fff}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 12px;border-radius:99px;background:var(--fill);color:var(--label);font:500 14px var(--font);cursor:pointer;border:0}.chip[aria-pressed=true]{background:var(--tint);color:var(--a-ink,#FFFFFF)}
 #ct td,#ct th,#st td,#st th{white-space:nowrap}#ct td.n,#st td.n{white-space:normal;min-width:180px}
 #ct svg{width:110px;height:26px;display:block}
 .ev a{color:var(--label);text-decoration:none;font-weight:500}.ev a:hover{text-decoration:underline}
@@ -19,6 +19,7 @@ section[hidden],#empty[hidden]{display:none}
 <div id="ban" class="card" hidden style="border-left:4px solid var(--orange)"></div>
 <div class="g"><div class="card"><h2>Last update</h2><div id="st1"></div></div><div class="card"><h2>Self-test</h2><div id="st2"></div></div></div>
 <div class="g" style="margin-top:12px"><div class="card"><h2>Local Llama tagging</h2><div id="st3"></div></div><div class="card"><h2>Markets data</h2><div id="st4"></div></div></div>
+<h2 class="sec">Publishing and feeds</h2><div class="g"><div class="card"><h2>GitHub Pages deploy</h2><div id="st6"><p class="m">Checking…</p></div></div><div class="card"><h2>News feeds</h2><div id="st7"><p class="m">Checking…</p></div></div></div>
 <h2 class="sec">Sources</h2><div class="card" style="padding:6px 16px"><table id="st5"></table></div>
 <p class="m">This page reads the same files the updater writes (coverage_run.json, coverage.json, selftest.json, markets.json, symbols.json, llm_tags.json, llm_news.json). Nothing here is estimated: a missing file is shown as missing.</p>
 <footer class="foot"><svg class="lg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="5.5" fill="var(--tint)"/></svg><span><b>Argos Sentinel</b> · named for Argos Panoptes, the watchman with a hundred eyes. Built from open-source signals.</span></footer>
@@ -41,4 +42,23 @@ Promise.all([J("coverage_run.json"),J("coverage.json"),J("selftest.json"),J("mar
  if(issues.length){$("ban").hidden=false;$("ban").innerHTML="<b>Some data is stale or missing</b><ul style='margin:6px 0 0 18px'>"+issues.map(i=>"<li>"+h(i)+"</li>").join("")+"</ul>"}
 });
 </script>
-</body></html>
+<script>
+(function(){
+const $=i=>document.getElementById(i),h=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const G=u=>fetch(u,{headers:{Accept:"application/vnd.github+json"}}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+const R="Whittford-inc/argos-sentinel";
+Promise.all([G("https://api.github.com/repos/"+R+"/pages/builds/latest").catch(()=>G("https://api.github.com/repos/"+R+"/deployments?environment=github-pages&per_page=1").then(d=>d&&d[0]?{status:"deployed (workflow)",commit:d[0].sha,updated_at:d[0].updated_at}:{err:"no deployment recorded"})).catch(e=>({err:e})),G("https://api.github.com/repos/"+R+"/commits/main").catch(e=>({err:e}))]).then(([b,c])=>{
+ if(b.err||c.err){$("st6").innerHTML='<p class="m">GitHub did not answer (HTTP '+h(b.err||c.err)+'). Unauthenticated calls are rate limited; try again later.</p>';return}
+ const same=b.commit&&c.sha&&b.commit===c.sha;
+ const ok=/^(built|deployed)/.test(b.status);
+ $("st6").innerHTML='<div class="kv"><span>Latest build</span><b>'+h(b.status)+'</b></div><div class="kv"><span>Built commit</span><span class="m">'+h(String(b.commit||"").slice(0,7))+'</span></div><div class="kv"><span>Latest on main</span><span class="m">'+h(String(c.sha||"").slice(0,7))+'</span></div><p class="m">'+(ok&&same?"The live site is on the latest commit.":ok?"A newer commit is on main; the site build is still catching up or the last build is older.":"The last build did not finish cleanly: "+h((b.error&&b.error.message)||b.status))+' Updated '+h(b.updated_at||"")+'.</p>';
+});
+fetch("cyber_rss.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
+ const f=d.feeds||d.health||[];const arr=Array.isArray(f)?f:Object.entries(f).map(([k,v])=>Object.assign({name:k},v));
+ if(!arr.length){$("st7").innerHTML='<p class="m">No per-feed health recorded yet.</p>';return}
+ const bad=arr.filter(x=>x.ok===false||x.status==="fail");
+ $("st7").innerHTML='<div class="kv"><span>Feeds loading</span><b>'+(arr.length-bad.length)+' of '+arr.length+'</b></div>'+(bad.length?'<p class="m">Not loading: '+bad.map(x=>h(x.name)).join(", ")+'</p>':'<p class="m">All feeds answered on the last fetch.</p>');
+}).catch(()=>{$("st7").innerHTML='<p class="m">cyber_rss.json missing.</p>'});
+})();
+</script>
+<script src="health_merge.js"></script><script src="argos_footer.js"></script></body></html>

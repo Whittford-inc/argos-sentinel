@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Argos Sentinel · Converging signals</title><meta name="claude:search" content="Converging signals and intelligence gaps: actors with exploited flaws, choke points, sector and country clusters, geopolitics and cyber. Leads for review, not verdicts."><meta name="color-scheme" content="light dark"><link rel="stylesheet" href="apple.css"><style>
+.cv{max-width:1060px;margin:0 auto;padding:72px 16px 40px}.cv h1{font:700 28px var(--font);letter-spacing:-.02em;margin:0}.cv .m{font-size:13px;opacity:.7;margin:4px 0}
+.cv .lead{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:rgba(255,159,10,.2);color:var(--a-orange,#FF9F2E);margin:6px 0}
+.cv .cvf{height:auto!important;background:none!important;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.cv .cvf label{font-size:13px;display:flex;gap:5px;align-items:center}.cv select,.cv input[type=date],.cv input[type=number]{font:inherit;font-size:13px;padding:5px 8px;border-radius:10px;border:.5px solid rgba(120,120,128,.4);background:var(--card,#fff);color:inherit}
+.cv .tg{all:unset;box-sizing:border-box;cursor:pointer;font:600 13px var(--font);padding:6px 12px;border-radius:99px;background:rgba(120,120,128,.16)}.cv .tg[aria-pressed=true]{background:var(--tint,#0A84FF);color:var(--a-ink,#FFFFFF)}.cv .tg[aria-pressed=true]::before{content:"\2713 "}.cv input[type=date]{width:auto!important}.cv .tg:focus-visible{outline:2px solid var(--tint,#0A84FF)}.cv .tabs button{font:600 14px var(--font);padding:7px 16px;border:0;border-radius:99px;background:rgba(120,120,128,.16);color:inherit;cursor:pointer;margin-right:6px}.cv .tabs button.on{background:var(--tint,#0A84FF);color:var(--a-ink,#FFFFFF)}
+.cv .cvr{background:var(--card,#fff);border-radius:14px;margin:8px 0;padding:10px 14px}.cv .cvr .hd{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}.cv .cvr .hd:focus-visible{outline:2px solid var(--tint,#0A84FF);border-radius:8px}
+.cv .sc{min-width:44px;text-align:center;font:700 18px var(--font);font-variant-numeric:tabular-nums}.cv .ti{flex:1;font-weight:600}.cv .tag{font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:rgba(120,120,128,.2);white-space:nowrap}.cv .tag.i{background:rgba(255,159,10,.2);color:var(--a-orange,#FF9F2E)}.cv .tag.d{background:rgba(48,209,88,.2);color:var(--a-green,#3DD68C)}.cv .tag.s{background:rgba(255,69,58,.2);color:var(--a-red,#FF5A4F)}
+.cv .why{margin:8px 0;font-size:14px}.cv table{border-collapse:collapse;font-size:13px;width:100%}.cv td,.cv th{padding:4px 6px;border-top:.5px solid rgba(120,120,128,.25);text-align:left;vertical-align:top}.cv td.n{text-align:right;font-variant-numeric:tabular-nums}
+.cv .ev a{color:inherit}.cv .g{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:14px}.cv .ti{min-width:200px}@media(max-width:800px){.cv .g{grid-template-columns:1fr}}.cv svg{width:100%;height:240px;background:rgba(120,120,128,.08);border-radius:12px}
+.cv .gap{background:var(--card,#fff);border-radius:14px;padding:12px 14px;margin:10px 0}.cv .gap h3{margin:0 0 4px;font:700 16px var(--font)}.cv .gap p{margin:3px 0;font-size:13px}.cv .gap .l{max-height:150px;overflow:auto;font-size:12px;opacity:.85;columns:2}
+</style></head><body><header><a class="brand" href="index.html" aria-label="Argos Sentinel home"><b><span>Arg<svg class="eyeo" viewBox="0 5 32 22" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="16" r="5.8" fill="var(--tint)"/><circle cx="16" cy="16" r="2.3" fill="var(--bg)"/></svg>s</span><em>Sentinel</em></b></a><div class="anav" id="anav"><a class="t" href="index.html">Home</a><a class="t" href="globe.html">Map</a><a class="t" href="news.html">News</a><a class="t" href="alerts.html">Alerts</a><a class="t" href="status.html">Status</a></div></header><script src="argos_nav.js"></script>
+<main class="cv"><h1>Converging signals</h1>
+<p class="m">Places where separate public reports, feeds and records point at the same thing at the same time. Built by <code>build_convergence.py</code> from data already in this site. Method, weights and limits: <a href="docs/CONVERGENCE.md">docs/CONVERGENCE.md</a>.</p>
+<span class="lead">A lead for review, not a verdict.</span> <span class="m" id="fr"></span>
+<div class="tabs" role="tablist"><button class="on" data-t="sig" role="tab">Signals</button><button data-t="gap" role="tab">Gaps</button></div>
+<div id="sig"><div class="cvf" id="flt"></div><div id="list"></div></div><div id="gap" hidden></div></main>
+<script>
+(function(){
+var TY={actor_cve:"Actor + exploited flaw",choke:"Choke point",cluster:"Sector / country cluster",geo:"Geopolitics + cyber"},D=null,off={},DOC=false,$=function(i){return document.getElementById(i)};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function safe(u){return /^https?:\/\//i.test(u)?u:null}
+function tag(t,c){return el("span","tag "+(c||""),t)}
+function load(){fetch("convergence.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){D=d;init()}).catch(function(){$("list").appendChild(el("p","m","convergence.json is not built yet. Run python3 build_convergence.py."))})}
+function init(){
+ var f=D.freshness_days||{},k=Object.keys(f).filter(function(x){return f[x]!=null});
+ $("fr").textContent="Built "+D.built+". Data age in days: "+k.map(function(x){return x.replace(/_/g," ")+" "+Math.max(0,f[x])}).join(", ")+".";
+ var b=$("flt");
+ function tog(txt,on,fn){var q=el("button","tg",txt);q.type="button";q.setAttribute("aria-pressed",on?"true":"false");q.onclick=function(){var v=q.getAttribute("aria-pressed")!=="true";q.setAttribute("aria-pressed",v?"true":"false");fn(v)};b.appendChild(q);return q}
+ Object.keys(TY).forEach(function(t){tog(TY[t]+" ("+(D.types[t]||0)+")",true,function(v){off[t]=!v;draw()})});
+ var cs={},ss={};D.signals.forEach(function(s){(s.country||[]).forEach(function(c){cs[c]=1});(s.sector||[]).forEach(function(c){ss[c]=1})});
+ function sel(id,lab,o){var s=el("select");s.id=id;s.setAttribute("aria-label",lab);var z=el("option",null,lab+": any");z.value="";s.appendChild(z);Object.keys(o).sort().forEach(function(v){var q=el("option",null,v);q.value=v;s.appendChild(q)});s.onchange=draw;b.appendChild(s)}
+ sel("fc","Country",cs);sel("fs","Sector",ss);
+ var d=document.createElement("input");d.type="date";d.id="fd";d.title="Seen on or after";d.onchange=draw;b.appendChild(d);
+ DOC=false;tog("Documented only",false,function(v){DOC=v;draw()});
+ document.querySelectorAll(".tabs button").forEach(function(x){x.onclick=function(){document.querySelectorAll(".tabs button").forEach(function(y){y.classList.toggle("on",y===x)});$("sig").hidden=x.dataset.t!=="sig";$("gap").hidden=x.dataset.t!=="gap"}});
+ draw();gaps()}
+function draw(){
+ var L=$("list");L.textContent="";var c=$("fc").value,s=$("fs").value,d=$("fd").value,o=DOC,n=0;
+ D.signals.forEach(function(g){
+  if(off[g.type]||(c&&(g.country||[]).indexOf(c)<0)||(s&&(g.sector||[]).indexOf(s)<0)||(d&&g.last<d)||(o&&g.basis!=="documented"))return;
+  n++;var r=el("div","cvr"),h=el("button","hd");h.type="button";h.setAttribute("aria-expanded","false");h.appendChild(el("span","sc",g.score));h.appendChild(el("span","ti",g.title));h.appendChild(tag(TY[g.type]));
+  h.appendChild(tag(g.basis==="documented"?"documented":"inferred, not proof",g.basis==="documented"?"d":"i"));if(g.single_source)h.appendChild(tag("single source","s"));h.appendChild(tag("last "+g.last));r.appendChild(h);
+  h.onclick=function(){var o=h.getAttribute("aria-expanded")!=="true";h.setAttribute("aria-expanded",o?"true":"false");if(o&&!r.dataset.f){r.dataset.f=1;r.bx=el("div");body(r.bx,g);r.appendChild(r.bx)}if(r.bx)r.bx.hidden=!o};L.appendChild(r)});
+ if(!n)L.appendChild(el("p","m","none found with these filters"))}
+function body(r,g){
+ r.appendChild(el("p","why",g.why));var w=el("div","g"),a=el("div"),t=document.createElement("table");
+ t.innerHTML="<tr><th>Score part</th><th class=n>Points</th><th>Why</th></tr>";
+ g.breakdown.forEach(function(x){var tr=document.createElement("tr");[x.k,x.v,x.why].forEach(function(v,i){var td=el("td",i==1?"n":"",v);tr.appendChild(td)});t.appendChild(tr)});a.appendChild(t);
+ var e=el("div","ev");e.appendChild(el("p","m","Evidence ("+g.evidence.length+" items, "+g.sources+" source(s)). First seen "+g.first+", last seen "+g.last+"."));
+ var ul=document.createElement("ul");g.evidence.forEach(function(x){var li=document.createElement("li"),u=safe(x.u);if(u){var A=el("a",null,x.t||x.u);A.href=u;A.target="_blank";A.rel="noopener noreferrer";li.appendChild(A)}li.appendChild(el("span","m"," · "+x.d+" · "+x.k+" · "+x.p));ul.appendChild(li)});e.appendChild(ul);a.appendChild(e);w.appendChild(a);
+ w.appendChild(graph(g));r.appendChild(w);r.appendChild(el("p","m",g.label))}
+function graph(g){var NS="http://www.w3.org/2000/svg",s=document.createElementNS(NS,"svg");s.setAttribute("viewBox","0 0 280 240");s.setAttribute("role","img");s.setAttribute("aria-label","Evidence graph for "+g.title);
+ function add(n,at,tx){var q=document.createElementNS(NS,n);for(var k in at)q.setAttribute(k,at[k]);if(tx!=null)q.textContent=tx;s.appendChild(q);return q}
+ var ev=g.evidence.slice(0,10),cx=140,cy=120,R=88;
+ ev.forEach(function(x,i){var an=i/ev.length*Math.PI*2-Math.PI/2,px=cx+R*Math.cos(an),py=cy+R*Math.sin(an);add("line",{x1:cx,y1:cy,x2:px,y2:py,stroke:"currentColor","stroke-opacity":".3"});
+  var u=safe(x.u),c=add("circle",{cx:px,cy:py,r:7,fill:/KEV|ATT&CK|origin|aggregator/.test(x.k)?"#ff9f0a":"#0A84FF"});var tt=document.createElementNS(NS,"title");tt.textContent=x.d+" "+x.k+": "+x.t;c.appendChild(tt)});
+ add("circle",{cx:cx,cy:cy,r:22,fill:"#30d158"});add("text",{x:cx,y:cy+4,"text-anchor":"middle","font-size":"11","font-weight":"700",fill:"#fff"},g.score);
+ add("text",{x:140,y:236,"text-anchor":"middle","font-size":"9",fill:"currentColor","fill-opacity":".7"},"blue: reports  orange: records and feeds");return s}
+function gaps(){var G=$("gap");G.appendChild(el("p","m","Intelligence gaps, listed plainly. \u201cnone found\u201d means the check ran and found nothing; it is never padded."));
+ Object.keys(D.gaps).forEach(function(k){var v=D.gaps[k],b=el("div","gap");b.appendChild(el("h3",null,(v.n==null?"":v.n+(v.of?" of "+v.of:"")+" \u00b7 ")+k.replace(/_/g," ")));b.appendChild(el("p",null,"Missing: "+v.what));b.appendChild(el("p","m","What would fill it: "+v.fill));
+  if(v.note)b.appendChild(el("p",null,"none found"));if(v.items&&v.items.length)b.appendChild(el("div","l",v.items.slice(0,80).join("; ")));G.appendChild(b)})}
+load()})();
+</script><script src="argos_footer.js"></script></body></html>

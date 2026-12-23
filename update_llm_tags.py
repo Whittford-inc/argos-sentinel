@@ -43,14 +43,74 @@ ISO = sorted(load(os.path.join(HERE, "country_news_full.json"), {}).get("cc", {}
 NAMES = {k: v.get("n", k) for k, v in load(os.path.join(HERE, "country_news_full.json"), {}).get("cc", {}).items()}
 if "--status" in sys.argv:
     print("llm tags: %d cached; model %s" % (len(items), cache.get("model") or "none")); sys.exit(0)
+
+# ---- grounding check: the model sometimes attaches names from OTHER headlines in the same batch (e.g. "Ford", "Germany" on a snow story).
+# A tag is kept only when the headline itself supports it. Runs on new tags and on the whole cache, with or without Ollama.
+import unicodedata
+def fold(t): return unicodedata.normalize("NFKD", t or "").encode("ascii", "ignore").decode().lower()
+CREF = load(os.path.join(HERE, "layers", "country_reference.json"), {}).get("c", {})
+EXTRA = {"US": "u.s.,american,washington,pentagon,white house,trump,congress,doj,fbi,cia", "GB": "uk,britain,british,london,england,scotland", "RU": "moscow,kremlin,putin,russian", "UA": "kyiv,kiev,ukrainian,zelensk", "CN": "beijing,chinese", "IL": "israeli,tel aviv,jerusalem", "IR": "tehran,iranian", "DE": "german,berlin", "FR": "french,paris", "IN": "indian,delhi", "JP": "japanese,tokyo", "KR": "seoul,south korean", "KP": "north korea,pyongyang", "SA": "saudi,riyadh", "TR": "turkiye,turkish,ankara", "PS": "palestin,gaza,west bank,hamas", "AE": "emirates,uae,dubai,abu dhabi", "TW": "taiwanese,taipei", "SY": "syrian,damascus", "LB": "lebanese,beirut,hezbollah", "PK": "pakistani,islamabad", "AF": "afghan,kabul,taliban", "VE": "venezuelan,caracas", "CU": "cuban,havana", "MX": "mexican", "BR": "brazilian", "CA": "canadian,ottawa", "AU": "australian,canberra", "IT": "italian,rome", "ES": "spanish,madrid", "NL": "dutch,netherlands", "CH": "swiss", "SE": "swedish", "PL": "polish,warsaw", "EG": "egyptian,cairo", "YE": "yemeni,houthi", "IQ": "iraqi,baghdad", "SG": "singapore", "VN": "vietnam", "PH": "filipino,philippine,manila", "ID": "indonesian,jakarta", "ZA": "south african", "NG": "nigerian,abuja", "ET": "ethiopian"}
+CT = {}
+def cterms(iso):
+    if iso not in CT:
+        ov = (CREF.get(iso) or {}).get("ov", {}) or {}
+        t = {fold(NAMES.get(iso, "")), fold(ov.get("name")), fold(ov.get("official")), fold(ov.get("capital"))} | set(EXTRA.get(iso, "").split(","))
+        CT[iso] = {x for x in t if len(x) >= 3}
+    return CT[iso]
+def supported(iso, h):
+    return any(re.search(r"(?<![a-z])" + re.escape(t), h) for t in cterms(iso)) or (iso == "US" and re.search(r"\b(us|u\.s\.)\b", h) is not None)
+def ground(v, headline):
+    h = fold(headline); dr = [0, 0]
+    ent = []
+    for e in v.get("ent", []):
+        n = fold(e.get("name"))
+        if n and n in h: ent.append(e)
+        else: dr[0] += 1
+    cc = []
+    for c in v.get("cc", []):
+        if supported(c, h): cc.append(c)
+        else: dr[1] += 1
+    if dr[0] or dr[1]: v["dr"] = [v.get("dr", [0, 0])[0] + dr[0], v.get("dr", [0, 0])[1] + dr[1]]
+    v["ent"], v["cc"] = ent, cc
+    return v
+HEAD = {}
+for r in load(os.path.join(HERE, "news_data.json"), {}).get("rows", []):
+    if str(r[6]).startswith("http"): HEAD[key(r[6])] = r[4]
+for u, t in [(i.get("u"), i.get("t")) for i in (load(os.path.join(HERE, "cyber_rss.json"), {}).get("items") or []) if i.get("u")]: HEAD[key(u)] = t
+for f in files:
+    for x in (load(os.path.join(D, f), None) or {}).get("items", []): HEAD[key(x[2])] = x[1]
+def reground():
+    n = 0
+    for k, v in items.items():
+        if v.get("suspect") or k not in HEAD or v.get("g"): continue
+        before = (len(v.get("ent", [])), len(v.get("cc", []))); ground(v, HEAD[k]); v["g"] = 1
+        n += (before != (len(v["ent"]), len(v["cc"])))
+    return n
+_n = reground(); dump(cache, CP); print("llm tags: grounding check changed %d cached tags" % _n)
+NEWSROWS = [r for r in load(os.path.join(HERE, "news_data.json"), {}).get("rows", []) if r[1] in ("World", "Tech", "Legal", "Cyber", "Trade") and str(r[6]).startswith("http")]
+RSS = [(i.get("u"), i.get("t")) for i in (load(os.path.join(HERE, "cyber_rss.json"), {}).get("items") or []) if str(i.get("u", "")).startswith("http") and i.get("t")][:200]
+def write_news_tags():
+    # ---- per-row tags for the news hub / Markets, keyed by news_data row id, plus a review list of country disagreements
+    byname = {v.lower(): k for k, v in NAMES.items()}; ln = {}; rev = []
+    for r in NEWSROWS:
+        c = items.get(key(r[6]))
+        if not c or c.get("suspect"): continue
+        ln[r[7]] = {"cat": c["cat"], "cc": c["cc"], "ent": c["ent"], "noise": c["noise"], "tone": c.get("tone"), "rel": c.get("rel")}
+        iso = byname.get(str(r[3]).lower())
+        if iso and c["cc"] and iso not in c["cc"]: rev.append({"id": r[7], "h": r[4][:120], "tag": r[3], "llm": c["cc"]})
+    byurl = {}
+    for u, t in RSS + [(r[6], None) for r in NEWSROWS]:
+        c = items.get(key(u))
+        if c and not c.get("suspect") and (c.get("ent") or c.get("cc")): byurl[u] = {"ent": c["ent"], "cc": c["cc"], "noise": c["noise"]}
+    dump({"asof": cache.get("asof"), "model": cache.get("model"), "rows": ln, "byurl": byurl, "review": rev}, os.path.join(HERE, "llm_news.json"))
 # ---- model availability: skip quietly when absent
 try: tags = http("/api/tags", timeout=5).get("models", [])
 except Exception as e:
-    print("llm tags: Ollama not reachable at %s (%s); keyword tags kept" % (URL, type(e).__name__)); sys.exit(0)
+    print("llm tags: Ollama not reachable at %s (%s); keyword tags kept" % (URL, type(e).__name__)); write_news_tags(); sys.exit(0)
 names = [m.get("name", "") for m in tags]
 model = arg("--model") or os.environ.get("ARGOS_LLM_MODEL") or next((n for p in ("llama3.1", "llama3.2", "llama3", "llama") for n in names if n.startswith(p)), "")
 if not model or (model not in names and model + ":latest" not in names):
-    print("llm tags: no Llama model installed (have: %s); keyword tags kept. Run: ollama pull llama3.1:8b" % (", ".join(names) or "none")); sys.exit(0)
+    print("llm tags: no Llama model installed (have: %s); keyword tags kept. Run: ollama pull llama3.1:8b" % (", ".join(names) or "none")); write_news_tags(); sys.exit(0)
 SCHEMA = {"type": "object", "required": ["r"], "properties": {"r": {"type": "array", "items": {"type": "object",
     "required": ["i", "cat", "countries", "entities", "noise", "tone", "rel"], "properties": {
         "i": {"type": "integer"}, "tone": {"type": "string", "enum": TONES}, "rel": {"type": "string", "enum": RELS}, "cat": {"type": "string", "enum": CATS}, "noise": {"type": "boolean"},
@@ -76,15 +136,19 @@ def classify(batch):
             if e["cat"] not in CATS or not isinstance(e["noise"], bool) or e["tone"] not in TONES or e["rel"] not in RELS: continue
             cs = [c for c in e["countries"] if c in ISO][:6]
             en = [{"name": clean(x["name"])[:80], "type": x["type"]} for x in e["entities"][:12] if x.get("type") in ETYPES and clean(x.get("name"))]
-            got[k] = {"cat": e["cat"], "noise": e["noise"], "cc": cs, "ent": en, "tone": e["tone"], "rel": e["rel"]}
+            got[k] = ground({"cat": e["cat"], "noise": e["noise"], "cc": cs, "ent": en, "tone": e["tone"], "rel": e["rel"]}, batch[i][1])
         except Exception: continue
     return got
 # ---- collect unseen urls
 todo = {}
-NEWSROWS = [r for r in load(os.path.join(HERE, "news_data.json"), {}).get("rows", []) if r[1] in ("World", "Tech", "Legal") and str(r[6]).startswith("http")]
+pass
 for r in sorted(NEWSROWS, key=lambda r: r[0], reverse=True):
     k = key(r[6])
     if k not in items and k not in todo: todo[k] = (r[4], None, None)
+RSS = [(i.get("u"), i.get("t")) for i in (load(os.path.join(HERE, "cyber_rss.json"), {}).get("items") or []) if str(i.get("u", "")).startswith("http") and i.get("t")][:200]
+for u, t in RSS:
+    k = key(u)
+    if k not in items and k not in todo: todo[k] = (t, None, None)
 for f in files:
     j = load(os.path.join(D, f), None)
     for x in (j or {}).get("items", []):
@@ -123,13 +187,5 @@ for f in files:
         if (x[4], x[5]) != (cat, rel): x[4], x[5] = cat, rel; chg += 1
     dump(j, p)
 dump(cache, CP)
-# ---- per-row tags for the news hub / Markets, keyed by news_data row id, plus a review list of country disagreements
-byname = {v.lower(): k for k, v in NAMES.items()}; ln = {}; rev = []
-for r in NEWSROWS:
-    c = items.get(key(r[6]))
-    if not c or c.get("suspect"): continue
-    ln[r[7]] = {"cat": c["cat"], "cc": c["cc"], "ent": c["ent"], "noise": c["noise"], "tone": c.get("tone"), "rel": c.get("rel")}
-    iso = byname.get(str(r[3]).lower())
-    if iso and c["cc"] and iso not in c["cc"]: rev.append({"id": r[7], "h": r[4][:120], "tag": r[3], "llm": c["cc"]})
-dump({"asof": cache.get("asof"), "model": model, "rows": ln, "review": rev}, os.path.join(HERE, "llm_news.json"))
+write_news_tags()
 print("llm tags: %d classified this run, %d item tags changed in country files" % (done, chg))

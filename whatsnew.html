@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Argos Sentinel · What's new</title><meta name="claude:search" content="What is new since your last visit: items added to Argos since your last visit, or the last 24 or 72 hours, grouped by importance, category and region."><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme:dark)"><link rel="stylesheet" href="apple.css"><script>const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>location.reload())</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230A0A0F%22/%3E%3Cpath%20d%3D%22M3%2016C7%2010%2011%208%2016%208s9%202%2013%208c-4%206-8%208-13%208S7%2022%203%2016Z%22%20fill%3D%22none%22%20stroke%3D%22%23F5F7FA%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%225%22%20fill%3D%22%230A84FF%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222%22%20fill%3D%22%230A0A0F%22/%3E%3C/svg%3E"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Argos Sentinel · What's new</title><meta name="claude:search" content="What is new since your last visit: items added to Argos since your last visit, or the last 24 or 72 hours, grouped by importance, category and region."><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#F2F2F7" media="(max-width:0px) and (min-width:1px)"><meta name="theme-color" content="#000000" media="(min-width:0px)"><link rel="stylesheet" href="apple.css"><script>const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();matchMedia("(min-width:0px)").addEventListener("change",()=>location.reload())</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230A0A0F%22/%3E%3Cpath%20d%3D%22M3%2016C7%2010%2011%208%2016%208s9%202%2013%208c-4%206-8%208-13%208S7%2022%203%2016Z%22%20fill%3D%22none%22%20stroke%3D%22%23F5F7FA%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%225%22%20fill%3D%22%230A84FF%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222%22%20fill%3D%22%230A0A0F%22/%3E%3C/svg%3E"><style>
 h2.sec{font:700 22px var(--font);letter-spacing:-.02em;margin:28px 0 8px}
 section[hidden],#empty[hidden]{display:none}
 .kv{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
@@ -8,7 +8,7 @@ section[hidden],#empty[hidden]{display:none}
 .pr{height:6px;border-radius:3px;background:var(--fill);margin:8px 0 2px;position:relative}.pr i{position:absolute;top:-2px;width:10px;height:10px;border-radius:50%;background:var(--tint);margin-left:-5px}
 .gauge{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--green),var(--yellow),var(--orange),var(--red));position:relative;margin:14px 0 8px}.gauge i{position:absolute;top:-5px;width:6px;height:24px;border-radius:3px;background:var(--label);margin-left:-3px}
 .lv{font:700 34px var(--font);letter-spacing:-.03em}
-.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 12px;border-radius:99px;background:var(--fill);color:var(--label);font:500 14px var(--font);cursor:pointer;border:0}.chip[aria-pressed=true]{background:var(--tint);color:#fff}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 12px;border-radius:99px;background:var(--fill);color:var(--label);font:500 14px var(--font);cursor:pointer;border:0}.chip[aria-pressed=true]{background:var(--tint);color:var(--a-ink,#FFFFFF)}
 #ct td,#ct th,#st td,#st th{white-space:nowrap}#ct td.n,#st td.n{white-space:normal;min-width:180px}
 #ct svg{width:110px;height:26px;display:block}
 .ev a{color:var(--label);text-decoration:none;font-weight:500}.ev a:hover{text-decoration:underline}
@@ -18,9 +18,29 @@ section[hidden],#empty[hidden]{display:none}
 <main><h1 style="margin:8px 0">What's new</h1><p class="m" id="sub">Loading…</p>
 <div class="f" id="wf"><select id="wb" aria-label="Compare against"></select><select id="wc" aria-label="Category"><option value="">All categories</option></select></div>
 <div class="k" id="wk"></div>
+<h2 class="sec">Stories, exploited vulnerabilities and alerts</h2><div id="wx" class="card"><p class="m">Loading…</p></div>
 <h2 class="sec" id="wh">New items</h2><div id="wl"></div>
 <p class="m" id="wn"></p>
 <footer class="foot"><svg class="lg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="5.5" fill="var(--tint)"/></svg><span><b>Argos Sentinel</b> · named for Argos Panoptes, the watchman with a hundred eyes. Built from open-source signals.</span></footer>
+<script>
+(function(){
+var prev=null;try{prev=localStorage.getItem("argos_last_visit")}catch(e){}
+var since=prev?prev.slice(0,10):new Date(Date.now()-3*864e5).toISOString().slice(0,10);
+var lab=prev?"since your last visit ("+prev.slice(0,10)+")":"in the last 3 days";
+var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var g=function(u){return fetch(u,{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})};
+Promise.all([g("stories.json"),g("kev.json"),g("alerts.json")]).then(function(r){
+ var st=((r[0]||{}).stories||[]).filter(function(x){return String(x.updated||"").slice(0,10)>=since});
+ var kv=((r[1]||{}).vulnerabilities||[]).filter(function(x){return String(x.dateAdded||"")>=since});
+ var al=((r[2]||{}).alerts||[]).filter(function(a){return a.level==="high"});
+ var out="<p class='m'>Showing changes "+E(lab)+".</p>";
+ out+="<h3>Stories ("+st.length+")</h3>"+(st.length?"<ul>"+st.slice(0,12).map(function(x){return "<li><a href='stories.html#"+E(x.id)+"'>"+E(x.title)+"</a> <span class='m'>· "+E(x.severity)+" · updated "+E(String(x.updated).slice(0,10))+"</span></li>"}).join("")+"</ul>":"<p class='m'>None.</p>");
+ out+="<h3>Added to CISA KEV ("+kv.length+")</h3>"+(kv.length?"<ul>"+kv.slice(0,15).map(function(x){return "<li><a href='datalab.html#q="+encodeURIComponent(x.cveID)+"'>"+E(x.cveID)+"</a> "+E(x.vendorProject)+" "+E(x.product)+" <span class='m'>· due "+E(x.dueDate)+(x.knownRansomwareCampaignUse==="Known"?" · ransomware use known":"")+"</span></li>"}).join("")+(kv.length>15?"<li class='m'>and "+(kv.length-15)+" more</li>":"")+"</ul>":"<p class='m'>None.</p>");
+ out+="<h3>High-level alerts now ("+al.length+")</h3>"+(al.length?"<ul>"+al.slice(0,8).map(function(a){return "<li>"+E(a.title)+"</li>"}).join("")+"</ul><p class='m'><a href='alerts.html'>Open alerts</a></p>":"<p class='m'>None.</p>");
+ document.getElementById("wx").innerHTML=out;
+});
+})();
+</script>
 <script>
 const $=i=>document.getElementById(i),h=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const J=u=>fetch(u,{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>null);
@@ -53,4 +73,4 @@ J("history.json").then(H=>{
  LS.set("argos_last_visit",nowT);
 });
 </script>
-</body></html>
+<script src="argos_footer.js"></script></body></html>

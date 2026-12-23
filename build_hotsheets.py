@@ -11,6 +11,8 @@ def jl(f, d=None):
     try: return json.load(open(f, encoding="utf-8"))
     except Exception: return d
 risk = jl("country_risk.json", {}); R = {c["iso"]: c for c in risk.get("countries", [])}
+_m = risk.get("model", {}) or {}
+SHOW_P7 = int(_m.get("graded") or 0) >= 30 and _m.get("brier") is not None  # hide the 7-day probability until the model has a track record
 cn = jl("country_news_full.json", {}); CC = cn.get("cc", {}); catn = {c[0]: c[1] for c in cn.get("cats", [])}
 hist = jl("conflicts_history.json", {}); mx = jl("relations_matrix.json", {}); idx = jl("relations_index.json", {})
 tf = jl("threat_feeds.json", {}).get("feeds", {}); al = jl("alerts.json", {}).get("alerts", []); tr = jl("trade.json", {}); i3 = jl("iso3.json", {})
@@ -42,13 +44,13 @@ for iso in sorted(name):
     nm = name[iso]; go = []; why = []; src = []; sig = collections.OrderedDict()
     c = R.get(iso)
     if c:
-        go.append("Argos risk score %.0f of 100 (cyber %.0f, physical %.0f)%s; model chance of a 10-point rise within 7 days: %d%%." % (c["total"], c["cyber"], c["physical"], (", %+.1f since yesterday" % c["d_total"]) if c.get("d_total") else "", c.get("p7", 0)))
+        go.append("Argos risk score %.0f of 100 (cyber %.0f, physical %.0f)%s%s." % (c["total"], c["cyber"], c["physical"], (", %+.1f since yesterday" % c["d_total"]) if c.get("d_total") else "", ("; model chance of a 10-point rise within 7 days: %d%%" % (c.get("p7") or 0)) if SHOW_P7 else ""))
         top = sorted([s for s in c.get("signals", []) if s.get("norm", 0) >= 50], key=lambda s: -s["norm"] * s["weight"])[:3]
         if top: go.append("Strongest signals: " + "; ".join("%s (%s)" % (s["name"], ("%g" % s["count"])) for s in top) + ".")
         src.append("country-risk.html")
         if c["cyber"] >= 40: why.append(("cyber", "Cyber score is %.0f: exposed organisations and suppliers there face above-average attack activity (rule: cyber score 40 or more)." % c["cyber"]))
         if c["physical"] >= 50: why.append(("physical", "Physical score is %.0f: staff, travel and logistics there face disruption risk (rule: physical score 50 or more)." % c["physical"]))
-        if c.get("p7", 0) >= 30: why.append(("trend", "The model gives a %d%% chance of a sharp rise in the next week, so check this country again before relying on today's picture (rule: 30%% or more)." % c["p7"]))
+        if SHOW_P7 and (c.get("p7") or 0) >= 30: why.append(("trend", "The model gives a %d%% chance of a sharp rise in the next week, so check this country again before relying on today's picture (rule: 30%% or more)." % c["p7"]))
     E = ev.get(nm, [])
     if E:
         d1 = [r for r in E if r[2] > now - 1440]; d7 = [r for r in E if r[2] > now - 10080]

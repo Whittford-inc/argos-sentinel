@@ -30,7 +30,7 @@ if __name__=="__main__":
     except Exception:pass
     res={"asof":dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"),"quakes":old.get("quakes",[]),"gdacs":old.get("gdacs",[]),"errors":[]}
     ok=0
-    for key,url,fn in(("quakes","https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson",quakes),("gdacs","https://www.gdacs.org/gdacsapi/api/events/geteventlist/MAP",gdacs)):
+    for key,url,fn in(("quakes","https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_week.geojson",quakes),("gdacs","https://www.gdacs.org/gdacsapi/api/events/geteventlist/MAP?eventlist=EQ;TC;FL;VO;DR;WF&alertlevel=Green;Orange;Red",gdacs)):
         try:res[key]=fn(get(url));ok+=1;print(key,len(res[key]))
         except Exception as e:res["errors"].append(key+": "+str(e)[:120]);print(key,"skipped:",str(e)[:120])
         time.sleep(1)

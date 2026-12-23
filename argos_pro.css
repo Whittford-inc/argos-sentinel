@@ -1,0 +1,81 @@
+/* Argos Sentinel: professional light skin. Loaded after apple.css. It only changes token values and a few shared
+   components, so a page adopts it by adding one <link>. Remove the link to go back to the dark look.
+   Accent: one violet. Colour on data uses the darker signal values so text passes contrast on white. */
+:root{color-scheme:light;
+--a-ground:#D9DDE3;--a-surface:#FFFFFF;--a-raised:#E9ECF0;--a-sunken:#CBD0D8;
+--a-line:rgba(16,24,40,.12);--a-line-strong:rgba(16,24,40,.26);--a-wash:rgba(16,24,40,.045);--a-wash-strong:rgba(16,24,40,.09);
+--a-ink:#101828;--a-ink-2:#424C5C;--a-ink-3:#4F5A6B;--a-ink-inverse:#FFFFFF;
+--a-iris:#5B2EE5;--a-action:#5B2EE5;--a-action-ink:#FFFFFF;--a-link:#4A24C9;
+--a-red:#C9231B;--a-orange:#B85600;--a-yellow:#946200;--a-green:#0B7A4B;--a-purple:#7B3FD0;--a-blue:#1B58C4;--a-teal:#0B7A83;--a-pink:#B3126B;--a-indigo:#4540D6;--a-mint:#0C8A74;
+--a-r-s:4px;--a-r-m:6px;--a-r-l:8px;--a-r-pill:6px;
+--a-t-display:34px;--a-t-title:20px;--a-t-body:15px;--a-t-lead:17px;
+--map:rgba(16,24,40,.28);--mapbg:#CBD0D8;--bar:#FFFFFF;--shadow:none}
+html{background:#D3D8DE}
+body{color:var(--a-ink);background:linear-gradient(180deg,#E4E7EC 0,#D9DDE3 320px,#D0D5DC 100%) fixed}
+body::after{display:none}
+::selection{background:rgba(91,46,229,.22);color:var(--a-ink)}
+
+/* header: white bar, hairline, plain wordmark */
+header{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:1px solid var(--a-line);box-shadow:none}
+header b,header .brand b{letter-spacing:.1em;font-weight:700;color:var(--a-ink)}
+header b em{color:var(--a-ink-3);letter-spacing:.1em}
+.anav a.t,header nav a{color:var(--a-ink-2)}
+.anav a.t:hover,.anav a.t[aria-current=page]{color:var(--a-ink)}
+
+/* type */
+h1{font:700 var(--a-t-display)/1.12 var(--a-sans);letter-spacing:-.02em;color:var(--a-ink)}
+h2{font:650 var(--a-t-title)/1.25 var(--a-sans);letter-spacing:-.01em}
+.card h2,.now h2,.kp .l,th{font:600 12px/1.3 var(--a-sans);letter-spacing:.07em;text-transform:uppercase;color:var(--a-ink-3)}
+.kp .n{font:600 32px/1.05 var(--a-sans);letter-spacing:-.02em}
+.m,.sx-m{color:var(--a-ink-2)}
+a{color:var(--a-link)}
+kbd{background:#fff;color:var(--a-ink-2);border-color:var(--a-line-strong)}
+code{background:var(--a-wash);padding:1px 5px;border-radius:4px;font-size:.92em}
+.tag{font-family:var(--a-sans);font-weight:600;background:var(--a-wash);color:var(--a-ink-2)}
+
+/* page hero: eyebrow, headline, one-line description */
+.pro-hero{background:#fff;border-bottom:1px solid var(--a-line);margin:0 calc(50% - 50vw);padding:36px calc(50vw - 50%) 28px}
+.pro-hero .pro-in{max-width:1180px;margin:0 auto;padding:0 16px}
+.pro-eyebrow{margin:0 0 10px;font:600 12px/1 var(--a-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--a-iris)}
+.pro-hero h1{margin:0 0 10px!important;font-size:clamp(30px,4vw,44px)}
+.pro-hero p.m{margin:0;max-width:62ch;font-size:16px;line-height:1.55;color:var(--a-ink-2)}
+
+/* surfaces: white, hairline, small radius, no shadow */
+.card,.kp,.now,#info,details,#sb,#chg{background:#fff;border:1px solid var(--a-line);border-radius:8px;box-shadow:none}
+.kp{border-radius:8px}
+tbody tr:hover{background:var(--a-wash)}
+th{background:var(--a-raised)}
+
+/* controls: square-ish buttons, violet when chosen */
+input,select,button,.sx-ex,.sx-chip,.sx-pill{border-radius:6px}
+input,select{background:#fff;border:1px solid var(--a-line-strong);color:var(--a-ink)}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--a-iris);outline-offset:2px}
+button,.sx-ex,.sx-chip,.sx-pill{background:#fff;border:1px solid var(--a-line-strong);color:var(--a-ink)}
+button:hover,.sx-ex:hover,.sx-chip:hover{background:var(--a-raised)}
+button[type=submit],button.primary,.btn-primary{background:var(--a-iris);border-color:var(--a-iris);color:#fff}
+button[type=submit]:hover{background:#4A22C9}
+.sx-chip[aria-pressed=true],.sx-depth button[aria-pressed=true],#sx-tabs [aria-selected=true]{background:var(--a-iris);border-color:var(--a-iris);color:#fff}
+.sx-ex{font-weight:500}
+
+/* Data Lab section tabs: underline tabs, not pills */
+#dltabs{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0 0 20px;padding:0;border-bottom:1px solid var(--a-line);background:none}
+#dltabs button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:12px 2px;min-height:44px;font:600 14px var(--a-sans);color:var(--a-ink-2)}
+#dltabs button:hover{background:none;color:var(--a-ink)}
+#dltabs button.on{background:none;color:var(--a-ink);border-bottom-color:var(--a-iris)}
+
+/* Data Lab diagram sits in a white panel with a hairline */
+.sx-main svg#sx-svg{background:#fff;border:1px solid var(--a-line);border-radius:8px}
+.sx-side{background:#fff}
+.sx-sr2{background:#fff}
+#sx-hov,#sx-keys{box-shadow:0 8px 28px rgba(16,24,40,.16)}
+
+/* footer */
+.pro-foot{margin-top:56px;background:#fff;border-top:1px solid var(--a-line);color:var(--a-ink-2);font-size:14px}
+.pro-foot .pf-in{max-width:1180px;margin:0 auto;padding:40px 16px 20px;display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:32px}
+.pro-foot b{display:block;margin:0 0 10px;font:600 12px/1 var(--a-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--a-ink)}
+.pro-foot a{display:block;margin:0 0 8px;color:var(--a-ink-2);text-decoration:none}
+.pro-foot a:hover{color:var(--a-iris);text-decoration:underline}
+.pro-foot p{margin:0;line-height:1.55;max-width:34ch}
+.pro-foot .pf-base{max-width:1180px;margin:0 auto;padding:16px;border-top:1px solid var(--a-line);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:13px;color:var(--a-ink-3)}
+@media(max-width:760px){.pro-foot .pf-in{grid-template-columns:1fr 1fr}.pro-foot .pf-in>div:first-child{grid-column:1/-1}}
+@media print{.pro-foot{display:none}}

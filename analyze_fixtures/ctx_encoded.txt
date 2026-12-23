@@ -1,0 +1,29 @@
+# Argos analyzer context fixture for category: encoded. Harmless text only; nothing here is a working sample.
+# housekeeping notes for the nightly job
+echo "starting report"
+powershell -nop -enc VwByAGkAdABlAC0ASABvAHMAdAAgACcAaABpACcA
+Write-Host 'collecting file names'
+print('reading the config file')
+// end of the helper section
+powershell -NoP -W Hidden -Command Get-Date
+REM this section only prints a message
+$total = 0
+for i in 1 2 3; do echo $i; done
+powershell -ExecutionPolicy Bypass -File x.ps1
+x = [1, 2, 3]
+' sample comment line
+# housekeeping notes for the nightly job
+[Convert]::FromBase64String('AAAA')
+echo "starting report"
+Write-Host 'collecting file names'
+print('reading the config file')
+New-Object System.IO.Compression.GzipStream($m,[IO.Compression.CompressionMode]::Decompress)
+// end of the helper section
+REM this section only prints a message
+$total = 0
+echo aGVsbG8= | base64 -d | sh
+for i in 1 2 3; do echo $i; done
+x = [1, 2, 3]
+' sample comment line
+echo aGVsbG8gd29ybGQgaGVsbG8gd29ybGQ= | base64 -d
+# housekeeping notes for the nightly job

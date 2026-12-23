@@ -32,3 +32,31 @@ threat_private.json
 *_run.txt
 dbg_out.txt
 secrets_hits.txt
+geonames_cache/
+dossier_cache/
+
+# machine-labeled archive: large, local only until publishing is decided
+labels_all/
+labels_ingest_status.json
+
+honeypot_sensors.json
+
+FABLE_BRIEF.md
+.claude/
+_ioc_cache/
+data/ioc_tags/
+# scratch output from the overnight Data Lab QA runs
+qa_p2*.json
+qa_ui.*.json
+
+# local scratch and rebuildable caches (never publish)
+_to_delete/
+_top30_cache/
+OVERNIGHT_REPORT.md
+*.bundle*
+*.tmp.json
+*.tmp.lock
+llm_test*_done.txt
+
+# Coldtrail needs its own data files, whatever the rules above say.
+!vendor/coldtrail/**

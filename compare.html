@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Argos Sentinel · Compare actors</title><meta name="claude:search" content="Side-by-side comparison of two threat groups: shared and distinct ATT&CK techniques (rarity-weighted), tools, reported origins and linked reporting."><meta name="color-scheme" content="light dark"><link rel="stylesheet" href="apple.css"><style>
+.cv{max-width:1060px;margin:0 auto;padding:72px 16px 40px}.cv h1{font:700 28px var(--font);letter-spacing:-.02em;margin:0}.cv .m{font-size:13px;opacity:.7;margin:4px 0}
+.cv .lead{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:rgba(255,159,10,.2);color:var(--a-orange,#FF9F2E);margin:6px 0}
+.cv .cvf{height:auto!important;background:none!important;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.cv .cvf label{font-size:13px;display:flex;gap:5px;align-items:center}.cv select,.cv input[type=date],.cv input[type=number]{font:inherit;font-size:13px;padding:5px 8px;border-radius:10px;border:.5px solid rgba(120,120,128,.4);background:var(--card,#fff);color:inherit}
+.cv .tg{all:unset;box-sizing:border-box;cursor:pointer;font:600 13px var(--font);padding:6px 12px;border-radius:99px;background:rgba(120,120,128,.16)}.cv .tg[aria-pressed=true]{background:var(--tint,#0A84FF);color:var(--a-ink,#FFFFFF)}.cv .tg[aria-pressed=true]::before{content:"\2713 "}.cv input[type=date]{width:auto!important}.cv .tg:focus-visible{outline:2px solid var(--tint,#0A84FF)}.cv .tabs button{font:600 14px var(--font);padding:7px 16px;border:0;border-radius:99px;background:rgba(120,120,128,.16);color:inherit;cursor:pointer;margin-right:6px}.cv .tabs button.on{background:var(--tint,#0A84FF);color:var(--a-ink,#FFFFFF)}
+.cv .cvr{background:var(--card,#fff);border-radius:14px;margin:8px 0;padding:10px 14px}.cv .cvr .hd{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}.cv .cvr .hd:focus-visible{outline:2px solid var(--tint,#0A84FF);border-radius:8px}
+.cv .sc{min-width:44px;text-align:center;font:700 18px var(--font);font-variant-numeric:tabular-nums}.cv .ti{flex:1;font-weight:600}.cv .tag{font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:rgba(120,120,128,.2);white-space:nowrap}.cv .tag.i{background:rgba(255,159,10,.2);color:var(--a-orange,#FF9F2E)}.cv .tag.d{background:rgba(48,209,88,.2);color:var(--a-green,#3DD68C)}.cv .tag.s{background:rgba(255,69,58,.2);color:var(--a-red,#FF5A4F)}
+.cv .why{margin:8px 0;font-size:14px}.cv table{border-collapse:collapse;font-size:13px;width:100%}.cv td,.cv th{padding:4px 6px;border-top:.5px solid rgba(120,120,128,.25);text-align:left;vertical-align:top}.cv td.n{text-align:right;font-variant-numeric:tabular-nums}
+.cv .ev a{color:inherit}.cv .g{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:14px}.cv .ti{min-width:200px}@media(max-width:800px){.cv .g{grid-template-columns:1fr}}.cv svg{width:100%;height:240px;background:rgba(120,120,128,.08);border-radius:12px}
+.cv .gap{background:var(--card,#fff);border-radius:14px;padding:12px 14px;margin:10px 0}.cv .gap h3{margin:0 0 4px;font:700 16px var(--font)}.cv .gap p{margin:3px 0;font-size:13px}.cv .gap .l{max-height:150px;overflow:auto;font-size:12px;opacity:.85;columns:2}
+.cv .pt{font-size:12px}.cv .pt code{font-size:12px}.cv .dup{background:var(--card,#fff);border-radius:14px;padding:8px 14px;margin:6px 0;font-size:13px}.cv .ctx{font-size:13px;color:var(--a-orange,#FF9F2E);margin:4px 0}.cv input[type=search]{font:inherit;font-size:13px;padding:5px 10px;border-radius:10px;border:.5px solid rgba(120,120,128,.4);background:var(--card,#fff);color:inherit}
+</style></head><body><header><a class="brand" href="index.html" aria-label="Argos Sentinel home"><b><span>Arg<svg class="eyeo" viewBox="0 5 32 22" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="16" r="5.8" fill="var(--tint)"/><circle cx="16" cy="16" r="2.3" fill="var(--bg)"/></svg>s</span><em>Sentinel</em></b></a><div class="anav" id="anav"><a class="t" href="index.html">Home</a><a class="t" href="globe.html">Map</a><a class="t" href="news.html">News</a><a class="t" href="alerts.html">Alerts</a><a class="t" href="status.html">Status</a></div></header><script src="argos_nav.js"></script>
+<main class="cv"><h1>Compare actors</h1>
+<p class="m">Pick two groups. Shared techniques are weighted by how rare they are across all groups; a technique nearly every group uses says little. Data: ATT&amp;CK group pages, reported origin, held reporting.</p>
+<span class="lead">Inferred, not proof. Shared usage does not mean the same operator.</span>
+<div class="cvf"><label>Group A <input id="ia" list="gl" autocomplete="off" aria-label="Group A name or ID"></label><label>Group B <input id="ib" list="gl" autocomplete="off" aria-label="Group B name or ID"></label><datalist id="gl"></datalist></div>
+<div id="out"><p class="m">Choose two groups by name, alias or ID (for example APT28 and APT29).</p></div></main>
+<style>.cv .cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cv .cmp>div,.cv .box{background:var(--card,#fff);border-radius:14px;padding:10px 14px;margin:8px 0}.cv .chip{display:inline-block;font:12px ui-monospace,monospace;padding:1px 7px;margin:2px;border-radius:8px;background:rgba(120,120,128,.18)}.cv .chip.sh{background:rgba(10,132,255,.22)}.cv .chip.hub{opacity:.55}.cv h3{margin:8px 0 4px;font-size:14px}@media(max-width:700px){.cv .cmp{grid-template-columns:1fr}}</style>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},L=null,O=null,R=null,C=null,G=[],byId={},df={},tdf={};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function safe(u){return /^https?:\/\//i.test(u)?u:null}
+function link(u,t){var s=safe(u);if(!s)return el("span",null,t||u);var a=el("a",null,t||u);a.href=s;a.target="_blank";a.rel="noopener noreferrer";return a}
+function J(f){return fetch(f).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return null})}
+Promise.all([J("actor_links.json"),J("actor_origin.json"),J("actor_reporting.json"),J("correlations.json")]).then(function(a){L=a[0];O=a[1];R=a[2];C=a[3];
+ if(!L||!L.groups){$("out").textContent="actor_links.json is missing.";return}
+ G=L.groups;var dl=$("gl");
+ G.forEach(function(g){byId[g.id]=g;(g.t||[]).forEach(function(t){tdf[t]=(tdf[t]||0)+1});var o=el("option");o.value=g.id+" "+g.n;dl.appendChild(o)});
+ $("ia").oninput=$("ib").oninput=draw;
+ var m=/a=(G\d+)/.exec(location.hash),n=/b=(G\d+)/.exec(location.hash);
+ if(m&&byId[m[1]])$("ia").value=m[1]+" "+byId[m[1]].n;if(n&&byId[n[1]])$("ib").value=n[1]+" "+byId[n[1]].n;draw()});
+function find(v){v=(v||"").trim().toLowerCase();if(!v)return null;var id=(/^g\d{4}/i.exec(v)||[])[0];if(id&&byId[id.toUpperCase()])return byId[id.toUpperCase()];
+ for(var i=0;i<G.length;i++)if(G[i].n.toLowerCase()===v)return G[i];
+ var hit=G.filter(function(g){return (g.a||[]).some(function(x){return x.toLowerCase()===v})});return hit.length===1?hit[0]:null}
+function w(t){return Math.log(G.length/(tdf[t]||1))}
+function chip(t,cls){var c=el("a","chip "+cls,t);c.href="https://attack.mitre.org/techniques/"+t.replace(".","/")+"/";c.target="_blank";c.rel="noopener noreferrer";c.title=(L.tech&&L.tech[t]?L.tech[t]+"; ":"")+"used by "+(tdf[t]||0)+" of "+G.length+" groups";return c}
+function origin(g){var o=(O&&O.groups&&O.groups[g.id])||null;if(!o)return "no reported country (none found)";
+ var p=[];if(o.sp&&o.sp.length)p.push("sponsor/state: "+o.sp.join(", "));if(o.cc&&o.cc.length)p.push("based in: "+o.cc.join(", "));return (p.join("; ")||"no reported country (none found)")+" (via "+(o.s||[]).join(", ")+"; reported, not proof)"}
+function nrep(g){var r=R&&R.actors&&R.actors[g.id];return r&&r.articles&&r.articles.length?r.articles:[]}
+function draw(){var A=find($("ia").value),B=find($("ib").value),out=$("out");out.textContent="";
+ if(!A||!B){out.appendChild(el("p","m","Choose two groups by name, alias or ID (for example APT28 and APT29)."));return}
+ if(A.id===B.id){out.appendChild(el("p","m","Pick two different groups."));return}
+ try{history.replaceState(null,"","#a="+A.id+"&b="+B.id)}catch(e){}
+ var ta=A.t||[],tb=B.t||[],sb=new Set(tb),sa=new Set(ta),sh=ta.filter(function(t){return sb.has(t)}),oa=ta.filter(function(t){return!sb.has(t)}),ob=tb.filter(function(t){return!sa.has(t)});
+ var wsh=sh.reduce(function(s,t){return s+w(t)},0),wall=new Set(ta.concat(tb));var wu=0;wall.forEach(function(t){wu+=w(t)});
+ var N=G.length,hubs=function(t){return (tdf[t]||0)/N>0.35};
+ var b=el("div","box");b.appendChild(el("h3",null,A.n+" ("+A.id+") vs "+B.n+" ("+B.id+")"));
+ b.appendChild(el("p",null,sh.length+" shared of "+ta.length+" and "+tb.length+" techniques. Rarity-weighted overlap "+(wu?Math.round(100*wsh/wu):0)+"% (Jaccard on weights; shared hub techniques count little)."));
+ var cl=C&&C.links&&C.links.filter(function(l){return (l.a===A.id&&l.b===B.id)||(l.a===B.id&&l.b===A.id)})[0];
+ b.appendChild(el("p","m",cl?"Correlation build: score "+cl.score+", "+cl.kind+" link, "+cl.why:"Correlation build: no link above its thresholds (none found)."));
+ var ex=el("p","m","Both groups' ATT&CK pages: ");ex.appendChild(link(A.u,A.n));ex.appendChild(document.createTextNode(" · "));ex.appendChild(link(B.u,B.n));b.appendChild(ex);out.appendChild(b);
+ var r=el("div","box");r.appendChild(el("h3",null,"Reported origin, side by side"));[A,B].forEach(function(g){r.appendChild(el("p",null,g.n+": "+origin(g)))});
+ var oA=O&&O.groups&&O.groups[A.id],oB=O&&O.groups&&O.groups[B.id];
+ if(oA&&oB&&(oA.cc||[]).length&&(oB.cc||[]).length&&(oA.cc||[]).join()!==(oB.cc||[]).join())r.appendChild(el("p","m","The two groups are reported in different places; that argues against treating them as one operator."));out.appendChild(r);
+ var g1=el("div","cmp"),mk=function(g,list){var d=el("div");d.appendChild(el("h3",null,"Only "+g.n+" ("+list.length+")"));if(!list.length)d.appendChild(el("span","m","none found"));list.forEach(function(t){d.appendChild(chip(t,hubs(t)?"hub":""))});return d};
+ g1.appendChild(mk(A,oa));g1.appendChild(mk(B,ob));
+ var s=el("div","box");s.appendChild(el("h3",null,"Shared techniques ("+sh.length+"), rarest first; faded = used by over 35% of groups"));if(!sh.length)s.appendChild(el("span","m","none found"));
+ sh.sort(function(x,y){return w(y)-w(x)}).forEach(function(t){s.appendChild(chip(t,"sh "+(hubs(t)?"hub":"")))});out.appendChild(s);out.appendChild(g1);
+ var sa2=new Set(A.s||[]),shs=(B.s||[]).filter(function(x){return sa2.has(x)});
+ var t=el("div","box");t.appendChild(el("h3",null,"Tools and malware"));t.appendChild(el("p",null,"Shared ("+shs.length+"): "+(shs.join(", ")||"none found")));
+ t.appendChild(el("p","m",A.n+" lists "+(A.s||[]).length+"; "+B.n+" lists "+(B.s||[]).length+"."));out.appendChild(t);
+ var rp=el("div","box");rp.appendChild(el("h3",null,"Reporting held in the repo"));[A,B].forEach(function(g){var a=nrep(g);rp.appendChild(el("p",null,g.n+": "+(a.length?a.length+" item(s)":"none found")));a.slice(0,5).forEach(function(x){var p=el("p","m");p.appendChild(link(x.u,x.t));p.appendChild(document.createTextNode(" - "+x.p+", "+x.d));rp.appendChild(p)})});out.appendChild(rp)}
+})();
+</script><script src="argos_footer.js"></script></body></html>

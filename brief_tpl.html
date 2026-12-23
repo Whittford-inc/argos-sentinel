@@ -1,22 +1,118 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Argos Sentinel · Daily brief</title><meta name="claude:search" content="Executive daily brief combining exploited vulnerabilities, active conflict hotspots and world trade flows, with plain-language what-matters-now bullets, one-click copy and print, and search across vulnerabilities, threat groups and countries."><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme:dark)"><link rel="stylesheet" href="apple.css"><script>const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>location.reload())</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230A0A0F%22/%3E%3Cpath%20d%3D%22M3%2016C7%2010%2011%208%2016%208s9%202%2013%208c-4%206-8%208-13%208S7%2022%203%2016Z%22%20fill%3D%22none%22%20stroke%3D%22%23F5F7FA%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%225%22%20fill%3D%22%230A84FF%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222%22%20fill%3D%22%230A0A0F%22/%3E%3C/svg%3E"></head><body>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Argos Sentinel · Daily brief</title><meta name="claude:search" content="Executive daily brief combining exploited vulnerabilities, active conflict hotspots and world trade flows, with plain-language what-matters-now bullets, one-click copy and print, and search across vulnerabilities, threat groups and countries."><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#F2F2F7" media="(max-width:0px) and (min-width:1px)"><meta name="theme-color" content="#000000" media="(min-width:0px)"><link rel="stylesheet" href="apple.css"><script>const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();matchMedia("(min-width:0px)").addEventListener("change",()=>location.reload())</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230A0A0F%22/%3E%3Cpath%20d%3D%22M3%2016C7%2010%2011%208%2016%208s9%202%2013%208c-4%206-8%208-13%208S7%2022%203%2016Z%22%20fill%3D%22none%22%20stroke%3D%22%23F5F7FA%22%20stroke-width%3D%222%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%225%22%20fill%3D%22%230A84FF%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222%22%20fill%3D%22%230A0A0F%22/%3E%3C/svg%3E"><style id="brief-ed">
+/* Daily brief, editorial layout: reads like a printed briefing, not a dashboard of boxes */
+.brief .top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:6px 0 18px;margin:0 0 26px;border-bottom:1px solid var(--a-line,rgba(255,255,255,.12))}
+.brief #dt{font:500 15px/1.4 var(--a-sans,system-ui)!important;color:var(--a-ink-2,#BABAC0)!important;letter-spacing:0!important;text-transform:none!important}
+.brief .act{display:flex;gap:18px}.brief .act button{all:unset;cursor:pointer;font:600 13px var(--a-sans,system-ui);color:var(--a-link,#9FC0EA);border-bottom:1px solid transparent}.brief .act button:hover{border-bottom-color:currentColor}
+.brief .now,.brief .card{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
+.brief h2{font:700 20px/1.25 var(--a-sans,system-ui)!important;letter-spacing:-.005em!important;text-transform:none!important;color:var(--a-ink,#FFFFFF)!important;margin:0 0 6px!important;border:0!important}
+.brief .m{font-family:var(--a-sans,system-ui)!important;letter-spacing:0!important;text-transform:none!important}
+.brief .now>h2{font-size:13px!important;font-weight:700!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:var(--a-iris,#7AA7E0)!important;margin:0 0 4px!important}
+.brief #nw{margin:6px 0 0!important;max-width:72ch;font:400 19px/1.65 var(--a-sans,system-ui);color:#e9edf3}.brief #nw a{color:var(--a-link,#9FC0EA);text-decoration:none;border-bottom:1px solid rgba(159,192,234,.35)}.brief #nw a:hover{border-bottom-color:currentColor}
+.brief .kp .ks{margin-top:10px;max-width:36ch;font:400 14px/1.5 var(--a-sans,system-ui);color:var(--a-ink-2,#BABAC0)}.brief .kp:hover .ks{color:#e9edf3}
+.brief #nw li{font:400 18px/1.55 var(--a-sans,system-ui);color:var(--a-ink,#FFFFFF);padding:14px 0;border-bottom:1px solid var(--a-line,rgba(255,255,255,.09))}
+.brief #nw li:last-child{border-bottom:0}.brief #nw li>b:first-child,.brief #nw li>strong:first-child{color:var(--a-ink,#FFFFFF);font-weight:700}
+.brief .k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:34px 0 40px;border-top:1px solid var(--a-line,rgba(255,255,255,.12));border-bottom:1px solid var(--a-line,rgba(255,255,255,.12))}
+.brief .kp{background:none!important;border:0!important;border-left:1px solid var(--a-line,rgba(255,255,255,.12))!important;border-radius:0!important;padding:18px 20px!important;box-shadow:none!important}.brief .kp:first-child{border-left:0!important;padding-left:0!important}
+.brief .kp .n{font:700 46px/1 var(--a-sans,system-ui)!important;letter-spacing:-.02em;color:var(--a-ink,#FFFFFF)!important}
+.brief .kp .l{font:500 13.5px/1.4 var(--a-sans,system-ui)!important;letter-spacing:0!important;text-transform:none!important;color:var(--a-ink-2,#BABAC0)!important;margin-top:8px}
+.brief .kp:hover .l{color:var(--a-ink,#FFFFFF)!important}
+.brief .kp .n,.brief .kp .l,.brief .kp .ks,.brief .kp .aw-d{background:none!important;border:0!important;padding:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important}
+.brief #alert>h2{font:700 20px/1.25 var(--a-sans,system-ui)!important;letter-spacing:-.005em!important;text-transform:none!important;color:var(--a-ink,#FFFFFF)!important}
+.brief #alert ul{padding-left:18px!important}
+.brief #chg,.brief #alert{margin:0 0 34px!important;padding:16px 0 0!important;border-top:1px solid var(--a-line,rgba(255,255,255,.12))!important}
+.brief #alert li{font-size:16px}
+.brief .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 56px;margin-top:10px}
+.brief .g>.card{padding-top:18px!important;border-top:2px solid var(--a-ink,#FFFFFF)!important}
+.brief .v{padding:12px 0;border-bottom:1px solid var(--a-line,rgba(255,255,255,.08))}.brief .v b{font-weight:600}.brief .v p{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--a-ink-2,#BABAC0)}
+.brief .tag{font:600 12px var(--a-sans,system-ui)!important;letter-spacing:.02em;padding:2px 7px!important;border-radius:4px!important;background:none!important;border:1px solid rgba(255,255,255,.22)!important;color:var(--a-ink-2,#BABAC0)!important;margin-left:8px}
+.brief .tag.rw{border-color:rgba(255,107,94,.6)!important;color:#ff9a90!important}
+.brief .row{font-size:14.5px}
+.brief #wlc{margin:48px 0 0!important;padding-top:18px!important;border-top:2px solid var(--a-ink,#FFFFFF)!important}
+.brief #wlc .f{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.brief #wlc input{flex:1;min-width:200px;font:14px var(--a-sans,system-ui);padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.03);color:var(--a-ink,#FFFFFF)}
+.brief #wlc button{font:600 13px var(--a-sans,system-ui);padding:10px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:var(--a-action,#FFFFFF);color:var(--a-action-ink,#050506);cursor:pointer}.brief #wlc button#wx{background:none;color:inherit}
+.brief>p.m:last-of-type{margin-top:48px!important;padding-top:14px;border-top:1px solid var(--a-line,rgba(255,255,255,.1));font-size:12.5px!important;line-height:1.6;color:var(--a-ink-3,#8F8F97)!important;max-width:760px}
+.brief #em{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin:0 0 34px;padding:0 0 26px;border-bottom:1px solid rgba(255,255,255,.12)}
+.brief #em[hidden]{display:none}.brief #em h3{font:700 16px/1.3 var(--a-sans,system-ui);color:var(--a-ink,#FFFFFF);margin:0 0 6px}.brief #em p{font-size:13.5px;line-height:1.55;margin:0 0 12px}
+.brief #em form,.brief #em .emr{display:flex;gap:8px;flex-wrap:wrap}.brief #em input{flex:1;min-width:200px;font:14px var(--a-sans,system-ui);padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.03);color:var(--a-ink,#FFFFFF)}
+.brief #em button{font:600 13px var(--a-sans,system-ui);padding:10px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:var(--a-action,#FFFFFF);color:var(--a-action-ink,#050506);cursor:pointer}.brief #em #efc{background:none;color:inherit}
+@media(max-width:820px){.brief #em{grid-template-columns:1fr;gap:24px}}
+@media print{.brief #em{display:none}}
+
+/* wide screens: the round-up and its four numbers side by side, so the paragraph keeps a readable line length */
+@media(min-width:1200px){.brief .lead{display:grid;grid-template-columns:minmax(0,72ch) minmax(0,1fr);gap:64px;align-items:start;margin-bottom:40px}
+.brief .lead .k{grid-template-columns:repeat(2,minmax(0,1fr));margin:6px 0 0!important}
+.brief .lead .kp{border-left:0!important;padding:20px 24px 22px!important}.brief .lead .kp:nth-child(odd){padding-left:0!important}
+.brief .lead .kp:nth-child(even){border-left:1px solid rgba(255,255,255,.12)!important}.brief .lead .kp:nth-child(n+3){border-top:1px solid rgba(255,255,255,.12)!important}}
+
+/* ---- defender and executive layout ---- */
+.brief .bl{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px;margin:0 0 28px;padding:0 0 22px;border-bottom:1px solid rgba(255,255,255,.12)}
+.brief .bl[hidden]{display:none}
+.brief .lv{font:800 13px/1 var(--a-sans,system-ui);letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-radius:6px;border:1.5px solid currentColor;white-space:nowrap}
+.brief .lv-high{color:#FF8A80}.brief .lv-elevated{color:#FFD27A}.brief .lv-guarded{color:var(--a-link,#9FC0EA)}
+.brief .bl .why{font:500 16px/1.5 var(--a-sans,system-ui);color:#e9edf3;max-width:110ch}.brief .bl .how{font-size:13px;margin-left:6px;color:var(--a-ink-2,#BABAC0)}
+.brief .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 64px;margin:0 0 8px}
+.brief .sx{margin:0 0 44px;padding-top:18px;border-top:2px solid #fff;min-width:0}
+.brief .sx h2{margin:0 0 4px!important}
+.brief .sx h3{font:700 13px/1.3 var(--a-sans,system-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--a-ink-2,#BABAC0);margin:22px 0 8px}
+.brief .sub{font:400 14px/1.5 var(--a-sans,system-ui);color:var(--a-ink-2,#BABAC0);margin:0 0 14px;max-width:80ch}
+.brief .ask{margin:0;padding-left:22px}.brief .ask li{font:500 16.5px/1.5 var(--a-sans,system-ui);padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}.brief .ask li::marker{color:var(--a-iris,#7AA7E0);font-weight:700}
+.brief .ask a{color:#f2f4f8;text-decoration:none}.brief .ask a:hover{color:var(--a-link,#9FC0EA)}
+.brief .sec,.brief .tl{list-style:none;margin:0;padding:0}.brief .sec li,.brief .tl li{padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:14.5px;line-height:1.45}
+.brief .tw{overflow-x:auto}
+.brief table.pt,.brief table.at{width:100%;border-collapse:collapse;font-size:14.5px}
+.brief .pt th,.brief .at th{text-align:left;font:700 12px var(--a-sans,system-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--a-ink-3,#8F8F97);padding:0 12px 8px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.brief .pt td,.brief .at td{padding:12px 12px 12px 0;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top;line-height:1.45}
+.brief .pt td .m{font-size:12.5px;margin-top:3px}.brief .pt a,.brief .at a{text-decoration:none}
+.brief .nowrap{white-space:nowrap}
+.brief .tag.hot{border-color:rgba(255,138,128,.7)!important;color:#FF9A90!important}
+.brief .bst{padding:16px 0;border-bottom:1px solid rgba(255,255,255,.08);max-width:110ch}
+.brief .bst h3{font:600 17px/1.4 var(--a-sans,system-ui)!important;letter-spacing:0!important;text-transform:none!important;color:#fff!important;margin:6px 0!important}
+.brief .bst h3 a{color:#fff;text-decoration:none}.brief .bst h3 a:hover{color:var(--a-link,#9FC0EA)}
+.brief .bst p{margin:4px 0;font-size:14.5px;line-height:1.55;color:#d6dbe3;max-width:95ch}.brief .bst .bdo b{color:#fff}
+.brief .bst .bsm{margin:0}.brief .bst .bsm .tag{margin-left:0}
+.brief .chips{display:flex;flex-wrap:wrap;gap:8px}.brief .chip{display:inline-flex;gap:6px;align-items:baseline;padding:5px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);font-size:13.5px;color:#f2f4f8;text-decoration:none}
+.brief .rw3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.brief .rw3 h3{margin-top:4px}
+.brief .src{max-width:110ch;font-size:12.5px!important;line-height:1.6;color:var(--a-ink-3,#8F8F97)!important;margin:10px 0!important}
+.brief .bar{height:3px;border-radius:2px;margin:2px 0 6px;opacity:.85}
+@media(min-width:1200px){.brief #sts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}.brief .bst{max-width:none}}
+.brief .tl li,.brief .sec li{border-left:0!important;padding-left:0!important;list-style:none}
+@media(max-width:1000px){.brief .two{grid-template-columns:1fr}.brief .rw3{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.brief .rw3{grid-template-columns:1fr}.brief .pt td:nth-child(2){min-width:140px}}
+@media print{.brief .sx{break-inside:avoid}.brief .lv{color:#000!important}}
+@media(max-width:820px){.brief .k{grid-template-columns:repeat(2,minmax(0,1fr))}.brief .kp:nth-child(3){border-left:0!important;padding-left:0!important}.brief .g{grid-template-columns:1fr}.brief #nw li{font-size:16.5px}}
+@media print{.brief .act,.brief #wlc{display:none}.brief #nw li,.brief .kp .n,.brief h2{color:var(--a-action-ink,#050506)!important}}
+</style><link rel="alternate" type="application/rss+xml" title="Argos Sentinel daily brief" href="brief.xml"></head><body>
 <header><a class="brand" href="index.html" aria-label="Argos Sentinel home"><b><span>Arg<svg class="eyeo" viewBox="0 5 32 22" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="16" r="5.8" fill="var(--tint)"/><circle cx="16" cy="16" r="2.3" fill="var(--bg)"/></svg>s</span><em>Sentinel</em></b></a><div class="anav" id="anav"><a class="t" href="index.html">Home</a><a class="t" href="globe.html">Map</a><a class="t" href="news.html">News</a><a class="t" href="alerts.html">Alerts</a><a class="t" href="status.html">Status</a></div></header><script src="argos_nav.js"></script>
-<main>
-<div class="top"><div><h1>Daily brief</h1><div class="m" id="dt"></div></div><div class="act"><button id="bs">Search everything <span class="m">Ctrl K</span></button><button id="bc">Copy briefing</button><button id="bp">Print / PDF</button></div></div>
-<div class="now"><h2>What matters now</h2><ul id="nw" style="margin:0;padding-left:18px"></ul></div>
-<div class="k" id="kp"></div>
-<div id="chg" class="card" style="margin:12px 0" hidden></div>
-<div id="alert" class="now" hidden></div>
+<main class="brief">
+<div class="top"><div><h1>Daily brief</h1><div class="m" id="dt"></div></div><div class="act"><button id="bs" hidden>Search</button><button id="be" aria-expanded="false" aria-controls="em">Email it to me</button><button id="bc">Copy briefing</button><button id="bp">Print / PDF</button></div></div>
+<div id="em" hidden><div class="emc"><h3>Send today's brief to yourself</h3><p class="m">This opens your own email app with the brief filled in. Argos never sees or stores your address; it is remembered in this browser only.</p><form id="emf"><input id="ea" type="email" required placeholder="you@example.com" aria-label="Your email address" autocomplete="email"><button type="submit">Open in my email app</button></form></div>
+<div class="emc"><h3>Get it every morning</h3><p class="m">Paste this feed address and your email into a free RSS-to-email service such as <a href="https://blogtrottr.com/" target="_blank" rel="noopener">Blogtrottr</a> (no account needed) or <a href="https://feedrabbit.com/" target="_blank" rel="noopener">Feedrabbit</a>. Choose a daily schedule and you get one email when each day's brief is published. Unsubscribe from the link in any email.</p><div class="emr"><input id="ef" readonly value="https://whittford-inc.github.io/argos-sentinel/brief.xml" aria-label="Feed address"><button id="efc" type="button">Copy address</button></div></div></div>
+<div class="bl" id="bl" role="status"></div>
+<div class="lead"><div class="now"><h2>Daily round-up</h2><p id="nw"></p></div>
+<div class="k" id="kp"></div></div>
+<div class="two">
+<section class="sx" id="s-lead"><h2>For leadership</h2><p class="sub">Questions to put to your team today, built from the data on this page.</p><ol class="ask" id="ask"></ol>
+<h3>Latest cyber-incident filings with the SEC</h3><p class="sub">Form 8-K disclosures by US-listed companies; check for suppliers, customers and peers.</p><ul class="sec" id="sec"></ul></section>
+<section class="sx" id="s-patch"><h2>Patch first</h2><p class="sub">Exploited in the last 30 days and not yet past due, ranked by ransomware use, exploit likelihood (EPSS), deadline and recency.</p><div class="tw"><table class="pt" id="pt"><thead><tr><th>Product and flaw</th><th>Why now</th><th>Fix by</th></tr></thead><tbody></tbody></table></div><p class="sub" id="od"></p></section>
+</div>
+<section class="sx" id="s-acts"><h2>Actions from today’s reporting</h2><p class="sub">The top priority action from each of today’s stories, with the owner it suits and the time it should take.</p><div class="tw"><table class="at" id="at"><thead><tr><th></th><th>Action</th><th>Owner</th><th>When</th><th>From</th></tr></thead><tbody></tbody></table></div></section>
+<section class="sx" id="s-stories"><h2>Today’s cyber stories</h2><p class="sub" id="sts-sub"></p><div id="sts"></div></section>
+<div class="two">
+<section class="sx" id="s-hunt"><h2>Hunt and detect</h2><p class="sub">Techniques, ready-made detections and malware families from today’s reporting and the last day of open feeds.</p><h3>ATT&amp;CK techniques in today’s stories</h3><ul class="tl" id="tech"></ul><h3>Detections you can use</h3><ul class="tl" id="det"></ul><h3>Malware families, last 24 hours</h3><div class="chips" id="fam"></div><p class="sub" id="ioc"></p></section>
+<section class="sx" id="s-rw"><h2>Ransomware this week</h2><p class="sub" id="rw-sub"></p><div class="rw3"><div><h3>Groups</h3><div id="rwg"></div></div><div><h3>Sectors</h3><div id="rws"></div></div><div><h3>Countries</h3><div id="rwc"></div></div></div><p><a href="ransomware.html">Open the ransomware view</a></p></section>
+</div>
+<div class="two">
+<section class="sx" id="s-adv"><h2>Also published</h2><p class="sub" id="adv"></p><ul class="tl" id="ghsa"></ul><h3>Most-targeted vendors, last 90 days</h3><div id="vd"></div><p><a href="vulns.html">All exploited vulnerabilities</a></p></section>
+<section class="sx" id="s-geo"><h2>Where the fighting is</h2><p class="sub" id="cs"></p><div id="rg"></div><p><a href="conflicts.html">Open the conflict map</a></p></section>
+</div>
+<div id="chg" class="sx" hidden></div>
+<div id="alert" class="sx" hidden></div>
 <div class="card" id="wlc" style="margin:16px 0"><h2>Your watchlist</h2><p class="m">Tell Argos what you care about. It is saved in this browser only, and it filters the data below into what affects you.</p>
 <div class="f"><input id="wv" placeholder="Vendors or products: Microsoft, Cisco, Fortinet" aria-label="Vendors or products"><input id="wc" placeholder="Countries or places: Ukraine, Taiwan, Red Sea" aria-label="Countries or places"><input id="wg" placeholder="Threat groups: APT29, Lazarus" aria-label="Threat groups"><button id="ws">Save watchlist</button><button id="wx">Clear</button></div>
-<div class="m" id="wq"></div><div id="wr" style="margin-top:8px"></div></div>
+<div class="m" id="wq"></div><div id="wr" data-noskel style="margin-top:8px"></div></div>
 
-<div class="g">
-<div class="card"><h2>Cyber watch list</h2><div class="m" style="margin-bottom:6px">Newly exploited in the last 30 days, ransomware-linked first, then by exploit likelihood (EPSS)</div><div id="wl"></div></div>
-<div class="card"><h2>Conflict hotspots by country</h2><div class="m" id="cs" style="margin-bottom:6px"></div><div id="rg"></div><h2 style="margin-top:14px">Most reported places</h2><div id="pl"></div><p><a href="conflicts.html">Open the conflict map</a></p></div>
-<div class="card"><h2>Most-targeted vendors</h2><div class="m" style="margin-bottom:6px">Vendors with the most newly exploited flaws, last 90 days</div><div id="vd"></div><p><a href="vulns.html">All vulnerabilities</a> · <a href="actors.html">Threat groups</a></p></div>
-<div class="card"><h2>Biggest trade flows</h2><div class="m" style="margin-bottom:6px">Goods exports, 2022, US$ billions</div><div id="fl"></div><p><a href="globe.html">See it on the map (Economy layer)</a></p></div>
-</div>
-<p class="m" style="margin-top:16px">Sources: CISA Known Exploited Vulnerabilities, FIRST EPSS (score when the flaw was added; for the newest entries, the latest score), MITRE ATT&amp;CK, War-Tracker free API (auto-classified, unverified snapshot), World Bank WITS. Open data only. Counts come straight from these sources; the sentences above are generated from them, not written by hand.</p>
+<p class="m src" id="s-src"><b>How the threat level is set.</b> A fixed rule, the same every day: 2 points when additions to CISA’s exploited list are at least twice the usual weekly pace (1 point above 1.2 times), 1 point for newly exploited flaws tied to ransomware, 1 point when ransomware leak-site claims rise more than 25% on the week before, 1 point for a high-severity critical-infrastructure story. 0 to 1 is Guarded, 2 to 3 Elevated, 4 or more High. The reasons shown are the points scored today.</p>
+<p class="m src">Sources: CISA Known Exploited Vulnerabilities, FIRST EPSS, Argos threat stories, ransomware.live leak-site claims (claims, not confirmed breaches), SEC EDGAR, GitHub security advisories, CISA ICS advisories, abuse.ch ThreatFox, MITRE ATT&amp;CK, War-Tracker (auto-classified, unverified). Open data only. Every number and sentence on this page is generated from these sources, not written by hand.<span id="gaps"></span></p>
 <footer class="foot"><svg class="lg" viewBox="0 0 32 32" width="16" height="16" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="16" r="5.5" fill="var(--tint)"/></svg><span><b>Argos Sentinel</b> · named for Argos Panoptes, the watchman with a hundred eyes. Built from open-source signals.</span></footer></main>
 <div id="sr" role="dialog" aria-label="Search"><div id="sb"><input id="si" placeholder="Search CVEs, vendors, threat groups, countries…" aria-label="Search"><div id="so" class="m" style="max-height:50vh;overflow:auto;margin-top:6px"></div></div></div>
 <script>
@@ -26,7 +122,7 @@ const enc=encodeURIComponent,IS=D.iso||{};
 const cl=n=>{n=String(n);const i=IS[n]||IS[n.split(",").pop().trim()];return i?`hotsheet.html?c=${i}`:`conflicts.html`};
 const A=(u,x,x2)=>`<a href="${u}"${/^http/.test(u)?' target="_blank" rel="noopener"':''}>${x}</a>`;
 const dstr=new Date(D.date+"T12:00:00").toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
-$("dt").textContent=dstr+" · cyber data through "+D.maxd;
+$("dt").textContent=dstr+" · cyber data through "+new Date(D.maxd+"T12:00:00").toLocaleDateString(undefined,{month:"long",day:"numeric"});
 const nz=Math.round((D.n7/D.avg-1)*100),tempo=D.n7>D.avg*1.2?"above":D.n7<D.avg*.8?"below":"in line with";
 const tp=D.rg[0],pct=Math.round(tp[1]/D.n*100),topT=D.ty[0][0],f0=D.fl[0];
 const B=[
@@ -34,22 +130,70 @@ const B=[
 `<b><a href="ransomware.html">Ransomware</a>:</b> ${D.rans} of the ${D.n30} flaws added in the last 30 days ${D.rans==1?"is":"are"} <a href="vulns.html?q=ransomware">confirmed in ransomware campaigns</a>.`,
 `<b><a href="conflicts.html">Conflict</a>:</b> ${D.n} geolocated events in the latest snapshot; ${pct}% are in <a href="${cl(tp[0])}">${h(tp[0])}</a>. The most common type is ${topT.toLowerCase()}s.`,
 `<b><a href="globe.html">Trade</a>:</b> the largest goods flow in the dataset is ${h(f0[0])} to ${h(f0[1])}, about US$${Math.round(f0[2])} billion in 2022.`];
-$("nw").innerHTML=B.map(x=>`<li>${x}</li>`).join("");
-$("kp").innerHTML=[[D.n7,"exploited flaws added, 7 days",D.n7>D.avg*1.2?"up":""],[D.rans,"ransomware-linked, last 30 days",D.rans?"up":"ok"],[D.due3,"fix deadlines within 3 days",D.due3?"up":"ok"],[D.n,"conflict events in snapshot",""]].map(([n,l,c],i)=>`<a class="kp" style="text-decoration:none;color:inherit;display:block" href="${["vulns.html","vulns.html?q=ransomware","vulns.html","conflicts.html"][i]}"><div class="n ${c}">${n}</div><div class="l">${l}</div></a>`).join("");
-$("wl").innerHTML=D.watch.map(v=>`<div class="v"><b><a href="vulns.html?q=${enc(v[0])}">${h(v[1])} ${h(v[2])}</a></b>${v[5]?'<span class="tag rw">ransomware</span>':""}${v[6]!=null?`<span class="tag">EPSS ${v[6]}%</span>`:""}<span class="m"> <a href="https://nvd.nist.gov/vuln/detail/${v[0]}" target="_blank" rel="noopener">${v[0]}</a> · added ${v[3]} · due ${v[4]}</span><p>${h(v[7])}</p></div>`).join("");
+$("nw").innerHTML=(D.para||[]).map(([t,u])=>u?`<a href="${h(u)}">${h(t)}</a>`:h(t)).join("")||B.map(x=>x).join(" ");
+const X=D.ex||{};
+const KS=[tempo==="above"?`${(D.n7/D.avg).toFixed(1)} times the 90-day weekly average of ${D.avg}.`:`${tempo==="below"?"Below":"In line with"} the 90-day weekly average of ${D.avg}.`,
+ `${D.rans==1?"One":D.rans} of the ${D.n30} flaws added in the last 30 days ${D.rans==1?"is":"are"} confirmed in ransomware campaigns.`,
+ `Patch deadlines for federal agencies under CISA\u2019s BOD 22-01.`,
+ (()=>{const R=X.rw||{},g=R.groups||[],s=R.sectors||[],ch=R.prev?Math.round((R.n/R.prev-1)*100):null;
+  return (ch!==null?(ch>=0?`Up ${ch}%`:`Down ${-ch}%`)+" on the week before. ":"")+(g.length>1?`${h(g[0][0])} and ${h(g[1][0])} posted the most`:"")+"."})()];
+$("kp").innerHTML=[[D.n7,"exploited flaws added, 7 days",D.n7>D.avg*1.2?"up":""],[D.rans,"ransomware-linked, last 30 days",D.rans?"up":"ok"],[D.due3,"fix deadlines within 3 days",D.due3?"up":"ok"],[(X.rw||{}).n||0,"ransomware leak-site claims, 7 days",""]].map(([n,l,c],i)=>`<a class="kp" style="text-decoration:none;color:inherit;display:block" href="${["vulns.html","vulns.html?q=ransomware","vulns.html","ransomware.html"][i]}"><div class="n ${c}">${n}</div><div class="l">${l}</div><div class="ks">${KS[i]}</div></a>`).join("");
 const bars=(a,col,fmt,lk)=>{const m=a[0][1];return a.map(([k,v])=>`<div class="row"><span>${lk?`<a href="${lk(k)}">${h(k)}</a>`:h(k)}</span><span class="m">${fmt?fmt(v):v}</span></div><div class="bar" style="width:${v/m*100}%;background:${col}"></div>`).join("")};
 const s=new Date(D.span[0]*6e4),e=new Date(D.span[1]*6e4);
 $("cs").textContent=`${D.n} events, ${s.toISOString().slice(5,16).replace("T"," ")} to ${e.toISOString().slice(5,16).replace("T"," ")} UTC`;
-$("rg").innerHTML=bars(D.rg,"var(--red)",0,cl);$("pl").innerHTML=bars(D.places,"var(--teal)",0,k=>cl(k));
-$("vd").innerHTML=bars(D.vend,"var(--green)",0,k=>"vulns.html?q="+enc(k));$("fl").innerHTML=bars(D.fl.map(f=>[f[0]+" → "+f[1],f[2]]),"var(--teal)",v=>"$"+Math.round(v)+"B",k=>"globe.html");
+$("rg").innerHTML=bars(D.rg.slice(0,8),"var(--a-red,#FF5A4F)",0,cl);
+$("vd").innerHTML=bars(D.vend,"var(--a-iris,#7AA7E0)",0,k=>"vulns.html?q="+enc(k));
+// ---- defender and executive sections
+const fd=s=>new Date(s+"T12:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric"});
+const LV=X.level||["",0,[]];
+if(LV[0]){$("bl").innerHTML=`<span class="lv lv-${h(LV[0].toLowerCase())}">Threat level: ${h(LV[0])}</span><span class="why">${LV[2].length?`${LV[2].length} warning sign${LV[2].length>1?"s":""}: `+h(LV[2].length>1?LV[2].slice(0,-1).join(", ")+" and "+LV[2][LV[2].length-1]:LV[2][0])+".":"No warning signs in today\u2019s data."} <a href="#s-src" class="how">How this is set</a></span>`}else $("bl").hidden=true;
+$("ask").innerHTML=(X.ask||[]).map(q=>`<li><a href="${h(q[1])}">${h(q[0])}</a></li>`).join("")||'<li>No questions today.</li>';
+$("sec").innerHTML=(X.sec||[]).map(x=>`<li><a href="${h(x[1])}" target="_blank" rel="noopener">${h(x[0])}</a></li>`).join("")||'<li class="m">None in the feed.</li>';
+$("pt").querySelector("tbody").innerHTML=(X.patch||[]).map(p=>`<tr><td><a href="vulns.html?q=${enc(p[0])}"><b>${h(p[1])}</b></a><div class="m">${h(p[0])} \u00b7 ${h(p[4])}</div></td><td>${p[3].map(w=>`<span class="tag${/ransomware/.test(w)?" rw":/due today|due in [1-3] day/.test(w)?" hot":""}">${h(w)}</span>`).join(" ")}</td><td class="nowrap">${fd(p[2])}</td></tr>`).join("");
+$("od").textContent=X.overdue?`${X.overdue} flaws added in the last 90 days passed their federal deadline in the last 30 days. If any are in your estate, they are overdue.`:"";
+$("at").querySelector("tbody").innerHTML=(X.acts||[]).map(a=>`<tr><td><span class="tag${a[0]==="P1"?" hot":""}">${h(a[0])}</span></td><td>${h(a[1])}</td><td>${h(a[2])}</td><td class="nowrap">${h(a[3])}</td><td><a href="stories.html#${enc(a[4])}">${h(a[5])}</a></td></tr>`).join("")||'<tr><td colspan="5" class="m">No actions in today\u2019s stories.</td></tr>';
+$("sts-sub").textContent=X.nstories?`The six most pressing of ${X.nstories} updated in the last two days, high severity first. Each one\u2019s top action is in the table above.`:"";
+$("sts").innerHTML=(X.stories||[]).map(x=>`<article class="bst"><div class="bsm"><span class="tag${x[2]==="High"?" hot":""}">${h(x[2]||"")}</span> <span class="m">${h(x[3]||"")}</span></div><h3><a href="stories.html#${enc(x[0])}">${h(x[1])}</a></h3><p>${h(x[4])}</p>${x[7]?`<p class="m">${x[7]} detection${x[7]>1?"s":""} in the story</p>`:""}</article>`).join("");
+$("tech").innerHTML=(X.tech||[]).map(r=>`<li><a href="https://attack.mitre.org/techniques/${h(r[0].replace(".","/"))}/" target="_blank" rel="noopener">${h(r[0])}</a> ${h(r[1])} <span class="m">\u00b7 ${r[3]} stor${r[3]>1?"ies":"y"}</span></li>`).join("")||'<li class="m">None named today.</li>';
+$("det").innerHTML=(X.det||[]).map(r=>`<li><span class="tag">${h(r[2]||"rule")}</span> <a href="stories.html#${enc(r[0])}">${h(r[1])}</a></li>`).join("")+(X.ndet>6?`<li class="m">and ${X.ndet-6} more in today\u2019s stories</li>`:"");
+$("fam").innerHTML=(X.fam||[]).map(f=>`<a class="chip" href="investigate.html?q=${enc(f[0])}">${h(f[0])} <span class="m">${f[1]}</span></a>`).join("");
+$("ioc").innerHTML=X.nioc?`${X.nioc} indicators are listed in today\u2019s stories. Look them up in <a href="investigate.html">Investigate</a> or export them from <a href="actors.html#export">Threat actors</a>.`:"";
+const R=X.rw||{};$("rw-sub").textContent=R.n?"Victims named on ransomware leak sites in the last 7 days. These are the groups\u2019 claims, not confirmed breaches.":"";
+$("rwg").innerHTML=(R.groups||[]).length?bars(R.groups,"var(--a-red,#FF5A4F)",0,k=>"actors.html?q="+enc(k)):"";$("rws").innerHTML=(R.sectors||[]).length?bars(R.sectors,"var(--a-iris,#7AA7E0)"):"";$("rwc").innerHTML=(R.countries||[]).length?bars(R.countries,"var(--a-iris,#7AA7E0)",0,k=>"hotsheet.html?c="+enc(k)):"";
+const G=X.ghsa||[0,[]];$("adv").textContent=[G[0]?`${G[0]} critical GitHub security advisories in the latest batch`:"",X.ics?`${X.ics} CISA ICS advisories in the last 7 days`:""].filter(Boolean).join("; ")+".";
+$("ghsa").innerHTML=(G[1]||[]).map(x=>`<li><a href="${h(x[1])}" target="_blank" rel="noopener">${h(x[0])}</a> <span class="m">${h(x[2]||"")}</span></li>`).join("");
+if((X.gaps||[]).length)$("gaps").textContent=" Data notes today: "+X.gaps.join("; ")+" (earlier copies are used and marked on Data health).";
 // what changed since last visit
 try{const last=localStorage.getItem("argos_seen"),now=D.recent.map(r=>r[0]);const seen=last?JSON.parse(last):null;
  if(seen){const nw=D.recent.filter(r=>!seen.includes(r[0]));$("chg").hidden=false;$("chg").innerHTML=`<h2>Changed since your last visit</h2>`+(nw.length?nw.slice(0,8).map(r=>`<div class="row"><span><a href="vulns.html?q=${enc(r[0])}">${h(r[1])} ${h(r[2])}</a> <span class="m">${r[0]}</span></span><span class="m">${r[3]}</span></div>`).join(""):'<span class="m">No new exploited vulnerabilities since you were last here.</span>')}
  localStorage.setItem("argos_seen",JSON.stringify(now))}catch(_){}
 // copy + print
-const plain=()=>"ARGOS SENTINEL DAILY BRIEF — "+dstr+"\n\n"+B.map(x=>"• "+x.replace(/<[^>]+>/g,"")).join("\n")+"\n\nWATCH LIST\n"+D.watch.map(v=>`- ${v[0]} ${v[1]} ${v[2]}${v[5]?" [ransomware]":""} (due ${v[4]})`).join("\n")+"\n\nSources: CISA KEV, FIRST EPSS, War-Tracker, World Bank WITS.";
+const plain=()=>{const P=X.patch||[],L=[];
+ L.push("ARGOS SENTINEL DAILY BRIEF \u2014 "+dstr);
+ if(LV[0])L.push("","THREAT LEVEL: "+LV[0].toUpperCase()+(LV[2].length?" \u2014 "+LV[2].join("; "):""));
+ L.push("",(D.para||[]).map(x=>x[0]).join("").trim(),"");
+ [[D.n7,"exploited flaws added, 7 days"],[D.rans,"ransomware-linked, last 30 days"],[D.due3,"fix deadlines within 3 days"],[(X.rw||{}).n||0,"ransomware leak-site claims, 7 days"]].forEach(([n,l],i)=>L.push("\u2022 "+n+" "+l+": "+KS[i].replace(/<[^>]+>/g,"").replace(/&amp;/g,"&")));
+ if(P.length){L.push("","PATCH FIRST");P.slice(0,5).forEach(p=>L.push("- "+p[1]+" ("+p[0]+"), fix by "+p[2]+": "+p[3].join(", ")))}
+ if((X.ask||[]).length){L.push("","QUESTIONS FOR YOUR TEAM");X.ask.forEach(q=>L.push("- "+q[0]))}
+ if((X.acts||[]).length){L.push("","ACTIONS FROM TODAY'S REPORTING");X.acts.slice(0,4).forEach(a=>L.push("- "+a[0]+" "+a[1]+" ("+[a[2],a[3]].filter(Boolean).join(", ")+")"))}
+ if((X.stories||[]).length){L.push("","TODAY'S STORIES");X.stories.slice(0,5).forEach(x=>L.push("- "+x[1]))}
+ L.push("","Sources: CISA KEV, FIRST EPSS, Argos threat stories, ransomware.live, SEC EDGAR.");return L.join("\n")};
 $("bc").onclick=async()=>{try{await navigator.clipboard.writeText(plain());$("bc").textContent="Copied"}catch(_){const t=document.createElement("textarea");t.value=plain();document.body.append(t);t.select();try{document.execCommand("copy");$("bc").textContent="Copied"}catch(_){$("bc").textContent="Copy failed"}t.remove()}setTimeout(()=>$("bc").textContent="Copy briefing",1800)};
 $("bp").onclick=()=>print();
+// email: the reader's own mail app (mailto), nothing sent or stored by Argos. No indicators of compromise in emailed text.
+const SITE="https://whittford-inc.github.io/argos-sentinel/";
+const IOC=[/\b(?:\d{1,3}\.){3}\d{1,3}(?::\d{1,5})?\b/g,/\b(?:[0-9a-fA-F]{1,4}:){3,7}[0-9a-fA-F]{1,4}\b/g,/\b[0-9a-fA-F]{32}\b|\b[0-9a-fA-F]{40}\b|\b[0-9a-fA-F]{64}\b/g,/\b(?:hxxps?|https?):\/\/\S+/g,/\b(?:[a-z0-9-]+\[?\.\]?)+(?:com|net|org|ru|cn|io|xyz|top|info|biz|cc|su|onion|tk|pw|ws|me)\b(?::\d{1,5})?/g,/\bports?\s+\d{1,5}(?:\s*(?:,|and|\/)\s*\d{1,5})*\b/g];
+const scrub=t=>IOC.reduce((a,r)=>a.replace(r,"[removed]"),t);
+const mailBody=()=>{let lines=scrub(plain()).split("\n");const tail="\n\nFull brief: "+SITE+"today.html#v=brief\nGet it daily: "+SITE+"brief.xml";
+ let b=lines.join("\n")+tail;while(encodeURIComponent(b).length>1800&&lines.length>4){const i=lines.lastIndexOf("")>0?lines.findLastIndex(l=>/^(- |\u2022 |[A-Z' ]{8,}$)/.test(l)):-1;if(i<0)break;lines.splice(i,1);b=lines.join("\n")+tail}return b};
+const em=$("em"),ea=$("ea");try{ea.value=localStorage.getItem("argos_email")||""}catch(_){}
+$("be").onclick=()=>{em.hidden=!em.hidden;$("be").setAttribute("aria-expanded",String(!em.hidden));if(!em.hidden)(ea.value?$("emf").querySelector("button"):ea).focus()};
+$("emf").onsubmit=e=>{e.preventDefault();const to=ea.value.trim();if(!ea.checkValidity())return;try{localStorage.setItem("argos_email",to)}catch(_){}
+ location.href="mailto:"+encodeURIComponent(to).replace(/%40/g,"@")+"?subject="+encodeURIComponent("Argos Sentinel daily brief: "+dstr)+"&body="+encodeURIComponent(mailBody())};
+const hashAct=()=>{const k=location.hash.slice(1);if(k==="email"){em.hidden=false;$("be").setAttribute("aria-expanded","true");em.scrollIntoView({block:"start"});(ea.value?$("emf").querySelector("button"):ea).focus()}else if(k==="watch"){$("wlc").scrollIntoView({block:"start"});$("wv").focus()}};
+addEventListener("hashchange",hashAct);setTimeout(hashAct,0);
+$("efc").onclick=async()=>{const f=$("ef");try{await navigator.clipboard.writeText(f.value)}catch(_){f.select();try{document.execCommand("copy")}catch(_){}}$("efc").textContent="Copied";setTimeout(()=>$("efc").textContent="Copy address",1800)};
+
 // search
 const sr=$("sr"),si=$("si"),so=$("so"),L={v:"Vulnerability",a:"Threat group",c:"Country"};
 const open=()=>{sr.classList.add("on");si.value="";so.innerHTML="";si.focus()},close=()=>sr.classList.remove("on");
@@ -79,4 +223,4 @@ function renderWL(){$("wv").value=WL.v.join(", ");$("wc").value=WL.c.join(", ");
 $("ws").onclick=()=>{WL.v=sp($("wv").value);WL.c=sp($("wc").value);WL.g=sp($("wg").value);try{localStorage.setItem("argos_watch",JSON.stringify(WL))}catch(_){}renderWL()};
 $("wx").onclick=()=>{WL.v=[];WL.c=[];WL.g=[];try{localStorage.removeItem("argos_watch")}catch(_){}renderWL()};
 renderWL();
-</script></body></html>
+</script><script src="argos_footer.js"></script></body></html>

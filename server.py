@@ -8,7 +8,6 @@ from urllib.parse import urlparse,parse_qs
 B=os.path.dirname(os.path.abspath(__file__))
 HOST=os.environ.get("ARGOS_HOST","127.0.0.1");PORT=int(os.environ.get("ARGOS_PORT","8765"))
 RF={"running":False,"start":0,"ok":None,"end":0}
-RL=threading.Lock()
 
 # ---- read-only data API and MCP endpoint (local only) ----
 def _j(f,d=None):
@@ -76,7 +75,10 @@ def _ioc(q):
             if a==s:out["hits"]+= [{"feed":n,"detail":"listed"} for n in fs]
     out["lists"]=len({h["feed"] for h in out["hits"]})
     return out
-API={"/api/ioc":_ioc,"/api/news":_news,"/api/stories":_story,"/api/country-risk":_risk,"/api/coverage":lambda q:_j("coverage.json",{}),"/api/intel":lambda q:_j("intel_feeds.json",{"feeds":{},"note":"no feed run recorded"}),"/api/sources":lambda q:_j("sources_catalog.json",{})}
+def _dossier(q):
+    import dossier
+    return dossier.build((q.get("q") or [""])[0])
+API={"/api/dossier":_dossier,"/api/ioc":_ioc,"/api/news":_news,"/api/stories":_story,"/api/country-risk":_risk,"/api/coverage":lambda q:_j("coverage.json",{}),"/api/intel":lambda q:_j("intel_feeds.json",{"feeds":{},"note":"no feed run recorded"}),"/api/sources":lambda q:_j("sources_catalog.json",{})}
 TOOLS=[("search_news","Search Argos news rows by category, country, text and minimum score.","/api/news",{"category":"string","country":"string","text":"string","min_score":"integer","limit":"integer"}),
  ("get_story","List threat stories, or return one by id with its sources and timeline.","/api/stories",{"id":"string"}),
  ("country_risk","Country risk index (cyber, physical, combined, daily change, 7-day forecast).","/api/country-risk",{"country":"string","limit":"integer"}),
@@ -102,7 +104,7 @@ class H(BaseHTTPRequestHandler):
     def log_message(self,*a):pass
     def hdrs(self,code,ctype,n):
         self.send_response(code);self.send_header("Content-Type",ctype);self.send_header("Content-Length",str(n))
-        self.send_header("X-Content-Type-Options","nosniff");self.send_header("X-Frame-Options","DENY");self.send_header("Referrer-Policy","no-referrer");self.send_header("Cache-Control","no-store")
+        self.send_header("X-Content-Type-Options","nosniff");self.send_header("X-Frame-Options","SAMEORIGIN");self.send_header("Referrer-Policy","no-referrer");self.send_header("Cache-Control","no-store")
         self.end_headers()
     def js(self,code,obj):
         b=json.dumps(obj).encode();self.hdrs(code,"application/json",len(b));self.wfile.write(b)
@@ -127,34 +129,12 @@ class H(BaseHTTPRequestHandler):
             except Exception:return self.js(400,{"jsonrpc":"2.0","id":None,"error":{"code":-32700,"message":"parse error"}})
             if r is None:self.send_response(202);self.send_header("Content-Length","0");return self.end_headers()
             return self.js(200,r)
-        if urlparse(self.path).path=="/api/link-review":return self.link_review()
         if urlparse(self.path).path=="/api/refresh":
             n=int(self.headers.get("Content-Length") or 0)
             if n:self.rfile.read(min(n,10000))
             if self.headers.get("X-Argos")!="1":return self.js(400,{"error":"bad request"})
             return self.refresh(True)
         return self.js(404,{"error":"not found"})
-    def link_review(self):
-        # Data Lab review queue: stores a yes/no for one queued match. This computer only.
-        import re as _re
-        if HOST not in("127.0.0.1","localhost","::1") or not _local(self):return self.js(403,{"error":"local requests only"})
-        if self.headers.get("X-Argos")!="1":self.close_connection=True;return self.js(400,{"error":"bad request"})
-        n=int(self.headers.get("Content-Length") or 0)
-        if not 0<n<=2000:self.close_connection=True;return self.js(413,{"error":"bad size"})
-        try:
-            b=json.loads(self.rfile.read(n));i=str(b["id"]);a=str(b["answer"])
-        except Exception:return self.js(400,{"error":"bad request"})
-        if not _re.fullmatch(r"[0-9a-f]{16}",i) or a not in("yes","no","undo"):return self.js(400,{"error":"bad request"})
-        with RL:
-            p=os.path.join(B,"link_decisions.json");d=_j("link_decisions.json",{}) or {}
-            if a=="undo":d.pop(i,None)
-            else:
-                q=[x for x in (_j("datalab_graph.json",{}) or {}).get("review",[]) if x.get("id")==i]
-                if not q:return self.js(404,{"error":"not in the review queue"})
-                d[i]={"answer":a,"name":q[0].get("name"),"title":q[0].get("title"),"on":time.strftime("%Y-%m-%d")}
-            with open(p+".tmp","w",encoding="utf-8") as fh:json.dump(d,fh,ensure_ascii=False,indent=1)
-            os.replace(p+".tmp",p)
-        return self.js(200,{"ok":True})
     def refresh(self,start):
         if HOST not in("127.0.0.1","localhost","::1"):return self.js(403,{"error":"refresh is only available when bound to this computer"})
         if start and not RF["running"] and time.time()-RF["start"]>300:

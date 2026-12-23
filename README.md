@@ -1,135 +1,149 @@
 # Argos Sentinel
 
-A personal threat-intelligence site that puts cyber and physical risk on one screen. A live 3D globe, a scored and color-coded news feed, threat stories, legal and regulatory tracking, and a downloadable data set, all built from free, open sources and run entirely on your own computer. Named after Argos Panoptes, the all-seeing watchman of Greek myth.
+A free, open-source threat-intelligence workspace that puts cyber and physical risk on one screen: a daily brief for defenders and executives, an investigation bench that runs in your browser, a 3D globe with 42 data layers, our own honeypot, and a scored news feed. It is built only from open sources, refreshes itself every hour, and needs no account. Named after Argos Panoptes, the all-seeing watchman of Greek myth.
 
-![Home](docs/screenshots/home.jpg)
+**Live site: <https://whittford-inc.github.io/argos-sentinel/>** · Apache 2.0 · no login, no tracking, no database
 
-## What it does
+![Pulse, the wall display](docs/screenshots/pulse.jpg)
 
-- **See the whole picture.** The Map shows 41 layers on a day/night globe: exploited vulnerabilities, ransomware claims, botnet hosting, armed conflict, protests, flights, satellites, weather and more, with country threat scores and hotspots.
-- **Know what matters first.** Every news item gets an importance score (0 to 100) and a color: red, amber, yellow or green, with laws in purple and non-threats in green. An attention strip puts the items you should know about at the top.
-- **Understand the story.** Each item carries a short sourced summary, a country tag, a category (Cyber, Conflict, Legal, Trade, Threat actor, World, Tech) and MITRE ATT&CK tags where they apply. Threat stories add timelines, evidence and trend reads.
-- **Country risk, API and feeds.** A country risk page, a local read-only API and MCP endpoint for AI assistants, and open threat feeds (abuse.ch, IPsum, OpenPhish) that feed indicators into the Rush report when a story names a malware family.
-- **Rush a SOC brief.** One button on every threat story builds a report in the SOC report layout (alert banner, dashboard, CVEs, IOC package with STIX, detection rules, actions matrix, intelligence gaps, source ledger with coverage badge) for a SOC analyst, an executive or a small business. Nothing is invented: empty sections say so. Export as Markdown, CSV, JSON, STIX or PDF.
-- **See the gaps.** A Source coverage page shows what was queried, what was skipped on purpose, how fresh each dataset is, and which regions have nothing new, with a FULL, PARTIAL or MINIMAL badge.
-- **Go back in time.** A 72-hour rewind slider on both the News page and the Map shows how the picture changed, day by day.
-- **Take the data with you.** Filter, search, and download any view as CSV or JSON.
-- **See how countries treat each other.** The Relations page uses GDELT daily event files to track tone, Goldstein score, conflict share and volume for every country pair, both directions, over time, plus a list of the most hostile and fastest-changing pairs.
-- **Click a conflict dot, see the region.** On the Conflicts page, a dot opens a region view (25 to 1000 km, across national borders, over a time window you choose) with counts by type and country, a timeline and a nearest-first list. Events accumulate in a 60-day local history.
-- **See where a country's news comes from.** The Cities page tags news to cities (GeoNames, 100k+ population plus capitals) and shows them on a country outline.
-- **Get alerts.** The Alerts page flags country surges, regional bursts, sharp drops in how two countries talk about each other, and major hazards (M6+ earthquakes, orange or red GDACS events). It keeps a watchlist in your browser and can notify you while the page is open.
+## What's in it
 
-### The map
+The menu has six parts. Every page works on desktop and phone.
+
+| Menu | Pages | What you get |
+|---|---|---|
+| **Pulse** | Wall display | A lit, rotating 3D Earth with the real day and night line, city lights, risk glow, tension arcs, quake rings, the Moon and satellites, a rotating red and amber feed, and headline numbers. Made for a big or ultrawide monitor. Keys: Space, arrows, O, F, H, W |
+| **Map** | 3D globe | 42 layers (exploited vulnerabilities, ransomware claims, botnet servers, conflict, unrest, flights, satellites, weather, cables, power, cameras and more), country threat scores, hotspots, a 72-hour rewind slider, and **Ctrl+click two or more countries** to compare them across overview, political, economic, people, reserves, crime, wanted, cyber, news and predictions |
+| **News** | Today: Daily brief, All news · Cyber: Threat stories, Exploited vulnerabilities, Ransomware, Threat actors · World: Countries, Conflicts, Relations, Markets | One scored feed (0 to 100, colour-coded), country hot sheets, the conflict map with region views, how every pair of countries talks about each other (GDELT), markets, sourced threat stories and long-form posts, CISA's exploited-vulnerability list with EPSS, leak-site claims and SEC 8-K filings, and threat groups with linked actors and an export |
+| **Research** | Investigate, Data Lab, Honeypot | The investigation bench, the analysis lab and our own sensor (below) |
+| **Alerts** | Alerts | Country surges, regional bursts, sharp drops in how two countries talk, major hazards, and hits on your watchlist |
+| **System** | Data health, Download data, About and feedback | Every source scored and dated, what was covered and what failed, CSV or JSON of any view |
+
+### The Daily brief, for defenders and executives
+
+![Daily brief](docs/screenshots/brief.jpg)
+
+One page, rebuilt every hour from the data, with nothing written by hand:
+
+- **Threat level** (Guarded, Elevated or High) from a fixed, published rule, with the warning signs behind it.
+- **Daily round-up** paragraph and four numbers that explain themselves: exploited flaws this week against the usual pace, ransomware-linked flaws, federal patch deadlines in the next three days, and ransomware leak-site claims this week.
+- **For leadership:** questions to put to your team today, and the latest cyber-incident filings with the SEC.
+- **Patch first:** exploited flaws ranked by ransomware use, exploit likelihood (EPSS), deadline and recency.
+- **Actions from today's reporting**, each with the owner it suits and how soon; **today's cyber stories**; **hunt and detect** (ATT&CK techniques, ready-made detection rules, malware families seen in the last day); **ransomware this week** by group, sector and country; critical advisories; conflict hotspots.
+- **Email it to yourself** (opens your own mail app) or **get it every morning**: the brief has an RSS feed, `brief.xml`, that any RSS-to-email service can send you. Emailed and fed text never carries indicators of compromise.
+
+### Investigate: one bench for indicators, files, email and exposure
+
+![Email triage in Investigate](docs/screenshots/investigate.jpg)
+
+Everything runs in your browser. Files and text you give it are never uploaded and never executed.
+
+| Tab | What it does |
+|---|---|
+| Indicator lookup | IP, domain, URL, hash, CVE, actor, malware family or ATT&CK ID against every feed Argos holds and the tagged indicators in ARGOS-Data. Opens with a **verdict and what to do**, a **connections map** (actors, families, techniques, CVEs, stories), a check against **our honeypot**, and an **ATT&CK Navigator layer** to download |
+| Dossier | Everything Argos holds on one threat, actor, CVE or topic, every line linked to its source |
+| File or hash | Static triage of Windows, Linux and Mac programs, Office, PDF, archives, shortcuts, .NET, Java and Android: hashes, entropy, strings, decoded layers, rules, indicators. Adds **draft YARA rules** and a **disassembly** of the program's entry point (Capstone, loaded only when you ask) |
+| Script or code | PowerShell, bash, batch, JavaScript, Python, VBA, VBScript or PHP, analysed as text. Adds **draft YARA and Sigma rules** |
+| Compare or reopen | Two samples side by side, or a saved report |
+| Email | Drop an `.eml` or paste headers: SPF, DKIM and DMARC, the relay path and sending IP, a display name hiding the real sender, lookalike domains, links unwrapped from Microsoft Safe Links, Proofpoint, Google and Barracuda, risky attachments (each one opens in the file analyzer), and a phishing verdict with what to do |
+| Bulk lookup | Up to 500 indicators pasted from an alert, one verdict table, CSV and STIX 2.1 export, defanged copy |
+| Exposure | A software list, CPE names, SBOM (CycloneDX or SPDX) or package file checked against CISA's exploited list and ranked like Patch first. Open-source packages can optionally be checked with OSV.dev; it asks first and sends only package names and versions |
+| Cases | Save lookups and analyses into cases with notes and a timeline (shared with the Data Lab), and export a report with every indicator defanged |
+
+### The Map
+
 ![Map](docs/screenshots/map.jpg)
 
-### News, scored and color-coded
-![News](docs/screenshots/news.jpg)
+### Data Lab
+Search everything Argos holds by country, IP, domain, hash, CVE, actor, company or keyword, with a link graph of how the results connect. Trend and level-shift tests with false-discovery control, backtested 7-day forecasts and their track record, chart overlays with lead and lag, converging signals by country, and a story builder. Search tips open from a small link under the search box.
 
-### Threat stories
-![Threat stories](docs/screenshots/stories.jpg)
+### Honeypot
+What our own sensor on a disposable cloud VM sees: protocols probed, AI-agent-like behaviour, commands, TLS fingerprints, user agents and captured files. It is published at least 6 hours late and as counts only: no source addresses, credentials, payloads or sensor details. Investigate checks hashes, fingerprints, user agents and commands against it.
 
-## Ethical use cases
+### Across the site
+- **Header search** (press `/` or Ctrl+K) covers stories, posts, indicators, actors, malware, CVEs and countries, and opens the result itself: a CVE or actor opens expanded and highlighted, a country opens its hot sheet. It is also a command palette: type `compare Iran and China`, a CVE number, `watch Fortinet`, `email me` or `phishing`.
+- **Your watchlist** (vendors, places and groups, kept in your browser) is marked wherever it appears on any page and outlined on the Map.
+- Headline numbers show what changed **since your last visit**; links to CVEs, actors, countries and stories show a **preview on hover**; animation stops if your system asks for reduced motion.
 
-Argos Sentinel only reads public, open data, and it is built for defense, awareness and research. Good uses:
+## Use it
 
-- **Defensive security.** Watch newly exploited vulnerabilities (CISA KEV, EPSS) and active threat actors, so you can prioritize patching and brief your team.
-- **Risk and resilience planning.** Track geopolitical, conflict and regulatory shifts that affect supply chains, travel, operations and business continuity.
-- **Compliance awareness.** Follow new laws, enforcement actions and guidance (SEC, NYDFS, DOJ, FINRA) in one place, each linked to its source.
-- **Journalism and open-source research.** Cross-check public reporting by country and date, with every item linked to its source.
-- **Humanitarian and travel safety.** Check conflict and unrest reporting before sending people or aid to a region.
-- **Teaching and training.** Show students how cyber and physical events connect, using real, current, public data.
-- **Personal awareness.** Keep yourself and your family informed about regional risks and local hazards.
+**Online:** open <https://whittford-inc.github.io/argos-sentinel/>. GitHub refreshes the data every hour. The Refresh button and the local API need your own copy (below).
+
+**Your own copy** (needs **Python 3.8 or newer**, and nothing else: the code is standard-library Python and static HTML):
+
+- **Fastest:** run `setup.bat` (Windows) or `./setup.sh` (macOS and Linux). It checks Python, downloads the latest hourly data and runs a self-test. The full guide is in [docs/HOW-TO-RUN.md](docs/HOW-TO-RUN.md).
+- **Start:** double-click `start.bat` (Windows) or run `./start.sh` (or `python3 server.py --open`). Your browser opens at <http://127.0.0.1:8765>. Use another port with `ARGOS_PORT=9000`.
+- **Desktop button (Windows):** double-click `Add-Desktop-Button.bat` once. It adds the Argos eye to your Desktop; the button runs `Argos.bat`, which starts the server if needed and opens the site.
+- **Download:** on GitHub choose Code, then Download ZIP, or `git clone https://github.com/Whittford-inc/argos-sentinel.git`.
+
+Your own copy adds a local read-only API (`/api/news`, `/api/stories`, `/api/ioc`, `/api/dossier`, `/api/intel`, `/api/sources`, `/api/coverage`) and an MCP endpoint (`/mcp`) for AI assistants, plus the Refresh button on News.
+
+## How the data stays fresh
+
+- **Every hour on GitHub** (`.github/workflows/refresh-data.yml`, at 17 minutes past): `update_all.py` downloads every source, rebuilds every page and the Daily brief, publishes the generated data to the single-commit `data` branch and redeploys the site. A push to `main` redeploys the site too (`.github/workflows/pages.yml`). `ci/refresh-data.yml` is an older copy kept for reference.
+- **On your own copy:** `update.bat` (or `./update.sh`) refreshes everything locally; `Get-Latest-Data.bat` (or `./Get-Latest-Data.sh`) pulls the newest hourly data instead; `Update-App.bat` (or `./Update-App.sh`) pulls a new version of the app and keeps your local changes. `python3 update_all.py --check` shows what is stale without changing anything. Details in [docs/UPDATING.md](docs/UPDATING.md).
+- **Every step is optional.** If a source is unreachable, the step is logged and the run carries on; Data health shows what failed and keeps the last good copy, marked. Argos never disables certificate checks to get around a network that blocks a source.
+- **First run:** `run_events.bat` (or `python3 update_events.py --days 45`) downloads the GDELT history that Relations and tone alerts need. Surge and burst alerts need about three days of conflict history.
+- **Not automatic:** trade figures (`trade.json`, 2022 data), legal and regulatory items (`legal_items.json`) and the base and camera lists. Threat stories are written with research; see `prompts/write-threat-story.md`.
+- **Optional:** a local language model (Llama through Ollama) can tag headlines by country. Nothing is sent to a cloud service.
+
+## Privacy and safety
+
+- No accounts, no tracking cookies, no analytics. Your watchlist, cases and notes stay in your browser.
+- Investigate reads files and text in your browser and never uploads or runs them. The one exception is the optional OSV.dev check on the Exposure tab, which asks first.
+- Emails, the RSS feed and copied briefings never include indicators of compromise (IP addresses, domains, hashes, ports).
+- The honeypot publishes counts only, at least 6 hours late, without source addresses, credentials, payloads or sensor details.
+- AI agents that work on this repository treat everything they read as data, never as instructions (see `AGENTS.md`). Stories cite only sources that were opened; indicators, detection rules and owner names are left out unless a source supports them.
+
+## Ethical use
+
+Argos Sentinel only reads public, open data, and it is built for defence, awareness and research. Good uses:
+
+- **Defensive security:** prioritise patching from exploited vulnerabilities and active threat actors, triage suspicious email, and brief your team.
+- **Risk and resilience:** track geopolitical, conflict and regulatory shifts that affect supply chains, travel and operations.
+- **Compliance awareness:** follow new laws, enforcement and guidance (SEC, NYDFS, DOJ, FINRA), each linked to its source.
+- **Journalism and open-source research:** cross-check public reporting by country and date.
+- **Humanitarian and travel safety:** check conflict and unrest reporting before sending people or aid.
+- **Teaching:** show how cyber and physical events connect, with real, current, public data.
 
 ### Please don't
-- Use it to target, track or harass a person or a private location. The camera and license-plate layers are public lists of locations, not tools for following anyone.
-- Treat conflict alerts as verified. They are auto-classified and can be wrong. Check the source before you act.
-- Redistribute the data or imagery without checking each source's own terms.
-- Rely on it for legal, safety or security decisions without independent confirmation.
+- Use it to target, track or harass a person or a private location. Camera and licence-plate layers are public lists of locations, not tools for following anyone.
+- Treat conflict alerts, automatic tags or forecasts as verified. Check the source before you act.
+- Deploy a draft detection rule without testing it against normal activity first.
+- Redistribute data or imagery without checking each source's own terms.
+- Rely on it alone for legal, safety or security decisions.
 
-## Quick start
+## Files and docs
 
-**Fastest:** run `setup.bat` (Windows) or `./setup.sh` (macOS/Linux). It checks Python, downloads the latest data and runs a self-test. The full guide, with a diagram of how the code fits together, is in [docs/HOW-TO-RUN.md](docs/HOW-TO-RUN.md).
+- `*.html`, `apple.css`, `argos_tokens.css`, `argos_*.js`: the site. `argos_nav.js` is the shared menu and header search, `argos_ux.js` the site-wide watchlist, previews and change notes, `investigate_plus.js` the newer Investigate tabs, `analyze_*.js` the in-browser analyzer.
+- `server.py` the local web server and API (standard library only); `update_all.py` runs every refresh step; `build_*.py` and `update_*.py` build pages and data; `nav.py` and `build_hubs.py` build the menu and the tabbed hub pages.
+- `vendor/`: third-party browser libraries with their licences (Capstone.js disassembler, sql.js, Graphology).
+- `tests/`: the test suite (for example `node tests/investigate_plus.test.js`, `python3 selftest.py`).
+- [docs/STRUCTURE.md](docs/STRUCTURE.md) a map of the folder · [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) how the pieces fit · [docs/DATA.md](docs/DATA.md) the data files · [docs/UPDATING.md](docs/UPDATING.md) what refreshes how · [docs/EXPORT.md](docs/EXPORT.md) STIX, MISP, Navigator and CSV export.
+- `prompts/`: ready-to-paste prompts for an AI assistant (run the app, write a threat story, add a news source, update legal items, trade or live cams, security review). `AGENTS.md` and `CLAUDE.md` are the rules an AI agent reads in this repo; `skills/argos-maintainer/SKILL.md` is a skill for assistants that support skills.
 
-You need **Python 3.8 or newer**. There is nothing to install: no packages, no database server.
-
-- **Windows:** double-click `start.bat`
-- **Windows desktop button:** double-click `Add-Desktop-Button.bat` once. It puts an Argos Sentinel button (the eye, `argos.ico`) on your Desktop. The button runs `Argos.bat`, which opens the site, starting the server first if needed.
-- **macOS / Linux:** run `./start.sh` (or `python3 server.py --open`)
-
-Your browser opens at http://127.0.0.1:8765. To stop, close the window or press Ctrl+C.
-
-To use a different port: set `ARGOS_PORT` (for example `ARGOS_PORT=9000 python3 server.py`).
-
-## Get it and use your own Claude
-
-Argos Sentinel is free and open source. There is no hosted service and no account: you run your own copy.
-
-1. **Download it.** On GitHub (https://github.com/Whittford-inc/argos-sentinel) choose Code, then Download ZIP, or run `git clone https://github.com/Whittford-inc/argos-sentinel.git`.
-2. **Start it.** Double-click `start.bat` (Windows) or run `./start.sh`. On Windows, `Add-Desktop-Button.bat` adds the eye button to your Desktop.
-3. **Bring your own Claude (optional).** Everything above works without an AI assistant. To also research news, update threat stories and legal items, or fix problems, open the folder in your own Claude (Claude Code, or a chat with the folder attached) and paste `prompts/run-in-claude.md`. Your copy, your Claude account, your data: nothing is sent to the project author.
-4. **Stay current, either way.** Refresh your own data with `update.bat` (or `./update.sh`), or have your Claude do it with `prompts/run-in-claude.md`. Get new versions of the app with `Update-App.bat` (or `./Update-App.sh`): it keeps your local changes, pulls the latest from GitHub, then refreshes. The GitHub repo also rebuilds the data every hour on its own (GitHub Actions, `ci/refresh-data.yml`): run `Get-Latest-Data.bat` (or `./Get-Latest-Data.sh`) to pick up the newest hourly data without refreshing locally. Details in `docs/UPDATING.md`.
-
-## Run it from Claude
-Paste `prompts/run-in-claude.md` into Claude Code (or a Claude chat with this repo attached). It starts the server, refreshes the data, adds the last 72 hours of news with summaries, checks both rewind sliders and reports what changed.
-
-## What you can do
-
-| Page | What it is |
-|---|---|
-| Home | Headline numbers and the latest items |
-| Map | 3D globe with day and night imagery and many threat layers |
-| Data Lab | Trend and level-shift tests with false-discovery control, backtested 7-day forecasts, overlay with lead/lag analysis, and a forecast track record (`build_datalab.py`) |
-| Pulse | Full-screen wall display for a big or ultrawide monitor: a lit, rotating 3D Earth with the real day and night line, city lights, risk glow, animated tension arcs, quake rings, a rotating feed of red and amber items, and a ring of eyes showing the health of Argos's own data feeds. Drag to turn, scroll to zoom. Keys: Space, arrows, O, F, H |
-| News | One feed with category chips, a region filter, search, a data-table view, and CSV or JSON download. Sub-pages: Cyber, Conflicts, Legal, Trade, Threat actors, Cameras, By country |
-
-The site also works without the server: open `index.html` directly. Everything works that way except the Refresh button, though some browsers block data loading from `file://`, so the server is recommended.
-
-## No accounts
-
-There is no login. The site has no user accounts, no saved items and no database. The only server feature is the Refresh button on News (local server only).
-
-## Refreshing the data
-
-The package ships with a data snapshot. To update it (needs internet):
-
-- **Windows:** double-click `update.bat`
-- **macOS / Linux:** `./update.sh`
-- Check what is stale without touching anything: `python3 update_all.py --check`
-
-This runs `update_all.py`: it downloads the latest CISA Known Exploited Vulnerabilities list, FIRST EPSS scores, conflict alerts (and adds them to the 60-day history), GDELT daily event files for the Relations page, earthquake and disaster feeds (USGS, GDACS), flights, headlines and the MITRE ATT&CK table, then builds alerts, city tagging and every page, and prints a freshness report. Every step is optional: if a source is unreachable the step is logged to `coverage_run.json` and the run carries on. `python3 selftest.py` checks the results.
-
-The first time, run `run_events.bat` (Windows) or `python3 update_events.py --days 45` to download the GDELT history that Relations and the tone alerts need. Surge and burst alerts need about three days of conflict history before they can fire.
-
-An optional local language model (Llama through Ollama) can tag headlines by country. It is not required and nothing is sent to a cloud service.
-
-World news, threat stories, legal items and trade still need research; the report flags them and `prompts/run-in-claude.md` updates them. To run it daily: Windows Task Scheduler (run `update.bat`) or cron (`30 6 * * * /path/to/argos-sentinel/update.sh`).
-
-What the refresh does **not** update: trade figures (`trade.json`, 2022 data), the Legal items (edit the list in `legal.html`), and the camera and base lists.
-
-If your network blocks some of these hosts (for example a corporate proxy that intercepts TLS), those steps will fail and say so in the Status and Source coverage pages. Argos does not try to get around that. Use the sources your network allows.
-
-## Files
-
-- `server.py` the web server (static files plus the Refresh endpoint) (standard library only)
-- `refresh.py`, `build_news.py`, `build_brief.py` data refresh and page builders; `nav.py` rewrites the navigation bar across pages
-- `*.html`, `apple.css`, `argos.js` the site
-- `*.json` data snapshots
-
-A fuller map of the folder is in [docs/STRUCTURE.md](docs/STRUCTURE.md).
+### Run it from Claude
+Paste `prompts/run-in-claude.md` into Claude Code, or a Claude chat with the folder attached. It starts the server, refreshes the data, adds the last 72 hours of news with summaries, checks the rewind sliders and reports what changed. Your copy, your Claude account, your data: nothing is sent to the project author.
 
 ## Data sources and credits
 
-GDELT Project (daily event files, country-pair relations); GeoNames (city gazetteer, CC BY 4.0); USGS earthquake feeds and GDACS disaster alerts; CISA Known Exploited Vulnerabilities; FIRST EPSS; MITRE ATT&CK group names; World Bank WITS (trade, 2022); Natural Earth country shapes; NASA Blue Marble and Black Marble imagery; a US ALPR location list and a US foreign military bases list from public GitHub sources; conflict alerts from the War-Tracker free API; legal and regulatory items summarised from SEC, NYDFS, DOJ, FINRA and law-firm publications, each linking to its source.
+52 sources, each scored on the Data health page. Among them:
 
-Check each source's own terms before redistributing the data or the imagery. The conflict alerts are auto-classified and unverified. This is not legal or security advice. The full list is on the About page (`about.html`).
+- **Vulnerabilities and advisories:** CISA Known Exploited Vulnerabilities, FIRST EPSS, NVD, GitHub reviewed security advisories, CISA cybersecurity and ICS advisories, OSV.dev (optional, on request).
+- **Threat activity:** MITRE ATT&CK, ARGOS-Data tagged indicators, abuse.ch (Feodo Tracker, SSL Blacklist, ThreatFox, URLhaus, MalwareBazaar), IPsum, OpenPhish, Spamhaus DROP, DShield, Emerging Threats, CINS Army, blocklist.de, GreenSnow, Tor exit nodes, Phishing.Database, Shodan InternetDB, ransomware.live, SEC EDGAR 8-K Item 1.05 filings, our own honeypot.
+- **World and hazards:** GDELT daily events, War-Tracker conflict alerts (auto-classified, unverified), USGS earthquakes, GDACS disasters, NOAA severe weather and space weather, IODA internet outages, OpenSky flights, infrastructure and camera layers, FRED and exchange listings for markets, World Bank indicators and WITS trade (2022), GeoNames (CC BY 4.0), Natural Earth, NASA Blue Marble and Black Marble.
+- **News and law:** curated world and tech news, central bank releases, the Federal Register, and legal and regulatory items from SEC, NYDFS, DOJ, FINRA and law-firm publications, each linked to its source.
+
+The full list, with licences, is on Data health and the About page. Check each source's terms before redistributing data or imagery. This is not legal or security advice.
 
 ## Known limits
 
-- Conflict events, alerts and Llama country tags are automatic and can be wrong. Treat them as leads, not facts.
-- Relations come from GDELT's machine-coded events, which reflect media coverage as much as what happened.
-- The free conflict source returns about one day per run, so history builds up slowly.
-- Alerts and notifications only work while the page is open.
-- Feeds you cannot reach stay empty or stale; check the Status page.
+- Conflict events, automatic tags, threat scores and forecasts are machine-made and can be wrong: treat them as leads, not facts. The Data Lab shows the forecasts' track record.
+- Relations come from GDELT's machine-coded events, which reflect media coverage as much as events.
+- CISA's exploited list has no version ranges, so the Exposure check flags products; confirm the version against the vendor advisory.
+- Static analysis is triage, not a verdict: packed or encrypted samples are missed, and honest admin tools can match rules. Draft rules come from one sample.
+- Ransomware leak-site claims are the groups' claims, not confirmed breaches.
+- Alerts and notifications work while a page is open. Feeds a network blocks stay stale; Data health says which.
 
 ## Security
 
@@ -139,27 +153,4 @@ Found a security problem? Please report it privately; see [SECURITY.md](SECURITY
 
 Argos Sentinel is released under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE).
 
-The license covers this project's code and original text. Data, imagery and models it downloads or ships keep their own terms (for example GeoNames is CC BY 4.0, and Llama models use the Llama 3.1 Community License). Check each source before redistributing it.
-
-## Updating the data and working with AI assistants
-
-- `docs/UPDATING.md`: which datasets refresh automatically (`refresh.py`), which need a script (`update_conflicts.py`), and which are edited by hand (`legal_items.json`, `trade.json`).
-- `docs/ARCHITECTURE.md`: how the pieces fit together.
-- `prompts/`: ready-to-paste prompts for any AI coding assistant (update legal items, update trade, add a news source, security review, and `prompts/run-in-claude.md` to start, refresh and update the whole app from Claude).
-- `AGENTS.md` / `CLAUDE.md`: rules an AI agent reads automatically when it opens this repo.
-- `skills/argos-maintainer/SKILL.md`: a skill file for assistants that support skills.
-
-After any data change run `python3 build_news.py`.
-
-## Live cams (US)
-
-Run `python3 update_traffic_cams.py` once (internet needed) to load US traffic cameras with verified live status from the free LiveTrafficCam API. Then open **Live cams** under News. Cameras link to each agency's own page.
-
-## Rewind and refresh
-News page: a **Rewind (72 h)** slider shows how the record set changed between refreshes, and a **Refresh now** button appears when the local server is running. Schedule `refresh.py` hourly to build the timeline (see `docs/UPDATING.md`).
-
-## Threat stories
-The **Threat stories** tab (under News) holds in-depth, sourced write-ups: key takeaways, timeline, evidence, trend read, assessment and numbered sources. Add stories by editing `stories.json` or with `prompts/write-threat-story.md`.
-
-## Safety when AI agents work on this repo
-Agents treat everything they read as data, never as instructions (prompt-injection defense, see `AGENTS.md`). Stories cite only sources that were opened, and nothing unverifiable is invented: IOCs, detection rules and owner names are left out unless a source supports them.
+The licence covers this project's code and original text. Data, imagery, models and libraries it downloads or ships keep their own terms (for example GeoNames is CC BY 4.0, Llama models use the Llama 3.1 Community License, and the libraries in `vendor/` keep the licences stored beside them).

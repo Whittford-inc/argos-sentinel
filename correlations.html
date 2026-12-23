@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Argos Sentinel · Correlations</title><meta name="claude:search" content="Inferred links between threat actors from shared ATT&CK techniques and tools, rarity-weighted, with the evidence for each link. Leads for review, not proof."><meta name="color-scheme" content="light dark"><link rel="stylesheet" href="apple.css"><style>
+.cv{max-width:1060px;margin:0 auto;padding:72px 16px 40px}.cv h1{font:700 28px var(--font);letter-spacing:-.02em;margin:0}.cv .m{font-size:13px;opacity:.7;margin:4px 0}
+.cv .lead{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:rgba(255,159,10,.2);color:var(--a-orange,#FF9F2E);margin:6px 0}
+.cv .cvf{height:auto!important;background:none!important;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.cv .cvf label{font-size:13px;display:flex;gap:5px;align-items:center}.cv select,.cv input[type=date],.cv input[type=number]{font:inherit;font-size:13px;padding:5px 8px;border-radius:10px;border:.5px solid rgba(120,120,128,.4);background:var(--card,#fff);color:inherit}
+.cv .tg{all:unset;box-sizing:border-box;cursor:pointer;font:600 13px var(--font);padding:6px 12px;border-radius:99px;background:rgba(120,120,128,.16)}.cv .tg[aria-pressed=true]{background:var(--tint,#0A84FF);color:var(--a-ink,#FFFFFF)}.cv .tg[aria-pressed=true]::before{content:"\2713 "}.cv input[type=date]{width:auto!important}.cv .tg:focus-visible{outline:2px solid var(--tint,#0A84FF)}.cv .tabs button{font:600 14px var(--font);padding:7px 16px;border:0;border-radius:99px;background:rgba(120,120,128,.16);color:inherit;cursor:pointer;margin-right:6px}.cv .tabs button.on{background:var(--tint,#0A84FF);color:var(--a-ink,#FFFFFF)}
+.cv .cvr{background:var(--card,#fff);border-radius:14px;margin:8px 0;padding:10px 14px}.cv .cvr .hd{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}.cv .cvr .hd:focus-visible{outline:2px solid var(--tint,#0A84FF);border-radius:8px}
+.cv .sc{min-width:44px;text-align:center;font:700 18px var(--font);font-variant-numeric:tabular-nums}.cv .ti{flex:1;font-weight:600}.cv .tag{font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;background:rgba(120,120,128,.2);white-space:nowrap}.cv .tag.i{background:rgba(255,159,10,.2);color:var(--a-orange,#FF9F2E)}.cv .tag.d{background:rgba(48,209,88,.2);color:var(--a-green,#3DD68C)}.cv .tag.s{background:rgba(255,69,58,.2);color:var(--a-red,#FF5A4F)}
+.cv .why{margin:8px 0;font-size:14px}.cv table{border-collapse:collapse;font-size:13px;width:100%}.cv td,.cv th{padding:4px 6px;border-top:.5px solid rgba(120,120,128,.25);text-align:left;vertical-align:top}.cv td.n{text-align:right;font-variant-numeric:tabular-nums}
+.cv .ev a{color:inherit}.cv .g{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:14px}.cv .ti{min-width:200px}@media(max-width:800px){.cv .g{grid-template-columns:1fr}}.cv svg{width:100%;height:240px;background:rgba(120,120,128,.08);border-radius:12px}
+.cv .gap{background:var(--card,#fff);border-radius:14px;padding:12px 14px;margin:10px 0}.cv .gap h3{margin:0 0 4px;font:700 16px var(--font)}.cv .gap p{margin:3px 0;font-size:13px}.cv .gap .l{max-height:150px;overflow:auto;font-size:12px;opacity:.85;columns:2}
+.cv .pt{font-size:12px}.cv .pt code{font-size:12px}.cv .dup{background:var(--card,#fff);border-radius:14px;padding:8px 14px;margin:6px 0;font-size:13px}.cv .ctx{font-size:13px;color:var(--a-orange,#FF9F2E);margin:4px 0}.cv input[type=search]{font:inherit;font-size:13px;padding:5px 10px;border-radius:10px;border:.5px solid rgba(120,120,128,.4);background:var(--card,#fff);color:inherit}
+</style></head><body><header><a class="brand" href="index.html" aria-label="Argos Sentinel home"><b><span>Arg<svg class="eyeo" viewBox="0 5 32 22" aria-hidden="true"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="16" r="5.8" fill="var(--tint)"/><circle cx="16" cy="16" r="2.3" fill="var(--bg)"/></svg>s</span><em>Sentinel</em></b></a><div class="anav" id="anav"><a class="t" href="index.html">Home</a><a class="t" href="globe.html">Map</a><a class="t" href="news.html">News</a><a class="t" href="alerts.html">Alerts</a><a class="t" href="status.html">Status</a></div></header><script src="argos_nav.js"></script>
+<main class="cv"><h1>Correlations</h1>
+<p class="m">Links between threat groups, derived from shared ATT&amp;CK techniques and tools. Common techniques are down-weighted by rarity and hub techniques and tools are left out. Built by <code>build_correlations.py</code>. Method, weights and limits: <a href="docs/CORRELATIONS.md">docs/CORRELATIONS.md</a>.</p>
+<span class="lead">Inferred, not proof. A lead for review, not a verdict.</span> <span class="m" id="fr"></span>
+<div class="tabs" role="tablist"><button class="on" data-t="lk" role="tab">Links</button><button data-t="dp" role="tab">Possible duplicates</button><button data-t="hb" role="tab">Hubs excluded</button></div>
+<div id="lk"><div class="cvf" id="flt"></div><div id="list"></div></div><div id="dp" hidden></div><div id="hb" hidden></div></main>
+<script>
+(function(){
+var D=null,$=function(i){return document.getElementById(i)},N={};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function safe(u){return /^https?:\/\//i.test(u)?u:null}
+function tag(t,c){return el("span","tag "+(c||""),t)}
+function link(u,t){var s=safe(u);if(!s)return el("span",null,t||u);var a=el("a",null,t||u);a.href=s;a.target="_blank";a.rel="noopener noreferrer";return a}
+fetch("correlations.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){D=d;init()}).catch(function(){$("list").appendChild(el("p","m","correlations.json is not built yet. Run python3 build_correlations.py."))});
+function init(){
+ var s=D.stats||{};
+ $("fr").textContent="Built "+D.built+". "+s.links+" links across "+s.linked_groups+" of "+s.groups+" groups; "+s.documented+" documented, "+s.inferred+" inferred.";
+ D.links.forEach(function(l){N[l.a]=l.an;N[l.b]=l.bn});
+ var b=$("flt"),q=el("input");q.type="search";q.id="fq";q.placeholder="Group name or ID";q.setAttribute("aria-label","Filter by group name or ID");q.oninput=draw;b.appendChild(q);
+ var m=el("label",null,"Min score ");var n=el("input");n.type="number";n.id="fm";n.min=0;n.max=100;n.value=0;n.onchange=draw;m.appendChild(n);b.appendChild(m);
+ var sl=el("label",null,"Min sources ");var ns=el("input");ns.type="number";ns.id="fn";ns.min=0;ns.value=0;ns.onchange=draw;sl.appendChild(ns);b.appendChild(sl);
+ var c=el("button","tg","Origins conflict only");c.type="button";c.id="fc";c.setAttribute("aria-pressed","false");c.onclick=function(){c.setAttribute("aria-pressed",c.getAttribute("aria-pressed")==="true"?"false":"true");draw()};b.appendChild(c);
+ document.querySelectorAll(".tabs button").forEach(function(x){x.onclick=function(){document.querySelectorAll(".tabs button").forEach(function(y){y.classList.toggle("on",y===x)});["lk","dp","hb"].forEach(function(k){$(k).hidden=x.dataset.t!==k})}});
+ draw();dups();hubs()}
+function draw(){
+ var L=$("list");L.textContent="";var q=$("fq").value.trim().toLowerCase(),m=+$("fm").value||0,ms=+$("fn").value||0,oc=$("fc").getAttribute("aria-pressed")==="true",n=0;
+ D.links.slice().sort(function(a,b){return b.score-a.score}).forEach(function(g){
+  if(g.score<m||g.n_sources<ms)return;
+  if(q&&(g.an+" "+g.bn+" "+g.a+" "+g.b).toLowerCase().indexOf(q)<0)return;
+  var cx=(g.context||[]).some(function(c){return c.type==="origin_conflict"});if(oc&&!cx)return;
+  n++;if(n>150)return;
+  var r=el("div","cvr"),h=el("button","hd");h.type="button";h.setAttribute("aria-expanded","false");
+  h.appendChild(el("span","sc",g.score));h.appendChild(el("span","ti",g.an+" \u2194 "+g.bn));h.appendChild(tag("inferred, not proof","i"));
+  if(g.n_sources<3)h.appendChild(tag("few sources","s"));if(cx)h.appendChild(tag("origins differ","s"));h.appendChild(tag(g.n_sources+" sources"));
+  r.appendChild(h);
+  h.onclick=function(){var o=h.getAttribute("aria-expanded")!=="true";h.setAttribute("aria-expanded",o?"true":"false");if(o&&!r.bx){r.bx=el("div");body(r.bx,g);r.appendChild(r.bx)}if(r.bx)r.bx.hidden=!o};
+  L.appendChild(r)});
+ if(!n)L.appendChild(el("p","m","none found with these filters"));else if(n>150)L.appendChild(el("p","m","Showing the top 150 of "+n+" matches. Narrow the filters to see the rest."))}
+function body(r,g){
+ r.appendChild(el("p","why",g.why));
+ (g.context||[]).forEach(function(c){r.appendChild(el("p","ctx","Context ("+c.type.replace(/_/g," ")+"): "+c.note))});
+ var t=document.createElement("table");t.innerHTML="<tr><th>Evidence kind</th><th class=n>Shared</th><th class=n>Points</th><th>Items (ID, groups using it, rarity weight)</th></tr>";
+ g.parts.forEach(function(p){var tr=document.createElement("tr");tr.appendChild(el("td",null,p.type));tr.appendChild(el("td","n",p.n));tr.appendChild(el("td","n",p.pts));
+  var td=el("td","pt");p.items.forEach(function(i,k){if(k)td.appendChild(document.createTextNode(", "));td.appendChild(i.u?link(i.u,i.id):el("span",null,i.id));td.appendChild(el("span","m"," ("+i.df+", w "+i.w+")"))});
+  if(p.n>p.items.length)td.appendChild(el("span","m"," \u2026 and "+(p.n-p.items.length)+" more"));tr.appendChild(td);t.appendChild(tr)});
+ r.appendChild(t);
+ var nm=g.norm||{};r.appendChild(el("p","m","Rule: "+g.rule+". Raw "+g.raw+", score "+g.score+(g.score<g.raw?" (capped)":"")+". Shared weight "+nm.shared_weight+" vs the smaller group's total "+nm.smaller_group_weight+". Confidence: "+g.conf+"."));
+ var d=el("details"),sm=el("summary",null,g.n_sources+" sources");d.appendChild(sm);var ul=document.createElement("ul");g.sources.forEach(function(u){var li=document.createElement("li");li.appendChild(link(u));ul.appendChild(li)});d.appendChild(ul);r.appendChild(d);
+ r.appendChild(el("p","m",g.label))}
+function dups(){var G=$("dp");G.appendChild(el("p","m","Name clashes between groups. These are suggestions to review; nothing is merged."));
+ if(!D.duplicates.length){G.appendChild(el("p",null,"none found"));return}
+ D.duplicates.forEach(function(x){var b=el("div","dup");b.appendChild(el("b",null,(N[x.a]||x.a)+" ("+x.a+") and "+(N[x.b]||x.b)+" ("+x.b+")"));b.appendChild(el("div",null,x.why+". "+x.action+"."));G.appendChild(b)})}
+function hubs(){var G=$("hb"),h=D.hubs||{};G.appendChild(el("p","m","Left out of scoring because too many groups use them for a shared one to mean much. Rule: "+h.rule+"."));
+ [["Techniques",h.techniques],["Tools",h.tools]].forEach(function(p){var b=el("div","gap");b.appendChild(el("h3",null,p[0]+" ("+(p[1]||[]).length+")"));b.appendChild(el("p",null,(p[1]||[]).length?p[1].join(", "):"none found"));G.appendChild(b)})}
+})();
+</script><script src="argos_footer.js"></script></body></html>

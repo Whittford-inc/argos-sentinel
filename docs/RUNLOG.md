@@ -1,0 +1,37 @@
+# Run log (overnight runs)
+- 2026-12-17T03:47Z run started from GitHub clone only: PC folder not connected (no connectedFolders). No STATUS/RUNLOG existed. No lock present.
+- 2026-12-17 ~04:30Z first deliverable built on branch overnight/convergence-1217: build_convergence.py, convergence.html, tests/test_convergence.py, docs/CONVERGENCE.md; wired into update_all.py, Cyber view, Data Lab tab. 11 new tests pass; existing tests unchanged (spaceweather.json parse failure in selftest is pre-existing).
+- 2026-12-17T04:05Z run 2: still no PC folder. Added build_actor_reporting.py, tests, ONTOLOGY.md. All tests pass.
+- 2026-12-17T04:20Z merged overnight/convergence-1217 into PC main (fast-forward, 3 commits ahead of origin). Tests pass on PC. Push NOT done: left to the hourly job or PUSH-TO-GITHUB.bat. CI diff reviewed: update_all.py gains 2 optional fail-soft steps; ci/refresh-data.yml unchanged.
+- 2026-12-17T06:11Z run 3: took over stale lock (04:09Z). PC folder connected. Syncing clone via bundle.
+- 2026-12-17T08:11Z run 4: took over stale lock (06:11Z). PC reachable.
+- 2026-12-17T08:30Z run 4: Actors page shows actor_reporting.json (reporting list or none found); tests pass; merged on PC.
+- 2026-12-17T12:10Z run 6: lock was released (10:11Z). Cleared stale .git locks and bundle temps on PC. Built build_correlations.py, tests, docs/CORRELATIONS.md on branch overnight/correlations-1217; wired into update_all.py.
+- 2026-12-17T10:11Z run 5: took over stale lock (08:11Z). PC reachable; clone in sync at 87566c6.
+- 2026-12-17T10:15Z run 5: no new feature work. PC tree has ~264 uncommitted hourly-refresh data changes plus stale .git/HEAD.lock and ORIG_HEAD.lock and two *.bundle.tmp.lock files staged; merging code onto a dirty tree risks conflicts, so nothing was merged. Local origin/main equals HEAD (87566c6), so the earlier push looks done (not re-fetched). Next run: commit or stash the data changes first, clear the stale locks (needs delete permission), then do STATUS next steps 2b and 3.
+- 2026-12-17T12:40Z run 6: merged overnight correlations work on PC main (fast-forward). Push pending (see STATUS).
+- 2026-12-18T06:12Z run 7: lock was released; PC reachable, clone in sync at 988d376. Built correlations.html (filters, why-linked evidence table, sources, possible duplicates, hubs excluded) and a Data Lab "Correlations" tab; browser check: 150 rows, expand, filter, no new console errors (two pre-existing 404s).
+- 2026-12-18T10:12Z run 18b: took over stale lock (08:11Z run-18a). PC reachable; stale .git locks (06:13Z) and argos-corr.bundle.tmp present; branch overnight/corr-ui-1218 (1e1c203) not yet merged.
+- 2026-12-18T12:12Z run 18c: took over stale lock (10:12Z run-18b). PC reachable.
+- 2026-12-18T14:09Z run 18c: PC reconnected. Correlations page and Data Lab tab were already in main (hourly Pulse refresh bb21138 committed them); branch content identical, branch deleted, stale locks cleared. Push still pending.
+- 2026-12-19T06:11:17Z run 19a: lock was released (2026-12-18T14:09Z); PC reachable, HEAD d4e8e6c
+- 2026-12-19T06:12:44Z run 19a: no code changes; research not stored (sources unverified); lock released
+- 2026-12-19T10:10:59Z run 19c: took over stale lock (08:11Z run 19b). PC reachable, HEAD d4e8e6c
+- 2026-12-19T11:07:02Z run 19c: merged export work (5770581) to PC main; tests pass; push pending; lock released
+- 2026-12-19T12:12:29Z run 19d: nav entries for convergence, correlations, export merged on PC; tests pass; lock released
+- 2026-12-20T12:11Z run 20b: took over stale lock (10:11Z run 20a). PC reachable, HEAD ad56538
+- 2026-12-21T04:12Z run 21a: took over stale lock (2026-12-20T12:11Z run 20b). PC reachable, HEAD ad56538; clone in sync.
+- 2026-12-21T06:11Z run 21b: took over stale lock (04:12Z run 21a). PC reachable, HEAD ad56538.
+- 2026-12-21T08:11Z run 21c: took over stale lock (06:11Z run 21b). PC reachable, HEAD ad56538.
+- 2026-12-21T10:11Z run 21d: took over stale lock (08:11Z run 21c). PC reachable, HEAD ad56538
+- 2026-12-21T10:25Z run 21d: skeptic mode on convergence.html merged to PC main (ff); tests pass; push pending; lock released
+- 2026-12-21T12:11Z run 21e: lock was released (10:25Z). PC reachable, HEAD ad56538.
+- 2026-12-22T04:12Z run 22a: took over stale lock (2026-12-21T12:11Z run 21e). PC reachable, HEAD ad56538.
+- 2026-12-22T04:25Z run 22a: committed ontology builder+tests+wiring on PC main; push pending; lock released
+- 2026-12-22T06:11Z run 22b: lock was released (04:14Z). PC reachable, HEAD 9b3f62c.
+- 2026-12-22T08:11Z run 22c: took over stale lock (06:11Z run 22b). PC reachable, HEAD 9b3f62c.
+- 2026-12-22T10:12Z run 22d: took over stale lock (08:11Z run 22c). PC reachable, HEAD 9b3f62c.
+- 2026-12-22T12:11Z run 22e: took over stale lock (10:12Z run 22d). PC reachable, HEAD 9b3f62c.
+- 2026-12-22T12:40Z run 22e: explorer.html + tests merged to PC main (ff); tests pass; push pending; lock released
+- 2026-12-22T12:45Z run 22e: committed untracked object explorer from earlier run (kept it over my duplicate), quick-jump entries; merged to PC main (ff); tests pass; push pending; lock released
+- 2026-12-22T12:50Z run 22e: delete permission DECLINED by owner, so ff-merge of 70a1bf6 (explorer + quick-jump entries) could not finish (git cannot remove its own index.lock). Explorer files restored untracked in the working tree, bundle argos-run22e2.bundle.tmp left in the PC folder (HEAD ref). To finish: git fetch argos-run22e2.bundle.tmp HEAD; git merge --ff-only FETCH_HEAD (move explorer.html argos_explorer.js tests/explorer.test.js aside first, identical). Lock released.

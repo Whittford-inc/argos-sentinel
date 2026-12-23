@@ -1,0 +1,49 @@
+/* Argos Sentinel design tokens. The single source for colour, type, spacing, radius and motion.
+   apple.css imports this file; pulse.html links it; the map bundle gets it through globe_gui.css.
+   Change a value here and every page follows. Fonts are self-hosted (SIL OFL 1.1, see fonts/LICENSES.md). */
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 900;font-display:swap;src:url("fonts/schibsted-grotesk.woff2") format("woff2")}
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;src:url("fonts/newsreader.woff2") format("woff2")}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:200 800;font-display:swap;src:url("fonts/newsreader-italic.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;src:url("fonts/jetbrains-mono.woff2") format("woff2")}
+:root{color-scheme:dark;
+/* ground and surfaces: warm near-black, separated by hairlines and one tone step, never by shadow */
+--a-ground:#050506;--a-surface:#0D0D0F;--a-raised:#161618;--a-sunken:#000000;
+--a-line:rgba(255,255,255,.11);--a-line-strong:rgba(255,255,255,.24);
+--a-wash:rgba(255,255,255,.05);--a-wash-strong:rgba(255,255,255,.10);
+/* ink: warm off-white, three steps, all 4.5:1 or better on every surface */
+--a-ink:#FFFFFF;--a-ink-2:#BABAC0;--a-ink-3:#8F8F97;--a-ink-inverse:#050506;
+/* brand spark: the iris of the Argos eye. Used on the mark, the live dot and focus. Nowhere else. */
+--a-iris:#7AA7E0;
+/* action: ivory controls, calm blue text links */
+--a-action:#FFFFFF;--a-action-ink:#050506;--a-link:#9FC0EA;
+/* signal colours: they mean something and appear only on data */
+--a-red:#FF5A4F;--a-orange:#FF9F2E;--a-yellow:#FFD84A;--a-green:#3DD68C;--a-purple:#C58BFF;
+--a-blue:#6AA9FF;--a-teal:#4FD1C5;--a-pink:#FF7AB6;--a-indigo:#9AA2FF;--a-mint:#7BE0C3;--a-ok-fill:#1A7F37;--a-bad-fill:#C62828;--a-warn-fill:#B7791F;--a-info-fill:#0A84FF;
+/* type: three voices */
+--a-sans:"Schibsted Grotesk","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+--a-serif:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif;
+--a-display:"Schibsted Grotesk","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+--a-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+--a-t-micro:12px;--a-t-small:13px;--a-t-body:15px;--a-t-lead:17px;--a-t-title:22px;--a-t-display:34px;--a-t-hero:clamp(44px,8vw,112px);
+--a-read:20px;--a-measure:68ch;
+/* spacing: 4px rhythm */
+--a-1:4px;--a-2:8px;--a-3:12px;--a-4:16px;--a-5:24px;--a-6:32px;--a-7:48px;--a-8:72px;
+/* shape */
+--a-r-s:6px;--a-r-m:10px;--a-r-l:14px;--a-r-pill:999px;
+/* motion: quick, and one curve */
+--a-ease:cubic-bezier(.2,.8,.2,1);--a-fast:140ms;--a-med:260ms;--a-slow:520ms;
+/* film grain, self-made, 3% */
+--a-grain:none;
+}
+/* shared signature pieces, safe to load on any page */
+@keyframes a-iris-pulse{0%{transform:scale(1);opacity:1}60%{transform:scale(1.9);opacity:0}100%{transform:scale(1.9);opacity:0}}
+@keyframes a-confirm{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--a-iris) 55%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+@keyframes a-sheen{from{background-position:120% 0}to{background-position:-20% 0}}
+@keyframes a-blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.a-skel{border-radius:var(--a-r-s);background:linear-gradient(100deg,var(--a-wash) 40%,var(--a-wash-strong) 50%,var(--a-wash) 60%) 0 0/220% 100%;animation:a-sheen 1.4s linear infinite;color:transparent!important;user-select:none}
+.a-confirm{animation:a-confirm var(--a-slow) var(--a-ease)}
+.a-eye{display:inline-block;width:1.5em;height:1em;vertical-align:-.12em;color:var(--a-ink)}
+.a-eye .lid{transform-origin:50% 50%;animation:a-blink 5s infinite}
+.a-eye .ring{transform-origin:50% 50%;transform-box:fill-box;animation:a-iris-pulse 1.6s var(--a-ease) infinite}
+.a-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.a-skel,.a-eye .lid,.a-eye .ring,.a-confirm{animation:none!important}}

@@ -1,0 +1,166 @@
+{
+ "ps_downloader.ps1.txt": {
+  "ids": [
+   "dl_ps_iex_download",
+   "dl_ps_download",
+   "ps_hidden_noprofile",
+   "ps_exec_bypass"
+  ],
+  "lang": "powershell",
+  "level": "high"
+ },
+ "ps_encoded.ps1.txt": {
+  "ids": [
+   "ps_encoded_command",
+   "decoded_hidden",
+   "dl_ps_iex_download"
+  ],
+  "lang": "powershell",
+  "level": "high"
+ },
+ "nested_three_layers.txt": {
+  "ids": [
+   "decoded_hidden",
+   "dl_ps_iex_download"
+  ],
+  "lang": "unknown",
+  "level": "high"
+ },
+ "sh_dropper.sh.txt": {
+  "ids": [
+   "sh_curl_pipe_sh",
+   "sh_download_chmod",
+   "per_cron",
+   "rev_bash_dev_tcp"
+  ],
+  "lang": "bash",
+  "level": "high"
+ },
+ "bat_lolbins.bat.txt": {
+  "ids": [
+   "lol_certutil",
+   "lol_bitsadmin",
+   "lol_mshta",
+   "lol_regsvr32",
+   "per_schtasks",
+   "per_run_key"
+  ],
+  "lang": "batch",
+  "level": "high"
+ },
+ "vba_macro.vba.txt": {
+  "ids": [
+   "vba_autoexec",
+   "vba_http_download",
+   "vba_shell",
+   "vba_chr_build"
+  ],
+  "lang": "vba",
+  "level": "high"
+ },
+ "js_obf.js.txt": {
+  "ids": [
+   "js_wscript_shell",
+   "js_eval_decode",
+   "js_fromcharcode"
+  ],
+  "lang": "javascript",
+  "level": "suspicious"
+ },
+ "py_loader.py.txt": {
+  "ids": [
+   "py_exec_decode",
+   "py_os_system",
+   "rev_python"
+  ],
+  "lang": "python",
+  "level": "high"
+ },
+ "php_shell.php.txt": {
+  "ids": [
+   "php_eval_decode",
+   "php_system_request"
+  ],
+  "lang": "php",
+  "level": "high"
+ },
+ "ransom_cmds.bat.txt": {
+  "ids": [
+   "rans_shadow_delete",
+   "rans_recovery_off",
+   "rans_stop_services",
+   "rans_note"
+  ],
+  "lang": "batch",
+  "level": "high"
+ },
+ "credential_theft.txt": {
+  "ids": [
+   "cred_lsass",
+   "cred_sam_ntds",
+   "cred_browser_store",
+   "exf_webhook",
+   "cred_ssh_keys"
+  ],
+  "lang": "unknown",
+  "level": "high"
+ },
+ "evasion.ps1.txt": {
+  "ids": [
+   "eva_defender_disable",
+   "eva_defender_exclusion",
+   "eva_clear_win_logs",
+   "eva_amsi_bypass"
+  ],
+  "lang": "powershell",
+  "level": "high"
+ },
+ "reversed_string.ps1.txt": {
+  "ids": [
+   "decoded_hidden",
+   "dl_ps_iex_download"
+  ],
+  "lang": "powershell",
+  "level": "high"
+ },
+ "char_concat.ps1.txt": {
+  "ids": [
+   "ps_string_concat",
+   "ps_charcode"
+  ],
+  "lang": "powershell",
+  "level": "suspicious"
+ },
+ "long_one_liner.js.txt": {
+  "ids": [
+   "long_one_liner"
+  ],
+  "lang": "javascript",
+  "level": "suspicious"
+ },
+ "benign_backup.sh.txt": {
+  "ids": [],
+  "lang": "bash",
+  "level": "none"
+ },
+ "benign_services.ps1.txt": {
+  "ids": [],
+  "lang": "powershell",
+  "level": "none"
+ },
+ "benign_report.py.txt": {
+  "ids": [],
+  "lang": "python",
+  "level": "none"
+ },
+ "benign_widget.js.txt": {
+  "ids": [],
+  "lang": "javascript",
+  "level": "none"
+ },
+ "benign_copy.bat.txt": {
+  "ids": [],
+  "lang": "batch",
+  "level": "none"
+ }
+}

