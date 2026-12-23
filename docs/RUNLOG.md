@@ -41,3 +41,6 @@
 - 2026-12-23T06:20Z run 23b: research attempt not stored (dates unverified); no code changes; lock released
 - 2026-12-23T08:12Z run 23c: lock was released (06:20Z). PC reachable, HEAD 01b7cfd.
 - 2026-12-23T08:20Z run 23c: research intake validator + tests on branch overnight/research-intake-1223; lock released
+- 2026-12-23T10:20Z run 23d: PC reachable, HEAD 1ae557a on overnight/research-intake-1223 (not merged; PC index is stale vs HEAD, so nothing committed). Work Stream A research blocked: web fetch of the CISA advisories list was refused by the fetch permission layer (not an HTTP error); not worked around. No code changes; lock released.
+- 2026-12-23T12:12Z run 23e: lock was released (10:21Z). PC reachable, HEAD 1ae557a.
+- 2026-12-23T12:25Z run 23e: cleared stale HEAD.lock (delete permission granted), reset stale index, python tests pass, ff-merged research-intake branch (1ae557a) into PC main; push pending; Work Stream A research still blocked by fetch layer (not retried); lock released
