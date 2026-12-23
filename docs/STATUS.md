@@ -70,3 +70,12 @@ None vetted this run (no skill search was done; nothing installed).
 - Tests: all node and python tests pass except the jsdom-based ones (jsdom not installed on the PC; pre-existing).
 - Push is PENDING (no push from here; hourly job or PUSH-TO-GITHUB.bat).
 - Next: Work Stream A (sourced actor reporting), Actors page showing actor_reporting.json, "what changed since" view, indicator pivot.
+
+## Run 23b (2026-12-23 ~06:20Z) - no code shipped
+- Lock was released; PC HEAD 01b7cfd. Tried Work Stream A research: of three CISA advisory pages only one opened, and it was truncated with the release date not confirmed on the page; the other two failed (client error). Per the sourcing rules nothing was stored (same outcome as run 19a).
+- Next: try vendor or NCSC/DOJ pages whose date is printed in full; then add a validated `actor_research.json` input (url, date, 30-400 char own-words summary) merged by build_actor_reporting.py. Push still PENDING.
+
+## Run 23c (2026-12-23 ~08:15Z)
+- Added the validated intake for Work Stream A: `actor_research.json` (`{"entries":[{actor,title,url,date,publisher,summary,opened}]}`), merged by `build_actor_reporting.py` as rows with kind "research". An entry is kept only if the actor resolves to exactly one known actor, the URL is https, the date is a real past date, the summary is 30-400 chars of own words and `opened` is true (page was read). Rejections are printed, never raised. 2 new tests; all python suites pass. No research rows exist yet (file absent), so output is unchanged.
+- Branch overnight/research-intake-1223 on the PC. Push still PENDING.
+- Next: research with pages whose date is printed in full (vendor blogs, NCSC, DOJ), add entries to actor_research.json; show actor_reporting.json on the Actors page.
