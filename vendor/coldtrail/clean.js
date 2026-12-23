@@ -5,7 +5,7 @@ const PW = "password", KEY = "key", TOK = "token";
 // [what it is, words that must be present (lower case), pattern]. The part to hide is the named group `s`.
 const RULES = [
   [KEY, ["private key-----"], /(?<s>-----BEGIN [A-Z ]*PRIVATE KEY-----[^]*?(?:-----END [A-Z ]*PRIVATE KEY-----|$))/g],
-  [KEY, ["ghp_", "gho_", "ghu_", "ghs_", "ghr_", "github_pat_", "glpat-", "xox", "xapp-", "aiza", "_live_", "sk-", "npm_", "sg.", "hf_", "dop_v1_", "age-secret-key-"], /\b(?<s>(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}|glpat-[\w-]{18,}|xox[abeprs]-[\w-]{10,}|xapp-[\w-]{20,}|AIza[\w-]{30,}|(?:sk|rk|pk)_live_\w{16,}|sk-(?=[\w-]*\d)[\w-]{24,}|npm_\w{30,}|SG\.[\w-]{16,}\.[\w-]{16,}|hf_\w{30,}|dop_v1_\w{40,}|AGE-SECRET-KEY-\w{40,}))/g],
+  [KEY, ["ghp_", "gho_", "ghu_", "ghs_", "ghr_", "github_pat", "glpat-", "xox", "xapp-", "aiza", "_live_", "sk-", "npm_", "sg.", "hf_", "dop_v1_", "age-secret-key-"], /\b(?<s>(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat[_]\w{20,}|glpat-[\w-]{18,}|xox[abeprs]-[\w-]{10,}|xapp-[\w-]{20,}|AIza[\w-]{30,}|(?:sk|rk|pk)_live_\w{16,}|sk-(?=[\w-]*\d)[\w-]{24,}|npm_\w{30,}|SG\.[\w-]{16,}\.[\w-]{16,}|hf_\w{30,}|dop_v1_\w{40,}|AGE-SECRET-KEY-\w{40,}))/g],
   [TOK, ["eyj"], /\b(?<s>eyJ[\w-]{8,}\.[\w-]{8,}(?:\.[\w-]*)?)/g],
   [KEY, ["accountkey", "sharedaccesskey", "sharedsecret"], /\b(?:AccountKey|SharedAccessKey|SharedSecret)=(?<s>[A-Za-z0-9+/=]{20,})/gi],
   [KEY, ["sig="], /[?&]sig=(?<s>[^&\s"']{16,})/gi],
