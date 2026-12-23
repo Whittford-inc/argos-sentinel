@@ -55,3 +55,10 @@ None vetted this run (no skill search was done; nothing installed).
 - Browser check (cloud clone, headless): export, convergence, correlations, actors pages load with no console errors; datalab.html has the two known 404s (labels_all/index.json, agg.json). jsdom is absent so page-level export tests were skipped.
 - CI diff: update_all.py and ci/refresh-data.yml have no changes versus origin/main in this commit. Push is PENDING (cannot push from here; the hourly job or PUSH-TO-GITHUB.bat does it).
 - Next: add export/convergence to argos_nav.js if not linked; Work Stream A research with pages opened and dates confirmed on the page.
+
+## Run 20a (2026-12-20 ~08:15Z)
+- Lock was released (2026-12-19T15:57Z); PC and clone in sync at ad56538. PC tree holds uncommitted hourly-refresh edits (argos_hero.js, argos_ux.js, datalab.html, honeypot.html, hotsheet.html, stories.json); this run touches none of them.
+- Shipped on branch overnight/caseboard-1220: account-free case board (IDEAS #10, capability 7). `argos_case.js` (logic, node-testable), `case.html` (page), `tests/case.test.js` (37 checks). The case lives in the URL fragment (`#c=`) and in exported/imported JSON only; nothing is stored or sent. Guards: a "documented" link needs an http(s) source URL (otherwise use lead); leads are labelled "inferred, not proof"; hostile fragments/files are sanitized (type whitelist, length caps, http(s)-only URLs, item/link caps); suggestions come from correlations.json and are always added as lead.
+- Browser check (headless Chromium): add actor/CVE, note with HTML (rendered as text), link, reopen from URL, briefing; no console errors. Quick-jump entries added in argos_nav.js for case board, converging signals and correlations. Existing tests pass (export 1217, datalab_query 79, python suites OK).
+- CI: update_all.py and ci/refresh-data.yml unchanged. Push still PENDING.
+- Not done: Work Stream A web research (no new sourced articles or indicators this run), coverage table unchanged. Next: "Add to case" buttons on actors/convergence pages; STIX export of a case; why-linked panel.

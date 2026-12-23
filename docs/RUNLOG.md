@@ -35,3 +35,4 @@
 - 2026-12-22T12:40Z run 22e: explorer.html + tests merged to PC main (ff); tests pass; push pending; lock released
 - 2026-12-22T12:45Z run 22e: committed untracked object explorer from earlier run (kept it over my duplicate), quick-jump entries; merged to PC main (ff); tests pass; push pending; lock released
 - 2026-12-22T12:50Z run 22e: delete permission DECLINED by owner, so ff-merge of 70a1bf6 (explorer + quick-jump entries) could not finish (git cannot remove its own index.lock). Explorer files restored untracked in the working tree, bundle argos-run22e2.bundle.tmp left in the PC folder (HEAD ref). To finish: git fetch argos-run22e2.bundle.tmp HEAD; git merge --ff-only FETCH_HEAD (move explorer.html argos_explorer.js tests/explorer.test.js aside first, identical). Lock released.
+- 2026-12-20T08:20Z run 20a: built case board (argos_case.js, case.html, tests/case.test.js) on overnight/caseboard-1220; tests pass
