@@ -47,3 +47,4 @@
 - 2026-12-24T04:34:46Z run 24a: research intake now filled (32 reports, 19 groups), first sourced actor+flaw flags, scoring fixes, Actors page reporting list; merged origin/main (Hunt page) into the PC folder; push pending (secret scan false alarm on _backup_nav/secscan.py, owner to move it)
 - 2026-12-24T06:25Z run 24b: took over stale lock (04:32Z run 24a). Added 5 ESET-sourced research entries, rebuilt, tests pass; merged to PC; push pending
 - 2026-12-24T08:30Z run 24c: added Turla StockStay entry (SecurityWeek 2026-06-26, page read); skipped SecurityWeek Sandworm grain piece (Nov 2025, outside window); rebuilt, tests run
+- 2026-12-24T13:30Z run 24d: PC and clone in sync (a9c4bb7, 38 reports). Search found only the ESET Q2-Q3 2026 report, already stored; no new entries, no code changes. Python tests pass. Push still PENDING (owner: move _backup_nav/secscan.py, see run 24a). Lock released
