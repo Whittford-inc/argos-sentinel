@@ -129,3 +129,8 @@ APT28 / two flaws: Trellix and Trend Micro state it; Trend Micro has not confirm
 - Added 5 own-words entries from one ESET report (28 Oct 2026, page read) for MuddyWater, Lazarus, Gamaredon, ScarCruft, OilRig: 37 hand-read reports, 24 groups. Actors with linked reporting now 26 of 949 (62 articles). Convergence rebuilt (4 actor+flaw flags unchanged); all python and node tests pass.
 - Not stored: The Record OilRig/Iraq (printed date Sep 2024) and Cyber Security News FIN7 domains (printed date Jul 2024): outside the 12-month window.
 - Indicators still 0. Push still PENDING (owner: move _backup_nav/secscan.py, see run 24a).
+
+## Run 24c (2026-12-24 ~08:15Z)
+- Added 1 own-words entry (Turla, StockStay backdoor; SecurityWeek, printed date 2026-06-26, page read): 38 hand-read reports. Actors with linked reporting 26 of 949 (63 articles). Convergence and actor_reporting rebuilt; python tests pass.
+- Not stored: SecurityWeek Sandworm grain-sector piece (printed Nov 2025, outside the 12-month window).
+- Merged to PC main (ff, 5a64f27). Push still PENDING (owner: move _backup_nav/secscan.py; see run 24a). No push attempted; no CI file changes.

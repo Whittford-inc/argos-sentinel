@@ -46,3 +46,4 @@
 - 2026-12-23T12:25Z run 23e: cleared stale HEAD.lock (delete permission granted), reset stale index, python tests pass, ff-merged research-intake branch (1ae557a) into PC main; push pending; Work Stream A research still blocked by fetch layer (not retried); lock released
 - 2026-12-24T04:34:46Z run 24a: research intake now filled (32 reports, 19 groups), first sourced actor+flaw flags, scoring fixes, Actors page reporting list; merged origin/main (Hunt page) into the PC folder; push pending (secret scan false alarm on _backup_nav/secscan.py, owner to move it)
 - 2026-12-24T06:25Z run 24b: took over stale lock (04:32Z run 24a). Added 5 ESET-sourced research entries, rebuilt, tests pass; merged to PC; push pending
+- 2026-12-24T08:30Z run 24c: added Turla StockStay entry (SecurityWeek 2026-06-26, page read); skipped SecurityWeek Sandworm grain piece (Nov 2025, outside window); rebuilt, tests run
