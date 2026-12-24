@@ -67,11 +67,23 @@ class T_(unittest.TestCase):
 
     def test_single_source_label(self):
         r = bc.build(sample(), T)
-        self.assertTrue(all(s["single_source"] == (s["sources"] <= 1) for s in r["signals"]))
+        self.assertTrue(all(s["single_source"] == (s["sources"] <= 1) for s in r["signals"] if s["type"] != "actor_cve"))
+        for s in r["signals"]:  # stricter for actor_cve: the KEV record says nothing about the actor
+            if s["type"] == "actor_cve": self.assertEqual(s["single_source"], len({e["p"] for e in s["evidence"] if e["u"] != bc.KEV_URL}) <= 1)
 
     def test_none_found_not_padded(self):
         g = bc.build(sample(), T)["gaps"]
         self.assertTrue(all(("note" in v) == (v["n"] == 0) for v in g.values() if v["n"] is not None))
 
+    def test_research_flag_only_for_stated_cve(self):
+        inp = sample(); inp["wn"] = []; today = datetime.date(2026, 12, 16)
+        e = {"actor": "G1", "title": "Report that prints CVE-2026-1111 in its title", "url": "https://example.org/r", "date": "2026-06-01", "summary": "An own-words summary that is long enough.", "opened": True}
+        inp["research"] = {"entries": [e]}
+        self.assertEqual([s for s in bc.build(inp, today)["signals"] if s["type"] == "actor_cve"], [])  # printed is not tied
+        inp["research"] = {"entries": [dict(e, cves=["CVE-2026-1111"])]}
+        f = [s for s in bc.build(inp, today)["signals"] if s["type"] == "actor_cve"]
+        self.assertEqual(len(f), 1); self.assertTrue(f[0]["single_source"]); self.assertIn("not proof", f[0]["why"])  # KEV record does not corroborate the actor
+        inp["research"] = {"entries": [dict(e, cves=["CVE-2026-1111"], date="2025-11-01")]}
+        self.assertEqual([s for s in bc.build(inp, today)["signals"] if s["type"] == "actor_cve"], [])  # older than 12 months
 if __name__ == "__main__":
     unittest.main()

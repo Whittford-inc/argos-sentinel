@@ -21,13 +21,18 @@ are not matched, because mentions are usually defenders.
 | Type | Rule | Score (0-100, parts shown on every row) |
 |---|---|---|
 | actor_cve | Actor and a KEV CVE in the same item | KEV listing 30, active exploitation 10, publishers 10/20/30, recency 15/8/3, KEV added within 30 days 10. Hub down-weight -50% if the CVE is named with more than 4 actors; roundup down-weight -25% if every item names 3+ actors |
-| choke | 3+ recently reported actors share a technique or tool used by under about 30% of ATT&CK groups (rarity weight ln(N/df) at least 1.2); or a KEV CVE named with 3+ actors in 2+ items | 10 x actors x rarity, capped. A technique every group uses scores 0 |
+| choke | 3+ recently reported actors share a technique or tool used by under about 30% of ATT&CK groups (rarity weight ln(N/df) at least 1.2); or a KEV CVE named with 3+ actors in 2+ items | 100 x (1 - e^(-actors x rarity / 12)). The earlier 10 x actors x rarity hit the cap for dozens of rows once more actors had reporting. A technique every group uses scores 0 |
 | cluster | Country: 5+ ransomware claims in 14 days plus at least one other kind (cyber reports for the country, reported actors based there). Sector: 5+ claims plus keyword-matched cyber reports | Claims (log scaled), groups, reports, actors, surge (7 days vs the 7 before) |
 | geo | Conflict, trade or sanctions items for a country (60 days) plus recently reported actors based in or sponsored by it | Items, item kinds, actors, actor recency |
 
 `basis` is `documented` only when at least one evidence item is from a primary publisher (government or the vendor that owns the product); otherwise
 `inferred`. Every current signal is labelled inferred unless a primary publisher is in the evidence. A signal with one source is labelled
 **single source**. The build fails if any signal has no http(s) evidence link.
+
+**Reports read by hand (`actor_research.json`, added 2026-12-24).** A CVE counts for an actor only if the entry lists it under `cves`, which means
+the page itself says that actor used it; a CVE merely printed on the page does not count. These pairs use a 12-month window (they score the lowest
+recency points), text-matched pairs stay at 90 days. If the publisher adds a caveat it is shown in the evidence. For `actor_cve`, the KEV record
+confirms the flaw and not the actor, so it does not count when deciding whether a flag is **single source**.
 
 ## Gaps
 No reporting in the held data; techniques but no reporting; no reported country; countries with claims but no tracked actor; no actor-by-sector

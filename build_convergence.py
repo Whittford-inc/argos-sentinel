@@ -33,7 +33,8 @@ NAME_STOP = {"silence", "inception", "strider", "equation", "dust storm", "outla
 PRIMARY = ("cisa.gov", "fbi.gov", "ic3.gov", "justice.gov", "treasury.gov", "ncsc.gov.uk", "cyber.gov.au", "cert.europa.eu",
            "ssi.gouv.fr", "bsi.bund.de", "cyber.gc.ca", "nsa.gov", "state.gov", "microsoft.com", "cloud.google.com", "mandiant.com",
            "cisco.com", "talosintelligence.com", "paloaltonetworks.com", "crowdstrike.com", "welivesecurity.com", "sentinelone.com",
-           "fortinet.com", "ivanti.com", "msrc.microsoft.com", "unit42.paloaltonetworks.com", "checkpoint.com", "trendmicro.com")
+           "fortinet.com", "ivanti.com", "msrc.microsoft.com", "unit42.paloaltonetworks.com", "checkpoint.com", "trendmicro.com",
+           "eset.com", "trellix.com")
 # Names that are ordinary words: match only when followed by a word that makes it a group name ("Play ransomware", "Cobalt Group")
 AMBIG = {"play": r"\s+(?:ransomware|group|gang)", "cobalt": r"\s+(?:group|gang)"}
 # Government bodies that appear in actor lists as sponsors or in attributions: mentions are usually defenders, so they are not matched
@@ -76,7 +77,8 @@ def load_inputs():
     return {k: jl(f, d) for k, f, d in [
         ("links", "actor_links.json", {}), ("origin", "actor_origin.json", {}), ("kev", "kev.json", {}),
         ("vuln", "vulnrichment.json", {}), ("wn", "world_news.json", []), ("rss", "cyber_rss.json", {}),
-        ("stories", "stories.json", {}), ("legal", "legal_items.json", []), ("feeds", "threat_feeds.json", {})]}
+        ("stories", "stories.json", {}), ("legal", "legal_items.json", []), ("feeds", "threat_feeds.json", {}),
+        ("research", "actor_research.json", {})]}
 
 def items_from(inp):
     """One flat list of dated, linked items. Text is only used for matching, never copied into output."""
@@ -96,6 +98,14 @@ def items_from(inp):
         txt = s.get("title", "") + " " + " ".join(s.get("takeaways", []))
         out.append({"d": str(s.get("updated") or s.get("started"))[:10], "u": srcs[0], "h": s.get("title", ""), "x": txt, "iso": "", "c": "Story", "kind": "Argos threat story (first cited source)"})
     return out
+
+def research_items(inp, acts, today):
+    """Hand-read reports (actor_research.json) as items. The actor and the CVEs are stated per entry by whoever read the page, so nothing
+    is matched on text: a CVE counts only if the entry lists it under "cves". Same validation as the Actors page rows."""
+    from build_actor_reporting import validate_research
+    rows, _ = validate_research(inp.get("research") or {}, acts, today)
+    return [{"d": r["d"], "u": r["u"], "h": r["t"], "x": "", "iso": "", "c": "Research", "kind": "report read for this actor" + (" (%s)" % r["cn"] if r.get("cn") else ""),
+             "aids": [aid], "cves": r.get("cv", [])} for aid, rs in rows.items() for r in rs]
 
 def actor_table(inp):
     """ATT&CK groups plus the 'other' MISP actors, with names matched whole-word and case-sensitive. An alias that points to
@@ -122,6 +132,9 @@ def mentions(items, acts):
     """actor id -> list of item indexes; item index -> set of actor ids"""
     by_a = collections.defaultdict(list); by_i = collections.defaultdict(set)
     for i, it in enumerate(items):
+        if it.get("aids"):  # stated by the reader, not matched
+            for aid in it["aids"]: by_a[aid].append(i); by_i[i].add(aid)
+            continue
         for a in acts:
             if a["rx"] and a["rx"].search(it["x"]):
                 by_a[a["id"]].append(i); by_i[i].add(a["id"])
@@ -145,14 +158,14 @@ def score_actor_cve(kev_listed, active, publishers, last_age, kev_age, n_actors_
 
 def score_choke(n_active, df, n_total):
     w = idf(n_total, df)
-    raw = 10 * n_active * w
-    return min(100, round(raw)), [("Active actors", n_active, "recently reported actors that use it"), ("Rarity weight", round(w, 2), "ln(%d groups / %d using it); common techniques score low" % (n_total, df)), ("Score", min(100, round(raw)), "10 x actors x rarity, capped at 100")]
+    sc = round(100 * (1 - math.exp(-n_active * w / 12)))  # rises with both and never flattens at 100, however many actors have reporting
+    return sc, [("Active actors", n_active, "recently reported actors that use it"), ("Rarity weight", round(w, 2), "ln(%d groups / %d using it); common techniques score low" % (n_total, df)), ("Score", sc, "100 x (1 - e^(-actors x rarity / 12))")]
 
 # ---------- build ----------
 def build(inp, today):
     t0 = today
     acts = actor_table(inp); N = sum(1 for a in acts if a["att"])
-    items = items_from(inp)
+    items = items_from(inp) + research_items(inp, acts, today)
     kev = {v["cveID"].upper(): v for v in (inp.get("kev") or {}).get("vulnerabilities", [])}
     vul = (inp.get("vuln") or {}).get("cves", {})
     by_a, by_i = mentions(items, acts)
@@ -165,8 +178,9 @@ def build(inp, today):
     pair = collections.defaultdict(list)  # (actor, cve) -> item idx
     cve_actors = collections.defaultdict(set)
     for i, it in enumerate(items):
-        if age(it["d"]) > 90 or i not in by_i: continue
-        for c in {m.upper() for m in CVE_RX.findall(it["x"])}:
+        stated = "cves" in it
+        if age(it["d"]) > (365 if stated else 90) or i not in by_i: continue
+        for c in ({m.upper() for m in it["cves"]} if stated else {m.upper() for m in CVE_RX.findall(it["x"])}):
             if c in kev:
                 for aid in by_i[i]:
                     pair[(aid, c)].append(i); cve_actors[c].add(aid)
@@ -178,10 +192,12 @@ def build(inp, today):
         e = [ev(items[i]["u"], items[i]["h"], items[i]["d"], items[i]["kind"]) for i in sorted(set(idx), key=lambda i: items[i]["d"], reverse=True)[:6]]
         e.append(ev(KEV_URL, "%s: %s %s" % (c, k.get("vendorProject", ""), k.get("product", "")), k.get("dateAdded", ""), "CISA KEV record"))
         a = A[aid]; dates = [items[i]["d"] for i in idx]
+        st = [i for i in idx if "cves" in items[i]]
+        end = ("In %d of them, read for this site, the publisher says this actor used the flaw. That is an attribution, not proof." % len({items[i]["u"] for i in st})) if st else "This is a co-mention, not attribution."
         sigs.append({"id": "ac:%s:%s" % (aid, c), "type": "actor_cve", "title": "%s named with %s" % (a["n"], c), "subject": {"actor": a["n"], "cve": c},
                      "score": sc, "breakdown": [{"k": k_, "v": v, "why": w} for k_, v, w in bd], "evidence": e, "first": min(dates), "last": max(dates),
                      "sources": len(pubs) + 1, "basis": "documented" if any(is_primary(items[i]["u"]) for i in idx) else "inferred",
-                     "why": "%s and %s (%s %s, in CISA KEV since %s) appear together in %d recent item(s) from %d publisher(s). This is a co-mention, not attribution." % (a["n"], c, k.get("vendorProject", ""), k.get("product", ""), k.get("dateAdded", "?"), len(set(idx)), len(pubs)),
+                     "why": "%s and %s (%s %s, in CISA KEV since %s) appear together in %d item(s) from %d publisher(s). %s" % (a["n"], c, k.get("vendorProject", ""), k.get("product", ""), k.get("dateAdded", "?"), len(set(idx)), len(pubs), end),
                      "country": sorted(a["cc"] | a["sp"]), "sector": []})
 
     # 2. choke points (ATT&CK groups only: technique and tool lists exist only for them)
@@ -291,6 +307,8 @@ def build(inp, today):
 
     for s in sigs:
         s["single_source"] = s["sources"] <= 1
+        if s["type"] == "actor_cve":  # the KEV record confirms the flaw, not the actor, so it does not count here
+            s["single_source"] = len({e["p"] for e in s["evidence"] if e["u"] != KEV_URL}) <= 1
         s["inferred"] = s["basis"] == "inferred"
         s["label"] = LABEL
     sigs.sort(key=lambda s: (-s["score"], s["id"]))

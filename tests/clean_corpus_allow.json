@@ -21,5 +21,16 @@
    "decoded_hidden"
   ],
   "reason": "The draft-rule builder lists common Windows loader API names (VirtualAlloc, VirtualProtect, LoadLibrary) so it can leave them out of generated YARA rules, and the email triage decodes base64 and quoted-printable message parts and names phishing patterns to look for. These are strings it searches for and data it decodes, not behaviour."
+ },
+ "vendor/coldtrail/demo.js": {
+  "ids": [
+   "cred_lsass",
+   "eva_clear_win_logs",
+   "lol_certutil",
+   "per_schtasks",
+   "cred_ssh_keys",
+   "lol_rundll32_abuse"
+  ],
+  "reason": "The Hunt page's practice data: an invented intrusion written as log rows, with made-up names and documentation-only addresses. The command lines are text in those rows for the hunter to find; nothing in the file runs them or uses the network."
  }
 }

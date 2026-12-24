@@ -3,7 +3,7 @@
 build_convergence.py), newest first. Each row has title, date, URL, publisher and, for news items, the repo's own 1-3 sentence summary.
 Co-mention is not attribution: every row is a lead ("reported, not proof"). Nothing is fetched, nothing is invented.
 Indicators are not touched here. Stdlib only. Usage: python3 build_actor_reporting.py [--dry-run] [--asof YYYY-MM-DD]"""
-import json, os, sys, datetime
+import json, os, re, sys, datetime
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 import build_convergence as bc
 
@@ -14,14 +14,21 @@ def load_research(path, acts, today):
     try:
         with open(path, encoding="utf-8") as f: doc = json.load(f)
     except (OSError, ValueError): return {}, []
+    return validate_research(doc, acts, today)
+
+def validate_research(doc, acts, today):
+    """Optional per entry: "cves" (only those the page itself says this actor used), "techniques" (ATT&CK IDs printed on the page as this
+    actor's), "cve_note" (the publisher's own caveat, short). A malformed ID rejects the entry."""
     byname = {}
     for a in acts:
         for nm in [a["id"], a["n"]] + [n for n in a["names"]]: byname.setdefault(nm.lower(), set()).add(a["id"])
+    known = {a["id"] for a in acts}
     out, bad = {}, []
     for i, e in enumerate(doc.get("entries", []) if isinstance(doc, dict) else []):
         def no(r): bad.append((i, r))
         if not isinstance(e, dict): no("not an object"); continue
-        ids = byname.get(str(e.get("actor", "")).strip().lower(), set())
+        key = str(e.get("actor", "")).strip()
+        ids = {key} if key in known else byname.get(key.lower(), set())  # an exact actor id always wins over an alias
         if len(ids) != 1: no("actor unknown or ambiguous"); continue
         u = str(e.get("url", ""))
         if not u.startswith("https://") or " " in u: no("url must be https"); continue
@@ -32,7 +39,14 @@ def load_research(path, acts, today):
         if not t: no("no title"); continue
         if not 30 <= len(sm) <= 400: no("summary must be 30-400 chars"); continue
         if e.get("opened") is not True: no("page not marked opened"); continue
-        out.setdefault(next(iter(ids)), []).append({"t": t[:200], "d": d.isoformat(), "u": u, "p": str(e.get("publisher") or bc.pub(u)), "k": "research", "s": sm})
+        cv, tt = e.get("cves") or [], e.get("techniques") or []
+        if not all(isinstance(c, str) and re.fullmatch(r"CVE-\d{4}-\d{4,7}", c) for c in cv): no("bad CVE id"); continue
+        if not all(isinstance(c, str) and re.fullmatch(r"T\d{4}(\.\d{3})?", c) for c in tt): no("bad technique id"); continue
+        row = {"t": t[:200], "d": d.isoformat(), "u": u, "p": str(e.get("publisher") or bc.pub(u)), "k": "research", "s": sm}
+        if cv: row["cv"] = sorted(set(cv))
+        if tt: row["tt"] = sorted(set(tt))
+        if e.get("cve_note"): row["cn"] = str(e["cve_note"])[:160]
+        out.setdefault(next(iter(ids)), []).append(row)
     return out, bad
 
 def build(inp, today, research=None):

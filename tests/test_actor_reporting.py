@@ -33,4 +33,11 @@ class T(unittest.TestCase):
         g = ar.build(inp, today, rs)["G1"]
         self.assertIn("https://example.org/r", [a["u"] for a in g["articles"]])
         self.assertEqual([a["d"] for a in g["articles"]], sorted([a["d"] for a in g["articles"]], reverse=True))
+    def test_research_ids(self):
+        inp = sample(); acts = ar.bc.actor_table(inp); today = datetime.date(2026, 12, 16)
+        g = {"actor": "G1", "title": "Report", "url": "https://example.org/r", "date": "2026-12-01", "summary": "An own-words summary that is long enough.", "opened": True}
+        ok, bad = ar.validate_research({"entries": [dict(g, cves=["CVE-2026-1111"], techniques=["T1059.001"]), dict(g, cves=["cve 1"]), dict(g, techniques=["1059"])]}, acts, today)
+        self.assertEqual(ok["G1"][0]["cv"], ["CVE-2026-1111"]); self.assertEqual(ok["G1"][0]["tt"], ["T1059.001"]); self.assertEqual(len(bad), 2)
+        acts[1]["names"] = acts[1]["names"] + ["G1"]  # another actor lists this id as an alias
+        ok, bad = ar.validate_research({"entries": [dict(g)]}, acts, today); self.assertEqual(list(ok), ["G1"]); self.assertEqual(bad, [])
 if __name__ == "__main__": unittest.main()
