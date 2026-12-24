@@ -6,7 +6,8 @@ rem Hourly job: refresh every feed and page, scan for secrets, then publish to G
  echo === %date% %time% refresh
  python update_all.py
  echo === backup
- powershell -NoProfile -Command "$d=Join-Path (Resolve-Path '%~dp0..\..\..').Path 'backups'; New-Item -ItemType Directory -Force $d | Out-Null; $t=Get-Date -Format 'yyyy-MM-dd'; foreach($f in 'stories.json','alerts.json','kev.json','epss.json','arxiv_cs_cr.json'){ if(Test-Path $f){ Copy-Item $f (Join-Path $d ($f -replace '\.json$',('_'+$t+'.json'))) -Force } }"
+rem Backup runs in a job with a 120 s limit and no stdin, so a hung copy can never block the hourly run
+ powershell -NoProfile -NonInteractive -Command "$d=Join-Path (Resolve-Path '%~dp0..\..\..').Path 'backups'; New-Item -ItemType Directory -Force $d | Out-Null; $t=Get-Date -Format 'yyyy-MM-dd'; $j=Start-Job -ArgumentList $d,$t,(Get-Location).Path -ScriptBlock { param($d,$t,$p); Set-Location $p; foreach($f in 'stories.json','alerts.json','kev.json','epss.json','arxiv_cs_cr.json'){ if(Test-Path $f){ Copy-Item $f (Join-Path $d ($f -replace '\.json$',('_'+$t+'.json'))) -Force } } }; if(-not (Wait-Job $j -Timeout 120)){ Write-Output 'backup timed out, skipped'; Stop-Job $j }; Remove-Job $j -Force" < nul
  echo === fold Llama tags into the site
  python build_llm_tags.py
 python build_labels_feed.py
