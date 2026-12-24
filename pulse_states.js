@@ -63,8 +63,11 @@
   function setWall(on, remember) {
     if (on) root.setAttribute("data-wall", ""); else root.removeAttribute("data-wall");
     if (remember) { try { localStorage.setItem("pulse_wall", on ? "1" : "0"); } catch (e) {} }
-    scale();
+    scale(); if (window._stage) window._stage();
+    if (on) window.scrollTo(0, 0);
+    var wb = document.querySelector('[data-act="wall"]'); if (wb) wb.setAttribute("aria-pressed", on ? "true" : "false");
   }
+  window.argosWall = function () { setWall(!wallOn(), true); };   /* the button in the globe controls */
   var pref = qs.get("wall"), saved = null; try { saved = localStorage.getItem("pulse_wall"); } catch (e) {}
   setWall(pref === "1" || (pref == null && saved === "1"), false);
   window.addEventListener("resize", scale);

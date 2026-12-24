@@ -1,6 +1,6 @@
 /* Argos Sentinel: synthesized "assistant interface" sound design for the Pulse (home) page, in the spirit of a sci-fi HUD.
    Web Audio only: no sound files, no speech, no network. Boot sequence on page load (or on your first click/key if the browser
-   blocks sound), quiet hover ticks and click blips on links and buttons. Buttons bottom-left: Sound on/off (remembered) and Play. */
+   blocks sound), quiet hover ticks and click blips on links and buttons. Button in the globe controls: Sound on/off (remembered). */
 (function(){
 if(window.__argosSnd)return;window.__argosSnd=1;
 var KEY="argos_sound",on=function(){try{return localStorage.getItem(KEY)==="on"}catch(e){return false}};  /* off unless the visitor turns it on */
@@ -145,7 +145,7 @@ function btn(){
  b.style.cssText="position:fixed;left:12px;bottom:12px;z-index:2147482000;font:500 12px/1 system-ui,-apple-system,Segoe UI,sans-serif;padding:8px 12px;min-height:32px;border-radius:99px;border:1px solid rgba(128,128,128,.4);background:rgba(20,20,24,.72);color:#f5f5f7;cursor:pointer;backdrop-filter:blur(6px)";
  var paint=function(){b.textContent="Sound: "+(on()?"on":"off");b.setAttribute("aria-pressed",on()?"true":"false");b.setAttribute("aria-label","Interface sounds "+(on()?"on, click to turn off":"off, click to turn on"))};
  b.onclick=function(){try{localStorage.setItem(KEY,on()?"off":"on")}catch(e){}paint();if(on())chime(true)};
- paint();document.body.appendChild(b);
+ paint();var slot=document.getElementById("sndslot");if(slot){b.style.cssText="";slot.appendChild(b)}else document.body.appendChild(b);
 }
 var SEL="a,button,[role=button],.pnav a,.lay button";
 function ui(){
