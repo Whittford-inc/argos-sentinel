@@ -16,4 +16,21 @@ class T(unittest.TestCase):
     def test_every_row_has_link(self):
         for v in ar.build(sample(), datetime.date(2026, 12, 16)).values():
             for a in v["articles"]: self.assertTrue(a["u"].startswith("http") and a["d"])
+    def _w(self, entries):
+        import tempfile, json
+        f = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8"); json.dump({"entries": entries}, f); f.close(); return f.name
+    def test_research_validation(self):
+        inp = sample(); acts = ar.bc.actor_table(inp); today = datetime.date(2026, 12, 16)
+        good = {"actor": "G1", "title": "Report", "url": "https://example.org/r", "date": "2026-12-01", "summary": "An own-words summary that is long enough.", "opened": True}
+        cases = [dict(good), dict(good, opened=False), dict(good, url="http://x.org/a"), dict(good, date="2027-01-01"), dict(good, summary="short"),
+                 dict(good, actor="nobody"), dict(good, date="12/01/2026")]
+        ok, bad = ar.load_research(self._w(cases), acts, today)
+        self.assertEqual(len(ok.get("G1", [])), 1); self.assertEqual(len(bad), 6)
+        self.assertEqual(ar.load_research("/no/such/file.json", acts, today), ({}, []))
+    def test_research_merged_with_link(self):
+        inp = sample(); today = datetime.date(2026, 12, 16)
+        rs = {"G1": [{"t": "R", "d": "2026-12-01", "u": "https://example.org/r", "p": "example.org", "k": "research", "s": "x" * 40}]}
+        g = ar.build(inp, today, rs)["G1"]
+        self.assertIn("https://example.org/r", [a["u"] for a in g["articles"]])
+        self.assertEqual([a["d"] for a in g["articles"]], sorted([a["d"] for a in g["articles"]], reverse=True))
 if __name__ == "__main__": unittest.main()

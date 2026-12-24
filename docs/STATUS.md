@@ -55,3 +55,35 @@ None vetted this run (no skill search was done; nothing installed).
 - Browser check (cloud clone, headless): export, convergence, correlations, actors pages load with no console errors; datalab.html has the two known 404s (labels_all/index.json, agg.json). jsdom is absent so page-level export tests were skipped.
 - CI diff: update_all.py and ci/refresh-data.yml have no changes versus origin/main in this commit. Push is PENDING (cannot push from here; the hourly job or PUSH-TO-GITHUB.bat does it).
 - Next: add export/convergence to argos_nav.js if not linked; Work Stream A research with pages opened and dates confirmed on the page.
+
+## Run 20a (2026-12-20 ~08:15Z)
+- Lock was released (2026-12-19T15:57Z); PC and clone in sync at ad56538. PC tree holds uncommitted hourly-refresh edits (argos_hero.js, argos_ux.js, datalab.html, honeypot.html, hotsheet.html, stories.json); this run touches none of them.
+- Shipped on branch overnight/caseboard-1220: account-free case board (IDEAS #10, capability 7). `argos_case.js` (logic, node-testable), `case.html` (page), `tests/case.test.js` (37 checks). The case lives in the URL fragment (`#c=`) and in exported/imported JSON only; nothing is stored or sent. Guards: a "documented" link needs an http(s) source URL (otherwise use lead); leads are labelled "inferred, not proof"; hostile fragments/files are sanitized (type whitelist, length caps, http(s)-only URLs, item/link caps); suggestions come from correlations.json and are always added as lead.
+- Browser check (headless Chromium): add actor/CVE, note with HTML (rendered as text), link, reopen from URL, briefing; no console errors. Quick-jump entries added in argos_nav.js for case board, converging signals and correlations. Existing tests pass (export 1217, datalab_query 79, python suites OK).
+- CI: update_all.py and ci/refresh-data.yml unchanged. Push still PENDING.
+- Not done: Work Stream A web research (no new sourced articles or indicators this run), coverage table unchanged. Next: "Add to case" buttons on actors/convergence pages; STIX export of a case; why-linked panel.
+
+## Run 23a (2026-12-23 ~04:30Z)
+- Merged the account-free case board (case.html, argos_case.js, 37 checks) into PC main; it had been left on branch overnight/caseboard-1220. Owner granted delete permission this session; stale index.lock cleared.
+- New `trust.html` (capability 9, coverage and trust): objects, links, distinct sources, documented share, single-source share, corroborated share (2+ publishers), per-type tables, freshness and the gaps with "what would fill it". Computed in the browser from ontology.json, convergence.json, actor_reporting.json. `tests/trust.test.js` passes. Quick-jump entry added in argos_nav.js.
+- Finding worth knowing: 94.9% of links are documented but 81.4% rest on one source and 0% have two publishers, because nearly all are MITRE ATT&CK. "Documented" is not "corroborated"; Work Stream A reporting is what changes that.
+- Tests: all node and python tests pass except the jsdom-based ones (jsdom not installed on the PC; pre-existing).
+- Push is PENDING (no push from here; hourly job or PUSH-TO-GITHUB.bat).
+- Next: Work Stream A (sourced actor reporting), Actors page showing actor_reporting.json, "what changed since" view, indicator pivot.
+
+## Run 23b (2026-12-23 ~06:20Z) - no code shipped
+- Lock was released; PC HEAD 01b7cfd. Tried Work Stream A research: of three CISA advisory pages only one opened, and it was truncated with the release date not confirmed on the page; the other two failed (client error). Per the sourcing rules nothing was stored (same outcome as run 19a).
+- Next: try vendor or NCSC/DOJ pages whose date is printed in full; then add a validated `actor_research.json` input (url, date, 30-400 char own-words summary) merged by build_actor_reporting.py. Push still PENDING.
+
+## Run 23c (2026-12-23 ~08:15Z)
+- Added the validated intake for Work Stream A: `actor_research.json` (`{"entries":[{actor,title,url,date,publisher,summary,opened}]}`), merged by `build_actor_reporting.py` as rows with kind "research". An entry is kept only if the actor resolves to exactly one known actor, the URL is https, the date is a real past date, the summary is 30-400 chars of own words and `opened` is true (page was read). Rejections are printed, never raised. 2 new tests; all python suites pass. No research rows exist yet (file absent), so output is unchanged.
+- Branch overnight/research-intake-1223 on the PC. Push still PENDING.
+- Next: research with pages whose date is printed in full (vendor blogs, NCSC, DOJ), add entries to actor_research.json; show actor_reporting.json on the Actors page.
+
+## Run 23d (2026-12-23 ~10:20Z) - no code shipped
+- Work Stream A research blocked again: the fetch of the CISA advisories list was refused by the fetch permission layer (PROVENANCE_REQUIRED), so no advisory dates could be read. Not worked around. Search results seen were from Aug 2025, outside the 12-month window. Nothing stored.
+- Housekeeping for owner: branch overnight/research-intake-1223 (1ae557a) is unmerged; its index shows staged deletions of STATUS/test lines versus HEAD (stale index), so run `git reset` then review before merging. Push still PENDING.
+
+## Run 23e (2026-12-23 ~12:25Z)
+- Cleared stale .git/HEAD.lock and reset the stale index; all python suites pass; fast-forwarded main to 1ae557a (actor_research.json intake, 2 tests). Branch deleted. Push still PENDING (hourly job or PUSH-TO-GITHUB.bat).
+- Work Stream A research not attempted again (fetch layer refused advisory pages in run 23d). Next: Actors page showing actor_reporting.json; research entries only from pages whose date is printed in full.

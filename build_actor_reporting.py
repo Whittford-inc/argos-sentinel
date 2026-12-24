@@ -7,7 +7,35 @@ import json, os, sys, datetime
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 import build_convergence as bc
 
-def build(inp, today):
+def load_research(path, acts, today):
+    """Validated hand-researched rows (actor_research.json). An entry is kept only if: actor resolves to exactly one known actor id/name,
+    https URL, ISO date not in the future, title present, own-words summary 30-400 chars, and "opened" is true (the page was read).
+    Returns (rows_by_actor_id, rejected list of (index, reason)). Never raises on bad input."""
+    try:
+        with open(path, encoding="utf-8") as f: doc = json.load(f)
+    except (OSError, ValueError): return {}, []
+    byname = {}
+    for a in acts:
+        for nm in [a["id"], a["n"]] + [n for n in a["names"]]: byname.setdefault(nm.lower(), set()).add(a["id"])
+    out, bad = {}, []
+    for i, e in enumerate(doc.get("entries", []) if isinstance(doc, dict) else []):
+        def no(r): bad.append((i, r))
+        if not isinstance(e, dict): no("not an object"); continue
+        ids = byname.get(str(e.get("actor", "")).strip().lower(), set())
+        if len(ids) != 1: no("actor unknown or ambiguous"); continue
+        u = str(e.get("url", ""))
+        if not u.startswith("https://") or " " in u: no("url must be https"); continue
+        try: d = datetime.date.fromisoformat(str(e.get("date", "")))
+        except ValueError: no("bad date"); continue
+        if d > today: no("date in future"); continue
+        t, sm = str(e.get("title", "")).strip(), str(e.get("summary", "")).strip()
+        if not t: no("no title"); continue
+        if not 30 <= len(sm) <= 400: no("summary must be 30-400 chars"); continue
+        if e.get("opened") is not True: no("page not marked opened"); continue
+        out.setdefault(next(iter(ids)), []).append({"t": t[:200], "d": d.isoformat(), "u": u, "p": str(e.get("publisher") or bc.pub(u)), "k": "research", "s": sm})
+    return out, bad
+
+def build(inp, today, research=None):
     acts = bc.actor_table(inp)
     items = bc.items_from(inp)
     summ = {x.get("u"): x.get("s", "") for x in inp.get("wn") or [] if x.get("u")}
@@ -24,6 +52,10 @@ def build(inp, today):
             s = summ.get(it["u"])
             if s: r["s"] = s
             rows.append(r)
+        have = {r["u"] for r in rows}
+        for r in (research or {}).get(a["id"], []):
+            if r["u"] not in have: rows.append(r); have.add(r["u"])
+        rows.sort(key=lambda r: r["d"], reverse=True)
         out[a["id"]] = {"n": a["n"], "att": a["att"], "articles": rows, "techniques": sorted(a["t"]) if a["att"] else [],
                         "reported_origin": sorted(a["cc"]), "reported_sponsor": sorted(a["sp"]), "attack_url": a["u"],
                         "none_found": not rows}
@@ -34,7 +66,9 @@ def main():
     if "--asof" in sys.argv: today = datetime.date.fromisoformat(sys.argv[sys.argv.index("--asof") + 1])
     inp = bc.load_inputs()
     if not inp["links"] or not inp["wn"]: print("inputs missing; nothing built"); return 0
-    res = build(inp, today)
+    research, bad = load_research(os.path.join(H, "actor_research.json"), bc.actor_table(inp), today)
+    for i, r in bad: print("actor_research.json entry %d rejected: %s" % (i, r))
+    res = build(inp, today, research)
     n = sum(1 for v in res.values() if v["articles"])
     print("actors:", len(res), "with reporting:", n, "articles:", sum(len(v["articles"]) for v in res.values()))
     if "--dry-run" in sys.argv: return 0

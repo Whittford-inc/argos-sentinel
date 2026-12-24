@@ -35,3 +35,12 @@
 - 2026-12-22T12:40Z run 22e: explorer.html + tests merged to PC main (ff); tests pass; push pending; lock released
 - 2026-12-22T12:45Z run 22e: committed untracked object explorer from earlier run (kept it over my duplicate), quick-jump entries; merged to PC main (ff); tests pass; push pending; lock released
 - 2026-12-22T12:50Z run 22e: delete permission DECLINED by owner, so ff-merge of 70a1bf6 (explorer + quick-jump entries) could not finish (git cannot remove its own index.lock). Explorer files restored untracked in the working tree, bundle argos-run22e2.bundle.tmp left in the PC folder (HEAD ref). To finish: git fetch argos-run22e2.bundle.tmp HEAD; git merge --ff-only FETCH_HEAD (move explorer.html argos_explorer.js tests/explorer.test.js aside first, identical). Lock released.
+- 2026-12-20T08:20Z run 20a: built case board (argos_case.js, case.html, tests/case.test.js) on overnight/caseboard-1220; tests pass
+- 2026-12-23T04:35Z run 23a: merged case board to PC main (e1dec68); added trust.html + tests/trust.test.js + quick-jump; push pending
+- 2026-12-23T06:12Z run 23b: lock was released (04:36Z). PC reachable, HEAD 01b7cfd.
+- 2026-12-23T06:20Z run 23b: research attempt not stored (dates unverified); no code changes; lock released
+- 2026-12-23T08:12Z run 23c: lock was released (06:20Z). PC reachable, HEAD 01b7cfd.
+- 2026-12-23T08:20Z run 23c: research intake validator + tests on branch overnight/research-intake-1223; lock released
+- 2026-12-23T10:20Z run 23d: PC reachable, HEAD 1ae557a on overnight/research-intake-1223 (not merged; PC index is stale vs HEAD, so nothing committed). Work Stream A research blocked: web fetch of the CISA advisories list was refused by the fetch permission layer (not an HTTP error); not worked around. No code changes; lock released.
+- 2026-12-23T12:12Z run 23e: lock was released (10:21Z). PC reachable, HEAD 1ae557a.
+- 2026-12-23T12:25Z run 23e: cleared stale HEAD.lock (delete permission granted), reset stale index, python tests pass, ff-merged research-intake branch (1ae557a) into PC main; push pending; Work Stream A research still blocked by fetch layer (not retried); lock released
