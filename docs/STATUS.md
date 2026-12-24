@@ -124,3 +124,8 @@ APT28 / two flaws: Trellix and Trend Micro state it; Trend Micro has not confirm
 
 ### Next steps
 1. More actor research (159 groups). 2. Indicators only where a linked report lists them for the actor. 3. Add missing ransomware crews (Qilin) to the registry with a source. 4. Hand-check choke, cluster and geo rows. 5. Use report-listed techniques in the ontology. 6. Make the push scripts merge first (owner's call).
+
+## Run 24b (2026-12-24 ~06:15Z)
+- Added 5 own-words entries from one ESET report (28 Oct 2026, page read) for MuddyWater, Lazarus, Gamaredon, ScarCruft, OilRig: 37 hand-read reports, 24 groups. Actors with linked reporting now 26 of 949 (62 articles). Convergence rebuilt (4 actor+flaw flags unchanged); all python and node tests pass.
+- Not stored: The Record OilRig/Iraq (printed date Sep 2024) and Cyber Security News FIN7 domains (printed date Jul 2024): outside the 12-month window.
+- Indicators still 0. Push still PENDING (owner: move _backup_nav/secscan.py, see run 24a).
