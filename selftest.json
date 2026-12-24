@@ -1,5 +1,5 @@
 {
- "at": "2026-12-19T05:47:23+00:00",
+ "at": "2026-12-23T04:16:21+00:00",
  "checks": [
   {
    "id": "json",
@@ -17,7 +17,7 @@
    "id": "news_ids",
    "label": "News row ids are unique",
    "status": "ok",
-   "detail": "28172 rows"
+   "detail": "28114 rows"
   },
   {
    "id": "news_shape",
@@ -29,7 +29,7 @@
    "id": "news_age",
    "label": "News hub rebuilt recently",
    "status": "ok",
-   "detail": "built 2026-12-19"
+   "detail": "built 2026-12-22"
   },
   {
    "id": "markets",
@@ -41,19 +41,19 @@
    "id": "symbols",
    "label": "Stock listings well formed",
    "status": "ok",
-   "detail": "20993 rows, 0 malformed"
+   "detail": "20992 rows, 0 malformed"
   },
   {
    "id": "symbols_src",
    "label": "All stock-list sources refreshed",
    "status": "warn",
-   "detail": "failed, showing earlier copy: moex, szse, sse, moexwd"
+   "detail": "failed, showing earlier copy: moex, sse, moexwd"
   },
   {
    "id": "pulse",
    "label": "Pulse summary small, fresh, every headline linked",
    "status": "ok",
-   "detail": "107 KB, 0 hours old, 6 headlines, 0 without a link, stale: Threat feeds; Security news; Feodo, EONET, NHC; feed: Federal Register: cybersecurity documents"
+   "detail": "105 KB, 0 hours old, 6 headlines, 0 without a link, stale: Security news; rss: FBI IC3 PSAs; rss: CCCS Canada alerts; rss: CERT-EU advisories"
   },
   {
    "id": "links",
@@ -65,13 +65,13 @@
    "id": "steps",
    "label": "Last update: every step succeeded",
    "status": "warn",
-   "detail": "failed: threat, labelingest, scinews, cyberrss, extrafeeds, vulnrichment, definitions"
+   "detail": "failed: labelingest, moon, cyberrss"
   },
   {
    "id": "llm",
    "label": "Local Llama tagging has run",
    "status": "ok",
-   "detail": "1702 headlines tagged by llama3.1:8b"
+   "detail": "1718 headlines tagged by llama3.1:8b"
   },
   {
    "id": "llm_review",
@@ -83,13 +83,13 @@
    "id": "events",
    "label": "All-country relations data is fresh and sane",
    "status": "ok",
-   "detail": "1935 pairs, newest day 2026-12-17 (2 days old)"
+   "detail": "1846 pairs, newest day 2026-12-21 (1 days old)"
   },
   {
    "id": "cities",
    "label": "City-tagged news exists",
    "status": "ok",
-   "detail": "4422 stories placed in cities across 156 countries (as of 2026-12-19)"
+   "detail": "4607 stories placed in cities across 159 countries (as of 2026-12-22)"
   }
  ],
  "summary": {

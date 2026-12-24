@@ -87,3 +87,40 @@ None vetted this run (no skill search was done; nothing installed).
 ## Run 23e (2026-12-23 ~12:25Z)
 - Cleared stale .git/HEAD.lock and reset the stale index; all python suites pass; fast-forwarded main to 1ae557a (actor_research.json intake, 2 tests). Branch deleted. Push still PENDING (hourly job or PUSH-TO-GITHUB.bat).
 - Work Stream A research not attempted again (fetch layer refused advisory pages in run 23d). Next: Actors page showing actor_reporting.json; research entries only from pages whose date is printed in full.
+
+## Run 24a (2026-12-24 ~04:10-04:45Z)
+### Shipped (on PC main; push PENDING, see "Blocked push")
+- Work Stream A has its first researched data: `actor_research.json`, 32 reports read one by one (dates printed on each page, own-words summaries, publisher hedges kept) for 19 ATT&CK groups.
+- Converging signals: first actor + exploited flaw flags backed by a report that says the actor used the flaw. 4 flags: APT28 (two flaws), Lazarus Group, Gamaredon Group. A CVE only printed on a page does not count; one was left out for that reason.
+- A flag resting on one publisher plus the KEV record is now labelled single source (it was not before; the KEV record says nothing about the actor).
+- Choke point score no longer flattens at 100 (it did for dozens of rows once more actors had reporting).
+- Actors page shows recent reporting per actor again (it was lost in the 12/23 restore), with flaws and techniques the report lists, or "none found".
+- Merged GitHub's newer main (Hunt page and the 12/23 restore) into this folder.
+- tests/clean_corpus_allow.json: vendor/coldtrail/demo.js allow-listed with a reason (made-up practice logs, read and found inert).
+
+### Hand-check of the 4 new flags (against the pages)
+APT28 / two flaws: Trellix and Trend Micro state it; Trend Micro has not confirmed one of the two itself, shown in the evidence. Gamaredon: ESET states it. Lazarus: Help Net Security states it in a heading and the section below it, not one sentence. No false positives in these 4. The choke, cluster and geo rows were not re-checked.
+
+### Coverage table (Work Stream A)
+| Item | Count |
+|---|---|
+| ATT&CK groups with a hand-read report | 19 of 178 |
+| Hand-read reports | 32 |
+| Actors with any linked reporting | 24 of 949 (57 articles) |
+| Actor to flaw links stated by a report | 5 links, 4 flaws, 3 actors |
+| Report-listed technique IDs | 39 (2 reports, both APT28) |
+| Indicators | 0 (none collected) |
+| Not yet researched | 159 groups. "None found" on the page means none held here, not searched and empty |
+
+### Blocked push: needs the owner
+- hourly.bat and PUSH-TO-GITHUB.bat publish this whole folder on top of GitHub main (`reset --soft origin/main`, `add -A`). Before this run the folder had no Hunt page, so the next successful push would have deleted it from the live site. The files are now here, so a push is safe.
+- The hourly and Pulse jobs stop at "SECRET PATTERN FOUND". The only hit is `_backup_nav\secscan.py`, a gitignored scanner that contains the patterns it looks for. No key was found. The check was not changed. Fix: move that file out of this folder.
+- Same root cause can recur: any change made on GitHub but not in this folder is overwritten by the next hourly push. A safer script would merge origin/main first.
+- update_all.py differs from the last PC version by one optional step (Hunt story list, added on GitHub). ci/refresh-data.yml unchanged.
+
+### Problems
+- Qilin is not in the actor registry, so its report was not stored. The Register refused the fetch and one Check Point page came back empty; neither was used.
+- Browser check: every page loads; the only console errors are data files missing from the cloud clone and one GitHub rate limit.
+
+### Next steps
+1. More actor research (159 groups). 2. Indicators only where a linked report lists them for the actor. 3. Add missing ransomware crews (Qilin) to the registry with a source. 4. Hand-check choke, cluster and geo rows. 5. Use report-listed techniques in the ontology. 6. Make the push scripts merge first (owner's call).

@@ -3,7 +3,7 @@
 var EYE='<svg viewBox="0 5 32 22" aria-hidden="true" style="width:1.1em;height:.78em;vertical-align:-.04em;margin:0 .03em;overflow:visible"><path d="M2 16C6 9 11 6 16 6s10 3 14 10c-4 7-9 10-14 10S6 23 2 16Z" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="round"/><circle cx="16" cy="16" r="5.8" fill="#0A84FF"/><circle cx="16" cy="16" r="2.3" fill="#08090C"/></svg>';
 function fix(){var h=document.querySelector("header.hd");if(!h||h.getAttribute("data-brand"))return;var t=h.querySelector("h1");if(!t||!/Argos/i.test(t.textContent))return;
 h.setAttribute("data-brand","1");var s=h.querySelector("svg");if(s&&s.parentElement===h)s.style.display="none";
-t.setAttribute("aria-label","Argos Sentinel");t.innerHTML='<span aria-hidden="true">Arg'+EYE+'s</span> <span aria-hidden="true" style="font-weight:400;color:var(--a-ink-3,#8F8F97)">Sentinel</span>'}
+t.setAttribute("aria-label","Argos Sentinel");t.innerHTML='<span aria-hidden="true">Arg'+EYE+'s</span> <span aria-hidden="true" style="font-weight:400;color:#a1a1aa">Sentinel</span>'}
 function start(){new MutationObserver(fix).observe(document.getElementById("root")||document.body,{childList:true,subtree:true});fix()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();
@@ -369,6 +369,10 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
     ["Do", "Triage a suspicious email", "Drop the .eml: authentication, sender, links and attachments", "investigate.html#t=email"],
     ["Do", "Check my software for exploited flaws", "Paste an inventory, SBOM or package file", "investigate.html#t=exp"],
     ["Do", "Look up a list of indicators", "Paste an alert; export CSV or STIX", "investigate.html#t=bulk"],
+    ["Do", "Open the case board", "Collect actors, CVEs, indicators and notes; the case lives in the link or a JSON file", "case.html"],
+    ["Do", "Check coverage and trust", "How many links are documented, single-source or corroborated, how fresh the data is, and the gaps", "trust.html"],
+    ["Do", "See converging signals and intelligence gaps", "Leads for review, with sources", "convergence.html"],
+    ["Do", "See inferred links between actors", "Shared techniques and tools, rarity weighted", "correlations.html"],
     ["Do", "Compare two countries", "Type \u201ccompare Iran and China\u201d, or Ctrl+click on the Map", "globe.html"],
     ["Do", "Download data", "STIX, MISP, CSV and JSON exports", "system.html#v=status&h=sources"]];
   function tcase(x) { return x.trim().replace(/\s+/g, " ").replace(/\b([a-z])/g, function (m) { return m.toUpperCase(); }); }

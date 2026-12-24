@@ -76,7 +76,7 @@ FEEDS=[("feodo","Feodo Tracker (abuse.ch)","https://feodotracker.abuse.ch/downlo
  ("blocklistde","blocklist.de attackers (SSH, mail, web)","https://lists.blocklist.de/lists/all.txt",iplist,100),
  ("greensnow","GreenSnow blocklist","https://blocklist.greensnow.co/greensnow.txt",iplist,100),
  ("tor_exit","Tor bulk exit nodes","https://check.torproject.org/torbulkexitlist",torexit,100),
- ("phishdb","Phishing.Database active domains","https://raw.githubusercontent.com/mitchellkrogza/Phishing.Database/master/phishing-domains-ACTIVE.txt",domains,100)]
+ ("phishdb","Phishing.Database active domains","https://raw.githubusercontent.com/Phishing-Database/Phishing.Database/master/phishing-domains-ACTIVE.txt",domains,100)]
 try:old=json.load(open("intel_feeds.json",encoding="utf-8")).get("feeds",{})
 except Exception:old={}
 res={};ok=0;FULLS={}
