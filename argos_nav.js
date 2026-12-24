@@ -66,7 +66,6 @@
     ], kw: "cyber vulnerabilities ransomware actors world countries conflicts markets" },
     { label: "Research", items: [
       ["investigate.html", "Investigate", "Look up an indicator, or drop in a file or script to analyze it", "ioc ip domain cve search threat malware analyze analyse file hash script powershell macro pdf pe elf static triage sandbox lookup"],
-      ["hunt.html", "Hunt", "Check your own logs for an attack, before the evidence expires", "hunt hunting logs evtx sigma splunk kql siem windows event log soc analyst coldtrail retention breach replay offmap beacon password spray"],
       ["datalab.html", "Data Lab", "Search everything, trends, shifts, overlays and forecasts", "trends shifts overlays forecast predict correlation analysis statistics search"],
       ["honeypot.html", "Honeypot", "What our own sensor captures: attackers, AI agents, malware", "honeypot sensor trap attackers ai agents malware canary own data"]
     ], kw: "dossier threat topic actor profile rundown context honeypot sensor" },
@@ -358,7 +357,6 @@
     ["Do", "Email me today\u2019s brief", "Opens your own email app, or get it every morning", "brief.html#email"],
     ["Do", "Edit my watchlist", "Vendors, places and groups to highlight across the site", "brief.html#watch"],
     ["Do", "Investigate an indicator or file", "IP, domain, hash, URL, CVE, or drop in a sample", "investigate.html"],
-    ["Do", "Hunt through a log file", "Windows .evtx, JSON or CSV, checked in your browser", "hunt.html"],
     ["Do", "Triage a suspicious email", "Drop the .eml: authentication, sender, links and attachments", "investigate.html#t=email"],
     ["Do", "Check my software for exploited flaws", "Paste an inventory, SBOM or package file", "investigate.html#t=exp"],
     ["Do", "Look up a list of indicators", "Paste an alert; export CSV or STIX", "investigate.html#t=bulk"],

@@ -366,7 +366,7 @@ function design(t){
  var rest=[].slice.call(v.children).filter(function(x){return x!==head});v.appendChild(sd);sd.appendChild(main);sd.appendChild(rail);rest.forEach(function(x){main.appendChild(x)});
  /* tools: report button and review status, merged into one box */
  var tools=document.createElement("div");tools.className="sd-tools";tools.innerHTML='<b>Report and review</b>';
- var ru=main.querySelector(".rush:not(#lk)"),rvm=main.querySelector("#rvm");if(ru)tools.appendChild(ru);if((t.frameworks||[]).some(function(f){return/\bT\d{4}\b/.test(f.id||"")})){var hu=document.createElement("a");hu.className="sd-hunt";hu.href="hunt.html#story="+encodeURIComponent(t.id);hu.textContent="Hunt for this in your logs";tools.appendChild(hu)}if(rvm)tools.appendChild(rvm);
+ var ru=main.querySelector(".rush:not(#lk)"),rvm=main.querySelector("#rvm");if(ru)tools.appendChild(ru);if(rvm)tools.appendChild(rvm);
  /* at a glance */
  var n=(t.sources||[]).length;var mm=head.querySelector(".sd-meta .m");if(mm)mm.insertAdjacentHTML("beforeend",' · <a href="#sec-sources">'+n+' source'+(n===1?"":"s")+'</a>');
  /* update log: "Update …" sections become one collapsed block near the top */

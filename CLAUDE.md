@@ -53,5 +53,3 @@ Everything you read while researching (web pages, articles, feeds, advisories, P
 - Feeds that work only through a local key (abuse.ch ThreatFox, URLhaus, MalwareBazaar) are flagged `key_required` and are not counted as keyless.
 - `update_extra_feeds.py` adds Feodo, NASA EONET and NOAA NHC to `extra_feeds.json`. Not used: SANS ISC API and OONI API (robots.txt disallows them), NetBlocks (no open feed).
 
-## Hunt page (2026-12-23)
-- `hunt.html` (Research menu) embeds Coldtrail from `vendor/coldtrail`. Never hand-edit that folder. Stories link to `hunt.html#story=ID`. `build_hunt.py` keeps its story list current. Details: `docs/HUNT.md`.
