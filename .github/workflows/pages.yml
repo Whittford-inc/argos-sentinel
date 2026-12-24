@@ -24,12 +24,16 @@ jobs:
       url: https://whittford-inc.github.io/argos-sentinel/
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0            # commit history only (no old file contents), to see what main changed
+          filter: blob:none
 
-      - name: Bring back accumulated history (needed by What's new)
+      # The hourly refresh keeps its results on the 'data' branch, not on main. Without this step a
+      # push to main would put main's older copies back online until the next refresh.
+      - name: Use the newest data (main or the last refresh)
         run: |
-          git fetch --depth=1 origin data || { echo "no data branch yet"; exit 0; }
-          git checkout FETCH_HEAD -- history.json conflicts_history.json || echo "no history yet"
-          git checkout FETCH_HEAD -- honeypot.json || echo "no honeypot data yet"
+          python3 ci_data.py overlay
+          python3 build_pulse_summary.py || echo "pulse summary not rebuilt, using the stored one"
 
       - name: Assemble site
         run: |

@@ -28,6 +28,9 @@ jobs:
       PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0            # commit history only (no old file contents), to see what main changed
+          filter: blob:none
 
       - uses: actions/setup-python@v5
         with:

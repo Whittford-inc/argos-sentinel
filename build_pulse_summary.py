@@ -11,6 +11,11 @@ def L(f, d=None):
     try: return json.load(open(P(f), encoding="utf-8"))
     except Exception: return d
 def mt(f):
+    """When a data file was made: its own time stamp if it has one with a clock time, else the file's date."""
+    d = L(f, {})
+    for k in ("fetched", "asof", "built", "updated", "at"):
+        v = d.get(k) if isinstance(d, dict) else None
+        if isinstance(v, str) and len(v) > 10 and pdt(v): return pdt(v)
     try: return dt.datetime.fromtimestamp(os.path.getmtime(P(f)), dt.timezone.utc)
     except OSError: return None
 def pdt(s):

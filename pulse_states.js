@@ -1,24 +1,23 @@
 /* Pulse: loading, slow, empty and failed states, plus wall mode.
-   Loading shows the shape of the page and the Argos eye; it never shows the word alone.
+   While loading, the feed sweep in argos_blink.js runs along the orbit; words appear only if it is slow.
    A failed load says what failed and offers a way forward. No colours or sizes here: see pulse.css. */
 (function () {
   "use strict";
   var box = document.getElementById("pz-state");
   var root = document.documentElement;
-  var EYE = '<svg class="a-eye" viewBox="0 0 48 32" aria-hidden="true"><g class="lid"><path d="M3 16C9 6 16 2 24 2s15 4 21 14c-6 10-13 14-21 14S9 26 3 16Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></g><circle class="ring" cx="24" cy="16" r="7" fill="none" stroke="var(--a-iris)" stroke-width="1.5"/><circle cx="24" cy="16" r="7" fill="var(--a-iris)"/><circle cx="24" cy="16" r="2.8" fill="var(--a-ground)"/></svg>';
   function sk(n) { var h = ""; for (var i = 0; i < n; i++) h += '<i class="a-skel"></i>'; return h; }
   function show(cls, title, detail, fine, acts) {
     if (!box) return;
     box.className = "on " + (cls || "");
     box.setAttribute("role", cls === "err" ? "alert" : "status");
     box.innerHTML = '<div class="sk l" aria-hidden="true">' + sk(5) + '</div><div class="sk r" aria-hidden="true">' + sk(4) + '</div>' +
-      '<div class="stage">' + EYE + '<p class="t">' + title + '</p>' + (detail ? '<p class="d">' + detail + "</p>" : "") +
+      '<div class="stage"><p class="t">' + title + '</p>' + (detail ? '<p class="d">' + detail + "</p>" : "") +
       (fine ? '<p class="f">' + fine + "</p>" : "") + (acts ? '<div class="acts">' + acts + "</div>" : "") + "</div>";
   }
   function hide() { if (box) { box.className = ""; box.innerHTML = ""; } }
 
   var t0 = Date.now(), done = false;
-  show("", "Getting the latest picture", "", "");
+  show("quiet", "Getting the latest picture", "", "");
   var slow1 = setTimeout(function () { if (!done) show("", "Still fetching the summary", "This is taking longer than usual. The page will fill in as soon as the file arrives.", ""); }, 4000);
   var slow2 = setTimeout(function () { if (!done) show("", "Slow connection", "The summary has not arrived after 15 seconds. You can keep waiting or try again.", "", '<button type="button" class="pri" onclick="location.reload()">Try again</button>'); }, 15000);
 
@@ -40,9 +39,9 @@
     }).catch(function () { fail("net"); });
   }
   function settle(S) {
-    done = true; clearTimeout(slow1); clearTimeout(slow2);
+    done = true; window.__pzReady = 1; clearTimeout(slow1); clearTimeout(slow2);
     if (!S) return diagnose();
-    try { localStorage.setItem("pulse_last_good", new Date().toISOString()); } catch (e) {}
+    try { localStorage.setItem("pulse_last_good", new Date().toISOString()); if (S.eyes) localStorage.setItem("pulse_feeds_n", S.eyes.length); } catch (e) {}
     /* leave the stage up until the first panel has something in it, then go */
     var n = 0, t = setInterval(function () {
       var l = document.getElementById("left");

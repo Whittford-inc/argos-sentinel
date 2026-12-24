@@ -4,8 +4,9 @@
 html[data-page=pulse]{--pz:1;--pad:32px;background:var(--a-ground);scroll-behavior:smooth;scroll-padding-top:96px}
 html[data-page=pulse] body{margin:0;background:#000;overflow-x:hidden}
 html[data-page=pulse] body::after{display:none}
-#gl,#cv,#satcv{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
-#cv{cursor:grab;touch-action:pan-y}#cv.drag{cursor:grabbing}#satcv{pointer-events:none}
+#gl,#cv{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+#cv{cursor:grab;touch-action:pan-y}#cv.drag{cursor:grabbing}
+#orb{position:fixed;z-index:0;left:-24px;top:-24px;width:48px;height:48px;border-radius:50%;visibility:hidden}#orb.on{visibility:visible}#orb:focus-visible{outline:2px solid var(--a-ink);outline-offset:-8px}
 main#main{position:relative;z-index:1;max-width:none;width:auto;margin:0;padding:0;pointer-events:none}
 #main a,#main button,#main summary,#main .sheet{pointer-events:auto}
 /* the header floats over the globe, so it takes no room in the page */
@@ -40,7 +41,7 @@ a.story:hover b{text-decoration:underline;text-decoration-thickness:1px;text-und
 /* legend for what the globe always shows */
 .scale{display:flex;align-items:center;gap:8px;margin-right:auto;font-size:13px;color:var(--a-ink-2);pointer-events:auto;white-space:nowrap}
 .scale i{width:72px;height:8px;margin-right:14px;background:linear-gradient(90deg,#10151D,#6F93C6)}.scale b{width:22px;height:0;margin-right:6px;border-top:1px solid #FF7A6E}.scale b.w{border-color:#9FC0EA}
-body:not(.wide) #moon,body:not(.sky) #sstar,body:not(.sky) #ufo,body:not(.sky) #satcv,body:not(.wide) #mnews{display:none!important}
+body:not(.wide) #moon,body:not(.wide) #mnews{display:none!important}
 .pro-eyebrow .dot{width:7px;height:7px;margin:0 6px 0 -2px;border-radius:50%;background:var(--a-iris);box-shadow:0 0 0 5px rgba(122,167,224,.16)}
 /* layers left, controls right */
 .tools{grid-area:2/1/3/3;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 var(--pad) 12px}
@@ -138,11 +139,10 @@ html[data-wall] .kpi .n{font-size:52px}
 /* ---- loading, slow, failed ---- */
 #pz-state{position:fixed;inset:0;z-index:10;display:none;pointer-events:none;zoom:var(--pz)}#pz-state.on{display:block}#pz-state .sk{display:none}
 #pz-state .stage{position:absolute;left:69%;top:47%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:12px;text-align:center;width:min(420px,calc(100vw - 32px));pointer-events:auto}
-#pz-state .a-eye{font-size:44px}#pz-state .t{margin:0;font:600 var(--a-t-title)/1.2 var(--a-sans)}#pz-state .d{margin:0;color:var(--a-ink-2)}#pz-state .f{margin:0;font-size:13px;color:var(--a-ink-3)}
+#pz-state.quiet .stage{opacity:0}.ui{transition:opacity .45s ease}html.argos-load .ui{opacity:0}#pz-state .t{display:block;width:auto;height:auto;border-radius:0;margin:0;font:600 var(--a-t-title)/1.2 var(--a-sans)}#pz-state .d{margin:0;color:var(--a-ink-2)}#pz-state .f{margin:0;font-size:13px;color:var(--a-ink-3)}
 #pz-state .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}
 #pz-state .acts a,#pz-state .acts button{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--a-line-strong);border-radius:10px;background:none;color:var(--a-ink);font:600 14px/1 var(--a-sans);text-decoration:none;cursor:pointer}
 #pz-state .acts .pri{background:var(--a-action);border-color:var(--a-action);color:var(--a-action-ink)}
-#pz-state.err .a-eye .ring{animation:none;opacity:0}
 
 /* ---- narrower and shorter screens ---- */
 @media (max-width:1240px){.ui{grid-template-columns:minmax(0,40%) 1fr}#main .kpi{padding-inline:16px}.kpi .bars{display:none}.kpi .n{font-size:32px}.grid{column-gap:32px}.l3{gap:28px}.l3 p{font-size:18px}}
@@ -165,7 +165,7 @@ html[data-wall] .kpi .n{font-size:52px}
 }
 @media (max-width:420px){.jump{gap:4px 20px}#main .lay button{padding:0 8px}}
 @media (prefers-reduced-motion:reduce){html[data-page=pulse]{scroll-behavior:auto}.ui,.line,.story,.left,.right,.tools,.focus,#moon,#mnews{transition:none!important}}
-@media print{#gl,#cv,#satcv,#moon,#sstar,.tools,.jump{display:none!important}.ui{height:auto;min-height:0}}
+@media print{#gl,#cv,#orb,#argos-sweep,#moon,.tools,.jump{display:none!important}.ui{height:auto;min-height:0}}
 /* the machine topic labels added to news links have no room in the rotating story */
 .right .argos-lbl{display:none!important}
 

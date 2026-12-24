@@ -70,32 +70,6 @@ function extras(){
  window.argosSndAlert=alertTone;window.argosSndWhoosh=whoosh;
 }
 
-/* Alien ship (plays with the moon-click flyby, about 7.4 s): warbling arrival, eerie theremin hover with chirp "speech", rising exit. */
-function fm(t,dur,fc,fcEnd,modF,modD,vol,echo){
- var c=ctx.createOscillator(),m=ctx.createOscillator(),md=ctx.createGain(),g=ctx.createGain();
- c.type="sine";m.type="sine";c.frequency.setValueAtTime(fc,t);if(fcEnd&&fcEnd!==fc)c.frequency.exponentialRampToValueAtTime(fcEnd,t+dur);
- m.frequency.setValueAtTime(modF,t);md.gain.setValueAtTime(modD,t);m.connect(md);md.connect(c.frequency);
- g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+Math.min(0.25,dur/4));g.gain.setValueAtTime(vol,t+dur*0.75);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
- c.connect(g);g.connect(bus.dry);if(echo)g.connect(bus.echo);c.start(t);m.start(t);c.stop(t+dur+0.05);m.stop(t+dur+0.05);
-}
-function alien(){
- if(!ensure())return;var go=function(){if(ctx.state!=="running"||!on())return;var t=ctx.currentTime+0.03;
-  fm(t,1.8,1500,420,14,260,0.14,true);                 /* arrival warble, sweeping down */
-  fm(t+1.7,3.6,240,300,5.5,26,0.16,true);              /* hover: slow theremin with vibrato */
-  fm(t+1.7,3.6,361,452,3.2,40,0.07,true);             /* eerie upper partial */
-  tone("sawtooth",70,64,t+1.8,3.4,0.06,false,[180,260]);/* beam hum */
-  for(var i=0;i<11;i++){var st=t+2.0+i*0.29+Math.random()*0.08,f=500+Math.random()*1500;fm(st,0.12+Math.random()*0.1,f,f*(Math.random()>.5?1.6:0.6),40,120,0.09,true)} /* alien chatter */
-  fm(t+5.2,1.9,300,3200,9,500,0.13,true);              /* departure, rising */
-  tone("sine",120,40,t+5.3,1.6,0.25,false);            /* low thrust decay */
- };
- if(ctx.state==="running")go();else{var p=ctx.resume&&ctx.resume();if(p&&p.then)p.then(go,function(){})}
-}
-function hookUfo(){
- var o=window.argosUfo;if(typeof o!=="function"||o.__snd)return;
- var w=function(){var cv=document.getElementById("ufo"),was=cv&&cv.style.display==="block";var r=o.apply(this,arguments);if(!was&&cv&&cv.style.display==="block")alien();return r};
- w.__snd=1;window.argosUfo=w;
-}
-
 /* Eye scuttle: the pupil in the logo glides to a new spot every couple of seconds; each glide gets a quick skittering click run. */
 var noiseBuf=null;
 function scuttle(dist){
@@ -133,13 +107,12 @@ function testBeep(lbl){
  lbl.textContent="Test: "+info.join(", ")+" (expect 2 beeps)";
 }
 
-/* Satellite ping: a clean sonar ping each time the satellite comes round into view from behind the planet. */
-function satPing(){if(!ok())return;var t=ctx.currentTime;tone("sine",1760,1740,t,1.1,0.16,true);tone("sine",3520,3500,t,0.35,0.03,false)}
-function watchSat(){
- var was=false;(function f(){var s=window._sat,v=!!(s&&s.vis&&s.al>0.5&&!document.hidden);if(v&&!was)satPing();was=v;requestAnimationFrame(f)})();
+/* A clean sonar ping each time the orbiting light comes into view. */
+function orbPing(){if(!ok())return;var t=ctx.currentTime;tone("sine",1760,1740,t,1.1,0.16,true);tone("sine",3520,3500,t,0.35,0.03,false)}
+function watchOrb(){
+ var was=false;(function f(){var o=document.getElementById("orb"),v=!!(o&&o.classList.contains("on")&&!document.hidden);if(v&&!was)orbPing();was=v;requestAnimationFrame(f)})();
 }
 
-function shoot(){if(!ok())return;var t=ctx.currentTime;tone("sine",5200,900,t,0.9,0.05,true);tone("sine",7800,1400,t+0.02,0.7,0.02,false);nz(t,0.9,7000,1500,"bandpass",0.03,2)}
 function btn(){
  var b=document.createElement("button");b.type="button";b.id="argos-snd";
  b.style.cssText="position:fixed;left:12px;bottom:12px;z-index:2147482000;font:500 12px/1 system-ui,-apple-system,Segoe UI,sans-serif;padding:8px 12px;min-height:32px;border-radius:99px;border:1px solid rgba(128,128,128,.4);background:rgba(20,20,24,.72);color:#f5f5f7;cursor:pointer;backdrop-filter:blur(6px)";
@@ -154,6 +127,6 @@ function ui(){
 }
 function arm(){var h=function(){chime();if(played||ctx&&ctx.state==="running"){["pointerdown","keydown","touchstart"].forEach(function(e){removeEventListener(e,h,true)})}};
  ["pointerdown","keydown","touchstart"].forEach(function(e){addEventListener(e,h,true)})}
-function start(){btn();ui();extras();hookUfo();watchSat();window.argosSndAlien=alien;window.argosSndShoot=shoot;chime();if(!played)arm()}
+function start(){btn();ui();extras();watchOrb();chime();if(!played)arm()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();

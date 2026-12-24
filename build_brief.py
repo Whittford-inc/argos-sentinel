@@ -1,7 +1,7 @@
 """Argos Sentinel: rebuild the Daily Brief. Run from the folder that holds the pages.
    python build_brief.py          -> rebuild from local files
    python build_brief.py --fetch  -> first download the latest CISA KEV list (and EPSS scores for new entries)"""
-import json,collections,datetime as dt,re,os,sys,urllib.request
+import json,email.utils,collections,datetime as dt,re,os,sys,urllib.request
 B=os.path.dirname(os.path.abspath(__file__))
 P=lambda n:os.path.join(B,n)
 UA={"User-Agent":"ArgosSentinel/1.0 (personal threat dashboard)"}
@@ -166,7 +166,12 @@ def exec_view():
     gh=(TF.get("ghsa") or {}).get("items") or []
     X["ghsa"]=[len([i for i in gh if i.get("sev")=="critical"]),[[cut(clean(i.get("t","")),110),i.get("u",""),i.get("x","")] for i in gh if i.get("sev")=="critical"][:3]]
     ics=(TF.get("cisa_adv") or {}).get("items") or []
-    X["ics"]=len([i for i in ics if i.get("d") and (today-d(i["d"][:10])).days<=7])
+    def adv_day(v):   # advisory dates come as ISO or as mail-style "Wed, 23 Dec 2026"
+        try:return d(v[:10])
+        except ValueError:
+            try:return email.utils.parsedate_to_datetime(v).date()
+            except (TypeError,ValueError):return None
+    X["ics"]=len([1 for i in ics for q in [adv_day(i.get("d") or "")] if q and (today-q).days<=7])
     # data gaps that change how far to trust today's view
     try:al=json.load(open(P("alerts.json"),encoding="utf-8")).get("alerts",[])
     except Exception:al=[]
