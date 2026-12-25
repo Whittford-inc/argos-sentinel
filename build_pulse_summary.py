@@ -68,7 +68,8 @@ def dedupe(items, key="t", sim=.72):
 # ---------- load ----------
 news = L("news_data.json", {}); rows = news.get("rows", [])
 kev = L("kev.json", {}); epss = L("epss_at_add.json", {}); cr = L("country_risk.json", {}); haz = L("hazards.json", {}); al = L("alerts.json", {})
-tf = L("threat_feeds.json", {}); fs = L("feed_scores.json", {}); rss = L("cyber_rss.json", {}); st = L("stories.json", {}); sc = L("story_candidates.json", {})
+# The security news RSS feed (cyber_rss.json) was retired on 2026-12-25 at the owner's request: no longer fetched, shown or counted here.
+tf = L("threat_feeds.json", {}); fs = L("feed_scores.json", {}); rss = {}; st = L("stories.json", {}); sc = L("story_candidates.json", {})
 cf = L("conflicts.json", {}); mk = L("markets.json", {}); dl = L("datalab.json", {}); cov = L("coverage.json", {}); sf = L("selftest.json", {}); ex = L("extra_feeds.json", {}); rel = L("relations_matrix.json", {})
 feeds = (tf.get("feeds") or {})
 dmax = max([r[0] for r in rows if r[0] < "9999"] or [NOW.strftime("%Y-%m-%d")])
@@ -197,7 +198,6 @@ SRC = [  # key, label, as-of, max age in hours
  ("alerts", "Alerts", pdt(al.get("asof")), 14),
  ("hazards", "Earthquakes", pdt(haz.get("asof")), 6),
  ("feeds", "Threat feeds", pdt(tf.get("fetched")), 6),
- ("rss", "Security news", pdt(rss.get("asof")), 4),
  ("extra", "Feodo, EONET, NHC", pdt(ex.get("fetched")), 4),
  ("risk", "Country risk", mt("country_risk.json"), 36),
  ("conflicts", "Conflict alerts", mt("conflicts.json"), 8),

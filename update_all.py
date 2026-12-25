@@ -108,7 +108,7 @@ step("Space weather (NOAA Kp and storm scales)",["update_spaceweather.py"],optio
 step("Moon phase (US Naval Observatory)",["update_moon.py"],optional=True,sid="moon",timeout=60)
 step("Astronomy headlines (NASA, EarthSky)",["update_astro_news.py"],optional=True,sid="astronews",timeout=90)
 step("Science headlines (NASA, Nature, Science and others)",["update_science_news.py"],optional=True,sid="scinews",timeout=150)
-step("Security news and advisory headlines (public RSS)",["update_cyber_rss.py"],optional=True,sid="cyberrss",timeout=150)
+# update_cyber_rss.py (security news RSS) retired 2026-12-25 at the owner's request
 step("Extra feeds: Feodo botnet C2, NASA EONET, NOAA NHC",["update_extra_feeds.py"],optional=True,sid="extrafeeds",timeout=150)
 step("CISA Vulnrichment: exploitation and automatable ratings for KEV/top-EPSS CVEs (CC0)",["update_vulnrichment.py"],optional=True,sid="vulnrichment",timeout=200)
 step("Honeypot sensors: own-sensor summary over SSH (runs on GitHub, skips on the PC)",["update_honeypot.py"],optional=True,sid="honeypot",timeout=240)
