@@ -1,0 +1,62 @@
+{
+ "built": "2026-12-25T17:32:41Z",
+ "source_built": "2026-12-25T11:20:34Z",
+ "source": "https://github.com/Whittford-inc/ARGOS-Data/tree/main/iocs",
+ "rows_total": 977122,
+ "rows_tagged": 75242,
+ "by_type": {
+  "domain": 48803,
+  "email": 3,
+  "ipv4": 162181,
+  "ja3": 97,
+  "md5": 8441,
+  "sha1": 9601,
+  "sha256": 726291,
+  "ssl_sha1": 11413,
+  "url": 10292
+ },
+ "shards": 256,
+ "sources": {
+  "abusech_feodo": {
+   "n": "abuse.ch Feodo Tracker botnet C2 blocklists",
+   "u": "https://feodotracker.abuse.ch/",
+   "l": "CC0-1.0"
+  },
+  "abusech_sslbl": {
+   "n": "abuse.ch SSL Blacklist (certificate SHA1 and JA3 lists)",
+   "u": "https://sslbl.abuse.ch/",
+   "l": "CC0-1.0"
+  },
+  "phishingdb": {
+   "n": "Phishing.Database active domains, links and IPs",
+   "u": "https://github.com/Phishing-Database/Phishing.Database",
+   "l": "MIT"
+  },
+  "ipsum": {
+   "n": "stamparm/ipsum aggregated malicious IP list",
+   "u": "https://github.com/stamparm/ipsum",
+   "l": "Unlicense"
+  },
+  "eset": {
+   "n": "ESET malware-ioc",
+   "u": "https://github.com/eset/malware-ioc",
+   "l": "BSD-2-Clause"
+  },
+  "unit42": {
+   "n": "Palo Alto Networks Unit 42 IOCs",
+   "u": "https://github.com/pan-unit42/iocs",
+   "l": "MIT"
+  },
+  "volexity": {
+   "n": "Volexity threat-intel",
+   "u": "https://github.com/volexity/threat-intel",
+   "l": "BSD-2-Clause"
+  },
+  "talos": {
+   "n": "Cisco Talos IOCs",
+   "u": "https://github.com/Cisco-Talos/IOCs",
+   "l": "CC0-1.0"
+  }
+ },
+ "note": "Only indicators that carry a tag (actor, malware family, ATT&CK id, technique or CVE) are included here. Each row keeps its sources and licences."
+}
