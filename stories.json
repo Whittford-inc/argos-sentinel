@@ -47917,10 +47917,12 @@
    "severity": "High",
    "topic": "Vulnerability",
    "started": "2026-12-11",
-   "updated": "2026-12-15",
+   "updated": "2026-12-26",
    "takeaways": [
     "A researcher posting as Mohammed al-Ramadany says MediaTek's closed access-point driver, mt_wifi, can be made to complete WPA2 and WPA3 authentication for a device that does not know the password; the claim is not yet independently reproduced. [1][6]",
     "The findings were published with demonstration code and without prior coordination with vendors, and no vendor fix for the main bypass is reported. [1][6]",
+    "GL.iNet said on 15 December that its R&D team had reported the issue to MediaTek and was waiting for a fixed driver, named five of its models as affected when they use the closed-source MediaTek driver firmware, and said newer Wi-Fi 7 models should not be affected. [11] On 21 December the same forum handle said GL.iNet had integrated community patches and issued a stable firmware release, without naming versions or models, and without saying whether MediaTek had supplied a fix. [12]",
+    "Outlets disagree on who the researcher is: NeoTeo names Mohammed al-Ramadany as the oss-security poster, Daily CyberSecurity names Reinhold Niebuhr, and Argos could not read an author name on the write-up itself. Treat the attribution as unresolved; the technical claims do not depend on it. [1][10][13]",
     "The over-the-air tests used one router, a GL.iNet GL-MT6000 on firmware 4.11.4; exposure of other brands rests on code and binary reading. [1][6]",
     "A separate pre-login heap overflow in the same driver, CVE-2026-79062, is listed High by MediaTek and already patched by at least one router maker. [2][3][5]",
     "Argos view: treat MediaTek-based routers running vendor firmware as networks where the Wi-Fi password may not be a sufficient barrier until the maker says otherwise. [1]"
@@ -47995,6 +47997,38 @@
      "x": "Argos rechecked the open gaps in this story against newly opened sources. [9]",
      "s": [
       9
+     ]
+    },
+    {
+     "d": "2026-12-13",
+     "t": "NeoTeo summary of the disclosure",
+     "x": "Reports the 12 December oss-security post, the single tested router, and that firmware images the researcher examined lacked fixes for several findings. [10]",
+     "s": [
+      10
+     ]
+    },
+    {
+     "d": "2026-12-14",
+     "t": "Daily CyberSecurity report",
+     "x": "Says MediaTek had issued no official response and that no timeline exists for driver or firmware patches; names a different researcher than NeoTeo. [13]",
+     "s": [
+      13
+     ]
+    },
+    {
+     "d": "2026-12-15",
+     "t": "GL.iNet says it reported the issue to MediaTek",
+     "x": "Forum post lists five affected GL.iNet models using the closed-source driver and says a firmware update will follow a fixed driver or a vendor-side patch. [11]",
+     "s": [
+      11
+     ]
+    },
+    {
+     "d": "2026-12-21",
+     "t": "GL.iNet says a stable firmware has been released",
+     "x": "Forum post says community patches were integrated, tested overnight and shipped in a stable release; no versions or models are named. [12]",
+     "s": [
+      12
      ]
     }
    ],
@@ -48088,6 +48122,15 @@
      ]
     },
     {
+     "h": "Update 26 December: vendor response and an unresolved researcher name",
+     "p": [
+      "GL.iNet, the maker of the only router tested over the air, has answered in its public forum. On 15 December a post under the handle bruce, which speaks for the company's R&D team though the page does not label the handle as staff, said GL.iNet had already reported the issue to MediaTek and was waiting for a fixed driver. [11] The same post listed the affected models as the MT3000 (Beryl AX), MT6000 (Flint 2), X3000 (Spitz AX), XE3000 (Puli AX) and MT300N-V2 (Mango 1), specifically firmware built on the closed-source MediaTek driver. [11] It said newer models, including the BE14000 (Flint 4), BE10000 (Slate 7 Pro), MT3600BE (Beryl 7), FN7200BE (Velica 7) and MG1300 (Mango 2), should not be affected because their wireless drivers are invoked differently. [11] That is a vendor expectation, not a test result, and it matches the earlier press view that Wi-Fi 7 routers using hostapd are probably spared the worst bugs. [7][11]",
+      "GL.iNet also said it would try to patch the current driver itself while waiting for MediaTek. [11] On 21 December the same handle wrote that, after receiving the SAEnguine report, GL.iNet had passed the information to MediaTek, integrated community patches, checked them against the previous release's scripts, tested overnight and issued a stable firmware release. [12] The post names no firmware version, no model, no CVE and no MediaTek fix, so Argos cannot say which of the researcher's findings the release closes. [12] The researcher's own write-up says that some fixes exist in MediaTek's source tree but never reached shipped firmware, and NeoTeo reports he found several findings still unfixed in the images he examined; both predate GL.iNet's release. [1][10] Single publisher for the GL.iNet statements; the forum pages do not carry a release number that could be checked.",
+      "NeoTeo and Daily CyberSecurity add little technical detail beyond the write-up but both repeat its limits: one router, one firmware, one driver version, with most of the 47 further issues found by emulation or reading binaries. [10][13] NeoTeo says the vendor names ASUS, Xiaomi, TP-Link and Cudy come from firmware that includes mt_wifi and that it does not confirm all are affected by this bypass. [10] Daily CyberSecurity says the number of vulnerable models is unknown, that MediaTek had issued no official response, and advises everyday users to wait for vendor updates because an attacker must be within radio range. [13]",
+      "The sources disagree on the researcher's name. NeoTeo says the oss-security post was by Mohammed al-Ramadany; Daily CyberSecurity says Reinhold Niebuhr published the disclosure. [10][13] The write-up page, as Argos read it, shows no author name, so Argos cannot settle this and has left the earlier attribution in this story as 'posting as'. [1] Argos view: the dispute is a reason to cite the write-up and the oss-security post directly rather than any outlet's naming of the person. [1][2]"
+     ]
+    },
+    {
      "h": "Argos assessment and outlook",
      "p": [
       "Severity High. Argos view: the potential effect is pre-password entry to a local network on widely sold hardware, with public code and no announced fix, offset by the need for radio proximity and the single-researcher basis. Confidence: medium that the flaws exist on the tested router as described, since the write-up is detailed and states its own limits; low on how far they extend to other models. Status Developing.",
@@ -48170,12 +48213,28 @@
       3,
       5
      ]
+    },
+    {
+     "priority": "P1",
+     "a": "If any GL.iNet router in the estate is one of the five models GL.iNet listed, check the vendor site for the stable firmware it says was released on or before 21 December and record the installed version; do not assume it closes the WPA bypass until GL.iNet says so",
+     "owner": "Network lead",
+     "when": "within 72 h",
+     "invest": "hours",
+     "risk": "Unpatched pre-password network entry",
+     "metric": "Each listed model shows a firmware newer than 4.11.4 and a vendor statement on the bypass",
+     "src": [
+      11,
+      12
+     ]
     }
    ],
    "assets": "Branch and home-office routers, guest and staff Wi-Fi, devices sharing a flat local network.",
    "gaps": [
     "Checked 15 Dec, still not public: an independent reproduction, a MediaTek response to the main bypass, or a tested list of affected models beyond the one router [9].",
-    "Checked 15 Dec: a search found no CERT/CC note on these findings."
+    "Checked 15 Dec: a search found no CERT/CC note on these findings.",
+    "Checked 26 Dec: GL.iNet's 21 December post says a stable firmware was released but names no version or model, and no source says MediaTek has issued a fixed driver. [11][12]",
+    "Checked 26 Dec: ASUS, TP-Link, Xiaomi and Cudy statements were not found in the sources opened; their exposure rests on firmware the researcher read. [1][10]",
+    "Researcher name conflicts between outlets and could not be resolved from the write-up page. [1][10][13]"
    ],
    "sources": [
     {
@@ -48248,6 +48307,38 @@
      "pub": "Notebookcheck",
      "date": "12 Dec 2026",
      "url": "https://notebookcheck.net/Wi-Fi-password-may-not-protect-some-MediaTek-powered-Asus-TP-Link-and-Xiaomi-routers.1476091.0.html",
+     "type": "News"
+    },
+    {
+     "n": 10,
+     "title": "MediaTek mt_wifi WPA bypass reported on one router",
+     "pub": "NeoTeo",
+     "date": "13 Dec 2026",
+     "url": "https://www.neoteo.com/en/mediatek-mt-wifi-wpa-bypass-reported-on-one-router",
+     "type": "News"
+    },
+    {
+     "n": 11,
+     "title": "Wifi auth bypass and other vulnerabilities in the Mediatek Wifi driver, post 54 (GL.iNet forum, handle \"bruce\")",
+     "pub": "GL.iNet Official Forum",
+     "date": "15 Dec 2026",
+     "url": "https://forum.gl-inet.com/t/wifi-auth-bypass-and-other-vulnerabilities-in-the-mediatek-wifi-driver/73842/54",
+     "type": "Vendor forum post"
+    },
+    {
+     "n": 12,
+     "title": "Wifi auth bypass and other vulnerabilities in the Mediatek Wifi driver, post 155 (GL.iNet forum, handle \"bruce\")",
+     "pub": "GL.iNet Official Forum",
+     "date": "21 Dec 2026",
+     "url": "https://forum.gl-inet.com/t/wifi-auth-bypass-and-other-vulnerabilities-in-the-mediatek-wifi-driver/73842/155",
+     "type": "Vendor forum post"
+    },
+    {
+     "n": 13,
+     "title": "MediaTek WiFi driver WPA3 bypass",
+     "pub": "Daily CyberSecurity (securityonline.info)",
+     "date": "14 Dec 2026",
+     "url": "https://securityonline.info/mediatek-wifi-driver-wpa3-bypass/",
      "type": "News"
     }
    ],
