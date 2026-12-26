@@ -144205,7 +144205,7 @@
     "Trellix says it confirmed zero-day exploitation of its HX endpoint-security appliances on 5 December after reports from a small number of customers; its own investigation found that an unauthenticated user could take control of an HX appliance that is reachable from the internet. [1][2]",
     "Three CVEs were issued on 14 December: CVE-2026-13403 (server-side request forgery in the console's PDF generation endpoint leading to unauthenticated command execution, CVSS 4.0 score 10.0 in the CVE record), CVE-2026-107105 (authentication bypass allowing arbitrary file upload into the security-content directory) and CVE-2026-107101 (authentication bypass through HTTP host-header injection exposing restricted information). Field Effect and SecNews.gr give 9.2 for each of the last two; Trellix's own advisory page gives no scores. [1][4][5][8]",
     "Trellix does not say which CVE was the zero-day, and SecurityWeek and Security Affairs both read its wording as meaning only one was; the attackers, their aims, the number of affected customers and whether the flaws were chained are not disclosed. [1][2][6]",
-    "Exploitation is reported by more than the vendor: the Canadian Centre for Cyber Security cites exploitation in the wild, and four secondary reports say ENISA lists all three flaws as exploited (from 16 December) and that NCSC-NL says they were abused. Neither ENISA's nor NCSC-NL's own page was opened, so those two are relayed claims. [2][3][6][7][8]",
+    "Exploitation is reported by more than the vendor: NCSC-NL's own advisory, published 15 December, says reliable sources indicate the three flaws were exploited, the Canadian Centre for Cyber Security cites exploitation in the wild, and secondary reports say ENISA lists all three as exploited from 16 December. ENISA's own entry could not be opened (it needs JavaScript), so that listing remains relayed. [2][3][6][9][10]",
     "The evidence points two ways: CISA's own enrichment record for CVE-2026-13403, stamped 15 December, rates exploitation as 'none', and the flaw was not in CISA's KEV catalog on 17 December or in the 23 December SecurityWeek report. The vendor's confirmation predates that record by ten days. [2][4][7]",
     "Fixes were staged: hotfix 22 (manual) on 7 December, hotfix 25 (automatic to online appliances) on 12 December, security content 999.108/999.208 on 14 December, and an HX-DMZ hotfix with content 999.110/999.210 on 16 December. Hotfix 25 also disables and removes the HX Host Remediation Module. [1][5]",
     "Single-origin warning: the claim that exploitation occurred rests on Trellix's statements; the Canadian alert says Trellix indicates exploitation, and ENISA and NCSC-NL are described by secondary reports as agreeing, and no victim report or independent technical analysis of the attacks was found. [1][2][3][6]"
@@ -144286,10 +144286,11 @@
     {
      "d": "2026-12-15",
      "t": "CISA enrichment entry says exploitation 'none'",
-     "x": "CISA's ADP record for CVE-2026-13403 (SSVC) lists exploitation as none, automatable as yes and technical impact as total. SecurityWeek places an NCSC-NL statement on this date; the NCSC-NL page was not opened. [2][4]",
+     "x": "CISA's ADP record for CVE-2026-13403 (SSVC) lists exploitation as none, automatable as yes and technical impact as total. SecurityWeek places an NCSC-NL statement on this date; the NCSC-NL page was not opened. [2][4] NCSC-NL's advisory NCSC-2026-0568 was published that day at 14:43 Amsterdam time and says reliable sources indicate exploitation. [10]",
      "s": [
       2,
-      4
+      4,
+      10
      ]
     },
     {
@@ -144340,10 +144341,12 @@
     {
      "d": "2026-12-26",
      "t": "Argos deepened this story",
-     "x": "Added the CVE record, three further reports and a fixed-version matrix; the conflicting accounts are set out below.",
+     "x": "Added the CVE record, further reports and a fixed-version matrix, then on 26 December opened NCSC-NL's own advisory (published 15 December) and The Hacker News report of 24 December; the conflicting accounts are set out below.",
      "s": [
       1,
-      4
+      4,
+      9,
+      10
      ]
     }
    ],
@@ -144386,7 +144389,7 @@
      "h": "Actor and attribution",
      "p": [
       "No actor, motive or victim is named by Trellix, SecurityWeek or the Canadian Centre. [1][2][3] The CVE record lists the discoverer as unknown. [4]",
-      "Argos makes no attribution. Confidence in any actor claim would be none until a named vendor or agency publishes technical evidence."
+      "The Hacker News and NCSC-NL name no actor or victim either. [9][10] Argos makes no attribution. Confidence in any actor claim would be none until a named vendor or agency publishes technical evidence."
      ]
     },
     {
@@ -144402,7 +144405,7 @@
      "h": "Mitigation and what the fix does not cover",
      "p": [
       "Trellix's steps: patch immediately (hotfixes need no reboot), confirm the security-content version matches its table and set HX to check for new content at regular intervals, disconnect HX-DMZ appliances from the network and apply HX-DMZ Hotfix 1, take DMZ appliances and agent virtual IPs off the internet or put them behind an inspecting proxy, and restrict the web interface, SSH and management port 3000 to trusted ranges. [1][5]",
-      "NCSC-NL's advice as relayed by SecNews.gr adds a separate management network and VPN or zero-trust access; this was not read on NCSC-NL's own page. [8]",
+      "NCSC-NL's own advisory tells readers to apply Trellix's hotfix for HX Console 10.0.5 and to put the management interface and its endpoints on a separate management network; it says exposure depends on network architecture and firewall rules. The VPN or zero-trust advice relayed by SecNews.gr was not found on the NCSC-NL page. [8][9][10]",
       "What the fix does not cover: patching does not tell an organisation whether the appliance was already compromised between 5 December and the fix, which is why Trellix asks for indicator checks, and its own guidance says to rotate PKI keys, redeploy agents and, per Field Effect's summary, rebuild appliances from trusted images if compromise is found. [1][5] Hotfix 25 also removes the HX Host Remediation Module, so teams that used it need an alternative. [1][5]"
      ]
     },
@@ -144416,17 +144419,17 @@
     {
      "h": "Conflicting accounts and open questions",
      "p": [
-      "Exploited or not: Trellix says it confirmed exploitation of a zero-day on 5 December, while CISA's SSVC enrichment entry for CVE-2026-13403 dated 15 December records exploitation as none and the flaw was not in CISA's KEV on 17 December. [1][4][7] Argos's reading is that the vendor's confirmation is more specific, the CISA field is a point-in-time marker and Trellix never says which CVE was the zero-day, so the two are not necessarily in conflict. Argos's local copy of the CISA catalog (released 22 December) also holds no Trellix entry; that was not rechecked against the live catalog.",
+      "Exploited or not: NCSC-NL says, in the past tense and about the three flaws as a group, that reliable sources indicate exploitation, without naming a CVE or its sources. [10] Trellix says it confirmed exploitation of a zero-day on 5 December, while CISA's SSVC enrichment entry for CVE-2026-13403 dated 15 December records exploitation as none and the flaw was not in CISA's KEV on 17 December. [1][4][7] Argos's reading is that the vendor's confirmation is more specific, the CISA field is a point-in-time marker and Trellix never says which CVE was the zero-day, so the two are not necessarily in conflict. Argos's local copy of the CISA catalog (released 22 December) also holds no Trellix entry; that was not rechecked against the live catalog.",
       "Dates: SecNews.gr says Trellix issued emergency updates on 17 December, while Trellix's advisory dates the first hotfix 7 December and was last updated 16 December; Argos relies on the vendor's dates. [1][8]",
-      "Version scope: 'before 10.0.5' (Canadian Centre) against '10.0.5 and all prior' (CVE record and Trellix's guidance). [1][3][4]",
-      "Scores: CVSS 4.0 of 9.2 for the two bypass flaws is given by Field Effect and SecNews.gr but not by Trellix's page or the one CVE record opened. [1][4][5][8]",
-      "Registry identifiers: Security Affairs lists EUVD identifiers for the three flaws, but SecNews.gr gives none and the ENISA catalog was not opened, so these are single-source. [6][8]"
+      "Version scope: 'before 10.0.5' (Canadian Centre) against '10.0.5 and all prior' (CVE record and Trellix's guidance); NCSC-NL lists HX Console 10.0.5 as the affected product. [1][3][4][10]",
+      "Scores: CVSS 4.0 of 9.2 for the two bypass flaws is given by NCSC-NL, The Hacker News, Field Effect and SecNews.gr, but not by Trellix's page or the one CVE record opened; the NCSC-NL page does not map each score or description to a CVE number. [1][4][5][8][9][10]",
+      "Registry identifiers: Security Affairs and The Hacker News list the same EUVD identifiers, including EUVD-2026-155649 for CVE-2026-13403, and Rescana gives the same one with an exploited-since date of 16 December; the EUVD page itself would not load without JavaScript, so the entries and the basis for that date were not read first-hand. [6][7][9]"
      ]
     },
     {
      "h": "Argos assessment and outlook",
      "p": [
-      "Confidence: moderate that exploitation occurred, because the vendor itself confirms it and a national agency (Canada) cites it; low on scale, actor and which flaw was used. [1][2][3]",
+      "Confidence: moderate that exploitation occurred, because the vendor itself confirms it and two national agencies (Canada and the Netherlands) cite it, although the Dutch advisory does not name its sources; [1][3][10] low on scale, actor and which flaw was used. [1][2][3]",
       "Severity High, not Critical (Argos judgement): reported exploitation involves a small number of internet-exposed appliances, automatic fixes have been rolling out since 12 December and CISA has not listed the flaws. The CVSS 10.0 on CVE-2026-13403 and the unauthenticated, network-reachable path argue for Critical for any organisation with an internet-facing HX. [1][2][4]",
       "What would raise the rating: a CISA KEV listing, published indicators or an actor, or evidence of activity against managed endpoints. What would lower it: confirmation that exploitation was confined to a handful of appliances that are now rebuilt.",
       "Next 7 to 30 days (Argos judgement): expect a CISA KEV decision, third-party technical write-ups of the PDF-generation flaw and possibly public proof-of-concept code; Rescana says working public proof-of-concept code was unverified as of 17 December, and its EPSS reading of 0.00679 on 16 December is a probability estimate, not evidence about exploitation. [7] Organisations with HX-DMZ or internet-reachable HX should treat compromise checks as outstanding until Trellix's indicators have been run. [1]"
@@ -144506,8 +144509,9 @@
     "No actor, victim or indicator is public; indicators are shared by Trellix on request only.",
     "How request forgery in the PDF endpoint becomes command execution is not described in the CVE record.",
     "Trellix's advisory page gives no CVSS scores; the 9.2 scores come from Field Effect and SecNews.gr.",
-    "ENISA's and NCSC-NL's own statements and the live CISA KEV catalog were not opened; they are relayed by secondary reports.",
-    "No source discusses post-exploitation activity or effect on managed endpoints."
+    "ENISA's own EUVD entries could not be opened (JavaScript required) and the live CISA KEV catalog was not opened; the ENISA listing is relayed by secondary reports. NCSC-NL's own advisory was opened on 26 December and does not name its 'reliable sources'.",
+    "No source discusses post-exploitation activity or effect on managed endpoints.",
+    "NCSC-NL's advisory lists the three flaws and three CVEs but does not say which description belongs to which CVE."
    ],
    "sources": [
     {
@@ -144573,6 +144577,22 @@
      "date": "24 Dec 2026",
      "url": "https://www.secnews.gr/en/761780/trellix-hx-eupatheies-ekmetalleusi/",
      "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw",
+     "pub": "The Hacker News",
+     "date": "24 Dec 2026",
+     "url": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html",
+     "type": "News"
+    },
+    {
+     "n": 10,
+     "title": "NCSC-2026-0568: Kwetsbaarheden verholpen in Trellix HX Console",
+     "pub": "NCSC-NL (Netherlands National Cyber Security Centre)",
+     "date": "15 Dec 2026",
+     "url": "https://advisories.ncsc.nl/2026/ncsc-2026-0568.html",
+     "type": "Primary"
     }
    ]
   },
