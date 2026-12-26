@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "stories": [
   {
    "id": "usps-cabal-extortion-claim-2026-12",
@@ -2936,7 +2936,7 @@
    "severity": "High",
    "topic": "Critical infrastructure",
    "started": "2026-11-24",
-   "updated": "2026-12-22",
+   "updated": "2026-12-26",
    "takeaways": [
     "Switzerland's federal cyber office (BACS) said on 16 December that reports of cyberattacks from critical-infrastructure operators rose from about 40 a month to 82 in November and 101 in the first two weeks of December. [1]",
     "BACS says attacks using AI agents are now confirmed in Switzerland; it reported no outages from the known attacks, only downtime where firms took systems offline themselves, and some data theft. [1][2]",
@@ -2962,6 +2962,12 @@
      "id": "T1213",
      "label": "Data from Information Repositories",
      "note": "Argos mapping of the data outflow BACS describes, including citizens' data. [1]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1505.003",
+     "label": "Server Software Component: Web Shell",
+     "note": "Argos mapping: Unit 42 found a web shell as the foothold in every observed (non-Swiss) campaign; no Swiss case is confirmed to match. [10]"
     }
    ],
    "timeline": [
@@ -2983,11 +2989,27 @@
      ]
     },
     {
+     "d": "2026-11-24",
+     "t": "Unit 42 publishes agentic-attack research",
+     "x": "Palo Alto Networks Unit 42 published its analysis of more than 10 campaigns from July to September 2026 in which attackers used autonomous AI agents; the report does not name Switzerland. [10]",
+     "s": [
+      10
+     ]
+    },
+    {
      "d": "2026-11-26",
      "t": "Case count given in interview",
      "x": "The BACS director told SRF that five cases were confirmed, three aimed at critical infrastructure and two of those successful, with no major disruption. [5]",
      "s": [
       5
+     ]
+    },
+    {
+     "d": "2026-12-02",
+     "t": "Ten institutions, three successes",
+     "x": "Netzwoche, citing SRF, reported that ten Swiss institutions were targeted by AI agents and three attacks succeeded: one cantonal-authority case is described as successful, plus an IT provider and an educational institution; two attacks on financial firms failed. The University of Lugano (USI) disclosed a mid-November theft of data on about 8,000 users. [13]",
+     "s": [
+      13
      ]
     },
     {
@@ -3069,6 +3091,22 @@
       8,
       9
      ]
+    },
+    {
+     "d": "2026-12-22",
+     "t": "Axpo says employee and Polish customer data were stolen",
+     "x": "Axpo said stolen employee data was limited to names and email addresses, that Polish customers' data was also taken, that it saw no sign of continuing unauthorised activity, and that supply, grids and plants were unaffected. [11]",
+     "s": [
+      11
+     ]
+    },
+    {
+     "d": "2026-12-23",
+     "t": "Polish detail on Axpo data",
+     "x": "Polish reports citing the company say the data included ID-card numbers and PESEL numbers of a small group of Polish employees, plus names and email addresses of staff and business contractors. [12]",
+     "s": [
+      12
+     ]
     }
    ],
    "sections": [
@@ -3077,7 +3115,8 @@
      "p": [
       "On 16 December BACS, the Swiss federal cyber office, reported that notifications from critical-infrastructure operators had jumped, and that attacks carried out with AI agents are now confirmed in Switzerland, in organisations from all sectors. [1] Reports averaged about 40 a month before; there were 82 in November and 101 in the first two weeks of December. [1]",
       "The same day Axpo, the country's largest electricity producer, said it had been hit by a cyberattack. [3][4] It says its grids and power plants run normally and has not said what kind of attack it was. [3]",
-      "It matters to financial-services and infrastructure readers because BACS names finance and insurance, energy, telecommunications, transport and IT service providers among the sectors affected, and because its main advice is a faster patch deadline than most change processes allow. [1]"
+      "It matters to financial-services and infrastructure readers because BACS names finance and insurance, energy, telecommunications, transport and IT service providers among the sectors affected, and because its main advice is a faster patch deadline than most change processes allow. [1]",
+      "Update, 22 to 23 December: Axpo has since said that data was stolen, which settles that its incident was a data-theft event and not only an attempt. [11][12] Its stated impact is limited to employee and Polish-customer data; it still reports no effect on electricity or gas supply. [11][12]"
      ]
     },
     {
@@ -3085,7 +3124,9 @@
      "p": [
       "BACS and press accounts of its briefing describe AI agents that use open-source tools to run known attack methods quickly and cheaply, attack without picking targets, and react to defences within fractions of a second. [2] They can analyse a published security update at once and attack systems that have not yet installed it. [2]",
       "A BACS representative said humans still operate in the background, so the attacks are not fully autonomous. [2] BACS also says the number of newly reported vulnerabilities in the MITRE CVE database rose from 132 a day in 2025 to 325 a day so far this year. [1] Plattform J gives a related figure of more than 106,000 vulnerabilities published worldwide this year, 150% more than in 2025. [2]",
-      "An earlier BACS statement, as reported on 25 November by a secondary source, said the number of internet-reachable agents such as ARTEX and CyberStrikeAI had nearly doubled since October, but BACS did not confirm those tools were used in the Swiss cases. [6] Swissinfo reports the same near-doubling without naming tools. [5]"
+      "An earlier BACS statement, as reported on 25 November by a secondary source, said the number of internet-reachable agents such as ARTEX and CyberStrikeAI had nearly doubled since October, but BACS did not confirm those tools were used in the Swiss cases. [6] Swissinfo reports the same near-doubling without naming tools. [5]",
+      "The BACS release adds that most confirmed Swiss AI-agent attacks rely on open-source 'Agentic Offensive Frameworks' (AOF), which develop no fundamentally new techniques but run known attack chains much faster, at larger scale and at minimal cost. [1][14] It also says many AI-agent attacks probably go undetected, because not every incident can be attributed to an AOF, and that similar incidents have occurred in the Netherlands, South Korea, the UK and at the European Commission. [1]",
+      "Primary research on the speed claim: Unit 42's 24 November report tracked more than 10 campaigns between July and September 2026 and says the median gap between commands was 23.9 seconds in a human-operated phase and 1.4 seconds once an agent took over. [10] Unit 42 describes this as a median across two phases of a subset of attacks and does not explain the method further, so Argos treats it as an indication of tempo and not a measured industry-wide average. [10] The report is global and does not mention Switzerland; its link to the Swiss cases is that BACS describes the same kind of tool. [1][10]"
      ]
     },
     {
@@ -3104,15 +3145,25 @@
      ]
     },
     {
+     "h": "Evidence on the Swiss cases and how the agents operate",
+     "p": [
+      "The best-documented Swiss case is the University of Lugano. SRF, as reported by Netzwoche, says attackers took data on about 8,000 users in mid-November, and the university's operations director said an automated agent appears to have scanned the network and used a flaw in form-building software; logs suggested automation because all files were accessed at once. [13] This is the university's own reading and BACS has not confirmed it for that case. [13]",
+      "Per the same report, ten institutions were targeted across four sectors in the first confirmed batch: six cantonal authorities (one attack succeeded), one IT service provider (succeeded), one educational institution (succeeded) and two financial companies (both failed). [13] The BACS director said no targeted AI-agent attacks on individuals' e-banking had been seen so far and that he does not expect an 'apocalypse' but rising tempo and intensity. [13] Note the difference to the earlier tally of five confirmed cases on 26 November: the press counts do not agree on a single set of cases (see conflicts below). [5][13]",
+      "How the agents behave, from the Unit 42 research on non-Swiss campaigns: in every campaign the foothold was a web shell deployed through a vulnerable web application; a human sets the objective and often supplies initial access, while the agent handles reconnaissance, credential harvesting, privilege escalation and lateral movement and reports in machine-readable form. [10] Observed behaviours include moving to IMDSv2 after IMDSv1 was blocked and enumerating 20 AWS services across eight regions, deploying ASPX web shells to more than 40 locations on a Windows IIS server within 26 minutes using stolen SMB credentials, and trying public privilege-escalation exploits such as PwnKit (CVE-2021-4034) and CVE-2024-1086. [10] Sectors named in the report were government, logistics, hospitality, manufacturing, agriculture and education. [10]",
+      "Unit 42 maps these behaviours to tactics such as reconnaissance, credential access, privilege escalation and lateral movement but gives no ATT&CK technique IDs, so the technique mapping above stays Argos's. [10] It also says it found no markers tying the activity to a specific model or orchestration framework, that signature-based attribution is largely ineffective because the code is custom for each target, and that a human operator is still responsible. [10]"
+     ]
+    },
+    {
      "h": "The actor",
      "p": [
-      "No actor is named. Swissinfo says the attackers are unidentified. [5] BACS says people are still behind the tools. [2] Argos does not attribute any of the incidents below to one group; the sources that name groups, such as Syntax for the Galaxus data, do so for a separate extortion claim. [8]"
+      "No actor is named. Swissinfo says the attackers are unidentified. [5] BACS says people are still behind the tools. [2] Argos does not attribute any of the incidents below to one group; the sources that name groups, such as Syntax for the Galaxus data, do so for a separate extortion claim. [8]",
+      "Unit 42 makes the same point globally: one infrastructure lead was a CyberStrikeAI instance on a server it lists, and ReliaQuest reportedly saw the same IP in a separate agent-driven attack, but the report gives no actor. [10] That ReliaQuest statement is reported by Unit 42 only; Argos did not open the ReliaQuest report. [10] BACS says it sees no specific focus on industries or actor groups. [1]"
      ]
     },
     {
      "h": "Named incidents in the same weeks",
      "p": [
-      "Axpo: the company said the safety of people and infrastructure and a reliable supply come first, that it had told the authorities, and that it would report again later. [3] Netzwoche notes that it has not said which business units or systems are involved or when the attack was found. [4]",
+      "Axpo: the company said the safety of people and infrastructure and a reliable supply come first, that it had told the authorities, and that it would report again later. [3] Netzwoche notes that it has not said which business units or systems are involved or when the attack was found. [4] Update: on 22 December Axpo said the stolen employee data was limited to non-sensitive details such as names and email addresses, that data of customers in Poland was also taken and those customers were being informed, and that it currently has no indications of continuing unauthorised activity; it monitors its systems with external specialists. [11] Polish reporting citing the company adds that ID-card numbers and PESEL numbers of a small group of employees of Axpo's Polish branch were taken, along with names and email addresses of employees and business contractors, and that 'the relevant authorities' were notified. [12] Neither report says what kind of attack it was, who carried it out, or how many people are affected, and no source links the Axpo incident to AI agents. [11][12]",
       "Mobiliar: unusual access to an interface used to identify customers, data of more than 10,000 insured people reportedly accessed, and the customer portal and app blocked. [9] No source says AI agents were used. [9]",
       "Galaxus: Syntax claimed 450,000 customer records on 17 December. [8] Galaxus says its online shop and planning system were not hacked, that the excerpt it was given held eight entries from 2019, and that the data points to a former service partner. [8] On 21 December it named the partner as the insurer Bolttech, said it had ended the relationship in 2024, and said Syntax had revised its count to about 36,000 records linked to Galaxus and Digitec customers. [8] That update appears only on the company's own page. [8]",
       "watson's running list adds, with dates it gives, Läderach (10 December, two websites, more than 36,000 customers), the Rhaetian Railway (10 December), Bedag (11 December, no data outflow stated), Nestlé (12 December, claimed by the Emperador group), Feldschlösschen (14 December, 4,850 business customers), Swica (14 December, via an external provider, insured data not affected), Aleno (17 December), Transa (18 December, suspected AI attack), Uni Basel (19 December, 54,000 records), Rolex (19 December, names and emails) and the Valais government (20 December, an IT provider attacked on 9 December, about 20,000 email addresses by the perpetrators' own claim). [7] It describes Abacus as an AI-assisted attack on 9 December. [7]"
@@ -3121,15 +3172,18 @@
     {
      "h": "Indicators, detection and hunting",
      "p": [
-      "No indicators are public. BACS shared technical indicators with affected operators, according to a secondary report. [6] The same report says Unit 42 measured a median gap of 1.4 seconds between commands for AI agents against 23.9 seconds for human attackers in campaigns from July to September; that is a single-source figure from a report Argos has not opened. [6]",
-      "Argos suggestion, not from a source: alert on authentication attempts or command sequences with machine-regular timing, watch for scans that follow a vendor patch release within hours, and review internet-facing accounts for default or reused passwords."
+      "BACS says it identifies internet infrastructure used by AI agents, shares indicators with critical-infrastructure operators through its Cyber Security Hub and the MISP platform, and asks operators to register with the hub and keep technical contacts current. [1] The Swiss case indicators are not public. [1][6]",
+      "Unit 42's report, which concerns non-Swiss campaigns, lists infrastructure and behavioural markers. Hunting guidance in the report: look for chain-of-thought style comments in shell scripts (seen in more than half of the campaigns), section-header delimiters such as ===[Title]=== (seen in every campaign), high volumes of unique Base64 payloads (40 to 100 per session) and non-English code comments. [10] The same report notes agents tended to leave behavioural fingerprints because they were noisy. [10] The IP indicators are in the iocs field, copied as listed and defanged; they are not linked to any Swiss incident. [10]",
+      "The Unit 42 timing figure in the earlier version of this story (1.4 seconds against 23.9 seconds) is now confirmed against the primary report, with the caveat that it is a median over two phases of a subset of attacks. [10]",
+      "Argos suggestion, not from a source: alert on authentication attempts or command sequences with machine-regular timing, watch for scans that follow a vendor patch release within hours, review internet-facing accounts for default or reused passwords, and scan web roots for new web shells because the research found a web shell as the foothold in every campaign. Each needs validation before use. [10]"
      ]
     },
     {
      "h": "Mitigation and what it does not cover",
      "p": [
       "BACS recommends patching critical flaws on internet-facing systems at once and within 24 hours at most, restricting access or disconnecting a system that cannot be patched quickly, multi-factor authentication on internet-facing systems, switching off unneeded systems and accounts, strict separation of IT and OT networks, and incident-response plans that allow for short planned shutdowns. [1] The principle quoted in the press is better briefly offline than compromised, and patch first, test later. [2]",
-      "A faster patch cycle does not help where the entry is a default or guessed password, which the secondary report says was also used. [6] It also does not address data already stolen through a supplier, which is the pattern in the Galaxus, Valais and Swica entries. [7][8]"
+      "A faster patch cycle does not help where the entry is a default or guessed password, which the secondary report says was also used. [6] It also does not address data already stolen through a supplier, which is the pattern in the Galaxus, Valais and Swica entries. [7][8]",
+      "Further BACS points: use passkeys or similar phishing-resistant multi-factor authentication on all internet-facing systems, limit access rights to what is needed, and design incident-response and continuity plans for very fast automated attacks, including short planned shutdowns and fallback levels. [1] BACS says AI agents are noisy and trigger many alerts so an attack can succeed before analysts triage them, that incident-response providers are reaching capacity, and that organisations without their own response team should arrange partnerships in advance. [1][14] Netzwoche reports BACS also advises using AI agents for alert triage and log analysis. [14] Argos view: triage capacity, not detection, is the constraint BACS points to, and patching faster does nothing for it."
      ]
     },
     {
@@ -3144,13 +3198,16 @@
      "p": [
       "Case counts differ by date and source. On 26 November the director gave five confirmed cases, three on critical infrastructure and two successful. [5] By 16 December two press reports give 29 confirmed AI-agent attacks since November. [2][3] The BACS release gives neither number, and says only that some reported attacks were confirmed to involve AI agents. [1]",
       "The secondary report says that in every known case the attack led to compromise. [6] Swissinfo's figure of two successful cases out of three on critical infrastructure points the other way. [5] They may count different sets of cases; the sources do not say.",
-      "The Galaxus claim also moved: 450,000 records on 17 December, about 36,000 on 21 December per the company. [8]"
+      "The Galaxus claim also moved: 450,000 records on 17 December, about 36,000 on 21 December per the company. [8]",
+      "Three different tallies now circulate: five confirmed cases on 26 November (three on critical infrastructure, two successful) [5]; ten targeted institutions with three successes reported on 2 December, citing SRF [13]; and 29 confirmed attacks since November on 16 December, reported by Plattform J and cash.ch [2][3]. The 2 December breakdown counts six cantonal-authority attacks, which are not all critical-infrastructure operators, so the sets are probably different. [13] None of the three is in the BACS release. [1] Argos does not add them together.",
+      "Unit 42's 1.4 versus 23.9 seconds is presented in the secondary report as a comparison of AI agents and human attackers in campaigns, while the primary report describes a median across the human and agent phases of a subset of attacks. [6][10] The primary wording is the one used here."
      ]
     },
     {
      "h": "What is not known",
      "p": [
-      "Which sectors and systems the confirmed AI-agent cases involved, how BACS confirmed agent use, what Axpo's incident is, whether Mobiliar, Galaxus or the other named incidents involved agents, whether the 29 figure is cumulative from 1 November, and how much of the report increase is better reporting. [1][3][4] Publication of case detail by BACS, or Axpo naming the entry route, would change this assessment."
+      "Which sectors and systems the confirmed AI-agent cases involved, how BACS confirmed agent use, what Axpo's incident is, whether Mobiliar, Galaxus or the other named incidents involved agents, whether the 29 figure is cumulative from 1 November, and how much of the report increase is better reporting. [1][3][4] Publication of case detail by BACS, or Axpo naming the entry route, would change this assessment.",
+      "Added 26 December: how many people are affected by the Axpo data theft, what the entry route was, and whether the Polish and Swiss parts of the incident are one intrusion; whether BACS's 1,000-plus indications are distinct incidents or infrastructure sightings; and which Swiss case, if any, matches the web-shell-first pattern Unit 42 describes for other countries. [1][10][11][12]"
      ]
     },
     {
@@ -3158,7 +3215,8 @@
      "p": [
       "Argos rates this High and Developing: a regulator reports critical-infrastructure notifications rising from about 40 a month to 82 in November and 101 in the first two weeks of December, a major energy company confirmed an incident, and no outages have occurred. [1][3] It would rise to Critical if an OT impact or a supply interruption were confirmed, and fall to Medium if BACS's December count flattened.",
       "Confidence is high that reports rose, because the figures come from the regulator itself. [1] It is moderate that AI agents are a significant driver, because BACS confirms cases but has not published them. [1][2] It is low that any single named incident is part of one campaign; sources do not link them. [7]",
-      "Outlook, 7 to 30 days, is Argos's judgement: expect BACS to publish a full-December count, more Swiss disclosures from IT suppliers, Axpo to say more about its incident, and Syntax to publish or retract its Galaxus claim around Christmas, which the company page says it threatened. [8]"
+      "Outlook, 7 to 30 days, is Argos's judgement: expect BACS to publish a full-December count, more Swiss disclosures from IT suppliers, Axpo to say more about its incident, and Syntax to publish or retract its Galaxus claim around Christmas, which the company page says it threatened. [8]",
+      "Update, 26 December: the Axpo disclosure of employee and Polish-customer data theft, with no supply impact, fits the 'data theft without outage' profile BACS describes and does not change the High rating. [1][11][12] Confidence that the incident is data theft is moderate to high, since the company itself says so; confidence that AI agents were involved is low, since no source links the two. [11][12] Outlook to mid-January is Argos's judgement: expect further notifications from Axpo's Polish operations, phishing that reuses the stolen contact data, and BACS to report its January counts; a published BACS case list or an Axpo statement on the entry route would raise confidence either way."
      ]
     }
    ],
@@ -3217,7 +3275,32 @@
      ]
     }
    ],
-   "iocs": [],
+   "iocs": [
+    {
+     "type": "ip",
+     "value": "150.242.254[.]199",
+     "confidence": "Unit 42 lists as reverse-shell target in its campaigns; not linked to Swiss cases; verify against source 10 before blocking",
+     "source": "Unit 42, 24 Nov 2026 [10]"
+    },
+    {
+     "type": "ip",
+     "value": "204.194.54[.]240",
+     "confidence": "Unit 42 lists as C2 and payload staging, also hosting CyberStrikeAI; not linked to Swiss cases; verify against source 10 before blocking",
+     "source": "Unit 42, 24 Nov 2026 [10]"
+    },
+    {
+     "type": "ip",
+     "value": "206.123.152[.]217",
+     "confidence": "Unit 42 lists as reverse-shell C2; not linked to Swiss cases; verify against source 10 before blocking",
+     "source": "Unit 42, 24 Nov 2026 [10]"
+    },
+    {
+     "type": "ip",
+     "value": "38.253.224[.]12",
+     "confidence": "Unit 42 lists as GSocket and SSH tunnel relay; not linked to Swiss cases; verify against source 10 before blocking",
+     "source": "Unit 42, 24 Nov 2026 [10]"
+    }
+   ],
    "detections": [],
    "families": [],
    "assets": "Internet-facing servers and services, remote-access and identity systems, supplier-hosted customer data, and insurer and bank customer portals.",
@@ -3226,7 +3309,10 @@
     "Not public: the nature, timing and entry route of the Axpo incident. [3][4]",
     "Not public: whether the 29 confirmed-attack figure is a BACS count; it appears in press reports of the briefing and not in the release. [1][2][3]",
     "Not confirmed: that the Mobiliar, Galaxus, Valais or Swica incidents involved AI agents. [7][8][9]",
-    "Single-source: the GovCERT 2 November statement, the Unit 42 timing figures and the foreign-agency claims come from one secondary report that says it was written with AI assistance. [6]"
+    "Single-source: the GovCERT 2 November statement, the Unit 42 timing figures and the foreign-agency claims come from one secondary report that says it was written with AI assistance. [6]",
+    "Not public: number of Axpo staff and Polish customers affected, attacker identity, entry route and whether any AI agent was used. [11][12]",
+    "Single-source: the Lugano 8,000-user figure and the 'automated agent' reading come from the university via SRF as reported by Netzwoche. [13]",
+    "Not linked: Unit 42's campaigns and IP indicators are global and are not tied to any Swiss incident. [10]"
    ],
    "sources": [
     {
@@ -3300,6 +3386,46 @@
      "date": "11 Dec 2026",
      "url": "https://www.mobiliar.ch/ueber-uns/medien/medienmitteilung/mobiliar-schraenkt-nach-cyberangriff-digitale-kundendienste-ein",
      "type": "Company statement (primary)"
+    },
+    {
+     "n": 10,
+     "title": "Recent Trends and Tactics of Agentic AI Attacks",
+     "pub": "Palo Alto Networks Unit 42 (vendor research)",
+     "date": "24 Nov 2026 (modified 25 Nov)",
+     "url": "https://unit42.paloaltonetworks.com/autonomous-ai-agent-threat-campaigns/",
+     "type": "Vendor research (primary for the timing figures; not about Switzerland)"
+    },
+    {
+     "n": 11,
+     "title": "Axpo-Cyberangriff betrifft Daten von Mitarbeitenden",
+     "pub": "nau.ch (Keystone-SDA)",
+     "date": "22 Dec 2026",
+     "url": "https://www.nau.ch/news/wirtschaft/axpo-cyberangriff-betrifft-daten-von-mitarbeitenden-67218581",
+     "type": "News"
+    },
+    {
+     "n": 12,
+     "title": "Cyberatak na Axpo. Grupa potwierdziła wyciek danych klientów i pracowników",
+     "pub": "xyz.pl (citing PAP)",
+     "date": "23 Dec 2026",
+     "url": "https://xyz.pl/dzieje-sie/cyberatak-na-axpo-grupa-potwierdzila-wyciek-danych-klientow-i-pracownikow-8725",
+     "type": "News"
+    },
+    {
+     "n": 13,
+     "title": "KI-Agenten greifen zehn Schweizer Institutionen an",
+     "pub": "Netzwoche (citing SRF)",
+     "date": "2 Dec 2026",
+     "url": "https://www.netzwoche.ch/news/2026-12-02/ki-agenten-greifen-zehn-schweizer-institutionen-an",
+     "type": "News"
+    },
+    {
+     "n": 14,
+     "title": "Mehr gemeldete Cyberangriffe denn je - KI-Agenten verschärfen die Lage",
+     "pub": "Netzwoche",
+     "date": "17 Dec 2026",
+     "url": "https://www.netzwoche.ch/news/2026-12-17/mehr-gemeldete-cyberangriffe-denn-je-ki-agenten-verschaerfen-die-lage",
+     "type": "News"
     }
    ],
    "related": {
@@ -9614,14 +9740,15 @@
    "severity": "High",
    "topic": "Critical infrastructure",
    "started": "2026-12-17",
-   "updated": "2026-12-18",
+   "updated": "2026-12-26",
    "takeaways": [
     "Orlen, Poland's main oil refiner and gas wholesaler, was hit by a cyberattack on 17 December that suspended gas trading on the Polish Power Exchange, disrupted card payments at fuel stations and led it to disconnect its Plock refinery from its IT systems; the refinery kept running. [1][2]",
-    "On 18 December the digital affairs minister confirmed ransomware was used; reporting does not say whether a ransom was demanded. [1]",
+    "On 18 December the digital affairs minister confirmed ransomware was used; a deputy digital-affairs minister later said Orlen's attack aimed at maximum damage and not at extortion. [1][11]",
     "Tauron, which supplies electricity to nearly 6 million customers, said the same day that two retail subsidiaries may have lost personal data on a significant number of customers; it gave no count and no data types. [1]",
     "Nobody has been formally blamed. [1][2] An energy minister said Orlen suspected Russia and a spokesperson said the attack likely came from the East, while a government spokesperson said there was no information linking the two incidents. [1][2]",
     "Context matters: three days earlier Poland and the UK attributed the destructive attack of 29 December 2025 on Polish wind, solar and heat-and-power sites to FSB Centre 16. [3][4] ESET had attributed that malware to Sandworm instead, and the attributions differ between the sources Argos opened. [3][4][6][7][8]",
-    "Argos view: High, not Critical. Refineries and power plants kept operating and recovery began the same day, but the incident reached four countries and a payment and trading layer that Argos readers depend on. Argos treats the link to the 2025 operation as unproven. [1][2]"
+    "Argos view: High, not Critical. Refineries and power plants kept operating and recovery began the same day, but the incident reached four countries and a payment and trading layer that Argos readers depend on. Argos treats the link to the 2025 operation as unproven. [1][2]",
+    "Update 26 December: the same deputy minister said the Tauron incident was financially motivated, with data encrypted and a ransom demanded, and that the two attacks were unrelated; Tauron has not confirmed a ransom demand, has given no count of affected customers, and told the national CSIRT and the data protection authority. [10][11][12]"
    ],
    "frameworks": [
     {
@@ -9728,11 +9855,46 @@
      ]
     },
     {
+     "d": "2026-12-17",
+     "t": "Orlen recovery begins; Tauron stops online payments",
+     "x": "Orlen said refineries ran on and fuel issuing from depots resumed late that evening; Tauron switched off payments in its customer portal and app, while bank transfers still worked. [12][13]",
+     "s": [
+      12,
+      13
+     ]
+    },
+    {
      "d": "2026-12-18",
      "t": "Ransomware confirmed; recovery under way",
      "x": "The digital affairs minister confirmed ransomware and said the situation was much improved, with some disruption possibly continuing. [1]",
      "s": [
       1
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Ransom reports and attribution comments",
+     "x": "Polish media reported a ransom demand against Tauron; a government source said the Orlen attack was not of that kind. Orlen suspects Russia or hirelings; the digital minister warned against assuming Russia. [12][13]",
+     "s": [
+      12,
+      13
+     ]
+    },
+    {
+     "d": "2026-12-20",
+     "t": "Deputy minister: attacks unrelated",
+     "x": "Deputy digital minister Dariusz Standerski said the attacks had different aims and sophistication, that Orlen's was targeted and disguised to maximise damage, that Tauron's was financially motivated with data encrypted and a ransom demanded, and that Orlen's Polish systems had worked since the previous day. [11]",
+     "s": [
+      11
+     ]
+    },
+    {
+     "d": "2026-12-21",
+     "t": "19 recommendations; Tauron update",
+     "x": "Ministers presented 19 digital resilience recommendations to heads of state companies (contents unpublished); Tauron said some processes were restored and others still unavailable and had not given a count. [10][12]",
+     "s": [
+      10,
+      12
      ]
     }
    ],
@@ -9743,7 +9905,8 @@
       "On Thursday 17 December Orlen, Poland's largest oil refiner and gas wholesaler, was hit by a cyberattack that Business Insider Polska reported first. [2] Orlen halted gas trading on the Polish Power Exchange and disconnected its Plock refinery from IT systems; it said the refinery and its energy plants kept operating normally. [1][2] A Reuters witness saw card payments blocked at a Warsaw fuel station while cash was accepted. [2]",
       "On Friday 18 December Digital Affairs Minister Krzysztof Gawkowski confirmed the attackers used ransomware, and said the situation had improved a great deal although some disruption might persist. [1] Orlen said on Thursday that it had begun restoring fuel distribution from its depots and that electronic systems would return to normal gradually. [1]",
       "Separately, Tauron, a largely state-owned utility in Katowice that supplies nearly 6 million customers, said it was investigating a possible breach of IT systems used by two energy retail subsidiaries. [1] Its preliminary view is that an unauthorised party may have obtained personal data of a significant number of customers, and it restricted access to some systems and warned of disruption to online customer services. [1]",
-      "Argos view: the combination matters more than either event. Fuel payments, wholesale gas trading and retail energy billing are the points where an energy outage becomes a financial-services problem, and they failed or were put at risk in the same 48 hours in which Poland and the UK publicly named Russia's FSB for earlier attacks on energy infrastructure. [1][3][4]"
+      "Argos view: the combination matters more than either event. Fuel payments, wholesale gas trading and retail energy billing are the points where an energy outage becomes a financial-services problem, and they failed or were put at risk in the same 48 hours in which Poland and the UK publicly named Russia's FSB for earlier attacks on energy infrastructure. [1][3][4]",
+      "Update 26 December: Orlen's Polish systems were reported working again from 19 December, according to a deputy digital minister, who said no system damage was found and data was recovered. [11] Orlen's specialists reportedly identified the breach and unusual activity and shut the environment down preventively to cut the attackers off. [11] Orlen has said its system can run in 'islands', and a government source said servers and email were cut off to stop the spread, per money.pl. [13]"
      ]
     },
     {
@@ -9752,7 +9915,8 @@
       "Orlen runs about 3,500 fuel stations across Europe, nearly 2,000 of them in Poland, with refineries in Poland, Lithuania and the Czech Republic and oil and gas production in Norway and Canada. [1][2] The Record reports effects in Poland, Lithuania, Slovakia and the Czech Republic. [1]",
       "In Lithuania all 30 stations were suspended; in Slovakia the whole station network was temporarily closed; and in the Czech Republic Orlen Unipetrol said wholesale order processing and delivery arrangements were temporarily affected, at a company that operates the country's two refineries and supplies roughly half its fuel needs. [1] Warsaw Chopin Airport reported delays in aircraft refuelling; a spokesperson said three companies deliver fuel and only one was affected. [1]",
       "The Tauron incident is described only in general terms: two retail subsidiaries, a significant number of customers, no count and no list of data types. [1] Minister Gawkowski said it posed no threat to Tauron's wider operations. [1]",
-      "Reuters also notes that the Czech Interior Ministry shut systems after a cyberattack detected the previous Thursday, disrupting ID, passport and driving licence services, and mentions a broader wave of attacks on critical infrastructure this year; nothing in the sources links the ministry incident to Orlen. [2]"
+      "Reuters also notes that the Czech Interior Ministry shut systems after a cyberattack detected the previous Thursday, disrupting ID, passport and driving licence services, and mentions a broader wave of attacks on critical infrastructure this year; nothing in the sources links the ministry incident to Orlen. [2]",
+      "Tauron's affected companies are Tauron Sprzedaż and Tauron Sprzedaż GZE. [10][12] Tauron has not said how many people or which data are affected and says individual notices will follow if a breach of specific people's data is confirmed. [10][12] Its customers were told to lock their PESEL national ID number (a free, reversible service), distrust unexpected messages and never share codes. [10][12] By 21 December the portal and app payments were off, bank transfers worked, some processes had restarted and others remained unavailable. [12]"
      ]
     },
     {
@@ -9761,7 +9925,9 @@
       "For the Orlen incident the sources give almost no technique detail. They establish that ransomware was used, that systems were shut down as a precaution, and that the refinery was cut off from IT while it kept running. [1][2] The ministers did not say how the attackers got in, which family was used, or whether data was stolen or a ransom demanded. [1]",
       "The attack steps below are therefore Argos's mapping of what the sources do say and should not be read as a reconstructed kill chain. Impact: encryption of data (T1486) and a defensive shutdown of services (T1489). [1][2] Initial access and lateral movement are unknown.",
       "For the 29 December 2025 operation the sources are more specific. CERT Polska's summary says the attackers used specialised malware to permanently destroy data and block industrial devices, affecting both IT systems and physical industrial equipment, and that the operation was not financially motivated. [5] Some renewable sites lost grid communications and remote equipment control, but generation continued, and security software stopped a data-wiping attempt at the heat-and-power plant. [9] ESET named the wiper DynoWiper and says its products detect it as Win32/KillFiles.NMO. [6]",
-      "A US-led joint advisory co-signed by about a dozen allies warned that Centre 16 operators were scanning for devices with default or weak credentials. [7] If the same tradecraft was used in Poland, the precondition is an internet-reachable device with a default or weak credential, but the sources do not state that this was the entry point. [7] That sentence is Argos's inference."
+      "A US-led joint advisory co-signed by about a dozen allies warned that Centre 16 operators were scanning for devices with default or weak credentials. [7] If the same tradecraft was used in Poland, the precondition is an internet-reachable device with a default or weak credential, but the sources do not state that this was the entry point. [7] That sentence is Argos's inference.",
+      "New detail on the two incidents' character. Standerski said Orlen's attack was precisely targeted and disguised, designed to cause as much damage as possible and not to earn money, which he said could point to Russian services though he could not say so definitively. [11] A government source told money.pl the Orlen attack was not of the extortion kind. [13] For Tauron he said data was encrypted and a ransom demanded. [11] Polish media reported the ransom demand on 18 December and one outlet said Tauron would not pay while another said the claim was being verified; Tauron itself has not confirmed it. [12] Help Net Security's report does not mention ransomware at all. [10]",
+      "Argos view: ransomware used with no extortion aim is a pattern worth separating from criminal ransomware, because it fits destructive or disruptive intent, but no source publishes the family, note or any indicator, so this stays a hypothesis. [11][13]"
      ]
     },
     {
@@ -9770,7 +9936,8 @@
       "Nobody has formally attributed the Orlen or Tauron incidents. [1] Energy Minister Milosz Motyka said Orlen suspected Russia and an Orlen spokesperson told Reuters the attack likely originated from the East. [1][2] Government spokesperson Adam Szlapka said authorities had no information linking the two incidents. [1] Russia denies cyberattacks on Poland, and the Kremlin called the UK's separate attribution absolutely groundless. [2][9]",
       "The 2025 attack is a separate matter with a formal attribution. [3][4] Poland's foreign ministry said on 14 December it had a very high degree of confidence that FSB Centre 16 carried out the coordinated attacks of 29 December 2025, naming the group also as Energetic Bear or Static Tundra. [3] The UK said Centre 16 was almost certainly behind a June 2026 attack on a small British energy-sector target, and that the same unit is believed responsible for the Polish attack. [4][9] The Record's wording for Poland's position is high confidence, a wording difference between publishers that Argos could not resolve. [1][3]",
       "The attribution has been contested. [6][8] ESET attributed the malware to Sandworm, which it links to Russian intelligence, with moderate confidence and noted overlap with earlier Sandworm wiper operations. [6] CERT Polska instead tied the infrastructure to an FSB-linked cluster, and ESET later kept its view while cautioning that other parts of the operation may have involved different groups. [8] The Record says Dragos also pointed to Sandworm and that CERT Polska disputed this. [7] CERT Polska's summary lists the cluster names Static Tundra, Berserk Bear, Ghost Blizzard and Dragonfly without naming Russia itself. [5]",
-      "Argos view: governments, not vendors, have the last word on the 2025 event, but the disagreement means the Sandworm-versus-FSB question is not closed in public evidence. For Orlen, ransomware is a different tool from the wiper seen in 2025, which argues for caution about assuming one actor. [1][5][6]"
+      "Argos view: governments, not vendors, have the last word on the 2025 event, but the disagreement means the Sandworm-versus-FSB question is not closed in public evidence. For Orlen, ransomware is a different tool from the wiper seen in 2025, which argues for caution about assuming one actor. [1][5][6]",
+      "On 18 December Orlen suspected Russian services or hackers hired by Russia, Deputy Defence Minister Magdalena Sobkowiak-Czarnecka said services were examining a Russian trace, and Deputy PM Gawkowski warned against assuming that every attack is Russia, per money.pl. [13] On 20 December Standerski said the determination belongs to the agencies analysing the incident. [11] The government's preliminary position is that the Orlen and Tauron attacks are not connected. [11] The money.pl article recalls that Prime Minister Tusk said in January there were strong grounds to think a Russia-linked group was behind the 2025 attack but no hard evidence (single source). [13]"
      ]
     },
     {
@@ -9786,22 +9953,26 @@
      "p": [
       "Orlen's reported response was to shut systems as a precaution, disconnect its Plock refinery from IT while it kept running, and restore fuel distribution at depots first. [1][2] Gawkowski said state authorities were providing intensive support. [2] Tauron restricted access to some IT systems. [1]",
       "Government guidance in the sources is directed at the energy sector generally: the UK briefed energy chief executives and says companies must act now, pointing to a National Cyber Action Plan with more than 40 measures. [4] None of that addresses payment, trading or retail-billing systems specifically, and none of it is a patch. [4]",
-      "Isolation of operational technology from IT, which appears to have kept the Plock refinery running, does not protect trading, payments or customer data, which sit on the IT side. [1][2] That is Argos's reading."
+      "Isolation of operational technology from IT, which appears to have kept the Plock refinery running, does not protect trading, payments or customer data, which sit on the IT side. [1][2] That is Argos's reading.",
+      "On 21 December ministers met heads of state-owned companies and presented 19 digital resilience recommendations; their content has not been published, so Argos cannot assess them. [12] Orlen's own containment, per the deputy minister, was an immediate preventive shutdown of the environment, followed by restoration in a way that allowed safe operation. [11] Customer-side advice from Tauron is limited to PESEL lock and caution about messages; it does not cover the risk of the stolen data being used for targeted fraud. [10][12]"
      ]
     },
     {
      "h": "Business and regulatory impact",
      "p": [
       "For financial-services readers the immediate exposures are indirect: card payment acceptance and settlement across about 3,500 stations, gas-trading counterparties on the Polish Power Exchange, and credit or insurance exposure to Orlen and its subsidiaries. [1][2] Orlen's operations in Lithuania, Slovakia and the Czech Republic show that a single group-level IT event can cross national regulatory boundaries. [1]",
-      "The Tauron customer-data question will become a data-protection matter if personal data is confirmed to have been taken, but the sources do not report any regulator notification, so Argos does not state one. [1] No source gives financial loss, outage duration beyond the first days, or insurance claims. [1][2]"
+      "The Tauron customer-data question will become a data-protection matter if personal data is confirmed to have been taken, but the sources do not report any regulator notification, so Argos does not state one. [1] No source gives financial loss, outage duration beyond the first days, or insurance claims. [1][2]",
+      "Regulatory detail: Tauron told the national CSIRT and UODO, Poland's data protection authority. [10][12] Money.pl reports the Polish Financial Supervision Commission (KNF) said banks should account for cybersecurity costs when setting dividends, with a buffer of at least 10% of 2026 net profit (single source, not opened at the KNF). [13] The same article cites officials saying cyberattacks this year are several times higher than in previous years and that November alone had as many as the previous two years combined. [13] Standerski said incidents rose 30% year on year since September. [11] Those two statistics differ in basis and period and should not be combined. [11][13]"
      ]
     },
     {
      "h": "What is not known, conflicting accounts and Argos assessment",
      "p": [
-      "Not known: the ransomware family and entry point, whether data was stolen from Orlen, whether a ransom was demanded, how many Tauron customers are affected and what data was taken, and whether the two incidents share a cause. [1] The government said it had no information linking them. [1]",
+      "Not known: the ransomware family and entry point at both companies, whether data was stolen from Orlen, whether Tauron received and rejected a ransom demand (reported by media and by a deputy minister, not confirmed by Tauron), how many Tauron customers are affected and what data was taken. [1][11][12] The government now says the incidents are unrelated, on preliminary findings. [11]",
       "Conflicts: Orlen is said to suspect Russia while the government says it has no attribution and no link between incidents. [1][2] Poland's confidence level for the 2025 attack is quoted as very high on the ministry's own page and as high by The Record. [1][3] ESET and CERT Polska differ on which Russian service was responsible for the 2025 attack. [6][8]",
-      "Argos rates this High with Developing status and moderate confidence in the core facts, which rest on two reports of the same events (The Record and Reuters via Cybernews) and Polish ministers' statements; the Tauron detail is single-source. [1][2] Over 7 to 30 days Argos expects: restoration announcements, a clearer statement on data theft, and possibly a leak-site claim if a criminal group is behind the ransomware. A formal state attribution within 30 days is less likely than not. What would change the assessment: evidence of data theft at Orlen, a leak-site claim, or technical overlap between the ransomware and the 2025 wiper."
+      "Argos rates this High with Developing status and moderate confidence in the core facts, which rest on two reports of the same events (The Record and Reuters via Cybernews) and Polish ministers' statements; the Tauron detail is single-source. [1][2] Over 7 to 30 days Argos expects: restoration announcements, a clearer statement on data theft, and possibly a leak-site claim if a criminal group is behind the ransomware. A formal state attribution within 30 days is less likely than not. What would change the assessment: evidence of data theft at Orlen, a leak-site claim, or technical overlap between the ransomware and the 2025 wiper.",
+      "New conflicts as of 26 December: whether the Tauron incident involved ransomware (the digital minister did not confirm it on 18 December, a deputy minister and money.pl say it did, Help Net Security does not say) [1][10][11][13]; and whether Orlen's attack was criminal or state-aligned, where Orlen suspects Russia and ministers decline to attribute. [11][13] Argos view: the 'two separate actors' reading is now the official one but rests on preliminary findings and one deputy minister's TV interview. [11]",
+      "Update to outlook: Argos now expects a Tauron leak-site posting or notification letters over the next 30 days more than a formal attribution for Orlen, because the ransom account points to a criminal group and the state-attribution process for Orlen is unlikely to finish within that period. This is judgement. [11][12]"
      ]
     }
    ],
@@ -9895,10 +10066,12 @@
    "assets": "Exposure to Polish and Central European fuel and energy counterparties, fuel-card and merchant settlement, gas and power trading, and OT-connected facilities with vendor remote access.",
    "gaps": [
     "Ransomware family, initial access and any data theft at Orlen are not published. [1]",
-    "Whether a ransom was demanded is not stated. [1]",
     "Number of Tauron customers affected and the data types are not given. [1]",
     "No source links the December 2026 incidents to the December 2025 attack; the government says it has no such information. [1]",
-    "No indicators of compromise have been published for either incident. [1][2]"
+    "No indicators of compromise have been published for either incident. [1][2]",
+    "Single-source or unconfirmed: the Tauron ransom demand comes from a deputy minister and Polish media, not from Tauron. [11][12]",
+    "Not public: the content of the 19 recommendations of 21 December, the number of Tauron customers affected and the data types. [12]",
+    "Not opened: Tauron's and Orlen's own incident pages; Tauron's position is read through PPC Land and Help Net Security. [10][12]"
    ],
    "related": {
     "q": "Orlen"
@@ -9974,6 +10147,38 @@
      "pub": "eSecurityPlanet",
      "date": "15 Dec 2026",
      "url": "https://www.esecurityplanet.com/threats/news-energy-sector-cyberattack-russia-fsb-emea-uk/",
+     "type": "News"
+    },
+    {
+     "n": 10,
+     "title": "Cyberattacks hit two Polish energy firms, causing service disruptions and possible data theft",
+     "pub": "Help Net Security",
+     "date": "21 Dec 2026",
+     "url": "https://www.helpnetsecurity.com/2026/12/21/poland-energy-companies-cyberattacks-orlen-tauron/",
+     "type": "News"
+    },
+    {
+     "n": 11,
+     "title": "Wiceminister cyfryzacji: cyberataki na Orlen i Tauron nie były ze sobą powiązane",
+     "pub": "xyz.pl (citing TVN24)",
+     "date": "20 Dec 2026",
+     "url": "https://xyz.pl/dzieje-sie/wiceminister-cyfryzacji-cyberataki-na-orlen-i-tauron-nie-byly-ze-soba-powiazane-1904",
+     "type": "News (official statement relayed)"
+    },
+    {
+     "n": 12,
+     "title": "TAURON urges customers to lock their ID numbers after possible data theft",
+     "pub": "PPC Land (summarising Tauron's incident page)",
+     "date": "21 Dec 2026",
+     "url": "https://ppc.land/tauron-urges-customers-to-lock-their-id-numbers-after-possible-data-theft/",
+     "type": "News (secondary to company statement)"
+    },
+    {
+     "n": 13,
+     "title": "Hakerzy mieli żądać okupu. Znamy kulisy ataków na Orlen i Tauron",
+     "pub": "money.pl",
+     "date": "18 Dec 2026",
+     "url": "https://money.pl/gospodarka/hakerzy-mieli-zadac-okupu-znamy-kulisy-atakow-na-orlen-i-tauron-7362947312835040a.html",
      "type": "News"
     }
    ]
@@ -35906,7 +36111,7 @@
   },
   {
    "status": "Developing",
-   "updated": "2026-12-15",
+   "updated": "2026-12-26",
    "id": "ledger-taproot-nonce-flaw-2026-12",
    "title": "Ledger wallets: older Bitcoin app versions could leak Taproot private keys; users told to move funds as researchers flag drained addresses",
    "severity": "High",
@@ -35960,6 +36165,14 @@
      ]
     },
     {
+     "d": "2026-11-24",
+     "t": "Earliest drain in one Galaxy-linked count",
+     "x": "A later report on Galaxy's work says the earliest thefts it linked to the flaw were registered on 24 November, earlier than the 1 December start in the first Galaxy count (single source). [12]",
+     "s": [
+      12
+     ]
+    },
+    {
      "d": "2026-12-01",
      "t": "Drains begin in Galaxy's data",
      "x": "Start of the window in which 22 addresses were emptied. [2][3]",
@@ -35978,6 +36191,14 @@
      ]
     },
     {
+     "d": "2026-12-10",
+     "t": "Bug bounty report and public post",
+     "x": "Ledger's timeline says Robert Clarke contacted it through its bug bounty at 8:00 PM CET and posted his findings on X at 11:32 PM CET. [11]",
+     "s": [
+      11
+     ]
+    },
+    {
      "d": "2026-12-11",
      "t": "Ledger confirms",
      "x": "Ledger posted a security notice and told affected users to move funds; Galaxy published its counts. [2][4][7]",
@@ -35985,6 +36206,14 @@
       2,
       4,
       7
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "Root cause fixed within hours",
+     "x": "Ledger's timeline: first advisory 10:40 CET; Nano S Bitcoin app with synthetic nonces 11:00; root cause found and fixed 13:47; seven other affected apps identified 16:54; OS and updated apps released for all devices 17:55 with a second advisory. [11]",
+     "s": [
+      11
      ]
     },
     {
@@ -35998,11 +36227,36 @@
      ]
     },
     {
+     "d": "2026-12-13",
+     "t": "Outside analysis of the bias",
+     "x": "Reports of 13 December say Mark Karpelès published an analysis showing each generated nonce ended in the same six bits, and Peter Todd argued the cause was a biased generator with no deterministic signing, not Taproot. [12][13]",
+     "s": [
+      12,
+      13
+     ]
+    },
+    {
      "d": "2026-12-15",
      "t": "Gap review",
      "x": "Argos rechecked the open gaps in this story against newly opened sources. [10]",
      "s": [
       10
+     ]
+    },
+    {
+     "d": "2026-12-15",
+     "t": "Ledger technical report",
+     "x": "Ledger published its report naming the cx_bn_rng() function as the cause and eight affected apps. [11]",
+     "s": [
+      11
+     ]
+    },
+    {
+     "d": "2026-12-20",
+     "t": "Galaxy count revised upward",
+     "x": "A report of 20 December gives 25 drains worth 5.67 BTC at a 55-input threshold against 22 addresses and 1.1 BTC at 61 inputs. [12]",
+     "s": [
+      12
      ]
     }
    ],
@@ -36024,8 +36278,9 @@
       "The standard also recommends checking each signature before releasing it, as a guard against computation errors that could leak information about the key. [9]",
       "Ledger's pull request 574 says the change computes the nonce from both the message and auxiliary randomness instead of only relying on the device's true random number generator, and adds that verification step. [1]",
       "Press accounts describe the older app as using the hardware generator's output directly as the nonce. [6][8]",
-      "Ledger has not published the technical cause or the exact attack method. [5]",
-      "Argos view: a good random nonce used once is safe in Schnorr signing, so the reports of key recovery imply the older nonces were biased, repeated or otherwise predictable in some condition. That is our inference; no opened source establishes which."
+      "Argos view: a good random nonce used once is safe in Schnorr signing, so the reports of key recovery imply the older nonces were biased, repeated or otherwise predictable in some condition. That is our inference; no opened source establishes which.",
+      "Update 26 December: Ledger's own technical report of 15 December names the cause. [11] The OS function cx_bn_rng(), which returns a random number between 1 and n-1, needed 40 random bytes for a 256-bit curve but its big-number allocator rounds up to 64 bytes; it filled only the 40 most significant bytes and left the 24 low-order bytes at zero. [11] After reduction modulo n-1 and adding 1, the result was always 1 modulo 64 because n-1 is divisible by 64 for secp256k1, so the six lowest bits of every value were 000001. [11] Apps using Schnorr signatures in random-nonce mode used that output directly as the nonce. [11] The hardware true random number generator and recovery phrases are not affected. [11]",
+      "Outside accounts agree on the mechanism. Reports say Mark Karpelès verified the bias across Ledger OS releases from 2.0.2 to 2.8.0 and found the fault in the software step that reduces random numbers, not the hardware source (single source). [12] Peter Todd, a Bitcoin developer, argued the root problem was a biased generator, that Taproot merely exposed it, and that deterministic signing, which has existed for years, would have removed the weakness; this is his opinion as paraphrased by Crypto Briefing. [13] Argos view: this matches the inference in the earlier version of this story that nonces were predictable; a fixed six-bit pattern is the kind of bias that lattice-style key recovery uses, which is consistent with the roughly 55-signature threshold Galaxy cites. [12]"
      ]
     },
     {
@@ -36035,7 +36290,8 @@
       "Ledger says bc1q, nested SegWit (starting 3) and legacy (starting 1) addresses are not at risk, nor are Taproot accounts that have only ever received bitcoin, and that recovery phrases are not affected. [2][3]",
       "Risk rises with the number of signatures published from the same address. A developer, Alex Hanley, said he reproduced the problem on a Nano S+ running app 2.4.6 and estimated that about 50 spends from one address could expose its key; this is a single reproduction reported second-hand. [6][7]",
       "Galaxy says each of the 22 drained addresses had signed at least 61 inputs. [3][7]",
-      "Argos view: no source gives a safe lower number of signatures. A low spend count should not be read as clearance, because Ledger's own advice covers any account that sent from Taproot with an old app. [4]"
+      "Argos view: no source gives a safe lower number of signatures. A low spend count should not be read as clearance, because Ledger's own advice covers any account that sent from Taproot with an old app. [4]",
+      "Ledger's report lists the affected software as Bitcoin Taproot in app versions 2.5.1 and earlier (and 2.2.9 on the Nano S), plus Kaspa, Qtum, Acre, Babylon Vault, Core, Hashi and Solar. [11] Holders of Ordinals, Inscriptions or Runes are told to move those assets first to a new 24-word phrase using a wallet that supports them, then move the remaining bitcoin. [11] Nano S owners are told to update to Bitcoin app 2.2.10 before following the same steps. [11]"
      ]
     },
     {
@@ -36046,7 +36302,8 @@
       "The total changes with the threshold chosen: one report gives 1,764 BTC across 76,260 addresses at 30 inputs and 1,103 BTC across 45,205 at 70 (single source). [7]",
       "Galaxy put the 22 emptied addresses at about 1.1 BTC combined and said the coins had not moved since being taken. [2][7]",
       "Ledger's follow-up referred to about one bitcoin in transactions consistent with exploitation and said the figure may change. [6]",
-      "Galaxy said it knew of no other signer implicated and that the problem is almost certainly specific to Ledger's app, not to Taproot or Bitcoin. [2][4]"
+      "Galaxy said it knew of no other signer implicated and that the problem is almost certainly specific to Ledger's app, not to Taproot or Bitcoin. [2][4]",
+      "Ledger's report states no number of affected users, addresses or funds, no CVE and no figure for the signatures needed for recovery. [11] Galaxy's later count, as relayed on 20 December, is 25 drains worth 5.67 BTC at a threshold of 55 or more signed inputs, against 22 addresses and 1.1 BTC at 61 or more; that report adds that the 1,211 BTC upper bound likely overstates the real amount at risk. [12] It also says the coins taken remain traceable and unspent (single source). [12]"
      ]
     },
     {
@@ -36063,7 +36320,8 @@
      "p": [
       "No actor or group has been named, and Galaxy says the data does not show who emptied the addresses. [3][7]",
       "It is also not proven that each of the 22 drains used this flaw; Galaxy describes them as fitting the reports. [2][4]",
-      "A separate theft wave linked to tampered Ledger devices sold through a reseller, reported at about $87 million, is a different problem and should not be merged with this one. [3][7]"
+      "A separate theft wave linked to tampered Ledger devices sold through a reseller, reported at about $87 million, is a different problem and should not be merged with this one. [3][7]",
+      "Ledger, Clarke and Karpelès all ruled out device theft and compromised recovery phrases as the cause, according to one report. [12] Ledger says it is working with on-chain investigation firms and will freeze funds when feasible; its report does not say any funds have been frozen. [11] Still no actor is named. [11][12]"
      ]
     },
     {
@@ -36084,7 +36342,8 @@
       "Original Nano S owners are told to move Taproot funds to a Native SegWit account and retire the old Taproot account. [4][6]",
       "Check the destination address on the device's own screen before approving, and expect fake apps and sites that ask for a recovery phrase. [4]",
       "The update does not undo past signatures: funds left in an exposed account stay exposed after patching. That follows from Ledger's advice to move them. [2][5]",
-      "Moving funds in a hurry has its own risk. Argos view: an attacker who already holds a key could compete with the rescue transaction, so set an adequate fee and move the largest balances first."
+      "Moving funds in a hurry has its own risk. Argos view: an attacker who already holds a key could compete with the rescue transaction, so set an adequate fee and move the largest balances first.",
+      "Ledger says it will run statistical tests on every random-number function, publish test reports for each OS release, link third-party assessments in release notes and add a security section to Ledger Wallet. [11] Argos view: those are process promises for future releases, not remedies for keys already exposed."
      ]
     },
     {
@@ -36103,7 +36362,8 @@
       "Ledger frames 2.6.0 as general hardening, while the public pull request shows a specific change to Taproot nonce generation. [1][2]",
       "Unknown: the root cause of weak nonces, how many users or coins were affected, when exploitation started, and whether drains before 1 December exist. [5][7]",
       "Clarke said he would publish a fuller technical write-up after users have had time to move funds. [6][7]",
-      "The assessment would rise if drains accelerate, if the attack is shown to work with few signatures, or if another signer shares the code. It would fall if Ledger or researchers show the drains had another cause."
+      "The assessment would rise if drains accelerate, if the attack is shown to work with few signatures, or if another signer shares the code. It would fall if Ledger or researchers show the drains had another cause.",
+      "Update 26 December. Resolved: the root cause, which Ledger now publishes. [11] Ledger states plainly that the November app update was not a response to this issue but a BIP-340 hardening made before it knew of the bias, which is consistent with the earlier 'general hardening' wording and with the fact that the public pull request dates to October. [1][11] Still conflicting: when the drains began, 1 December in the first Galaxy count against 24 November in one later report, and the size of losses, which now ranges from about 1 BTC (Ledger) to 5.67 BTC (Galaxy at a 55-input threshold). [2][12] The thresholds differ, so the figures are not like-for-like. Still unknown: number of affected users, whether any funds will be frozen, and whether the 25 drains share one actor. [11][12]"
      ]
     },
     {
@@ -36118,7 +36378,8 @@
      "p": [
       "Severity High: confirmed by the vendor, irreversible loss of funds is possible and drains consistent with exploitation are recorded, but the reported theft is small and the conditions are specific. It is not rated Critical on that basis.",
       "Status Developing. Confidence: high that a fix was needed and affected users should move funds, because the vendor says so and the code change is public; low on how much is really at risk and on whether all 22 drains share this cause.",
-      "Outlook for 7 to 30 days: expect a technical write-up, more attempts against remaining exposed addresses once the method is public, and phishing that uses this notice as a pretext. This is judgement."
+      "Outlook for 7 to 30 days: expect a technical write-up, more attempts against remaining exposed addresses once the method is public, and phishing that uses this notice as a pretext. This is judgement.",
+      "Update 26 December: the vendor's primary report moves confidence that the flaw was real and software-side to high. [11] Severity stays High; the new figures (5.67 BTC) are still small against the exposure estimate, and no regulator statement has been found. Outlook for the next 7 to 30 days is Argos's judgement: further small drains from owners who have not moved funds, phishing that uses the notice, and possible questions about disclosure timing, since the fix shipped on 12 November without a security note. [11][12]"
      ]
     }
    ],
@@ -36208,8 +36469,9 @@
    "assets": "Bitcoin held on Ledger hardware signers, especially reused Taproot addresses in treasury, custody and token workflows.",
    "gaps": [
     "Checked 15 Dec, still not public: the number of affected users; address counts exist but no user count.[10]",
-    "Ledger's notices were read through press reports, not the original posts.",
-    "Checked 15 Dec, still not public: a list of attacker addresses in the pages opened.[10]"
+    "Checked 15 Dec, still not public: a list of attacker addresses in the pages opened.[10]",
+    "Not public (checked 26 Dec): number of affected users or funds, any CVE, whether funds were frozen. [11]",
+    "Single-source: Karpelès's verification across OS 2.0.2 to 2.8.0 and the 24 November earliest-drain date. [12]"
    ],
    "related": {
     "q": "Ledger"
@@ -36294,6 +36556,30 @@
      "date": "12 December 2026",
      "url": "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html",
      "type": "News"
+    },
+    {
+     "n": 11,
+     "title": "OS Randomness & Signatures: A Technical Report",
+     "pub": "Ledger (vendor technical report)",
+     "date": "15 Dec 2026",
+     "url": "https://www.ledger.com/blog-os-randomness-signatures-technical-report",
+     "type": "Vendor report (primary)"
+    },
+    {
+     "n": 12,
+     "title": "Ledger flaw led to 5.67 BTC theft using Taproot, Galaxy Research links 25 sweeps",
+     "pub": "CoinTurk News",
+     "date": "20 Dec 2026",
+     "url": "https://en.coin-turk.com/ledger-flaw-led-to-5-67-btc-theft-using-taproot-galaxy-research-links-25-sweeps/",
+     "type": "News (relays Galaxy Research and Mark Karpelès findings)"
+    },
+    {
+     "n": 13,
+     "title": "Peter Todd says biased random number generator, not Taproot, caused Ledger vulnerability",
+     "pub": "Crypto Briefing",
+     "date": "13 Dec 2026",
+     "url": "https://cryptobriefing.com/peter-todd-ledger-vulnerability-biased-rng/",
+     "type": "News (opinion of a named developer)"
     }
    ],
    "detections": []
