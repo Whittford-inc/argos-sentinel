@@ -16851,25 +16851,31 @@
   },
   {
    "id": "php-december-17-2026-security-release",
-   "title": "PHP: a Critical security release for every supported version lands 17 December, with details not yet public",
+   "title": "PHP: 15 flaws fixed on 17 December, five rated Critical but each needing a specific setup; exploitation reports conflict",
    "status": "Developing",
    "severity": "High",
    "topic": "Vulnerability",
    "started": "2026-12-16",
-   "updated": "2026-12-17",
+   "updated": "2026-12-26",
    "takeaways": [
-    "PHP's security team pre-announced security releases for 17 December 2026, 14:00 to 14:30 UTC, covering all supported versions, with a highest severity of Critical. [1][2]",
-    "PHP says the Critical issues need non-default configuration or uncommon setups; CVEs, details and fixed versions were not public in the pages Argos opened. [1][2][8]",
-    "The two previous monthly rounds were serious: October's pair was mass-exploited and added to CISA KEV, and November fixed 17 advisories, seven rated 9.2. [10][11]",
-    "PHP 8.2 loses security support on 31 December 2026, so this may be its last fix. [8][12]",
-    "Argos view: High until details are out; inventory internet-facing PHP and prepare to patch on 17 to 18 December. [7]"
+    "PHP released 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1 on 17 December 2026; the changelog lists 15 CVEs, and coverage counts five Critical, three High and seven Medium. [2][4][14]",
+    "All five Critical flaws need a particular setup: two sit in the Apache module (mod_php), one in the OPcache JIT, one in MySQL string escaping under the gb18030 character set and one in shell escaping under legacy multibyte locales. PHP-FPM and CGI are not exposed to the two mod_php flaws. [14][15][16]",
+    "PHP says command execution has been demonstrated for both mod_php bugs. Four publishers report no exploitation in the wild, but Singapore's cyber agency says CVE-2026-151070 is reportedly being actively exploited and a Chinese CERT note says proof-of-concept code is public; neither names evidence. [14][15][18][19]",
+    "PHP 8.1 and older get no upstream fix, and PHP 8.2 loses security support on 31 December 2026. Distributions may fix without changing the version string. [14][15][17]",
+    "Argos view: High and Developing. Patch internet-facing mod_php hosts first, then check the specific configuration triggers; treat any KEV listing or validated public exploit as a move to Critical."
    ],
    "frameworks": [
     {
      "name": "MITRE ATT&CK",
      "id": "T1190",
      "label": "Exploit Public-Facing Application",
-     "note": "Argos mapping only, based on the pattern of earlier PHP rounds; the December flaws are not yet public."
+     "note": "Argos mapping: mod_php, OPcache JIT and injection flaws reachable from web requests."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1059",
+     "label": "Command and Scripting Interpreter",
+     "note": "Argos mapping for the shell-escaping flaw CVE-2026-128988."
     }
    ],
    "timeline": [
@@ -16901,32 +16907,83 @@
      ]
     },
     {
+     "d": "2026-12-01",
+     "t": "JIT fix public in the repository",
+     "x": "Corgea dates the JIT fix to this day; other fix commits date from 10 October to 30 November. Single-source. [17]",
+     "s": [
+      17
+     ]
+    },
+    {
      "d": "2026-12-16",
      "t": "Advance notice",
-     "x": "PHP announces Critical security releases for 17 December. [1][2][8]",
+     "x": "PHP announces Critical security releases for 17 December; The Hacker News carries the warning on 17 December. [1][2][6]",
      "s": [
       1,
       2,
-      8
+      6
      ]
     },
     {
      "d": "2026-12-17",
-     "t": "Release window",
-     "x": "14:00 to 14:30 UTC; details and versions to be published with the releases. [1][6][9]",
+     "t": "Release: 8.2.37, 8.3.38, 8.4.29, 8.5.14, 8.6.1",
+     "x": "Changelog lists 15 CVEs; five rated Critical, three High, seven Medium. [2][4][14]",
      "s": [
-      1,
-      6,
-      9
+      2,
+      4,
+      14
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Analyses of the five Critical flaws",
+     "x": "Cycode, Field Effect and Corgea publish preconditions and stopgaps; no exploitation reported by them, none in KEV on 17 December. [15][17][20]",
+     "s": [
+      15,
+      17,
+      20
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Singapore CSA alert and CSO Online report",
+     "x": "CSA lists the five CVEs and says CVE-2026-151070 is reportedly being exploited; CSO says all five need non-default or uncommon setups. [16][18]",
+     "s": [
+      16,
+      18
+     ]
+    },
+    {
+     "d": "2026-12-22",
+     "t": "NSFOCUS note",
+     "x": "Says technical details and PoC code are public, without naming a location. [19]",
+     "s": [
+      19
+     ]
+    },
+    {
+     "d": "2026-12-26",
+     "t": "Story rewritten",
+     "x": "Replaced the pre-release version with the released CVE list, preconditions, stopgaps and conflicting exploitation reports. [2][4][14][15][16][17][18][19][20]",
+     "s": [
+      2,
+      4,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
      ]
     },
     {
      "d": "2026-12-31",
      "t": "PHP 8.2 end of security support",
-     "x": "This may be the last security release for 8.2. [8][12]",
+     "x": "8.2.37 may be the last security release for that branch. [14][16]",
      "s": [
-      8,
-      12
+      14,
+      16
      ]
     }
    ],
@@ -16934,167 +16991,230 @@
     {
      "h": "What happened and why it matters",
      "p": [
-      "On 16 December the PHP security team announced security releases for Thursday 17 December 2026 between 14:00 and 14:30 UTC. They will address vulnerabilities in all supported PHP versions, and the highest severity is Critical. [1][2]",
-      "The team says the Critical issues need either non-default configuration or uncommon setups, and that technical details and fixed version numbers will be published alongside the releases. [1][2] The notice is part of PHP's regular four-week cycle. [1][6]",
-      "It matters because this is the third consecutive month with a Critical PHP security release, and the two before it produced mass exploitation and a long list of remote code execution flaws. [7][11] PHP runs a very large share of the web, including hosting panels, content management systems and vendor products that bundle it (Argos view; Triskele also advises inventorying bundled copies). [7]",
-      "As of the pages Argos opened (the newest php.net copy was taken at 01:21 UTC on 17 December, before the window), no release announcement, CVE list, fixed version or advisory for this round was visible. [1][2][3][5] Everything below about the content of this release is therefore unknown; the story rests on the advance notice and the record of the previous two releases."
+      "PHP released 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1 on 17 December 2026 as security releases, one day after the security team pre-announced them. [1][2][6] The changelog entries for 8.6.1 and 8.5.14 list 15 CVEs across the Apache module, core, date, FPM, MySQL native driver, Firebird PDO driver, session, SOAP, standard and OPcache components. [4] SecurityWeek and Corgea count five Critical, three High and seven Medium issues. [14][17]",
+      "The short release announcement does not call the releases critical, lists no CVEs and carries no configuration statement; the 16 December pre-announcement is where PHP said the highest severity was Critical and that the Critical issues need non-default configuration or uncommon setups. [1][2]",
+      "It matters because this is the third monthly round in a row with Critical PHP fixes after the October PHP2Shell pair that was mass-exploited, and because two of the five Critical flaws sit in Apache module code that CSO Online says dates to 2003 and 2005. [11][16] PHP says command execution has been demonstrated for both of those. [14] Argos view: the prerequisites narrow who is exposed, but mod_php with PHP-backed error pages, legacy character sets and long-lived hosting estates are common enough that the inventory step should not wait.",
+      "This story was rewritten on 26 December. Its first version, written before the release, said that no details were public; that is no longer true and the sections below replace it. [1][2][4]"
+     ]
+    },
+    {
+     "h": "The five Critical flaws and what each needs",
+     "p": [
+      "CVE-2026-151070 (9.3) is the highest scored. The MySQL native driver mishandles an incomplete gb18030 character during escaping, which can break a quote out of a string and allow SQL injection. [15][17] It needs the connection charset to be gb18030, set by the app or by the server default, plus either explicit escaping or PDO's default emulated prepared statements. [15] If PDO_MySQL is built against the MySQL client library instead of mysqlnd, that library needs updating too, because the PHP update does not cover it. [15]",
+      "CVE-2026-128988 (9.2) is a shell-escaping bypass. escapeshellcmd() and the fifth argument of mail() copy multibyte characters without agreeing with the shell on where they end, so a pipe or backtick can get through. [15][17] Exposure needs request data reaching those functions and a legacy locale in PHP or the shell, or a double-byte Windows code page. [15] PHP notes that its fix relies on the shell's C library, so gaps remain on FreeBSD and older macOS. [15]",
+      "CVE-2026-151113 (9.2) is a use-after-free in mod_php when Apache redirects internally while another PHP request is active. [14][16] CSO Online says it is triggered through a malformed multipart request and a PHP-backed error page, and that the underlying code dates to 2005. [16] Corgea gives ErrorDocument 400 or 500 and a malformed chunked multipart POST as the trigger. [17] Field Effect says reliable code execution requires defeating address space layout randomisation, and that a complete remote exploit is considered feasible. [20]",
+      "CVE-2026-150630 (9.2) is memory corruption after a script included through virtual() or server-side includes is aborted, with code CSO Online dates to 2003. [14][16] Corgea says it needs a fatal error or client disconnect during the include and that ignore_user_abort only removes the disconnect trigger. [17] Field Effect says exploitation depends on application behaviour and knowledge of the deployed binaries. [20]",
+      "CVE-2026-150691 (9.2) is a JIT memory-corruption flaw: OPcache JIT leaves process-private pointers in shared memory, and another process can reuse them if one is killed during compilation. [14][15] JIT is off by default. [14] On builds from before the October 2026 releases a request exceeding memory_limit during compilation is enough to trigger it, per the Cycode analysis. [15]",
+      "Both mod_php flaws leave PHP-FPM and CGI untouched, because those do not use the affected Apache module code. [15][16]"
      ]
     },
     {
      "h": "Background and root cause",
      "p": [
-      "Root cause for this round is not published. [1][2] Argos therefore describes only the pattern of the previous two rounds.",
+      "Root causes in December are class-level: use-after-free and memory corruption in mod_php, shared-state corruption in the JIT, and disagreement over multibyte characters between PHP, the database driver and the shell. [14][15][17] Argos view: three of the five (150630, 150691, 151113) involve state left inconsistent when a request or process ends early, the same family as the October pair; that comparison is an inference, not a vendor statement.",
       "October: PHP 8.5.12, 8.4.27, 8.3.36 and 8.2.35 fixed two Critical unauthenticated remote code execution flaws, CVE-2026-109618 and CVE-2026-109619. Per Techzine, one is an out-of-memory condition that leaves request data partly initialised and then treated as valid in cleanup, and the other is stale request data that survives a free and is reused by the next request on the same worker. [13] Affected server APIs included PHP-FPM, Apache mod_php, php-cgi, FrankenPHP and LiteSpeed. [13]",
       "November: on 19 November PHP shipped 8.5.13, 8.4.28, 8.3.37, 8.2.36 and the new major release 8.6.0. Rescana counts 17 PHP advisories (plus one uriparser dependency issue), seven of them scored 9.2 by PHP on CVSS 4.0. [10] Dark Reading lists the seven as a session serializer mismatch (CVE-2026-115560), use-after-free bugs (CVE-2026-129182, -129496, -129481, -129474), PHP-FPM request smuggling (CVE-2026-129289) and a file-based session handler flaw (CVE-2026-126714). [11]",
-      "Network World, citing CSO Online, adds that a PHP 8.5 backtrace flaw became reachable because of a change made in 8.5.12, the October release. [12] That is the kind of follow-on bug that makes a December release plausible, but no source says what December contains (Argos view)."
+      "Network World, citing CSO Online, adds that a PHP 8.5 backtrace flaw became reachable because of a change made in 8.5.12, the October release. [12] Corgea notes that the December JIT bug needed less to trigger on builds from before October. [15]"
      ]
     },
     {
-     "h": "Affected versions and support status",
+     "h": "Affected versions, fixed versions and support status",
      "p": [
-      "The December notice covers all supported branches: 8.2, 8.3, 8.4, 8.5 and 8.6. [1][8] The current releases before the update are 8.2.36, 8.3.37, 8.4.28, 8.5.13 and 8.6.0. [3][8]",
-      "PHP's own releases page lists 8.6.0, 8.5.13, 8.4.28, 8.3.37 and 8.2.36 all dated 19 November. [3] A maintainer tracker for the Docker images expects the new versions to be 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1; that is an expectation, not a published list. [9]",
-      "Security support for PHP 8.2 ends on 31 December 2026, so this may be its last release. [8][12] PHP 8.3 has security fixes only until 31 December 2027, 8.4 until 31 December 2028, 8.5 until 31 December 2029 and 8.6 until 31 December 2030. [8][10] PHP 8.1 and older no longer receive regular fixes from the project and stay exposed unless a distributor backports them. [8][10]"
+      "Fixed: 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1; the November releases (8.2.36, 8.3.37, 8.4.28, 8.5.13, 8.6.0) lack these fixes. [2][15] Affected ranges per Corgea and Singapore's CSA: everything before 8.2.37, 8.3.0 to 8.3.37, 8.4.0 to 8.4.28, 8.5.0 to 8.5.13 and 8.6.0. [17][18] PHP 8.1 and older are end of life with no upstream fix, and NSFOCUS notes end-of-life versions may also be affected. [15][19]",
+      "Security support for PHP 8.2 ends on 31 December 2026, so 8.2.37 may be its last security release. [14][16] PHP 8.3 has security fixes only until 31 December 2027, 8.4 until 31 December 2028, 8.5 until 31 December 2029 and 8.6 until 31 December 2030. [8][10]",
+      "Distributions backport fixes without changing the upstream version, so a version check alone can mislead. [15][16] Corgea, whose claims it says it did not verify against PHP, NVD or Debian, reports Debian security advisory DSA-6720-1 (php8.4 8.4.29-1~deb13u1 for trixie) and DLA-4993-1 (php8.2 8.2.37-1~deb12u1 for bookworm), says forky and sid were still vulnerable when it checked and that Ubuntu had no CVE pages yet. [17] The same page says the official Docker php images got final tags for all five versions between 16:05 and 19:02 UTC on 17 December; this is single-source. [17]"
+     ]
+    },
+    {
+     "h": "The ten other fixes",
+     "p": [
+      "Three High issues are denial of service, per SecurityWeek: temporary upload files left after aborted requests can exhaust disk or inodes (CVE-2024-8928, scored 8.7 by Corgea, affecting CGI, FPM and LiteSpeed); a stale multibyte state can hang requests in thread-safe builds (CVE-2026-150185, 8.7); and an unbounded loop in DateTimeZone::getTransitions() (CVE-2026-150739, 8.2) when timestamps are request-controlled. [14][17]",
+      "Seven Medium issues, all scored 6.9 or lower by Corgea: two SOAP stack overflows from an attacker-controlled WSDL (CVE-2026-151055 and CVE-2026-151056); a mysqlnd flaw that needs a malicious or impersonated MySQL server (CVE-2026-151083); a PDO Firebird flaw that pads fetched BLOBs with stale heap data (CVE-2026-151112); an OPcache crash under concurrent cache changes (CVE-2026-150690); a path-existence leak in the session files handler with strict mode (CVE-2026-150728); and a stored cross-site scripting flaw in the bundled PHP-FPM sample status page (CVE-2026-150387). [17] For that last one, upgrading does not overwrite copies of the sample page that operators have already deployed. [17]",
+      "The changelog and Corgea word two of these differently: the changelog calls CVE-2026-151083 over-reads in greeting and column packets and CVE-2026-150690 a shared-cache type confusion. [4][17] Argos has treated the changelog wording as authoritative and Corgea's as its reading."
      ]
     },
     {
      "h": "Scope and scale",
      "p": [
-      "The number of flaws, their components and their CVSS scores are not published for December. [1][2] Mitigations and exposure cannot be sized until the advisories appear.",
-      "For scale, the November round fixed 17 PHP advisories across the core engine, sessions, PHP-FPM and CGI, with branch coverage of 17 on 8.5, 14 on 8.4, 13 on 8.3 and 12 on 8.2. [10] The PHP security advisories page showed 11 advisories published on 19 November in the copy Argos opened (a stored copy from 29 November). [5]"
+      "Fifteen CVEs across five supported branches, five of them rated Critical. [4][14] No source opened gives a count of exposed servers, and none could: exposure depends on settings such as the Apache SAPI, error-page handlers, the MySQL charset, the locale and JIT, which scanners cannot see from outside. [15] Argos view: the Critical set is therefore a configuration-audit problem as much as a version-patching one.",
+      "For scale, the November round fixed 17 PHP advisories across the core engine, sessions, PHP-FPM and CGI, with branch coverage of 17 on 8.5, 14 on 8.4, 13 on 8.3 and 12 on 8.2. [10] The GitHub advisories page copy Argos opened is from 29 November, so it does not show the December entries. [5]"
      ]
     },
     {
      "h": "Exploitation, kill chain and ATT&CK mapping",
      "p": [
-      "No exploitation of the December flaws can be reported because they are not yet public. [1][8] Mysites.guru likewise notes that no exploitation is reported for this release. [8]",
-      "For the earlier rounds: Dark Reading says threat actors mass-exploited the October pair. [11] Rescana reports CISA added both October CVEs to the Known Exploited Vulnerabilities catalogue on 26 October. [10] Triskele says honeypots saw exploitation on the day of the October patches, public proof-of-concept code appeared within hours and CISA confirmed active exploitation by 27 October; this detail is single-source. [7]",
-      "For November, Rescana found no exploitation reported, no KEV listing and SSVC entries reading \"exploitation: none\" at the time of its check, while noting that PHP's own advisories describe demonstrated exploits for four of the Critical CVEs and that SSVC status is a point-in-time reading. [10] Triskele says CVE-2026-129289 was reproduced in a lab and has a high EPSS score; EPSS is a probability estimate, not evidence of exploitation, and this is single-source. [7]",
-      "Argos mapping only: unauthenticated code execution in a PHP runtime reachable from the internet maps to T1190 Exploit Public-Facing Application. Nothing in the sources describes a December attack chain."
+      "What the sources say about exploitation does not line up. PHP says command execution has been demonstrated for both mod_php bugs, and Corgea says PHP reported demonstrated chains in controlled setups for those two. [14][17] SecurityWeek, the Cycode analysis, CSO Online and Field Effect report no exploitation in the wild, and Cycode says none of the CVEs was in CISA's Known Exploited Vulnerabilities catalogue on 17 December. [14][15][16][20] Corgea found no public exploit code and no EPSS scores at the time of its page. [17] Argos's own copy of the KEV catalogue, dated 23 December, lists none of the five either; that is a check on Argos's local data, not a cited source.",
+      "Two later notices go further. Singapore's CSA alert of 18 December, last updated 23 December, says CVE-2026-151070 is reportedly being actively exploited and gives no source for it. [18] NSFOCUS, in a note dated 22 December, says technical details and proof-of-concept code are publicly available without saying where, and says it reproduced only some of the flaws. [19] Both are single-source claims; Argos could not confirm either against another publisher.",
+      "watchTowr's Jake Knott expects attackers to diff the patches quickly and warns that unvalidated proof-of-concept code may cause unnecessary alarm. [14][16] Field Effect adds that persistence and data theft have not been demonstrated in the reported research. [20]",
+      "For the earlier rounds: Dark Reading says threat actors mass-exploited the October pair, Rescana reports CISA added both to KEV on 26 October, and for November Rescana found no exploitation reported at the time. [10][11] EPSS, where cited, is a probability estimate and not evidence of exploitation.",
+      "Argos-built chain, for orientation only: (1) find an internet-facing Apache host running mod_php with a PHP-backed error page or SSI includes; (2) send a malformed multipart request or abort an included script; (3) trigger the use-after-free or corruption; (4) defeat ASLR, which Field Effect says reliable exploitation needs; (5) run code with the Apache worker's privileges. [14][16][20] The other three Critical flaws map to injection into a database or shell. ATT&CK mapping is Argos's: T1190 Exploit Public-Facing Application, and T1059 Command and Scripting Interpreter for the shell-escaping flaw."
      ]
     },
     {
      "h": "Actor and attribution",
      "p": [
-      "No actor is named for any of the PHP flaws in the sources opened. [6][7][11] Argos makes no attribution."
+      "None of the sources opened for this update names an actor for the December flaws. [14][16][18][19][20] Argos makes no attribution."
      ]
     },
     {
      "h": "Timeline",
      "p": [
-      "21 October: PHP 8.5.12, 8.4.27, 8.3.36 and 8.2.35 released with the two PHP2Shell fixes. [3][13] Sources give slightly different dates for this release (see Conflicting accounts). [4][10]",
+      "21 October: PHP 8.5.12, 8.4.27, 8.3.36 and 8.2.35 released with the two PHP2Shell fixes. [3][13] Sources give slightly different dates (see Conflicting accounts). [4][10]",
       "26 October: CISA lists the two October CVEs in KEV, per Rescana. [10]",
-      "18 and 19 November: PHP pre-announces, then releases, the November round and PHP 8.6.0. [3][10][11]",
-      "16 December: PHP posts the advance notice for 17 December. [1][2][8]",
-      "17 December, 14:00 to 14:30 UTC: release window. [1][6][9]",
-      "31 December: end of security support for PHP 8.2. [8][12]"
+      "19 November: November round and PHP 8.6.0. [3][10][11]",
+      "1 December: Corgea says the JIT fix became public in the repository on this date, with other fix commits dated between 10 October and 30 November; single-source. [17]",
+      "15 December: release tags created, per Corgea; single-source. [17]",
+      "16 December: advance notice from PHP. [1][2]",
+      "17 December, 14:00 to 14:30 UTC: release window; the release announcement appears and the changelog lists 15 CVEs. [2][4] Corgea gives 14:13 to 14:14 UTC for the advisories and 15:22 UTC for NVD; single-source. [17]",
+      "18 December: Singapore's CSA issues its alert and CSO Online publishes. [16][18]",
+      "22 December: NSFOCUS note says PoC code is public. [19]",
+      "23 December: CSA's page last updated. [18]",
+      "31 December: end of security support for PHP 8.2. [14][16]"
      ]
     },
     {
      "h": "Detection and hunting",
      "p": [
-      "No indicators, detections or hunting guidance exist for December. [1][2] For the earlier rounds Rescana gives no indicators and advises alerting on PHP worker crashes until patched. [10]",
-      "Argos view: confirm what PHP version each internet-facing host actually runs, because distributions often backport fixes without changing the version string. [7][12]"
+      "No indicators of compromise have been published for the December flaws. [15] The Cycode analysis gives checks instead: run php -v on hosts or docker run --rm --entrypoint php image -v on images; identify the SAPI (Apache module or PHP-FPM); read opcache.jit and opcache.jit_buffer_size, since JIT is active only when the buffer is above zero and the setting is not disable; check the MySQL connection charset, Apache PHP error pages and the PHP and shell locales; and search code for mail() with a fifth argument, escapeshellcmd(), and virtual() or SSI includes. [15]",
+      "Field Effect suggests monitoring Apache error logs, worker crashes, unexpected child processes and unusual outbound connections. [20] Argos view: repeated Apache child crashes around malformed multipart requests are the most plausible early sign for the two mod_php flaws, but that is an unvalidated hunting idea and no source publishes a rule or signature.",
+      "Hash matching and scanner version checks will under-report where a distribution backported a fix, and cannot see the configuration triggers. [15][16]"
      ]
     },
     {
      "h": "Mitigation and what it does not cover",
      "p": [
-      "PHP urges users to prepare to upgrade promptly once releases appear. [1] Triskele advises inventorying all PHP, including PHP-FPM, containers, base images and vendor products that bundle it, checking that the November baseline is already applied, scheduling changes for Friday 18 December or sooner for internet-facing systems, and tracking distribution and container-vendor advisories. [7]",
-      "For containers, Rescana advises rebuilding rather than restarting and pinning branch tags, because php:latest and php:8 now point to 8.6.0. [10] It also advises restarting workers rather than reloading them, and verifying the version with php -v from the web runtime. [10]",
-      "Interim mitigations from the November round, which may or may not help in December: disable session upload progress, disable FastCGI connection reuse, keep PHP-FPM off untrusted networks, and on PHP 8.5 set zend.exception_ignore_args or fatal_error_backtraces as described. [10] Rescana says a WAF rule is not an effective control for those flaws, and Techzine reports PHP saying the October mitigations do not make an installation secure. [10][13] Updating to a fixed release is the only complete mitigation per the advice relayed in these sources. [10][13]",
-      "Patching does not help hosts on PHP 8.1 or older without a distributor backport, and does not cover bundled copies of PHP inside appliances until the vendor ships an update. [8][10]"
+      "Upgrade to the fixed release for the branch, restart Apache or PHP services, and patch internet-facing systems first. [14][16][20] watchTowr's advice is to patch internet-facing systems first, then systems that meet the exploitation prerequisites once PHP publishes technical details. [14] Organisations on older branches should ask their distribution or LTS provider whether the fixes were backported. [16]",
+      "For containers, Cycode advises pinning a full tag such as a specific 8.3.38 FPM image, rebuilding and confirming with php -v, since Dockerfiles that reference PHP do not reveal the version. [15] Earlier advice from the November round still applies: rebuild instead of restarting and verify the version from the web runtime. [10] Triskele's earlier advice to inventory every PHP copy, including containers, base images and vendor products that bundle it, still applies, and a maintainer tracker for the Docker images asked for all PHP images to be rebuilt after the release. [7][9]",
+      "Stopgaps per flaw are in the table above and in NSFOCUS's note, which says they cannot replace an upgrade and should be tested for side effects on character conversion, error pages, include logic and JIT performance. [15][19] Corgea says CVE-2026-150630 has no stopgap beyond upgrading. [17]",
+      "What the fix does not cover: PHP 8.1 and older without a distributor backport; the FreeBSD and older macOS gap in the shell-escaping fix; PDO_MySQL builds that use the MySQL client library, which need that library updated; sample status pages already deployed; Linux distribution branches that were still vulnerable when Corgea checked; and PHP bundled inside appliances until the vendor ships an update. [15][17] The last point is Argos's reading of earlier advice about bundled copies. [8][10]"
      ]
     },
     {
      "h": "Business and regulatory impact",
      "p": [
-      "For financial-services and critical-infrastructure readers, the exposure is in customer portals, internal tools, payment front ends and hosting platforms built on PHP, and in suppliers who bundle it (Argos view). Triskele's advice to treat internet-facing PHP as first priority is the practical starting point. [7]",
-      "No regulator statement about this release was found in the sources opened. Firms with patch-deadline obligations may want to log the 17 December release and their time-to-patch from the start (Argos view)."
+      "For financial-services and critical-infrastructure readers, the exposure is in customer portals, internal tools, payment front ends and hosting platforms built on PHP, and in suppliers who bundle it (Argos view). Singapore's CSA alert is the only government notice opened; it calls for immediate updating. [18]",
+      "The shell-escaping and SQL-injection flaws matter most where legacy Asian-language character sets are in use, because those are the locales and charsets the preconditions name. [15][17] No regulator statement about this release was found. Firms with patch-deadline obligations should log the 17 December release date and their time-to-patch from the start (Argos view)."
      ]
     },
     {
      "h": "Conflicting accounts",
      "p": [
-      "Release date of the October round: php.net's releases page lists 21 October, the changelog copy opened shows 22 October for 8.5.12, Techzine is dated 21 October, and Rescana's timeline gives 20 October (in US Eastern time). [3][4][10][13] The differences look like time-zone effects but the sources do not say so.",
-      "Severity framing: PHP says the Critical issues need non-default configuration or uncommon setups, while Triskele warns this should not be read as low risk, and Dark Reading and Network World describe the November round as serious but not on the scale of the October emergency. [1][7][11][12]"
+      "Exploitation: four publishers say no exploitation in the wild, while CSA says CVE-2026-151070 is reportedly being actively exploited. [14][15][16][18][20] CSA names no source, so Argos treats it as unconfirmed and a reason to prioritise that fix.",
+      "Proof-of-concept code: NSFOCUS says it is public, Corgea found none on 17 December, and NSFOCUS does not say where it is. [17][19] The dates differ by five days, so both may be true.",
+      "Count: Corgea notes that a different write-up counted four Critical issues; the changelog, SecurityWeek, Cycode and CSA all list five. [4][14][15][17][18]",
+      "Severity wording: the pre-announcement says Critical and requires unusual setups; the release announcement does not use the word. [1][2] Field Effect and watchTowr both argue that exposure depends on deployment rather than version. [14][20]",
+      "Description of two Medium bugs differs between the changelog and Corgea (see The ten other fixes). [4][17]",
+      "Date of the October round: php.net lists 21 October, the changelog copy opened shows 22 October for 8.5.12, Techzine is dated 21 October and Rescana's timeline gives 20 October in US Eastern time. [3][10][13]"
      ]
     },
     {
      "h": "What is not known",
      "p": [
-      "Everything about the content: how many flaws, which components, CVE identifiers, CVSS scores, affected version ranges, whether any are exploitable by default, and whether proof-of-concept code exists. [1][2]",
-      "What would change the assessment: details showing unauthenticated remote code execution under common configurations, a public proof of concept, or a KEV listing would support Critical; flaws confined to rarely used extensions would lower it."
+      "Whether any of the five has been exploited, and where NSFOCUS's public proof of concept is; how many servers meet the preconditions; whether the ASLR requirement holds on common distributions; and when remaining distribution branches will be fixed. [17][18][19][20]",
+      "Argos opened the 8.6.1 and 8.5.14 changelog entries; the entries for 8.4.29, 8.3.38 and 8.2.37 were not visible in the part of the page read. [4] The GitHub advisory pages for December were not visible either. [5]",
+      "Argos view, what would change the assessment: a KEV addition, a validated public exploit, or independent confirmation of exploitation of CVE-2026-151070 would support Critical; confirmation that the Critical set cannot be reached on default distribution packages would lower it."
      ]
     },
     {
      "h": "Argos assessment and outlook",
      "p": [
-      "Severity High, status Developing. Argos view: PHP itself rates the top issues Critical, the last two rounds led to real exploitation or detailed public exploit material, and PHP is widely internet-facing; against that, the release content is unpublished and PHP says the Critical items need unusual setups. Confidence: high that a Critical-rated security release was announced for 17 December (primary notice, repeated by several publishers [1][2][6][8]); low on impact, since nothing about the flaws is public.",
-      "Outlook for 7 to 30 days: expect the advisories and new versions on 17 December, distribution backports over following days, and public proof-of-concept code within days to weeks if the Critical issues are reachable (Triskele expects scanning within hours to days; single-source [7]). Argos would raise severity to Critical on any exploitation report or KEV addition, and the 8.2 end of support on 31 December adds a deadline for anyone still on that branch. [8]"
+      "Severity High, status Developing. Argos view: PHP rates five flaws Critical, two are in decades-old Apache module code with demonstrated command execution, and PHP is widely internet-facing; against that, each flaw needs a specific configuration, no exploitation is confirmed by more than one source and the conflicting reports are single-source. [14][15][17][18]",
+      "Confidence: high that the release happened and what it fixes (the primary changelog plus five publishers [2][4][14][15][16][17]); moderate on exposure, which depends on configurations nobody has measured; low on exploitation status because of the CSA and NSFOCUS claims.",
+      "Outlook for 7 to 30 days: expect patch-diff proof-of-concept code, which watchTowr predicts will be fast, and scanning for mod_php hosts with PHP error pages (Argos view). [14][16] Watch for a KEV listing, distribution backports reaching the remaining branches, and the 8.2 end of support on 31 December. [14][17]"
      ]
     }
    ],
    "actions": [
     {
      "priority": "P1",
-     "a": "Inventory every PHP runtime (PHP-FPM, mod_php, containers, base images, vendor products that bundle PHP) and confirm the November baseline is installed",
-     "owner": "Platform and vulnerability management leads",
+     "a": "Upgrade internet-facing PHP hosts to 8.2.37, 8.3.38, 8.4.29, 8.5.14 or 8.6.1 (or the distributor's backport) and restart Apache or PHP; start with Apache hosts running mod_php",
+     "owner": "Platform engineering",
      "when": "within 24 h",
      "invest": "medium",
-     "risk": "Unpatched known Critical flaws plus new ones",
-     "metric": "Inventory complete, hosts below 8.2.36/8.3.37/8.4.28/8.5.13 listed",
+     "risk": "Exploitation of the two mod_php Critical flaws and the injection flaws",
+     "metric": "php -v from the web runtime shows a fixed version or the distributor's advisory is matched",
      "src": [
-      7,
-      10
+      14,
+      15,
+      16,
+      20
      ]
     },
     {
      "priority": "P1",
-     "a": "Prepare staged patching for internet-facing PHP and apply the 17 December releases as soon as advisories are readable; restart workers and rebuild containers",
-     "owner": "Platform engineering",
-     "when": "17 to 18 December",
+     "a": "Audit the configuration triggers: SAPI, ErrorDocument handlers and virtual()/SSI use, opcache.jit and jit_buffer_size, MySQL connection charset, PHP and shell locales, and code using mail() with a fifth argument or escapeshellcmd()",
+     "owner": "Application security lead",
+     "when": "within 72 h",
      "invest": "medium",
-     "risk": "Exploitation of new Critical flaws after public disclosure",
-     "metric": "php -v from the web runtime shows the fixed version",
+     "risk": "Hosts that stay exposed after version checks, or are exposed before patching",
+     "metric": "Every internet-facing PHP host classified as exposed or not for each of the five CVEs",
      "src": [
-      1,
-      7,
-      10
+      15,
+      17
      ]
     },
     {
      "priority": "P2",
-     "a": "Check distribution and vendor advisories for backported fixes where the version string does not change",
+     "a": "Apply per-flaw stopgaps on hosts that cannot be patched yet (C or UTF-8 locale, utf8mb4 or server-side prepared statements, default error pages or PHP-FPM, JIT disabled), and test side effects first",
+     "owner": "Platform engineering",
+     "when": "within 48 h",
+     "invest": "low",
+     "risk": "Window between disclosure and patch",
+     "metric": "Stopgap recorded per host with an owner and an end date",
+     "src": [
+      15,
+      19
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Rebuild container images and pin full version tags; update the MySQL client library where PDO_MySQL uses it; check distribution advisories for backports",
      "owner": "Vulnerability management lead",
      "when": "within 72 h",
-     "invest": "low",
-     "risk": "False assurance from version numbers",
-     "metric": "Package changelogs reviewed",
+     "invest": "medium",
+     "risk": "False assurance from version strings and stale images",
+     "metric": "Image scan shows no PHP below the fixed versions",
      "src": [
-      7,
-      12
+      15,
+      16,
+      17
      ]
     },
     {
      "priority": "P2",
-     "a": "Plan migration off PHP 8.2 before 31 December 2026",
+     "a": "Plan migration off PHP 8.2 and any 8.1 or older systems before 31 December 2026",
      "owner": "Application owners",
      "when": "before 31 Dec",
      "invest": "high",
-     "risk": "No security fixes after end of support",
-     "metric": "No 8.2 hosts on the internet edge",
+     "risk": "No upstream security fixes after end of support",
+     "metric": "No 8.2 or older hosts at the internet edge",
      "src": [
-      8,
-      12
+      14,
+      15,
+      16
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Watch CISA KEV, the CSA alert and public PoC reports; escalate to emergency patching if any of the five is listed or exploited",
+     "owner": "Threat intelligence lead",
+     "when": "daily for 30 days",
+     "invest": "low",
+     "risk": "Missing a shift from demonstrated to exploited",
+     "metric": "Daily check logged",
+     "src": [
+      14,
+      18,
+      19
      ]
     }
    ],
-   "assets": "Internet-facing PHP applications and hosting platforms, PHP-FPM and web server front ends, container base images, content management systems and vendor products that bundle PHP.",
+   "assets": "Internet-facing PHP applications and hosting platforms, Apache hosts running mod_php, PHP-FPM front ends, container base images, content management systems, payment and customer portals, and vendor products that bundle PHP.",
    "gaps": [
-    "Checked 17 Dec 14:05 UTC: release announcement, CVE list, fixed versions and advisories not yet visible in the pages opened; the php.net copies were stored copies and may lag. [1][2][3][5]",
-    "No information on exploitability, proof of concept, KEV status or EPSS for the December flaws. [1][2]",
-    "The GitHub advisories page copy opened was from 29 November. [5]"
+    "Checked 26 Dec: no second source for CSA's statement that CVE-2026-151070 is reportedly being exploited, and none of the five CVEs appears in Argos's local KEV copy dated 23 Dec. [18]",
+    "Checked 26 Dec: NSFOCUS says PoC code is public but gives no location; Corgea found none on 17 Dec. [17][19]",
+    "Changelog entries for 8.4.29, 8.3.38 and 8.2.37 and the December GitHub advisories were not visible in the pages opened. [4][5]",
+    "Distribution status beyond Corgea's snapshot (Debian, Ubuntu, Docker) is single-source. [17]"
    ],
    "sources": [
     {
@@ -17109,7 +17229,7 @@
      "n": 2,
      "title": "PHP News Archive 2026",
      "pub": "PHP project (php.net)",
-     "date": "16 Dec 2026",
+     "date": "16 Dec 2026 (copy opened 26 Dec also shows the 17 Dec release announcement)",
      "url": "https://www.php.net/archive/2026.php",
      "type": "Vendor advisory"
     },
@@ -17125,7 +17245,7 @@
      "n": 4,
      "title": "PHP 8 ChangeLog",
      "pub": "PHP project (php.net)",
-     "date": "19 Nov 2026",
+     "date": "19 Nov 2026 (copy opened 26 Dec shows 17 Dec entries for 8.6.1 and 8.5.14)",
      "url": "https://www.php.net/ChangeLog-8.php",
      "type": "Vendor changelog"
     },
@@ -17200,13 +17320,122 @@
      "date": "21 Oct 2026",
      "url": "https://www.techzine.eu/news/security/145170/php-patches-critical-vulnerabilities-immediate-update-required/",
      "type": "News"
+    },
+    {
+     "n": 14,
+     "title": "PHP Security Updates Resolve Critical Code Execution Vulnerabilities",
+     "pub": "SecurityWeek (Ionut Arghire)",
+     "date": "17 Dec 2026",
+     "url": "https://www.securityweek.com/php-security-updates-resolve-critical-code-execution-vulnerabilities/amp/",
+     "type": "News"
+    },
+    {
+     "n": 15,
+     "title": "PHP December 2026 security release: five critical flaws in every supported branch",
+     "pub": "Cycode, via Security Boulevard",
+     "date": "17 Dec 2026 (page checked 17 Dec)",
+     "url": "https://securityboulevard.com/2026/12/php-december-2026-security-release-five-critical-flaws-in-every-supported-branch/",
+     "type": "Vendor analysis"
+    },
+    {
+     "n": 16,
+     "title": "PHP patches 15 more flaws, but not every server is in the line of fire",
+     "pub": "CSO Online (Shweta Sharma)",
+     "date": "18 Dec 2026",
+     "url": "https://www.csoonline.com/article/4263185/php-patches-15-more-flaws-but-not-every-server-is-in-the-line-of-fire.html",
+     "type": "News"
+    },
+    {
+     "n": 17,
+     "title": "PHP December 2026 security release: JIT, Apache, gb18030 SQL injection",
+     "pub": "Corgea",
+     "date": "17 Dec 2026 (evening update)",
+     "url": "https://corgea.com/research/php-december-2026-security-release-jit-apache-gb18030-sql-injection/",
+     "type": "Vendor analysis"
+    },
+    {
+     "n": 18,
+     "title": "Critical Vulnerabilities in PHP (AL-2026-185)",
+     "pub": "Cyber Security Agency of Singapore",
+     "date": "18 Dec 2026, last updated 23 Dec 2026",
+     "url": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-185/",
+     "type": "Government advisory"
+    },
+    {
+     "n": 19,
+     "title": "Advisory on multiple high severity vulnerabilities in PHP",
+     "pub": "NSFOCUS CERT, via Security Boulevard",
+     "date": "22 Dec 2026",
+     "url": "https://securityboulevard.com/2026/12/advisory-on-multiple-high-severity-vulnerabilities-in-php/",
+     "type": "Vendor analysis"
+    },
+    {
+     "n": 20,
+     "title": "PHP patches critical flaws including Apache RCE",
+     "pub": "Field Effect",
+     "date": "17 Dec 2026",
+     "url": "https://fieldeffect.com/blog/php-patches-critical-flaws-including-apache-rce",
+     "type": "Vendor analysis"
     }
    ],
    "related": [
     "time-to-exploit-2026",
     "poc-to-kev-window-2026-12",
     "kev-patch-clock-2026-12"
-   ]
+   ],
+   "table": {
+    "title": "The five Critical flaws fixed on 17 December 2026 (scores are CVSS 4.0 as reported)",
+    "head": [
+     "CVE",
+     "Score",
+     "Component and flaw",
+     "What has to be true to be exposed",
+     "Stopgap besides upgrading",
+     "Source"
+    ],
+    "rows": [
+     [
+      "CVE-2026-151070",
+      "9.3",
+      "mysqlnd: escaping mishandles an incomplete gb18030 character, so SQL injection is possible",
+      "Connection charset is gb18030 and the app escapes strings or uses PDO emulated prepares (the default)",
+      "Set utf8mb4, or use server-side prepared statements; update the MySQL client library if PDO_MySQL uses it",
+      "[15][17]"
+     ],
+     [
+      "CVE-2026-128988",
+      "9.2",
+      "escapeshellcmd() and the fifth argument of mail(): a multibyte character slips a shell metacharacter through",
+      "Request data reaches those functions and PHP or the shell uses a legacy multibyte locale (GBK, GB18030, Big5, Shift_JIS; EUC-TW in the shell) or a Windows double-byte code page",
+      "C or UTF-8 locale for PHP and the shell; keep request data out of mail()'s fifth argument",
+      "[15][17]"
+     ],
+     [
+      "CVE-2026-151113",
+      "9.2",
+      "mod_php: use-after-free when Apache redirects internally during an active PHP request",
+      "PHP runs as the Apache module with a PHP-backed error page such as ErrorDocument 400",
+      "Default Apache error pages (partial) or move to PHP-FPM",
+      "[15][16][17]"
+     ],
+     [
+      "CVE-2026-150630",
+      "9.2",
+      "mod_php: memory corruption after a script included through virtual() or SSI is aborted",
+      "mod_php and an app that uses virtual() or SSI includes",
+      "Avoid those includes or move to PHP-FPM; Corgea lists none beyond upgrading",
+      "[15][16][17]"
+     ],
+     [
+      "CVE-2026-150691",
+      "9.2",
+      "OPcache JIT: stale shared-memory pointers after a process dies mid-compilation",
+      "JIT enabled (not the default), a shared OPcache and a process killed during compilation",
+      "opcache.jit=disable or opcache.jit_buffer_size=0, then restart",
+      "[15][17]"
+     ]
+    ]
+   }
   },
   {
    "id": "abbott-cancer-diagnostics-breach-2026-12",
