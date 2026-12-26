@@ -28150,12 +28150,14 @@
    "severity": "High",
    "topic": "Ransomware",
    "started": "2026-12-02",
-   "updated": "2026-12-15",
+   "updated": "2026-12-26",
    "takeaways": [
     "Argos Data Lab counts 12 ransomware claims naming UAE organisations in seven days against about 2.8 expected, 4.4 times the recent baseline. [1]",
     "A public tracker lists 12 UAE entries first seen from 10 to 14 December, from groups including Orova, LockBit5, Obsoft and The Gentlemen; one is Oman-based and two are the same company. [2][3][4]",
     "Obsoft first listed an anonymous \"Company #8\" with 1.34 TB on 7 December; the tracker later identified it as Emaar, but the group calls this only its own claim and no Emaar statement was found. [3][4][5]",
     "No victim, regulator or police statement confirming any December claim was found; a listing is a criminal's accusation, not a fact. [2][3][5][6]",
+    "A refreshed tracker copy shows eight further UAE entries first seen from 16 to 22 December, including four from a newly active group, Sanguis, naming conglomerates such as Gargash Group, Ali & Sons Holding and Chalhoub Group; none has a public victim confirmation. [12][13][14][15]",
+    "UAE law requires a controller to notify the national Data Bureau on becoming aware of a breach but sets no fixed deadline in the decree-law itself; banks also owe the Central Bank notice of significant breaches. [10][11]",
     "Argos view: the rise is real in claim counts, but the numbers are small, mixed across five or more groups, and partly duplicated, so it does not prove a campaign against the UAE."
    ],
    "frameworks": [
@@ -28197,6 +28199,14 @@
     }
    ],
    "timeline": [
+    {
+     "d": "2026-02-24",
+     "t": "UAE Cyber Security Council says it thwarted organised attacks",
+     "x": "The council described attempts to infiltrate networks, deploy ransomware and run phishing against national platforms, named no victim and no group, and called the actors terrorist groups; the article adds earlier US statements that Iran coordinated with ransomware gangs against several countries including the UAE. [17]",
+     "s": [
+      17
+     ]
+    },
     {
      "d": "2026-09-15",
      "t": "UAE cyber chief describes a $5 million ransom call",
@@ -28288,6 +28298,56 @@
      "t": "Gap review",
      "x": "Argos rechecked the open gaps in this story against newly opened sources.",
      "s": []
+    },
+    {
+     "d": "2026-12-16",
+     "t": "Sanguis lists three conglomerates; 2027 Dataleaks lists a rehab domain",
+     "x": "The tracker shows Gargash Group, Ali & Sons Holding and Chalhoub Group (Sanguis) and infinityrehab.com (2027 Dataleaks) first seen on 16 December; the actor's statement for Gargash, as quoted by DeXpose, shows 224 records and a $150,000 price. [12][13][14]",
+     "s": [
+      12,
+      13,
+      14
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Americana (KFC) and Home Centre listed; Ali & Sons claim dated 17 Dec by one monitor",
+     "x": "The tracker shows Takeover listing Americana (KFC) and N0n listing Home Centre; Breachsense dates the Ali & Sons claim 17 December. [12][15]",
+     "s": [
+      12,
+      15
+     ]
+    },
+    {
+     "d": "2026-12-19",
+     "t": "Sanguis lists Nazih Group",
+     "x": "The tracker shows the listing first seen on 19 December. [12]",
+     "s": [
+      12
+     ]
+    },
+    {
+     "d": "2026-12-22",
+     "t": "Redwire lists Medcare",
+     "x": "The latest entry in the refreshed tracker copy. [12]",
+     "s": [
+      12
+     ]
+    },
+    {
+     "d": "2026-12-26",
+     "t": "Argos deepened the story",
+     "x": "Added eight later listings, the Sanguis group, the national data-protection and banking breach duties, and the conflicts between sources; no victim confirmation found. [10][11][12][13][14][15][16][17]",
+     "s": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ]
     }
    ],
    "sections": [
@@ -28309,6 +28369,20 @@
       "Earlier in the month, The Gentlemen listed Abu Dhabi National Industrial Projects and JKS Architects Engineers, both first seen on 4 December with an estimated attack date of 2 December. [2]",
       "A monitoring site quotes The Gentlemen as saying the full leak will be published unless a company representative makes contact; it carries no company statement and no sign that data was checked. [6]",
       "The N0n listing (\"Company #366\", a home-furnishings retailer) is marked pending exposure with no name, so it is the weakest of the set. [2]"
+     ]
+    },
+    {
+     "h": "Update, 26 December: eight more listings and a new group",
+     "p": [
+      "A refreshed copy of the tracker's UAE page, retrieved on 25 December, lists 21 entries first seen from 1 to 22 December, eight of them from 16 to 22 December. [12]",
+      "The eight are Sanguis listings for Gargash Group, Ali & Sons Holding and Chalhoub Group (all 16 December) and Nazih Group (19 December); Takeover's Americana (KFC) and N0n's Home Centre (17 December); 2027 Dataleaks' infinityrehab.com (16 December); and Redwire's Medcare (22 December). [12]",
+      "The first version of this story forecast about 4.5 claims for the following week with an 80% range of 3.2 to 9.2; the eight tracker entries sit inside that range, although Argos did not reconcile the Data Lab count with the tracker count. [1][12]",
+      "Sanguis is the new name. SOCRadar says the group has claimed 10 victims in 60 days, mostly in the Other, Financial Services and Healthcare categories and concentrated in the UAE, Jordan and Saudi Arabia. [13] SOCRadar's country page shows five Sanguis victims in its UAE view, seventh among its groups, but does not say which time filter that view uses. [16]",
+      "For Gargash Group, the actor statement quoted by DeXpose reads case 10, status open, 224 records, sector automotive/HR, price $150,000. [14] DeXpose's page body gives $150,000 but its meta description gives a different figure, and SOCRadar's page states neither a price nor a record count, so the demand is single-source. [13][14]",
+      "Exposure data shown by the monitors is modest and does not show cause. SOCRadar lists 11 employee credentials and 4 corporate usernames for Gargash on third-party services, logged from July to December 2026, and says the intrusion route is not confirmed. [13]",
+      "Breachsense indexes 400 addresses at ali-sons.com from earlier breaches (371 in 41 breaches, 159 with a plaintext password) and 13 logins for the domain itself, attributed to combo lists and to infostealer logs from one infected device, last checked 21 December; it says the accounts may belong to customers or staff and need not relate to the claim. [15]",
+      "No page opened here carries a statement from Gargash, Ali & Sons, Chalhoub, Americana, Home Centre, Medcare or the other newly listed organisations, and Argos's searches on 25 and 26 December found none. [12][13][14][15]",
+      "Argos view: five or more groups have posted UAE entries within about three weeks, and several (Sanguis, Takeover, N0n, Redwire) are naming large groups and consumer brands rather than only small firms, which raises the priority of supplier checks. That still does not show one campaign, one intrusion method or one actor."
      ]
     },
     {
@@ -28342,7 +28416,9 @@
       "The tracker's sector labels are rough: several December entries are labelled only \"Other\" or \"Professional Services\", and one carries a pending-exposure label. [2]",
       "At the national level, the head of the UAE Cyber Security Council said in September that the country faces hundreds of thousands of cyber attacks a day, [8] and The National reports that in April he put the figure at about 800,000 hacking attempts a day against up to 200,000 before the conflict. [7]",
       "The Council had reported containing attacks on the financial sector in July and on aviation, energy and education in August. [7][8]",
-      "Those are counts of attempts, not ransomware incidents, and cannot be compared with leak-site claims. [7][8]"
+      "Those are counts of attempts, not ransomware incidents, and cannot be compared with leak-site claims. [7][8]",
+      "The refreshed tracker page shows a header total of 225 UAE victims against 218 in the earlier copy; seven more is one fewer than the eight later entries it lists, and Argos could not reconcile this because the later copy was truncated. [2][12]",
+      "SOCRadar's UAE page shows 111 victims and 43 groups, with The Gentlemen first at 11, then INC Ransom at 8 and DragonForce at 7, but gives no time filter, so its totals are not comparable with the tracker's all-time figure. [16]"
      ]
     },
     {
@@ -28377,7 +28453,12 @@
      "p": [
       "The December entries include an insurer, an Islamic finance firm, a law firm and a property developer, so financial-services readers with UAE counterparties have reason to check exposure through brokers, advisers and landlords. [2]",
       "Argos view: a law firm and a call-centre operator typically hold data on behalf of other firms, which is how a single listing becomes a third-party problem; no source says what data these two hold.",
-      "Argos did not open UAE or sector regulator guidance in this run, so it states no notification deadline or fine; check your own counsel and regulator for current rules."
+      "Under the federal personal data protection decree-law (No. 45 of 2021), a controller must notify the UAE Data Bureau when it becomes aware of a breach, and a processor that learns of one must tell the controller, which then informs the Bureau. [10]",
+      "The notice must describe the nature and causes of the breach, the approximate number of records, the data protection officer's details, the expected effects and the corrective measures; affected individuals must also be told where the breach would prejudice their privacy and confidentiality. [10]",
+      "The decree-law sets no fixed hour or day limit and leaves timing to executive regulations; penalties are left to a Cabinet decision proposed by the Bureau's director general, and the text lists no amounts. [10]",
+      "A law-firm handbook, with sections last reviewed in December 2024, adds that banks and other licensed financial institutions must tell the Central Bank of significant breaches affecting consumer data, must tell consumers where their financial or personal security is at risk, and may be liable to reimburse actual consumer harm. [11]",
+      "The same handbook says licensed health entities must report health-information breaches to health regulators, citing an Abu Dhabi standard and a Dubai Health Authority policy, and it does not cover free-zone regimes. [11]",
+      "Argos view: a listing alone does not trigger these duties, but a listed firm that confirms exfiltration of personal data would have to move quickly, and a financial-services customer of such a firm should expect a supplier notice. Argos did not check whether executive regulations have since fixed a deadline, and the handbook page is more than a year old, so confirm with counsel."
      ]
     },
     {
@@ -28386,7 +28467,11 @@
       "The Gentlemen's claim on Abu Dhabi National Industrial Projects is dated 2 December by the monitoring site, while the tracker shows it first seen on 4 December. [2][6]",
       "The tracker's Emaar pages disagree on the attack date and deadline. [3][4]",
       "Not known: whether any named organisation was breached, what data is held, whether any ransom was paid or demanded of a named party, whether the masked Company #8 domain maps to Emaar, how entry was gained, and whether the UAE Cyber Security Council has seen these listings. [3][5][8]",
-      "What would change the assessment: a statement from a named company or regulator, sample data that is verified, an incident-response write-up, or the groups' listings disappearing from the sites. Argos has none of these."
+      "What would change the assessment: a statement from a named company or regulator, sample data that is verified, an incident-response write-up, or the groups' listings disappearing from the sites. Argos has none of these.",
+      "Sources disagree on the Gargash demand (a $150,000 price in the body of one page, a different figure in its meta description, and no price on another) and on the Ali & Sons date (16 December on the tracker, 17 December on Breachsense). [12][13][14][15]",
+      "Competing explanations for the regional rise: The National, quoting CloudSEK, frames it as established criminal groups turning to the Gulf, [7] while The Record reports the UAE council's February statement calling the actors terrorist groups and quotes its head saying over 70% of threat actors targeting the UAE are state-sponsored, with earlier US statements linking Iran to ransomware gangs. [17]",
+      "The council's statement named no victim or group and predates the December listings, and no source opened here ties any December claim to a state actor, so Argos treats state involvement in these listings as unsupported. [17]",
+      "Also not known: whether Sanguis, Takeover, N0n or Redwire hold data from the newly listed firms, what the 224 records in the Gargash statement are, and whether executive regulations have set a breach-notice deadline. [10][14]"
      ]
     },
     {
@@ -28394,7 +28479,10 @@
      "p": [
       "Severity High, following the statistical signal and the presence of a large property developer, an insurer and a law firm; the rating is about the need to check, not about proven harm. Status Developing.",
       "Confidence: high that the listings were posted; low that any particular one reflects a successful attack; low that they form a coordinated campaign.",
-      "Outlook for 7 to 30 days: Argos Data Lab forecasts about 4.5 further claims in the next seven days, which would be below the last week's 12; more listings are likely while The Gentlemen, Orova and LockBit5 keep their pace, and some named firms may publish statements. [1] This is judgement."
+      "Outlook for 7 to 30 days: Argos Data Lab forecasts about 4.5 further claims in the next seven days, which would be below the last week's 12; more listings are likely while The Gentlemen, Orova and LockBit5 keep their pace, and some named firms may publish statements. [1] This is judgement.",
+      "Update, 26 December: severity stays High and status Developing. The tracker added eight entries and a fifth active group within a week, which supports the original reading that claim volume is up, while the absence of any confirmation, the thin exposure evidence and the mix of groups still argue against a single campaign. [12][13][15]",
+      "Confidence: high that the new listings exist on the tracker and monitoring pages; low that any of them reflects a successful intrusion; low on attribution beyond each group's own listing.",
+      "Outlook for 7 to 30 days (judgement): more listings are likely from Sanguis and the established groups; the first company statement or regulator notice would be the most useful signal, and a sample leak would let the claim be tested. Sanguis's UAE, Jordan and Saudi focus suggests Gulf financial and healthcare names may follow. [13]"
      ]
     }
    ],
@@ -28530,6 +28618,20 @@
      "src": [
       9
      ]
+    },
+    {
+     "priority": "P2",
+     "a": "Check whether any UAE supplier, broker, landlord or adviser appears on the tracker, and ask named ones for a written statement on exposure and on their breach-notice process.",
+     "owner": "Third-party risk lead",
+     "when": "within 72 h",
+     "invest": "low (a few hours)",
+     "risk": "Unnotified supplier breach reaching your data",
+     "metric": "Every UAE supplier checked against the tracker and a reply logged",
+     "src": [
+      12,
+      10,
+      11
+     ]
     }
    ],
    "iocs": [],
@@ -28549,13 +28651,16 @@
     "Orova",
     "LockBit5"
    ],
-   "assets": "UAE suppliers, insurers, law firms, property and trading counterparties; internet-facing VPNs, firewalls, ADFS and webmail; domain credentials that may appear in infostealer logs.",
+   "assets": "UAE suppliers, insurers, law firms, property and trading counterparties; internet-facing VPNs, firewalls, ADFS and webmail; domain credentials that may appear in infostealer logs. Group-level suppliers and retail or automotive brands newly named in listings; UAE banking counterparties subject to Central Bank breach rules.",
    "gaps": [
     "Checked 15 Dec, still not public: any victim, regulator or police confirmation of the December claims, including from Emaar; a search found none.",
     "Checked 15 Dec, still not public: the intrusion method for any listed organisation.",
     "The mapping of the anonymous Obsoft Company #8 to Emaar rests on one tracker's identification.",
     "Little public material on Obsoft, Orova, Syntax and Spacebears beyond their listings.",
-    "UAE notification rules and regulator guidance were not opened."
+    "Checked 26 Dec, still not public: any victim, regulator or police confirmation of the 16 to 22 December listings; searches found none.",
+    "Whether executive regulations to the personal data protection decree-law have set a breach-notice deadline was not checked.",
+    "The Gargash price and record count rest on one monitoring site's quote of the actor's statement.",
+    "The tracker and SOCRadar counts for the UAE could not be reconciled."
    ],
    "related": {
     "q": "UAE"
@@ -28632,6 +28737,70 @@
      "date": "27 Oct 2026",
      "url": "https://brandefense.io/knowledge-hub/ransomware-groups/the-gentlemen/",
      "type": "Vendor compilation"
+    },
+    {
+     "n": 10,
+     "title": "Federal Decree by Law No. (45) of 2021 Concerning the Protection of Personal Data",
+     "pub": "UAE Legislation portal (uaelegislation.gov.ae)",
+     "date": "2021 (text retrieved 25 Dec 2026)",
+     "url": "https://uaelegislation.gov.ae/en/legislations/1972/download",
+     "type": "Primary: legislation"
+    },
+    {
+     "n": 11,
+     "title": "Security Requirements and Breach Notification (UAE), Global Data and Cyber Handbook",
+     "pub": "Baker McKenzie",
+     "date": "sections last reviewed 18 Dec 2024",
+     "url": "https://resourcehub.bakermckenzie.com/en/resources/global-data-and-cyber-handbook/emea/uae/topics/security-requirements-and-breach-notification",
+     "type": "Law-firm guide"
+    },
+    {
+     "n": 12,
+     "title": "Ransomware victims in the United Arab Emirates (refreshed copy)",
+     "pub": "Ransomware.live",
+     "date": "stored copy retrieved 25 Dec 2026",
+     "url": "https://www.ransomware.live/map/AE",
+     "type": "Leak-site tracker"
+    },
+    {
+     "n": 13,
+     "title": "GARGASH GROUP data breach (alleged)",
+     "pub": "SOCRadar",
+     "date": "16 Dec 2026 (stored copy retrieved 25 Dec)",
+     "url": "https://socradar.io/data-breach/gargash-group/",
+     "type": "Monitoring site (vendor)"
+    },
+    {
+     "n": 14,
+     "title": "Sanguis Ransomware Breach at Gargash Group",
+     "pub": "DeXpose",
+     "date": "17 Dec 2026",
+     "url": "https://www.dexpose.io/sanguis-ransomware-breach-at-gargash-group/",
+     "type": "Monitoring site (vendor)"
+    },
+    {
+     "n": 15,
+     "title": "Ali & Sons Holding data breach",
+     "pub": "Breachsense",
+     "date": "claim 17 Dec 2026; credentials checked 21 Dec",
+     "url": "https://www.breachsense.com/breaches/ali-and-sons-holding-data-breach/",
+     "type": "Monitoring site (vendor)"
+    },
+    {
+     "n": 16,
+     "title": "Ransomware Intelligence: United Arab Emirates",
+     "pub": "SOCRadar",
+     "date": "undated, hourly-updated page (opened 26 Dec 2026)",
+     "url": "https://ransomware.socradar.io/countries/united-arab-emirates",
+     "type": "Monitoring site (vendor)"
+    },
+    {
+     "n": 17,
+     "title": "UAE claims it stopped 'terrorist' ransomware attack",
+     "pub": "The Record",
+     "date": "24 Feb 2026",
+     "url": "https://therecord.media/uae-claims-it-stopped-terrorist-ransomware-attack",
+     "type": "News"
     }
    ]
   },
@@ -43209,7 +43378,7 @@
    "severity": "Medium",
    "topic": "Malware",
    "started": "2026-12-10",
-   "updated": "2026-12-19",
+   "updated": "2026-12-26",
    "takeaways": [
     "Malwarebytes describes Lattice, a multistage Windows loader that delivers OverLord, PureRAT, XWorm, QuasarRAT or ScreenConnect. [1]",
     "One analysed chain starts with a compiled Deno executable that copies itself to a fake Device Service folder and persists through a Startup script. [1]",
@@ -43271,11 +43440,35 @@
      ]
     },
     {
+     "d": "2025-09-16",
+     "t": "Background: PureRAT report published",
+     "x": "Check Point Research documents the Pure suite and a ClickFix fake-job intrusion; Lattice is not mentioned. [10]",
+     "s": [
+      10
+     ]
+    },
+    {
      "d": "2026-03-11",
      "t": "Background: Deno abuse reported",
      "x": "ThreatDown's research on fileless malware run through Deno was reported. [5]",
      "s": [
       5
+     ]
+    },
+    {
+     "d": "2026-03-19",
+     "t": "Background: SILENTCONNECT loader documented",
+     "x": "Elastic describes an unrelated .NET loader active since March 2025 that silently installs ScreenConnect after a phishing invitation lure. [8]",
+     "s": [
+      8
+     ]
+    },
+    {
+     "d": "2026-04-09",
+     "t": "Background: in-memory ScreenConnect loader documented",
+     "x": "Zscaler describes a February 2026 chain using a fake Acrobat Reader download to install ScreenConnect; it does not mention Lattice or Deno. [9]",
+     "s": [
+      9
      ]
     },
     {
@@ -43314,22 +43507,6 @@
      ]
     },
     {
-     "d": "2026-03-19",
-     "t": "Background: SILENTCONNECT loader documented",
-     "x": "Elastic describes an unrelated .NET loader active since March 2025 that silently installs ScreenConnect after a phishing invitation lure. [8]",
-     "s": [
-      8
-     ]
-    },
-    {
-     "d": "2026-04-09",
-     "t": "Background: in-memory ScreenConnect loader documented",
-     "x": "Zscaler describes a February 2026 chain using a fake Acrobat Reader download to install ScreenConnect; it does not mention Lattice or Deno. [9]",
-     "s": [
-      9
-     ]
-    },
-    {
      "d": "2026-12-19",
      "t": "Story deepened",
      "x": "Argos re-read the Malwarebytes post for missed detail and opened two background reports on ScreenConnect-delivery loaders; no independent Lattice analysis, victim count or attribution was found. [1][8][9]",
@@ -43337,6 +43514,15 @@
       1,
       8,
       9
+     ]
+    },
+    {
+     "d": "2026-12-26",
+     "t": "Story deepened",
+     "x": "Argos added Sophos's four Deno intrusion cases and Check Point's PureRAT background from newly opened pages; no independent Lattice analysis, victim count or attribution found. [4][10]",
+     "s": [
+      4,
+      10
      ]
     }
    ],
@@ -43362,6 +43548,18 @@
       "Observed wrappers include MSI, batch, HTA, Deno and Node.js scripts, and DLL sideloading packages whose DLLs hide shellcode in a PNG image. [1] The sources do not establish how victims are lured to these files.",
       "Payload types supported by the loader are native 32- and 64-bit programs, shellcode, Go and .NET programs, and a type called PACK1 that is dropped and run as a service. [1][3] Source comments led Malwarebytes to suggest it may have been offered as malware as a service, which is not confirmed. [1]",
       "Malwarebytes describes no social-engineering lure, names no distribution channel and publishes no detection names or detection rules, so how a victim first runs a Lattice wrapper remains unknown. [1] Its code comments also reference Remcos, which the post lists among families mentioned but not as a confirmed payload. [1]"
+     ]
+    },
+    {
+     "h": "Background: what the Sophos Deno intrusions looked like (not Lattice)",
+     "p": [
+      "Sophos's managed detection team investigated four intrusions in early 2026 in which one threat cluster ran malicious JavaScript through the Deno runtime; the fourth case was seen about two weeks before the others. [4]",
+      "Access differed by case: a ClickFix-style prompt that had the user paste obfuscated PowerShell into the Run dialog, a script run in memory during a browser session from a site that was likely malicious or compromised (not confirmed), hidden PowerShell that fetched an MSI and installed it through WMI, and a trojanised PsExec installer inside a zip on a spoofed GitHub repository reached through search poisoning. [4]",
+      "In each case an MSI wrote VBScript and PowerShell loaders to a user-writable folder under %LocalAppData%, curl and tar fetched and unpacked Deno, and Deno ran with all permissions allowed and its payload passed inline as a base64 data URL, so no script file touched disk. [4]",
+      "Persistence in the analysed sample was an HKCU Run value that relaunched the VBScript at logon; the payload fingerprinted the host, used a local port as a pseudo-mutex, checked its command servers through health endpoints and pulled more code from a second endpoint. [4]",
+      "Embedded tokens carried campaign identifiers and names (such as mywork, smokest and test), which Sophos suggests may point to a malware-as-a-service model; in the fourth case the operator obtained a SYSTEM shell with PsExec, ran domain and network discovery and dumped credentials from the SAM hive. [4]",
+      "Sophos publishes its indicator list on GitHub and says its detections fired on remote MSI execution, Run-dialog commands and PowerShell downloading deno.exe, and that an application-control rule can manage the Deno runtime. [4]",
+      "Argos view: both Sophos and Malwarebytes raise a possible service model, but neither report mentions the other's malware, the Sophos chain installs Deno rather than compiling it into a wrapper, and no source links the two. Do not import the Sophos indicators into Lattice detections. [1][4]"
      ]
     },
     {
@@ -43405,6 +43603,15 @@
      ]
     },
     {
+     "h": "Payload background: PureRAT (not Lattice-specific)",
+     "p": [
+      "Check Point Research's September 2025 report describes PureRAT, also called PureHVNC, as part of a suite sold by an author known as PureCoder that also includes PureCrypter, PureLogs and PureMiner; the author's identity is only partly known. [10]",
+      "The report documents an eight-day intrusion that began with a ClickFix fake-job lure and used a Rust loader, PureHVNC and the Sliver framework; it lists about 34 plugins covering hidden remote desktop, remote shell, webcam and microphone capture, keylogging, a clipboard module that swaps cryptocurrency addresses, a DDoS module and reverse proxying. [10]",
+      "It notes scheduled-task persistence and an AMSI bypass, and says Pure products were spreading in 2025 through malspam, phishing sites and ClickFix. [10]",
+      "Argos view: this shows what an operator could do with a PureRAT payload on a staff machine, which is why a loader that delivers it is more than a nuisance. Malwarebytes does not say which PureRAT build Lattice delivers, so the 2025 capabilities and addresses are context, not Lattice findings. [1][10]"
+     ]
+    },
+    {
      "h": "Mitigation and what it does not cover",
      "p": [
       "Allow only approved remote support tools, download software from official sources, and if a suspicious file ran, isolate and scan the machine, stop signing in on it and change passwords from a clean device. [1] Cleaning the machine does not secure accounts already used on it, and removing Deno alone is not the fix since it is legitimate software. [2]",
@@ -43422,7 +43629,8 @@
     {
      "h": "Conflicting accounts",
      "p": [
-      "None found. The second source relies on the Malwarebytes research and does not verify it independently. [2]"
+      "None found. The second source relies on the Malwarebytes research and does not verify it independently. [2]",
+      "None between sources on Lattice itself. The Sophos and Check Point reports do not mention Lattice, so they neither support nor contradict it; they are used for technique and payload background only. [4][10]"
      ]
     },
     {
@@ -43444,7 +43652,8 @@
      "p": [
       "Severity Medium. Confidence: moderate on the technique (one research team), low on scale. Status Developing.",
       "Outlook for 7 to 30 days: possible further variants and additional vendor detections.",
-      "Update 19 December: nothing changes the Medium rating. The two newly opened reports show that silent ScreenConnect deployment through loaders is an established tradecraft across unrelated campaigns, which supports hunting for unsanctioned remote-support installs whatever the loader, but they say nothing about Lattice's reach. [8][9] Confidence: moderate on the technique, low on scale and actor. The rating would rise on independent victim reporting, a named lure or an enterprise intrusion tied to Lattice. This is Argos's judgement."
+      "Update 19 December: nothing changes the Medium rating. The two newly opened reports show that silent ScreenConnect deployment through loaders is an established tradecraft across unrelated campaigns, which supports hunting for unsanctioned remote-support installs whatever the loader, but they say nothing about Lattice's reach. [8][9] Confidence: moderate on the technique, low on scale and actor. The rating would rise on independent victim reporting, a named lure or an enterprise intrusion tied to Lattice. This is Argos's judgement.",
+      "Update 26 December: the added Sophos and Check Point material deepens the technique and payload context but adds no independent evidence about Lattice's reach, so the Medium rating stands. Confidence: moderate on the technique, low on scale, lure and actor. Outlook for 7 to 30 days (judgement): more Deno and Node wrapper variants are plausible, and independent victim reporting or a named lure would be the signal to raise the rating. [1][4][10]"
      ]
     }
    ],
@@ -43485,6 +43694,19 @@
       1,
       8,
       9
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Review application control and EDR rules so Deno and Node runtimes, and executables compiled from them, cannot start from user-writable folders; alert on HKCU Run or Startup entries that launch script hosts",
+     "owner": "Endpoint security engineering",
+     "when": "within 14 days",
+     "invest": "medium",
+     "risk": "Fileless or runtime-wrapped loaders delivering remote access tools",
+     "metric": "Rule live and tested against a harmless Deno script",
+     "src": [
+      1,
+      4
      ]
     }
    ],
@@ -43529,7 +43751,8 @@
    "assets": "Windows endpoints and the accounts used on them.",
    "gaps": [
     "Single research source for technical detail. [7]",
-    "Checked 19 Dec, still not public: victim numbers, network indicators, distribution lure, detection names or attribution; no independent Lattice analysis found. [1]"
+    "Checked 19 Dec, still not public: victim numbers, network indicators, distribution lure, detection names or attribution; no independent Lattice analysis found. [1]",
+    "Checked 26 Dec: still no independent Lattice analysis, victim count, distribution lure or network indicators; Sophos and Check Point material is background only. A search found no new coverage."
    ],
    "sources": [
     {
@@ -43603,6 +43826,14 @@
      "date": "9 Apr 2026",
      "url": "https://www.zscaler.com/es/blogs/security-research/memory-loader-drops-screenconnect",
      "type": "Vendor research (background, unrelated to Lattice)"
+    },
+    {
+     "n": 10,
+     "title": "PureRAT: Check Point Research report on the Pure malware suite (ClickFix fake-job campaign)",
+     "pub": "Check Point Research",
+     "date": "16 Sep 2025",
+     "url": "https://research.checkpoint.com/?p=31843",
+     "type": "Vendor research"
     }
    ],
    "related": {
