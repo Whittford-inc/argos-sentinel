@@ -46163,7 +46163,7 @@
    "severity": "Medium",
    "topic": "Vulnerabilities",
    "started": "2026-12-03",
-   "updated": "2026-12-21",
+   "updated": "2026-12-26",
    "takeaways": [
     "Image-Line says opening a crafted third-party .flp or .zip project can run arbitrary code on FL Studio releases from 2.7 through 2026.1. [1][2]",
     "The fix is in FL Studio 2026.2; installers for older versions are no longer distributed, but existing copies keep working and stay unpatched. [1][2]",
@@ -46271,6 +46271,14 @@
       10,
       11,
       12
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "FL Studio 2026.2.1 bugfix release; its thread lists crash and project-loading fixes but no security or bitmap-parser item",
+     "x": "The thread, opened 26 December, does not mention the security flaw and does not say whether 2026.2.1 contains the 2026.2 fix; this is a build-number sequence point only. [13]",
+     "s": [
+      13
      ]
     }
    ],
@@ -46382,6 +46390,16 @@
       "Severity Medium: code execution is serious, but it needs a user to open a file in a specialist application and exploitation is unconfirmed. Confidence: high on versions and fix; low on exploitation. Status Developing.",
       "Outlook for 7 to 30 days: watch for a CVE, technical analysis and any sign of weaponised projects on sharing sites."
      ]
+    },
+    {
+     "h": "Update 26 December: what the advisory and the 2026.2.1 thread add",
+     "p": [
+      "Re-reading the Image-Line advisory on 26 December, it still names FL Studio 2.7 through 2026.1 as affected, 2026.2 and later as fixed, BeepMap and Harmor plus unnamed plugins as users of the shared bitmap parser, and .flp or .zip project files as the delivery route. [5]",
+      "The advisory page still gives no CVE, no list of affected operating systems, no statement on exploitation in the wild and no publication date. [5]",
+      "The 2026.2.1 release thread (8 December) lists crash fixes and project-loading fixes, such as mixer-track slot counts in old projects, but carries no security or bitmap-parser line, and it does not mention 2026.2 at all. [13]",
+      "Argos's reading, single-source: because the thread is silent on the flaw, defenders should treat 2026.2 as the first fixed build and verify the installed build number on each workstation instead of assuming any later bugfix build is equivalent. [5][13]",
+      "Argos's assessment is unchanged: the advisory and BleepingComputer's report of the vendor's own wording that it had not seen a malicious third-party project file until late 2026 are still the only evidence of in-the-wild abuse, and neither says whether this flaw was involved. [1][5]"
+     ]
     }
    ],
    "actions": [
@@ -46430,8 +46448,8 @@
     "Checked 15 Dec, still not public: a CVE identifier, or confirmation that this flaw has been exploited. [9][2]",
     "Checked 15 Dec, still not public: whether standalone plugins such as Harmor outside FL Studio are affected, or which operating systems are. [2]",
     "The vendor forum post was not opened; its wording is compared through SQ Magazine. [2]",
-    "Updated 21 Dec: the 2026.2.1 release thread (8 December) appeared in search results but was not opened. ",
-    "Updated 21 Dec: the Image-Line advisory page carries no publication date, so its 'Dec 2026' date in the source list rests on press reports. [5]"
+    "Updated 21 Dec: the Image-Line advisory page carries no publication date, so its 'Dec 2026' date in the source list rests on press reports. [5]",
+    "Updated 26 Dec: the 2026.2.1 release thread was opened; it has no security content and does not say whether it includes the 2026.2 fix. [13]"
    ],
    "sources": [
     {
@@ -46529,6 +46547,14 @@
      "date": "3 Dec 2026",
      "url": "https://sonicstate.com/news/2026/12/03/whats-new-in-fl-studio-262/",
      "type": "Trade press"
+    },
+    {
+     "n": 13,
+     "title": "FL Studio 26.2.1 LATEST RELEASE [8/Dec/2026]",
+     "pub": "Image-Line (vendor forum, release thread)",
+     "date": "8 Dec 2026",
+     "url": "https://forum.image-line.com/viewtopic.php?p=2086893",
+     "type": "Vendor"
     }
    ],
    "related": {
