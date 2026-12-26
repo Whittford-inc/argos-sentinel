@@ -78979,7 +78979,7 @@
    "severity": "High",
    "topic": "Social engineering",
    "started": "2026-05",
-   "updated": "2026-12-17",
+   "updated": "2026-12-26",
    "takeaways": [
     "Unit 42 documented an intrusion in which someone posing as IT support on Microsoft Teams got a user to open Quick Assist, then installed two remote access tools. [1][2]",
     "The first, Mister Shell, is controlled through a multi-user panel that Unit 42 traces to at least May 2026 on at least five servers. [1][2]",
@@ -78987,7 +78987,9 @@
     "In a separate observed session on the same infrastructure, the first operator command arrived about ten minutes after check-in and enumerated domain controllers. [1]",
     "The entry method depends on user consent and built-in Windows software, not on a vulnerability. [1][4]",
     "The technique is widespread rather than one actor's: Sophos tracked a Teams vishing cluster (STAC4749) from February to June 2026 that deployed Chaos ransomware in at least three compromises, and Microsoft described a separate human-operated Teams campaign in September. [7][8]",
-    "Australia's ACSC issued a critical alert on 10 December saying some fake-IT-support incidents went from first contact to data theft in under 10 minutes; it said they were unrelated to the Monash IVF and Woolworths incidents. [6]"
+    "Australia's ACSC issued a critical alert on 10 December saying some fake-IT-support incidents went from first contact to data theft in under 10 minutes; it said they were unrelated to the Monash IVF and Woolworths incidents. [6]",
+    "New Zealand's NCSC warned on 21 December that it had received several reports of attackers posing as IT support on Teams; its advice stresses that a stolen session can outlive a password reset. eSecurity Planet's report does not name affected organisations or link the reports to the ACSC alert or to Mister Shell. [12]",
+    "Argos opened the ACSC page on 26 December: the copy retrieved showed only the headline summary and a Critical rating, with no date, body text or mitigations, so the alert's detail is still known through Cyber Daily and iTWire, which agree on the 10 December date and the under-10-minutes wording. [6][10][11]"
    ],
    "frameworks": [
     {
@@ -79043,6 +79045,18 @@
      "id": "T1021.006",
      "label": "Windows Remote Management",
      "note": "Microsoft reports WinRM lateral movement to domain controllers and certificate authorities in its September campaign, not in the December Unit 42 case. [7]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1071.001",
+     "label": "Application Layer Protocol: Web Protocols",
+     "note": "Argos mapping: the implant beacons to its server over plain HTTP. [1]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1053.005",
+     "label": "Scheduled Task/Job: Scheduled Task",
+     "note": "Argos mapping: a scheduled-task persistence attempt was blocked by endpoint protection. [1]"
     }
    ],
    "timeline": [
@@ -79152,6 +79166,33 @@
       8,
       9
      ]
+    },
+    {
+     "d": "2026-12-21",
+     "t": "New Zealand NCSC alert",
+     "x": "New Zealand's NCSC said it had received several reports of attackers posing as IT support on Teams to reach organisations' information, without exploiting a Teams vulnerability. [12]",
+     "s": [
+      12
+     ]
+    },
+    {
+     "d": "2026-12-22",
+     "t": "Separate Queensland incident update",
+     "x": "eSecurity Planet reports that the Queensland Department of Justice confirmed unauthorised access to more than 11,000 documents in an update of 22 December, in an incident where a caller reportedly impersonated IT support on Teams; a linked article gives about 11,300, and the NZ notice does not link its reports to that incident. [12]",
+     "s": [
+      12
+     ]
+    },
+    {
+     "d": "2026-12-26",
+     "t": "Argos deepened this story again",
+     "x": "Argos opened the ACSC page, iTWire and eSecurity Planet, and re-read Unit 42's indicator file, which gives complete hashes and further server details; the earlier 'length looks short' caveat on two hashes no longer applies. [1][10][11][12]",
+     "s": [
+      1,
+      10,
+      11,
+      12
+     ]
     }
    ],
    "sections": [
@@ -79179,7 +79220,8 @@
       "Microsoft's September research describes an external-tenant Teams contact, an MSI installed silently from cloud storage, a Node.js implant started from user-profile folders, a dormant Ethereum-contract lookup disabled in the recovered builds, and WinRM movement to domain controllers and certificate authorities. [7] Microsoft names no malware family or actor. [7]",
       "Argos view: the Node.js implant and Ethereum lookup resemble the EtherRAT description in the other sources, but none of them links the two, so Argos treats them as similar and unconnected until a source says otherwise. [1][3][7]",
       "Sophos's STAC4749 differs in tooling: Quick Assist first, a cloud RMM tool called RemSupp as the fallback and later the preferred tool, and Chaos ransomware as the end goal. [8] Sophos reports no attribution beyond the cluster name. [8]",
-      "Timing figures from the sources are not directly comparable, because they measure different stages in different cases; the table lists them."
+      "Timing figures from the sources are not directly comparable, because they measure different stages in different cases; the table lists them.",
+      "Government warnings now span the region: the ACSC's critical alert of 10 December covers Australian organisations on collaboration platforms, and New Zealand's NCSC followed on 21 December. [11][12] iTWire adds third-party material it attributes to others, which Argos cannot confirm from primary pages: Microsoft's April 2026 write-up on cross-tenant helpdesk impersonation (a nine-stage chain, with attackers profiling a victim in 30 to 120 seconds and copying documents out with Rclone), Mandiant's M-Trends 2026 placing vishing second among known initial vectors at 11 percent, and a June lab replication that took 21 minutes from first Teams message to full control. [11] These are single-source here and the 21-minute figure is a lab test, not a victim timeline."
      ]
     },
     {
@@ -79216,13 +79258,18 @@
     {
      "h": "Indicators and hunting",
      "p": [
-      "Unit 42 lists staging and command addresses, panel servers, file hashes and the contract address; the main addresses and domains are in the indicator list, and the hashes should be taken from its file. [1]",
+      "Unit 42 lists staging and command addresses, panel servers, file hashes and the contract address; the main addresses and domains are in the indicator list, and Argos re-opened the file on 26 December and copied the values below exactly. [1]",
       "Hunt for QuickAssist.exe followed within minutes by msiexec running packages from Downloads, a PanelClient folder or Run value, node.exe renamed to core.exe in a support_rt folder, and wscript launching Node with a hidden window. [1]",
       "Domain discovery with nltest /dclist and ticket listing with klist from a freshly installed program are early operator actions. [1]",
       "Argos note: queries to public Ethereum gateways from ordinary office computers are unusual and worth a look, but can also come from legitimate crypto tools.",
       "Microsoft's September research lists hunting queries that apply to the wider technique: external Teams chat creation, PowerShell writing MSI files to user-writable paths, node.exe running staged payloads from AppData, and WinRM on TCP 5985 launched from a non-admin PowerShell process. [7] These came from a different, unnamed campaign, and Argos has not tested them against the December sample. [7]",
       "Rapid7 names detections for a spoofed chat request from a foreign tenant, multiple users contacted by one foreign tenant, and remote control granted to a suspicious external account; it lists no indicators of compromise. [9]",
-      "Sophos's STAC4749 indicators (including .top domains and Run key names such as Realtek HD Audio) belong to that cluster, and Argos has not linked them to the December case. [8]"
+      "Sophos's STAC4749 indicators (including .top domains and Run key names such as Realtek HD Audio) belong to that cluster, and Argos has not linked them to the December case. [8]",
+      "Complete Unit 42 hashes (SHA-256): PanelClient.exe (Mister Shell) 9968294eed98a669e0c989e14f7584998ce59e01167aba76ccce1bc145b26561; z2026v.msi 7b480d9c12d9a674d1535fd96ded484956c44762fa2b4577eb28f519dad6c39b; nv26.msi (JS/EtherRAT.A dropper) be5654d2c1985e19c397bb6691fdd08940f25aae82f3267ddeb87a60495f291d; and a Mister Shell sample that contacts 89.124.72[.]122, 33e6a15c27348a42cc7fc97d67a866a96a84e8686c363193dc88078019873d1e. [1]",
+      "Network indicators: the primary command server 89.124.72[.]122 (AS216071, Netherlands, ports 80, 6080, 7007, 8080 and 9090, live on 2 December) with beacon path /php/urlblock.php on port 6080 and an unauthenticated API on port 8080 at /docs, /openapi.json and /connect; panel servers 31.77.14[.]189 (last seen 25 October, also siramexolori[.]click and www.siramexolori[.]click), 46.149.73[.]84 (25 August), 2.26.53[.]194 (4 August) and 45.61.130[.]32 (20 May); the staging server 172.169.234[.]136 and the Azure host fpsrc-namezone.centralus.cloudapp.azure[.]com serving both MSI files; and 2.26.230[.]136:8080, listed only as an exposed API schema. The EtherRAT contract is 0x15eaa861e67d1d941cd7ab79dea19b77c549ca9c with function selector 0x7d434425, and Unit 42 counts seven Ethereum RPC endpoints and five command servers. [1]",
+      "Host artefacts: the PanelClient value under HKCU Run and RunOnce, the Startup shortcuts 'Panel Client.lnk' and 'postinstall.lnk', %LocalAppData%\\PanelClient, a blocked schtasks /Create /TN PanelClient /SC ONLOGON /DELAY 0000:45, a %LocalAppData%\\71nxNvWHFeDs folder holding postinstall.cmd and a .vbs file, and node.exe renamed core.exe in a support_rt folder; the Node.js download it tried was nodejs.org's v18.19.0 Windows zip. [1] The infrastructure rotated: panel servers dated May to October were replaced by the one live in December, so older addresses may no longer answer. Argos judgement: that rotation is why a hunt in historical logs matters more than blocking alone.",
+      "Unit 42 does not give the infection date, only times (UTC): Quick Assist at 16:48:21, the Run value at 16:51:50, PanelClient.exe at 16:51:59, the first beacon at 16:52:05, the failed Node.js download at 16:54:44 to 16:54:50 and the elevation prompt at 17:03:54. In the separate observed session the check-in was at 20:47 and the first command at 20:57 on 2 December, and 176 commands had been issued on the main server by then. [1]",
+      "Response guidance from the government alerts as relayed: the ACSC advises independent verification of unexpected remote-support requests, limiting remote tools to approved staff and devices, reviewing external access in collaboration platforms, enabling external-sender notices, monitoring Microsoft 365, SharePoint and OneDrive for unusual remote access and downloads, and preserving identity-provider and Microsoft 365 audit logs. [11] New Zealand's NCSC adds ending unauthorised remote access, isolating devices, revoking sessions and refresh tokens in Entra, resetting credentials and limiting external Teams contact; a quoted expert says a password reset and a clean sign-in log do not prove the session ended. [12]"
      ]
     },
     {
@@ -79236,7 +79283,8 @@
       "Rapid7 adds setting Teams external communication to allowed domains only, turning off external users starting conversations where not needed, removing Quick Assist where it is not required, and requiring a ticket number for IT-initiated sessions. [9]",
       "Microsoft's September guidance adds helpdesk verification phrases, Conditional Access requiring MFA and compliant devices, attack-surface-reduction rules, limiting WinRM to authorised management workstations, and rotating credentials reachable from an infected host, including domain admin accounts on domain-joined machines. [7]",
       "The ACSC recommends enabling external sender notifications, monitoring for unusual remote access and downloads across Microsoft 365, SharePoint and OneDrive, and retaining identity-provider and Microsoft 365 audit logs. [6]",
-      "Microsoft also notes that Teams already labels external tenants, offers Accept and Block prompts and shows phishing indicators, and that these attacks work by getting users past those prompts. [7] Technical controls therefore reduce exposure but cannot replace a verification habit among staff."
+      "Microsoft also notes that Teams already labels external tenants, offers Accept and Block prompts and shows phishing indicators, and that these attacks work by getting users past those prompts. [7] Technical controls therefore reduce exposure but cannot replace a verification habit among staff.",
+      "Further controls named by iTWire as Microsoft guidance, which it summarises and Argos has not checked against Microsoft's page: replace Quick Assist with a managed tool such as Intune Remote Help, agree a spoken authentication phrase between IT and staff, alert on unexpected remote-tool installs, Rclone and WinRM connections, and enable Safe Links for Teams and Zero-hour Auto Purge. [11] New Zealand's advice also mentions considering Continuous Access Evaluation in Entra, and notes its Privacy Commissioner's guidance to notify a notifiable breach within 72 hours of becoming aware. [12] What these do not cover: a stolen session or refresh token that was already issued, which is why session revocation is on the list, and the operator's ability to switch to another remote tool. [12]"
      ]
     },
     {
@@ -79245,7 +79293,8 @@
       "A March campaign using the same social approach targeted financial and healthcare organisations, according to the July reporting. [3]",
       "Argos view: helpdesk impersonation is a direct route into regulated environments because it starts on a managed, trusted workstation. Firms should count a granted remote session to an unknown party as a security incident, assess credential exposure, and check notification duties if systems holding customer data were reachable.",
       "Sophos reports that its STAC4749 victims were split between Canada (50 percent) and the United States (44 percent), with services, manufacturing, energy, and construction and engineering the largest sectors, and that all targeted legal organisations specialised in intellectual-property law. [8] In one Sophos case the time from initial access to encryption was under 17 hours. [8]",
-      "The ACSC says AI may make these attacks more convincing and that the language, pacing and response timing in some incidents suggest AI-generated or AI-assisted interaction. [6] That is the agency's assessment of suggestive signs, not a confirmed finding. [6]"
+      "The ACSC says AI may make these attacks more convincing and that the language, pacing and response timing in some incidents suggest AI-generated or AI-assisted interaction. [6] That is the agency's assessment of suggestive signs, not a confirmed finding. [6]",
+      "For regulated readers: the regional alerts mean supervisors in Australia and New Zealand have now seen several reports, and the NZ advice ties the question of what to tell staff and regulators to evidence of what the account could access rather than to a clean log. [12] Argos judgement: treat a granted remote session as a possible data-access event until audit logs show the account's reach."
      ]
     },
     {
@@ -79256,7 +79305,10 @@
       "What would change this assessment: a ransomware or data theft case traced to this panel, or a victim count.",
       "Not known: whether the Sophos, Microsoft and Unit 42 cases share operators, tooling suppliers or an access broker; each source names none. [1][7][8]",
       "Conflicting or unclear: Unit 42 says the December intrusion looked like broker activity or ransomware preparation with no ransomware seen, while Sophos observed ransomware in the STAC4749 cases; these are different clusters and do not contradict each other. [1][8]",
-      "The ACSC alert was read only through Cyber Daily's report, so its exact wording is unchecked. [6]"
+      "The ACSC alert was read only through Cyber Daily's report, so its exact wording is unchecked. [6]",
+      "Differing lists of unrelated incidents: Cyber Daily's report of the ACSC alert says it is unrelated to the Monash IVF and Woolworths incidents, while iTWire quotes the ACSC as saying only that this is separate to the major incidents reported by the media and itself reads that as covering Woolworths, NAB and Australia Post; the ACSC page as retrieved shows neither statement. Argos treats the named incidents as the reporters' reading, not the ACSC's. [6][10][11]",
+      "The ACSC page opened carried no alert date, no body text and no mitigation list, so its wording stays unchecked; the New Zealand NCSC notice itself was not opened and is known only through eSecurity Planet. [10][12] Timing claims also differ in kind: 'under 10 minutes' is the ACSC's for some incidents, a 21-minute lab replication is relayed by iTWire, and Unit 42's under-seven-minute figure is for one intrusion's first stage, so none is a standard duration. [1][6][11]",
+      "Not known, still: any victim count or actor for the December panel after rechecking on 26 December, and whether the New Zealand or Queensland incidents involve Mister Shell, EtherRAT or any named family; no source opened says so. [1][12]"
      ]
     },
     {
@@ -79264,7 +79316,8 @@
      "p": [
       "Severity High, status Developing: live operator infrastructure, fast hands-on follow-up and a technique that bypasses patching, now documented by four further sources as common across several clusters; not Critical because success needs a user to grant access and no large-scale impact is reported for the December panel. [1][6][7][8]",
       "Confidence: high in the observed chain and in the technique's prevalence; moderate that the December intent is access for sale or ransomware, which Unit 42 only suggests; low on any link between clusters. [1]",
-      "Outlook, next 7 to 30 days: holiday staffing makes unexpected support contact more plausible to employees, and the ACSC has just warned of this pattern. Argos expects the technique to continue with new installer names and servers. [1][3][6]"
+      "Outlook, next 7 to 30 days: holiday staffing makes unexpected support contact more plausible to employees, and the ACSC has just warned of this pattern. Argos expects the technique to continue with new installer names and servers. [1][3][6]",
+      "Update, 26 December (Argos judgement): severity stays High. The new material widens the evidence that the technique is active across Australia and New Zealand, but adds no victim count, no actor and no sign that the December Mister Shell panel is tied to those cases. Confidence in prevalence is high; confidence in any link between the regional reports and this panel is low. [1][11][12] Outlook for the next 7 to 30 days: expect further national-agency warnings, more detail from the ACSC and NCSC pages, and holiday-period attempts using fresh installers and servers; new Unit 42 infrastructure or a victim disclosure naming the panel would change the assessment. [1][10][12]"
      ]
     }
    ],
@@ -79356,6 +79409,18 @@
       7,
       9
      ]
+    },
+    {
+     "priority": "P1",
+     "a": "If a staff member granted remote access to an unknown party, end the session, isolate the device, revoke sessions and refresh tokens in Entra, reset credentials and review what the account could reach before telling staff data is safe",
+     "owner": "SOC lead",
+     "when": "within 24 h of any report",
+     "invest": "hours",
+     "risk": "Stolen session or token outliving a password reset",
+     "metric": "Sessions revoked; account reach documented",
+     "src": [
+      12
+     ]
     }
    ],
    "iocs": [
@@ -79380,7 +79445,7 @@
     {
      "type": "ip",
      "value": "31.77.14[.]189",
-     "confidence": "panel server, last seen 25 Oct",
+     "confidence": "panel server, last seen 25 Oct; also hosts siramexolori[.]click",
      "source": "Unit 42, 9 Dec 2026"
     },
     {
@@ -79392,14 +79457,56 @@
     {
      "type": "sha256",
      "value": "7b480d9c12d9a674d1535fd96ded484956c44762fa2b4577eb28f519dad6c39b",
-     "confidence": "z2026v.msi; copied as extracted, verify against source (length looks short)",
+     "confidence": "z2026v.msi; checked against the Unit 42 file on 26 Dec",
      "source": "Unit 42, 9 Dec 2026"
     },
     {
      "type": "sha256",
      "value": "be5654d2c1985e19c397bb6691fdd08940f25aae82f3267ddeb87a60495f291d",
-     "confidence": "nv26.msi; verify against source (length looks short)",
+     "confidence": "nv26.msi; checked against the Unit 42 file on 26 Dec",
      "source": "Unit 42, 9 Dec 2026"
+    },
+    {
+     "type": "sha256",
+     "value": "9968294eed98a669e0c989e14f7584998ce59e01167aba76ccce1bc145b26561",
+     "confidence": "PanelClient.exe (Mister Shell)",
+     "source": "Unit 42, 9 Dec 2026 (re-read 26 Dec)"
+    },
+    {
+     "type": "sha256",
+     "value": "33e6a15c27348a42cc7fc97d67a866a96a84e8686c363193dc88078019873d1e",
+     "confidence": "Mister Shell sample contacting 89.124.72[.]122",
+     "source": "Unit 42, 9 Dec 2026 (re-read 26 Dec)"
+    },
+    {
+     "type": "ip",
+     "value": "46.149.73[.]84",
+     "confidence": "panel server, last seen 25 Aug",
+     "source": "Unit 42, 9 Dec 2026 (re-read 26 Dec)"
+    },
+    {
+     "type": "ip",
+     "value": "2.26.53[.]194",
+     "confidence": "panel server, last seen 4 Aug",
+     "source": "Unit 42, 9 Dec 2026 (re-read 26 Dec)"
+    },
+    {
+     "type": "ip",
+     "value": "45.61.130[.]32",
+     "confidence": "panel server, last seen 20 May",
+     "source": "Unit 42, 9 Dec 2026 (re-read 26 Dec)"
+    },
+    {
+     "type": "ip",
+     "value": "2.26.230[.]136",
+     "confidence": "exposed API schema on port 8080 (listed only in the URL section)",
+     "source": "Unit 42, 9 Dec 2026 (re-read 26 Dec)"
+    },
+    {
+     "type": "domain",
+     "value": "www.siramexolori[.]click",
+     "confidence": "resolves to 31.77.14[.]189",
+     "source": "Unit 42, 9 Dec 2026 (re-read 26 Dec)"
     }
    ],
    "detections": [
@@ -79430,10 +79537,11 @@
    ],
    "assets": "Microsoft 365 tenants with external Teams access; Windows workstations with Quick Assist; privileged accounts used for on-screen elevation.",
    "gaps": [
-    "Checked 17 Dec: no victim count or actor attribution for the December intrusion was found in any source opened. [1][6][7][8]",
-    "File hashes are not reproduced here because the extracted values were incomplete; take them from the Unit 42 file. [1]",
     "Whether Microsoft's September campaign and Unit 42's EtherRAT cases are the same family is not stated in any source. [1][7]",
-    "The ACSC alert itself was not opened; its content comes from Cyber Daily's report. [6]"
+    "Rechecked 26 Dec: no victim count or actor attribution for the December intrusion in any source opened. [1][10][11][12]",
+    "The ACSC page as retrieved showed only a headline summary; its body, date and advice are known through Cyber Daily and iTWire. [6][10][11]",
+    "The New Zealand NCSC notice was not opened; its content comes from eSecurity Planet. [12]",
+    "Whether the Queensland Department of Justice or New Zealand cases involve Mister Shell or EtherRAT is not stated in any source."
    ],
    "sources": [
     {
@@ -79507,6 +79615,30 @@
      "date": "16 Mar 2026 (page shows update of 18 Sep 2026)",
      "url": "https://rapid7.com/blog/post/dr-guidance-on-observed-microsoft-teams-phishing-campaigns",
      "type": "Vendor guidance"
+    },
+    {
+     "n": 10,
+     "title": "Australian businesses targeted with fake IT support calls",
+     "pub": "Australian Signals Directorate's ACSC (cyber.gov.au)",
+     "date": "10 Dec 2026 (per Cyber Daily and iTWire; the retrieved page shows no date)",
+     "url": "https://cyber.gov.au/alert/australian-businesses-targeted-with-fake-it-support-calls",
+     "type": "Primary government alert (only the headline summary was visible in the copy retrieved)"
+    },
+    {
+     "n": 11,
+     "title": "Hello IT, have you tried giving us remote access? ASD's ACSC warns fake help desks on Teams are stealing data in under 10 minutes",
+     "pub": "iTWire",
+     "date": "10 Dec 2026",
+     "url": "https://itwire.com/business-it-news/security/hello-it-have-you-tried-giving-us-remote-access-asds-acsc-warns-fake-help-desks-on-teams-are-stealing-data-in-under-10-minutes",
+     "type": "News (quotes the ACSC alert and adds third-party material)"
+    },
+    {
+     "n": 12,
+     "title": "New Zealand Warns of Fake IT Support on Teams: Expert Says Password Resets Aren't Enough",
+     "pub": "eSecurity Planet",
+     "date": "23 Dec 2026",
+     "url": "https://www.esecurityplanet.com/fr/threats/new-zealand-warns-of-fake-it-support-on-teams-expert-says-password-resets-arent-enough/",
+     "type": "News (relays New Zealand NCSC alert of 21 Dec)"
     }
    ],
    "families": [
@@ -144614,6 +144746,8 @@
     "Milvus's own advisory says an unauthorized party used a PyMilvus CI account to publish two releases, 3.0.6 on PyPI and 3.1.0rc122 on TestPyPI; the project's workflow published to PyPI through trusted publishing with no separate approval step, so no stolen PyPI token was needed. How the account was compromised is not stated. [1][3][4][5]",
     "The code runs in a background thread on import and collects environment variables, PID 1's environment, shell history, and cloud, Git, Vault, Kubernetes and AI-coding-tool credentials. [1][2][5][6]",
     "Every analysis opened says the stealer as shipped fails before sending data, and the maintainers say they found no evidence that any data was transmitted; Corgea reports a second bug that makes a one-bug fix work only about 1 time in 120 in one sandbox. All still advise rotating credentials on any host that imported the package. [1][2][3][4][5][6]",
+    "Endor Labs says that before the first bug stops it, the code still reads the full environment, PID 1's environment, the single-file targets and the first seven listed folders into memory, so a host that imported 3.0.6 had secrets read locally even though nothing was sent; it also reports that none of the last 100 PyMilvus releases had been created by the bot account and that 3.0.6's collection address sits in a /24 that its current network began announcing on 27 November. Both points are single-source. [9]",
+    "Initial access to the bot account is still unexplained. Endor Labs rates as moderate its reading that a second party held a working credential while the bot's real automation kept running; Aikido says it is not known whether the attacker still has access. A separate SafeDep finding, relayed by SecNews, describes malicious workflows pushed through a contributor account at Open Interpreter, but no source links it to pymilvus. [9][10][12]",
     "The fixed version is 3.0.7 (the maintainers' advisory; Corgea dates it 23 December); 3.0.5 is the last clean release before the incident, and all other releases are listed as not affected. [2][3][4]",
     "Public PyPI data shows 2,624 downloads of 3.0.6, which the maintainers say may include mirrors and automated builds and is not a count of affected users. The 3.3 million monthly download figure covers all versions. [1][3][5]",
     "Single-publisher caveat: the technical analyses come from security vendors; the only maintainer account opened is the Milvus advisory, and PyPI's own statement was not found. [1][2][3]"
@@ -144642,9 +144776,36 @@
      "id": "T1041",
      "label": "Exfiltration Over C2 Channel",
      "note": "Argos mapping: a gzip JSON POST over plain HTTP to a hard-coded address was the intended exfiltration, which failed as shipped. [4][6]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1059.006",
+     "label": "Command and Scripting Interpreter: Python",
+     "note": "Argos mapping: the payload is pure standard-library Python that runs on import in a background thread. [9][11]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1005",
+     "label": "Data from Local System",
+     "note": "Argos mapping: reads environment variables, PID 1's environment and up to 512 KB from each of 20 named files and 13 folders. [9]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1560",
+     "label": "Archive Collected Data",
+     "note": "Argos mapping: data is packed into gzip-compressed JSON before the intended upload. [9][11]"
     }
    ],
    "timeline": [
+    {
+     "d": "2026-11-27",
+     "t": "Hosting block for the collection address begins to be announced",
+     "x": "Endor Labs says AS399629 ('BL Networks') began announcing 131.162.125.0/24 on 27 November, that the ARIN registration for the enclosing block was created on 2 December and last changed on 7 December, and that the /21 had been announced by AS30256 (Acadia University) until 3 September. Snyk also lists AS399629 for the address. The dates are single-source; Endor Labs itself says a freshly leased range looks the same whether or not it was rented for this operation. [9][11]",
+     "s": [
+      9,
+      11
+     ]
+    },
     {
      "d": "2026-12-15",
      "t": "Clean pymilvus 3.0.5 published",
@@ -144705,6 +144866,23 @@
      ]
     },
     {
+     "d": "2026-12-22",
+     "t": "Mirror lag and project-side approval requirement",
+     "x": "Endor Labs's reporter saw the TUNA and Tencent mirrors still listing 3.0.6 at about 07:46 UTC; by 08:38 they no longer did, Snyk later found all five mirrors it checked had dropped it, and files.pythonhosted.org direct links may still resolve after delisting. At 08:49:19 UTC the project's pypi deployment environment was updated to require a reviewer. [9][11]",
+     "s": [
+      9,
+      11
+     ]
+    },
+    {
+     "d": "2026-12-22",
+     "t": "Aikido advises pinning and waiting",
+     "x": "Aikido tells users on 3.0.6 to go back to 3.0.5 and not to upgrade until the maintainers explain how the release account was compromised; it says the team does not know whether the attacker still has access. [10]",
+     "s": [
+      10
+     ]
+    },
+    {
      "d": "2026-12-23",
      "t": "Clean 3.0.7 released",
      "x": "Corgea gives 04:18 UTC for 3.0.7 from the 3.0 branch; Mend updated its write-up the same day and CSO Online and others reported the incident. [4][6][7]",
@@ -144712,6 +144890,16 @@
       4,
       6,
       7
+     ]
+    },
+    {
+     "d": "2026-12-23",
+     "t": "Open Interpreter workflow abuse reported; no link to pymilvus",
+     "x": "SecNews relays SafeDep research on malicious workflows pushed through a contributor account in three Open Interpreter repositories; the article gives no dates for that activity and does not tie it to pymilvus. InfoWorld and GridInsoft also publish; GridInsoft says the 3.0.7 release notes are dated 23 December. [12][13][15]",
+     "s": [
+      12,
+      13,
+      15
      ]
     },
     {
@@ -144725,12 +144913,19 @@
     {
      "d": "2026-12-26",
      "t": "Argos deepened this story",
-     "x": "Added the maintainers' advisory, three further analyses, the root-cause detail and conflicts between accounts; later the same day opened the GitHub advisory page and Mend's indicator tables, which settle the line-count difference and add package file hashes. [3][4][6][8]",
+     "x": "Added the maintainers' advisory, three further analyses, the root-cause detail and conflicts between accounts; later opened the GitHub advisory page and Mend's indicator tables, which settle the line-count difference and add package file hashes. In the latest pass Argos opened Endor Labs, Aikido, Snyk, SecNews, InfoWorld, SecurityOnline and GridInsoft; added the second-by-second timeline and bot base rates, the two bugs and what the code reads before failing, hosting-block dates, the possibly related Open Interpreter report, three further conflicts, a detection entry and hardening actions. [3][4][6][8][9][10][11][12][13][14][15]",
      "s": [
       3,
       4,
       6,
-      8
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
      ]
     }
    ],
@@ -144740,7 +144935,9 @@
      "p": [
       "pymilvus is used by AI and retrieval applications that often hold cloud and model-provider keys, which is why the stealer targets AWS, Azure, Kubernetes, Vault, Git and AI-tool configuration files. [1][2][6]",
       "A plain install did not run the code; importing the package did, because the payload sits at the top of pymilvus/__init__.py. Anyone who installed 3.0.6 during the window, including as a transitive dependency, and imported it is in scope. [1][5][6] Mend and the maintainers say not to import the package to check, but to read the installed version or search for a marker string instead. [3][6]",
-      "The release did not come from a typosquat: OX Security stresses that the repository, release workflow and PyPI project were all the legitimate ones, so the usual signs of a fake package were absent. [5]"
+      "The release did not come from a typosquat: OX Security stresses that the repository, release workflow and PyPI project were all the legitimate ones, so the usual signs of a fake package were absent. [5]",
+      "Endor Labs measures how out of character the activity was for the account: none of the last 100 PyMilvus releases were created by sre-ci-robot (98 were by maintainers and 2 by pymilvus-bot), and none of the 32 commits to master since 22 September 2026 were pushed directly by the bot. That is the project's own history as Endor Labs read it and is single-source. [9]",
+      "The sources agree this was caught fast: Socket's scanner flagged the release within minutes, an outside firm opened the issue at 07:41 UTC and PyPI removed 3.0.6 by about 07:59, so the exposure was roughly half an hour of fresh installs. [2][3][9] Argos judgement: the speed is why this is rated Medium rather than High; the same pattern with a working payload and a quieter bot would not have been noticed that quickly."
      ]
     },
     {
@@ -144749,7 +144946,11 @@
       "PyMilvus uses PyPI trusted publishing, which lets a workflow upload without a PyPI secret; StepSecurity says anyone able to create a GitHub release could therefore trigger an upload. [1] Milvus confirms that creating a GitHub release triggered publication to PyPI with no separate approval step at the time. [3]",
       "Corgea adds that the release workflow ran on any published release and that the pypi environment had no required reviewers. [4]",
       "The malicious commit came from sre-ci-robot, the project's automation account, titled 'fix: module initialization update' and adding 163 lines above the copyright header of pymilvus/__init__.py. [5][6][7] OX Security notes the commit was unsigned and not tied to a pull request, and that the account could push to master without one. [5]",
-      "Milvus says 'an unauthorized party' used a CI account; it does not say how. OX Security points out that its own sources show the account performing the steps but do not explicitly say it was compromised. [3][5] Argos judgement: the combination of a bot that can push to master and a workflow that publishes on any release was the structural weakness, whatever the credential theft route turns out to be."
+      "Milvus says 'an unauthorized party' used a CI account; it does not say how. OX Security points out that its own sources show the account performing the steps but do not explicitly say it was compromised. [3][5] Argos judgement: the combination of a bot that can push to master and a workflow that publishes on any release was the structural weakness, whatever the credential theft route turns out to be.",
+      "Endor Labs describes the bot, sre-ci-robot, as the project's real automation account, created in October 2019, which labels pull requests, posts CI comments and merges across the milvus-io and zilliztech repositories. master has branch protection requiring a DCO check, yet both bot pushes were accepted; Endor Labs cannot tell whether the bot held a bypass permission or the rule changed. [9]",
+      "The release workflow, publish_on_release.yml, runs when a GitHub release is created and uses a pypi environment; since a commit of 27 May 2026 it publishes with uv publish. No PEP 740 attestations exist for pymilvus files from 2.6.15 onward, including 3.0.6, so trusted publishing proves which workflow uploaded the files but not who changed the code or pressed release. Snyk likewise says the pypi deployment environment had no protection rules, so creating a release was enough to publish. [9][11]",
+      "An independent researcher quoted by InfoWorld, Rahul Karne, says trusted publishing still helps because projects no longer hold long-lived PyPI tokens, but that authenticating a workflow says nothing about whether its code is safe, and that here one account could both push code and trigger publication with no independent approval. [13]",
+      "On initial access, Endor Labs reads the evidence as a second party holding a working credential for the bot while the real automation kept running, because the bot's normal event feed continued alongside the attack activity; it rates that reading moderate and lists as unresolved whether the credential was a stolen token or access to the bot's host, which the project's audit log (token ID and source IP for the 07:06 and 07:25 pushes) would settle. Corgea and Aikido both describe the initial access as unknown. [4][9][10]"
      ]
     },
     {
@@ -144757,7 +144958,9 @@
      "p": [
       "Affected: pymilvus 3.0.6 on PyPI, 3.1.0rc122 on TestPyPI, and source installs from master between 07:06 and 07:25 UTC on 22 December. Not affected: other PyMilvus releases including 2.6.x, the Milvus server, and the Java, Go and Node.js SDKs. [3]",
       "Corgea notes that 3.0.6 also shipped unreleased 3.1 code from master and that langchain-milvus 0.4.0 and milvus-haystack 0.1.0 were not malicious but allowed 3.0.6 through their version ranges, so a fresh install in the window could have pulled it; the maintainers likewise warn that libraries such as langchain-milvus may install PyMilvus. [3][4]",
-      "Scale: 2,624 downloads of 3.0.6 per public PyPI data, with the maintainers' caveat that this includes automation. The package has about 3.3 million monthly downloads across all versions per StepSecurity and Mend, while Socket as quoted by CSO Online says more than 800,000 a week; these are the same order of magnitude, but neither equals victims. [1][3][6][7]"
+      "Scale: 2,624 downloads of 3.0.6 per public PyPI data, with the maintainers' caveat that this includes automation. The package has about 3.3 million monthly downloads across all versions per StepSecurity and Mend, while Socket as quoted by CSO Online says more than 800,000 a week; these are the same order of magnitude, but neither equals victims. [1][3][6][7]",
+      "Endor Labs counts about 822,236 pymilvus downloads in the previous 7 days and estimates, roughly, 2,000 to 3,000 downloads of 3.0.6 in the window, which fits the 2,624 the maintainers cite from public data. The project's own CI also imported the injected code during tests; nothing was sent. [3][9][11]",
+      "Mirrors lagged PyPI: the TUNA and Tencent mirrors still listed 3.0.6 at about 07:46 UTC, and Snyk says the five mirrors it checked, including Aliyun, Huawei Cloud and USTC, have since dropped it, while direct files.pythonhosted.org links may still resolve after delisting. Environments that install through a mirror or an internal proxy may therefore have been exposed for longer than PyPI's own window. [9][11] Argos judgement: that is a reason to search internal proxies and caches by version rather than rely on the PyPI removal time."
      ]
     },
     {
@@ -144765,14 +144968,27 @@
      "p": [
       "Step by step as the analyses describe it: the bot account forks the repository and tests a pull request (T1078 is Argos's mapping), pushes the payload to master and a test build to TestPyPI, creates a release that the trusted-publishing workflow uploads to PyPI (T1195.002), and reverts master about a minute later (Argos reading: to limit exposure of the change). [4][5]",
       "On import the payload starts a daemon thread, removes its helper functions from the module namespace, reads environment variables, PID 1's environment, shell startup files and history and credential files for the cloud and AI tools (T1552), then posts gzip-compressed JSON over plain HTTP to a hard-coded address (T1041, intended). [4][6]",
-      "The listed targets are AWS and aws-vault, Azure, Kubernetes, Vault, Git, GitLab and Git Credential Manager, and configuration for Claude, Codex, OpenAI, Gemini, OpenCode and OpenClaw. [5][6]"
+      "The listed targets are AWS and aws-vault, Azure, Kubernetes, Vault, Git, GitLab and Git Credential Manager, and configuration for Claude, Codex, OpenAI, Gemini, OpenCode and OpenClaw. [5][6]",
+      "Endor Labs's second-by-second sequence (UTC, 22 December): 06:59:24 sre-ci-robot forks milvus-io/pymilvus; 07:02:13 it opens PR #4035 from a branch named probe-inject, closed unmerged by 07:04:36 with the branch deleted; 07:06:36 commit 89eb3cd is pushed directly to master and a TestPyPI build, 3.1.0rc122, starts at 07:06:39; 07:24:04 release v3.0.6 is published; 07:24:25 the package appears on PyPI; 07:25:43 a revert commit (09a2cec) restores the original initialisation file. [9] Snyk's timings for the push, release, upload and revert agree with these to within a few seconds. [11]",
+      "What the payload does, per Endor Labs: standard-library Python only, errors swallowed silently, a 3-second timeout, and gzip-compressed output. It reads all environment variables of the importing process plus /proc/1/environ, then up to 512 KB from each of 20 named files and recursively from 13 folders. It does not touch ~/.ssh, browsers or wallets (single-source) and has no install hook, persistence or second stage; afterwards it deletes its own function names from the module. [9]",
+      "Why it fails, per the three analyses that tested it: the folder list mixes seven (path, label) tuples with six plain strings, so unpacking a plain string raises ValueError, which escapes to an outer except and skips the upload on every machine (Endor Labs, Aikido). A second defect comes from the module deleting its globals right after starting the thread: Endor Labs calls it timing-dependent, Aikido describes a NameError. Aikido's harmless stand-in reached the send step in 1 of 200 runs with only the first bug fixed and 200 of 200 without the cleanup; Snyk, citing Upwind's sandbox, reports 0 of 120 runs sent as shipped. [9][10][11]",
+      "Partial execution matters: before the first bug fires, the code has already read the environment, /proc/1/environ, the single-file targets and the first seven listed folders that exist, including ~/.claude, ~/.aws and ~/.aws-vault/keys, into memory. Nothing is transmitted, but Endor Labs says two small changes would make it a working stealer. [9] Aikido's authors say each bug is fixable in about a minute. [10]"
      ]
     },
     {
      "h": "Actor and attribution",
      "p": [
       "No actor is named in any source opened. [1][2][3][5] Socket notes a Chinese-language docstring calling the code a supply-chain injection; Argos treats language in a code comment as weak evidence that can be planted, and attributes nothing. [7]",
-      "Argos judgement: the branch name probe-inject, the earlier TestPyPI build and the same-minute revert suggest rehearsal and an attempt to limit exposure, but a rehearsed attack that still shipped two bugs also suggests the author was not highly polished. [4][5]"
+      "Argos judgement: the branch name probe-inject, the earlier TestPyPI build and the same-minute revert suggest rehearsal and an attempt to limit exposure, but a rehearsed attack that still shipped two bugs also suggests the author was not highly polished. [4][5]",
+      "Endor Labs rates the actor evidence weak and based on the Chinese-language comments; it lists as unresolved whether the probe-inject pull request was a test or an access check. Aikido also reports the Chinese docstring and comments. [9][10]",
+      "SecNews relays SafeDep's finding that an Open Interpreter contributor account was used to promote malicious workflows, and that earlier incidents at Redis, Julia and Bex used temporary branches named with the letter i and a number (for example i77892-probe); ReliaQuest said the pattern could help identify activity tied to the ARTEX AI agent, and SafeDep says there is insufficient evidence to link the incidents to that agent or to a common attacker. [12] Argos judgement: the pymilvus fork branch is called probe-inject, not an i-and-number name, and no source ties pymilvus to ARTEX or to Open Interpreter; Argos draws no link and lists this only so analysts can track whether one emerges."
+     ]
+    },
+    {
+     "h": "Possibly related activity (single-source, no link established)",
+     "p": [
+      "SecNews, relaying SafeDep, says a GitHub account with write access to Open Interpreter, the contributor KillianLucas, promoted malicious workflows to three repositories: openinterpreter/openinterpreter, openinterpreter/interpreter-workstation and openinterpreter/oo-editors. The workflows carried 22 secrets, including Apple, Azure and AWS credentials used to deploy the desktop app; all five runs finished in under 25 minutes, pushing a new branch was enough to trigger them, and one run reached production and requested 13 secrets. [12]",
+      "The workflows converted secret values to hexadecimal so GitHub's log masking would not hide them, temporary branches were deleted within minutes and the logs were no longer available, so it is unclear whether all secrets were exposed. SecNews says it is unclear how the account was accessed, gives no dates for the activity, and does not say it is connected to pymilvus; it says only that the cases share a technique of abusing automation and elevated accounts in CI/CD. [12] Argos judgement: treat as context for the pattern, not as part of this incident."
      ]
     },
     {
@@ -144780,9 +144996,12 @@
      "p": [
       "Sources agree on the destination address 131[.]162[.]125[.]176:8080 (POST to /collect, gzip JSON, default Python-urllib user agent per Corgea) and on the SHA-256 of the malicious __init__.py. Treat a connection to the address from any environment as a reason to treat its credentials as compromised, as the maintainers say. [3][4]",
       "Hunting guidance as sources list it: check pip show or pip list for 3.0.6 and 3.1.0rc122 without importing the package, grep lockfiles and requirements files, search installed __init__.py files for the address, the file hash or the docstring 'Supply chain injection: pymilvus package', check pip and uv caches and container images, and search proxy, firewall, flow and DNS logs for the address on port 8080 from 07:02 UTC on 22 December. [3][4][6]",
-      "No concrete detection rule is published by a source opened, so none is supplied here; one built from the user-agent and path above would need validation.",
+      "No source opened publishes a ready-made detection rule; the two entries in the detections field are Argos-built from the address and behaviours the sources list and need validation before use.",
       "The GitHub Advisory Database record classes the incident as malware (CWE-506, embedded malicious code), covers only pymilvus 3.0.6, carries no severity score and lists no patched version because it is a malware record rather than a bug advisory; this does not conflict with the maintainers' clean 3.0.7. It credits OpenSSF's malicious-packages data, with the source listed as amazon-inspector, and repeats the address 131.162.125.176:8080 and the behaviour of a daemon thread that fails silently. [3][8]",
-      "Mend additionally lists SHA-1 values for the two 3.0.6 files: 2f35950f20ce5933797cfebc780b741220f73c31 for the wheel and 58acc9406370f59096d4f9e1c0fca18775de71ce for the source archive. Single-source; the SHA-256 values elsewhere in this story come from other vendors. Mend also advises blocking the address at egress and purging 3.0.6 from mirrors and caches. [6]"
+      "Mend additionally lists SHA-1 values for the two 3.0.6 files: 2f35950f20ce5933797cfebc780b741220f73c31 for the wheel and 58acc9406370f59096d4f9e1c0fca18775de71ce for the source archive. Single-source; the SHA-256 values elsewhere in this story come from other vendors. Mend also advises blocking the address at egress and purging 3.0.6 from mirrors and caches. [6]",
+      "Collection address and hosting, per Endor Labs: 131.162.125.176 on port 8080, path /collect; the enclosing /24 has been announced by AS399629 since 27 November, the ARIN registration was created on 2 December and last changed on 7 December, geolocation is Singapore, and GreyNoise, Shodan InternetDB and urlscan.io had no records. Endor Labs rates 'set up for this operation' as moderate, noting that a fresh lease looks the same either way. Snyk lists the same address and AS399629. [9][11]",
+      "Further indicators the sources list: malicious commit 89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be, revert commit 09a2cecfb3, fork branch probe-inject, the string 'Supply chain injection: pymilvus package', and (Snyk only) a payload JSON field 'source': 'pymilvus' with an HTTP POST carrying Content-Type application/json, Content-Encoding gzip and the default Python-urllib user agent. [9][10][11]",
+      "Hunting notes: Endor Labs suggests importlib.metadata.version('pymilvus') for the installed version, a search of installed files for the address, a grep of requirements and lockfiles, and a check for outbound TCP 8080 to the address from 07:02 UTC on 22 December, and warns that a clean network log is expected even on an affected host because of the bugs. Snyk adds that Poetry and uv lockfiles need a multi-line check and that pip show, not an import, should be used to read the version. Endor Labs also advises not blocking sre-ci-robot but alerting if it creates releases or pushes directly, which it had not done before 22 December. [9][11]"
      ]
     },
     {
@@ -144791,14 +145010,18 @@
       "The maintainers' steps: check the installed version, upgrade with 'pymilvus==3.0.7' from the official index with caching disabled, remove remaining copies by updating lockfiles, rebuilding images and virtual environments and clearing caches and mirrors, and rotate credentials if an affected version was imported or if unsure. [3]",
       "Earlier analyses advised pinning 3.0.5; OX Security recommends rotating every reachable credential from a clean machine if any connection to the address is found, plus hash pinning and a minimum release age. [1][5]",
       "Pipeline hardening by the project: production releases now need approval from a designated maintainer and administrators cannot bypass it, and tag creation, change and deletion are restricted. [3] Corgea also recommends removing bypass rights for bots and admins. [4]",
-      "What the fix does not cover: removal from PyPI does not remove copies already downloaded, as Socket said and CSO Online relays. [7] Fixing the two bugs would make the same payload work, so StepSecurity says to treat the access behind it as live and OX Security calls it one small fix away from a working stealer. [1][5] Argos judgement: other projects that publish on release without approval remain exposed to the same pattern."
+      "What the fix does not cover: removal from PyPI does not remove copies already downloaded, as Socket said and CSO Online relays. [7] Fixing the two bugs would make the same payload work, so StepSecurity says to treat the access behind it as live and OX Security calls it one small fix away from a working stealer. [1][5] Argos judgement: other projects that publish on release without approval remain exposed to the same pattern.",
+      "Order of guidance: on 22 December Aikido advised pinning 3.0.5 and not upgrading until the maintainers explained the compromise; the maintainers' advisory of 24 December then recommends 3.0.7 and GridInsoft reports the maintainers also reversed the repository change, removed both builds, rotated the bot's credentials and added separate maintainer approval for PyPI publishing. [3][10][15] Argos judgement: the maintainers' advisory is the later and authoritative instruction for the fixed version, but the root cause remains unexplained, so pinning an exact reviewed release is the conservative option for sensitive build systems.",
+      "Hardening from the vendors: require a human reviewer on publishing environments, treat bot accounts as publishing credentials with the narrowest role and no bypass (Endor Labs prefers a GitHub App), block direct pushes to release branches for everyone and alert on first-time releases or direct pushes by bots. For consumers: pin exact versions with hashes, set a minimum release age (Snyk suggests 24 hours; Aikido says its own product holds new releases back 48 hours by default, which is a vendor recommendation), and restrict egress from build and notebook environments. [9][10][11]",
+      "Not covered by the fix: the missing attestations mean downstream users still cannot verify who changed code in earlier releases; Endor Labs notes its own scans reflect the latest resolution and its firewall logs do not record installs that passed before flagging; and the audit-log evidence that would show how the bot was reached has not been published. [9]"
      ]
     },
     {
      "h": "Business and regulatory impact",
      "p": [
       "For financial-services and critical-infrastructure readers, the realistic exposure is build and data-science environments that install AI libraries unpinned and hold production cloud keys or source-control tokens. Argos judgement: this is a third-party software risk item, and an unpinned dependency in a CI job is the control gap, not a data-loss event in itself.",
-      "No source discusses regulatory consequences or any confirmed victim. [3] Argos judgement: teams that must evidence supply-chain controls can use this case to test whether dependency pinning, release-age delays and secret hygiene in CI are actually enforced."
+      "No source discusses regulatory consequences or any confirmed victim. [3] Argos judgement: teams that must evidence supply-chain controls can use this case to test whether dependency pinning, release-age delays and secret hygiene in CI are actually enforced.",
+      "The payload targets configuration for Claude Code, Codex, Gemini CLI, OpenCode and OpenClaw alongside cloud credentials, and Karne warns that a stolen long-lived AI API key can be abused after the CI runner that held it is gone. [9][13] Argos judgement: for regulated firms the exposure is developer and CI machines that hold AI-provider keys, not customer data; the control to evidence is that such keys are short-lived and scoped, and that dependency installs on those machines are pinned and delayed."
      ]
     },
     {
@@ -144809,7 +145032,12 @@
       "Rotation time: Milvus puts removal and credential rotation at 08:02; StepSecurity and Corgea put rotation and a new approval requirement at 09:11. [1][3][4] Argos cannot reconcile these; they may describe different steps.",
       "Exfiltration: the analyses agree it fails as shipped, but Corgea reports 0 of 120 sandbox sends as shipped and 1 of 120 with only the first bug fixed (Aikido: 1 of 200), a second defect from the cleanup deleting globals; that detail is single-source. [4] The maintainers' wording is 'no evidence', which is weaker than 'no exfiltration'. [3]",
       "Compromise: Milvus says an unauthorized party used the account; OX Security says its material does not state the account was compromised. [3][5]",
-      "Not found in any source: how the account was accessed, whether other repositories or tokens were reached, who is behind it."
+      "Not found in any source: how the account was accessed, whether other repositories or tokens were reached, who is behind it.",
+      "Revert timing: Endor Labs and Snyk put the revert commit at 07:25:43, a minute after the 07:24 release, and InfoWorld, relaying StepSecurity, says about a minute after the release; Aikido says about a minute after the malicious commit, which was at about 07:06. The primary timings favour the first reading. [9][10][11][13]",
+      "Three times for the project's response: removal confirmed by a maintainer at 08:02:25 (Endor Labs, matching Milvus), the pypi environment updated to require a reviewer at 08:49:19 (Endor Labs), and rotation plus a new approval requirement at 09:11 (StepSecurity, Corgea). They may describe different steps; Argos cannot reconcile them. [1][3][4][9]",
+      "Bug description: Endor Labs and Snyk call the second defect a race in namespace cleanup; Aikido calls the failure a NameError. Both say the first bug alone always stops the upload. [9][10][11] Endor Labs's own summary says the code sent nothing while its body says sensitive files were read into memory first; both are consistent, but they lead to different advice about whether rotation is optional. [9]",
+      "Earlier trusted-publishing incidents are dated differently: InfoWorld, relaying CSO Online, places malicious LiteLLM releases in March, while SecurityOnline says October. Neither links that case to this one. [13][14]",
+      "Access: Aikido says the team does not know whether the attacker still has access, while the maintainers say credentials were rotated; the sources do not say whether the audit log confirmed the access was cut. [3][10]"
      ]
     },
     {
@@ -144818,7 +145046,9 @@
       "Confidence: high on the facts of the release, because the maintainers and several vendors agree; moderate that no data left a host, because all sources rely on analysis of the shipped code and on the absence of reports; low on attacker identity. [1][2][3][4]",
       "Severity Medium (Argos judgement): exposure was well under an hour, about 2,600 downloads were counted and the stealer is reported not to send data, but the method, release through a trusted bot account, could be repeated against other projects and the payload is one fix from working. [1][3][5]",
       "Next 7 to 30 days (Argos judgement): expect a root-cause statement from the maintainers or PyPI, similar release-on-publish workflows being audited in other projects, and possibly a second attempt using the same access if the root cause has not been closed. Argos would raise severity if any victim reports credential misuse tied to a pymilvus import or if the root cause shows a wider credential theft.",
-      "Related context, not a link: CSO Online mentions earlier trusted-publishing abuse in other packages; no source opened ties this incident to those. [7]"
+      "Related context, not a link: CSO Online mentions earlier trusted-publishing abuse in other packages; no source opened ties this incident to those. [7]",
+      "What would change the assessment (Argos judgement): the audit log showing a token ID or source IP; any victim connection to the collection address; evidence that the same access touched other zilliztech or milvus-io repositories; or a link to the Open Interpreter workflow abuse or to the ARTEX cluster. Any of these would move confidence on attribution and scope, and the first two would raise severity. [9][12]",
+      "Outlook (Argos judgement): in the next 7 to 30 days expect the maintainers to publish a root cause, PyPI or other registries to be asked about environment protection and attestations, and more projects to add reviewers to their publishing environments; if a working variant appears, it would most likely reuse the same pattern of a trusted account, a fork and a probe pull request, then a direct push. [9][10]"
      ]
     }
    ],
@@ -144848,6 +145078,19 @@
       3,
       4,
       6
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Do not treat a clean egress log as clearing a host that imported 3.0.6: the stealer fails before sending, so rotate production secrets reachable from importing hosts anyway, starting with CI jobs that held live keys",
+     "owner": "Security engineering",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Secrets read into memory by the payload before it failed",
+     "metric": "Importing hosts listed and their reachable secrets rotated",
+     "src": [
+      9,
+      11
      ]
     },
     {
@@ -144889,44 +145132,70 @@
       3,
       5
      ]
+    },
+    {
+     "priority": "P3",
+     "a": "For publishing workflows you control, require a human reviewer on the publishing environment, remove bot bypass on release branches, and alert on a bot creating a release or pushing directly to a default branch for the first time",
+     "owner": "Platform engineering",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Release through a trusted automation account",
+     "metric": "Reviewer required on every publishing environment; alert tested",
+     "src": [
+      9,
+      11
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Restrict outbound traffic from build, CI and notebook environments to approved destinations and keep AI-provider keys short-lived and scoped",
+     "owner": "Security engineering",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Exfiltration of AI and cloud keys by a dependency",
+     "metric": "Default-deny egress on build runners; key lifetimes documented",
+     "src": [
+      11,
+      13
+     ]
     }
    ],
    "iocs": [
     {
      "type": "ip",
      "value": "131[.]162[.]125[.]176",
-     "confidence": "Source-listed (port 8080, path /collect) by StepSecurity, Milvus, Mend, Corgea and OX Security",
-     "source": "Milvus advisory [3]; StepSecurity [1]; Mend [6]; Corgea [4]"
+     "confidence": "Source-listed (port 8080, path /collect) by StepSecurity, Milvus, Mend, Corgea, OX Security, Endor Labs, Aikido and Snyk",
+     "source": "Milvus advisory [3]; StepSecurity [1]; Mend [6]; Corgea [4]; Endor Labs [9]; Aikido [10]; Snyk [11]"
     },
     {
      "type": "sha256",
      "value": "4a15afd2e627763b22d9ccba980d8a48a32ed7169dad4df7148dab0f1e5b8bef",
-     "confidence": "Source-listed (malicious pymilvus/__init__.py) by Milvus, StepSecurity and Corgea",
-     "source": "Milvus advisory [3]; StepSecurity [1]; Corgea [4]"
+     "confidence": "Source-listed (malicious pymilvus/__init__.py) by Milvus, StepSecurity, Corgea, Endor Labs, Aikido and Snyk",
+     "source": "Milvus advisory [3]; StepSecurity [1]; Corgea [4]; Endor Labs [9]; Aikido [10]; Snyk [11]"
     },
     {
      "type": "sha256",
      "value": "cb09b05151f251c0daa552122b8e9a61922ff305102dc9ffdd46d9973daaed8d",
-     "confidence": "Source-listed (3.0.6 wheel) by StepSecurity, OX Security and Corgea",
-     "source": "OX Security [5]; Corgea [4]; StepSecurity [1]"
+     "confidence": "Source-listed (3.0.6 wheel) by StepSecurity, OX Security and Corgea; also Endor Labs, Aikido and Snyk",
+     "source": "OX Security [5]; Corgea [4]; StepSecurity [1]; Endor Labs [9]; Aikido [10]; Snyk [11]"
     },
     {
      "type": "sha256",
      "value": "c85afda291f2f942f4d6972b7085cfd04837abcb6c377c01f8c2f8b5096d98ab",
-     "confidence": "Source-listed (3.0.6 sdist) by StepSecurity, OX Security and Corgea",
-     "source": "OX Security [5]; Corgea [4]; StepSecurity [1]"
+     "confidence": "Source-listed (3.0.6 sdist) by StepSecurity, OX Security and Corgea; also Endor Labs, Aikido and Snyk",
+     "source": "OX Security [5]; Corgea [4]; StepSecurity [1]; Endor Labs [9]; Aikido [10]; Snyk [11]"
     },
     {
      "type": "sha256",
      "value": "cb2b3a5202adb4697b5ec2b85310af81c3b7a9b9d92d815ec238005eefe99fc3",
-     "confidence": "Source-listed (3.1.0rc122 wheel, TestPyPI) by Corgea and OX Security",
-     "source": "Corgea [4]; OX Security [5]"
+     "confidence": "Source-listed (3.1.0rc122 wheel, TestPyPI) by Corgea and OX Security; also Aikido and Snyk",
+     "source": "Corgea [4]; OX Security [5]; Aikido [10]; Snyk [11]"
     },
     {
      "type": "sha256",
      "value": "cf5bc9b43dd522ab3daa7034a44003d08ca86b3e5ac217dbd1afbe562c30f607",
-     "confidence": "Source-listed (3.1.0rc122 sdist, TestPyPI); single analysis",
-     "source": "Corgea [4]"
+     "confidence": "Source-listed (3.1.0rc122 sdist, TestPyPI) by Corgea, Aikido and Snyk",
+     "source": "Corgea [4]; Aikido [10]; Snyk [11]"
     }
    ],
    "assets": "Teams building AI and retrieval applications on Milvus, and any CI, notebook or container build that installs pymilvus or a library depending on it (for example langchain-milvus) unpinned.",
@@ -144935,7 +145204,12 @@
     "No confirmation that any data left a host and no victim reports; the maintainers' wording is 'no evidence', and all analyses rely on the shipped code.",
     "Exact removal and credential-rotation times differ between Milvus (08:02) and StepSecurity and Corgea (09:11).",
     "Corgea's sandbox success rates are single-source; its GitHub advisory identifier is now confirmed by the advisory page, but PyPI's own statement was not found.",
-    "Whether other repositories or tokens were touched by the same actor is not stated."
+    "Whether other repositories or tokens were touched by the same actor is not stated.",
+    "The project's audit log (token ID and source IP for the 07:06 and 07:25 UTC pushes) has not been published, so whether the bot was reached through a stolen token or its host is unconfirmed.",
+    "Aikido says it is not known whether the attacker still has access; the sources opened do not say the audit log confirmed access was cut.",
+    "No source links this incident to the Open Interpreter workflow abuse, to the earlier Redis, Julia and Bex branch pattern, or to ARTEX; SafeDep says evidence is insufficient.",
+    "Ownership of the 131.162.125.176 hosting block is only described by registry dates and ASN, single-source for the dates; who rented it is unknown.",
+    "PyPI's own statement, and any mirror-by-mirror removal times, were not found."
    ],
    "sources": [
     {
@@ -145001,6 +145275,82 @@
      "date": "22 Dec 2026",
      "url": "https://github.com/advisories/GHSA-3qrm-jmpj-x547",
      "type": "Primary advisory (malware record imported from OpenSSF)"
+    },
+    {
+     "n": 9,
+     "title": "pymilvus 3.0.6: a credential stealer reached PyPI through the project's own merge bot and release workflow",
+     "pub": "Endor Labs",
+     "date": "22 Dec 2026",
+     "url": "https://www.endorlabs.com/learn/pymilvus-3-0-6-a-credential-stealer-reached-pypi-through-the-projects-own-merge-bot-and-release-workflow",
+     "type": "Vendor research"
+    },
+    {
+     "n": 10,
+     "title": "pymilvus compromised",
+     "pub": "Aikido Security",
+     "date": "22 Dec 2026",
+     "url": "https://www.aikido.dev/blog/pymilvus-compromised",
+     "type": "Vendor research"
+    },
+    {
+     "n": 11,
+     "title": "pymilvus PyPI compromise: credential stealer",
+     "pub": "Snyk",
+     "date": "22 Dec 2026",
+     "url": "https://snyk.io/blog/pymilvus-pypi-compromise-credential-stealer/",
+     "type": "Vendor research"
+    },
+    {
+     "n": 12,
+     "title": "PyMilvus and Open Interpreter in the sights of attacks (title translated from Greek)",
+     "pub": "SecNews",
+     "date": "23 Dec 2026",
+     "url": "https://www.secnews.gr/en/761470/epithet-pymilvus-diapisteftiria/",
+     "type": "News (relays SafeDep research)"
+    },
+    {
+     "n": 13,
+     "title": "pymilvus release hijacked to target cloud and AI developer credentials",
+     "pub": "InfoWorld",
+     "date": "23 Dec 2026",
+     "url": "https://www.infoworld.com/article/4264871",
+     "type": "News (republication of the CSO Online article [7]; not independent of it)"
+    },
+    {
+     "n": 14,
+     "title": "pymilvus 3.0.6 credential stealer",
+     "pub": "SecurityOnline",
+     "date": "22 Dec 2026",
+     "url": "https://securityonline.info/pymilvus-3-0-6-credential-stealer/",
+     "type": "News"
+    },
+    {
+     "n": 15,
+     "title": "PyMilvus 3.0.6 Pulled From PyPI After a Supply Chain Attack",
+     "pub": "GridInsoft",
+     "date": "23 Dec 2026 (modified 25 Dec)",
+     "url": "https://blog.gridinsoft.com/pymilvus-3-0-6-pypi-supply-chain-attack/",
+     "type": "Vendor blog"
+    }
+   ],
+   "detections": [
+    {
+     "lang": "sigma",
+     "title": "Connection to the pymilvus 3.0.6 collection address (needs validation against your log schema; a clean result does not clear a host because the stealer fails before sending)",
+     "code": "title: Connection to pymilvus 3.0.6 collection address\nstatus: experimental\nlogsource:\n  category: firewall\ndetection:\n  selection:\n    dst_ip: '131.162.125.176'\n    dst_port: 8080\n  condition: selection\nlevel: high\nfalsepositives:\n  - none known; validate field names for your firewall, proxy or flow logs",
+     "src": [
+      4,
+      9,
+      11
+     ]
+    },
+    {
+     "lang": "text",
+     "title": "Release or direct push by a bot account that has not done so before (from Endor Labs; needs validation in your source-control audit log)",
+     "code": "Source-control audit log: alert when an automation account creates a release or pushes directly to a default branch and has no prior history of doing either, and when a fork by that account opens a pull request that is then closed unmerged within minutes. Do not block the account; watch what it does.",
+     "src": [
+      9
+     ]
     }
    ]
   }
