@@ -43847,7 +43847,7 @@
    "severity": "Medium",
    "topic": "Data breaches",
    "started": "2026-12-07",
-   "updated": "2026-12-22",
+   "updated": "2026-12-26",
    "takeaways": [
     "SU-PAY, the e-money unit of Japan's Trial Holdings, detected unauthorised access to its customer management system on 7 December and confirms about 10,300 customers affected. [1][2]",
     "Exposed fields include about 9,700 email addresses and one My Number Card front image; card and bank account numbers are not confirmed leaked. [1][2]",
@@ -43943,6 +43943,15 @@
      "x": "Argos opened a further business-press account dated 13 December; it confirms the first-report facts and adds no cause, regulator or new count. [10]",
      "s": [
       10
+     ]
+    },
+    {
+     "d": "2026-12-26",
+     "t": "Gap review and deepening",
+     "x": "Argos opened Plaid's first KARTE notice and Trial Holdings' second report on its own site; both match what the story already says and add the scope and wording below. [11][12]",
+     "s": [
+      11,
+      12
      ]
     }
    ],
@@ -44049,6 +44058,15 @@
       "The page gives no cause or attack method and does not describe a regulator notification; the visible text does not link the incident to the November KARTE leak. [10] That agrees with the company notices and leaves the open questions in this story unchanged: entry route, intrusion window, attacker, and whether and when the Personal Information Protection Commission was told. [1][8][10]",
       "Argos view: three independent write-ups of one first report add confidence in the figures but no new facts; the next material change will be the company's second report, and the 10,300 count should be treated as a floor until then. Status and severity unchanged."
      ]
+    },
+    {
+     "h": "Added 26 December: the two primary KARTE notices, read directly",
+     "p": [
+      "Plaid's first notice, dated 13 November, says a third party accessed KARTE without authorisation and that the affected scope is every project using KARTE. [11] Plaid stopped all KARTE functions as an emergency measure, including web and app measurement, message distribution and the admin screens, and warned that the shutdown was gradual so jobs such as email delivery already under way could stop part-way. [11]",
+      "The page does not give a detection time, the data accessed, a customer count or a cause, and says the investigation was continuing; it links follow-up notices of 16 and 20 November. [11] The cause and the figures therefore come only from the 20 November notice already cited as [5], not from this first one. [5][11]",
+      "Trial Holdings' second report, as of 14:00 on 1 December, repeats about 590,000 member IDs (including the first 60,000) and about 30 phone numbers or email addresses, and attributes the access to KARTE, which SU-PAY used for in-app notices. [12] It adds that logging in to the online store needs an email address and password, so an ID alone does not give access. [12] The company says no misuse has been confirmed and that affected members will be told individually. [12] This is the same report as the SU-PAY-hosted notice [6]; the two are one company's statement, not independent confirmation. [6][12]",
+      "Argos view: nothing here changes the open questions (entry route, intrusion window, attacker, regulator notification) or the severity. The primary notices agree with the earlier account; the 10,300 figure for the December incident remains a floor."
+     ]
     }
    ],
    "actions": [
@@ -44151,6 +44169,22 @@
      "date": "13 Dec 2026",
      "url": "https://www.sbbit.jp/article/cont1/189252",
      "type": "News (Japanese)"
+    },
+    {
+     "n": 11,
+     "title": "Report on unauthorized access to our services (KARTE), first Plaid notice",
+     "pub": "Plaid",
+     "date": "13 Nov 2026 (page updated 20 Nov 2026)",
+     "url": "https://plaid.co.jp/news/20261113/",
+     "type": "Company notice"
+    },
+    {
+     "n": 12,
+     "title": "当社が利用する外部サービス「KARTE」への不正アクセスに伴う一部会員情報漏えいに関するお知らせ（第二報）",
+     "pub": "Trial Holdings",
+     "date": "30 Nov 2026",
+     "url": "https://www.trial-holdings.inc/news/release/3636/",
+     "type": "Company notice"
     }
    ],
    "related": {
