@@ -1,18 +1,18 @@
 {
- "badge": "PARTIAL",
+ "badge": "MINIMAL",
  "why": [
   "failed: Russia: Moscow Exchange (ISS), China: Shanghai SE, Russia: Moscow Exchange, backup from Wikidata (partial, only used if the exchange list fails), Phishing.Database active domains",
-  "stale: Curated world and tech news (sources linked per item), Legal and regulatory items (SEC, NYDFS, DOJ, FINRA, law-firm notes), Phishing.Database active domains",
-  "no news in 72 h for: Latin America"
+  "stale: CISA Known Exploited Vulnerabilities, FIRST EPSS exploit-likelihood scores, Curated world and tech news (sources linked per item), Legal and regulatory items (SEC, NYDFS, DOJ, FINRA, law-firm notes), Phishing.Database active domains",
+  "no news in 72 h for: Africa, Asia-Pacific, Latin America"
  ],
- "built": "2026-12-25",
+ "built": "2026-12-26",
  "regions": {
-  "Africa": 1,
-  "Asia-Pacific": 13,
-  "Europe": 473,
+  "Africa": 0,
+  "Asia-Pacific": 0,
+  "Europe": 36,
   "Latin America": 0,
-  "Middle East": 525,
-  "North America": 76
+  "Middle East": 12,
+  "North America": 2
  },
  "sources": [
   {
@@ -23,8 +23,8 @@
    "q": "ok 2026-12-22 22:10",
    "qs": "ok",
    "d": "2026-12-22T17:44:22.387Z",
-   "a": 3,
-   "fresh": "OK",
+   "a": 4,
+   "fresh": "STALE",
    "note": ""
   },
   {
@@ -35,8 +35,8 @@
    "q": "ok 2026-12-22 22:10",
    "qs": "ok",
    "d": "2026-12-22T17:44:22.387Z",
-   "a": 3,
-   "fresh": "OK",
+   "a": 4,
+   "fresh": "STALE",
    "note": "Fetched in the same step as KEV"
   },
   {
@@ -47,7 +47,7 @@
    "q": "ok 2026-12-22 22:21",
    "qs": "ok",
    "d": "2026-12-23",
-   "a": 2,
+   "a": 3,
    "fresh": "OK",
    "note": "Free tier only. Alerts are auto-classified and unverified. HTTP 402 means a paid plan is asked for: the script stops and nothing is changed"
   },
@@ -71,7 +71,7 @@
    "q": "by research",
    "qs": null,
    "d": "2026-12-23",
-   "a": 2,
+   "a": 3,
    "fresh": "STALE",
    "note": "Researched by a person or an AI assistant. Every item needs a summary, a country and a link"
   },
@@ -82,7 +82,7 @@
    "typ": "AI",
    "q": "by research",
    "qs": null,
-   "d": "2026-12-25",
+   "d": "2026-12-26",
    "a": 0,
    "fresh": "OK",
    "note": "Researched write-ups with opened, cited sources"
@@ -95,7 +95,7 @@
    "q": "by research",
    "qs": null,
    "d": "2026-11-30",
-   "a": 25,
+   "a": 26,
    "fresh": "STALE",
    "note": "Summarised from the linked source"
   },
@@ -107,7 +107,7 @@
    "q": "by research",
    "qs": null,
    "d": "2022-12-31",
-   "a": 1455,
+   "a": 1456,
    "fresh": "OK",
    "note": "Annual data; the year is the data year, not an event date"
   },
@@ -119,7 +119,7 @@
    "q": "ok 2026-12-22 22:11",
    "qs": "ok",
    "d": "2026-12-23",
-   "a": 2,
+   "a": 3,
    "fresh": "OK",
    "note": "Public CSV, no key. Cboe and ICE series are republished with about a one-day lag. A series that fails keeps its last good copy"
   },
@@ -131,7 +131,7 @@
    "q": "no run recorded",
    "qs": null,
    "d": "2026-12-08",
-   "a": 17,
+   "a": 18,
    "fresh": "OK",
    "note": "One polite request per state"
   },
@@ -143,7 +143,7 @@
    "q": "ok 2026-12-22 22:11",
    "qs": "ok",
    "d": "2026-12-23",
-   "a": 2,
+   "a": 3,
    "fresh": "OK",
    "note": "Official exchange list, no key"
   },
@@ -155,7 +155,7 @@
    "q": "ok 2026-12-22 22:11",
    "qs": "ok",
    "d": "2026-12-23",
-   "a": 2,
+   "a": 3,
    "fresh": "OK",
    "note": "Official exchange list, no key"
   },
@@ -167,7 +167,7 @@
    "q": "failed (earlier copy kept)",
    "qs": "failed",
    "d": "2026-12-23",
-   "a": 2,
+   "a": 3,
    "fresh": "OK",
    "note": "Last fetch failed; showing the previous copy. Official exchange list, no key"
   },
@@ -179,7 +179,7 @@
    "q": "ok 2026-12-22 22:11",
    "qs": "ok",
    "d": "2026-12-23",
-   "a": 2,
+   "a": 3,
    "fresh": "OK",
    "note": "Official exchange list, no key"
   },
@@ -191,7 +191,7 @@
    "q": "failed (earlier copy kept)",
    "qs": "failed",
    "d": "2026-12-23",
-   "a": 2,
+   "a": 3,
    "fresh": "OK",
    "note": "Last fetch failed; showing the previous copy. Official exchange list, no key"
   },
@@ -203,7 +203,7 @@
    "q": "ok 2026-12-22 22:11",
    "qs": "ok",
    "d": "2026-12-23",
-   "a": 2,
+   "a": 3,
    "fresh": "OK",
    "note": "Official exchange list, no key"
   },
@@ -215,7 +215,7 @@
    "q": "failed (earlier copy kept)",
    "qs": "failed",
    "d": "2026-12-23",
-   "a": 2,
+   "a": 3,
    "fresh": "OK",
    "note": "Last fetch failed; showing the previous copy. Official exchange list, no key"
   },
@@ -227,7 +227,7 @@
    "q": "ok 2026-12-22 22:27",
    "qs": "ok",
    "d": "2026-12-23",
-   "a": 2,
+   "a": 3,
    "fresh": "OK",
    "note": "Open feed, no key. Untrusted data"
   },
@@ -239,7 +239,7 @@
    "q": "ok 2026-12-22 22:27",
    "qs": "ok",
    "d": "2026-12-23",
-   "a": 2,
+   "a": 3,
    "fresh": "OK",
    "note": "Open feed, no key. Untrusted data"
   },
@@ -251,7 +251,7 @@
    "q": "ok 2026-12-22 22:27",
    "qs": "ok",
    "d": "2026-12-23",
-   "a": 2,
+   "a": 3,
    "fresh": "OK",
    "note": "Open feed, no key. Untrusted data"
   },
@@ -263,7 +263,7 @@
    "q": "ok 2026-12-22 22:27",
    "qs": "ok",
    "d": "2026-12-23",
-   "a": 2,
+   "a": 3,
    "fresh": "OK",
    "note": "Open feed, no key. Untrusted data"
   },
@@ -275,7 +275,7 @@
    "q": "ok 2026-12-22 22:27",
    "qs": "ok",
    "d": "2026-12-23",
-   "a": 2,
+   "a": 3,
    "fresh": "OK",
    "note": "Open feed, no key. Untrusted data"
   },
@@ -287,7 +287,7 @@
    "q": "ok 2026-12-22 22:27",
    "qs": "ok",
    "d": "2026-12-23",
-   "a": 2,
+   "a": 3,
    "fresh": "OK",
    "note": "Open feed, no key. Untrusted data"
   },
@@ -299,7 +299,7 @@
    "q": "ok 2026-12-22 22:27",
    "qs": "ok",
    "d": "2026-12-23",
-   "a": 2,
+   "a": 3,
    "fresh": "OK",
    "note": "Open feed, no key. Untrusted data"
   },
@@ -311,7 +311,7 @@
    "q": "ok 2026-12-22 22:27",
    "qs": "ok",
    "d": "2026-12-23",
-   "a": 2,
+   "a": 3,
    "fresh": "OK",
    "note": "Open feed, no key. Untrusted data"
   },
@@ -323,7 +323,7 @@
    "q": "ok 2026-12-22 22:27",
    "qs": "ok",
    "d": "2026-12-23",
-   "a": 2,
+   "a": 3,
    "fresh": "OK",
    "note": "Open feed, no key. Untrusted data"
   },
@@ -335,7 +335,7 @@
    "q": "ok 2026-12-22 22:27",
    "qs": "ok",
    "d": "2026-12-23",
-   "a": 2,
+   "a": 3,
    "fresh": "OK",
    "note": "Open feed, no key. Untrusted data"
   },
@@ -347,7 +347,7 @@
    "q": "ok 2026-12-22 22:27",
    "qs": "ok",
    "d": "2026-12-23",
-   "a": 2,
+   "a": 3,
    "fresh": "OK",
    "note": "Open feed, no key. Untrusted data"
   },
@@ -359,7 +359,7 @@
    "q": "failed (earlier copy kept)",
    "qs": "failed",
    "d": "2026-12-19",
-   "a": 6,
+   "a": 7,
    "fresh": "STALE",
    "note": "Last fetch failed; showing the previous copy. Open feed, no key. Untrusted data"
   }

@@ -144185,6 +144185,790 @@
      "type": "Database"
     }
    ]
+  },
+  {
+   "id": "trellix-hx-appliance-zero-day-13403-2026-12",
+   "title": "Trellix HX security appliances: vendor confirms a zero-day used against internet-facing devices; three critical flaws patched",
+   "status": "Developing",
+   "severity": "High",
+   "topic": "Edge devices and vulnerabilities",
+   "started": "2026-12-05",
+   "updated": "2026-12-26",
+   "covers": [
+    "Trellix HX Primary",
+    "Trellix HX-DMZ",
+    "CVE-2026-13403",
+    "CVE-2026-107105",
+    "CVE-2026-107101"
+   ],
+   "takeaways": [
+    "Trellix says it confirmed zero-day exploitation of its HX endpoint-security appliances on 5 December after reports from a small number of customers; its own investigation found that an unauthenticated user could take control of an HX appliance that is reachable from the internet. [1][2]",
+    "Three CVEs were issued on 14 December: CVE-2026-13403 (server-side request forgery in the console's PDF generation endpoint leading to unauthenticated command execution, CVSS 4.0 score 10.0 in the CVE record), CVE-2026-107105 (authentication bypass allowing arbitrary file upload into the security-content directory) and CVE-2026-107101 (authentication bypass through HTTP host-header injection exposing restricted information). Field Effect and SecNews.gr give 9.2 for each of the last two; Trellix's own advisory page gives no scores. [1][4][5][8]",
+    "Trellix does not say which CVE was the zero-day, and SecurityWeek and Security Affairs both read its wording as meaning only one was; the attackers, their aims, the number of affected customers and whether the flaws were chained are not disclosed. [1][2][6]",
+    "Exploitation is reported by more than the vendor: the Canadian Centre for Cyber Security cites exploitation in the wild, and four secondary reports say ENISA lists all three flaws as exploited (from 16 December) and that NCSC-NL says they were abused. Neither ENISA's nor NCSC-NL's own page was opened, so those two are relayed claims. [2][3][6][7][8]",
+    "The evidence points two ways: CISA's own enrichment record for CVE-2026-13403, stamped 15 December, rates exploitation as 'none', and the flaw was not in CISA's KEV catalog on 17 December or in the 23 December SecurityWeek report. The vendor's confirmation predates that record by ten days. [2][4][7]",
+    "Fixes were staged: hotfix 22 (manual) on 7 December, hotfix 25 (automatic to online appliances) on 12 December, security content 999.108/999.208 on 14 December, and an HX-DMZ hotfix with content 999.110/999.210 on 16 December. Hotfix 25 also disables and removes the HX Host Remediation Module. [1][5]",
+    "Single-origin warning: the claim that exploitation occurred rests on Trellix's statements; the Canadian alert says Trellix indicates exploitation, and ENISA and NCSC-NL are described by secondary reports as agreeing, and no victim report or independent technical analysis of the attacks was found. [1][2][3][6]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1190",
+     "label": "Exploit Public-Facing Application",
+     "note": "Argos mapping: unauthenticated attack on the internet-facing agent web service of the HX appliance. [1][4]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1059",
+     "label": "Command and Scripting Interpreter",
+     "note": "Argos mapping: the CVE record says an unauthenticated user can execute arbitrary commands on the console. [4]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1105",
+     "label": "Ingress Tool Transfer",
+     "note": "Argos mapping, possible but not documented in any source: CVE-2026-107105 permits arbitrary file upload into the security-content directory. [5]"
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-12-05",
+     "t": "Trellix confirms zero-day exploitation",
+     "x": "Trellix Threat Research confirmed exploitation of an HX vulnerability after reports from a small number of HX customers. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-12-07",
+     "t": "Hotfix 22 released",
+     "x": "Released for manual application; Trellix says it also patched its own internal HX infrastructure. [1][2]",
+     "s": [
+      1,
+      2
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Security Notification Service advisory",
+     "x": "Trellix published an advisory through its Security Notification Service and customer success managers began outreach. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-12",
+     "t": "Hotfix 25 pushed automatically",
+     "x": "Deployed to online HX appliances and customers were notified that day; it also disables and uninstalls the HX Host Remediation Module. [1][5]",
+     "s": [
+      1,
+      5
+     ]
+    },
+    {
+     "d": "2026-12-13",
+     "t": "Hardening guidance and indicators on request",
+     "x": "Customer success managers sent deployment and hardening guidance and Trellix began providing indicators of compromise on request. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-14",
+     "t": "Three CVEs published, security content distributed",
+     "x": "The CVE record for CVE-2026-13403 was published at 19:30 UTC; security content 999.108 and 999.208 was distributed. [1][4]",
+     "s": [
+      1,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-15",
+     "t": "CISA enrichment entry says exploitation 'none'",
+     "x": "CISA's ADP record for CVE-2026-13403 (SSVC) lists exploitation as none, automatable as yes and technical impact as total. SecurityWeek places an NCSC-NL statement on this date; the NCSC-NL page was not opened. [2][4]",
+     "s": [
+      2,
+      4
+     ]
+    },
+    {
+     "d": "2026-12-16",
+     "t": "HX-DMZ hotfix, updated indicators, EU KEV listing reported",
+     "x": "Trellix released the HX-DMZ hotfix (HX-DMZ Hotfix 1) with content 999.110/999.210 and updated indicators; secondary reports say ENISA's EU KEV list carries all three flaws from this date. [1][7][8]",
+     "s": [
+      1,
+      7,
+      8
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "Not in CISA KEV",
+     "x": "Rescana reports that CVE-2026-13403 was absent from CISA's KEV catalog (version 2026.12.16) when it checked that morning. [7]",
+     "s": [
+      7
+     ]
+    },
+    {
+     "d": "2026-12-22",
+     "t": "Canadian Centre for Cyber Security alert AV26-1293",
+     "x": "Notes Trellix indicates an HX vulnerability is exploited in the wild; lists affected HX Primary and HX-DMZ versions before 10.0.5 and HX Primary before 5.3.3. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-12-23",
+     "t": "SecurityWeek, Field Effect and Security Affairs report",
+     "x": "SecurityWeek says all three flaws are critical, it is unclear which was exploited and CISA has not listed them; Field Effect and Security Affairs repeat the CVE details and the ENISA listing. [2][5][6]",
+     "s": [
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "d": "2026-12-24",
+     "t": "SecNews.gr report on NCSC-NL and EU KEV",
+     "x": "Relays that NCSC-NL confirms the flaws were exploited and lists NCSC-NL's hardening advice; its claim that Trellix issued emergency updates on 17 December conflicts with Trellix's own dates. [1][8]",
+     "s": [
+      1,
+      8
+     ]
+    },
+    {
+     "d": "2026-12-26",
+     "t": "Argos deepened this story",
+     "x": "Added the CVE record, three further reports and a fixed-version matrix; the conflicting accounts are set out below.",
+     "s": [
+      1,
+      4
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "HX is Trellix's endpoint-security platform; the appliances sit between an organisation's endpoint agents and its security team, so control of one is control of a security tool. [1][2]",
+      "Trellix says an unauthenticated attacker could take over an HX appliance that is reachable from the internet through the agent-facing web service, and that exploitation needs only network access to that service. [1] Trellix has confirmed appliance takeover as the impact; compromise of managed endpoints is not stated. [1][5]",
+      "Trellix warns that on-box checks may be unreliable on a compromised appliance, asks customers to use its own check or offline disk images, says a clean result is confirmed only after a reboot, and says that if indicators are found customers should rotate PKI keys and redeploy agents. [1]",
+      "Argos judgement: a flaw that hands an outsider a management appliance for endpoint security is more serious than its raw count of victims suggests, because the appliance is trusted by every agent it manages. How far that trust could be abused is not described in any source."
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "The CVE record for CVE-2026-13403, published by Trellix as the CVE numbering authority on 14 December, says an unauthenticated user can reach a PDF-generation endpoint on HX Console 10.0.5 by supplying an arbitrary 'code' query parameter, which causes server-side request forgery, and that this lets the user execute arbitrary commands. [4] The weakness is CWE-918 and the CVSS 4.0 vector is network, low complexity, no privileges, no user interaction, high impact on confidentiality, integrity and availability, scoring 10.0. [4]",
+      "Rescana notes that the record does not explain how request forgery becomes command execution, so the exact mechanism is not public in the sources opened. [7]",
+      "CVE-2026-107105 is described by Field Effect as an authentication bypass in security-content updates that lets an unauthenticated attacker upload arbitrary files into the content update directory, and CVE-2026-107101 as an authentication bypass through HTTP host-header injection that exposes restricted information; SecNews.gr lists the latter as CWE-290. [5][8]",
+      "Precondition for all three, per Trellix: network reachability of the HX controller's agent-facing web service, which is typically exposed when the appliance is internet-facing; offline or strictly segmented deployments carry reduced risk but Trellix still recommends patching. [1]"
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "Trellix says it received exploitation reports from a small number of HX customers and gives no count, sector or geography. [1][2]",
+      "Per Trellix, the affected and fixed lines are HX Primary 10.0.5, 10.0.4, 10.0.2, 10.0.1 and 5.3.3 (security content 999.108/999.208 or higher), HX Primary 5.3.0 to 5.3.2 (999.109/999.209 or higher) and HX-DMZ 10.0.4 and 10.0.5 (999.110/999.210 or higher plus HX-DMZ Hotfix 1). [1] The CVE record lists HX Console 10.0.5 and all prior versions as affected. [4]",
+      "The Canadian Centre describes affected versions as those before 10.0.5, whereas Trellix's guidance covers 10.0.5 too; Field Effect flags the same difference. Argos reads this as the Canadian Centre summarising loosely, since Trellix is the maker, but the discrepancy is unresolved in the sources. [1][3][5]"
+     ]
+    },
+    {
+     "h": "Attack chain and MITRE ATT&CK",
+     "p": [
+      "What the sources support: an attacker with network access to the agent-facing service of an internet-facing HX appliance (initial access, T1190) can make an unauthenticated request that triggers command execution on the appliance (T1059). [1][4]",
+      "A second path, an authentication bypass that allows file upload into the security-content directory, could in principle deliver files to the appliance (T1105 is Argos's mapping, not a documented step), and a third bypass exposes restricted information. [5]",
+      "Not documented anywhere opened: what the attackers did after gaining control, whether they persisted, whether they touched agents or managed endpoints, and whether any of the three flaws were chained. [1][2]"
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "No actor, motive or victim is named by Trellix, SecurityWeek or the Canadian Centre. [1][2][3] The CVE record lists the discoverer as unknown. [4]",
+      "Argos makes no attribution. Confidence in any actor claim would be none until a named vendor or agency publishes technical evidence."
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "Trellix provides indicators of compromise only on request and published updated indicators to customers on 16 December; they are not reproduced in any source opened, so none are listed here. [1]",
+      "The vendor's hunting guidance is procedural: use the vendor-provided check or offline disk images because on-box checks may be unreliable, confirm a clean result only after a reboot, preserve logs and disk images of internet-facing appliances that were exposed before the fixes, and verify installed versions directly because offline appliances may have missed automatic updates. [1][5]",
+      "Network-level hardening that doubles as detection scope: Trellix says to filter agent traffic through an inspecting proxy that blocks the /femex/ path and other non-agent paths. Argos does not claim that path is the exploited one; Trellix does not say so. [1]",
+      "No detection rule is published by a source opened, so none is supplied; any rule written from the CVE description would be untested."
+     ]
+    },
+    {
+     "h": "Mitigation and what the fix does not cover",
+     "p": [
+      "Trellix's steps: patch immediately (hotfixes need no reboot), confirm the security-content version matches its table and set HX to check for new content at regular intervals, disconnect HX-DMZ appliances from the network and apply HX-DMZ Hotfix 1, take DMZ appliances and agent virtual IPs off the internet or put them behind an inspecting proxy, and restrict the web interface, SSH and management port 3000 to trusted ranges. [1][5]",
+      "NCSC-NL's advice as relayed by SecNews.gr adds a separate management network and VPN or zero-trust access; this was not read on NCSC-NL's own page. [8]",
+      "What the fix does not cover: patching does not tell an organisation whether the appliance was already compromised between 5 December and the fix, which is why Trellix asks for indicator checks, and its own guidance says to rotate PKI keys, redeploy agents and, per Field Effect's summary, rebuild appliances from trusted images if compromise is found. [1][5] Hotfix 25 also removes the HX Host Remediation Module, so teams that used it need an alternative. [1][5]"
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "For financial-services and critical-infrastructure readers, the exposure is a management plane for endpoint security that may sit on a perimeter segment. Argos judgement: an appliance takeover in a regulated environment is likely to need an incident assessment under the reader's own notification and operational-resilience rules even if no data loss is shown, but no source here discusses regulatory consequences.",
+      "The vendor-side facts that bear on third-party risk reviews are that Trellix patched its own HX infrastructure on 7 December and disabled a host-remediation module on customers' appliances by automatic update. [1] Whether the module's removal affects incident-response playbooks is for each customer to check. [1][5]"
+     ]
+    },
+    {
+     "h": "Conflicting accounts and open questions",
+     "p": [
+      "Exploited or not: Trellix says it confirmed exploitation of a zero-day on 5 December, while CISA's SSVC enrichment entry for CVE-2026-13403 dated 15 December records exploitation as none and the flaw was not in CISA's KEV on 17 December. [1][4][7] Argos's reading is that the vendor's confirmation is more specific, the CISA field is a point-in-time marker and Trellix never says which CVE was the zero-day, so the two are not necessarily in conflict. Argos's local copy of the CISA catalog (released 22 December) also holds no Trellix entry; that was not rechecked against the live catalog.",
+      "Dates: SecNews.gr says Trellix issued emergency updates on 17 December, while Trellix's advisory dates the first hotfix 7 December and was last updated 16 December; Argos relies on the vendor's dates. [1][8]",
+      "Version scope: 'before 10.0.5' (Canadian Centre) against '10.0.5 and all prior' (CVE record and Trellix's guidance). [1][3][4]",
+      "Scores: CVSS 4.0 of 9.2 for the two bypass flaws is given by Field Effect and SecNews.gr but not by Trellix's page or the one CVE record opened. [1][4][5][8]",
+      "Registry identifiers: Security Affairs lists EUVD identifiers for the three flaws, but SecNews.gr gives none and the ENISA catalog was not opened, so these are single-source. [6][8]"
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Confidence: moderate that exploitation occurred, because the vendor itself confirms it and a national agency (Canada) cites it; low on scale, actor and which flaw was used. [1][2][3]",
+      "Severity High, not Critical (Argos judgement): reported exploitation involves a small number of internet-exposed appliances, automatic fixes have been rolling out since 12 December and CISA has not listed the flaws. The CVSS 10.0 on CVE-2026-13403 and the unauthenticated, network-reachable path argue for Critical for any organisation with an internet-facing HX. [1][2][4]",
+      "What would raise the rating: a CISA KEV listing, published indicators or an actor, or evidence of activity against managed endpoints. What would lower it: confirmation that exploitation was confined to a handful of appliances that are now rebuilt.",
+      "Next 7 to 30 days (Argos judgement): expect a CISA KEV decision, third-party technical write-ups of the PDF-generation flaw and possibly public proof-of-concept code; Rescana says working public proof-of-concept code was unverified as of 17 December, and its EPSS reading of 0.00679 on 16 December is a probability estimate, not evidence about exploitation. [7] Organisations with HX-DMZ or internet-reachable HX should treat compromise checks as outstanding until Trellix's indicators have been run. [1]"
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Find every HX Primary and HX-DMZ appliance, confirm it is on the fixed version and has the latest security content (999.108/999.208 or higher; 999.109/999.209 for 5.3.0 to 5.3.2; 999.110/999.210 plus HX-DMZ Hotfix 1 for HX-DMZ), and verify versions directly on offline appliances",
+     "owner": "Endpoint security lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Unauthenticated takeover of an internet-facing HX appliance",
+     "metric": "Share of HX appliances at fixed version and current content",
+     "src": [
+      1,
+      5
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Take HX appliances and agent virtual IPs off the internet or filter them through an inspecting proxy that blocks /femex/ and other non-agent paths; restrict WebUI, SSH and management port 3000 to trusted ranges",
+     "owner": "Network security",
+     "when": "within 24 h",
+     "invest": "low to medium",
+     "risk": "Remote exploitation of the agent-facing service",
+     "metric": "External scan shows no direct exposure",
+     "src": [
+      1,
+      5
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Request Trellix's indicators and run Trellix's compromise check or review offline disk images, not only on-box checks; reboot before accepting a clean result; preserve logs and disk images first",
+     "owner": "SOC lead",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Prior compromise before patching, from 5 December",
+     "metric": "Compromise check completed for every appliance",
+     "src": [
+      1,
+      5
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "If indicators are found, rotate the PKI keys, redeploy agents and rebuild the appliance from a trusted image as Trellix and Field Effect direct",
+     "owner": "Endpoint security lead",
+     "when": "on detection",
+     "invest": "high",
+     "risk": "Persistent control of the management plane",
+     "metric": "Keys rotated and agents re-enrolled",
+     "src": [
+      1,
+      5
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "If the HX Host Remediation Module was in use, plan an alternative response path now that hotfix 25 removes it",
+     "owner": "Incident response lead",
+     "when": "within 7 days",
+     "invest": "low",
+     "risk": "Loss of a remediation capability after the automatic update",
+     "metric": "Updated playbook in place",
+     "src": [
+      1,
+      5
+     ]
+    }
+   ],
+   "assets": "Organisations running Trellix HX Primary or HX-DMZ appliances, especially those reachable from the internet.",
+   "gaps": [
+    "Which of the three CVEs was the zero-day, and whether all were exploited, is not stated by Trellix or the reports opened.",
+    "No actor, victim or indicator is public; indicators are shared by Trellix on request only.",
+    "How request forgery in the PDF endpoint becomes command execution is not described in the CVE record.",
+    "Trellix's advisory page gives no CVSS scores; the 9.2 scores come from Field Effect and SecNews.gr.",
+    "ENISA's and NCSC-NL's own statements and the live CISA KEV catalog were not opened; they are relayed by secondary reports.",
+    "No source discusses post-exploitation activity or effect on managed endpoints."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "Security Update for Trellix HX Appliances",
+     "pub": "Trellix",
+     "date": "14 Dec 2026 (updated 16 Dec)",
+     "url": "https://www.trellix.com/trust/security-update-for-trellix-hx-appliances/",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 2,
+     "title": "Critical Trellix Vulnerabilities Linked to Zero-Day Attacks",
+     "pub": "SecurityWeek",
+     "date": "23 Dec 2026",
+     "url": "https://www.securityweek.com/critical-trellix-vulnerabilities-linked-to-zero-day-attacks/",
+     "type": "News"
+    },
+    {
+     "n": 3,
+     "title": "Trellix security advisory (AV26-1293)",
+     "pub": "Canadian Centre for Cyber Security",
+     "date": "22 Dec 2026",
+     "url": "https://cyber.gc.ca/en/alerts-advisories/trellix-security-advisory-av26-1293",
+     "type": "Government advisory"
+    },
+    {
+     "n": 4,
+     "title": "CVE-2026-13403 record (CVE Program, with CISA ADP entry)",
+     "pub": "CVE Program (CVE Services API)",
+     "date": "Published 14 Dec 2026, updated 15 Dec",
+     "url": "https://cveawg.mitre.org/api/cve/CVE-2026-13403",
+     "type": "Primary record"
+    },
+    {
+     "n": 5,
+     "title": "Trellix HX zero-day exploitation",
+     "pub": "Field Effect",
+     "date": "23 Dec 2026",
+     "url": "https://fieldeffect.com/blog/trellix-hx-zero-day-exploitation",
+     "type": "Vendor analysis"
+    },
+    {
+     "n": 6,
+     "title": "Attackers Exploit Critical Trellix HX Vulnerabilities Before Patches",
+     "pub": "Security Affairs",
+     "date": "23 Dec 2026",
+     "url": "https://securityaffairs.com/206270/security/attackers-exploit-critical-trellix-hx-vulnerabilities-before-patches.html",
+     "type": "News"
+    },
+    {
+     "n": 7,
+     "title": "Trellix HX Console CVE-2026-13403 flaw lets attackers run commands without a login: confirm hotfixes now",
+     "pub": "Rescana",
+     "date": "17 Dec 2026 (as checked that morning)",
+     "url": "https://www.rescana.com/post/trellix-hx-console-cve-2026-13403-flaw-lets-attackers-run-commands-without-a-login-confirm-hotfixes-now",
+     "type": "Vendor analysis"
+    },
+    {
+     "n": 8,
+     "title": "SecNews.gr report on Trellix HX flaws (English edition; exact page title not captured)",
+     "pub": "SecNews.gr",
+     "date": "24 Dec 2026",
+     "url": "https://www.secnews.gr/en/761780/trellix-hx-eupatheies-ekmetalleusi/",
+     "type": "News"
+    }
+   ]
+  },
+  {
+   "id": "pymilvus-3-0-6-pypi-credential-stealer-2026-12",
+   "title": "pymilvus 3.0.6 on PyPI shipped a credential stealer through the project's own release pipeline; researchers say it fails before sending data",
+   "status": "Developing",
+   "severity": "Medium",
+   "topic": "Supply chain",
+   "started": "2026-12-22",
+   "updated": "2026-12-26",
+   "covers": [
+    "pymilvus (Milvus Python SDK)",
+    "PyPI trusted publishing",
+    "sre-ci-robot automation account"
+   ],
+   "takeaways": [
+    "Version 3.0.6 of pymilvus, the Python SDK for the Milvus vector database, was published to PyPI on 22 December at 07:24 UTC with a credential stealer added to pymilvus/__init__.py; it was removed between about 07:50 and 08:02 UTC, and the maintainers' advisory says it was available for less than 40 minutes. [1][3][4]",
+    "Milvus's own advisory says an unauthorized party used a PyMilvus CI account to publish two releases, 3.0.6 on PyPI and 3.1.0rc122 on TestPyPI; the project's workflow published to PyPI through trusted publishing with no separate approval step, so no stolen PyPI token was needed. How the account was compromised is not stated. [1][3][4][5]",
+    "The code runs in a background thread on import and collects environment variables, PID 1's environment, shell history, and cloud, Git, Vault, Kubernetes and AI-coding-tool credentials. [1][2][5][6]",
+    "Every analysis opened says the stealer as shipped fails before sending data, and the maintainers say they found no evidence that any data was transmitted; Corgea reports a second bug that makes a one-bug fix work only about 1 time in 120 in one sandbox. All still advise rotating credentials on any host that imported the package. [1][2][3][4][5][6]",
+    "The fixed version is 3.0.7 (the maintainers' advisory; Corgea dates it 23 December); 3.0.5 is the last clean release before the incident, and all other releases are listed as not affected. [2][3][4]",
+    "Public PyPI data shows 2,624 downloads of 3.0.6, which the maintainers say may include mirrors and automated builds and is not a count of affected users. The 3.3 million monthly download figure covers all versions. [1][3][5]",
+    "Single-publisher caveat: the technical analyses come from security vendors; the only maintainer account opened is the Milvus advisory, and PyPI's own statement was not found. [1][2][3]"
+   ],
+   "frameworks": [
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1195.002",
+     "label": "Supply Chain Compromise: Compromise Software Supply Chain",
+     "note": "Argos mapping: malicious release through the legitimate publishing workflow. [1][3]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1078",
+     "label": "Valid Accounts",
+     "note": "Argos mapping: the CI bot account sre-ci-robot performed the push and release; how it was obtained is unknown. [3][4][5]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1552",
+     "label": "Unsecured Credentials",
+     "note": "Argos mapping: collection of credential files, shell history and environment variables. [1][2][6]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1041",
+     "label": "Exfiltration Over C2 Channel",
+     "note": "Argos mapping: a gzip JSON POST over plain HTTP to a hard-coded address was the intended exfiltration, which failed as shipped. [4][6]"
+    }
+   ],
+   "timeline": [
+    {
+     "d": "2026-12-15",
+     "t": "Clean pymilvus 3.0.5 published",
+     "x": "Socket gives this date for the last clean release; Milvus says all other releases, including 2.6.x, are not affected. [2][3]",
+     "s": [
+      2,
+      3
+     ]
+    },
+    {
+     "d": "2026-12-22",
+     "t": "Bot account prepares the injection (06:59 to 07:07 UTC)",
+     "x": "Corgea's timeline has sre-ci-robot forking the repository at 06:59, opening PR #4035 from branch probe-inject at 07:02, pushing commit 89eb3cd directly to master at 07:06:37 and uploading 3.1.0rc122 to TestPyPI at 07:07:14. OX Security says the PR was closed without merging and the commit was unsigned. [4][5]",
+     "s": [
+      4,
+      5
+     ]
+    },
+    {
+     "d": "2026-12-22",
+     "t": "Malicious 3.0.6 published (07:24 UTC)",
+     "x": "Tag and release v3.0.6 were created and the release workflow uploaded the package to PyPI at 07:24:24; a revert of the commit followed at 07:25. [1][4][5]",
+     "s": [
+      1,
+      4,
+      5
+     ]
+    },
+    {
+     "d": "2026-12-22",
+     "t": "Detection and report",
+     "x": "Socket's scanner flagged the release 3 minutes 30 seconds after publication; Upwind reported it to the maintainers in GitHub issue 4037, and Milvus says it received the report at 07:41. [2][3][7]",
+     "s": [
+      2,
+      3,
+      7
+     ]
+    },
+    {
+     "d": "2026-12-22",
+     "t": "Removal and credential rotation",
+     "x": "PyPI removed 3.0.6 between 07:50 and 07:59 (OX Security says about 07:56). Milvus says both releases were removed and the CI credentials rotated by 08:02, while StepSecurity and Corgea place the rotation and a new approval requirement at 09:11. [1][3][4][5]",
+     "s": [
+      1,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "d": "2026-12-22",
+     "t": "Tag removed; GitHub advisory",
+     "x": "OX Security says the v3.0.6 tag was gone by 08:26 and that at 08:36 the files were still downloadable by direct link. Corgea says GHSA-3qrm-jmpj-x547 was published at 12:30; that page was not opened. [4][5]",
+     "s": [
+      4,
+      5
+     ]
+    },
+    {
+     "d": "2026-12-23",
+     "t": "Clean 3.0.7 released",
+     "x": "Corgea gives 04:18 UTC for 3.0.7 from the 3.0 branch; Mend updated its write-up the same day and CSO Online and others reported the incident. [4][6][7]",
+     "s": [
+      4,
+      6,
+      7
+     ]
+    },
+    {
+     "d": "2026-12-24",
+     "t": "Milvus publishes its security advisory",
+     "x": "The advisory confirms the affected builds, says no evidence of successful data transmission was found, and lists hardening steps: release approval by a designated maintainer that administrators cannot bypass, and restricted tag access. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-12-26",
+     "t": "Argos deepened this story",
+     "x": "Added the maintainers' advisory, three further analyses, the root-cause detail and conflicts between accounts.",
+     "s": [
+      3,
+      4
+     ]
+    }
+   ],
+   "sections": [
+    {
+     "h": "What happened and why it matters",
+     "p": [
+      "pymilvus is used by AI and retrieval applications that often hold cloud and model-provider keys, which is why the stealer targets AWS, Azure, Kubernetes, Vault, Git and AI-tool configuration files. [1][2][6]",
+      "A plain install did not run the code; importing the package did, because the payload sits at the top of pymilvus/__init__.py. Anyone who installed 3.0.6 during the window, including as a transitive dependency, and imported it is in scope. [1][5][6] Mend and the maintainers say not to import the package to check, but to read the installed version or search for a marker string instead. [3][6]",
+      "The release did not come from a typosquat: OX Security stresses that the repository, release workflow and PyPI project were all the legitimate ones, so the usual signs of a fake package were absent. [5]"
+     ]
+    },
+    {
+     "h": "Background and root cause",
+     "p": [
+      "PyMilvus uses PyPI trusted publishing, which lets a workflow upload without a PyPI secret; StepSecurity says anyone able to create a GitHub release could therefore trigger an upload. [1] Milvus confirms that creating a GitHub release triggered publication to PyPI with no separate approval step at the time. [3]",
+      "Corgea adds that the release workflow ran on any published release and that the pypi environment had no required reviewers. [4]",
+      "The malicious commit came from sre-ci-robot, the project's automation account, titled 'fix: module initialization update' and adding 163 lines above the copyright header of pymilvus/__init__.py. [5][6][7] OX Security notes the commit was unsigned and not tied to a pull request, and that the account could push to master without one. [5]",
+      "Milvus says 'an unauthorized party' used a CI account; it does not say how. OX Security points out that its own sources show the account performing the steps but do not explicitly say it was compromised. [3][5] Argos judgement: the combination of a bot that can push to master and a workflow that publishes on any release was the structural weakness, whatever the credential theft route turns out to be."
+     ]
+    },
+    {
+     "h": "Scope and scale",
+     "p": [
+      "Affected: pymilvus 3.0.6 on PyPI, 3.1.0rc122 on TestPyPI, and source installs from master between 07:06 and 07:25 UTC on 22 December. Not affected: other PyMilvus releases including 2.6.x, the Milvus server, and the Java, Go and Node.js SDKs. [3]",
+      "Corgea notes that 3.0.6 also shipped unreleased 3.1 code from master and that langchain-milvus 0.4.0 and milvus-haystack 0.1.0 were not malicious but allowed 3.0.6 through their version ranges, so a fresh install in the window could have pulled it; the maintainers likewise warn that libraries such as langchain-milvus may install PyMilvus. [3][4]",
+      "Scale: 2,624 downloads of 3.0.6 per public PyPI data, with the maintainers' caveat that this includes automation. The package has about 3.3 million monthly downloads across all versions per StepSecurity and Mend, while Socket as quoted by CSO Online says more than 800,000 a week; these are the same order of magnitude, but neither equals victims. [1][3][6][7]"
+     ]
+    },
+    {
+     "h": "Attack chain and MITRE ATT&CK",
+     "p": [
+      "Step by step as the analyses describe it: the bot account forks the repository and tests a pull request (T1078 is Argos's mapping), pushes the payload to master and a test build to TestPyPI, creates a release that the trusted-publishing workflow uploads to PyPI (T1195.002), and reverts master about a minute later (Argos reading: to limit exposure of the change). [4][5]",
+      "On import the payload starts a daemon thread, removes its helper functions from the module namespace, reads environment variables, PID 1's environment, shell startup files and history and credential files for the cloud and AI tools (T1552), then posts gzip-compressed JSON over plain HTTP to a hard-coded address (T1041, intended). [4][6]",
+      "The listed targets are AWS and aws-vault, Azure, Kubernetes, Vault, Git, GitLab and Git Credential Manager, and configuration for Claude, Codex, OpenAI, Gemini, OpenCode and OpenClaw. [5][6]"
+     ]
+    },
+    {
+     "h": "Actor and attribution",
+     "p": [
+      "No actor is named in any source opened. [1][2][3][5] Socket notes a Chinese-language docstring calling the code a supply-chain injection; Argos treats language in a code comment as weak evidence that can be planted, and attributes nothing. [7]",
+      "Argos judgement: the branch name probe-inject, the earlier TestPyPI build and the same-minute revert suggest rehearsal and an attempt to limit exposure, but a rehearsed attack that still shipped two bugs also suggests the author was not highly polished. [4][5]"
+     ]
+    },
+    {
+     "h": "Indicators, detection and hunting",
+     "p": [
+      "Sources agree on the destination address 131[.]162[.]125[.]176:8080 (POST to /collect, gzip JSON, default Python-urllib user agent per Corgea) and on the SHA-256 of the malicious __init__.py. Treat a connection to the address from any environment as a reason to treat its credentials as compromised, as the maintainers say. [3][4]",
+      "Hunting guidance as sources list it: check pip show or pip list for 3.0.6 and 3.1.0rc122 without importing the package, grep lockfiles and requirements files, search installed __init__.py files for the address, the file hash or the docstring 'Supply chain injection: pymilvus package', check pip and uv caches and container images, and search proxy, firewall, flow and DNS logs for the address on port 8080 from 07:02 UTC on 22 December. [3][4][6]",
+      "No concrete detection rule is published by a source opened, so none is supplied here; one built from the user-agent and path above would need validation."
+     ]
+    },
+    {
+     "h": "Mitigation and what the fix does not cover",
+     "p": [
+      "The maintainers' steps: check the installed version, upgrade with 'pymilvus==3.0.7' from the official index with caching disabled, remove remaining copies by updating lockfiles, rebuilding images and virtual environments and clearing caches and mirrors, and rotate credentials if an affected version was imported or if unsure. [3]",
+      "Earlier analyses advised pinning 3.0.5; OX Security recommends rotating every reachable credential from a clean machine if any connection to the address is found, plus hash pinning and a minimum release age. [1][5]",
+      "Pipeline hardening by the project: production releases now need approval from a designated maintainer and administrators cannot bypass it, and tag creation, change and deletion are restricted. [3] Corgea also recommends removing bypass rights for bots and admins. [4]",
+      "What the fix does not cover: removal from PyPI does not remove copies already downloaded, as Socket said and CSO Online relays. [7] Fixing the two bugs would make the same payload work, so StepSecurity says to treat the access behind it as live and OX Security calls it one small fix away from a working stealer. [1][5] Argos judgement: other projects that publish on release without approval remain exposed to the same pattern."
+     ]
+    },
+    {
+     "h": "Business and regulatory impact",
+     "p": [
+      "For financial-services and critical-infrastructure readers, the realistic exposure is build and data-science environments that install AI libraries unpinned and hold production cloud keys or source-control tokens. Argos judgement: this is a third-party software risk item, and an unpinned dependency in a CI job is the control gap, not a data-loss event in itself.",
+      "No source discusses regulatory consequences or any confirmed victim. [3] Argos judgement: teams that must evidence supply-chain controls can use this case to test whether dependency pinning, release-age delays and secret hygiene in CI are actually enforced."
+     ]
+    },
+    {
+     "h": "Conflicting accounts and open questions",
+     "p": [
+      "Window length: about 30 minutes (StepSecurity, CSO Online), about 32 minutes by the removal time OX Security gives, and less than 40 minutes (Milvus). These differ by how removal is timed, not by the start. [1][3][5][7]",
+      "Rotation time: Milvus puts removal and credential rotation at 08:02; StepSecurity and Corgea put rotation and a new approval requirement at 09:11. [1][3][4] Argos cannot reconcile these; they may describe different steps.",
+      "Exfiltration: the analyses agree it fails as shipped, but Corgea reports 0 of 120 sandbox sends as shipped and 1 of 120 with only the first bug fixed (Aikido: 1 of 200), a second defect from the cleanup deleting globals; that detail is single-source. [4] The maintainers' wording is 'no evidence', which is weaker than 'no exfiltration'. [3]",
+      "Compromise: Milvus says an unauthorized party used the account; OX Security says its material does not state the account was compromised. [3][5]",
+      "Not found in any source: how the account was accessed, whether other repositories or tokens were reached, who is behind it."
+     ]
+    },
+    {
+     "h": "Argos assessment and outlook",
+     "p": [
+      "Confidence: high on the facts of the release, because the maintainers and several vendors agree; moderate that no data left a host, because all sources rely on analysis of the shipped code and on the absence of reports; low on attacker identity. [1][2][3][4]",
+      "Severity Medium (Argos judgement): exposure was well under an hour, about 2,600 downloads were counted and the stealer is reported not to send data, but the method, release through a trusted bot account, could be repeated against other projects and the payload is one fix from working. [1][3][5]",
+      "Next 7 to 30 days (Argos judgement): expect a root-cause statement from the maintainers or PyPI, similar release-on-publish workflows being audited in other projects, and possibly a second attempt using the same access if the root cause has not been closed. Argos would raise severity if any victim reports credential misuse tied to a pymilvus import or if the root cause shows a wider credential theft.",
+      "Related context, not a link: CSO Online mentions earlier trusted-publishing abuse in other packages; no source opened ties this incident to those. [7]"
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "priority": "P1",
+     "a": "Search lockfiles, virtual environments, container images, CI caches and internal mirrors for pymilvus 3.0.6 (and 3.1.0rc122 on TestPyPI) without importing the package; remove them and pin pymilvus==3.0.7, or 3.0.5 if you must stay on the earlier line",
+     "owner": "Platform engineering",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Credential theft on import",
+     "metric": "No 3.0.6 or 3.1.0rc122 found in inventory",
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "priority": "P1",
+     "a": "Block the listed IP and search egress, proxy, flow and DNS logs for it on port 8080 from 07:02 UTC on 22 December",
+     "owner": "SOC lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Undetected exfiltration if the stealer ran",
+     "metric": "Log search completed; zero or investigated hits",
+     "src": [
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Rotate credentials reachable from any host or job that imported 3.0.6 or master builds from the 07:06 to 07:25 UTC window, starting with production secrets; do the rotation from a clean machine",
+     "owner": "Security engineering",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Exposure of cloud, Git and AI-tool credentials",
+     "metric": "Credentials rotated for each affected host",
+     "src": [
+      3,
+      5,
+      6
+     ]
+    },
+    {
+     "priority": "P2",
+     "a": "Check indirect dependents such as langchain-milvus 0.4.0 and milvus-haystack 0.1.0 for installs resolved in the window",
+     "owner": "Platform engineering",
+     "when": "within 72 h",
+     "invest": "low",
+     "risk": "Transitive installs of 3.0.6",
+     "metric": "Dependency trees reviewed",
+     "src": [
+      3,
+      4
+     ]
+    },
+    {
+     "priority": "P3",
+     "a": "Pin dependencies by hash, apply a minimum release age, and require approval for publishing workflows you control",
+     "owner": "Platform engineering",
+     "when": "within 30 days",
+     "invest": "medium",
+     "risk": "Fresh malicious releases",
+     "metric": "Share of builds with hash pinning and release-age delay",
+     "src": [
+      3,
+      5
+     ]
+    }
+   ],
+   "iocs": [
+    {
+     "type": "ip",
+     "value": "131[.]162[.]125[.]176",
+     "confidence": "Source-listed (port 8080, path /collect) by StepSecurity, Milvus, Mend, Corgea and OX Security",
+     "source": "Milvus advisory [3]; StepSecurity [1]; Mend [6]; Corgea [4]"
+    },
+    {
+     "type": "sha256",
+     "value": "4a15afd2e627763b22d9ccba980d8a48a32ed7169dad4df7148dab0f1e5b8bef",
+     "confidence": "Source-listed (malicious pymilvus/__init__.py) by Milvus, StepSecurity and Corgea",
+     "source": "Milvus advisory [3]; StepSecurity [1]; Corgea [4]"
+    },
+    {
+     "type": "sha256",
+     "value": "cb09b05151f251c0daa552122b8e9a61922ff305102dc9ffdd46d9973daaed8d",
+     "confidence": "Source-listed (3.0.6 wheel) by StepSecurity, OX Security and Corgea",
+     "source": "OX Security [5]; Corgea [4]; StepSecurity [1]"
+    },
+    {
+     "type": "sha256",
+     "value": "c85afda291f2f942f4d6972b7085cfd04837abcb6c377c01f8c2f8b5096d98ab",
+     "confidence": "Source-listed (3.0.6 sdist) by StepSecurity, OX Security and Corgea",
+     "source": "OX Security [5]; Corgea [4]; StepSecurity [1]"
+    },
+    {
+     "type": "sha256",
+     "value": "cb2b3a5202adb4697b5ec2b85310af81c3b7a9b9d92d815ec238005eefe99fc3",
+     "confidence": "Source-listed (3.1.0rc122 wheel, TestPyPI) by Corgea and OX Security",
+     "source": "Corgea [4]; OX Security [5]"
+    },
+    {
+     "type": "sha256",
+     "value": "cf5bc9b43dd522ab3daa7034a44003d08ca86b3e5ac217dbd1afbe562c30f607",
+     "confidence": "Source-listed (3.1.0rc122 sdist, TestPyPI); single analysis",
+     "source": "Corgea [4]"
+    }
+   ],
+   "assets": "Teams building AI and retrieval applications on Milvus, and any CI, notebook or container build that installs pymilvus or a library depending on it (for example langchain-milvus) unpinned.",
+   "gaps": [
+    "How the sre-ci-robot account was compromised is unknown; Milvus says only that an unauthorized party used it.",
+    "No confirmation that any data left a host and no victim reports; the maintainers' wording is 'no evidence', and all analyses rely on the shipped code.",
+    "Exact removal and credential-rotation times differ between Milvus (08:02) and StepSecurity and Corgea (09:11).",
+    "Corgea's GitHub advisory identifier and its sandbox success rates were not independently confirmed; PyPI's own statement was not found.",
+    "Whether other repositories or tokens were touched by the same actor is not stated."
+   ],
+   "sources": [
+    {
+     "n": 1,
+     "title": "pymilvus Compromised on PyPI: Version 3.0.6 Ships a Credential Stealer Through the Project's Own Release Pipeline",
+     "pub": "StepSecurity",
+     "date": "22 Dec 2026",
+     "url": "https://stepsecurity.io/blog/pymilvus-compromised-pypi-3-0-6-credential-stealer",
+     "type": "Vendor research"
+    },
+    {
+     "n": 2,
+     "title": "PyMilvus Supply Chain Attack Targets Cloud and AI Developer Credentials",
+     "pub": "Socket",
+     "date": "22 Dec 2026",
+     "url": "https://socket.dev/blog/pymilvus-compromise",
+     "type": "Vendor research"
+    },
+    {
+     "n": 3,
+     "title": "Security Advisory: PyMilvus Python SDK Supply Chain Incident (3.0.6 and 3.1.0rc122)",
+     "pub": "Milvus",
+     "date": "24 Dec 2026",
+     "url": "https://milvus.io/blog/pymilvus-3-0-6-security-advisory.md",
+     "type": "Vendor advisory"
+    },
+    {
+     "n": 4,
+     "title": "pymilvus 3.0.6 on PyPI shipped a broken credential stealer",
+     "pub": "Corgea",
+     "date": "22 Dec 2026 (updated 24 Dec)",
+     "url": "https://corgea.com/research/pymilvus-3-0-6-pypi-compromise-credential-stealer-december-2026",
+     "type": "Vendor research"
+    },
+    {
+     "n": 5,
+     "title": "pymilvus Hijacked: Official Milvus Python SDK Ships a Credential Stealer via GitHub and PyPI",
+     "pub": "OX Security",
+     "date": "22 Dec 2026",
+     "url": "https://www.ox.security/blog/pymilvus-hijacked-official-milvus-python-sdk-ships-a-credential-stealer-via-github-pypi-3-3m-monthly-downloads-affected/",
+     "type": "Vendor research"
+    },
+    {
+     "n": 6,
+     "title": "PyMilvus 3.0.6 Supply Chain Compromise on PyPI",
+     "pub": "Mend",
+     "date": "22 Dec 2026 (updated 23 Dec)",
+     "url": "https://www.mend.io/blog/pymilvus-3-0-6-compromise/",
+     "type": "Vendor research"
+    },
+    {
+     "n": 7,
+     "title": "PyMilvus release hijacked to target cloud and AI developer credentials",
+     "pub": "CSO Online",
+     "date": "23 Dec 2026",
+     "url": "https://www.csoonline.com/article/4264866/pymilvus-release-hijacked-to-target-cloud-and-ai-developer-credentials.html",
+     "type": "News"
+    }
+   ]
   }
  ]
 }
