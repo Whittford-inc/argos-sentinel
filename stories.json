@@ -50803,7 +50803,7 @@
    "severity": "Medium",
    "topic": "State-linked espionage",
    "started": "2022-12",
-   "updated": "2026-12-20",
+   "updated": "2026-12-26",
    "takeaways": [
     "Microsoft published analysis on 11 December of three .NET tools used by Secret Blizzard: the ShadowWraith backdoor, the FrostyStash framework and the FrostyMorph obfuscator. [1]",
     "CISA attributes Secret Blizzard to Center 16 of Russia's FSB; Google and ESET track the same actor as Turla. [1][2][3]",
@@ -50844,6 +50844,14 @@
     }
    ],
    "timeline": [
+    {
+     "d": "2026-12-26",
+     "t": "Microsoft post re-read on microsoft.com",
+     "x": "The page shows publication on 11 December and a modified date of 16 December, lists the same five SHA-256 hashes and Defender detections, and gives mitigations (network protection, tamper protection, EDR in block mode, attack surface reduction rules) but no concrete hunting queries. [1]",
+     "s": [
+      1
+     ]
+    },
     {
      "d": "2022-12",
      "t": "Earliest development",
@@ -51052,7 +51060,8 @@
     {
      "h": "Filling the gaps: checked 15 December",
      "p": [
-      "Two write-ups of the Microsoft report agree on the geography: ShadowWraith activity centres on Asia and the Middle East, FrostyStash on Europe, Asia and South America, and both sub-clusters target Ukrainian networks.[7] Microsoft's report does not describe how either tool is first delivered; delivery methods in circulation come from earlier research on STOCKSTAY.[6]"
+      "Two write-ups of the Microsoft report agree on the geography: ShadowWraith activity centres on Asia and the Middle East, FrostyStash on Europe, Asia and South America, and both sub-clusters target Ukrainian networks.[7] Microsoft's report does not describe how either tool is first delivered; delivery methods in circulation come from earlier research on STOCKSTAY.[6]",
+      "Update 26 December: Microsoft's blog page itself was opened (a stored copy of the page) and its hash table, Defender detection names and attribution wording match what this story already carried, so the earlier caveat about a republished copy no longer applies to those items. [1] The page names no concrete hunting queries, so any rule built from its behaviour notes needs Argos-side validation. [1]"
      ]
     },
     {
@@ -51149,7 +51158,7 @@
     "Hashes were read through a page summariser; check them against the Microsoft post before blocking. [6]",
     "Google's detection rule bodies and the full YARA text were not in the page text opened. [2]",
     "The ATT&CK mapping is Argos's; neither Microsoft nor Google lists technique identifiers beyond one. [1][2]",
-    "Microsoft's report was read via a republished copy of the blog post on 20 December; confirm hashes and detection names on microsoft.com before blocking [1]"
+    "Microsoft's own page was opened directly on 26 December and matched the five-hash table, the Defender detection names and the attribution wording already used here; it still gives no hunting queries, only behaviours (in-memory C# compilation, window messages between FrostyStash components). [1]"
    ],
    "related": {
     "q": "Turla"
