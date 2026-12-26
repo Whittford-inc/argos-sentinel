@@ -32795,16 +32795,17 @@
   },
   {
    "id": "acronis-backup-plugin-87887-2026-12",
-   "title": "Acronis Backup plugin for cPanel: after CVE-2026-87887, two more flaws now carry CVE numbers (CVE-2026-152070 and CVE-2026-152079) and sit on CISA's exploited list; the fixed build is reported differently",
+   "title": "Acronis Backup plugin for cPanel: after CVE-2026-87887, CVE-2026-152070 and CVE-2026-152079 are on CISA's exploited list; Acronis's changelog puts the fix at HF5 build 1039 and a further HF6 build 1040, while earlier reports named build 1036",
    "status": "Developing",
    "severity": "High",
    "topic": "Software supply chain",
    "started": "2026-12-03",
-   "updated": "2026-12-19",
+   "updated": "2026-12-26",
    "takeaways": [
+    "Acronis's own changelog lists cPanel & WHM plugin 1.9.3 HF5 as build 1039 (dated 11 December) and HF6 as build 1040 (dated 17 December); both require the Acronis Cyber Cloud service and protection agent to be on C26.11 first. [14] SecurityWeek says HF5 fixes the two exploited flaws plus three high-severity bugs and one medium, and HF6 fixes three further defects with no evidence of exploitation. [12]",
     "CISA added CVE-2026-152070 (SEC-12765, improper authorization in system log collection) and CVE-2026-152079 (SEC-12778, OS command injection), both leading to local privilege escalation, to its exploited-flaw catalogue on 18 December; Argos's local copy shows a federal due date of 1 January 2027. [8][9]",
-    "One aggregator reports CVSS 8.8 for both and a fix in build 1.9.3.1039 or later, while Help Net Security reported hotfix 1.9.3.1036 (HF5); Argos could not open Acronis's advisory pages, so the correct fixed build must be confirmed with Acronis. [6][8]",
-    "Acronis now reports limited, targeted exploitation of two further flaws in the cPanel & WHM plugin, tracked internally as SEC-12765 and SEC-12778, and has shipped hotfix build 1.9.3.1036 (HF5) fixing six vulnerabilities, one High and five Medium; this is relayed by Help Net Security. [6]",
+    "CVSS 3.0 is 8.8 for both new flaws, and the fixed build is 1.9.3.1039 (HF5) or later, with 1.9.3.1040 (HF6) the newest; Help Net Security's earlier figure of 1.9.3.1036 conflicts with the vendor changelog and should be treated as superseded, although Argos cannot say why the numbers differ. [6][10][14]",
+    "Acronis now reports limited, targeted exploitation of two further flaws in the cPanel & WHM plugin, tracked internally as SEC-12765 and SEC-12778, and has shipped hotfix build 1.9.3.1036 (HF5) fixing six vulnerabilities, one High and five Medium; this is relayed by Help Net Security. [6] The Canadian Centre for Cyber Security issued alert AV26-1281 on 17 December, updated 18 December, repeating that Acronis says both are exploited. [13]",
     "Servers that were updated to 1.9.3.1031 for CVE-2026-87887 need updating again, and 1.9.4 still had no fixed build as of 16 December. [6]",
     "Acronis disclosed CVE-2026-87887 (CVSS 7.5) on 3 December in its backup add-ons for cPanel & WHM and Plesk, and reported limited, targeted attacks against cPanel & WHM. [1][4]",
     "An unauthenticated remote caller can read sensitive information; the published vector rates confidentiality impact only, not code execution. [2][3]",
@@ -32822,6 +32823,18 @@
      "id": "T1552",
      "label": "Unsecured Credentials",
      "note": "Argos mapping of the risk if readable data includes secrets; not confirmed. [2]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1068",
+     "label": "Exploitation for Privilege Escalation",
+     "note": "Argos mapping: both newly exploited flaws are described as local privilege escalation. [10][12]"
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1059.004",
+     "label": "Command and Scripting Interpreter: Unix Shell",
+     "note": "Argos mapping for the OS command injection flaw CVE-2026-152079; no source describes the attacker's commands. [10]"
     }
    ],
    "timeline": [
@@ -32870,9 +32883,10 @@
     {
      "d": "2026-12-15",
      "t": "Hotfix HF5 for two newly exploited flaws",
-     "x": "Acronis released build 1.9.3.1036, according to Help Net Security's 16 December report that it shipped on Tuesday. [6]",
+     "x": "Acronis released build 1.9.3.1036, according to Help Net Security's 16 December report that it shipped on Tuesday. [6] Acronis's changelog later lists HF5 as build 1039, dated 11 December, which conflicts with this report's build number and date. [14]",
      "s": [
-      6
+      6,
+      14
      ]
     },
     {
@@ -32918,6 +32932,61 @@
       6,
       8,
       9
+     ]
+    },
+    {
+     "d": "2026-12-11",
+     "t": "HF5 build 1039 dated in vendor changelog",
+     "x": "Acronis's changelog dates 1.9.3 HF5, build 1039, to 11 December; SecurityWeek says it fixes the two exploited flaws. Whether it was available to customers before the 15 December advisory is not stated. [12][14]",
+     "s": [
+      12,
+      14
+     ]
+    },
+    {
+     "d": "2026-12-15",
+     "t": "Acronis advisory first published",
+     "x": "SecurityWeek says Acronis's advisory was first published on 15 December and updated on 17 December, and states that both flaws were exploited in limited, targeted attacks. [12]",
+     "s": [
+      12
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "HF6 build 1040, Canadian alert and CVE records",
+     "x": "Acronis's changelog dates HF6, build 1040, to 17 December. The Canadian Centre for Cyber Security issued AV26-1281 the same day. [13][14] SecurityWeek instead says HF6 was released on Friday (18 December), a one-day difference from the changelog date. [12]",
+     "s": [
+      12,
+      13,
+      14
+     ]
+    },
+    {
+     "d": "2026-12-19",
+     "t": "SecurityWeek reports the two flaws as exploited",
+     "x": "Report describes HF5 as the fix for both exploited flaws and HF6 as fixing three more defects with no known exploitation. [12]",
+     "s": [
+      12
+     ]
+    },
+    {
+     "d": "2026-12-21",
+     "t": "eSecurity Planet publishes response guidance",
+     "x": "Advises updating pre-HF5 and HF5 installs to HF6 and gives compromise-check steps; reports the 1 January 2027 federal deadline. [11]",
+     "s": [
+      11
+     ]
+    },
+    {
+     "d": "2026-12-26",
+     "t": "Argos update",
+     "x": "Story deepened with Acronis's changelog, the Canadian alert and three further reports; fixed-build conflict resolved in favour of the vendor changelog, with remaining differences listed. [10][11][12][13][14]",
+     "s": [
+      10,
+      11,
+      12,
+      13,
+      14
      ]
     }
    ],
@@ -32993,13 +33062,16 @@
     {
      "h": "Where sources differ",
      "p": [
-      "Acronis's exploitation warning names cPanel & WHM only, and HOL says Acronis reports no evidence of Plesk exploitation, although Plesk builds are affected. [1][4] securityonline.info contains an internal inconsistency, saying the CVE was not yet in KEV as of an earlier catalogue version while its own update says it was added on 3 December. [5]"
+      "Acronis's exploitation warning names cPanel & WHM only, and HOL says Acronis reports no evidence of Plesk exploitation, although Plesk builds are affected. [1][4] securityonline.info contains an internal inconsistency, saying the CVE was not yet in KEV as of an earlier catalogue version while its own update says it was added on 3 December. [5]",
+      "Fixed build and dates: Help Net Security reported HF5 as build 1.9.3.1036 shipped on a Tuesday, while Acronis's changelog lists HF5 as build 1039 dated 11 December and The Hacker News, SecurityWeek and eSecurity Planet all give 1.9.3.1039. [6][10][11][12][14] Argos cannot tell from the pages opened whether 1036 was an earlier build, a typing error or a pre-release; the changelog is the primary source and takes precedence.",
+      "HF6 date: the changelog and eSecurity Planet give 17 December, with the advisory on 18 December, while SecurityWeek says Friday (18 December). [11][12][14] Severity count of the HF5 fixes: Help Net Security says six flaws, one High and five Medium, whereas SecurityWeek describes the two exploited flaws plus three high-severity bugs and one medium, and The Hacker News says four further cPanel flaws, three high and one medium. [6][10][12] These differ in how they grade the same six flaws and Argos has not resolved it. KEV status: The Hacker News says neither new CVE was in KEV as of its article date, whereas CISA's listing on 18 December is reported by eSecurity Planet and SecurityWeek and is in Argos's local catalogue copy. [9][10][11][12] Argos reads this as a difference in when the pages were written."
      ]
     },
     {
      "h": "What is not known",
      "p": [
-      "Not known: the vulnerable endpoint, the data exposed, the number of victims, who is attacking and whether Plesk servers have been targeted. [3][4] Argos could not open the Acronis advisory page or CISA's alert directly, so vendor statements are relayed by the publications cited."
+      "Not known: the vulnerable endpoint, the data exposed, the number of victims, who is attacking and whether Plesk servers have been targeted. [3][4] Argos could not open the Acronis advisory page or CISA's alert directly, so vendor statements are relayed by the publications cited.",
+      "Update 26 December: still unpublished in the pages opened are the identities of the four further cPanel flaws (The Hacker News gives no CVE numbers for them), the victims, the dates of first exploitation, the attacker and any indicators. [10][11][12] Acronis's own advisory pages for SEC-12765 and SEC-12778 and the update bulletins need JavaScript and returned no content to Argos, so advisory text is relayed by news reports and by the Canadian alert. [13]"
      ]
     },
     {
@@ -33045,39 +33117,74 @@
      ]
     },
     {
+     "h": "Update 26 December: build chronology from the vendor changelog",
+     "p": [
+      "Acronis's public changelog for the cPanel & WHM plugin lists three recent hotfix builds on the 1.9.3 line: HF4, build 1031, dated 30 November; HF5, build 1039, dated 11 December; and HF6, build 1040, dated 17 December. [14] HF4 needed the Acronis Cyber Cloud service and protection agent on C26.02, while HF5 and HF6 both need C26.11, so a server cannot simply take the new plugin without the platform and agent being on the newer release first. [14]",
+      "The changelog links each hotfix to its own advisory bulletin and lists no functional changes beyond security fixes. [14] The Canadian Centre for Cyber Security's alert names affected builds as anything before 1.9.3.1039 and cites the two internal advisory IDs, SEC-12765 for the improper authorization flaw and SEC-12778 for the command injection. [13]",
+      "SecurityWeek reports that HF5 closes the two exploited flaws together with three further high-severity defects and one medium weakness, covering sensitive information disclosure, arbitrary file modification and local privilege escalation, and that HF6 closes three more defects, two of them high-severity local privilege escalations, with Acronis saying it has no evidence of their exploitation. [12] The Hacker News adds that four further cPanel flaws were fixed in HF5 without a stated exploitation, and that the separate Plesk extension has four new high-severity flaws, none reported exploited, fixed in build 1.8.13.666. [10] The Plesk detail rests on one source. [10]",
+      "Argos view: a server on build 1039 is protected against the two exploited flaws but not against the two further local privilege escalations in HF6, and a server left on build 1031 from the 3 December fix is exposed to both exploited flaws. This is Argos's reading of the vendor and press accounts; the advisory text could not be read."
+     ]
+    },
+    {
+     "h": "Update 26 December: exposure model and what 'local' means here",
+     "p": [
+      "Both newly exploited flaws are classed as local privilege escalation with CVSS 3.0 of 8.8, needing low existing privileges and no user interaction. [10][11] On shared hosting, where customers hold separate accounts on one server, eSecurity Planet notes that such a flaw could undermine isolation between customer accounts. [11] It gives no count of affected deployments, and neither do the other pages opened. [10][11][12]",
+      "Argos view: for a hosting provider the realistic precondition is any foothold on the server, such as a compromised customer website or a stolen low-privilege credential, so the risk grows with the number of tenants and with how many sites run outdated software. This is an inference, not stated by a source.",
+      "Acronis has described exploitation as limited and targeted, but has not shared details on victims, dates or outcomes. [10][12] The record of exploitation in this plugin family is now three rounds in about four months: CVE-2026-87886 in September, CVE-2026-87887 in early December and these two in mid-December. [10][11][12]"
+     ]
+    },
+    {
+     "h": "Update 26 December: response and compromise-check guidance",
+     "p": [
+      "eSecurity Planet's guidance is to move any 1.9.3 build before 1039, and build 1039 itself, to HF6, to verify the install and investigate possible compromise on 1040, and to confirm branch-specific steps with Acronis for 1.9.4, where earlier reports advised a downgrade to 1.9.3 pending a fixed build. [11][12] The Hacker News also reports that no fixed 1.9.4 build existed at the time. [10]",
+      "Compromise checks reported by the sources are: look for unexpected changes to protection plans and for unknown pre- or post-commands in Backup Options; if compromise is suspected, delete the local API client and register a new hosting panel API client with a new ID and secret. [6][10][12] eSecurity Planet adds generic steps: review authentication, system and backup logs for unauthorised privilege changes and persistent access, preserve evidence and isolate suspect servers, audit backup configuration including storage and retention, rotate exposed credentials, enforce least privilege and test restores from trusted copies. [11]",
+      "The pages opened do not say whether patching removes access an attacker already obtained, and none lists log signatures or indicators of compromise. [10][11][12] Argos therefore treats any server that ran an affected build while exposed to untrusted local users between early December and its patch date as potentially compromised until reviewed. (Argos judgement.)"
+     ]
+    },
+    {
+     "h": "Update 26 December: business and regulatory impact for financial services",
+     "p": [
+      "Argos view: financial firms rarely run this plugin themselves, but the web agencies, marketing hosts and managed-service suppliers that serve them often do. A privilege escalation on a shared host can expose customer-site credentials, database passwords and backup contents held for those firms, so the supplier question is worth asking: which build, when patched, and whether the Backup Options and API client were reviewed. No source in this set reports any customer data loss.",
+      "For US federal civilian agencies, CISA's KEV listing on 18 December set a remediation deadline of 1 January 2027. [11][12] The listing does not bind private firms, but regulators and auditors commonly use it as a reference for patch timeliness (Argos view)."
+     ]
+    },
+    {
      "h": "Argos assessment and outlook",
      "p": [
-      "Argos rates this High and Developing. Confidence in the CVE-2026-87887 facts is high and in the two newer flaws moderate, because they rest on one publication relaying the vendor. [1][3][6]",
-      "Over the next 7 to 30 days Argos expects CVE assignments or more detail for the HF5 fixes, a fixed 1.9.4 build and continued probing of hosting servers that patched once and stopped. A KEV listing for either new flaw, or evidence of takeover through modified backup commands, would be grounds to raise severity. These are Argos's judgements."
+      "Argos rates this High and Developing. Confidence in the CVE-2026-87887 facts is high. Confidence in the two newer flaws has risen to moderate-to-high, because exploitation is now stated by the vendor via SecurityWeek and The Hacker News, by the Canadian Centre for Cyber Security and by CISA's KEV listing. [10][12][13] Confidence in the fixed-build detail is moderate: the vendor changelog is clear, but earlier reporting named a different build. [6][14]",
+      "Over the next 7 to 30 days Argos expects more detail on the four unnamed cPanel flaws and the Plesk fixes, a fixed 1.9.4 build, and continued probing of hosting servers that patched once and stopped at an earlier hotfix. Evidence of attackers moving from this plugin into customer data, or exploitation of the HF6 flaws, would be grounds to raise severity to Critical. These are Argos's judgements."
      ]
     }
    ],
    "actions": [
     {
      "priority": "P1",
-     "a": "Update the Acronis Backup plugin on every cPanel & WHM server to the newest 1.9.3 build Acronis lists (at least 1.9.3.1036, and 1.9.3.1039 if confirmed) and confirm with Acronis which build closes CVE-2026-152070 and CVE-2026-152079",
+     "a": "Update the Acronis Cyber Cloud service and protection agent to C26.11, then update the Acronis Backup plugin on every cPanel & WHM 1.9.3 server to HF6 (build 1.9.3.1040); at least 1.9.3.1039 closes CVE-2026-152070 and CVE-2026-152079",
      "owner": "Hosting operations lead",
      "when": "within 24 h",
      "invest": "low",
      "risk": "Local privilege escalation on hosts already reached by an attacker",
-     "metric": "All servers on the confirmed fixed build; Acronis advisory SEC-12765 and SEC-12778 checked",
+     "metric": "All servers on build 1.9.3.1040; none on 1031, 1036 or earlier",
      "src": [
-      6,
-      8,
-      9
+      11,
+      12,
+      13,
+      14
      ]
     },
     {
      "priority": "P1",
-     "a": "Update cPanel & WHM servers to build 1.9.3.1036 (1.9.4: downgrade to patched 1.9.3) and confirm Plesk is at least 1.8.12-659",
+     "a": "On 1.9.4 servers follow Acronis's downgrade route to the patched 1.9.3 line and then update to HF6; confirm Plesk is at least 1.8.12-659 and check Acronis's newer 1.8.13.666 build (single source)",
      "owner": "Hosting operations lead",
      "when": "within 24 h",
      "invest": "low",
      "risk": "Unauthenticated data disclosure",
-     "metric": "All cPanel & WHM servers show 1.9.3.1036; Plesk servers show 1.8.12-659 or later",
+     "metric": "No 1.9.4 installs remain; Plesk servers show 1.8.12-659 or later",
      "src": [
+      1,
       6,
-      1
+      10,
+      12
      ]
     },
     {
@@ -33105,6 +33212,21 @@
       2,
       3
      ]
+    },
+    {
+     "priority": "P1",
+     "a": "On any server that ran an affected build, preserve evidence first, then review protection plans, pre/post commands and API clients, and replace the hosting panel API client where compromise is suspected",
+     "owner": "Security operations lead",
+     "when": "within 72 h",
+     "invest": "medium",
+     "risk": "Persistence or privilege escalation by an attacker already on the host",
+     "metric": "Review recorded per server; API client replaced where needed",
+     "src": [
+      6,
+      10,
+      11,
+      12
+     ]
     }
    ],
    "iocs": [],
@@ -33126,8 +33248,11 @@
     "No network indicators or exposure count; Acronis gives two configuration checks. [1]",
     "Checked 15 Dec, still not public: which sensitive data is exposed. [1]",
     "SEC-12765 and SEC-12778 have no published CVE IDs, scores or technical detail in the sources opened, and rest on one report. [6]",
-    "Update 19 Dec: CVE numbers are now known for SEC-12765 and SEC-12778 (CVE-2026-152070 and CVE-2026-152079), but the fixed build is reported as 1.9.3.1036 by Help Net Security and 1.9.3.1039 by an aggregator; Acronis's advisories could not be opened. [6][8][9]",
-    "Not verified: the 1 January 2027 due date rests on Argos's local KEV copy; CISA's site could not be opened. [9]"
+    "Update 26 Dec: CVE numbers are known and Acronis's changelog lists HF5 as build 1039 (11 Dec) and HF6 as build 1040 (17 Dec); Help Net Security's earlier build 1036 remains unexplained. [6][14]",
+    "Not verified: the 1 January 2027 due date rests on Argos's local KEV copy; CISA's site could not be opened. [9]",
+    "Four further cPanel flaws fixed in HF5 have no CVE numbers in the pages opened; the HF5 flaw count and severity split differ between Help Net Security, SecurityWeek and The Hacker News. [6][10][12]",
+    "Acronis's advisory bulletins need JavaScript and could not be read; advisory content is relayed by news reports and the Canadian Cyber Centre. [13]",
+    "The Plesk 1.8.13.666 fixes rest on The Hacker News alone. [10]"
    ],
    "related": {
     "q": "Acronis"
@@ -33204,6 +33329,46 @@
      "date": "18 Dec 2026",
      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
      "type": "Government data"
+    },
+    {
+     "n": 10,
+     "title": "Hackers exploit two more Acronis Backup plugin flaws",
+     "pub": "The Hacker News",
+     "date": "Dec 2026",
+     "url": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html",
+     "type": "News"
+    },
+    {
+     "n": 11,
+     "title": "Hackers Exploit Two Acronis Backup Plug-In Flaws Affecting cPanel",
+     "pub": "eSecurity Planet",
+     "date": "21 Dec 2026",
+     "url": "https://www.esecurityplanet.com/vulnerabilities/news-acronis-backup-plugin-vulnerabilities/",
+     "type": "News"
+    },
+    {
+     "n": 12,
+     "title": "Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks",
+     "pub": "SecurityWeek",
+     "date": "19 Dec 2026",
+     "url": "https://securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks",
+     "type": "News"
+    },
+    {
+     "n": 13,
+     "title": "Acronis security advisory (AV26-1281)",
+     "pub": "Canadian Centre for Cyber Security",
+     "date": "17 Dec 2026, updated 18 Dec 2026",
+     "url": "https://www.cyber.gc.ca/en/alerts-advisories/acronis-security-advisory-av26-1281",
+     "type": "Government advisory"
+    },
+    {
+     "n": 14,
+     "title": "Acronis Backup for cPanel & WHM: release notes (builds 1031, 1039, 1040)",
+     "pub": "Acronis",
+     "date": "Nov to Dec 2026",
+     "url": "https://www.acronis.com/support/updates/changes.html?p=41411",
+     "type": "Vendor documentation"
     }
    ]
   },
@@ -36394,18 +36559,20 @@
   },
   {
    "status": "Developing",
-   "updated": "2026-12-18",
+   "updated": "2026-12-26",
    "id": "radnet-deephealth-erad-incidents-2026-12",
-   "title": "RadNet discloses three intrusions touching its DeepHealth imaging software unit since October; patient data possibly exposed, cloud services disrupted",
+   "title": "RadNet discloses three intrusions touching its DeepHealth imaging software unit since October; DeepHealth's own service page now shows hosted eRAD PACS taken offline on 19 December after suspicious activity, with no service yet listed as restored",
    "severity": "High",
    "topic": "Healthcare",
    "started": "2026-10",
    "takeaways": [
+    "DeepHealth's own service-update page, last updated 23 December, says hosted eRAD PACS systems were taken offline on 19 December as a precaution after suspicious activity involving eRAD PACS, with downtime extended to 22 December and customer outreach set for 28 December; it lists no service as restored yet. [13] This is the vendor's page and no other source opened confirms the 19 December event. [13]",
     "RadNet told the SEC on 11 December of three incidents tied to DeepHealth and its eRAD software, in October, November and December. [1][2]",
     "Attackers exploited a flaw in older eRAD versions in October to reach one customer's data; the company has not published a CVE or affected version numbers in the filing. [1][2]",
     "The December incident in DeepHealth's cloud forced services offline, interrupting some customers and some RadNet-owned centres, and is still being investigated. [1][5]",
     "RadNet reports potential patient data exposure for the October and November events and gives no count of people. [1][2]",
-    "Argos view: providers running eRAD on premises should not wait for a public advisory; ask DeepHealth which versions are affected and rotate integration credentials now. [1]"
+    "Argos view: providers running eRAD on premises should not wait for a public advisory; ask DeepHealth which versions are affected and rotate integration credentials now. [1]",
+    "The same page says the 4 to 5 December cloud incident is contained, that Microsoft updates applied on 8 to 12 December led to further interruptions, and that its investigation so far found no evidence those Microsoft vulnerabilities compromised customer or patient information. [13] Both Microsoft flaws it names are on CISA's exploited list per Argos's local copy. [14]"
    ],
    "frameworks": [
     {
@@ -36425,6 +36592,12 @@
      "id": "T1552",
      "label": "Unsecured Credentials",
      "note": "Argos mapping: the company suspended potentially exposed credentials."
+    },
+    {
+     "name": "MITRE ATT&CK",
+     "id": "T1195",
+     "label": "Supply Chain Compromise (trusted vendor platform)",
+     "note": "Argos mapping of the risk to customers of a hosted software supplier; no source states how any intruder entered DeepHealth's cloud. [13]"
     }
    ],
    "timeline": [
@@ -36505,6 +36678,84 @@
       7,
       8,
       9
+     ]
+    },
+    {
+     "d": "2026-11-02",
+     "t": "Integration server isolated (vendor page)",
+     "x": "DeepHealth's service page dates the November integration-server isolation to 2 November and says Mirth API customers should follow VPN instructions from DeepHealth. The filing gives only the month. [1][13]",
+     "s": [
+      1,
+      13
+     ]
+    },
+    {
+     "d": "2026-12-04",
+     "t": "Cloud incident (vendor page)",
+     "x": "DeepHealth's page dates the cloud incident to 4 to 5 December, when some services were taken offline, and says it is contained. [13]",
+     "s": [
+      13
+     ]
+    },
+    {
+     "d": "2026-12-08",
+     "t": "Microsoft updates applied, selected servers offline",
+     "x": "From 8 to 12 December DeepHealth applied Microsoft updates and took selected servers and gateways offline to check for activity, interrupting some services. It names an 8 December .NET fix (CVE-2026-142748) and a 10 December IIS fix (CVE-2026-105519). [13]",
+     "s": [
+      13
+     ]
+    },
+    {
+     "d": "2026-12-16",
+     "t": "Further trade reporting",
+     "x": "Radiology Business and GovInfoSecurity repeat the filing; RadNet declined further comment and did not answer questions on whether the incidents were AI-enhanced. [11][12]",
+     "s": [
+      11,
+      12
+     ]
+    },
+    {
+     "d": "2026-12-17",
+     "t": "HIPAA Journal report",
+     "x": "Reports the filing and a Command Zero expert's caution against assuming AI was behind the incidents; no HHS or state notification mentioned. [10]",
+     "s": [
+      10
+     ]
+    },
+    {
+     "d": "2026-12-19",
+     "t": "Hosted eRAD PACS taken offline (vendor page)",
+     "x": "After suspicious activity involving eRAD PACS, DeepHealth took hosted PACS systems offline as a precaution, expecting downtime through 21 December. Single source. [13]",
+     "s": [
+      13
+     ]
+    },
+    {
+     "d": "2026-12-20",
+     "t": "Downtime extended",
+     "x": "DeepHealth extended the downtime through 22 December; partners were offering temporary operational support. [13]",
+     "s": [
+      13
+     ]
+    },
+    {
+     "d": "2026-12-23",
+     "t": "Vendor page last updated",
+     "x": "More validation time is needed for hosted eRAD PACS v7, 8 and 9; customer outreach starts 28 December; no service is listed as restored. [13]",
+     "s": [
+      13
+     ]
+    },
+    {
+     "d": "2026-12-26",
+     "t": "Argos update",
+     "x": "Story deepened with DeepHealth's service page, three further reports and Argos's KEV copy; the December disruption is larger and longer than the filing implied. [10][11][12][13][14]",
+     "s": [
+      10,
+      11,
+      12,
+      13,
+      14
      ]
     }
    ],
@@ -36608,14 +36859,40 @@
      "p": [
       "Patient data: the filing says potential exposure of patient data was identified for October and November, and that December is still being assessed. [1] SecurityWeek repeats that wording. [7] The Record goes further, saying the October and November investigations found patient data was exposed and that each incident likely exposed it, and the law-firm page says data may have been exposed. [8][9] Argos relies on the filing's wording, which is the only primary text, and treats The Record's stronger phrasing as a reading of the same filing.",
       "AI: see the attribution section. The filing, SecurityWeek, The Record and the law-firm page do not agree on whether these incidents were AI-driven, and only the filing's text is primary. [1][7][8][9]",
-      "Timing: all accounts place the three incidents in October, November and December and the filing on 11 December; none gives a day for any incident, so the order inside each month is unknown. [1][7][8]"
+      "Timing: all accounts place the three incidents in October, November and December and the filing on 11 December; none gives a day for any incident, so the order inside each month is unknown. [1][7][8]",
+      "Update 26 December: the filing and trade press describe the December event as a cloud incident with services taken offline, while Radiology Business calls it an attempted hack that was contained. [1][12] DeepHealth's page puts the cloud incident on 4 to 5 December and says it is contained, yet also lists services still interrupted on 23 December and a separate precautionary PACS shutdown on 19 December, so 'contained' and 'restored' are different states. [13] The filing speaks of three incidents; the vendor page effectively describes more events (two October incidents, the cloud incident, Microsoft-update interruptions and the 19 December PACS shutdown). [1][13]"
+     ]
+    },
+    {
+     "h": "Update 26 December: DeepHealth's own service page shows a longer and wider disruption",
+     "p": [
+      "DeepHealth publishes a service-update page, last updated 23 December at 19:00 US Eastern, which is the most detailed primary account Argos has opened. [13] It describes October as two related earlier eRAD incidents affecting one customer, dates the integration-server isolation to 2 November, and dates the cloud incident to 4 to 5 December. [13] The 11 December filing gave only months, so these days are new. [1][13]",
+      "The page lists 16 services as interrupted, among them Diagnostic Suite, DeepHealth-hosted eRAD PACS v7 to 9, hosted eRAD RIS, eRAD Radar, Engagement Manager, patient and provider portals, Patient Check-in, TechLive and several AI products, and says no service is listed as restored yet. [13] Most other products, including customer-managed Operations Suite and eRAD RIS, South African deployments and several third-party AI products, are shown running. [13]",
+      "On 19 December, after suspicious activity involving eRAD PACS, DeepHealth took hosted PACS systems offline as a precaution; the downtime, first expected through 21 December, was extended through 22 December, and on 23 December the page said more validation time was needed for hosted PACS v7, 8 and 9, with customer outreach starting 28 December. [13] Partners were offering temporary operational support. [13] No other source opened reports this event or says what the suspicious activity was, so it is single-source, although the source is the vendor itself. [13]",
+      "For self-hosted eRAD PACS the page recommends checking with support and, for self-hosted portals, taking them offline immediately; it tells customers to wait for direct confirmation before resuming workflows and not to change connections to DeepHealth on the strength of the page alone. [13] Argos view: this wording implies DeepHealth is worried about customer-side exposure too, but the page does not say what was found."
+     ]
+    },
+    {
+     "h": "Update 26 December: the Microsoft web-server flaws named on the vendor page",
+     "p": [
+      "DeepHealth tells Windows customers to check systems against Microsoft guidance and install an 8 December .NET fix (CVE-2026-142748) and a 10 December IIS fix (CVE-2026-105519), noting that the 10 December update does not include the .NET fix. [13] It says its investigation so far found no evidence that these vulnerabilities compromised customer or patient information. [13]",
+      "Argos's local copy of CISA's exploited-vulnerability catalogue lists both: CVE-2026-142748, a .NET Framework code injection flaw in ASP.NET dynamic compilation allowing unauthenticated code execution, added 9 December with known ransomware use and a due date of 12 December, and CVE-2026-105519, an IIS path-equivalence flaw allowing unauthenticated code execution where ASP.NET Forms authentication and configuration-based restrictions are used, added 10 December with ransomware use marked unknown and a due date of 13 December. [14] CISA's own pages could not be opened. [14]",
+      "Argos view: the dates show DeepHealth was patching and inspecting servers in the same week it was dealing with the cloud incident, but no source says these flaws were the way into DeepHealth, and the vendor says it has no evidence of compromise through them. Treat any link as unproven."
+     ]
+    },
+    {
+     "h": "Update 26 December: expert and trade comment",
+     "p": [
+      "HIPAA Journal quotes Command Zero's Eric Hulse saying RadNet has not said AI was behind any of the incidents and that it should not be assumed. [10] GovInfoSecurity quotes the same expert urging providers to limit blast radius, rotate credentials and integration servers, retire old software versions and practise service restoration, and the Health Sector Coordinating Council's Greg Garcia saying AI's speed at finding vulnerabilities leaves defenders behind on patching. [11] These are commentary, not findings about RadNet. [10][11]",
+      "GovInfoSecurity says RadNet did not answer its questions, including whether all incidents were AI-enhanced, and Radiology Business says RadNet declined further comment. [11][12] Radiology Business describes the December event as an attempted hack against DeepHealth's cloud services that the company contained, while the filing and the vendor page describe service outages and isolation, so that article's wording understates the disruption. [1][12][13] HIPAA Journal gives RadNet's scale as 439 centres in 11 states and over 12 million procedures a year, consistent with The Record's 439 US sites. [8][10]"
      ]
     },
     {
      "h": "What is not known and what would change the assessment",
      "p": [
       "Unknown: affected versions, how the December intrusion began, whether data was taken, the number of people, and whether any demand has been made. [1][2]",
-      "The rating would rise with confirmed large-scale patient data theft, exploitation of eRAD at more customers, or a lasting loss of imaging services. It would fall if the investigation finds no data left the environment."
+      "The rating would rise with confirmed large-scale patient data theft, exploitation of eRAD at more customers, or a lasting loss of imaging services. It would fall if the investigation finds no data left the environment.",
+      "Update 26 December: still unknown are what the 19 December suspicious activity involved, whether the October to December events share an actor or entry point, whether any patient data left DeepHealth's environments, how many people and customers are affected, and when hosted PACS, RIS and portals return. [13] The vendor says it will notify affected organisations directly. [13] The rating would rise if hosted PACS stays unavailable into January or if data theft is confirmed."
      ]
     },
     {
@@ -36624,11 +36901,24 @@
       "Severity High: a company filing confirms exploitation, possible patient data exposure and a service outage at a clinical software supplier, but no scale is known. Status Developing.",
       "Confidence: high that the incidents occurred as described, since the company reports them; low on their scope and on any link between them.",
       "Outlook for 7 to 30 days: expect customer notifications or regulator entries if data exposure is confirmed, possible law-firm investigations and, possibly, a claim by a criminal group. This is judgement.",
-      "Update 18 December: three further accounts (SecurityWeek on 14 December, The Record on 15 December and a law-firm page on 14 December) add no new facts about cause, scale or actor beyond the filing; the new signal is early litigation interest. [7][8][9] Argos's rating and confidence are unchanged. Watch for a DeepHealth customer notice naming eRAD versions, a breach-portal entry or state attorney-general filing with a count, and a restoration statement for the December cloud environment (Argos judgement)."
+      "Update 18 December: three further accounts (SecurityWeek on 14 December, The Record on 15 December and a law-firm page on 14 December) add no new facts about cause, scale or actor beyond the filing; the new signal is early litigation interest. [7][8][9] Argos's rating and confidence are unchanged. Watch for a DeepHealth customer notice naming eRAD versions, a breach-portal entry or state attorney-general filing with a count, and a restoration statement for the December cloud environment (Argos judgement).",
+      "Update 26 December: severity stays High and status Developing, but the evidence has moved from a disclosure about possible exposure to a visible, multi-week loss of hosted imaging services at a software supplier, with a further suspicious-activity event on 19 December. [13] Confidence that the incidents occurred is high and confidence in scope remains low. Over 7 to 30 days Argos expects the 28 December customer outreach, a possible amended filing or breach-portal entry with counts, and law-firm or regulator interest; a claim by a criminal group or confirmed data theft would be grounds for Critical. These are Argos's judgements."
      ]
     }
    ],
    "actions": [
+    {
+     "priority": "P1",
+     "a": "If you run self-hosted or DeepHealth-hosted eRAD PACS or portals, follow DeepHealth's current service-page guidance: check with support before keeping PACS online, take self-hosted portals offline, and wait for direct confirmation before resuming; verify any DeepHealth request through a known contact",
+     "owner": "Clinical IT lead",
+     "when": "within 24 h",
+     "invest": "medium",
+     "risk": "Continued exposure or outage on eRAD PACS and portals",
+     "metric": "Written support guidance received and applied per system; downtime procedure running",
+     "src": [
+      13
+     ]
+    },
     {
      "priority": "P1",
      "a": "Ask DeepHealth which eRAD versions are affected, apply the fixed release and record the answer",
@@ -36689,6 +36979,19 @@
       1,
       8
      ]
+    },
+    {
+     "priority": "P1",
+     "a": "On Windows web servers confirm the 8 December .NET fix (CVE-2026-142748) and the 10 December IIS fix (CVE-2026-105519) are installed, noting the IIS update does not include the .NET fix",
+     "owner": "Infrastructure lead",
+     "when": "within 24 h",
+     "invest": "low",
+     "risk": "Unauthenticated code execution on ASP.NET and IIS hosts",
+     "metric": "Both fixes present on every affected host",
+     "src": [
+      13,
+      14
+     ]
     }
    ],
    "iocs": [],
@@ -36700,7 +37003,10 @@
     "Checked 15 Dec, still not public: a DeepHealth technical advisory.",
     "Checked 18 Dec: still not public, a patient or customer count; the company spokesperson declined to give one. [8]",
     "Checked 18 Dec: the filing does not say whether the November credentials were reset or when December services return. [1]",
-    "Checked 18 Dec: no actor claim, per SecurityWeek. [7]"
+    "Checked 18 Dec: no actor claim, per SecurityWeek. [7]",
+    "Checked 26 Dec: DeepHealth's page lists no service as restored and gives no cause for the 19 December suspicious activity; it is the only source for that event. [13]",
+    "Checked 26 Dec: still no patient or customer count, actor, CVE for the eRAD flaw, or regulator filing in the pages opened. [10][11][12][13]",
+    "CISA pages could not be opened; the KEV details for the two Microsoft flaws rest on Argos's local copy. [14]"
    ],
    "related": {
     "q": "RadNet"
@@ -36777,6 +37083,46 @@
      "date": "14 Dec 2026",
      "url": "https://www.classaction.org/data-breach-lawsuits/radnet-december-2026",
      "type": "Legal marketing"
+    },
+    {
+     "n": 10,
+     "title": "RadNet Discloses Three Cybersecurity Incidents Affecting DeepHealth and eRAD Systems",
+     "pub": "HIPAA Journal",
+     "date": "17 Dec 2026",
+     "url": "https://www.hipaajournal.com/radnet-three-cybersecurity-incidents/",
+     "type": "News"
+    },
+    {
+     "n": 11,
+     "title": "RadNet Battles Wave of Cyberattacks, Warns of AI Threats",
+     "pub": "GovInfoSecurity",
+     "date": "16 Dec 2026",
+     "url": "https://www.govinfosecurity.com/radnet-battles-wave-cyberattacks-warns-ai-threats-a-33731",
+     "type": "News"
+    },
+    {
+     "n": 12,
+     "title": "RadNet experiencing uptick in AI-driven cybersecurity intrusions",
+     "pub": "Radiology Business",
+     "date": "16 Dec 2026",
+     "url": "https://radiologybusiness.com/topics/health-it/radnet-experiencing-uptick-ai-driven-cybersecurity-intrusions",
+     "type": "News"
+    },
+    {
+     "n": 13,
+     "title": "DeepHealth service update",
+     "pub": "DeepHealth (RadNet subsidiary)",
+     "date": "Last updated 23 Dec 2026",
+     "url": "https://deephealth.com/service-update/",
+     "type": "Vendor notice"
+    },
+    {
+     "n": 14,
+     "title": "CISA Known Exploited Vulnerabilities catalogue, Argos local copy (kev.json) read 26 Dec 2026; CISA's own pages could not be opened",
+     "pub": "CISA (via Argos local copy)",
+     "date": "9 and 10 Dec 2026",
+     "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+     "type": "Government data"
     }
    ],
    "detections": [],
@@ -65199,17 +65545,19 @@
   },
   {
    "id": "uk-dwp-ai-enabled-cyberattack-2026-11",
-   "title": "UK welfare department attack: AI-enabled intrusion took benefit and pension services offline; most are back, credentials were accessed",
+   "title": "UK welfare department attack: AI-enabled intrusion took benefit and pension services offline; DWP says on 18 December that the vast majority of public services are back, that it understands how the attacker got in, and that back-end credentials were accessed",
    "status": "Developing",
    "severity": "High",
    "topic": "Public sector",
    "started": "2026-11-26",
-   "updated": "2026-12-17",
+   "updated": "2026-12-26",
    "takeaways": [
+    "DWP's notice, last updated 18 December, says Tell Us Once is back and the vast majority of public-facing services are restored, and that by reviewing the evidence it has an understanding of how the attacker gained access and has added controls; it has not said how. [1]",
     "The Department for Work and Pensions (DWP) took online services offline on 26 November after detecting suspicious activity, and now calls it a deliberate cyber-attack enabled by AI tools. [1][3]",
     "DWP says some back-end digital credentials were accessed, but it has found no evidence that customer data or passwords were; the investigation into access or removal of information is still running. [1]",
     "Services returned in phases: Universal Credit on 2 December, State Pension and Child Maintenance on 4 December, and further application platforms by 7 to 8 December. [1][3]",
-    "No actor, entry route or technical evidence for the AI assessment has been published, and the government has opened three reviews. [3]"
+    "No actor, entry route or technical evidence for the AI assessment has been published, and the government has opened three reviews. [3]",
+    "Before 18 December the bereavement service Tell Us Once stayed offline (still offline on 14 December per a live-updates page) and benefit statistics tool Stat-Xplore returned on 10 December, according to a written parliamentary answer relayed by that page. [3] Whether data checks used by councils are fully back has not been stated. [3]"
    ],
    "frameworks": [
     {
@@ -65337,6 +65685,66 @@
       8,
       9
      ]
+    },
+    {
+     "d": "2026-11-27",
+     "t": "First public notice, ITPro report",
+     "x": "ITPro reports the department took services offline as a precaution after identifying a cyber incident and gives no restoration timetable; Illumio's Trevor Dearing praises the quick shutdown but warns such shutdowns can signal limited containment. [11]",
+     "s": [
+      11
+     ]
+    },
+    {
+     "d": "2026-11-30",
+     "t": "AP account of detection",
+     "x": "AP, via SecurityWeek, says the incident was first detected on Thursday night, that DWP described an attempt to gain unauthorised access, and that the Prime Minister's office said on Friday there was no evidence a malicious actor had targeted other departments. [10]",
+     "s": [
+      10
+     ]
+    },
+    {
+     "d": "2026-12-03",
+     "t": "DWP notice says it understands how access was gained",
+     "x": "A live-updates page reports the 3 December notice says DWP understands the method but does not say what it was. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-12-10",
+     "t": "Stat-Xplore restored",
+     "x": "A written answer published 11 December says access to the statistics tool was restored on 10 December; details for PIP, ESA and Child Maintenance were still delayed on 15 December. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-12-14",
+     "t": "Written answer on attribution",
+     "x": "A written answer says attribution is complex and investigations remain ongoing; no attacker has been named. [3]",
+     "s": [
+      3
+     ]
+    },
+    {
+     "d": "2026-12-18",
+     "t": "Tell Us Once back; most services restored",
+     "x": "DWP updates its notice to confirm Tell Us Once is online and the vast majority of public-facing services are restored; it names no service still offline. [1]",
+     "s": [
+      1
+     ]
+    },
+    {
+     "d": "2026-12-26",
+     "t": "Argos update",
+     "x": "Story deepened with DWP's 18 December notice, a live-updates page last updated 15 December, AP, ITPro and a university expert comment; the earlier statement that no official update after 8 December existed is superseded. [1][3][10][11][12]",
+     "s": [
+      1,
+      3,
+      10,
+      11,
+      12
+     ]
     }
    ],
    "sections": [
@@ -65422,7 +65830,8 @@
       "Payment delays were reported by claimants while DWP says payments were unaffected by the attack. [1][5]",
       "Detection and notification timing: DWP's notice and the Register say suspicious activity was found on Thursday 26 November, while Computing says the Secretary of State was informed early on the Friday; these can both be true and are not a conflict about the attack. [1][4][8]",
       "Payments: DWP says it has seen no indication that payment delays are related to the attack, while BleepingComputer says users reported delays and notes that the claim is DWP's and is not independently verified. [1][9]",
-      "Data: DWP says there is no evidence customer data or passwords were accessed but that back-end credentials were; Computing's account has no mention of credentials and says only that there is no evidence of personal details being compromised. [1][4] Argos reads these as consistent, with the later DWP notice adding the credential finding; 'no evidence' is not proof of absence, a caveat BleepingComputer's piece also draws. [9]"
+      "Data: DWP says there is no evidence customer data or passwords were accessed but that back-end credentials were; Computing's account has no mention of credentials and says only that there is no evidence of personal details being compromised. [1][4] Argos reads these as consistent, with the later DWP notice adding the credential finding; 'no evidence' is not proof of absence, a caveat BleepingComputer's piece also draws. [9]",
+      "Update 26 December: earlier Argos text said the entry route was unknown to the public; DWP's 18 December notice says the department understands how access was gained but does not publish it, so 'unknown to DWP' and 'not published' must be kept apart. [1][3] A live-updates page says the 30 November remarks described the AI link as likely while the 3 December notice calls it identified. [3] DWP's page names no service still offline, whereas a page dated 15 December reported Stat-Xplore delays and council data checks not confirmed. [1][3]"
      ]
     },
     {
@@ -65437,7 +65846,33 @@
      "p": [
       "Unknown: entry route, dwell time, what was done with the credentials, whether information left, the actor, the AI tooling, cost and missed-payment numbers. [1][3]",
       "Argos view: Confirmed theft of claimant data, a second disruption or a state attribution would justify raising this to Critical; a closed investigation finding no data access would lower it to Medium.",
-      "Still unknown after this review: which credentials were accessed and what they could reach, how long the attacker was present, whether the 2 December and 8 December statements will be followed by a public report, and when the remaining services return. [1][7][8] The minister's refusal to commit to full disclosure raises the chance the answers stay private. [8]"
+      "Still unknown after this review: which credentials were accessed and what they could reach, how long the attacker was present, whether the 2 December and 8 December statements will be followed by a public report, and when the remaining services return. [1][7][8] The minister's refusal to commit to full disclosure raises the chance the answers stay private. [8]",
+      "Update 26 December: DWP says it understands how access was gained but the pages opened do not say how, which credentials were accessed, how long the attacker was present, whether information was taken or what the AI tools did; the review timetables remain unpublished and no attacker has been named. [1][3] Publication of the entry route, confirmation of data theft, or a second disruption would change the assessment. [1]"
+     ]
+    },
+    {
+     "h": "Update 26 December: what DWP's 18 December notice adds",
+     "p": [
+      "DWP's notice was first published on 27 November and last updated on 18 December, with 12 dated entries; the newest says Tell Us Once is back online and that the vast majority of public-facing services have been restored after the 26 November attack. [1] It names no service still offline, so a reader cannot tell from the page which, if any, remain unavailable. [1]",
+      "The notice repeats that the attack was deliberate and enabled by AI tools, that investigators found no evidence customer data or passwords were accessed but that some back-end digital credentials were, and that whether any information was accessed or removed is still under investigation. [1] New since the Argos review of 17 December: it says that by reviewing the evidence DWP has an understanding of how the attacker gained access and has implemented additional controls, with independent cyber and forensic experts supporting the investigation and assurance. [1]",
+      "This changes one Argos statement: the entry route is no longer something DWP says it does not know, but it remains unpublished, and no source opened gives it. [1][3] A live-updates page notes that a 14 December written answer calls attribution complex with investigations ongoing, and that the 30 November remarks said the AI link appeared likely while the 3 December notice says it was identified; Argos treats the later wording as the department's current position. [1][3]",
+      "Other items from the notice: sanctions for Universal Credit claimants apply again and supersede the 27 November statement that non-attendance would not be sanctioned; payments are unaffected and DWP says it has seen no link between payment delays and the attack; helplines run usual hours; and DWP repeats that it will never ask for personal or financial details by text or email. [1] A package of over 600 million pounds for security and AI safety from the Autumn Budget is cited. [1]"
+     ]
+    },
+    {
+     "h": "Update 26 December: restoration pattern and loose ends",
+     "p": [
+      "The restoration sequence in dated sources is Universal Credit on 2 December, State Pension and Child Maintenance on 4 December, a status summary on 8 December, Stat-Xplore on 10 December and Tell Us Once on 18 December. [1][3] That is about three weeks from detection to the vast majority of services being back, and the phased pattern fits DWP's own explanation that order depends on technical dependencies and security checks. [1]",
+      "Loose ends reported on 14 and 15 December: Tell Us Once was offline with no return date, Social Security Scotland said bereaved families could still report directly to it, council and other data checks had not been declared fully back, and Stat-Xplore detail for some benefits was delayed. [3] The 18 December notice resolves Tell Us Once only; councils and the Stat-Xplore gaps are not addressed in the pages opened. [1][3]",
+      "The three reviews announced on 30 November still have no published timetable, and the live-updates page records conflicting dates for the National Cyber Action Plan, 9 December in earlier entries and later this month in a 3 December Cabinet Office release. [3] The Parliament document opened earlier (source 2) is the one that lists the plan as published on 9 December. [2]"
+     ]
+    },
+    {
+     "h": "Update 26 December: expert and wider context",
+     "p": [
+      "AP reports the incident was first detected on Thursday night and that, as of Saturday 28 November, several services remained offline; it gives no counts of affected people or systems. [10] ITPro places the incident in a month when the NCSC chief warned of a real prospect of an unprecedented rise in cyber incidents and a Lords committee criticised the government's cyber resilience on 16 November, and AP quotes the NCSC head on AI enabling vulnerabilities to be exploited at unprecedented scale. [10][11]",
+      "A University of Surrey cyber-security lecturer wrote on 27 November that old government systems are hard to patch and that linking old and new systems can create hard-to-find weaknesses, that DWP holds data on millions that could support fraud, and that shared infrastructure means one weakness can affect several services, so defence should also limit impact after a breach. [12] These are general expert points written before the facts were known and do not describe what happened. [12]",
+      "Argos view for financial services and critical infrastructure: DWP's choice to cut its online front door rather than risk further access, followed by three weeks of phased return, is the benchmark for what a regulator may ask a bank or infrastructure operator to evidence, namely time to isolate, alternative channels and a tested order of restoration. The long tail on dependent services such as Tell Us Once and data checks for councils shows that downstream partners were affected beyond the headline platforms (Argos judgement, partly inferred from [3])."
      ]
     },
     {
@@ -65445,7 +65880,8 @@
      "p": [
       "Argos rates this High: national welfare services were offline for about a week and back-end credentials were accessed, though payments continued and no customer data access is evidenced. Status is Developing. [1]",
       "Confidence is high on the service impact and official statements, low on method and actor.",
-      "Outlook for 7 to 30 days, an Argos judgement: remaining services restored, review terms and perhaps early findings, scam messages using the outage, and political pressure on legacy systems."
+      "Outlook for 7 to 30 days, an Argos judgement: remaining services restored, review terms and perhaps early findings, scam messages using the outage, and political pressure on legacy systems.",
+      "Update 26 December: severity stays High, but the incident has moved from active disruption to recovery and review: the vast majority of services were back by 18 December and no data theft is evidenced. [1] Argos would lower it to Medium if the investigation closes without data access and the remaining downstream services return. Over 7 to 30 days expect review terms or early findings, parliamentary questions about the entry route and cost, and scam messages exploiting the outage; confidence in method and actor stays low. These are Argos's judgements."
      ]
     }
    ],
@@ -65471,6 +65907,16 @@
       "7 to 8 Dec",
       "PIP, Access to Work, Attendance Allowance, Bereavement Support Payment applications",
       "[1][3]"
+     ],
+     [
+      "10 Dec",
+      "Stat-Xplore benefit statistics tool (some detail delayed to 15 Dec)",
+      "[3]"
+     ],
+     [
+      "18 Dec",
+      "Tell Us Once; DWP says the vast majority of public-facing services are restored",
+      "[1]"
      ]
     ]
    },
@@ -65512,14 +65958,29 @@
       1,
       6
      ]
+    },
+    {
+     "priority": "P2",
+     "a": "Ask upstream government data suppliers and partners (councils, bereavement and benefit-data services) whether their connections or credentials to DWP services were reissued, and confirm which downstream feeds are fully restored",
+     "owner": "Third-party risk lead",
+     "when": "within 14 days",
+     "invest": "low",
+     "risk": "Reuse of accessed credentials and incomplete restoration of data feeds",
+     "metric": "Written confirmation from each partner",
+     "src": [
+      1,
+      3
+     ]
     }
    ],
    "assets": "Public-facing digital services, back-end credentials, contact centres, customers who receive benefits or pensions.",
    "gaps": [
     "Checked 15 Dec, still not public: technical account, indicators or evidence for the AI assessment. [1]",
     "Whether any information was removed is still under investigation. [1]",
-    "Checked 17 Dec: no official update later than DWP's 8 December notice was found; the three reviews have no published timetable. [1][7][8]",
-    "No source opened explains how AI was used or names the credentials accessed. [1][7][8]"
+    "No source opened explains how AI was used or names the credentials accessed. [1][7][8]",
+    "Checked 26 Dec: DWP's notice was updated on 18 December (Tell Us Once restored) and says it understands how access was gained, but gives no method, credential detail, dwell time or timetable for the three reviews. [1][3]",
+    "Checked 26 Dec: the status of council data checks and delayed Stat-Xplore detail is not stated in DWP's latest notice. [1][3]",
+    "Not opened: the written parliamentary answers of 11 and 14 December, which are relayed by a live-updates page. [3]"
    ],
    "related": {
     "q": "DWP"
@@ -65529,7 +65990,7 @@
      "n": 1,
      "title": "Temporary disruption to some DWP online services",
      "pub": "GOV.UK (DWP)",
-     "date": "updated 8 Dec 2026",
+     "date": "updated 18 Dec 2026",
      "url": "https://www.gov.uk/government/news/temporary-disruption-to-some-dwp-online-services",
      "type": "Government"
     },
@@ -65545,7 +66006,7 @@
      "n": 3,
      "title": "DWP cyber attack: live updates and full timeline",
      "pub": "Precursor Security",
-     "date": "updated 7 Dec 2026",
+     "date": "updated 15 Dec 2026",
      "url": "https://www.precursorsecurity.com/blog/dwp-cyber-attack-universal-credit-live-updates",
      "type": "Analysis"
     },
@@ -65596,6 +66057,30 @@
      "date": "1 Dec 2026",
      "url": "https://www.bleepingcomputer.com/news/security/uk-probes-suspected-ai-powered-cyberattack-on-pensions-department/",
      "type": "News"
+    },
+    {
+     "n": 10,
+     "title": "UK's biggest-spending government department confirms it was hit by a cyberattack",
+     "pub": "AP via SecurityWeek",
+     "date": "30 Nov 2026",
+     "url": "https://www.securityweek.com/uks-biggest-spending-government-department-confirms-it-was-hit-by-a-cyberattack/amp/",
+     "type": "News"
+    },
+    {
+     "n": 11,
+     "title": "DWP cyber attack: Everything we know so far as government department takes systems offline",
+     "pub": "ITPro",
+     "date": "27 Nov 2026",
+     "url": "https://www.itpro.com/uk/cybersecurity/dwp-cyber-attack-everything-we-know-so-far-as-government-department-takes-systems-offline",
+     "type": "News"
+    },
+    {
+     "n": 12,
+     "title": "Commentary: DWP incident highlights vulnerability of digital public services",
+     "pub": "University of Surrey",
+     "date": "27 Nov 2026",
+     "url": "https://www.surrey.ac.uk/news/commentary-dwp-incident-highlights-vulnerability-digital-public-services",
+     "type": "Expert commentary"
     }
    ]
   },
