@@ -71303,7 +71303,7 @@
    "status": "Developing",
    "severity": "High",
    "topic": "Financial services and healthcare",
-   "updated": "2026-12-17",
+   "updated": "2026-12-27",
    "started": "2026-12-01",
    "takeaways": [
     "Redwire surfaced in early December, steals data without claiming to encrypt systems, and emails the people whose data it holds. [2][5]",
@@ -71312,7 +71312,9 @@
     "A critical REDCap flaw already under attack is a plausible route for the research-data claims, but no source ties Redwire to it. [4][5]",
     "LifeStance's own statement says a third party reached some of its data through a third-party site and that it has no indication electronic health records were accessed; TechCrunch saw a copy of the data and checked part of it against public records, and Have I Been Pwned loaded 1.7 million unique email addresses from it. [7][8][9]",
     "The sources disagree on the vendor: TechCrunch calls it a marketing vendor in its own words, while the company statement as reported by Malwarebytes says a patient engagement vendor. [7][8]",
-    "The REDCap flaw is a chain of five defects that needs only a valid public survey hash, and Unit 42 saw it used for cryptomining, not data theft; that is the only exploitation reported, and no source links it to Redwire. [10][11]"
+    "The REDCap flaw is a chain of five defects that needs only a valid public survey hash, and Unit 42 saw it used for cryptomining, not data theft; that is the only exploitation reported, and no source links it to Redwire. [10][11]",
+    "From 24 December Redwire widened beyond healthcare: a 24 December wave named Intermountain Health, Navient, Regence and Premier Inc, a reported 25 December update added nine more organisations, and on 26 December it listed Blue KC, Eating Recovery Center and Blue Cross Blue Shield of North Dakota. All figures are Redwire's own claims. [14][15][19]",
+    "Navient is the first new victim in this wave to answer on the record: it says it is investigating, that an initial review found the claimed information already public with no evidence of consumer personal data, and that it has told law enforcement; Reuters could not verify the data. [16][17]"
    ],
    "frameworks": [
     {
@@ -71442,6 +71444,43 @@
       12,
       13
      ]
+    },
+    {
+     "d": "2026-12-24",
+     "t": "Second wave: four listings",
+     "x": "BreachNews reports Redwire listed Intermountain Health, Navient, Regence and Premier Inc with a shared 48-hour deadline of 26 December 15:49 UTC; the same day Navient said it was investigating the claim and had notified law enforcement. [14][16][17]",
+     "s": [
+      14,
+      16,
+      17
+     ]
+    },
+    {
+     "d": "2026-12-25",
+     "t": "Nine more organisations reported",
+     "x": "A 25 December update to the BreachNews report lists Aster DM Healthcare, Medcare, Freedom Mortgage, Protective Life, Saia, 1-800Accountant, Wellthy, Little Otter Health and MeUndies, with no victim statements at the time. Single-source for the nine. [14]",
+     "s": [
+      14
+     ]
+    },
+    {
+     "d": "2026-12-26",
+     "t": "Third wave: Blue KC, Eating Recovery Center, BCBS North Dakota",
+     "x": "Redwire lists three more with a publication deadline of 28 December 20:03 UTC and says each was contacted privately and did not respond; none had made a public statement when reported. [15][19]",
+     "s": [
+      15,
+      19
+     ]
+    },
+    {
+     "d": "2026-12-27",
+     "t": "Story updated",
+     "x": "Argos added the 24 to 26 December waves, the Navient response and the broadening of sectors; whether the 26 December deadline led to publication is not established in the sources opened. [14][15][16]",
+     "s": [
+      14,
+      15,
+      16
+     ]
     }
    ],
    "sections": [
@@ -71562,12 +71601,26 @@
      ]
     },
     {
+     "h": "Update 27 December: the 24 to 26 December waves",
+     "p": [
+      "What changed: the claims are no longer mostly healthcare. The 24 December wave lists a student-loan servicer, a regional health insurer's provider index and a hospital-purchasing group alongside a health system. [14] A reported 25 December update adds Freedom Mortgage (54,312 borrower records), Protective Life (30,309 agent and 20,243 insurance case records), Saia (201,000 cargo claim records), 1-800Accountant (39 GB, 2.05 million invoice records), Wellthy (238,244 member records), Little Otter Health (160,788 patient records), MeUndies (181,237 customer records), Aster DM Healthcare (7.33 million patient records) and Medcare (125 GB). [14] That nine-organisation update rests on one outlet and is single-source.",
+      "On 26 December Redwire listed Blue KC, Eating Recovery Center and BCBS North Dakota; BreachNews says the group claims each was contacted privately and did not respond, with publication set for 28 December 20:03 UTC. [15][19] Eating Recovery Center's claimed data includes records on minors and treatment details. [15]",
+      "Pattern: listings come with sample archives, a private contact first and a 48-hour clock, the same short-fuse approach seen earlier in the month. [14][15] Reuters, citing eCrime.ch data, says the group has claimed about two dozen targets in healthcare, insurance, technology and financial services since early December; 24/7 Wall St. repeats the figure, so it is not independent. [16][17] Argos's own leak-site tracker counted 18 claims in the last seven days against about 2.2 expected, which is Argos data, not a source figure.",
+      "Navient: the company said it had learned of an actor claiming access to confidential company data, that an initial review indicated the information is already available to the public, that it found no evidence of consumer personal information, and that it notified law enforcement. [16][17] Reuters could not verify the data and Redwire did not answer a request for comment. [16] The sample is 20 spreadsheets with columns that appear to show loan balances, interest rates and statuses, and it does not appear to include borrower names. [16] This conflicts with Redwire's description of credit scores and delinquency histories; the sample does not settle it, and no source says which is right. [16] Navient disclosed on 2 July 2026 that ransomware at a law firm it works with exposed borrower Social Security numbers; the article says nothing ties that to this claim. [17]",
+      "Premier: the one page on Premier is a law firm's advertising page, which says no Premier statement was found and treats the claim as unverified; Argos uses it only for the claim's description, not as independent evidence. [18]",
+      "Entry vector: none of the three BreachNews or Reuters reports says how the data was obtained or names a vendor. [14][15][16] Earlier reporting tied LifeStance, URMC, Mount Sinai and Liberty Mutual to third-party vendors or research software, and that pattern is not shown for the new names. [20]",
+      "Litigation: Becker's, relaying WXXI, said that by 7 December at least one federal and three state class actions had been filed against URMC. [20] It is the only opened source for that count.",
+      "Argos view: the move into mortgage, life-insurance, loan-servicing and logistics data suggests Redwire is picking victims by what third parties hold rather than by sector, but that is inference from listings and not a finding any source states."
+     ]
+    },
+    {
      "h": "Argos assessment and outlook",
      "p": [
       "Argos assessment: High and Developing. Confidence is high that Redwire is contacting individuals directly and that LifeStance and Liberty Mutual each acknowledge a vendor-side incident; moderate that LifeStance data is genuine, since part of it was checked by TechCrunch and Have I Been Pwned loaded 1.7 million addresses; low on claimed volumes; very low on any REDCap link. [1][7][8][9]",
       "Outlook for 7 to 30 days (Argos): more listings, more direct emails, breach notifications that may name vendors, and further litigation.",
       "Why not Critical: no mass exploitation of a flaw by Redwire is shown, no encryption or operational outage is reported, and the claimed volumes are unverified. What would raise it: confirmed exploitation of a shared vendor or platform, or confirmed misuse of mental-health data for further extortion of patients. [7][8]",
-      "Outlook for 7 to 30 days (Argos): more victims named, more direct emails, state breach notifications that may name the vendors, and filings that settle the class-action question. Financial-services readers should ask claim-photo, survey and engagement vendors now whether they have been contacted. [1][12][13]"
+      "Outlook for 7 to 30 days (Argos): more victims named, more direct emails, state breach notifications that may name the vendors, and filings that settle the class-action question. Financial-services readers should ask claim-photo, survey and engagement vendors now whether they have been contacted. [1][12][13]",
+      "Update 27 December (Argos): severity stays High. Confidence is high that Redwire has listed the organisations named and set short deadlines; low that the claimed volumes are accurate, because only Navient has answered and it disputes the data's sensitivity; very low on any shared vendor. Outlook for 7 to 30 days: publication or non-publication of the 26 and 28 December deadlines will show whether the group follows through; expect more financial-services listings, more victim statements and notification filings. What would raise severity: a victim confirming genuine sensitive data, or a shared vendor or platform emerging. [14][15][16][17]"
      ]
     }
    ],
@@ -71603,6 +71656,41 @@
       "Mount Sinai Health",
       "2.4 million records, 141 projects [2]",
       "No comment reported [2]"
+     ],
+     [
+      "Navient",
+      "About 1.1 million loan records (credit scores, balances, delinquencies); 20 sample spreadsheets with no apparent borrower names [16]",
+      "Investigating; initial review says data already public, no evidence of consumer PII; law enforcement notified [16][17]"
+     ],
+     [
+      "Intermountain Health",
+      "About 77,000 named patient records and 109,000 internal items [14]",
+      "No statement reported [14]"
+     ],
+     [
+      "Regence",
+      "About 7 million provider records across five state indexes [14]",
+      "No statement reported [14]"
+     ],
+     [
+      "Premier Inc",
+      "About 345,000 healthcare-professional profiles and a 1,081-facility directory [14][18]",
+      "No public statement found; the claim is unverified [18]"
+     ],
+     [
+      "Blue KC",
+      "More than 880,000 records, over 680,000 said to include Social Security numbers [15]",
+      "No statement reported [15]"
+     ],
+     [
+      "Eating Recovery Center",
+      "More than 3.8 million patient records, including minors [15]",
+      "No statement reported [15]"
+     ],
+     [
+      "Blue Cross Blue Shield of North Dakota",
+      "More than 3 million records; over 1,000 contacts said to carry SSN or tax ID [15][19]",
+      "No statement reported [15][19]"
      ]
     ]
    },
@@ -71668,6 +71756,19 @@
      "src": [
       13
      ]
+    },
+    {
+     "priority": "P2",
+     "a": "Check whether any organisation listed in the Redwire table is a vendor, counterparty or data processor of yours, and ask each what it holds about your customers",
+     "owner": "Third-party risk lead",
+     "when": "within 72 h",
+     "invest": "low",
+     "risk": "Vendor-held customer data used for direct extortion",
+     "metric": "Each listed name checked and answered in writing",
+     "src": [
+      14,
+      15
+     ]
     }
    ],
    "detections": [
@@ -71687,7 +71788,10 @@
     "Victim counts are largely the group's claims. [2]",
     "Vendor identity and access method for LifeStance and Liberty Mutual remain unpublished; sources disagree on the LifeStance vendor type. [7][8]",
     "No court, date or plaintiffs given for the reported Liberty Mutual class action (single source). [12]",
-    "The REDCap fixed-version list rests on one bulletin; Securifera's post gives none. [4][10]"
+    "The REDCap fixed-version list rests on one bulletin; Securifera's post gives none. [4][10]",
+    "Not established in opened sources (27 Dec): whether the 26 December deadline led to publication, and what was published. [14][16]",
+    "The nine-organisation 25 December update is single-source and has no victim statements. [14]",
+    "No source states how data was obtained for the Navient, Intermountain, Regence, Premier, Blue KC, Eating Recovery Center or BCBS North Dakota claims. [14][15][16]"
    ],
    "sources": [
     {
@@ -71793,6 +71897,62 @@
      "date": "7 Dec 2026",
      "url": "https://cybersecuritychronicles.substack.com/p/minnesotas-disaster-aid-covers-ransomware",
      "type": "Newsletter"
+    },
+    {
+     "n": 14,
+     "title": "Redwire Extortion Group Claims Data Theft From Intermountain Health, Navient, Regence and Premier Inc",
+     "pub": "BreachNews",
+     "date": "25 Dec 2026",
+     "url": "https://breachnews.com/breaches/redwire-claims-intermountain-health-navient-regence-premier-inc/",
+     "type": "News"
+    },
+    {
+     "n": 15,
+     "title": "Redwire Claims Data Theft From Blue KC, Eating Recovery Center and Blue Cross Blue Shield of North Dakota",
+     "pub": "BreachNews",
+     "date": "27 Dec 2026",
+     "url": "https://breachnews.com/breaches/redwire-claims-blue-kc-eating-recovery-center-bcbs-north-dakota/",
+     "type": "News"
+    },
+    {
+     "n": 16,
+     "title": "US student loan firm Navient investigates alleged theft of 1.1 million records (Reuters report, syndicated)",
+     "pub": "Reuters via MyJoyOnline",
+     "date": "25 Dec 2026",
+     "url": "https://www.myjoyonline.com/us-student-loan-firm-navient-investigates-alleged-theft-of-1-1-million-records/",
+     "type": "News"
+    },
+    {
+     "n": 17,
+     "title": "Navient Stock Faces Its First Test Monday After an Extortion Group's 48-Hour Ultimatum",
+     "pub": "24/7 Wall St.",
+     "date": "25 Dec 2026",
+     "url": "https://247wallst.com/investing/2026/12/25/navient-stock-faces-its-first-test-monday-after-an-extortion-groups-48-hour-ultimatum/",
+     "type": "News"
+    },
+    {
+     "n": 18,
+     "title": "Premier, Inc. Data Breach and Redwire Claim (law-firm advertising page)",
+     "pub": "Hall Attorneys, P.C.",
+     "date": "24 Dec 2026",
+     "url": "https://www.hallattorneys.com/investigations/premier-inc",
+     "type": "Law-firm marketing"
+    },
+    {
+     "n": 19,
+     "title": "Redwire Claims To Hold More Than 3 Million Blue Cross Blue Shield Of North Dakota Records",
+     "pub": "News USA Today",
+     "date": "27 Dec 2026",
+     "url": "https://news-usa.today/redwire-claims-hold-3-million-blue-cross-blue-shield/",
+     "type": "News"
+    },
+    {
+     "n": 20,
+     "title": "Meet RedWire, the new extortion group targeting health systems",
+     "pub": "Becker's Hospital Review",
+     "date": "9 Dec 2026",
+     "url": "https://www.beckershospitalreview.com/healthcare-information-technology/cybersecurity/meet-redwire-the-new-extortion-group-targeting-health-systems/",
+     "type": "News"
     }
    ],
    "related": {
