@@ -14,7 +14,8 @@
     "Samba, which reported the flaw to Microsoft, shipped fixes in 4.25.3, 4.24.10 and 4.23.14 on 10 December, 13 days before Microsoft's advisory; the Samba fix removes AES-128-GMAC rather than patching it. [1][4][5]",
     "Microsoft rates exploitation Less Likely, lists the flaw as publicly disclosed but not exploited, and scores it 7.4 where Samba scores 8.1; the gap is one metric (availability impact), not a disputed fact. [4][7]",
     "The three Windows workarounds each carry a cost: encryption locks out pre-3.0 clients, removing AES-GMAC cuts signing throughput, and disabling Multichannel hurts multi-NIC and RDMA performance; on RDMA systems only encryption is safe, because changing the signing algorithm can trigger Bug Check 0x27. [4][5][7]",
-    "Argos rates this Medium and Developing: the attacker needs an on-path position and no exploitation is reported, but a fix date is unknown and the flaw sits in a protocol used on most Windows networks. [4][6]"
+    "Argos rates this Medium and Developing: the attacker needs an on-path position and no exploitation is reported, but a fix date is unknown and the flaw sits in a protocol used on most Windows networks. [4][6]",
+    "Three further reports opened on 27 December add detail without changing the picture: Samba credits OpenAI Security Research as the reporter, the publishers word the severity differently (Important, 7.4, or simply high), and the earliest date given for a Windows update is the 12 January 2027 Patch Tuesday, which is a reporter's expectation and not a Microsoft commitment. [1][8][9][10]"
    ],
    "frameworks": [
     {
@@ -98,6 +99,16 @@
      ]
     },
     {
+     "d": "2026-12-24",
+     "t": "Further coverage with severity, credit and update-timing detail",
+     "x": "Neowin, BetaNews and ITdaily carried the advisory; Neowin reports no evidence of real-world exploitation and an update either out of band within days or on 12 January 2027, BetaNews calls the flaw high severity, and ITdaily gives CVSS 7.4 and names OpenAI Security Research as the reporter per Samba. [8][9][10]",
+     "s": [
+      8,
+      9,
+      10
+     ]
+    },
+    {
      "d": "2026-12-27",
      "t": "Argos opens the story",
      "x": "Argos opened a standalone story after the Samba story carried the Microsoft advisory only as a single-source note; this write-up uses the Samba, Red Hat, Debian and three news sources. [1][2][3][4][5][6]",
@@ -108,6 +119,17 @@
       4,
       5,
       6
+     ]
+    },
+    {
+     "d": "2026-12-27",
+     "t": "Argos deepens the story",
+     "x": "Argos added Neowin, BetaNews and ITdaily, re-read the Samba advisory for credits and dates, and could not open Microsoft's advisory page because the fetch service was rate limited. [1][8][9][10]",
+     "s": [
+      1,
+      8,
+      9,
+      10
      ]
     }
    ],
@@ -126,7 +148,8 @@
       "AES-GMAC is a counter-style authentication scheme whose security depends on never using the same nonce twice under the same key. [4] In SMB 3.1.1 the nonce is built from the SMB message ID. [4][6] Message IDs are unique on one connection but start again when a session is bound to another connection, as happens with SMB Multichannel, while the binding exchange stays on the existing session key. [1][4]",
       "The result is that two messages can be signed with the same key and nonce. [1][2] Samba's advisory says that reuse reveals the GHASH key, after which a man in the middle can forge valid signatures, inject or modify requests and responses, and act with the user's file privileges. [1] Red Hat's bug record adds that forged signatures work on all channels of the session. [2]",
       "Samba names a second path that does not need Multichannel. The Samba server signs error responses to session-setup requests that carry an invalid signature, using the key of the session named in the request and copying the attacker's chosen message ID, so an attacker can control the nonce directly. [1][2] The Samba advisory also says an attacker can force rebinds by resetting a secondary connection. [1] Red Hat reports that the Samba client has the same nonce problem during channel binds. [2]",
-      "Samba says the session-bind nonce reuse comes from the protocol as specified in [MS-SMB2], so other implementations, including Windows, are affected, and that it reported this to Microsoft. [1][5] Rescana reports that Microsoft's advisory says the flaw also affects SMB implementations other than Windows; this is single-source. [7] AES-128-CMAC and HMAC-SHA256 signing do not depend on a nonce, so they do not enable this forgery. [1]"
+      "Samba says the session-bind nonce reuse comes from the protocol as specified in [MS-SMB2], so other implementations, including Windows, are affected, and that it reported this to Microsoft. [1][5] Rescana reports that Microsoft's advisory says the flaw also affects SMB implementations other than Windows; this is single-source. [7] AES-128-CMAC and HMAC-SHA256 signing do not depend on a nonce, so they do not enable this forgery. [1]",
+      "Several details sharpen who found what. Samba's advisory credits OpenAI Security Research with reporting the issue and, with James Burton and Michail Andreas Michalopoulos, the signed error-response path; it credits Ian Bridges with a proof of concept that surfaced during public review of patches for ksmbd, the Linux in-kernel SMB server, and Stefan Metzmacher of SerNet and the Samba team with the patches and advisory. [1][10] BetaNews notes that the CVE description it quotes names the Samba package and the function smb2_signing_calc_signature() in libcli/smb/smb2_signing.c, even though Microsoft's advisory concerns Windows, and says it does not explain the mix; Argos reads this as the shared CVE record following the Samba report but has not verified that. [9] Samba's page says the nonce problem lies in the [MS-SMB2] specification, which is why removing AES-128-GMAC was the available fix on the Samba side. [1][10]"
      ]
     },
     {
@@ -134,7 +157,8 @@
      "p": [
       "Microsoft lists Windows 11 versions 23H2 through 26H2 and Windows Server 2022 and 2025, including Server Core. [4][7] The Hacker News adds that several current editions enforce signing by default, naming Windows 11 24H2 Enterprise, Pro and Education and Windows Server 2025 for outbound connections. [4] Only sessions that negotiated AES-GMAC are exposed. [5][6]",
       "On the Samba side every release since 4.15.0 is affected, because AES-128-GMAC is first in the default signing-algorithm lists and SMB 3.1.1 is the default dialect, so Red Hat describes the flaw as reachable in the default configuration. [1][2] Red Hat's bug record shows Fedora 44, 45 and 46 updates, with no fixed Fedora 43 build even though it names that release as affected, and Debian's tracker lists a fixed trixie security build while bookworm is shown as vulnerable. [2][3]",
-      "No installation counts or exposure scans are public in any source Argos opened. [1][2][4][5][6] Argos therefore cannot say how many networks run affected sessions. Windows 10 and Windows Server 2019 and earlier are not listed in Rescana's summary of the advisory; this is single-source. [7]"
+      "No installation counts or exposure scans are public in any source Argos opened. [1][2][4][5][6] Argos therefore cannot say how many networks run affected sessions. Windows 10 and Windows Server 2019 and earlier are not listed in Rescana's summary of the advisory; this is single-source. [7]",
+      "Version lists differ in detail but not in substance. Neowin names Windows 11 24H2, 23H2, 25H2, 26H1 and 26H2 on x64 and ARM64 plus Windows Server 2022 and 2025 including Server Core. [8] ITdaily lists Windows 11 23H2 through 26H2 and the same two server releases, and says Windows 11 24H2 Enterprise, Pro and Education require signing for all connections by default while Windows Server 2025 requires it for outbound connections. [10] BetaNews names only Windows 11, Server 2022 and Server 2025 without versions. [9] On the Linux side, ITdaily reports Red Hat updates for RHEL 8, 9 and 10; this is single-source. [10]"
      ]
     },
     {
@@ -159,7 +183,8 @@
       "Microsoft lists three temporary options. The first is to require SMB encryption, which takes effect immediately with a restart recommended, and which stops clients older than SMB 3.0 from connecting. [4][5] The second is to remove AES-GMAC from the signing algorithm order so connections use AES-CMAC; it needs a restart and reduces signing throughput, particularly on large transfers. [4][5] The third is to disable SMB Multichannel, which takes effect immediately but costs performance on multi-adapter systems and disables SMB Direct. [4][5]",
       "The RDMA trap is that using any signing algorithm other than AES-GMAC on an RDMA system can crash Windows with Bug Check 0x27, a separate flaw Microsoft plans to fix on its own. [4] Options two and three are therefore not suitable for RDMA systems, and encryption is the only option listed for them. [4][5][7] If none can be applied, Microsoft advises restricting TCP port 445 to trusted segments, which makes interception harder but does not remove the flaw. [4][5][6]",
       "On Samba hosts the fix is to upgrade, or to add the signing-algorithm exclusion for AES-128-GMAC to both the server and client options in the global section, with the name in upper case; on the server this protects all clients because the server picks the algorithm. [1] The upgrade has a side effect: if AES-128-GMAC was the only algorithm listed, the list becomes empty and no SMB2 or SMB3 connection can be made, so check configurations with testparm before updating. [1][4]",
-      "What the fixes do not cover: updating Samba does not fix Windows, so mixed networks have two fixes to track. [4] Until Microsoft ships an update, every Windows workaround trades security against compatibility or speed. [4][5] Argos found no statement of how long the exposure will last. [4][5][6]"
+      "What the fixes do not cover: updating Samba does not fix Windows, so mixed networks have two fixes to track. [4] Until Microsoft ships an update, every Windows workaround trades security against compatibility or speed. [4][5] Argos found no statement of how long the exposure will last. [4][5][6]",
+      "ITdaily adds that the first two Windows workarounds have separate client and server settings, so a change on servers alone does not cover a client that initiates the connection, and that administrators should recheck whether each workaround is still needed after Microsoft's update is installed. [10] Neowin and ITdaily agree that only the encryption option is compatible with SMB over RDMA, while replacing AES-GMAC and disabling Multichannel are not. [8][10] BetaNews says Microsoft describes exploitation as fairly complicated but still a threat; this is single-source and paraphrased by the reporter. [9]"
      ]
     },
     {
@@ -183,7 +208,8 @@
       "Severity differs between publishers: Samba scores the flaw 8.1 while Microsoft scores it 7.4, and Rescana says Red Hat as the CVE assigner also uses 7.4; Rescana's vectors differ only in the availability metric, which Samba rates High. [1][4][7] Red Hat's bug page shows no score. [2]",
       "Exploitation views differ in emphasis, not substance. Microsoft says not exploited and Less Likely. [4][6] Rescana reports that CISA's SSVC data lists exploitation as proof of concept, an EPSS probability of 0.01127 (a probability estimate, not evidence of exploitation) and no CISA KEV listing as of its 24 December post; these are single-source. [7] A public proof of concept existing in a review thread does not make the Windows case easy to reproduce. [1][7]",
       "Debian's tracker is internally inconsistent: one table lists trixie as fixed in a build ending deb13u3 and unstable as fixed in 4.25.4, while the fixed-version line cites deb13u2 and 4.25.3. [3] Argos cannot tell which is current. [3]",
-      "Argos could not open Microsoft's own advisory page, which needs JavaScript, nor the NVD record, which returned only a page shell. [4][5] Microsoft's wording here is therefore taken from three news reports and Rescana, which agree with each other. [4][5][6][7]"
+      "Argos could not open Microsoft's own advisory page, which needs JavaScript, nor the NVD record, which returned only a page shell. [4][5] Microsoft's wording here is therefore taken from three news reports and Rescana, which agree with each other. [4][5][6][7]",
+      "Further conflicts and unknowns from the three added reports: Neowin and ITdaily label the flaw Important, ITdaily adds CVSS 7.4, and BetaNews calls it high severity, a wording difference that Argos does not treat as a different rating. [8][9][10] On timing, ITdaily points to the next Patch Tuesday on 12 January 2027 and Neowin says the fix could come out of band within days or wait until that date; both are the reporters' framing, since no opened source shows Microsoft giving a date. [8][10] The Samba page gives no date for the public discussion in which the proof of concept appeared; its linked mailing-list address contains the string 20261103, which suggests early November 2026, but that is Argos's reading of a URL and is unconfirmed. [1] Neowin says Microsoft assesses the likelihood of exploitation as low because the attacker needs access to SMB traffic and an AES-GMAC session; ITdaily says Microsoft is not aware of attacks and rates exploitation less likely, so the two agree. [8][10]"
      ]
     },
     {
@@ -192,7 +218,8 @@
       "Argos rates this Medium with moderate confidence. [4][6] The weakness is real and fully described by the Samba advisory, and Microsoft has confirmed the Windows exposure. [1][4][5] What holds the rating down is the precondition of an on-path attacker, Microsoft's Less Likely rating, and the absence of any reported use. [4][6]",
       "Over the next 7 days, Argos expects the Windows exposure to remain, with no exploitation reports and more administrators publishing workaround experience; any report of RDMA crashes after signing changes would be an early warning. [4][7] Over 30 days, a Microsoft security update is plausible but undated, and Linux distributions should finish their Samba updates; these are Argos's expectations at low confidence, not stated plans. [2][3][4]",
       "What would raise the rating: a working public exploit for the Windows case, a report of exploitation in the wild, or a CISA KEV listing. [7] What would lower it: a Microsoft update that lands quickly and applies cleanly. [4]",
-      "Recommended now: inventory AES-GMAC and RDMA use, require SMB encryption where clients allow it, restrict TCP 445 to trusted segments, and upgrade Samba hosts after checking their signing configuration. [1][4][5]"
+      "Recommended now: inventory AES-GMAC and RDMA use, require SMB encryption where clients allow it, restrict TCP 445 to trusted segments, and upgrade Samba hosts after checking their signing configuration. [1][4][5]",
+      "Argos's view after the additional reading: the ratings and the workaround list are consistent across the Samba advisory and five news and vendor-blog write-ups, so confidence in the description of the flaw is higher than confidence in the timing of a fix. [1][4][5][8][9][10] A fix on or before 12 January 2027 is plausible, but nothing opened for this story shows Microsoft committing to it; Argos advises planning for the workarounds to stay in place for at least that long. [8][10]"
      ]
     }
    ],
@@ -290,7 +317,9 @@
     "No indicators, detection rules or exploitation reports exist in the sources opened. [1][7]",
     "The date of the first public discussion and the proof of concept were not seen. [1][4]",
     "Exposure counts are not public. [1][4][5]",
-    "CISA SSVC, EPSS and KEV status come from Rescana alone and were not independently checked. [7]"
+    "CISA SSVC, EPSS and KEV status come from Rescana alone and were not independently checked. [7]",
+    "Microsoft's advisory page was retried on 27 December and could not be read because the fetch service was rate limited; the limit is the service's, not Microsoft's. [4][5]",
+    "The 12 January 2027 timing is a reporter's expectation, not a Microsoft statement. [8][10]"
    ],
    "related": {
     "q": "SMB"
@@ -351,6 +380,30 @@
      "date": "24 Dec 2026",
      "url": "https://www.rescana.com/post/microsoft-windows-smb-aes-gmac-signing-nonce-reuse-forge-signed-traffic-mitigate-now",
      "type": "Vendor blog"
+    },
+    {
+     "n": 8,
+     "title": "Microsoft confirms unpatched SMB flaw impacting Windows 11 and Server, fix in development",
+     "pub": "Neowin",
+     "date": "24 Dec 2026",
+     "url": "https://neowin.net/news/microsoft-confirms-unpatched-smb-flaw-impacting-windows-11-and-server-fix-in-development",
+     "type": "News"
+    },
+    {
+     "n": 9,
+     "title": "Microsoft shares mitigations for unpatched Windows SMB flaw (CVE-2026-126983)",
+     "pub": "BetaNews",
+     "date": "24 Dec 2026",
+     "url": "https://betanews.com/article/microsoft-windows-smb-flaw-mitigations/",
+     "type": "News"
+    },
+    {
+     "n": 10,
+     "title": "Microsoft shares temporary mitigations for unpatched SMB flaw in Windows",
+     "pub": "ITdaily",
+     "date": "24 Dec 2026",
+     "url": "https://itdaily.com/news/software/microsoft-smb-flaw-windows-mitigations/",
+     "type": "News"
     }
    ]
   },
