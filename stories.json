@@ -17850,13 +17850,14 @@
    "severity": "High",
    "topic": "Data breach",
    "started": "2026-06-19",
-   "updated": "2026-12-17",
+   "updated": "2026-12-27",
    "takeaways": [
     "Abbott began notifying people on 11 December about a breach of its Cancer Diagnostics business, the former Exact Sciences; Abbott's California notice letter says access began on or about 19 June, it was discovered on 8 July and the data review finished on 23 November. [1][12]",
     "Breach trackers put the total at 14,458,982 people, but Abbott has not published a national total and the Texas listing shows only about 1.3 million Texans, so the figure is a third-party tally, not a confirmed count. [1][2]",
     "Abbott says the intrusion began with voice phishing and was not an encryption event; ShinyHunters claimed the attack and leaked data that Have I Been Pwned counts as about 10.9 million email addresses. [1][4][5]",
     "Abbott's California template letter says every recipient's name and Social Security number were involved, and that contact details, date of birth, tax ID, financial and medical information (insurance and claims details, diagnoses, conditions, treatment) varied by person. [12] One aggregator summary that called the Social Security numbers a limited subset is not supported by the letter. [2][12]",
-    "Argos view: a cancer-screening patient dataset in criminal hands is high-impact for individuals and a clear reminder that acquired legacy identity systems are a soft target for help-desk and vishing attacks. [3][4]"
+    "Argos view: a cancer-screening patient dataset in criminal hands is high-impact for individuals and a clear reminder that acquired legacy identity systems are a soft target for help-desk and vishing attacks. [3][4]",
+    "Dark Reading reports that the 14,458,982 total sits in the total-victim field of the Texas record (1,315,174 Texans), while SecurityWeek says the total does not appear in the Texas listing; Argos has read neither record, so the 14.5 million figure remains a third-party reading of a regulator page. [1][14]"
    ],
    "frameworks": [
     {
@@ -17879,6 +17880,16 @@
     }
    ],
    "timeline": [
+    {
+     "d": "2026-03-23",
+     "t": "Abbott acquires Exact Sciences (as reported)",
+     "x": "Dark Reading gives 23 March as the acquisition date, about three months before the intrusion began; HIPAA Journal's earlier report words it differently. [2][13][14]",
+     "s": [
+      2,
+      13,
+      14
+     ]
+    },
     {
      "d": "2026-06-19",
      "t": "Access begins (approximate)",
@@ -17994,6 +18005,15 @@
       11,
       12
      ]
+    },
+    {
+     "d": "2026-12-27",
+     "t": "Deepening review adds Dark Reading and McAfee",
+     "x": "Dark Reading's independent reading of state filings (Texas 1,315,174; total field 14,458,982; end date 17 July; passports and state IDs among the data) and McAfee's summary of Abbott's Kroll offer were opened and added. [14][15]",
+     "s": [
+      14,
+      15
+     ]
     }
    ],
    "sections": [
@@ -18009,7 +18029,8 @@
      "p": [
       "Abbott said in an update on 5 August that the incident was a vishing attack and not an encryption malware event, and that some impacted files contain personal and personal health information; the page records no access or discovery dates, no data types beyond that general category and no extortion claims, and it shows no update after 5 August. [11][4][6] The Register notes Abbott has not said how the call led to data theft, how long the intruders had access or whether it received an extortion demand. [4]",
       "ShinyHunters' own account, relayed by BleepingComputer and not verified by it, is that it called several Abbott employees in mid-June and compromised a Microsoft Entra single sign-on account, giving it routes into ServiceNow, SharePoint, Databricks and Coupa. [3] The vishing description matches Abbott's, but the Entra and application details are the actor's claim only (single-source). [3]",
-      "The affected systems are described by Abbott as legacy Exact Sciences infrastructure that is separate from the rest of Abbott. [3] Sources disagree on when Abbott bought the company: one outlet gives 23 March 2026, less than three months before the intrusion; The Register says only earlier this year; HIPAA Journal says late 2025. [2][4][13] This conflict is unresolved. Argos view: a recently acquired environment with its own identity and help-desk processes is a plausible weak point, but no source has said the acquisition caused the breach."
+      "The affected systems are described by Abbott as legacy Exact Sciences infrastructure that is separate from the rest of Abbott. [3] Sources disagree on when Abbott bought the company: one outlet gives 23 March 2026, less than three months before the intrusion; The Register says only earlier this year; HIPAA Journal says late 2025. [2][4][13] This conflict is unresolved. Argos view: a recently acquired environment with its own identity and help-desk processes is a plausible weak point, but no source has said the acquisition caused the breach.",
+      "Timing of the acquisition: Dark Reading says Abbott acquired Exact Sciences on 23 March, about three months before the intrusion began, which matches the date one earlier outlet gave. [2][14] HIPAA Journal's 'late 2025' wording is therefore the outlier. [13]"
      ]
     },
     {
@@ -18017,7 +18038,9 @@
      "p": [
       "The numbers measure different things. The Texas Attorney General listing shows about 1.3 million Texans; trackers report 14,458,982 individuals overall; Have I Been Pwned counts 10,869,543 distinct email addresses in the leaked data; and ShinyHunters claims more than 30 million rows of customer data. [1][2][5][8] SecurityWeek says it could not verify the tracker total, which does not appear in the Texas listing. [1] Rows are not people, so the actor's figure is an upper-bound claim, not a victim count. [6]",
       "HIBP says the data covers customers, patients and healthcare providers, with names, addresses, phone numbers, dates of birth, genders and personal health data, and has flagged it as sensitive so it is not publicly searchable. [5] Abbott's California template letter states no number affected, and the aggregator summary of the filing lists no number or data elements. [12][9] The Texas listing, the New Hampshire filing and the HHS breach portal could not be read or showed no Abbott entry when Argos checked, so no regulator figure has been seen. The scale of the other claimed holdings (22 million client notes, 20 million medical orders, over a million Social Security numbers) is unconfirmed by Abbott. [3][4]",
-      "Geography is not stated beyond US state filings and Abbott's US customers; the sources opened do not give a country or sector breakdown."
+      "Geography is not stated beyond US state filings and Abbott's US customers; the sources opened do not give a country or sector breakdown.",
+      "Dark Reading, which says it gathered the figure itself from state filings, reports that the Texas record lists 1,315,174 Texans and that the same record's total-victim field gives 14,458,982 individuals for Abbott Cancer Diagnostics. [14] That conflicts with SecurityWeek, which says the tracker total does not appear in the Texas listing; Argos has not read the listing itself, so the origin of the 14.5 million total is two outlets disagreeing about one page, not a settled fact. [1][14] Dark Reading adds that the total is almost four million above the 10.9 million email addresses Have I Been Pwned counted in August, and reads the gap as the earlier leak estimate understating the scope; this is its interpretation, and an email-address count and a count of people are different measures. [5][14]",
+      "Data types, as the new sources give them: Dark Reading, reading the state filings, lists names, Social Security numbers, dates of birth, contact details, tax IDs, financial information, health insurance and claims information, medical information (diagnoses, conditions, treatment), government ID numbers such as passports and state IDs, and driver's licence numbers. [14] McAfee, relaying Abbott's Kroll notice, names driver's licence numbers and, relaying Dark Reading's reading of the filings, passport and state ID numbers; the passport and state ID detail therefore rests on Dark Reading alone (single-source). [14][15] Separately, Dark Reading's article also covers an FDA Class 1 recall of the FreeStyle Libre 3 glucose-monitoring system dated 25 November (a signal-loss issue and an app authentication flaw, affecting about 1.8 million patients), which belongs to a different Abbott division and is not described as linked to this breach. [14]"
      ]
     },
     {
@@ -18045,7 +18068,8 @@
      "h": "Mitigation and what it does not cover",
      "p": [
       "Abbott says it contained the incident, engaged outside experts and notified law enforcement, and its California letter says law enforcement was notified promptly after discovery. [11][12][3] The letter offers 24 months of Kroll identity monitoring (credit monitoring, fraud consultation and identity theft restoration) and gives a phone line; the enrolment deadline in the sample is a placeholder. [12] Patients are advised in commentary to check breach services, place free credit freezes and review explanation-of-benefits statements. [6]",
-      "None of this recovers data already published online or removes medical details from circulation. Credit monitoring does not address health-record misuse, insurance or employment effects. [6] Argos view: the leak in August means the data has been exposed for about four months before most people received a letter."
+      "None of this recovers data already published online or removes medical details from circulation. Credit monitoring does not address health-record misuse, insurance or employment effects. [6] Argos view: the leak in August means the data has been exposed for about four months before most people received a letter.",
+      "McAfee, which says Abbott hired Kroll, repeats the 24-month offer (credit monitoring, fraud consultation, identity restoration, with identity monitoring for children) and adds commentary: verify the letter against the California filing before enrolling, freeze credit separately at each of the three bureaus, review insurance statements, consider an IRS Identity Protection PIN, and stay alert for 12 to 24 months. [15] These are the vendor's recommendations and not Abbott's, and none of them recalls data already leaked. [15]"
      ]
     },
     {
@@ -18060,14 +18084,16 @@
      "h": "Conflicting accounts",
      "p": [
       "Abbott describes a limited incident with no ransomware encryption; ShinyHunters says Abbott refused to pay and should have, and The Register reports the data was published after Abbott apparently declined. [3][4][6] Abbott's own statement page says nothing about ransom or extortion. [11] HIPAA Journal reports that Abbott negotiated and the leak deadline was extended to 21 July, while it says it is unclear whether any payment was made. [13] That differs from The Register and Paubox, which say Abbott apparently declined to pay; the ransom question stays unresolved. [4][6][13]",
-      "Counts differ by method: 1.3 million (Texas), about 10.9 million emails (HIBP), 14.5 million (trackers), over 30 million rows (actor). [1][2][5] The aggregator's 13 December header date against an 11 December body date is moot: the California filing summary and the other accounts give 11 December for the start of notification. [2][9] On Social Security numbers, the California letter lists them for everyone, which resolves the earlier difference in favour of the broader description, although the letter is a template and individual letters may vary. [12][2]"
+      "Counts differ by method: 1.3 million (Texas), about 10.9 million emails (HIBP), 14.5 million (trackers), over 30 million rows (actor). [1][2][5] The aggregator's 13 December header date against an 11 December body date is moot: the California filing summary and the other accounts give 11 December for the start of notification. [2][9] On Social Security numbers, the California letter lists them for everyone, which resolves the earlier difference in favour of the broader description, although the letter is a template and individual letters may vary. [12][2]",
+      "Duration of access: Dark Reading says the Texas filing gives the end of the breach as 17 July, while Abbott describes containing the systems after discovering the access on 8 July; Dark Reading flags this as inconsistent, and no other source opened gives an end date (single-source). [14] It also argues Abbott's wording that data 'may have been' affected and that the incident was 'limited' understates the scale, which is the outlet's judgement and not a finding. [14] Dark Reading's own account of the recall is internally inconsistent (it places it two days after the 11 December filings while dating it 25 November), so Argos treats its recall detail with caution. [14]"
      ]
     },
     {
      "h": "What is not known",
      "p": [
       "The official number of people affected, the data elements by state, how the call led to account access, how long the intruders were inside, whether an extortion demand was received and what Abbott offered or refused. [1][4][10] Argos has now read Abbott's statement page (last updated 5 August) and its California template letter, but not the New Hampshire filing, the Texas listing or any HHS entry. [11][12]",
-      "What would change the assessment: an official national total well above or below the tracker figure, confirmation that Social Security numbers or full medical records were widely exposed, or a regulator action would raise or lower severity."
+      "What would change the assessment: an official national total well above or below the tracker figure, confirmation that Social Security numbers or full medical records were widely exposed, or a regulator action would raise or lower severity.",
+      "Update 27 December: the Texas listing has now been described by Dark Reading but not read by Argos, so the question of whether the 14,458,982 figure is in a regulator record is still open between two outlets. [1][14] The end date of the intrusion (17 July in the Texas filing as Dark Reading reads it, against containment after 8 July in Abbott's account) is also unknown. [14]"
      ]
     },
     {
@@ -18121,7 +18147,7 @@
    "assets": "Patient and customer records, single sign-on accounts, help-desk reset processes, SSO-connected file, ticketing and analytics platforms, acquired legacy environments.",
    "gaps": [
     "No official national total; the 14.5 million figure is from trackers and not verified by SecurityWeek. [1]",
-    "Abbott's statement page ends at 5 August and its California letter is an undated template with no count. The New Hampshire filing, Texas listing and HHS portal were not readable or showed no Abbott entry on 17 December. [11][12]",
+    "Abbott's statement page ends at 5 August and its California letter is an undated template with no count. The New Hampshire filing, Texas listing and HHS portal were not read by Argos; Dark Reading describes the Texas record, which SecurityWeek's account contradicts. [1][11][12][14]",
     "How the intruders used the stolen access, the dwell time and whether a ransom was demanded or paid are unknown; accounts conflict. [4][13]",
     "The ShinyHunters volume claims and the ShadowByt3$ LabCentral claim are unverified. [3][8]",
     "No technical advisory or indicators are published. [10]"
@@ -18230,6 +18256,22 @@
      "date": "20 Jul 2026",
      "url": "https://www.hipaajournal.com/abbott-investigating-cyberattack-claims/",
      "type": "News"
+    },
+    {
+     "n": 14,
+     "title": "Abbott Suffers 14M+ Data Breach & Class 1 Device Recall",
+     "pub": "Dark Reading",
+     "date": "17 Dec 2026",
+     "url": "https://darkreading.com/cyberattacks-data-breaches/abbott-14m-data-breach-class-1-device-recall",
+     "type": "News"
+    },
+    {
+     "n": 15,
+     "title": "Abbott Exact Sciences Breach Hits Nearly 14.5 Million: How to Protect Your Identity",
+     "pub": "McAfee",
+     "date": "21 Dec 2026",
+     "url": "https://www.mcafee.com/blogs/security-news/abbott-exact-sciences-data-breach/",
+     "type": "Security vendor"
     }
    ],
    "related": [
@@ -62423,13 +62465,15 @@
    "severity": "High",
    "topic": "Public sector and identity",
    "started": "2026-12-10",
-   "updated": "2026-12-15",
+   "updated": "2026-12-27",
    "takeaways": [
     "The Czech Interior Ministry disconnected its systems on Thursday 10 December after detecting what the minister called a very serious and aggressive cyberattack. [1][3]",
     "The shutdown stopped or disrupted identity card, passport, driving licence and population register services and took the Citizen Portal, Public Administration Portal and eDoklady digital ID app offline; emergency lines kept working. [1][5][7]",
     "Officials say the outages come from the precautionary disconnection, that the registers taken offline were not directly targeted, and that data was probably not taken, which is still being checked. [1][3][8]",
     "No actor, motive or entry route has been given, and officials would not confirm whether ransomware was involved. [1]",
-    "Argos view: this is the second outage of the same public portals in under two weeks, and no official source has said whether the two incidents are linked. [4][6]"
+    "Argos view: this is the second outage of the same public portals in under two weeks, and no official source has said whether the two incidents are linked. [4][6]",
+    "Officials now say the 10 December attack came through an internet-facing application run by a police trade union, using an account whose password was last changed in 2014 and which was reactivated during the attack; the password detail comes from The Record alone. [13][14][15]",
+    "Prime Minister Babiš says the country was hours from total paralysis, and authorities admit data may have been extracted but have not said what; the ministry kept only three months of logs, and no actor has been named. [13][14]"
    ],
    "frameworks": [
     {
@@ -62510,11 +62554,45 @@
      ]
     },
     {
+     "d": "2026-12-14",
+     "t": "Deputy minister names the entry route",
+     "x": "After a crisis meeting, Deputy Interior Minister Klučka says the attack came through an application run by a trade union outside the ministry, per Czech Radio as relayed by Expats.cz. [13]",
+     "s": [
+      13
+     ]
+    },
+    {
      "d": "2026-12-15",
      "t": "Gap review",
      "x": "Argos rechecked the open gaps in this story against newly opened sources. [12]",
      "s": [
       12
+     ]
+    },
+    {
+     "d": "2026-12-15",
+     "t": "State Security Council; PM calls it a systemic failure",
+     "x": "Babiš speaks of near paralysis; Klučka says data may have been extracted and describes a police union application and a 2014-era credential; Metnar says reports of China or Russia are speculation. [14]",
+     "s": [
+      14
+     ]
+    },
+    {
+     "d": "2026-12-21",
+     "t": "Government discusses a larger NÚKIB budget",
+     "x": "Babiš suggests raising the NÚKIB budget by CZK 300 million at the last government meeting of the year; approval is not reported. [15]",
+     "s": [
+      15
+     ]
+    },
+    {
+     "d": "2026-12-27",
+     "t": "Deepening review adds three sources",
+     "x": "Expats.cz (15 and 22 December) and The Record (16 December) were opened and added. [13][14][15]",
+     "s": [
+      13,
+      14,
+      15
      ]
     }
    ],
@@ -62625,11 +62703,24 @@
      ]
     },
     {
+     "h": "Update 27 December: entry route, scale of near-miss and political fallout",
+     "p": [
+      "Entry route. After a crisis meeting on Monday 14 December, Deputy Interior Minister Lukáš Klučka said the attack came through an application run by a trade union outside the ministry; Expats.cz attributes this to Czech Radio. [13] The Record, reporting on 16 December, adds detail it attributes to Klučka: the application belonged to the Independent Trade Union of the Police of the Czech Republic, was internet-facing and ran on a virtual server inside the police IT infrastructure, and the attackers used an account whose password had not been changed since 2014 and which was reactivated during the attack. [14] A 22 December Expats.cz explainer repeats that the attack reportedly came from misuse of a server belonging to a police trade union body. [15] The password-age and reactivation details come from one outlet (single-source). [14]",
+      "Data. On Tuesday 15 December Klučka acknowledged the hackers may have extracted data, but authorities have not established what, if anything, was taken. [14] That is a softer position than the Friday 11 December statement, reported earlier, that data probably did not leak. [3][8] The ministry kept only three months of activity logs, according to The Record, which limits what investigators can reconstruct. [14] The Expats.cz report of 15 December contains no statement on stolen data. [13]",
+      "Scale of the near-miss. Prime Minister Andrej Babiš, speaking after the State Security Council on 15 December, called the attack a systemic failure that could have caused major damage, said the country was literally hours from total paralysis, and said the consequences could have been catastrophic, including for banks that rely on some of the affected government systems. [14] Those are the Prime Minister's characterisations as reported by one outlet (single-source), and no technical detail supports the bank statement in the sources opened. [14] Interior Minister Lubomír Metnar said investigators have not established who was behind the attack and called reports pointing to China or Russia speculation. [13][14]",
+      "Earlier breach. Authorities see a possible link to an intrusion that began in October 2023 and went undetected until February 2025; The Record adds that its presence was confirmed only in June 2025, and that officials believe the two incidents may be related. [13][14] This is distinct from the November 2026 portal incident described above. [6][14] Babiš blamed the previous government for withholding information about the earlier breach, and former Interior Minister Vít Rakušan rejected that, saying details and proposed security measures were in his handover documents. [13][14] Opposition figures accused Babiš of shifting blame to the previous government and to the national cyber agency NÚKIB, and Pirate Party leader Ivan Bartoš said ministries are responsible for their own systems. [14]",
+      "Recovery. Public-facing services have largely resumed, but internal systems for financial administration, document management and personnel records remained unavailable on 15 December, and immigration work was running under emergency arrangements. [13] Accounts of the time needed differ: Metnar, as relayed by Expats.cz from iDNES.cz, said weeks rather than days; The Record's summary says full recovery could take several months; Expats.cz on 22 December says restoring some systems is taking weeks. [13][14][15] The sources disagree on the length, not on the fact of a long recovery.",
+      "Policy. At the government's last meeting of the year on 21 December, Babiš suggested raising the NÚKIB budget by CZK 300 million; the explainer does not say the proposal was approved. [15] The same explainer says heads rolled at NÚKIB without naming anyone or giving detail, and the page is cut off by a paywall, so treat both points as single-source and incomplete. [15] The Record reports that the government had announced no funding or policy measures by 16 December. [14]",
+      "Argos view: the new facts change the assessment of how this happened more than of how large it was. A reactivated, decade-old credential on an internet-facing third-party application inside government infrastructure is a standard valid-accounts path (T1078, Argos mapping, low-to-moderate confidence because the sources do not say how the account was reached or which privileges it held). No vulnerability, malware or actor has been published. The reactivation points to the attacker, or someone with administrative rights, being able to change account state, which the sources do not explain."
+     ]
+    },
+    {
      "h": "What is not known and what would change the assessment",
      "p": [
       "Unknown: the actor, motive, entry route, tooling, whether data was read or removed, whether November and December are connected, and when all services will return. [1][3][4]",
       "Argos view: confirmed data theft from population or identity document registers, evidence that attackers reached those registers, or an outage lasting well beyond the minister's Monday hope would justify raising this to Critical.",
-      "Argos view: a finding that this was a high-volume flood against public interfaces with no intrusion would lower the long-term concern, although the service disruption would still stand. Nothing published so far confirms or excludes that."
+      "Argos view: a finding that this was a high-volume flood against public interfaces with no intrusion would lower the long-term concern, although the service disruption would still stand. Nothing published so far confirms or excludes that.",
+      "Update 27 December: the entry route is now partly described (a police trade union application and a 2014-era credential, single-source for the detail) but the vulnerability or method that gave the attacker control of the account, the dwell time, what data was reached and whether the 2023 to 2025 intrusion is the same actor remain unknown. [13][14] What would change the assessment: confirmation that population or identity registers were read or copied, a named actor, or evidence that the earlier intrusion was never fully removed would support Critical. [14]"
      ]
     },
     {
@@ -62638,7 +62729,8 @@
       "Argos has high confidence that the attack and disconnection happened and that the listed services were disrupted, because the ministry's statements are reported consistently by several publishers. [1][3][5]",
       "Argos has low confidence in any view of who is responsible or how it was done.",
       "Argos view for the next 7 to 30 days: expect most public services back in days rather than weeks, a longer investigation, political argument over state cyber funding, and a NÚKIB or ministry account of the cause that may stay partial because of the criminal case.",
-      "Status is Developing. It would move to Stable once services are restored and officials say whether data left the systems."
+      "Status is Developing. It would move to Stable once services are restored and officials say whether data left the systems.",
+      "Update 27 December: severity stays High and status Developing. Argos view: the Prime Minister's near-paralysis language and the admission that data may have been extracted raise the stakes, but they are statements, not evidence of confirmed theft or of reach into the registers, and the services were largely restored within days. Confidence is now moderate that a weakly protected third-party application and an old credential were the entry route (two outlets repeat it, and one reports the detail as said by a deputy minister), and still low on actor and on data loss. Outlook for 7 to 30 days: expect the police union application and the Interior Ministry's account hygiene to be examined, a debate over responsibility between ministries and NÚKIB, a decision on the proposed CZK 300 million, and possibly the first account of what data was reached. [13][14][15]"
      ]
     }
    ],
@@ -62733,7 +62825,8 @@
     "Checked 15 Dec, still not public: indicators, a vulnerability, a malware name or an attacker.[12]",
     "The ministry's own posts were not opened directly; they are quoted from ISVS.cz and news reports.",
     "The Deník N article is partly paywalled.",
-    "Checked 15 Dec, still not public: whether the November and December incidents are linked."
+    "Checked 15 Dec, still not public: whether the November and December incidents are linked.",
+    "Update 27 December: the 2014-era credential, the reactivation and the three-month log retention are single-source (The Record); the vulnerability or method behind the account compromise, the data reached and any link to the 2023 to 2025 intrusion are unconfirmed. [13][14]"
    ],
    "sources": [
     {
@@ -62830,6 +62923,30 @@
      "pub": "Security Affairs",
      "date": "13 December 2026",
      "url": "https://securityaffairs.com/205379/hacking/czech-interior-ministry-shuts-down-systems-after-serious-cyberattack.html",
+     "type": "News"
+    },
+    {
+     "n": 13,
+     "title": "Czechia reveals scale of government cyberattack as recovery could take weeks",
+     "pub": "Expats.cz",
+     "date": "15 Dec 2026",
+     "url": "https://expats.cz/czech-news/article/czechia-reveals-scale-of-government-cyberattack-as-recovery-could-take-weeks",
+     "type": "News"
+    },
+    {
+     "n": 14,
+     "title": "Czech PM blames years of security failures for Interior Ministry cyberattack",
+     "pub": "The Record",
+     "date": "16 Dec 2026",
+     "url": "https://therecord.media/czech-republic-cyberattack-babis",
+     "type": "News"
+    },
+    {
+     "n": 15,
+     "title": "EXPLAINED: Is Czechia prepared for a new era of cyber threats?",
+     "pub": "Expats.cz",
+     "date": "22 Dec 2026",
+     "url": "https://expats.cz/czech-news/article/explained-is-czechia-prepared-for-a-new-era-of-cyber-threats",
      "type": "News"
     }
    ],
@@ -145198,7 +145315,7 @@
    "severity": "High",
    "topic": "Edge devices and vulnerabilities",
    "started": "2026-12-21",
-   "updated": "2026-12-24",
+   "updated": "2026-12-27",
    "covers": [
     "Quantum CatDV Server (formerly Square Box CatDV)",
     "CVE-2026-156441",
@@ -145211,7 +145328,8 @@
     "CISA added both flaws to KEV on 23 December with a federal due date of 26 December; four outlets report it, but CISA's own page did not open for me. [5][6][8][11]",
     "Version 10.8.1 is the fix and was released on 4 December, according to the vendor's release notes, nearly three weeks before the exploitation news; upgrading does not remove accounts an attacker already created. [4][5][7][9]",
     "The same product's 10.8.0 release in August fixed three other critical flaws that the release notes call zero-days: an empty default administrator password, a root code-execution flaw through a property setting, and an unauthenticated RMI root code-execution flaw. [4]",
-    "No actor, victim, indicator or exploit code is public in the sources opened; Argos' read is that scale is unknown and the story stays High. [5][6][7][8]"
+    "No actor, victim, indicator or exploit code is public in the sources opened; Argos' read is that scale is unknown and the story stays High. [5][6][7][8]",
+    "Quantum's own bulletin page, re-read on 27 December, gives only a summary of the incident and no CVE IDs, fixed version, workaround or take-offline instruction, so those details come from the release notes, the CVE records and outlets that say they read the full bulletin. [3][4][10][12]"
    ],
    "frameworks": [
     {
@@ -145300,6 +145418,16 @@
       5,
       6
      ]
+    },
+    {
+     "d": "2026-12-27",
+     "t": "Deepening review re-reads the vendor page and adds two reports",
+     "x": "Quantum's bulletin page was re-opened and shows only a summary; SecNews.gr (24 December) and Carthage Electronics' 23 December brief add the KEV due date, a second-hand 8.1 score for the SQL injection and generic hardening steps. [3][12][13]",
+     "s": [
+      3,
+      12,
+      13
+     ]
     }
    ],
    "sections": [
@@ -145354,13 +145482,15 @@
      "p": [
       "Upgrade to 10.8.1 or later. The vendor's release notes call it a mandatory critical security fix and say all users should upgrade as soon as possible. [4] Existing reports and themes may need updating after the upgrade because of stricter SQL validation and a change in how themes store images. [4]",
       "Interim workaround, from Rescana: remove direct internet access to the CatDV web, admin and REST endpoints or place them behind a VPN, zero-trust gateway or IP allow-list. [7] Daily CyberSecurity gives the same advice in shorter form. [8] The Hacker News says Quantum urges customers to take the server offline until it is patched; SecurityWeek says Quantum told customers to upgrade immediately and its page states no workaround. [5][6] That is a conflict between two sources about the same bulletin.",
-      "What the fix does not cover: accounts, sessions and files created before the upgrade survive it, so an upgraded server can still be compromised. [7][9] If compromise is suspected, rotate administrator, API, database and linked-storage credentials and investigate Worker Nodes and archive storage. [7] No source gives rebuild advice for CatDV; Argos' general practice, not from a source, is to rebuild from a trusted image if persistence is found."
+      "What the fix does not cover: accounts, sessions and files created before the upgrade survive it, so an upgraded server can still be compromised. [7][9] If compromise is suspected, rotate administrator, API, database and linked-storage credentials and investigate Worker Nodes and archive storage. [7] No source gives rebuild advice for CatDV; Argos' general practice, not from a source, is to rebuild from a trusted image if persistence is found.",
+      "A 23 December brief from Carthage Electronics repeats the federal due date of 26 December for both flaws and gives three generic steps: upgrade every CatDV Server to 10.8.1 or later, put any internet-exposed server behind a VPN or strict IP allow-list at once, and audit logs for unauthorised administrator actions or database queries. [13] It also suggests private organisations use the same window; that is the publisher's advice, not CISA's. [13] The brief adds no CatDV-specific indicators. [13]"
      ]
     },
     {
      "h": "Business and regulatory impact",
      "p": [
-      "For FCEB agencies, the KEV listing sets a 26 December deadline and forensic triage requirement. [5][6] For financial-services firms, a media server rarely holds regulated data directly, but any CatDV host that stores credentials for shared storage or sits on a flat network can become a pivot; Argos' reading, not from a source: under most cyber-incident reporting rules a confirmed unauthorized administrator on a production system will need triage even if no data theft is shown, and no source discusses reporting duties for CatDV."
+      "For FCEB agencies, the KEV listing sets a 26 December deadline and forensic triage requirement. [5][6] For financial-services firms, a media server rarely holds regulated data directly, but any CatDV host that stores credentials for shared storage or sits on a flat network can become a pivot; Argos' reading, not from a source: under most cyber-incident reporting rules a confirmed unauthorized administrator on a production system will need triage even if no data theft is shown, and no source discusses reporting duties for CatDV.",
+      "SecNews.gr, on 24 December, reports the CVE publication on 21 December and the KEV listing two days later and attributes the account-creation-then-file-write sequence to The Hacker News; it adds nothing on regulatory duties. [12] No source opened gives a reporting-duty analysis for CatDV, so the reading above stays Argos's. [12]"
      ]
     },
     {
@@ -145369,7 +145499,8 @@
       "Release date: Daily Security Review and Cyber Security News say Quantum's bulletin date is not stated or is only 'December 2026'; the 10.8.1 release date of 4 December comes from the vendor's release notes and is repeated by SecurityWeek and Rescana. [1][3][4][5][7][9] The sequence of exploitation, bulletin and patch is therefore not established: the notes do not say 10.8.1 was released in response to this incident. [4]",
       "KEV: Daily Security Review's text, written on 21 December, says neither flaw was in KEV; later sources report the 23 December listing, which is consistent with a listing after the first write-up. [1][5][6][8]",
       "CVE-2026-156442 privileges: MITRE scores a high-privilege requirement (7.7) while NVD, per Rescana, scores a low-privilege requirement (8.1); two other write-ups say the flaw needs a signed-in user. [7][8][9] Daily Security Review's page carried a defacement-style banner, so verify that outlet's text against vendor and CVE records. [1]",
-      "Not yet known: how long the attackers were present, what they read or took, whether other customers were hit, whether the written files were web shells, and which flaw lets an unauthenticated user reach account creation. What would change the assessment: a second victim or mass scanning (raise to Critical), a public exploit, or a vendor statement that the file write reaches code execution. [5][6][7][9]"
+      "Not yet known: how long the attackers were present, what they read or took, whether other customers were hit, whether the written files were web shells, and which flaw lets an unauthenticated user reach account creation. What would change the assessment: a second victim or mass scanning (raise to Critical), a public exploit, or a vendor statement that the file write reaches code execution. [5][6][7][9]",
+      "Update 27 December. Quantum's bulletin page, re-read, carries only a short summary: it describes the single customer incident on 10.8.0 and the creation of unauthorised administrator accounts, and gives no CVE IDs, fixed version, take-offline instruction, workaround or indicators on that page; the full bulletin sits behind a link that did not open. [3] That means the conflict between The Hacker News (take servers offline) and SecurityWeek (upgrade immediately) cannot be settled from the vendor page, and the 10.8.1 fix version rests on the release notes and the CVE records. [3][4][5][6][10] SecNews.gr, relaying The Hacker News, gives CVE-2026-156442 a score of 8.1 where the CVE record and most other outlets give 7.7, the same gap already seen between MITRE and NVD figures; Argos treats 7.7 as the CVE record's value and 8.1 as an NVD-side score reported second-hand. [7][11][12]"
      ]
     },
     {
@@ -145560,6 +145691,22 @@
      "date": "24 Dec 2026",
      "url": "https://vulners.com/cve/CVE-2026-156442",
      "type": "Database"
+    },
+    {
+     "n": 12,
+     "title": "Quantum CatDV and Six Apart Movable Type: vulnerabilities in the CISA KEV catalogue",
+     "pub": "SecNews.gr",
+     "date": "24 Dec 2026",
+     "url": "https://www.secnews.gr/en/761714/quantum-catdv-zero-day-admin-logariasmos/",
+     "type": "News"
+    },
+    {
+     "n": 13,
+     "title": "December 23, 2026 CVE threat brief",
+     "pub": "Carthage Electronics (CE Blog)",
+     "date": "23 Dec 2026",
+     "url": "https://carthageelectronics.com/december-23-2026-cve-threat-brief/",
+     "type": "News"
     }
    ]
   },
