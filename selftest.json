@@ -1,5 +1,5 @@
 {
- "at": "2026-12-27T07:14:25+00:00",
+ "at": "2026-12-27T09:07:21+00:00",
  "checks": [
   {
    "id": "json",
@@ -17,7 +17,7 @@
    "id": "news_ids",
    "label": "News row ids are unique",
    "status": "ok",
-   "detail": "28466 rows"
+   "detail": "28430 rows"
   },
   {
    "id": "news_shape",
@@ -35,7 +35,7 @@
    "id": "markets",
    "label": "Markets series fresh",
    "status": "ok",
-   "detail": "37 series, 1 hours old"
+   "detail": "37 series, 0 hours old"
   },
   {
    "id": "symbols",
@@ -47,7 +47,7 @@
    "id": "symbols_src",
    "label": "All stock-list sources refreshed",
    "status": "warn",
-   "detail": "failed, showing earlier copy: moex, sse, moexwd"
+   "detail": "failed, showing earlier copy: moex, sse"
   },
   {
    "id": "pulse",
@@ -65,13 +65,13 @@
    "id": "steps",
    "label": "Last update: every step succeeded",
    "status": "warn",
-   "detail": "failed: labelingest, cyberrss"
+   "detail": "failed: labelingest, cyberrss, regtr"
   },
   {
    "id": "llm",
    "label": "Local Llama tagging has run",
    "status": "ok",
-   "detail": "1798 headlines tagged by llama3.1:8b"
+   "detail": "1808 headlines tagged by llama3.1:8b"
   },
   {
    "id": "llm_review",
@@ -83,13 +83,13 @@
    "id": "events",
    "label": "All-country relations data is fresh and sane",
    "status": "ok",
-   "detail": "1797 pairs, newest day 2026-12-25 (2 days old)"
+   "detail": "1760 pairs, newest day 2026-12-26 (1 days old)"
   },
   {
    "id": "cities",
    "label": "City-tagged news exists",
    "status": "ok",
-   "detail": "4642 stories placed in cities across 156 countries (as of 2026-12-27)"
+   "detail": "4602 stories placed in cities across 156 countries (as of 2026-12-27)"
   }
  ],
  "summary": {
