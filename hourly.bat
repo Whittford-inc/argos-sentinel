@@ -32,6 +32,7 @@ python build_poc.py
  git remote remove origin 2>nul
  git remote add origin https://github.com/Whittford-inc/argos-sentinel.git
  git fetch origin main
+ python sync_from_github.py || (echo sync failed, not pushing & exit /b 3)
  git reset --soft origin/main
  git add -A
  git -c user.name="Micah Langford" -c user.email="micah@users.noreply.github.com" commit -m "Hourly refresh (%date% %time%)"

@@ -11,6 +11,7 @@ pause & exit /b 1)
 git remote remove origin 2>nul
 git remote add origin https://github.com/Whittford-inc/argos-sentinel.git
 git fetch origin main
+python sync_from_github.py || (echo sync failed, not pushing & pause & exit /b 3)
 git reset --soft origin/main
 rem Install the hourly data workflow (GitHub only reads it from .github\workflows)
 if exist ci\refresh-data.yml (if not exist .github\workflows mkdir .github\workflows & copy /y ci\refresh-data.yml .github\workflows\refresh-data.yml >nul)
